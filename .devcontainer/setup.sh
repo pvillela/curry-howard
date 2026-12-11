@@ -55,6 +55,15 @@ curl -LO https://github.com/zellij-org/zellij/releases/download/v${ZELLIJ_VERSIO
 mv zellij ${LOCAL_BIN}/ && \
     rm zellij-x86_64-unknown-linux-musl.tar.gz
 
+# Lean is not installed here: it is the host's elan, bind-mounted at ELAN_HOME (devcontainer.json).
+# ~/.bashrc is how it reaches every PATH: shells read it, and VS Code and `devcontainer exec` take
+# their environment from a login shell.
+export PATH="$ELAN_HOME/bin:$PATH"
+echo "export PATH=\"\$ELAN_HOME/bin:\$PATH\"" >> "$HOME/.bashrc"
+if ! command -v elan >/dev/null; then
+    echo "!!! elan not found in $ELAN_HOME: install it on the host, then rebuild the container"
+fi
+
 # Add local binary folder to PATH
 echo "export PATH=\"\$LOCAL_BIN:\$PATH\"" >> "$HOME/.bashrc"
 
