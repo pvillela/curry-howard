@@ -204,7 +204,7 @@ wheels/
 
 
 ## Other
-.devcontainer/
+# .devcontainer/
 .idea/
 .gradle/
 out/
