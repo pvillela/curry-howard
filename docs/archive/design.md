@@ -137,9 +137,23 @@ mapped onto the formal chapter it extends.
 
 - Targets: Typora (LaTeX enabled) and GitHub. Use the MathJax subset both
   render: `$…$`, `$$…$$`, `\dfrac`, `array`.
-- Inference rules: `$$\dfrac{\text{premises}}{\text{conclusion}}\,(\textsc{rule})$$`.
+- Inference rules: `$$\dfrac{\text{premises}}{\text{conclusion}}\ (\textsf{rule})$$`.
   Derivation trees are nested `\dfrac`. No `bussproofs`: GitHub does not load
   it.
+- GitHub runs Markdown over the formulas before MathJax sees them, so the
+  following rules apply. *(Added 2026-12-12, after testing against GitHub's
+  renderer; `\textsc` was specified originally, but MathJax 3 lacks it.)*
+  - No backslash followed by punctuation, because GitHub drops the backslash.
+    Use `\ ` for `\,` and `\;`, `\negthinspace` for `\!`, `\lbrace` and
+    `\rbrace` for `\{` and `\}`, and `\cr` for `\\`.
+  - No `_` directly after `}`, `)` or other punctuation, because it can be read
+    as emphasis. Write `\mathcal R_{x}`, `\underbrace{…}\limits_{k}` and
+    `\mathop{\textsf{r}}\nolimits_{n}`. Use `\ast` for `*`.
+  - An opening `$` follows only a space, `(`, `**` or the start of a line, never
+    `"`. Inline formulas do not span lines and do not occur inside `*…*`.
+  - Inside a list item, a display formula is on one line, `$$…$$`, with a blank
+    line before and after. It contains no `\begin…\end`, which GitHub does not
+    render there; put an `array` outside the list.
 - The index carries a notation table; each symbol is introduced before use.
 
 ## 6. Pedagogy

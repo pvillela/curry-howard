@@ -38,7 +38,7 @@ assertion.
 $m$, $n$, $k$ (ranging over natural numbers) and $\Gamma$, $\Delta$ (ranging
 over contexts) are *metavariables*. They belong to the metalanguage and stand
 for arbitrary objects of the stated kind. They are never symbols of an object
-language. So "$A \to A$ is derivable for every formula $A$" is a single
+language. So "for every formula $A$, $A \to A$ is derivable" is a single
 metalanguage statement about infinitely many object-language formulas.
 
 **Connectives at two levels.** Object languages in this text have their own
@@ -104,7 +104,7 @@ two by giving each constructor symbol a signature.
 recognized and told apart from every other symbol. A *string* is a finite
 sequence of symbols written one after another. The *empty string*, which has no
 symbols, is written $\varepsilon$. The *concatenation* of strings $v$ and $w$,
-written $v\,w$, is $v$ followed by $w$. A single symbol also counts as a string.
+written $v\ w$, is $v$ followed by $w$. A single symbol also counts as a string.
 An *alphabet* is a finite list of distinct symbols. A *string over* an alphabet
 is a string in which every symbol belongs to that alphabet.
 
@@ -113,8 +113,8 @@ explains them but does not reduce them to anything simpler. What we assume about
 them is exactly this:
 
 - **(S1)** Concatenation is associative, and
-  $\varepsilon\,w \equiv w \equiv w\,\varepsilon$.
-- **(S2)** If $a$ and $b$ are symbols and $a\,v \equiv b\,w$, then $a$ and $b$
+  $\varepsilon\ w \equiv w \equiv w\ \varepsilon$.
+- **(S2)** If $a$ and $b$ are symbols and $a\ v \equiv b\ w$, then $a$ and $b$
   are the same symbol and $v \equiv w$.
 
 By S1, a concatenation of several strings can be written without brackets. By
@@ -128,11 +128,11 @@ way to say which. Take the two symbols $\mathsf{0}$ and $\mathsf{S}$, and call
 a string a *numeral* if it can be formed by these two rules:
 
 - $\mathsf{0}$ is a numeral.
-- If $n$ is a numeral, then $\mathsf{S}\,n$ is a numeral.
+- If $n$ is a numeral, then $\mathsf{S}\ n$ is a numeral.
 
-So $\mathsf{0}$, $\mathsf{S}\,\mathsf{0}$ and
-$\mathsf{S}\,\mathsf{S}\,\mathsf{0}$ are numerals, but $\mathsf{S}$ and
-$\mathsf{0}\,\mathsf{S}$ are not. Three pieces of information fix these rules:
+So $\mathsf{0}$, $\mathsf{S}\ \mathsf{0}$ and
+$\mathsf{S}\ \mathsf{S}\ \mathsf{0}$ are numerals, but $\mathsf{S}$ and
+$\mathsf{0}\ \mathsf{S}$ are not. Three pieces of information fix these rules:
 
 1. a symbol naming the kind of string being described; let it be
    $\mathbb{N}$, for "numeral";
@@ -144,7 +144,7 @@ $\mathsf{0}\,\mathsf{S}$ are not. Three pieces of information fix these rules:
 Item 3 can itself be written as a string over the alphabet consisting of the one
 symbol $\mathbb{N}$. Write the kind of the result first, and then the kinds of
 whatever must follow. For $\mathsf{0}$ this gives the string $\mathbb{N}$, and
-for $\mathsf{S}$ it gives the string $\mathbb{N}\,\mathbb{N}$. Such strings are
+for $\mathsf{S}$ it gives the string $\mathbb{N}\ \mathbb{N}$. Such strings are
 called signatures.
 
 ### Signatures
@@ -155,7 +155,7 @@ it. Its first symbol is called the *result class*, and the symbols after the
 first, in order, are called the *argument classes*. The *arity* of a signature
 is the number of its argument classes, which may be zero.
 
-So a signature is a string $s\,s_1 \cdots s_k$ of class symbols. We display it in
+So a signature is a string $s\ s_1 \cdots s_k$ of class symbols. We display it in
 the customary way, as
 
 $$s_1 \times \dots \times s_k \to s,$$
@@ -191,7 +191,7 @@ signatures:
 | Constructor | Signature, as a string | Displayed as |
 |---|---|---|
 | $\mathsf{0}$ | $\mathbb{N}$ | $\mathsf{0} : \mathbb{N}$ |
-| $\mathsf{S}$ | $\mathbb{N}\,\mathbb{N}$ | $\mathsf{S} : \mathbb{N} \to \mathbb{N}$ |
+| $\mathsf{S}$ | $\mathbb{N}\ \mathbb{N}$ | $\mathsf{S} : \mathbb{N} \to \mathbb{N}$ |
 
 The first says that $\mathsf{0}$ results in a numeral and is followed by nothing,
 so $\mathsf{0}$ is a constant. The second says that $\mathsf{S}$ results in a
@@ -208,7 +208,7 @@ alphabet.
 Little is lost, because an infinite family of symbols can be *encoded* by one
 constructor with a numeral as argument. Definition 1.7 obtains infinitely many
 atoms $p_0, p_1, p_2, \dots$ in this way: officially, $p_2$ is not a symbol but
-the string $p\,\mathsf{S}\,\mathsf{S}\,\mathsf{0}$. What cannot be obtained is an
+the string $p\ \mathsf{S}\ \mathsf{S}\ \mathsf{0}$. What cannot be obtained is an
 uncountable family, such as one constant for each real number. This text has no
 use for one. The restriction applies to each inductive definition separately:
 later definitions may always introduce new symbols.
@@ -225,7 +225,7 @@ finitely many applications of the following *formation rule*:
 
 > If $c : s_1 \times \dots \times s_k \to s$ is a constructor, and
 > $t_1, \dots, t_k$ are already-formed expressions of classes
-> $s_1, \dots, s_k$ respectively, then the string $c\,t_1 \cdots t_k$ is an
+> $s_1, \dots, s_k$ respectively, then the string $c\ t_1 \cdots t_k$ is an
 > expression of class $s$.
 
 When $s_i$ is a class from an earlier inductive definition, its expressions are
@@ -235,22 +235,22 @@ earlier definitions as well as those of the present one.
 Forming an expression starts with constants, or with constructors whose
 arguments all come from earlier classes, because these need no previously formed
 expressions of the classes being defined. For example,
-$\mathsf{S}\,\mathsf{S}\,\mathsf{0}$ is formed in three steps: $\mathsf{0}$,
-then $\mathsf{S}\,\mathsf{0}$, then $\mathsf{S}\,\mathsf{S}\,\mathsf{0}$.
+$\mathsf{S}\ \mathsf{S}\ \mathsf{0}$ is formed in three steps: $\mathsf{0}$,
+then $\mathsf{S}\ \mathsf{0}$, then $\mathsf{S}\ \mathsf{S}\ \mathsf{0}$.
 
 **Syntactic classes.** Each class symbol $s$ thus names a kind of expression,
-called a *syntactic class*, or *class* for short. Saying that $t$ is *of class
-$s$*, or is an *object of class $s$*, means that $t$ is an expression of class
+called a *syntactic class*, or *class* for short. Saying that $t$ is *of class*
+$s$, or is an *object of class* $s$, means that $t$ is an expression of class
 $s$. It does not assume that the expressions of class $s$ have been collected into a completed
 whole. In logic, classes used in this way are often called *sorts*, which is the
 origin of the term "many-sorted" in §1.4.
 
-**Definition 1.5 (parts of an expression).** Let $c\,t_1 \cdots t_k$ be an
+**Definition 1.5 (parts of an expression).** Let $c\ t_1 \cdots t_k$ be an
 expression formed from the constructor $c$ and the expressions
 $t_1, \dots, t_k$. Its *root* is $c$, the leftmost symbol. Its *immediate
 subexpressions* are $t_1, \dots, t_k$.
 
-We usually write $c(t_1, \dots, t_k)$ for the string $c\,t_1 \cdots t_k$. The
+We usually write $c(t_1, \dots, t_k)$ for the string $c\ t_1 \cdots t_k$. The
 parentheses and commas are notation for the reader. They are not symbols of
 the string.
 
@@ -278,7 +278,7 @@ in §1.4 (Theorem 1.11), once the induction principle P3 is available.
 **Why fixed arities matter.** F3 says that a string without any brackets
 determines where each argument ends. This depends on every constructor having
 one fixed arity. Suppose $a$ were a constant and a symbol $f$ could take either
-one or two arguments. Then the string $f\,f\,a\,a$ could be read both as
+one or two arguments. Then the string $f\ f\ a\ a$ could be read both as
 $f(f(a), a)$ and as $f(f(a, a))$.
 
 ### Trees and notation
@@ -292,7 +292,7 @@ mean this picture. Trees are not a second kind of object.
 **Grammars.** We usually write an inductive definition as a BNF grammar. For
 example, the definition of $\mathbb{N}$ is written
 
-$$n ::= \mathsf{0} \mid \mathsf{S}\,n.$$
+$$n ::= \mathsf{0} \mid \mathsf{S}\ n.$$
 
 The letter $n$ on the left is a metavariable for expressions of the class being
 defined. Each alternative on the right is one constructor, and the
@@ -310,13 +310,13 @@ on parentheses say which string is meant.
 **Definition 1.6 (natural numbers).** The class $\mathbb{N}$ of *natural
 numbers* is given by
 
-$$n ::= \mathsf{0} \mid \mathsf{S}\,n,$$
+$$n ::= \mathsf{0} \mid \mathsf{S}\ n,$$
 
 that is, by a constant $\mathsf{0} : \mathbb{N}$ and a constructor
 $\mathsf{S} : \mathbb{N} \to \mathbb{N}$ (*successor*). These are the numerals of
 the example above, now given their official name. We use the usual digits as
-abbreviations: $1 := \mathsf{S}\,\mathsf{0}$, $2 := \mathsf{S}\,(\mathsf{S}\,\mathsf{0})$,
-$3 := \mathsf{S}\,2$, $4 := \mathsf{S}\,3$, and so on.
+abbreviations: $1 := \mathsf{S}\ \mathsf{0}$, $2 := \mathsf{S}\ (\mathsf{S}\ \mathsf{0})$,
+$3 := \mathsf{S}\ 2$, $4 := \mathsf{S}\ 3$, and so on.
 
 Note what Definition 1.6 does and does not say. It does not assert that a
 completed infinite collection of natural numbers exists. It says what a
@@ -333,14 +333,14 @@ There are two constructors. The first, $p : \mathbb{N} \to \mathit{Form}$,
 makes the *atom* $p_n$ from a natural number $n$; this is how a class can have
 infinitely many atoms with only finitely many constructors. The second,
 $\to : \mathit{Form} \times \mathit{Form} \to \mathit{Form}$, makes the
-*implication* $A \to B$ from formulas $A$ and $B$. Here "$n \in \mathbb{N}$"
+*implication* $A \to B$ from formulas $A$ and $B$. Here the note $n \in \mathbb{N}$
 says only that $n$ is an object of class $\mathbb{N}$; it does not refer to
 set membership. Implication associates to the right, so $A \to B \to C$ is
 notation for $A \to (B \to C)$, and outermost parentheses are omitted.
 Metavariables $p$, $q$ range over atoms.
 
-Officially, $p_n$ is the string $p\,n$ and $A \to B$ is the string
-${\to}\,A\,B$. For example, $(p_0 \to p_1) \to p_0$ is the string
+Officially, $p_n$ is the string $p\ n$ and $A \to B$ is the string
+${\to}\ A\ B$. For example, $(p_0 \to p_1) \to p_0$ is the string
 
 $${\to}\ {\to}\ p\ \mathsf{0}\ p\ \mathsf{S}\ \mathsf{0}\ p\ \mathsf{0},$$
 
@@ -375,7 +375,7 @@ all $x$ of class $s$" and "there exists $x$ of class $s$". The atomic
 statements are identities $s \equiv t$ and statements formed with predicates
 that the text defines explicitly. The sorts are strings and the syntactic
 classes of §1.3.
-"Not $\varphi$" abbreviates "$\varphi$ implies absurdity".
+"Not $\varphi$" abbreviates "if $\varphi$, then absurdity".
 
 The rules of inference are the introduction and elimination rules of
 intuitionistic natural deduction for these connectives and quantifiers.
@@ -386,7 +386,7 @@ reasoning. For identity we use reflexivity ($t \equiv t$) and substitutivity
 
 What P1 *omits* matters as much as what it includes.
 
-- The law of excluded middle ("$\varphi$ or not $\varphi$") is **not** a
+- The law of excluded middle ($\varphi$ or not $\varphi$) is **not** a
   principle. Neither is double-negation elimination (from "not not $\varphi$",
   conclude $\varphi$).
 - Proving "not $\varphi$" by assuming $\varphi$ and deriving absurdity is
@@ -394,7 +394,7 @@ What P1 *omits* matters as much as what it includes.
   assuming "not $\varphi$" and deriving absurdity is **not** allowed in
   general: it is double-negation elimination.
 - A proof of "there exists $x$ such that $\varphi(x)$" must exhibit an object
-  $t$ and a proof of $\varphi(t)$. A proof of "$\varphi$ or $\psi$" must say
+  $t$ and a proof of $\varphi(t)$. A proof of a disjunction, $\varphi$ or $\psi$, must say
   which disjunct holds and prove it.
 
 Any step that uses a principle omitted here is marked **(classical)**. This
@@ -440,8 +440,8 @@ step descends to a strictly shorter string. (The proofs of F2 and F3 below use
 P3 but not P2, so this explanation is not circular.)
 
 **Clauses with a case distinction.** If $\psi$ is a decidable predicate, the
-right-hand side of a clause may have the form "$e_1$ if $\psi$ holds, and $e_2$
-otherwise". Since "$\psi$ or not $\psi$" has been proved, and $\psi$ and
+right-hand side of a clause may have the form "if $\psi$ holds, then $e_1$, and
+otherwise $e_2$". Since the disjunction, $\psi$ or not $\psi$, has been proved, and $\psi$ and
 "not $\psi$" cannot both hold, this describes exactly one object. The proof of
 the disjunction is constructive, so it also provides the method for deciding
 which of the two it is. The predicate $\psi$ may mention the values of the
@@ -453,8 +453,8 @@ $\mathit{Bool}$ of *truth values*, given by the two constants
 
 $$b ::= \mathsf{tt} \mid \mathsf{ff}.$$
 
-A function $f$ from $s$ to $\mathit{Bool}$ determines the predicate
-"$f(x) \equiv \mathsf{tt}$" on $s$. This predicate is always decidable: by F1,
+A function $f$ from $s$ to $\mathit{Bool}$ determines a predicate
+on $s$, namely $f(x) \equiv \mathsf{tt}$. This predicate is always decidable: by F1,
 $f(x)$ is $\mathsf{tt}$ or $\mathsf{ff}$, and in the second case
 $f(x) \not\equiv \mathsf{tt}$ by F2. Definition 1.18 uses this method to define
 well-formed derivations.
@@ -493,37 +493,37 @@ We can now prove F2 and F3. The key is that an expression can be split off the
 front of a string in at most one way.
 
 **Lemma 1.10 (unique splitting).** Let $t$ and $u$ be expressions of the same
-class and let $w$ and $v$ be strings. If $t\,w \equiv u\,v$, then $t \equiv u$
+class and let $w$ and $v$ be strings. If $t\ w \equiv u\ v$, then $t \equiv u$
 and $w \equiv v$.
 
 *Proof.* We take the classes in the order in which they are defined, so we may
 assume the lemma for all classes defined earlier. For the class $s$ we use
 structural induction on $t$ (P3), with
 
-$$\varphi(t) := \text{for all } u \text{ of class } s \text{ and all strings } w, v:\ t\,w \equiv u\,v \Rightarrow (t \equiv u \text{ and } w \equiv v).$$
+$$\varphi(t) := \text{for all } u \text{ of class } s \text{ and all strings } w, v:\ t\ w \equiv u\ v \Rightarrow (t \equiv u \text{ and } w \equiv v).$$
 
 For classes defined together, we prove these statements simultaneously. Let
-$t \equiv c\,t_1 \cdots t_k$. The statement of the lemma holds for each $t_i$:
+$t \equiv c\ t_1 \cdots t_k$. The statement of the lemma holds for each $t_i$:
 by the induction hypothesis if the class of $t_i$ is being defined, and by
 the assumption above if it was defined earlier.
 
-Suppose $t\,w \equiv u\,v$. By F1, $u \equiv d\,u_1 \cdots u_l$ for some
+Suppose $t\ w \equiv u\ v$. By F1, $u \equiv d\ u_1 \cdots u_l$ for some
 constructor $d$ with result class $s$. So
 
-$$c\,t_1 \cdots t_k\,w \equiv d\,u_1 \cdots u_l\,v.$$
+$$c\ t_1 \cdots t_k\ w \equiv d\ u_1 \cdots u_l\ v.$$
 
 By S2, $c$ and $d$ are the same symbol, and the remaining strings are
 identical. Since $c$ has only one signature, $k$ and $l$ are the same, and
 $t_i$ and $u_i$ have the same class for each $i$. Hence
 
-$$t_1\,(t_2 \cdots t_k\,w) \equiv u_1\,(u_2 \cdots u_k\,v).$$
+$$t_1\ (t_2 \cdots t_k\ w) \equiv u_1\ (u_2 \cdots u_k\ v).$$
 
 The lemma for $t_1$ gives $t_1 \equiv u_1$ and
-$t_2 \cdots t_k\,w \equiv u_2 \cdots u_k\,v$. The lemma for $t_2$, applied to
+$t_2 \cdots t_k\ w \equiv u_2 \cdots u_k\ v$. The lemma for $t_2$, applied to
 this second identity, gives $t_2 \equiv u_2$ and
-$t_3 \cdots t_k\,w \equiv u_3 \cdots u_k\,v$. After $k$ such steps we have
+$t_3 \cdots t_k\ w \equiv u_3 \cdots u_k\ v$. After $k$ such steps we have
 $t_i \equiv u_i$ for every $i$, and $w \equiv v$. By substitutivity,
-$t \equiv c\,t_1 \cdots t_k \equiv c\,u_1 \cdots u_k \equiv u$. If $k = 0$,
+$t \equiv c\ t_1 \cdots t_k \equiv c\ u_1 \cdots u_k \equiv u$. If $k = 0$,
 there are no steps: S2 already gives $w \equiv v$, and $t \equiv c \equiv u$. ∎
 
 **Theorem 1.11 (free generation).** F2 and F3 hold for every inductive
@@ -531,10 +531,10 @@ definition.
 
 *Proof.*
 
-- *F2.* If $c\,t_1 \cdots t_k \equiv d\,u_1 \cdots u_l$, then $c$ and $d$ are
+- *F2.* If $c\ t_1 \cdots t_k \equiv d\ u_1 \cdots u_l$, then $c$ and $d$ are
   the same symbol by S2. So if $c$ and $d$ are different, the two expressions
   are not identical.
-- *F3.* Let $t := c\,t_1 \cdots t_k$ and $u := c\,u_1 \cdots u_k$, and suppose
+- *F3.* Let $t := c\ t_1 \cdots t_k$ and $u := c\ u_1 \cdots u_k$, and suppose
   $t \equiv u$. By S2, $t_1 \cdots t_k \equiv u_1 \cdots u_k$. By S1 we may
   append $\varepsilon$ to both sides, and then apply Lemma 1.10 to
   $t_1, \dots, t_k$ in turn, as in its proof. This gives $t_i \equiv u_i$ for
@@ -555,7 +555,7 @@ derives it from P3.
 
 *Heyting arithmetic* (HA) is the first-order theory with the constants and
 functions $0$, $S$, $+$ and $\cdot$, the defining equations of $+$ and $\cdot$,
-the axioms $S\,x \neq 0$ and $S\,x = S\,y \Rightarrow x = y$, and the
+the axioms $S\ x \neq 0$ and $S\ x = S\ y \Rightarrow x = y$, and the
 induction schema for every formula, all over intuitionistic logic. It is Peano
 arithmetic without excluded middle.
 
@@ -578,9 +578,9 @@ more than this, its strength note says so.
 **Definition 1.12 (addition).** Addition on $\mathbb{N}$ is defined by
 recursion on the second argument, with the first as a parameter:
 
-$$m + \mathsf{0} := m, \qquad m + \mathsf{S}\,n := \mathsf{S}\,(m + n).$$
+$$m + \mathsf{0} := m, \qquad m + \mathsf{S}\ n := \mathsf{S}\ (m + n).$$
 
-In particular $m + 1 \equiv m + \mathsf{S}\,\mathsf{0} \equiv \mathsf{S}\,(m + \mathsf{0}) \equiv \mathsf{S}\,m$
+In particular $m + 1 \equiv m + \mathsf{S}\ \mathsf{0} \equiv \mathsf{S}\ (m + \mathsf{0}) \equiv \mathsf{S}\ m$
 for every $m$, by the two clauses in turn.
 
 **Definition 1.13 (counting atoms and implications).** The functions
@@ -589,7 +589,7 @@ occurrences of atoms and of $\to$ in a formula:
 
 $$
 \begin{array}{ll}
-\mathrm{atoms}(p_n) := 1, & \mathrm{atoms}(A \to B) := \mathrm{atoms}(A) + \mathrm{atoms}(B),\\
+\mathrm{atoms}(p_n) := 1, & \mathrm{atoms}(A \to B) := \mathrm{atoms}(A) + \mathrm{atoms}(B),\cr
 \mathrm{arrows}(p_n) := \mathsf{0}, & \mathrm{arrows}(A \to B) := \mathrm{arrows}(A) + \mathrm{arrows}(B) + 1.
 \end{array}
 $$
@@ -601,23 +601,23 @@ one clause of P2:
 
 $$
 \begin{array}{rcll}
-\mathrm{atoms}(A) & \equiv & \mathrm{atoms}(p_0 \to p_1) + \mathrm{atoms}(p_0) & \text{clause for } \to\\
- & \equiv & (\mathrm{atoms}(p_0) + \mathrm{atoms}(p_1)) + \mathrm{atoms}(p_0) & \text{clause for } \to\\
- & \equiv & (1 + 1) + 1 & \text{clause for } p_n \text{, three times}\\
- & \equiv & 2 + 1 \;\equiv\; 3 & \text{since } m + 1 \equiv \mathsf{S}\,m \text{ (Definition 1.12)}.
+\mathrm{atoms}(A) & \equiv & \mathrm{atoms}(p_0 \to p_1) + \mathrm{atoms}(p_0) & \text{clause for } \to\cr
+ & \equiv & (\mathrm{atoms}(p_0) + \mathrm{atoms}(p_1)) + \mathrm{atoms}(p_0) & \text{clause for } \to\cr
+ & \equiv & (1 + 1) + 1 & \text{clause for } p_n \text{, three times}\cr
+ & \equiv & 2 + 1 \ \equiv\  3 & \text{since } m + 1 \equiv \mathsf{S}\ m \text{ (Definition 1.12)}.
 \end{array}
 $$
 
 Similarly $\mathrm{arrows}(A) \equiv 2$.
 
 **Definition 1.14 (concatenation and length of contexts).** Concatenation
-$\Gamma \mathbin{+\!\!+} \Delta$ is defined by recursion on $\Delta$, and length
+$\Gamma \mathbin{+\negthinspace\negthinspace+} \Delta$ is defined by recursion on $\Delta$, and length
 by recursion on the context:
 
 $$
 \begin{array}{ll}
-\Gamma \mathbin{+\!\!+} \cdot := \Gamma, & \Gamma \mathbin{+\!\!+} (\Delta, B) := (\Gamma \mathbin{+\!\!+} \Delta), B,\\
-\mathrm{length}(\cdot) := \mathsf{0}, & \mathrm{length}(\Gamma, A) := \mathsf{S}\,\mathrm{length}(\Gamma).
+\Gamma \mathbin{+\negthinspace\negthinspace+} \cdot := \Gamma, & \Gamma \mathbin{+\negthinspace\negthinspace+} (\Delta, B) := (\Gamma \mathbin{+\negthinspace\negthinspace+} \Delta), B,\cr
+\mathrm{length}(\cdot) := \mathsf{0}, & \mathrm{length}(\Gamma, A) := \mathsf{S}\ \mathrm{length}(\Gamma).
 \end{array}
 $$
 
@@ -628,40 +628,43 @@ recursive call is on an immediate subexpression, as P2 requires.
 
 Every proof in this section writes out each case of P3 in full.
 
-**Lemma 1.15.** For all $m, n \in \mathbb{N}$: $\mathsf{S}\,m + n \equiv \mathsf{S}\,(m + n)$.
+**Lemma 1.15.** For all $m, n \in \mathbb{N}$: $\mathsf{S}\ m + n \equiv \mathsf{S}\ (m + n)$.
 
 *Proof.* Fix $m$. We prove the statement by structural induction on $n$
-(P3 on $\mathbb{N}$, with $\varphi(n) := \mathsf{S}\,m + n \equiv \mathsf{S}\,(m + n)$).
+(P3 on $\mathbb{N}$, with $\varphi(n) := \mathsf{S}\ m + n \equiv \mathsf{S}\ (m + n)$).
 
-- *Case $n \equiv \mathsf{0}$.* By the first clause of Definition 1.12 used
-  twice, $\mathsf{S}\,m + \mathsf{0} \equiv \mathsf{S}\,m \equiv \mathsf{S}\,(m + \mathsf{0})$.
-- *Case $n \equiv \mathsf{S}\,n'$*, with the induction hypothesis
-  $\mathsf{S}\,m + n' \equiv \mathsf{S}\,(m + n')$. Then
-  $$\mathsf{S}\,m + \mathsf{S}\,n' \equiv \mathsf{S}\,(\mathsf{S}\,m + n') \equiv \mathsf{S}\,(\mathsf{S}\,(m + n')) \equiv \mathsf{S}\,(m + \mathsf{S}\,n'),$$
+- *Case* $n \equiv \mathsf{0}$. By the first clause of Definition 1.12 used
+  twice, $\mathsf{S}\ m + \mathsf{0} \equiv \mathsf{S}\ m \equiv \mathsf{S}\ (m + \mathsf{0})$.
+- *Case* $n \equiv \mathsf{S}\ n'$, with the induction hypothesis
+  $\mathsf{S}\ m + n' \equiv \mathsf{S}\ (m + n')$. Then
+
+  $$\mathsf{S}\ m + \mathsf{S}\ n' \equiv \mathsf{S}\ (\mathsf{S}\ m + n') \equiv \mathsf{S}\ (\mathsf{S}\ (m + n')) \equiv \mathsf{S}\ (m + \mathsf{S}\ n'),$$
+
   by the second clause of Definition 1.12, then the induction hypothesis
   (substitutivity), then the second clause again, read right to left. ∎
 
 **Theorem 1.16.** For every $A \in \mathit{Form}$: $\mathrm{atoms}(A) \equiv \mathrm{arrows}(A) + 1$.
 
 *Proof.* By structural induction on $A$ (P3 on $\mathit{Form}$). Recall that
-$x + 1 \equiv \mathsf{S}\,x$ for every $x$ (Definition 1.12).
+$x + 1 \equiv \mathsf{S}\ x$ for every $x$ (Definition 1.12).
 
-- *Case $A \equiv p_n$.* $\mathrm{atoms}(p_n) \equiv 1 \equiv \mathsf{S}\,\mathsf{0} \equiv \mathsf{0} + 1 \equiv \mathrm{arrows}(p_n) + 1$.
-- *Case $A \equiv B \to C$*, with induction hypotheses
+- *Case* $A \equiv p_n$. $\mathrm{atoms}(p_n) \equiv 1 \equiv \mathsf{S}\ \mathsf{0} \equiv \mathsf{0} + 1 \equiv \mathrm{arrows}(p_n) + 1$.
+- *Case* $A \equiv B \to C$, with induction hypotheses
   $\mathrm{atoms}(B) \equiv \mathrm{arrows}(B) + 1$ and
   $\mathrm{atoms}(C) \equiv \mathrm{arrows}(C) + 1$. Write $b := \mathrm{arrows}(B)$
   and $c := \mathrm{arrows}(C)$. Then
-  $$
-  \begin{array}{rcll}
-  \mathrm{atoms}(B \to C) & \equiv & \mathrm{atoms}(B) + \mathrm{atoms}(C) & \text{Definition 1.13}\\
-   & \equiv & (b + 1) + (c + 1) & \text{induction hypotheses}\\
-   & \equiv & \mathsf{S}\,b + \mathsf{S}\,c & x + 1 \equiv \mathsf{S}\,x \text{, twice}\\
-   & \equiv & \mathsf{S}\,(\mathsf{S}\,b + c) & \text{Definition 1.12, second clause}\\
-   & \equiv & \mathsf{S}\,(\mathsf{S}\,(b + c)) & \text{Lemma 1.15}\\
-   & \equiv & \mathsf{S}\,((b + c) + 1) & x + 1 \equiv \mathsf{S}\,x\\
-   & \equiv & \mathrm{arrows}(B \to C) + 1 & \text{Definition 1.13, then } x + 1 \equiv \mathsf{S}\,x. \quad ∎
-  \end{array}
-  $$
+
+$$
+\begin{array}{rcll}
+\mathrm{atoms}(B \to C) & \equiv & \mathrm{atoms}(B) + \mathrm{atoms}(C) & \text{Definition 1.13}\cr
+ & \equiv & (b + 1) + (c + 1) & \text{induction hypotheses}\cr
+ & \equiv & \mathsf{S}\ b + \mathsf{S}\ c & x + 1 \equiv \mathsf{S}\ x \text{, twice}\cr
+ & \equiv & \mathsf{S}\ (\mathsf{S}\ b + c) & \text{Definition 1.12, second clause}\cr
+ & \equiv & \mathsf{S}\ (\mathsf{S}\ (b + c)) & \text{Lemma 1.15}\cr
+ & \equiv & \mathsf{S}\ ((b + c) + 1) & x + 1 \equiv \mathsf{S}\ x\cr
+ & \equiv & \mathrm{arrows}(B \to C) + 1 & \text{Definition 1.13, then } x + 1 \equiv \mathsf{S}\ x. \quad ∎
+\end{array}
+$$
 
 **Theorem 1.17 (decidability of identity on $\mathbb{N}$).** For all
 $m, n \in \mathbb{N}$: $m \equiv n$ or $m \not\equiv n$.
@@ -670,17 +673,17 @@ $m, n \in \mathbb{N}$: $m \equiv n$ or $m \not\equiv n$.
 $\varphi(m) := \text{for all } n,\ (m \equiv n \text{ or } m \not\equiv n)$.
 Inside each case we argue by cases on $n$ (F1).
 
-- *Case $m \equiv \mathsf{0}$.*
+- *Case* $m \equiv \mathsf{0}$.
   - If $n \equiv \mathsf{0}$, then $m \equiv n$ by reflexivity.
-  - If $n \equiv \mathsf{S}\,n'$, then $m \not\equiv n$ by F2.
-- *Case $m \equiv \mathsf{S}\,m'$*, with the induction hypothesis: for all $n$,
+  - If $n \equiv \mathsf{S}\ n'$, then $m \not\equiv n$ by F2.
+- *Case* $m \equiv \mathsf{S}\ m'$, with the induction hypothesis: for all $n$,
   $m' \equiv n$ or $m' \not\equiv n$.
   - If $n \equiv \mathsf{0}$, then $m \not\equiv n$ by F2.
-  - If $n \equiv \mathsf{S}\,n'$, apply the induction hypothesis to $n'$.
-    If $m' \equiv n'$, then $\mathsf{S}\,m' \equiv \mathsf{S}\,n'$ by
+  - If $n \equiv \mathsf{S}\ n'$, apply the induction hypothesis to $n'$.
+    If $m' \equiv n'$, then $\mathsf{S}\ m' \equiv \mathsf{S}\ n'$ by
     substitutivity. If $m' \not\equiv n'$, suppose
-    $\mathsf{S}\,m' \equiv \mathsf{S}\,n'$; then $m' \equiv n'$ by F3,
-    which is absurd, so $\mathsf{S}\,m' \not\equiv \mathsf{S}\,n'$. ∎
+    $\mathsf{S}\ m' \equiv \mathsf{S}\ n'$; then $m' \equiv n'$ by F3,
+    which is absurd, so $\mathsf{S}\ m' \not\equiv \mathsf{S}\ n'$. ∎
 
 > **Strength note (Theorem 1.17).** Constructive. The induction statement
 > $\varphi(m)$ contains a universal quantifier, so the proof uses P3 for a
@@ -710,9 +713,9 @@ Exercise 1.1 asks for this argument to be written out for $\mathit{Form}$.
 ## 1.7 Judgments, rules and derivations
 
 Formal systems are presented by *rules* for deriving *judgments*. A
-*judgment* is an assertion of a formal system, such as "$n$ is even",
-"$A$ occurs in $\Gamma$" or, from Chapter 2 on, "$\Gamma \vdash A$". Judgments
-are objects of the metatheory like any others: "$n\ \mathsf{even}$" is notation
+*judgment* is an assertion of a formal system, such as "the number $n$ is even",
+"the formula $A$ occurs in $\Gamma$" or, from Chapter 2 on, $\Gamma \vdash A$. Judgments
+are objects of the metatheory like any others: $n\ \mathsf{even}$ is notation
 for the expression $\mathsf{even}(n)$, whose root is the constructor
 $\mathsf{even} : \mathbb{N} \to \mathit{Judg}$. A *judgment form* is such a constructor, displayed with
 metavariables, for example $n\ \mathsf{even}$.
@@ -722,17 +725,21 @@ metavariables, for example $n\ \mathsf{even}$.
 1. A *rule* consists of a list of judgment forms $J_1, \dots, J_k$ (the
    *premises*), a judgment form $J$ (the *conclusion*), a name, and optionally
    a decidable *side condition* on the metavariables. It is displayed as
-   $$\dfrac{J_1 \quad \cdots \quad J_k}{J}\,(\textsc{name}).$$
+
+   $$\dfrac{J_1 \quad \cdots \quad J_k}{J}\ (\textsf{name}).$$
+
    A rule with $k = 0$ is an *axiom*.
 2. An *instance* of a rule replaces each metavariable by an object of the
    appropriate class such that the side condition holds. It is displayed the
    same way, with the objects in place of the metavariables.
 3. A *rule set* $\mathcal{R}$ is a finite list of rules with distinct names.
-4. The class $\mathit{Der}_{\mathcal{R}}$ of *pre-derivations* over
+4. The class $\mathop{\mathit{Der}}\nolimits_{\mathcal{R}}$ of *pre-derivations* over
    $\mathcal{R}$ is given by an inductive definition with one constructor per
    rule. Let $\rho$ be a rule with $k$ premises whose metavariables, in a fixed
    order, range over the classes $s_1, \dots, s_m$. Its name is a constructor
-   $$\rho : s_1 \times \dots \times s_m \times \underbrace{\mathit{Der}_{\mathcal{R}} \times \dots \times \mathit{Der}_{\mathcal{R}}}_{k} \to \mathit{Der}_{\mathcal{R}}.$$
+
+   $$\rho : s_1 \times \dots \times s_m \times \underbrace{\mathop{\mathit{Der}}\nolimits_{\mathcal{R}} \times \dots \times \mathop{\mathit{Der}}\nolimits_{\mathcal{R}}}\limits_{k} \to \mathop{\mathit{Der}}\nolimits_{\mathcal{R}}.$$
+
    A pre-derivation is thus $\rho(a_1, \dots, a_m, D_1, \dots, D_k)$: a rule
    name, values for the metavariables, and one pre-derivation per premise. We
    abbreviate it to $r(D_1, \dots, D_k)$, where $r$ stands for $\rho$ together
@@ -741,7 +748,7 @@ metavariables, for example $n\ \mathsf{even}$.
 
    The conclusion of a pre-derivation is defined by recursion:
    $\mathrm{concl}(r(D_1, \dots, D_k)) :=$ the conclusion of $r$. A function
-   $\mathrm{wf} : \mathit{Der}_{\mathcal{R}} \to \mathit{Bool}$ is also defined
+   $\mathrm{wf} : \mathop{\mathit{Der}}\nolimits_{\mathcal{R}} \to \mathit{Bool}$ is also defined
    by recursion: $\mathrm{wf}(r(D_1, \dots, D_k)) := \mathsf{tt}$ if
    - the values in $r$ satisfy the side condition of $\rho$, if it has one (so
      that $r$ is an instance of $\rho$), and
@@ -754,9 +761,9 @@ metavariables, for example $n\ \mathsf{even}$.
    conditions is decidable. A pre-derivation $D$ is *well formed* if
    $\mathrm{wf}(D) \equiv \mathsf{tt}$.
 5. A *derivation* over $\mathcal{R}$ is a well-formed pre-derivation. It is
-   *a derivation of $J$* if its conclusion is $J$.
+   *a derivation of* $J$ if its conclusion is $J$.
 6. A judgment $J$ is *derivable* in $\mathcal{R}$, written
-   $\vdash_{\mathcal{R}} J$ or simply "$J$ holds", if there exists a
+   $\vdash_{\mathcal{R}} J$ or, in words, "the judgment $J$ holds", if there exists a
    derivation of $J$ over $\mathcal{R}$.
 
 We display a derivation $r(D_1, \dots, D_k)$ as a tree of nested fractions:
@@ -773,45 +780,45 @@ Three remarks on Definition 1.18.
   $\mathit{Bool}$. So checking whether a proposed derivation is correct is a
   mechanical task: compute $\mathrm{wf}$.
 
-**Definition 1.19 (even numbers).** The rule set $\mathcal{R}_{\mathrm{ev}}$
+**Definition 1.19 (even numbers).** The rule set $\mathcal R_{\mathrm{ev}}$
 for the judgment form $n\ \mathsf{even}$ ($n \in \mathbb{N}$) consists of
 
-$$\dfrac{}{\mathsf{0}\ \mathsf{even}}\,(\textsc{ev-z}) \qquad\qquad \dfrac{n\ \mathsf{even}}{\mathsf{S}\,(\mathsf{S}\,n)\ \mathsf{even}}\,(\textsc{ev-ss})$$
+$$\dfrac{}{\mathsf{0}\ \mathsf{even}}\ (\textsf{ev-z}) \qquad\qquad \dfrac{n\ \mathsf{even}}{\mathsf{S}\ (\mathsf{S}\ n)\ \mathsf{even}}\ (\textsf{ev-ss})$$
 
-**Example 1.20 (a derivation).** Since $4 \equiv \mathsf{S}\,(\mathsf{S}\,2)$
-and $2 \equiv \mathsf{S}\,(\mathsf{S}\,\mathsf{0})$, the following is a
-derivation of $4\ \mathsf{even}$ over $\mathcal{R}_{\mathrm{ev}}$:
+**Example 1.20 (a derivation).** Since $4 \equiv \mathsf{S}\ (\mathsf{S}\ 2)$
+and $2 \equiv \mathsf{S}\ (\mathsf{S}\ \mathsf{0})$, the following is a
+derivation of $4\ \mathsf{even}$ over $\mathcal R_{\mathrm{ev}}$:
 
-$$\dfrac{\dfrac{\dfrac{}{\mathsf{0}\ \mathsf{even}}\,(\textsc{ev-z})}{2\ \mathsf{even}}\,(\textsc{ev-ss})}{4\ \mathsf{even}}\,(\textsc{ev-ss})$$
+$$\dfrac{\dfrac{\dfrac{}{\mathsf{0}\ \mathsf{even}}\ (\textsf{ev-z})}{2\ \mathsf{even}}\ (\textsf{ev-ss})}{4\ \mathsf{even}}\ (\textsf{ev-ss})$$
 
 In the notation of Definition 1.18 it is
-$\textsc{ev-ss}_{n:=2}(\textsc{ev-ss}_{n:=\mathsf{0}}(\textsc{ev-z}()))$, where
+$\mathop{\textsf{ev-ss}}\nolimits_{n:=2}(\mathop{\textsf{ev-ss}}\nolimits_{n:=\mathsf{0}}(\textsf{ev-z}()))$, where
 the subscript records the value given to the metavariable. Officially, it is the
 string
 
-$$\textsc{ev-ss}\ \ \mathsf{S}\ \mathsf{S}\ \mathsf{0}\ \ \textsc{ev-ss}\ \ \mathsf{0}\ \ \textsc{ev-z}.$$
+$$\textsf{ev-ss}\ \ \mathsf{S}\ \mathsf{S}\ \mathsf{0}\ \ \textsf{ev-ss}\ \ \mathsf{0}\ \ \textsf{ev-z}.$$
 
 It is well formed:
 the inner instance has premise $\mathsf{0}\ \mathsf{even}$, which is the
-conclusion of $\textsc{ev-z}()$, and the outer instance has premise
+conclusion of $\textsf{ev-z}()$, and the outer instance has premise
 $2\ \mathsf{even}$, which is the conclusion of the inner one.
 
 **Definition 1.21 (membership in a context).** The rule set
-$\mathcal{R}_{\in}$ for the judgment form $A \in \Gamma$ ($A \in \mathit{Form}$,
+$\mathcal R_{\in}$ for the judgment form $A \in \Gamma$ ($A \in \mathit{Form}$,
 $\Gamma \in \mathit{Ctx}$) consists of
 
-$$\dfrac{}{A \in \Gamma, A}\,(\textsc{here}) \qquad\qquad \dfrac{A \in \Gamma}{A \in \Gamma, B}\,(\textsc{there})$$
+$$\dfrac{}{A \in \Gamma, A}\ (\textsf{here}) \qquad\qquad \dfrac{A \in \Gamma}{A \in \Gamma, B}\ (\textsf{there})$$
 
 The symbol $\in$ here is a judgment form, not set membership. It is the same
-symbol used informally in "$n \in \mathbb{N}$" to state the class of an
+symbol used informally in statements such as $n \in \mathbb{N}$, to state the class of an
 object, and the two uses never collide: in a judgment, the right-hand side
 is always a context. A derivation of $A \in \Gamma$ consists of one use of
-$\textsc{here}$ at the top, followed by some number $i$ of uses of
-$\textsc{there}$ below it. It
+$\textsf{here}$ at the top, followed by some number $i$ of uses of
+$\textsf{there}$ below it. It
 locates an occurrence of $A$ in $\Gamma$ at position $i$, counting from the
 right and starting at $\mathsf{0}$. Appendix B returns to this observation.
 
-**Inductive definitions of relations.** A relation such as "$n$ is even" is
+**Inductive definitions of relations.** A relation such as "the number $n$ is even" is
 *inductively defined* by a rule set when it holds of exactly the derivable
 judgments. A conventional text would instead define it as "the least set
 closed under the rules", that is, the intersection of all sets closed under
@@ -856,7 +863,7 @@ $\mathrm{concl}(D) \equiv J$. It is well formed, so $\psi(D)$ gives
 $\varphi(\mathrm{concl}(D))$, that is, $\varphi(J)$. ∎
 
 When $\mathcal{R}$ has rules for only one judgment form, as
-$\mathcal{R}_{\mathrm{ev}}$ does, we specify $\varphi$ only on judgments of
+$\mathcal R_{\mathrm{ev}}$ does, we specify $\varphi$ only on judgments of
 that form. In practice a proof by rule induction has one case per rule of
 $\mathcal{R}$, and in each case the induction hypotheses are $\varphi$ of the
 premises. We also call this *induction on the derivation*.
@@ -886,32 +893,32 @@ only if there exists $k \in \mathbb{N}$ with $n \equiv k + k$.
 
 *Proof.* First, an identity used in both directions: for every $k$,
 
-$$\mathsf{S}\,k + \mathsf{S}\,k \equiv \mathsf{S}\,(\mathsf{S}\,k + k) \equiv \mathsf{S}\,(\mathsf{S}\,(k + k)) \qquad (*)$$
+$$\mathsf{S}\ k + \mathsf{S}\ k \equiv \mathsf{S}\ (\mathsf{S}\ k + k) \equiv \mathsf{S}\ (\mathsf{S}\ (k + k)) \qquad (\ast)$$
 
 by the second clause of Definition 1.12 and then Lemma 1.15.
 
-($\Rightarrow$) By rule induction (Theorem 1.22) over $\mathcal{R}_{\mathrm{ev}}$,
+($\Rightarrow$) By rule induction (Theorem 1.22) over $\mathcal R_{\mathrm{ev}}$,
 with $\varphi(n\ \mathsf{even}) := \text{there exists } k \text{ with } n \equiv k + k$.
 
-- *Case* $\textsc{ev-z}$. The conclusion is $\mathsf{0}\ \mathsf{even}$. Take
+- *Case* $\textsf{ev-z}$. The conclusion is $\mathsf{0}\ \mathsf{even}$. Take
   $k := \mathsf{0}$: $\mathsf{0} + \mathsf{0} \equiv \mathsf{0}$ by
   Definition 1.12.
-- *Case* $\textsc{ev-ss}$, with premise $n\ \mathsf{even}$ and conclusion
-  $\mathsf{S}\,(\mathsf{S}\,n)\ \mathsf{even}$. The induction hypothesis gives
-  $k$ with $n \equiv k + k$. Take $\mathsf{S}\,k$: by substitutivity and $(*)$,
-  $\mathsf{S}\,(\mathsf{S}\,n) \equiv \mathsf{S}\,(\mathsf{S}\,(k + k)) \equiv \mathsf{S}\,k + \mathsf{S}\,k$.
+- *Case* $\textsf{ev-ss}$, with premise $n\ \mathsf{even}$ and conclusion
+  $\mathsf{S}\ (\mathsf{S}\ n)\ \mathsf{even}$. The induction hypothesis gives
+  $k$ with $n \equiv k + k$. Take $\mathsf{S}\ k$: by substitutivity and $(\ast)$,
+  $\mathsf{S}\ (\mathsf{S}\ n) \equiv \mathsf{S}\ (\mathsf{S}\ (k + k)) \equiv \mathsf{S}\ k + \mathsf{S}\ k$.
 
-($\Leftarrow$) We prove "$k + k\ \mathsf{even}$ holds" for all $k$, by
+($\Leftarrow$) We prove that $k + k\ \mathsf{even}$ holds for all $k$, by
 structural induction on $k$. Then, given $n \equiv k + k$, the judgment
 $n\ \mathsf{even}$ holds by substitutivity.
 
-- *Case $k \equiv \mathsf{0}$.* $\mathsf{0} + \mathsf{0} \equiv \mathsf{0}$, and
-  $\mathsf{0}\ \mathsf{even}$ holds by $\textsc{ev-z}$.
-- *Case $k \equiv \mathsf{S}\,k'$*, with the induction hypothesis that
+- *Case* $k \equiv \mathsf{0}$. $\mathsf{0} + \mathsf{0} \equiv \mathsf{0}$, and
+  $\mathsf{0}\ \mathsf{even}$ holds by $\textsf{ev-z}$.
+- *Case* $k \equiv \mathsf{S}\ k'$, with the induction hypothesis that
   $k' + k'\ \mathsf{even}$ holds, witnessed by a derivation $D$. Then
-  $\textsc{ev-ss}_{n := k' + k'}(D)$ is a derivation of
-  $\mathsf{S}\,(\mathsf{S}\,(k' + k'))\ \mathsf{even}$, and this judgment is
-  $\mathsf{S}\,k' + \mathsf{S}\,k'\ \mathsf{even}$ by $(*)$. ∎
+  $\mathop{\textsf{ev-ss}}\nolimits_{n := k' + k'}(D)$ is a derivation of
+  $\mathsf{S}\ (\mathsf{S}\ (k' + k'))\ \mathsf{even}$, and this judgment is
+  $\mathsf{S}\ k' + \mathsf{S}\ k'\ \mathsf{even}$ by $(\ast)$. ∎
 
 > **Strength note (Theorem 1.24).** Constructive. Both directions are
 > algorithms: ($\Rightarrow$) computes $k$ from a derivation (Example 1.25),
@@ -922,10 +929,10 @@ $n\ \mathsf{even}$ holds by substitutivity.
 derivations of $n\ \mathsf{even}$ to the witness $k$, by recursion on the
 derivation:
 
-$$\mathrm{half}(\textsc{ev-z}()) := \mathsf{0}, \qquad \mathrm{half}(\textsc{ev-ss}_{n}(D)) := \mathsf{S}\,\mathrm{half}(D).$$
+$$\mathrm{half}(\textsf{ev-z}()) := \mathsf{0}, \qquad \mathrm{half}(\mathop{\textsf{ev-ss}}\nolimits_{n}(D)) := \mathsf{S}\ \mathrm{half}(D).$$
 
 Applied to the derivation of Example 1.20, it yields
-$\mathrm{half}(\textsc{ev-ss}_{2}(\textsc{ev-ss}_{\mathsf{0}}(\textsc{ev-z}()))) \equiv \mathsf{S}\,(\mathsf{S}\,\mathsf{0}) \equiv 2$,
+$\mathrm{half}(\mathop{\textsf{ev-ss}}\nolimits_{2}(\mathop{\textsf{ev-ss}}\nolimits_{\mathsf{0}}(\textsf{ev-z}()))) \equiv \mathsf{S}\ (\mathsf{S}\ \mathsf{0}) \equiv 2$,
 and indeed $4 \equiv 2 + 2$.
 
 This is a first glimpse of the subject of this text. Under P1, a proof of an
@@ -934,21 +941,21 @@ induction is a program defined by recursion. Chapter 5 makes the analogous
 statement precise for object-level proofs and terms, and proves it.
 
 **Example 1.26 (a non-derivable judgment).** The judgment $1\ \mathsf{even}$
-is not derivable in $\mathcal{R}_{\mathrm{ev}}$.
+is not derivable in $\mathcal R_{\mathrm{ev}}$.
 
 *Proof.* Suppose it is derivable. By inversion (Lemma 1.23), some instance of a
-rule of $\mathcal{R}_{\mathrm{ev}}$ has conclusion
-$1\ \mathsf{even} \equiv \mathsf{S}\,\mathsf{0}\ \mathsf{even}$.
+rule of $\mathcal R_{\mathrm{ev}}$ has conclusion
+$1\ \mathsf{even} \equiv \mathsf{S}\ \mathsf{0}\ \mathsf{even}$.
 
-- If the instance is of $\textsc{ev-z}$, then
-  $\mathsf{0}\ \mathsf{even} \equiv \mathsf{S}\,\mathsf{0}\ \mathsf{even}$,
-  so $\mathsf{0} \equiv \mathsf{S}\,\mathsf{0}$ by F3 for $\mathsf{even}$,
+- If the instance is of $\textsf{ev-z}$, then
+  $\mathsf{0}\ \mathsf{even} \equiv \mathsf{S}\ \mathsf{0}\ \mathsf{even}$,
+  so $\mathsf{0} \equiv \mathsf{S}\ \mathsf{0}$ by F3 for $\mathsf{even}$,
   contradicting F2 for $\mathbb{N}$.
-- If it is of $\textsc{ev-ss}$, with some numeral $n$ as the value of its
+- If it is of $\textsf{ev-ss}$, with some numeral $n$ as the value of its
   metavariable, then
-  $\mathsf{S}\,(\mathsf{S}\,n)\ \mathsf{even} \equiv \mathsf{S}\,\mathsf{0}\ \mathsf{even}$,
-  so $\mathsf{S}\,(\mathsf{S}\,n) \equiv \mathsf{S}\,\mathsf{0}$ by F3 for
-  $\mathsf{even}$, and $\mathsf{S}\,n \equiv \mathsf{0}$ by F3 for
+  $\mathsf{S}\ (\mathsf{S}\ n)\ \mathsf{even} \equiv \mathsf{S}\ \mathsf{0}\ \mathsf{even}$,
+  so $\mathsf{S}\ (\mathsf{S}\ n) \equiv \mathsf{S}\ \mathsf{0}$ by F3 for
+  $\mathsf{even}$, and $\mathsf{S}\ n \equiv \mathsf{0}$ by F3 for
   $\mathsf{S}$, contradicting F2 for $\mathbb{N}$.
 
 Both cases are absurd, so $1\ \mathsf{even}$ is not derivable. ∎
@@ -957,18 +964,18 @@ This proof derives absurdity from an assumption, so it establishes a negation,
 which is constructive (P1).
 
 **Theorem 1.27.** For all $A \in \mathit{Form}$ and $\Gamma, \Delta \in \mathit{Ctx}$:
-if $A \in \Gamma$ holds, then $A \in \Gamma \mathbin{+\!\!+} \Delta$ holds.
+if $A \in \Gamma$ holds, then $A \in \Gamma \mathbin{+\negthinspace\negthinspace+} \Delta$ holds.
 
 *Proof.* Fix $A$ and $\Gamma$, and assume $A \in \Gamma$ holds. We prove that
-$A \in \Gamma \mathbin{+\!\!+} \Delta$ holds for all $\Delta$, by structural
+$A \in \Gamma \mathbin{+\negthinspace\negthinspace+} \Delta$ holds for all $\Delta$, by structural
 induction on $\Delta$.
 
-- *Case $\Delta \equiv \cdot$.* $\Gamma \mathbin{+\!\!+} \cdot \equiv \Gamma$ by
+- *Case* $\Delta \equiv \cdot$. $\Gamma \mathbin{+\negthinspace\negthinspace+} \cdot \equiv \Gamma$ by
   Definition 1.14, and $A \in \Gamma$ holds by assumption.
-- *Case $\Delta \equiv \Delta', B$*, with the induction hypothesis that
-  $A \in \Gamma \mathbin{+\!\!+} \Delta'$ holds. Rule $\textsc{there}$ gives
-  $A \in (\Gamma \mathbin{+\!\!+} \Delta'), B$, and
-  $(\Gamma \mathbin{+\!\!+} \Delta'), B \equiv \Gamma \mathbin{+\!\!+} (\Delta', B)$
+- *Case* $\Delta \equiv \Delta', B$, with the induction hypothesis that
+  $A \in \Gamma \mathbin{+\negthinspace\negthinspace+} \Delta'$ holds. Rule $\textsf{there}$ gives
+  $A \in (\Gamma \mathbin{+\negthinspace\negthinspace+} \Delta'), B$, and
+  $(\Gamma \mathbin{+\negthinspace\negthinspace+} \Delta'), B \equiv \Gamma \mathbin{+\negthinspace\negthinspace+} (\Delta', B)$
   by Definition 1.14. ∎
 
 The proof is by induction on $\Delta$, not on the derivation of $A \in \Gamma$,
@@ -988,12 +995,12 @@ rule set and $\rho$ a rule, not necessarily in $\mathcal{R}$.
 1. $\rho$ is *admissible* in $\mathcal{R}$ if, for every instance of $\rho$
    with premises $J_1, \dots, J_k$ and conclusion $J$: if each $J_i$ is
    derivable in $\mathcal{R}$, then $J$ is derivable in $\mathcal{R}$.
-2. For judgments $J_1, \dots, J_k$, let $\mathcal{R} + \{J_1, \dots, J_k\}$
+2. For judgments $J_1, \dots, J_k$, let $\mathcal{R} + \lbrace J_1, \dots, J_k\rbrace$
    be the rule set $\mathcal{R}$ extended with one axiom (with no premises
    and no metavariables) for each $J_i$, under a new name $h_i$. Then $\rho$ is *derivable* in
    $\mathcal{R}$ if, for every instance of $\rho$ with premises
    $J_1, \dots, J_k$ and conclusion $J$, the judgment $J$ is derivable in
-   $\mathcal{R} + \{J_1, \dots, J_k\}$. In other words, $J$ has a derivation
+   $\mathcal{R} + \lbrace J_1, \dots, J_k\rbrace$. In other words, $J$ has a derivation
    whose leaves may be the premises themselves, used as hypotheses.
 
 For rule sets $\mathcal{R}$ and $\mathcal{R}'$, write
@@ -1005,7 +1012,7 @@ of $\mathcal{R}'$.
 1. *(Monotonicity.)* If $\mathcal{R} \subseteq \mathcal{R}'$, then every
    derivation over $\mathcal{R}$ is a derivation over $\mathcal{R}'$, with the
    same conclusion.
-2. *(Grafting.)* If $J$ is derivable in $\mathcal{R} + \{J_1, \dots, J_k\}$
+2. *(Grafting.)* If $J$ is derivable in $\mathcal{R} + \lbrace J_1, \dots, J_k\rbrace$
    and each $J_i$ is derivable in $\mathcal{R}$, then $J$ is derivable in
    $\mathcal{R}$.
 3. If $\rho$ is derivable in $\mathcal{R}$ and $\mathcal{R} \subseteq \mathcal{R}'$,
@@ -1031,13 +1038,13 @@ of $\mathcal{R}'$.
    $\mathrm{graft}(h_i()) := E_i$, and
    $\mathrm{graft}(r(D_1, \dots, D_l)) := r(\mathrm{graft}(D_1), \dots, \mathrm{graft}(D_l))$
    for every other instance $r$. We prove by structural induction on $D$:
-   if $D$ is a derivation over $\mathcal{R} + \{J_1, \dots, J_k\}$, then
+   if $D$ is a derivation over $\mathcal{R} + \lbrace J_1, \dots, J_k\rbrace$, then
    $\mathrm{graft}(D)$ is a derivation over $\mathcal{R}$ with the same
    conclusion.
-   - *Case $D \equiv h_i()$.* $\mathrm{graft}(D) \equiv E_i$ is a derivation
+   - *Case* $D \equiv h_i()$. $\mathrm{graft}(D) \equiv E_i$ is a derivation
      over $\mathcal{R}$ of $J_i \equiv \mathrm{concl}(D)$.
-   - *Case $D \equiv r(D_1, \dots, D_l)$ with $r$ an instance of a rule of
-     $\mathcal{R}$.* By the induction hypotheses, each $\mathrm{graft}(D_j)$ is
+   - *Case* $D \equiv r(D_1, \dots, D_l)$ with $r$ an instance of a rule of
+     $\mathcal{R}$. By the induction hypotheses, each $\mathrm{graft}(D_j)$ is
      a derivation over $\mathcal{R}$ with conclusion
      $\mathrm{concl}(D_j)$, which is the $j$-th premise of $r$ because $D$ is
      well formed. So $r(\mathrm{graft}(D_1), \dots, \mathrm{graft}(D_l))$ is a
@@ -1045,13 +1052,13 @@ of $\mathcal{R}'$.
      $\mathrm{concl}(D)$.
 
    Applying this to a derivation of $J$ over
-   $\mathcal{R} + \{J_1, \dots, J_k\}$ gives a derivation of $J$ over
+   $\mathcal{R} + \lbrace J_1, \dots, J_k\rbrace$ gives a derivation of $J$ over
    $\mathcal{R}$.
 3. Take an instance of $\rho$ with premises $J_1, \dots, J_k$ and
    conclusion $J$. By hypothesis $J$ is derivable in
-   $\mathcal{R} + \{J_1, \dots, J_k\}$. Since
-   $\mathcal{R} + \{J_1, \dots, J_k\} \subseteq \mathcal{R}' + \{J_1, \dots, J_k\}$,
-   part 1 makes $J$ derivable in $\mathcal{R}' + \{J_1, \dots, J_k\}$, so
+   $\mathcal{R} + \lbrace J_1, \dots, J_k\rbrace$. Since
+   $\mathcal{R} + \lbrace J_1, \dots, J_k\rbrace \subseteq \mathcal{R}' + \lbrace J_1, \dots, J_k\rbrace$,
+   part 1 makes $J$ derivable in $\mathcal{R}' + \lbrace J_1, \dots, J_k\rbrace$, so
    $\rho$ is derivable in $\mathcal{R}'$. If moreover each $J_i$ is derivable in
    $\mathcal{R}'$, part 2 makes $J$ derivable in $\mathcal{R}'$, so $\rho$ is
    admissible in $\mathcal{R}'$. The last sentence is the case
@@ -1060,43 +1067,47 @@ of $\mathcal{R}'$.
 So a derivable rule survives every extension of the rule set. An admissible
 rule need not, as the next theorem shows.
 
-**Theorem 1.30.** In $\mathcal{R}_{\mathrm{ev}}$, consider the rules
+**Theorem 1.30.** In $\mathcal R_{\mathrm{ev}}$, consider the rules
 
-$$\dfrac{n\ \mathsf{even}}{\mathsf{S}\,(\mathsf{S}\,(\mathsf{S}\,(\mathsf{S}\,n)))\ \mathsf{even}}\,(\textsc{ev-4}) \qquad\qquad \dfrac{\mathsf{S}\,(\mathsf{S}\,n)\ \mathsf{even}}{n\ \mathsf{even}}\,(\textsc{ev-inv})$$
+$$\dfrac{n\ \mathsf{even}}{\mathsf{S}\ (\mathsf{S}\ (\mathsf{S}\ (\mathsf{S}\ n)))\ \mathsf{even}}\ (\textsf{ev-4}) \qquad\qquad \dfrac{\mathsf{S}\ (\mathsf{S}\ n)\ \mathsf{even}}{n\ \mathsf{even}}\ (\textsf{ev-inv})$$
 
-1. $\textsc{ev-4}$ is derivable in $\mathcal{R}_{\mathrm{ev}}$.
-2. $\textsc{ev-inv}$ is admissible in $\mathcal{R}_{\mathrm{ev}}$.
-3. $\textsc{ev-inv}$ is not derivable in $\mathcal{R}_{\mathrm{ev}}$.
+1. $\textsf{ev-4}$ is derivable in $\mathcal R_{\mathrm{ev}}$.
+2. $\textsf{ev-inv}$ is admissible in $\mathcal R_{\mathrm{ev}}$.
+3. $\textsf{ev-inv}$ is not derivable in $\mathcal R_{\mathrm{ev}}$.
 
 *Proof.*
 
 1. Fix $n$ and let $h$ be the added axiom for $n\ \mathsf{even}$. Then
-   $$\dfrac{\dfrac{\dfrac{}{n\ \mathsf{even}}\,(h)}{\mathsf{S}\,(\mathsf{S}\,n)\ \mathsf{even}}\,(\textsc{ev-ss})}{\mathsf{S}\,(\mathsf{S}\,(\mathsf{S}\,(\mathsf{S}\,n)))\ \mathsf{even}}\,(\textsc{ev-ss})$$
-   is a derivation over $\mathcal{R}_{\mathrm{ev}} + \{n\ \mathsf{even}\}$.
-2. Fix $n$ and suppose $\mathsf{S}\,(\mathsf{S}\,n)\ \mathsf{even}$ is derivable.
-   By inversion, some instance of a rule of $\mathcal{R}_{\mathrm{ev}}$ with
-   derivable premises has conclusion $\mathsf{S}\,(\mathsf{S}\,n)\ \mathsf{even}$.
-   - It cannot be $\textsc{ev-z}$: by F3 for $\mathsf{even}$, that would need
-     $\mathsf{0} \equiv \mathsf{S}\,(\mathsf{S}\,n)$, contradicting F2.
-   - If it is $\textsc{ev-ss}$ with metavariable value $m$, then
-     $\mathsf{S}\,(\mathsf{S}\,m) \equiv \mathsf{S}\,(\mathsf{S}\,n)$ by F3
+
+   $$\dfrac{\dfrac{\dfrac{}{n\ \mathsf{even}}\ (h)}{\mathsf{S}\ (\mathsf{S}\ n)\ \mathsf{even}}\ (\textsf{ev-ss})}{\mathsf{S}\ (\mathsf{S}\ (\mathsf{S}\ (\mathsf{S}\ n)))\ \mathsf{even}}\ (\textsf{ev-ss})$$
+
+   is a derivation over $\mathcal R_{\mathrm{ev}} + \lbrace n\ \mathsf{even}\rbrace$.
+2. Fix $n$ and suppose $\mathsf{S}\ (\mathsf{S}\ n)\ \mathsf{even}$ is derivable.
+   By inversion, some instance of a rule of $\mathcal R_{\mathrm{ev}}$ with
+   derivable premises has conclusion $\mathsf{S}\ (\mathsf{S}\ n)\ \mathsf{even}$.
+   - It cannot be $\textsf{ev-z}$: by F3 for $\mathsf{even}$, that would need
+     $\mathsf{0} \equiv \mathsf{S}\ (\mathsf{S}\ n)$, contradicting F2.
+   - If it is $\textsf{ev-ss}$ with metavariable value $m$, then
+     $\mathsf{S}\ (\mathsf{S}\ m) \equiv \mathsf{S}\ (\mathsf{S}\ n)$ by F3
      for $\mathsf{even}$, so $m \equiv n$ by F3 for $\mathsf{S}$,
      twice. Its premise $m\ \mathsf{even}$ is derivable, so $n\ \mathsf{even}$
      is derivable by substitutivity.
-3. Let $\mathcal{R}'$ be $\mathcal{R}_{\mathrm{ev}}$ extended with the axiom
-   $$\dfrac{}{3\ \mathsf{even}}\,(\textsc{ev-3}).$$
-   Suppose $\textsc{ev-inv}$ were derivable in $\mathcal{R}_{\mathrm{ev}}$. By
+3. Let $\mathcal{R}'$ be $\mathcal R_{\mathrm{ev}}$ extended with the axiom
+
+   $$\dfrac{}{3\ \mathsf{even}}\ (\textsf{ev-3}).$$
+
+   Suppose $\textsf{ev-inv}$ were derivable in $\mathcal R_{\mathrm{ev}}$. By
    Lemma 1.29(3), it would be admissible in $\mathcal{R}'$. Its instance with
    $n := 1$ has premise $3\ \mathsf{even}$, which is derivable in $\mathcal{R}'$
-   by $\textsc{ev-3}$, so $1\ \mathsf{even}$ would be derivable in
+   by $\textsf{ev-3}$, so $1\ \mathsf{even}$ would be derivable in
    $\mathcal{R}'$. By inversion in $\mathcal{R}'$, some instance of a rule of
    $\mathcal{R}'$ would have conclusion $1\ \mathsf{even}$. The cases
-   $\textsc{ev-z}$ and $\textsc{ev-ss}$ are excluded exactly as in
-   Example 1.26. For $\textsc{ev-3}$, F3 for $\mathsf{even}$ would give
+   $\textsf{ev-z}$ and $\textsf{ev-ss}$ are excluded exactly as in
+   Example 1.26. For $\textsf{ev-3}$, F3 for $\mathsf{even}$ would give
    $3 \equiv 1$, and then
-   $\mathsf{S}\,(\mathsf{S}\,\mathsf{0}) \equiv \mathsf{0}$ by F3 for
+   $\mathsf{S}\ (\mathsf{S}\ \mathsf{0}) \equiv \mathsf{0}$ by F3 for
    $\mathsf{S}$, contradicting F2. This is absurd, so
-   $\textsc{ev-inv}$ is not derivable in $\mathcal{R}_{\mathrm{ev}}$. ∎
+   $\textsf{ev-inv}$ is not derivable in $\mathcal R_{\mathrm{ev}}$. ∎
 
 > **Strength note (Theorem 1.30).** Constructive. Part 3 proves a negation by
 > deriving absurdity, which P1 permits.
@@ -1137,7 +1148,7 @@ $m + n \equiv n + m$ for all $m, n \in \mathbb{N}$. State which induction
 hypotheses each proof uses.
 
 **Exercise 1.3.** Prove that $(k + m) + n \equiv k + (m + n)$, and then that
-$\mathrm{length}(\Gamma \mathbin{+\!\!+} \Delta) \equiv \mathrm{length}(\Gamma) + \mathrm{length}(\Delta)$.
+$\mathrm{length}(\Gamma \mathbin{+\negthinspace\negthinspace+} \Delta) \equiv \mathrm{length}(\Gamma) + \mathrm{length}(\Delta)$.
 
 **Exercise 1.4.** Define $\mathrm{size} : \mathit{Form} \to \mathbb{N}$, the
 number of nodes of a formula, by structural recursion. Prove that
@@ -1146,12 +1157,12 @@ $\mathrm{size}(A) \equiv \mathrm{atoms}(A) + \mathrm{arrows}(A)$.
 **Exercise 1.5.** The judgment form $m \le n$ ($m, n \in \mathbb{N}$) has the
 rules
 
-$$\dfrac{}{n \le n}\,(\textsc{le-refl}) \qquad\qquad \dfrac{m \le n}{m \le \mathsf{S}\,n}\,(\textsc{le-s})$$
+$$\dfrac{}{n \le n}\ (\textsf{le-refl}) \qquad\qquad \dfrac{m \le n}{m \le \mathsf{S}\ n}\ (\textsf{le-s})$$
 
 1. Prove that $\mathsf{0} \le n$ holds for every $n$.
 2. Prove that the rule with premises $k \le m$ and $m \le n$ and conclusion
    $k \le n$ is admissible.
-3. Prove that $\mathsf{S}\,\mathsf{0} \le \mathsf{0}$ is not derivable.
+3. Prove that $\mathsf{S}\ \mathsf{0} \le \mathsf{0}$ is not derivable.
 
 **Exercise 1.6.** List every derivation of $p_0 \in p_0, p_0$, and prove that
 there are no others.
@@ -1159,7 +1170,7 @@ there are no others.
 **Exercise 1.7.** Consider the rule with premise $A \in \Gamma, B$ and
 conclusion $A \in \Gamma$.
 
-1. Prove that it is not admissible in $\mathcal{R}_{\in}$.
+1. Prove that it is not admissible in $\mathcal R_{\in}$.
 2. Prove that it becomes admissible when given the side condition
    $A \not\equiv B$. Explain why the side condition is decidable.
 
