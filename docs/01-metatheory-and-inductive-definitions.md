@@ -439,6 +439,32 @@ recursing on immediate subexpressions. That process terminates because each
 step descends to a strictly shorter string. (The proofs of F2 and F3 below use
 P3 but not P2, so this explanation is not circular.)
 
+**Clauses with a case distinction.** If $\psi$ is a decidable predicate, the
+right-hand side of a clause may have the form "$e_1$ if $\psi$ holds, and $e_2$
+otherwise". Since "$\psi$ or not $\psi$" has been proved, and $\psi$ and
+"not $\psi$" cannot both hold, this describes exactly one object. The proof of
+the disjunction is constructive, so it also provides the method for deciding
+which of the two it is. The predicate $\psi$ may mention the values of the
+recursive calls that P2 allows.
+
+**Predicates defined by recursion.** P2 introduces functions, not predicates.
+To define a predicate by recursion, we define a function into the class
+$\mathit{Bool}$ of *truth values*, given by the two constants
+
+$$b ::= \mathsf{tt} \mid \mathsf{ff}.$$
+
+A function $f$ from $s$ to $\mathit{Bool}$ determines the predicate
+"$f(x) \equiv \mathsf{tt}$" on $s$. This predicate is always decidable: by F1,
+$f(x)$ is $\mathsf{tt}$ or $\mathsf{ff}$, and in the second case
+$f(x) \not\equiv \mathsf{tt}$ by F2. Definition 1.18 uses this method to define
+well-formed derivations.
+
+So P2 does not allow a predicate to be defined by recursion through clauses that
+are arbitrary statements, for example with a quantifier ranging over an infinite
+class in front of a recursive call. That restriction is deliberate. Unrestricted
+recursion of that kind would go beyond the strength of the metatheory stated at
+the end of this section. Chapter 6 meets a proof that needs it.
+
 ### P3. Proof by structural induction
 
 Let $s$ be a class given by an inductive definition, and let $\varphi(x)$ be
@@ -660,8 +686,26 @@ Inside each case we argue by cases on $n$ (F1).
 > $\varphi(m)$ contains a universal quantifier, so the proof uses P3 for a
 > statement that is not quantifier-free. The proof is also an algorithm: it
 > compares two numerals by stripping $\mathsf{S}$ from both until one of them
-> is $\mathsf{0}$. Exercise 1.1 asks for the same result for $\mathit{Form}$.
-> Identity on every class in this text is decidable by the same method.
+> is $\mathsf{0}$.
+
+**Identity on every class.** The same method shows that identity is decidable on
+every class given by an inductive definition. Take the classes in the order in
+which they are defined, and assume the result for all earlier classes. For the
+class $s$, use structural induction on $t$, with
+$\varphi(t) := \text{for all } u \text{ of class } s,\ (t \equiv u \text{ or } t \not\equiv u)$;
+for classes defined together, prove these statements simultaneously. Let
+$t \equiv c(t_1, \dots, t_k)$, and by F1 let $u \equiv d(u_1, \dots, u_l)$.
+Symbols can be told apart (Definition 1.1), so $c$ and $d$ are either different
+or the same.
+
+- If $c$ and $d$ are different, then $t \not\equiv u$ by F2.
+- If they are the same, then $k$ and $l$ are the same. For each $i$,
+  $t_i \equiv u_i$ or $t_i \not\equiv u_i$, by the induction hypothesis or by the
+  result for earlier classes. If $t_i \equiv u_i$ for every $i$, then
+  $t \equiv u$ by substitutivity. If $t_i \not\equiv u_i$ for some $i$, then
+  $t \not\equiv u$, because $t \equiv u$ would give $t_i \equiv u_i$ by F3. ∎
+
+Exercise 1.1 asks for this argument to be written out for $\mathit{Form}$.
 
 ## 1.7 Judgments, rules and derivations
 
@@ -696,11 +740,19 @@ metavariables, for example $n\ \mathsf{even}$.
    *conclusion* of $r$ are those of $\rho$ with these values substituted.
 
    The conclusion of a pre-derivation is defined by recursion:
-   $\mathrm{concl}(r(D_1, \dots, D_k)) :=$ the conclusion of $r$. The predicate
-   *well formed* is also defined by recursion: $r(D_1, \dots, D_k)$ is well
-   formed when the values in $r$ satisfy the side condition of $\rho$ (so that
-   $r$ is an instance of $\rho$), each $D_i$ is well formed, and
-   $\mathrm{concl}(D_i) \equiv J_i$ for each $i$.
+   $\mathrm{concl}(r(D_1, \dots, D_k)) :=$ the conclusion of $r$. A function
+   $\mathrm{wf} : \mathit{Der}_{\mathcal{R}} \to \mathit{Bool}$ is also defined
+   by recursion: $\mathrm{wf}(r(D_1, \dots, D_k)) := \mathsf{tt}$ if
+   - the values in $r$ satisfy the side condition of $\rho$, if it has one (so
+     that $r$ is an instance of $\rho$), and
+   - $\mathrm{wf}(D_i) \equiv \mathsf{tt}$ and $\mathrm{concl}(D_i) \equiv J_i$
+     for each $i$,
+
+   and $\mathrm{wf}(r(D_1, \dots, D_k)) := \mathsf{ff}$ otherwise. This is a case
+   distinction as P2 allows: side conditions are decidable by item 1, identity is
+   decidable on every class (§1.6), and a conjunction of finitely many decidable
+   conditions is decidable. A pre-derivation $D$ is *well formed* if
+   $\mathrm{wf}(D) \equiv \mathsf{tt}$.
 5. A *derivation* over $\mathcal{R}$ is a well-formed pre-derivation. It is
    *a derivation of $J$* if its conclusion is $J$.
 6. A judgment $J$ is *derivable* in $\mathcal{R}$, written
@@ -717,9 +769,9 @@ Three remarks on Definition 1.18.
   particular, structural induction on pre-derivations is an instance of P3.
 - By P1, a proof that $J$ is derivable must exhibit a derivation. Derivability
   is never established by a non-constructive existence argument.
-- Being well formed is decidable, because identity of judgments and every side
-  condition are decidable. So checking whether a proposed derivation is
-  correct is a mechanical task. Nothing later depends on this remark.
+- Being well formed is decidable, because $\mathrm{wf}$ takes values in
+  $\mathit{Bool}$. So checking whether a proposed derivation is correct is a
+  mechanical task: compute $\mathrm{wf}$.
 
 **Definition 1.19 (even numbers).** The rule set $\mathcal{R}_{\mathrm{ev}}$
 for the judgment form $n\ \mathsf{even}$ ($n \in \mathbb{N}$) consists of
