@@ -32,9 +32,9 @@ Instead the metatheory is made explicit and first-class:
    expressions of an inductive definition (terms, types, contexts,
    derivations) are strings in prefix form, `c t₁ … tₖ`, where each constructor
    symbol `c` has a fixed signature and constants have arity 0. A signature is
-   itself a string, over a separate alphabet of class symbols. Distinctness
-   and injectivity of constructors are proved by a unique-splitting lemma, not
-   assumed. "Tree" names a way of picturing an expression. No sets in the ZFC
+   itself a string, built from symbols of a second kind, the class symbols.
+   Distinctness and injectivity of constructors are proved by a unique-splitting
+   lemma, not assumed. "Tree" names a way of picturing an expression. No sets in the ZFC
    sense. *(Amended 2026-12-11 in the chapter 1 review; originally, finite
    trees were primitive.)*
 3. **Reasoning principles, listed exhaustively.** Intuitionistic first-order
@@ -237,7 +237,7 @@ chapter 14, except for its ordinals and surveys, and on chapter 6.
     in `$x.$`. GitHub makes each formula a separate box, and a browser may
     otherwise start a new line between the box and the punctuation.
   - GitHub stops rendering formulas once a page's total cost passes 2,000, where
-    a formula costs one plus its number of `{`. Chapter 1 costs about 1,890. Keep
+    a formula costs one plus its number of `{`. Chapter 1 costs about 1,630. Keep
     each file below 1,900, by preferring `\mathcal R` to `\mathcal{R}` or by
     splitting the chapter.
 - `tools/check.mjs` checks a chapter against these rules and prints its cost.
