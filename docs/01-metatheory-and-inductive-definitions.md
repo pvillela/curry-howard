@@ -51,9 +51,9 @@ apart, metalanguage reasoning uses words ("and", "or", "not", "for all",
 primitive (§1.4, P1). The object-level $\to$ never means "implies" in the
 metalanguage, and the object-level $\neg$ never means "not".
 
-**Identity.** For objects $s$ and $t$ of the same kind, $s \equiv t$ means
-that $s$ and $t$ are *the same object*: the same string of symbols (§1.3). We write
-$s \not\equiv t$ for "not $s \equiv t$". The symbol $:=$ marks a definition: its
+**Identity.** For objects $t$ and $u,$ $t \equiv u$ means that $t$ and $u$ are
+*the same object*: the same string of symbols (§1.3). We write $t \not\equiv u$
+for "not $t \equiv u$". The symbol $:=$ marks a definition: its
 left side is a new name, or a new defining clause, and its right side is what
 it stands for.
 
@@ -72,8 +72,24 @@ precisely delimited in four respects:
   expressions given by inductive definitions (§1.3). Inductive definitions
   themselves are not objects, so a theorem about all of them is a schema, in the
   sense explained in §1.4.
-- (b) **Its reasoning principles** are exactly P1–P3 of §1.4, together with
-  rule induction, which §1.8 derives from them.
+- (b) **Its reasoning principles** are exactly the following. The terms used here are
+  defined in the sections indicated. The list is a summary to come back to.
+  - S1–S5 of §1.3, which concern strings, and S6, which says that every string has a
+    length. S6 is stated later in §1.3, after Definition 1.7, because it needs the
+    natural numbers;
+  - three principles that come with each inductive definition. An inductive
+    definition introduces new symbols: *class symbols*, which name kinds of
+    expressions, such as $\mathbb N,$ and *constructor symbols*, from which the
+    expressions are built, such as $\mathsf 0$ and $\mathsf S.$ The principles are:
+    - *new symbols*: the symbols it introduces differ from each other and from those
+      of all earlier inductive definitions (Definition 1.3);
+    - *formation*: how the expressions of each class are formed (Definition 1.4);
+    - *exhaustion*: every expression is formed in that way (F1 in §1.3);
+  - logic (P1), the definition of functions by recursion (P2), and induction on the
+    natural numbers (P3), all in §1.4.
+
+  All other induction principles are derived from these: string induction and
+  structural induction in §1.4, and rule induction in §1.8.
 - (c) **Its notions** are the primitive ones of (a) and (b) together with
   notions explicitly defined in this text.
 - (d) **Departures from (b)** are flagged where they occur, with the marker
@@ -112,20 +128,25 @@ is a string in which every symbol belongs to that alphabet.
 
 Symbols and strings are the primitive notions of the metatheory: Definition 1.1
 explains them but does not reduce them to anything simpler. What we assume about
-them is exactly this:
+symbols and strings in general is exactly S1–S5 below, and S6, which follows later.
 
 - **(S1)** Concatenation is associative, and
   $\varepsilon\ w \equiv w \equiv w\ \varepsilon.$
 - **(S2)** If $a$ and $b$ are symbols and $a\ v \equiv b\ w,$ then $a$ and $b$
   are the same symbol and $v \equiv w.$
-- **(S3)** Every string is either $\varepsilon$ or of the form $a\ v,$ where $a$
-  is a symbol and $v$ is a string. No string is both.
+- **(S3)** If $a$ is a symbol, then $a\ v \not\equiv \varepsilon.$
 - **(S4)** Any two symbols $a$ and $b$ are either the same or different:
   $a \equiv b$ or $a \not\equiv b.$
+- **(S5)** Every string is either $\varepsilon$ or of the form $a\ v,$ where $a$ is
+  a symbol and $v$ is a string.
+
+The last assumption, S6, says that every string has a length. It needs the natural
+numbers, so it is stated after Definition 1.7, under "Strings are finite".
 
 By S1, a concatenation of several strings can be written without brackets. By
-S2 and S3, a nonempty string splits in exactly one way into its first symbol and
-the rest.
+S3, only one of the two cases of S5 applies to a given string, and by S2, $a$ and
+$v$ are determined. So a nonempty string splits in exactly one way into its first
+symbol and the rest.
 
 ### An example: numerals
 
@@ -141,16 +162,16 @@ $\mathsf{S}\ \mathsf{S}\ \mathsf{0}$ are numerals, but $\mathsf{S}$ and
 $\mathsf{0}\ \mathsf{S}$ are not. Three pieces of information fix these rules:
 
 1. a symbol naming the kind of string being described; let it be
-   $\mathbb{N},$ for "numeral";
+   $\mathbb N,$ for "numeral";
 2. the symbols that can start such a string ($\mathsf{0}$ and $\mathsf{S}$);
 3. for each of those symbols, what kind of string results (a numeral, in both
    cases) and what must follow the symbol (nothing after $\mathsf{0},$ one
    numeral after $\mathsf{S}$).
 
 Item 3 can itself be written as a string over the alphabet consisting of the one
-symbol $\mathbb{N}.$ Write the kind of the result first, and then the kinds of
-whatever must follow. For $\mathsf{0}$ this gives the string $\mathbb{N},$ and
-for $\mathsf{S}$ it gives the string $\mathbb{N}\ \mathbb{N}.$ Such strings are
+symbol $\mathbb N.$ Write the kind of the result first, and then the kinds of
+whatever must follow. For $\mathsf{0}$ this gives the string $\mathbb N,$ and
+for $\mathsf{S}$ it gives the string $\mathbb N\ \mathbb N.$ Such strings are
 called signatures.
 
 ### Signatures
@@ -172,8 +193,8 @@ belong to this display only. They are not symbols of the signature, and they do
 not presuppose products, functions or sets.
 
 Definition 1.2 needs no rules for generating signatures: every nonempty string of
-class symbols is one. By S2 and S3, a signature determines its result class and its
-argument classes.
+class symbols is one. Because a nonempty string has exactly one first symbol, a
+signature determines its result class and its argument classes.
 
 ### Inductive definitions
 
@@ -191,18 +212,23 @@ symbols of one definition must also be different from each other. So every
 constructor belongs to exactly one inductive definition and has exactly one
 signature.
 
+The ***new symbols*** principle states this as an assumption about strings. For each
+class symbol and constructor symbol $c$ that an inductive definition introduces, we
+assume that $c$ is a symbol, and that $c \not\equiv d$ for every other class symbol or
+constructor symbol $d$ introduced so far.
+
 We write $c : s_1 \times \dots \times s_k \to s$ to say that the constructor $c$
 is given the signature displayed on the right. The ***arity*** of $c$ is the arity of
 its signature. A ***constant*** is a constructor of arity $0.$
 
 *Example.* The inductive definition of numerals has the class alphabet
-$\mathbb{N}$ and the constructor alphabet $\mathsf{0}, \mathsf{S},$ with these
+$\mathbb N$ and the constructor alphabet $\mathsf{0}, \mathsf{S},$ with these
 signatures:
 
 | Constructor | Signature, as a string | Displayed as |
 |---|---|---|
-| $\mathsf{0}$ | $\mathbb{N}$ | $\mathsf{0} : \mathbb{N}$ |
-| $\mathsf{S}$ | $\mathbb{N}\ \mathbb{N}$ | $\mathsf{S} : \mathbb{N} \to \mathbb{N}$ |
+| $\mathsf{0}$ | $\mathbb N$ | $\mathsf{0} : \mathbb N$ |
+| $\mathsf{S}$ | $\mathbb N\ \mathbb N$ | $\mathsf{S} : \mathbb N \to \mathbb N$ |
 
 The first says that $\mathsf{0}$ results in a numeral and is followed by nothing,
 so $\mathsf{0}$ is a constant. The second says that $\mathsf{S}$ results in a
@@ -211,7 +237,7 @@ numeral and must be followed by one numeral.
 **Why alphabets are finite.** By Definition 1.1, an inductive definition has
 only finitely many constructors. This keeps definitions and proofs finite:
 structural recursion (P2) needs one clause per constructor, and structural
-induction (P3) one case per constructor. It also avoids a circularity. An
+induction (§1.4) one case per constructor. It also avoids a circularity. An
 infinite alphabet would have to be specified by some indexing, normally by the
 natural numbers, but here the natural numbers are themselves strings over an
 alphabet.
@@ -243,6 +269,9 @@ When $s_i$ is a class from an earlier inductive definition, its expressions are
 those of that earlier definition. So an expression may contain constructors of
 earlier definitions as well as those of the present one.
 
+Like Definition 1.1, this is an explanation. What we assume about the expressions of
+a class is exactly the formation rule and F1 below.
+
 Forming an expression starts with constants, or with constructors whose
 arguments all come from earlier classes, because these need no previously formed
 expressions of the classes being defined. For example,
@@ -256,12 +285,10 @@ named by $s.$ An expression $t$ of class $s$ is also called an
 
 The word "form" does not assume that the expressions of class $s$ have been
 collected into a completed whole. To say that $t$ belongs to the class $s$ means
-only that $t$ is an expression of class $s,$ in the sense of Definition 1.4. In
-logic, classes used in this way are often called ***sorts***, which is the
-origin of the term "many-sorted" in §1.4.
+only that $t$ is an expression of class $s,$ in the sense of Definition 1.4.
 
-**Every expression has exactly one class.** By the formation rule, the class of
-an expression is the result class of its first symbol. By S2 a string has only
+**Every expression has exactly one class.** By F1 below, the class of an
+expression is the result class of its first symbol. By S2 a string has only
 one first symbol, and that symbol has only one
 signature, so the class can be read off the expression itself.
 
@@ -315,9 +342,11 @@ generation***.
   $t_i$ and $u_i$ are expressions of the $i$-th argument class of $c,$ then
   $t_i \equiv u_i$ for each $i.$
 
-These are not further assumptions. F1 restates the formation rule: the last
-application of the rule gives $c$ and $t_1, \dots, t_k.$ F2 and F3 are proved
-in §1.4 (Theorem 1.12), once the induction principle P3 is available.
+F1 is assumed with each inductive definition. It says that every expression is formed
+by a last application of the formation rule, which gives $c$ and $t_1, \dots, t_k.$
+That the process of taking an expression apart comes to an end is not part of F1. It
+follows from the finiteness of strings, and §1.4 uses it to derive structural
+induction. F2 and F3 are not further assumptions. They are proved in §1.4 (Theorem 1.12).
 
 **Why fixed arities matter.** F3 says that a string without any brackets
 determines where each argument ends. This depends on every constructor having
@@ -365,8 +394,8 @@ are needed:
 - The string must end exactly where the last subexpression of its root ends, with
   no symbols missing or left over.
 
-The method is an aid to the reader, and nothing in the formal development depends
-on it. Why the counter stops in the right place is explained after Theorem 1.12.
+Nothing in the rest of the text depends on this method. §1.6 proves that the
+counter stops in the right place, as an example of recursion on strings.
 
 ### Trees and notation
 
@@ -377,30 +406,30 @@ When we call an expression, and in particular a derivation (§1.7), a ***tree***
 mean this picture. Trees are not a second kind of object.
 
 **Grammars.** We usually write an inductive definition as a BNF grammar. For
-example, the definition of $\mathbb{N}$ is written
+example, the definition of $\mathbb N$ is written
 
 $$n ::= \mathsf{0} \mid \mathsf{S}\ n.$$
 
 The letter $n$ on the left is a metavariable for expressions of the class being
 defined. Each alternative on the right is one constructor, and the
 metavariables in it show its argument classes. So this grammar has the two
-constructors $\mathsf{0} : \mathbb{N}$ and
-$\mathsf{S} : \mathbb{N} \to \mathbb{N}.$
+constructors $\mathsf{0} : \mathbb N$ and
+$\mathsf{S} : \mathbb N \to \mathbb N.$
 
 **Readable notation.** Grammars and later formulas use infix symbols, subscripts
 and parentheses, because long strings in prefix form are hard to read. All of
 this is notation for the official strings of Definition 1.4, and the conventions
 on parentheses say which string is meant.
 
-### The running examples
+### The natural numbers
 
-**Definition 1.7 (natural numbers).** The class $\mathbb{N}$ of ***natural
+**Definition 1.7 (natural numbers).** The class $\mathbb N$ of ***natural
 numbers*** is given by
 
 $$n ::= \mathsf{0} \mid \mathsf{S}\ n,$$
 
-that is, by a constant $\mathsf{0} : \mathbb{N}$ and a constructor
-$\mathsf{S} : \mathbb{N} \to \mathbb{N}$ (***successor***). These are the numerals of
+that is, by a constant $\mathsf{0} : \mathbb N$ and a constructor
+$\mathsf{S} : \mathbb N \to \mathbb N$ (***successor***). These are the numerals of
 the example above, now given their official name. We use the usual digits as
 abbreviations: $1 := \mathsf{S}\ \mathsf{0},$ $2 := \mathsf{S}\ (\mathsf{S}\ \mathsf{0}),$
 $3 := \mathsf{S}\ 2,$ $4 := \mathsf{S}\ 3,$ and so on.
@@ -411,17 +440,30 @@ natural number is (an expression built from $\mathsf{0}$ and $\mathsf{S}$), and 
 licenses statements of the form "for every natural number $n,$ …" to be
 proved by the principles of §1.4.
 
+### Strings are finite
+
+Definition 1.1 calls a string a *finite* sequence of symbols,
+but S1–S5 do not express this. They would also hold if there were infinite strings,
+such as a string $v$ with $\mathsf{S}\ v \equiv v.$ With the natural numbers we can
+state the missing assumption:
+
+- **(S6)** Every string $v$ has a ***length*** $|v|$ of class $\mathbb N,$ such that
+  $|\varepsilon| \equiv \mathsf{0},$ and $|a\ v| \equiv \mathsf{S}\ |v|$ for every
+  symbol $a.$
+
+### Further running examples
+
 **Definition 1.8 (implicational formulas).** The class $\mathit{Form}$ of
 ***implicational formulas*** is given by
 
-$$A ::= p_n \mid A \to A \qquad (n \in \mathbb{N}).$$
+$$A ::= p_n \mid A \to A \qquad (n \in \mathbb N).$$
 
-There are two constructors. The first, $p : \mathbb{N} \to \mathit{Form},$
+There are two constructors. The first, $p : \mathbb N \to \mathit{Form},$
 makes the ***atom*** $p_n$ from a natural number $n;$ this is how a class can have
 infinitely many atoms with only finitely many constructors. The second,
 $\to : \mathit{Form} \times \mathit{Form} \to \mathit{Form},$ makes the
-***implication*** $A \to B$ from formulas $A$ and $B.$ Here the note $n \in \mathbb{N}$
-says only that $n$ is an object of class $\mathbb{N};$ it does not refer to
+***implication*** $A \to B$ from formulas $A$ and $B.$ Here the note $n \in \mathbb N$
+says only that $n$ is an object of class $\mathbb N;$ it does not refer to
 set membership. Implication associates to the right, so $A \to B \to C$ is
 notation for $A \to (B \to C),$ and outermost parentheses are omitted.
 
@@ -452,25 +494,63 @@ leading $\cdot$ when the context is nonempty, writing $A, B.$
 
 ## 1.4 The reasoning principles
 
-The metalanguage uses exactly the following principles. Each later proof is
-an application of them.
+Besides S1–S6 and the three principles that come with each inductive definition
+(§1.2(b)), the metalanguage assumes exactly three things: logic (P1), definition of
+functions by recursion (P2), and induction on the natural numbers (P3). Everything
+else is derived from these assumptions.
 
-### P1. Intuitionistic many-sorted first-order logic with identity
+### P1. Intuitionistic first-order logic with identity
 
-The ***statements*** of the metalanguage are built from atomic statements using
-"and", "or", "implies" ($\Rightarrow$), "absurdity" and the quantifiers "for
-all $x$ of class $s$" and "there exists $x$ of class $s$". The atomic
-statements are identities $s \equiv t$ and statements formed with predicates
-that the text defines explicitly. The sorts are symbols, strings and the
-syntactic classes of §1.3.
+**Objects and variables.** There is one kind of object: strings. Every variable
+stands for a string. These are the metavariables of §1.2. We call them simply
+*variables* when no confusion with the variables of an object language is
+possible.
+
+**Statements.** The ***atomic statements*** are of two kinds:
+
+- identities $t \equiv u;$ and
+- membership statements, which say that $t$ is a symbol, or that $t$ is of class
+  $s,$ for one of the classes $s$ of §1.3. The latter is explained by
+  Definition 1.4.
+
+Here $t$ and $u$ are notation for strings, built from variables, $\varepsilon,$
+symbols, concatenation, length and the functions introduced by P2 below. A
+***statement*** is built from atomic statements and "absurdity" using "and", "or",
+"implies" ($\Rightarrow$), "for all strings $x$" and "there exists a string $x$".
 "Not $\varphi$" abbreviates "if $\varphi,$ then absurdity".
 
-The rules of inference are the introduction and elimination rules of
-intuitionistic natural deduction for these connectives and quantifiers.
+**Quantifiers over a class.** Most statements in this text are about the objects
+of one class. They use two abbreviations:
+
+- "for all $x$ of class $s,$ $\varphi(x)$" means "for all strings $x,$ if $x$ is
+  of class $s,$ then $\varphi(x)$";
+- "there exists $x$ of class $s$ such that $\varphi(x)$" means "there exists a
+  string $x$ such that $x$ is of class $s$ and $\varphi(x)$".
+
+When the context makes the class clear, we leave it out.
+
+**Predicates.** A ***predicate*** $\varphi(x_1, \dots, x_n)$ is a statement about
+variables $x_1, \dots, x_n.$ A predicate may be given a name, but the name is only
+an abbreviation. For example, we could say that a natural number $n$ *is a
+successor* if there exists $m$ of class $\mathbb N$ such that
+$n \equiv \mathsf{S}\ m.$ Then "4 is a successor" is merely a shorter way of
+writing "there exists $m$ of class $\mathbb N$ such that
+$4 \equiv \mathsf{S}\ m$". A name may be used only after it has been defined, so it
+cannot occur in its own definition. Hence every statement in this text can be
+written out in full, by replacing names by their definitions, until its only
+atomic statements are of the two kinds above.
+
+**What cannot be said.** There are no variables for classes, functions,
+predicates, alphabets or inductive definitions, so no statement quantifies over
+them. "Schematic definitions and theorems" below explains what we mean when a
+theorem is nevertheless said to hold for all of them.
+
+**Inference.** The rules of inference are the introduction and elimination rules
+of intuitionistic natural deduction for these connectives and quantifiers.
 Chapter 2 states the propositional rules formally for an object language.
 In the metalanguage we use them informally, as ordinary mathematical
 reasoning. For identity we use reflexivity ($t \equiv t$) and substitutivity
-(if $s \equiv t$ and $\varphi(s),$ then $\varphi(t)$).
+(if $t \equiv u$ and $\varphi(t),$ then $\varphi(u)$).
 
 What P1 *omits* matters as much as what it includes.
 
@@ -494,48 +574,87 @@ chapter contains none.
 is ***decidable*** if we have proved "for all $x$ of class $s$: $\varphi(x)$ or
 not $\varphi(x)$". A predicate on several arguments is decidable if the
 corresponding statement with all its arguments universally quantified has been
-proved.
+proved. The same definition applies to a predicate on symbols or on strings. For
+example, S4 says that identity of symbols is decidable.
 
 For a decidable predicate, case analysis on whether $\varphi(x)$ holds is
 legitimate under P1: it is elimination of a disjunction that has been proved,
 not an appeal to excluded middle. Theorem 1.18 proves that identity on
-$\mathbb{N}$ is decidable.
+$\mathbb N$ is decidable.
 
-### P2. Definition by structural recursion
+### P2. Definition of functions
 
-Let $s$ be a class given by an inductive definition. A function $f$ from $s$
-to a class $r$ may be defined by giving, for each constructor
-$c : s_1 \times \dots \times s_k \to s,$ exactly one ***clause***
+**Recursion is not induction.** Induction proves a statement that can already be
+written down. Recursion gives the meaning of a new function symbol. For example, the
+clauses $m + \mathsf{0} := m$ and $m + \mathsf{S}\ n := \mathsf{S}\ (m + n)$ are not
+statements to be proved: they say what $+$ means. Functions are not objects, so no
+statement says "there is a function such that …", and induction cannot prove that
+one exists. So the definition of functions needs a principle of its own.
 
-$$f(c(x_1,\dots,x_k)) := e,$$
+A function is introduced by *clauses*, in one of two ways. For each argument, and
+for the values, a class is stated. In this subsection the symbols and the strings
+count as classes too.
 
-in which $e$ is metalanguage notation for an object of class $r.$ The right-hand
-side $e$ may use the variables $x_1,\dots,x_k,$ functions defined earlier, and $f$
-itself, but $f$ only applied to those $x_i$ whose class is $s.$ Extra
-parameters are allowed: $f(y, c(x_1,\dots,x_k)) := e,$ with recursive calls
-$f(y', x_i)$ for any $y'.$ When several classes are defined together, several
-functions may be defined together in the same way, each recursive call being
-on an immediate subexpression.
+**Explicit definition.** There is one ***clause*** $f(x_1, \dots, x_n) := e,$ in which
+$e$ is notation for a string. It may use the variables $x_1, \dots, x_n$ and
+functions defined earlier.
 
-P2 asserts that such a definition introduces a function $f$ that is defined on
-every object of class $s,$ and that each clause holds as an identity: for all
-$x_1,\dots,x_k,$ $f(c(x_1,\dots,x_k)) \equiv e.$
+**Structural recursion.** Let $s$ be a class given by an inductive definition. A
+function $f$ from $s$ to a class $r,$ possibly with a list $y$ of further
+arguments, called ***parameters***, is defined by giving, for each constructor
+$c : s_1 \times \dots \times s_k \to s,$ exactly one clause
+
+$$f(y, c(x_1,\dots,x_k)) := e.$$
+
+The right-hand side $e$ may use the variables $y, x_1, \dots, x_k,$ functions
+defined earlier, and *recursive calls* $f(t, x_i),$ where $x_i$ is an immediate
+subexpression of class $s.$ The parameters $t$ of a recursive call need not be
+$y,$ and they may themselves contain recursive calls. For example,
+$f(y, \mathsf{S}\ x) := f(f(y, x), x)$ is allowed. When several classes are
+defined together, several functions may be defined together in the same way.
+
+**Recursion on strings.** A function may also be defined by recursion on an
+arbitrary string, with one clause for $f(y, \varepsilon)$ and one for
+$f(y, a\ v),$ where $a$ is a symbol. Recursive calls are then on $v.$
+
+**Condition on the classes.** It must have been proved that the right-hand side
+$e$ is of the class stated for the values, and that the parameters of each
+recursive call are of the classes stated for them. The proof may assume that the
+variables are of their classes. About the value of a recursive call it may assume
+only that it is of the class stated for the values.
+
+P2 asserts that such a definition introduces a function $f$ for which each clause
+holds as an identity, with $\equiv$ in place of $:=,$ for all variables of the
+stated classes. By the condition above and structural induction (or string
+induction, for recursion on strings), the values of $f$ are then of the stated
+class. For other arguments $f$ still denotes some string, but nothing is assumed
+about it.
 
 In the metatheory a function is a *rule of computation* given by such clauses,
 not a set of ordered pairs. Exactly one clause applies to a given object, by
-F1 and F2, and the values of its variables are determined, by F3. So
+F1 and F2, and the values of its variables are determined, by F3. (For recursion on
+strings, this follows from S5, S3 and S2.) So
 computing $f$ on an object is the mechanical process of matching a clause and
 recursing on immediate subexpressions. That process terminates because each
-step descends to a strictly shorter string. (The proofs of F2 and F3 below use
-P3 but not P2, so this explanation is not circular.)
+recursive call is on a strictly shorter string, whatever its parameters are. (The
+proofs of F2 and F3 below do not use P2, so this explanation is not circular.)
 
 **Clauses with a case distinction.** If $\psi$ is a decidable predicate, the
 right-hand side of a clause may have the form "if $\psi$ holds, then $e_1,$ and
-otherwise $e_2$". Since the disjunction, $\psi$ or not $\psi,$ has been proved, and $\psi$ and
-"not $\psi$" cannot both hold, this describes exactly one object. The proof of
-the disjunction is constructive, so it also provides the method for deciding
-which of the two it is. The predicate $\psi$ may mention the values of the
-recursive calls that P2 allows.
+otherwise $e_2$". P2 then asserts two things: if $\psi,$ then the left-hand side is
+identical to $e_1;$ and if not $\psi,$ then it is identical to $e_2.$ Since the
+disjunction, $\psi$ or not $\psi,$ has been proved, and $\psi$ and "not $\psi$"
+cannot both hold, this describes exactly one object. The proof of the disjunction
+is constructive, so it also provides the method for deciding which of the two it
+is. Everything that must be proved about $e_1,$ including the parameters of its
+recursive calls, may be proved under the assumption $\psi,$ and for $e_2$ under the
+assumption "not $\psi$". Both may again be case distinctions.
+
+The predicate $\psi$ may contain recursive calls, under two conditions. The
+disjunction must have been proved for arbitrary objects of the stated class in
+place of their values. And a recursive call in $\psi$ must not contain a variable
+that is bound by a quantifier in $\psi.$ So a clause uses the values of only
+finitely many recursive calls.
 
 **Predicates defined by recursion.** P2 introduces functions, not predicates.
 To define a predicate by recursion, we define a function into the class
@@ -551,14 +670,49 @@ well-formed derivations.
 
 So P2 does not allow a predicate to be defined by recursion through clauses that
 are arbitrary statements, for example with a quantifier ranging over an infinite
-class in front of a recursive call. That restriction is deliberate. Unrestricted
+class in front of a recursive call. The second condition on $\psi$ above closes the
+same route for case distinctions. These restrictions are deliberate. Unrestricted
 recursion of that kind would go beyond the strength of the metatheory stated at
-the end of this section. Chapter 6 meets a proof that needs it.
+the end of this section. Chapter 7 meets a proof that needs it.
 
-### P3. Proof by structural induction
+### P3. Induction on the natural numbers
 
-Let $s$ be a class given by an inductive definition, and let $\varphi(x)$ be
-any statement of the metalanguage with a free variable $x$ of class $s.$ If,
+Let $\varphi(n)$ be any statement of the
+metalanguage about $n$ of class $\mathbb N.$ If $\varphi(\mathsf{0})$ holds, and
+$\varphi(n)$ implies $\varphi(\mathsf{S}\ n)$ for all $n,$ then $\varphi(n)$ holds
+for all $n.$
+
+This is the only induction principle that we assume. It is a ***schema***: one
+principle for each statement $\varphi.$ It is not a single principle that quantifies
+over all properties. The metalanguage cannot quantify over properties or sets at
+all. Chapter 7 shows that this limitation matters.
+
+### Derived: string induction and structural induction
+
+Two further induction principles follow from P3. The proofs use two facts about
+numbers. First, $\mathsf{S}\ n \not\equiv \mathsf{0}$: otherwise
+$\mathsf{S}\ n \equiv \mathsf{0}\ \varepsilon,$ and S2 would give
+$\mathsf{S} \equiv \mathsf{0},$ but these are different symbols. Second, if
+$\mathsf{S}\ m \equiv \mathsf{S}\ n,$ then $m \equiv n,$ by S2.
+
+**String induction.** Let $\varphi(v)$ be a statement about strings. If
+$\varphi(\varepsilon)$ holds, and $\varphi(v)$ implies $\varphi(a\ v)$ for all symbols
+$a$ and all strings $v,$ then $\varphi(v)$ holds for all strings $v.$
+
+*Proof.* We show by P3 that, for all $n,$ $\varphi(v)$ holds for all strings $v$ with
+$|v| \equiv n.$ This is enough, because every string has a length (S6). By S5, $v$ is
+$\varepsilon$ or of the form $a\ u.$
+
+- *Case* $\mathsf{0}.$ If $v \equiv a\ u,$ then $\mathsf{S}\ |u| \equiv \mathsf{0},$
+  which is absurd. So $v \equiv \varepsilon,$ and $\varphi(\varepsilon)$ holds by
+  assumption.
+- *Case* $\mathsf{S}\ n.$ If $v \equiv \varepsilon,$ then
+  $\mathsf{0} \equiv \mathsf{S}\ n,$ which is absurd. So $v \equiv a\ u$ with
+  $\mathsf{S}\ |u| \equiv \mathsf{S}\ n,$ and hence $|u| \equiv n.$ The induction
+  hypothesis gives $\varphi(u),$ so $\varphi(a\ u)$ holds by assumption. ∎
+
+**Structural induction.** Let $s$ be a class given by an inductive definition, and
+let $\varphi(x)$ be any statement of the metalanguage about $x$ of class $s.$ If,
 for every constructor $c : s_1 \times \dots \times s_k \to s,$ we prove
 
 $$\text{for all } x_1, \dots, x_k:\ \ \bigl(\varphi(x_i)\text{ for every } i \text{ with } s_i = s\bigr) \Rightarrow \varphi(c(x_1,\dots,x_k)),$$
@@ -566,22 +720,34 @@ $$\text{for all } x_1, \dots, x_k:\ \ \bigl(\varphi(x_i)\text{ for every } i \te
 then we may conclude "for all $x$ of class $s,$ $\varphi(x)$". The assumptions
 $\varphi(x_i)$ are the ***induction hypotheses***. The case for a constant
 ($k = 0$) has no induction hypotheses and is a ***base case***. For classes
-defined together, P3 is applied to one statement per class, simultaneously.
+defined together, there is one statement per class, and all of them are proved
+simultaneously. For $\mathbb N,$ structural induction is just P3.
 
-P3 is a ***schema***: one principle for each statement $\varphi.$ It is not a
-single principle that quantifies over all properties. The metalanguage cannot
-quantify over properties or sets at all. Chapter 6 shows that this limitation
-matters.
+*Proof.* Call $x$ a *segment* of a string $v$ if $v \equiv u\ x\ w$ for some strings $u$
+and $w.$ We show by string induction on $v$ that $\varphi(x)$ holds for every $x$ of
+class $s$ that is a segment of $v.$ This is enough, because every $x$ is a segment of
+itself, with $u$ and $w$ empty.
 
-Exhaustion (F1) is the special case of P3 in which no induction hypothesis is
-used. *Proof by cases* on the constructor of an object is therefore an
-instance of P3.
+- *Case* $\varepsilon.$ No $x$ of class $s$ is a segment of $\varepsilon.$ By F1, $x$
+  begins with a constructor symbol. So $u\ x\ w$ begins with a symbol whether or not
+  $u$ is empty, and it is not $\varepsilon$ by S3.
+- *Case* $a\ v.$ Let $a\ v \equiv u\ x\ w.$ If $u$ is not empty, it has the form
+  $b\ u'$ by S5, and S2 gives $v \equiv u'\ x\ w.$ So $x$ is a segment of $v,$ and
+  $\varphi(x)$ holds by the hypothesis of the string induction. If $u$ is empty, let
+  $x \equiv c\ x_1 \cdots x_k$ by F1. Then S2 gives
+  $v \equiv x_1 \cdots x_k\ w.$ So each $x_i$ is a segment of $v,$ and $\varphi(x_i)$
+  holds for every $i$ with $s_i = s,$ again by the hypothesis of the string
+  induction. By what was proved for the constructor $c,$ $\varphi(x)$ holds.
+
+For classes defined together, the same proof treats their statements together. ∎
+
+*Proof by cases* on the constructor of an object needs no induction: it uses only F1.
 
 ### Schematic definitions and theorems
 
-Strings and expressions are the only objects of the metatheory. Inductive
-definitions, classes, functions and statements are not objects, so the
-metalanguage has no statement that begins "for every inductive definition".
+Strings are the only objects of the metatheory. Inductive definitions, classes,
+functions and statements are not objects, so the metalanguage has no statement
+that begins "for every inductive definition".
 
 When this text says that a definition or a theorem holds for every inductive
 definition, for every class or, from §1.7 on, for every rule set, it is therefore
@@ -591,8 +757,9 @@ Two consequences should be kept in mind.
 
 - In every instance of a schema, quantities such as the number $k$ of arguments
   of a constructor are definite, and the notation $c\ t_1 \cdots t_k$
-  abbreviates something that can be written out in full. So a phrase such as "after $k$ steps" refers
-  to a proof of definite length, not to an induction on $k.$
+  abbreviates something that can be written out in full. So a phrase such as
+  "after $k$ steps" refers to a proof of definite length, not to an induction on
+  $k.$
 - A proof that takes the classes "in the order in which they are defined" gives
   one proof for the first class, then one for the second, and so on. This is
   not an induction inside the metalanguage either.
@@ -612,7 +779,7 @@ and $w \equiv v.$
 
 *Proof.* We take the classes in the order in which they are defined, so we may
 assume the lemma for all classes defined earlier. For the class $s$ we use
-structural induction on $t$ (P3), with
+structural induction on $t,$ with
 
 $$\varphi(t) := \text{for all } u \text{ of class } s \text{ and all strings } w, v:\ t\ w \equiv u\ v \Rightarrow (t \equiv u \text{ and } w \equiv v).$$
 
@@ -654,44 +821,15 @@ definition.
   $t_1, \dots, t_k$ in turn, as in its proof. This gives $t_i \equiv u_i$ for
   each $i.$ ∎
 
-> **Strength note (Theorem 1.12).** Constructive. The proof uses only S1, S2, F1
-> and P3.
+> **Strength note (Theorem 1.12).** Constructive. The proof uses S1, S2, the
+> new symbols principle (Definition 1.3), F1, and structural
+> induction.
 
-**Why the parsing method works.** This explanation is informal: it speaks of
-positions in a string and of a counter that runs along a string, and P2 and P3
-provide recursion and induction only for expressions. The parsing method of §1.3
-reads an expression $t$ at the front of a string, starting with the counter at 1.
-We must show that the counter reaches 0 for the first time exactly when the last
-symbol of $t$ has been read. We argue more generally, for every expression $t$ and every natural
-number $n,$ that if the counter is $n + 1$ when the reading of $t$ starts, then
-
-- (i) it is at least $n + 1$ whenever a symbol of $t$ is about to be read, and
-- (ii) it is $n$ when the last symbol of $t$ has been read.
-
-The case $n = 0$ is the claim.
-
-*Argument.* As in Lemma 1.11, we take the classes in the order in which they are
-defined and use structural induction on $t$ (P3), for all $n$ at once. Let
-$t \equiv c\ t_1 \cdots t_k.$ The statement holds for each $t_i,$ by the
-induction hypothesis or because the class of $t_i$ was defined earlier. The
-counter is $n + 1$ when $c$ is about to be read, as (i) requires. Reading $c$
-subtracts 1 and adds $k,$ which leaves $n + k.$
-
-- If $k = 0,$ then $c$ is the last symbol of $t$ and the counter is $n,$ as (ii)
-  requires.
-- If $k > 0,$ the counter is $n + k$ when the reading of $t_1$ starts. By (ii)
-  for $t_1,$ with $n + k - 1$ in place of $n,$ it is $n + k - 1$ when $t_1$ has
-  been read. Continuing in this way, each $t_i$ lowers the counter by exactly 1,
-  so it is $n + k - i + 1$ when the reading of $t_i$ starts, and $n$ when $t_k$
-  has been read. That is (ii). By (i) for $t_i,$ the counter is at least
-  $n + k - i + 1$ whenever a symbol of $t_i$ is about to be read. Since
-  $i \le k,$ this is at least $n + 1,$ which gives (i).
-
-### P4. Rule induction (derived)
+### Derived: rule induction
 
 Rule induction, the induction principle for inductively defined judgments, is
 used constantly from Chapter 2 on. It is not an extra principle: Theorem 1.24
-derives it from P3.
+derives it from structural induction.
 
 ### Strength of the metatheory
 
@@ -701,28 +839,28 @@ last two, the axioms $S\ x \neq 0$ and $S\ x = S\ y \Rightarrow x = y,$ and the
 induction schema for every formula, all over intuitionistic logic. It is Peano
 arithmetic without excluded middle.
 
-The metatheory just described can be carried out inside HA. Strings can be
-coded as natural numbers (***Gödel numbering***), so that each class becomes a
-primitive recursive predicate on codes and each constructor becomes a
-primitive recursive function. Under this coding, S1–S4 become provable
-facts about the coding functions, P2 becomes course-of-values recursion, which
-defines a primitive recursive function whenever the clauses are primitive
-recursive and the parameters do not change. In general, HA proves by induction
-that the computation described by the clauses ends with exactly one value, for all
-values of the parameters, so the function can be added as a defined one.
-Finally, P3 becomes course-of-values induction, which HA proves for every
-formula. P1 is the logic of HA.
+The metatheory just described can be carried out inside HA. Strings can be coded as
+natural numbers (***Gödel numbering***), so that each class becomes a primitive
+recursive predicate on codes and each constructor becomes a primitive recursive
+function. Under this coding, S1–S6 and the principles that come with an inductive
+definition become provable facts about the coding functions. Induction on the
+natural numbers is an axiom schema of HA itself. For a function defined by P2, HA
+proves, by induction on the last argument and for all parameters at once, that the
+computation described by the clauses ends with exactly one value. So the function
+can be added as a defined one. P1 is the logic of HA. Conversely, the class
+$\mathbb N$ of Definition 1.7, with addition and multiplication defined by P2,
+satisfies the axioms of HA.
 
-This is the sense in which the metatheory has "roughly the strength of
-Heyting arithmetic". We do not carry out the coding: it is long and routine,
+This is the sense in which the metatheory has the strength of Heyting arithmetic.
+The argument just given is a sketch. We do not carry out the coding: it is long,
 and nothing in the text depends on its details. Whenever a later theorem needs
 more than this, its strength note says so. In this chapter every proof is
-constructive and uses only P1–P3 and S1–S4, whether or not it has a strength
-note.
+constructive and uses only the principles listed in §1.2(b), whether or not it has
+a strength note.
 
 ## 1.5 Definition by structural recursion
 
-**Definition 1.13 (addition).** Addition on $\mathbb{N}$ is defined by
+**Definition 1.13 (addition).** Addition on $\mathbb N$ is defined by
 recursion on the second argument, with the first as a parameter:
 
 $$m + \mathsf{0} := m, \qquad m + \mathsf{S}\ n := \mathsf{S}\ (m + n).$$
@@ -731,7 +869,7 @@ In particular $m + 1 \equiv m + \mathsf{S}\ \mathsf{0} \equiv \mathsf{S}\ (m + \
 for every $m,$ by the two clauses in turn.
 
 **Definition 1.14 (counting atoms and implications).** The functions
-$\mathrm{atoms}, \mathrm{arrows} : \mathit{Form} \to \mathbb{N}$ count the
+$\mathrm{atoms}, \mathrm{arrows} : \mathit{Form} \to \mathbb N$ count the
 occurrences of atoms and of $\to$ in a formula:
 
 $$
@@ -773,12 +911,12 @@ recursive call is on an immediate subexpression, as P2 requires.
 
 ## 1.6 Proof by structural induction
 
-Every proof in this section writes out each case of P3 in full.
+Every proof in this section writes out each case in full.
 
-**Lemma 1.16.** For all $m, n \in \mathbb{N}$: $\mathsf{S}\ m + n \equiv \mathsf{S}\ (m + n).$
+**Lemma 1.16.** For all $m, n \in \mathbb N$: $\mathsf{S}\ m + n \equiv \mathsf{S}\ (m + n).$
 
 *Proof.* Fix $m.$ We prove the statement by structural induction on $n$
-(P3 on $\mathbb{N},$ with $\varphi(n) := \mathsf{S}\ m + n \equiv \mathsf{S}\ (m + n)$).
+(that is, by P3, with $\varphi(n) := \mathsf{S}\ m + n \equiv \mathsf{S}\ (m + n)$).
 
 - *Case* $n \equiv \mathsf{0}.$ By the first clause of Definition 1.13 used
   twice, $\mathsf{S}\ m + \mathsf{0} \equiv \mathsf{S}\ m \equiv \mathsf{S}\ (m + \mathsf{0}).$
@@ -792,7 +930,7 @@ Every proof in this section writes out each case of P3 in full.
 
 **Theorem 1.17.** For every $A \in \mathit{Form}$: $\mathrm{atoms}(A) \equiv \mathrm{arrows}(A) + 1.$
 
-*Proof.* By structural induction on $A$ (P3 on $\mathit{Form}$). Recall that
+*Proof.* By structural induction on $A.$ Recall that
 $x + 1 \equiv \mathsf{S}\ x$ for every $x$ (Definition 1.13).
 
 - *Case* $A \equiv p_n.$ $\mathrm{atoms}(p_n) \equiv 1 \equiv \mathsf{S}\ \mathsf{0} \equiv \mathsf{0} + 1 \equiv \mathrm{arrows}(p_n) + 1.$
@@ -813,8 +951,8 @@ $$
 \end{array}
 $$
 
-**Theorem 1.18 (decidability of identity on $\mathbb{N}$).** For all
-$m, n \in \mathbb{N}$: $m \equiv n$ or $m \not\equiv n.$
+**Theorem 1.18 (decidability of identity on $\mathbb N$).** For all
+$m, n \in \mathbb N$: $m \equiv n$ or $m \not\equiv n.$
 
 *Proof.* By structural induction on $m,$ with
 $\varphi(m) := \text{for all } n,\ (m \equiv n \text{ or } m \not\equiv n).$
@@ -857,6 +995,41 @@ or the same.
 
 Exercise 1.1 asks for this argument to be written out for $\mathit{Form}.$
 
+**Correctness of parsing.** The parsing method of §1.3 is an example of recursion
+on strings. For a symbol $a,$ let $\mathrm{ar}(a)$ be the arity of $a$ if $a$ is one
+of the constructors introduced so far, and $\mathsf{0}$ otherwise. This is a case
+distinction with finitely many cases, which are decidable by S4. The predecessor
+is given by $\mathrm{pred}(\mathsf{0}) := \mathsf{0}$ and
+$\mathrm{pred}(\mathsf{S}\ n) := n.$ Now let $\mathrm{rest}(n, v)$ be what remains of
+the string $v$ when reading starts with the counter at $n$ and stops as soon as the
+counter is 0:
+
+- $\mathrm{rest}(n, \varepsilon) := \varepsilon;$
+- $\mathrm{rest}(n, a\ v) := a\ v$ if $n \equiv \mathsf{0},$ and
+  $\mathrm{rest}(\mathrm{pred}(n) + \mathrm{ar}(a), v)$ otherwise.
+
+In both clauses $\mathrm{rest}(\mathsf{0}, w) \equiv w,$ so this holds for every
+string $w.$ We claim that, for every expression $t,$ every natural number $n$ and
+every string $w,$
+
+$$\mathrm{rest}(\mathsf{S}\ n, t\ w) \equiv \mathrm{rest}(n, w).$$
+
+With $n := \mathsf{0}$ this gives $\mathrm{rest}(1, t\ w) \equiv w$: if reading
+starts at the front of $t$ with the counter at 1, it stops exactly at the end of
+$t.$
+
+*Proof.* As in Lemma 1.11, we take the classes in the order in which they are
+defined and use structural induction on $t,$ for all $n$ and $w$ at once. Let
+$t \equiv c\ t_1 \cdots t_k.$ The claim holds for each $t_i,$ by the induction
+hypothesis or because the class of $t_i$ was defined earlier. By the second clause,
+
+$$\mathrm{rest}(\mathsf{S}\ n, c\ t_1 \cdots t_k\ w) \equiv \mathrm{rest}(n + k, t_1 \cdots t_k\ w).$$
+
+If $k = 0,$ the right-hand side is $\mathrm{rest}(n, w),$ as required. If $k > 0,$
+then $n + k \equiv \mathsf{S}\ (n + (k - 1)),$ and the claim for $t_1$ turns the
+right-hand side into $\mathrm{rest}(n + (k - 1), t_2 \cdots t_k\ w).$ After $k$ such
+steps it is $\mathrm{rest}(n, w).$ ∎
+
 ## 1.7 Judgments, rules and derivations
 
 Formal systems are presented by *rules* for deriving *judgments*. A
@@ -864,7 +1037,7 @@ Formal systems are presented by *rules* for deriving *judgments*. A
 "the formula $A$ occurs in $\Gamma$" or, from Chapter 2 on, $\Gamma \vdash A.$ Judgments
 are objects of the metatheory like any others: $n\ \mathsf{even}$ is notation
 for the expression $\mathsf{even}(n),$ whose root is the constructor
-$\mathsf{even} : \mathbb{N} \to \mathit{Judg}.$ A ***judgment form*** is such a constructor, displayed with
+$\mathsf{even} : \mathbb N \to \mathit{Judg}.$ A ***judgment form*** is such a constructor, displayed with
 metavariables, for example $n\ \mathsf{even}.$
 
 Each formal system has its own class $\mathit{Judg},$ whose constructors are the
@@ -903,13 +1076,13 @@ metavariables, such as $n\ \mathsf{even}.$
    metavariables that satisfy the side condition, if there is one. The premises of
    the instance are the judgments $P_i(a_1, \dots, a_m),$ and its conclusion is
    the judgment $P(a_1, \dots, a_m).$ It is displayed in the same way as the rule.
-3. A ***rule set*** $\mathcal{R}$ over $\mathit{Judg}$ is a finite list of rules
+3. A ***rule set*** $\mathcal R$ over $\mathit{Judg}$ is a finite list of rules
    over $\mathit{Judg}$ with distinct names.
-4. The class $\mathop{\mathit{Der}}\nolimits_{\mathcal{R}}$ of ***pre-derivations*** over
-   $\mathcal{R}$ is given by an inductive definition with one constructor per
+4. The class $\mathop{\mathit{Der}}\nolimits_{\mathcal R}$ of ***pre-derivations*** over
+   $\mathcal R$ is given by an inductive definition with one constructor per
    rule. For a rule $\rho$ as in item 1, the constructor is
 
-   $$\rho : s_1 \times \dots \times s_m \times \underbrace{\mathop{\mathit{Der}}\nolimits_{\mathcal{R}} \times \dots \times \mathop{\mathit{Der}}\nolimits_{\mathcal{R}}}\limits_{k} \to \mathop{\mathit{Der}}\nolimits_{\mathcal{R}}.$$
+   $$\rho : s_1 \times \dots \times s_m \times \underbrace{\mathop{\mathit{Der}}\nolimits_{\mathcal R} \times \dots \times \mathop{\mathit{Der}}\nolimits_{\mathcal R}}\limits_{k} \to \mathop{\mathit{Der}}\nolimits_{\mathcal R}.$$
 
    A pre-derivation is thus $\rho(a_1, \dots, a_m, D_1, \dots, D_k)$: a rule
    name, values for the metavariables, and one pre-derivation per premise. We
@@ -920,12 +1093,12 @@ metavariables, such as $n\ \mathsf{even}.$
 
    Two rule sets may have a rule in common, but their classes of pre-derivations
    are different, and so are the constructors. Officially, then, the constructor
-   for $\rho$ is a symbol that belongs to $\mathcal{R}$ alone. We write it as
+   for $\rho$ is a symbol that belongs to $\mathcal R$ alone. We write it as
    $\rho$ because the rule set is always clear from the context.
 
    Two functions are defined by recursion on pre-derivations. The first gives the
    conclusion: $\mathrm{concl}(r(D_1, \dots, D_k)) := J.$ The second,
-   $\mathrm{wf} : \mathop{\mathit{Der}}\nolimits_{\mathcal{R}} \to \mathit{Bool},$
+   $\mathrm{wf} : \mathop{\mathit{Der}}\nolimits_{\mathcal R} \to \mathit{Bool},$
    checks that the parts fit together:
    $\mathrm{wf}(r(D_1, \dots, D_k)) := \mathsf{tt}$ if
    - the values in $r$ satisfy the side condition of $\rho,$ if it has one (so
@@ -938,11 +1111,11 @@ metavariables, such as $n\ \mathsf{even}.$
    decidable on every class (§1.6), and a conjunction of finitely many decidable
    conditions is decidable. A pre-derivation $D$ is ***well formed*** if
    $\mathrm{wf}(D) \equiv \mathsf{tt}.$
-5. A ***derivation*** over $\mathcal{R}$ is a well-formed pre-derivation. It is
+5. A ***derivation*** over $\mathcal R$ is a well-formed pre-derivation. It is
    a ***derivation of*** $J$ if its conclusion is $J.$
-6. A judgment $J$ is ***derivable*** in $\mathcal{R},$ written
-   $\vdash_{\mathcal{R}} J$ or, in words, "the judgment $J$ holds", if there exists a
-   derivation of $J$ over $\mathcal{R}.$
+6. A judgment $J$ is ***derivable*** in $\mathcal R,$ written
+   $\vdash_{\mathcal R} J$ or, in words, "the judgment $J$ holds", if there exists a
+   derivation of $J$ over $\mathcal R.$
 
 We display a derivation $r(D_1, \dots, D_k)$ as a tree of nested fractions:
 the displayed derivations $D_1, \dots, D_k$ sit side by side above the line,
@@ -951,7 +1124,7 @@ the conclusion of $r$ below it, and the name of $r$ to the right.
 Three remarks on Definition 1.20.
 
 - Pre-derivations are expressions, so §1.5 and §1.6 apply to them. In
-  particular, structural induction on pre-derivations is an instance of P3.
+  particular, we may use structural induction on pre-derivations.
 - By P1, a proof that $J$ is derivable gives a method for constructing a
   derivation of $J.$ Derivability is never established by a non-constructive
   existence argument.
@@ -960,7 +1133,7 @@ Three remarks on Definition 1.20.
   mechanical task: compute $\mathrm{wf}.$
 
 **Definition 1.21 (even numbers).** The rule set $\mathcal R_{\mathrm{ev}}$
-for the judgment form $n\ \mathsf{even}$ ($n \in \mathbb{N}$) consists of
+for the judgment form $n\ \mathsf{even}$ ($n \in \mathbb N$) consists of
 
 $$\dfrac{}{\mathsf{0}\ \mathsf{even}}\ (\textsf{ev-z}) \qquad\qquad \dfrac{n\ \mathsf{even}}{\mathsf{S}\ (\mathsf{S}\ n)\ \mathsf{even}}\ (\textsf{ev-ss})$$
 
@@ -989,7 +1162,7 @@ $\Gamma \in \mathit{Ctx}$) consists of
 $$\dfrac{}{A \in \Gamma, A}\ (\textsf{here}) \qquad\qquad \dfrac{A \in \Gamma}{A \in \Gamma, B}\ (\textsf{there})$$
 
 The symbol $\in$ here is a judgment form, not set membership. It is the same
-symbol used informally in statements such as $n \in \mathbb{N},$ to state the class of an
+symbol used informally in statements such as $n \in \mathbb N,$ to state the class of an
 object, and the two uses never collide: in a judgment, the right-hand side
 is always a context. A derivation of $A \in \Gamma$ consists of one use of
 $\textsf{here}$ at the top, followed by some number $i$ of uses of
@@ -998,8 +1171,8 @@ locates an occurrence of $A$ in $\Gamma$ at position $i,$ counting from the
 right and starting at $\mathsf{0}.$ Appendix B returns to this observation.
 
 **Inductive definitions of relations.** A relation such as "the number $n$ is even" is
-***inductively defined*** by a rule set when it holds of exactly the derivable
-judgments. A conventional text would instead define it as "the least set
+***inductively defined*** by a rule set: we define it to hold exactly when the
+corresponding judgment is derivable. A conventional text would instead define it as "the least set
 closed under the rules", that is, the intersection of all sets closed under
 the rules. That definition quantifies over all sets, including the one being
 defined, so it is ***impredicative***, and our metatheory has no sets to quantify
@@ -1015,24 +1188,25 @@ properties that the "least closed set" definition is meant to capture:
 
 ## 1.8 Rule induction and inversion
 
-**Theorem 1.24 (rule induction).** Let $\mathcal{R}$ be a rule set and
+**Theorem 1.24 (rule induction).** Let $\mathcal R$ be a rule set and
 $\varphi(J)$ a statement of the metalanguage about judgments. Suppose that for
-every instance of every rule of $\mathcal{R},$ with premises
+every instance of every rule of $\mathcal R,$ with premises
 $J_1, \dots, J_k$ and conclusion $J$:
 
 $$\varphi(J_1) \text{ and } \dots \text{ and } \varphi(J_k)\ \Rightarrow\ \varphi(J).$$
 
-Then $\varphi(J)$ holds for every judgment $J$ derivable in $\mathcal{R}.$
+Then $\varphi(J)$ holds for every judgment $J$ derivable in $\mathcal R.$
 
-*Proof.* We prove by structural induction on pre-derivations $D$ (P3) that
+*Proof.* We prove by structural induction on pre-derivations $D$ that
 
 $$\psi(D) := \text{if } D \text{ is well formed, then } \varphi(\mathrm{concl}(D)).$$
 
 There is one case per rule, and all cases have the same form. Let
 $D \equiv r(D_1, \dots, D_k),$ where $r$ has premises $J_1, \dots, J_k$ and
-conclusion $J,$ and assume the induction hypotheses $\psi(D_1), \dots, \psi(D_k).$ Suppose $D$ is well formed. By the
-definition of well-formedness, $r$ is an instance of its rule, each $D_i$ is
-well formed, and $\mathrm{concl}(D_i) \equiv J_i.$ By $\psi(D_i),$ $\varphi(\mathrm{concl}(D_i))$
+conclusion $J,$ and assume the induction hypotheses
+$\psi(D_1), \dots, \psi(D_k).$ Suppose $D$ is well formed. By the definition of
+well-formedness, $r$ is an instance of its rule, each $D_i$ is well formed, and
+$\mathrm{concl}(D_i) \equiv J_i.$ By $\psi(D_i),$ $\varphi(\mathrm{concl}(D_i))$
 holds, hence $\varphi(J_i)$ by substitutivity, for each $i.$ The hypothesis of
 the theorem then gives $\varphi(J),$ and $J \equiv \mathrm{concl}(D).$ This
 proves $\psi(D).$
@@ -1041,22 +1215,22 @@ Now let $J$ be derivable. By Definition 1.20 there is a derivation $D$ with
 $\mathrm{concl}(D) \equiv J.$ It is well formed, so $\psi(D)$ gives
 $\varphi(\mathrm{concl}(D)),$ that is, $\varphi(J).$ ∎
 
-When $\mathcal{R}$ has rules for only one judgment form, as
+When $\mathcal R$ has rules for only one judgment form, as
 $\mathcal R_{\mathrm{ev}}$ does, we specify $\varphi$ only on judgments of
 that form. In practice a proof by rule induction has one case per rule of
-$\mathcal{R},$ and in each case the induction hypotheses are $\varphi$ of the
+$\mathcal R,$ and in each case the induction hypotheses are $\varphi$ of the
 premises. We also call this ***induction on the derivation***.
 
-> **Strength note (Theorem 1.24).** Constructive, and an instance of P3. Like
-> P3, rule induction is a schema with one instance per statement $\varphi.$
-> The proof is uniform in $\varphi,$ but the metalanguage cannot state the
-> theorem as a single proposition quantifying over all $\varphi.$ It is also a
-> schema in the rule set $\mathcal{R}$ (§1.4), as are the other general
-> results of §1.8 and §1.9.
+> **Strength note (Theorem 1.24).** Constructive, and an instance of structural
+> induction. Like P3, rule induction is a schema with one instance per statement
+> $\varphi.$ The proof is uniform in $\varphi,$ but the metalanguage cannot state
+> the theorem as a single proposition quantifying over all $\varphi.$ It is also a
+> schema in the rule set $\mathcal R$ (§1.4), as are the other general results of
+> §1.8 and §1.9.
 
-**Lemma 1.25 (inversion).** If $J$ is derivable in $\mathcal{R},$ then there is
-an instance of a rule of $\mathcal{R}$ whose conclusion is $J$ and each of
-whose premises is derivable in $\mathcal{R}.$
+**Lemma 1.25 (inversion).** If $J$ is derivable in $\mathcal R,$ then there is
+an instance of a rule of $\mathcal R$ whose conclusion is $J$ and each of
+whose premises is derivable in $\mathcal R.$
 
 *Proof.* Let $D$ be a derivation of $J.$ By F1, $D \equiv r(D_1, \dots, D_k)$
 for some rule name with values $r,$ and $r$ is an instance of that rule because
@@ -1070,8 +1244,8 @@ that is not derivable. In particular, this is so when no rule instance has
 conclusion $J$ at all. When inversion does not suffice, one can use rule
 induction: find a property that all derivable judgments have and $J$ lacks.
 
-**Theorem 1.26.** For every $n \in \mathbb{N}$: $n\ \mathsf{even}$ holds if and
-only if there exists $k \in \mathbb{N}$ with $n \equiv k + k.$
+**Theorem 1.26.** For every $n \in \mathbb N$: $n\ \mathsf{even}$ holds if and
+only if there exists $k \in \mathbb N$ with $n \equiv k + k.$
 
 *Proof.* First, an identity used in both directions: for every $k,$
 
@@ -1132,13 +1306,13 @@ $1\ \mathsf{even} \equiv \mathsf{S}\ \mathsf{0}\ \mathsf{even}.$
 - If the instance is of $\textsf{ev-z},$ then
   $\mathsf{0}\ \mathsf{even} \equiv \mathsf{S}\ \mathsf{0}\ \mathsf{even},$
   so $\mathsf{0} \equiv \mathsf{S}\ \mathsf{0}$ by F3 for $\mathsf{even},$
-  contradicting F2 for $\mathbb{N}.$
+  contradicting F2 for $\mathbb N.$
 - If it is of $\textsf{ev-ss},$ with some numeral $n$ as the value of its
   metavariable, then
   $\mathsf{S}\ (\mathsf{S}\ n)\ \mathsf{even} \equiv \mathsf{S}\ \mathsf{0}\ \mathsf{even},$
   so $\mathsf{S}\ (\mathsf{S}\ n) \equiv \mathsf{S}\ \mathsf{0}$ by F3 for
   $\mathsf{even},$ and $\mathsf{S}\ n \equiv \mathsf{0}$ by F3 for
-  $\mathsf{S},$ contradicting F2 for $\mathbb{N}.$
+  $\mathsf{S},$ contradicting F2 for $\mathbb N.$
 
 Both cases are absurd, so $1\ \mathsf{even}$ is not derivable. ∎
 
@@ -1168,16 +1342,16 @@ there the judgment's derivation must be rebuilt.
 
 ## 1.9 Derivable and admissible rules
 
-A rule that is not in $\mathcal{R}$ may still be *valid* for $\mathcal{R}$ in
+A rule that is not in $\mathcal R$ may still be *valid* for $\mathcal R$ in
 two different senses. The difference recurs throughout the text.
 
 In the first sense, the conclusion of the rule can be derived *from* its
-premises. To define this we might add the premises to $\mathcal{R}$ as axioms. But
+premises. To define this we might add the premises to $\mathcal R$ as axioms. But
 then the rule set would vary with the premises, which §1.4 does not allow.
-Instead, we define one further rule set $\mathcal{R}^{h},$ whose judgments carry a
+Instead, we define one further rule set $\mathcal R^{h},$ whose judgments carry a
 list of hypotheses with them.
 
-**Definition 1.30 (derivability from hypotheses).** Let $\mathcal{R}$ be a rule
+**Definition 1.30 (derivability from hypotheses).** Let $\mathcal R$ be a rule
 set over $\mathit{Judg}.$
 
 1. The class $\mathit{Judgs}$ of *lists of judgments* is given by
@@ -1195,90 +1369,90 @@ set over $\mathit{Judg}.$
    $H \Vdash J$ as "from the hypotheses $H$ follows $J$". The classes
    $\mathit{Judgs}$ and $\mathit{Judg}^{h}$ depend only on $\mathit{Judg}.$ They are
    introduced once, and all rule sets over $\mathit{Judg}$ share them.
-4. The rule set $\mathcal{R}^{h}$ over $\mathit{Judg}^{h}$ has the rule
+4. The rule set $\mathcal R^{h}$ over $\mathit{Judg}^{h}$ has the rule
 
    $$\dfrac{}{H \Vdash J}\ (\textsf{hyp}) \quad \text{with the side condition that } J \text{ occurs in } H$$
 
-   and, for each rule $\rho$ of $\mathcal{R}$ with premises $P_1, \dots, P_k$ and
+   and, for each rule $\rho$ of $\mathcal R$ with premises $P_1, \dots, P_k$ and
    conclusion $P,$ the rule
 
    $$\dfrac{H \Vdash P_1 \quad \cdots \quad H \Vdash P_k}{H \Vdash P}\ (\rho^{h}),$$
 
    whose metavariables are $H$ and those of $\rho,$ and whose side condition is
    that of $\rho.$
-5. A judgment $J$ is ***derivable from*** $J_1, \dots, J_k$ in $\mathcal{R}$ if
-   $(\cdot, J_1, \dots, J_k) \Vdash J$ is derivable in $\mathcal{R}^{h}.$
+5. A judgment $J$ is ***derivable from*** $J_1, \dots, J_k$ in $\mathcal R$ if
+   $(\cdot, J_1, \dots, J_k) \Vdash J$ is derivable in $\mathcal R^{h}.$
 
-In a derivation over $\mathcal{R}^{h},$ the hypotheses may thus be used as leaves.
-Since $\mathcal{R}^{h}$ is a rule set like any other, rule induction and inversion
-apply to it. It is written down once for each $\mathcal{R},$ and the hypotheses are
+In a derivation over $\mathcal R^{h},$ the hypotheses may thus be used as leaves.
+Since $\mathcal R^{h}$ is a rule set like any other, rule induction and inversion
+apply to it. It is written down once for each $\mathcal R,$ and the hypotheses are
 objects over which we can quantify.
 
-**Definition 1.31 (derivable and admissible rules).** Let $\mathcal{R}$ be a
+**Definition 1.31 (derivable and admissible rules).** Let $\mathcal R$ be a
 rule set over $\mathit{Judg}$ and $\rho$ a rule over $\mathit{Judg},$ not
-necessarily in $\mathcal{R}.$
+necessarily in $\mathcal R.$
 
-1. $\rho$ is ***derivable*** in $\mathcal{R}$ if, for every instance of $\rho$
+1. $\rho$ is ***derivable*** in $\mathcal R$ if, for every instance of $\rho$
    with premises $J_1, \dots, J_k$ and conclusion $J,$ the judgment $J$ is
-   derivable from $J_1, \dots, J_k$ in $\mathcal{R}.$
-2. $\rho$ is ***admissible*** in $\mathcal{R}$ if, for every instance of $\rho$
+   derivable from $J_1, \dots, J_k$ in $\mathcal R.$
+2. $\rho$ is ***admissible*** in $\mathcal R$ if, for every instance of $\rho$
    with premises $J_1, \dots, J_k$ and conclusion $J$: if each $J_i$ is
-   derivable in $\mathcal{R},$ then $J$ is derivable in $\mathcal{R}.$
+   derivable in $\mathcal R,$ then $J$ is derivable in $\mathcal R.$
 
-For rule sets $\mathcal{R}$ and $\mathcal{R}'$ over the same class
+For rule sets $\mathcal R$ and $\mathcal R'$ over the same class
 $\mathit{Judg},$ write
-$\mathcal{R} \subseteq \mathcal{R}'$ if every rule of $\mathcal{R}$ is a rule
-of $\mathcal{R}'.$
+$\mathcal R \subseteq \mathcal R'$ if every rule of $\mathcal R$ is a rule
+of $\mathcal R'.$
 
 **Lemma 1.32.**
 
-1. *(Monotonicity.)* If $\mathcal{R} \subseteq \mathcal{R}',$ then every judgment
-   derivable in $\mathcal{R}$ is derivable in $\mathcal{R}'.$
+1. *(Monotonicity.)* If $\mathcal R \subseteq \mathcal R',$ then every judgment
+   derivable in $\mathcal R$ is derivable in $\mathcal R'.$
 2. *(Discharging hypotheses.)* If $J$ is derivable from $J_1, \dots, J_k$ in
-   $\mathcal{R}$ and each $J_i$ is derivable in $\mathcal{R},$ then $J$ is
-   derivable in $\mathcal{R}.$
-3. If $\rho$ is derivable in $\mathcal{R}$ and $\mathcal{R} \subseteq \mathcal{R}',$
-   then $\rho$ is derivable in $\mathcal{R}'$ and admissible in $\mathcal{R}'.$
-   In particular, a rule derivable in $\mathcal{R}$ is admissible in
-   $\mathcal{R}.$
+   $\mathcal R$ and each $J_i$ is derivable in $\mathcal R,$ then $J$ is
+   derivable in $\mathcal R.$
+3. If $\rho$ is derivable in $\mathcal R$ and $\mathcal R \subseteq \mathcal R',$
+   then $\rho$ is derivable in $\mathcal R'$ and admissible in $\mathcal R'.$
+   In particular, a rule derivable in $\mathcal R$ is admissible in
+   $\mathcal R.$
 
 *Proof.*
 
-1. By rule induction over $\mathcal{R}$ (Theorem 1.24), with
-   $\varphi(J) := J$ is derivable in $\mathcal{R}'.$ Take an instance of a rule
-   $\rho$ of $\mathcal{R}$ whose premises are all derivable in $\mathcal{R}'.$ The
-   rule $\rho$ also belongs to $\mathcal{R}',$ so this is an instance of a rule of
-   $\mathcal{R}'.$ The derivable judgments are closed under the rules (§1.7), so
-   its conclusion is derivable in $\mathcal{R}'.$
-2. We prove, by rule induction over $\mathcal{R}^{h},$ that every derivable
+1. By rule induction over $\mathcal R$ (Theorem 1.24), with
+   $\varphi(J) := J$ is derivable in $\mathcal R'.$ Take an instance of a rule
+   $\rho$ of $\mathcal R$ whose premises are all derivable in $\mathcal R'.$ The
+   rule $\rho$ also belongs to $\mathcal R',$ so this is an instance of a rule of
+   $\mathcal R'.$ The derivable judgments are closed under the rules (§1.7), so
+   its conclusion is derivable in $\mathcal R'.$
+2. We prove, by rule induction over $\mathcal R^{h},$ that every derivable
    judgment $H \Vdash J$ has the property
 
-   $$\varphi(H \Vdash J) := \text{if every judgment that occurs in } H \text{ is derivable in } \mathcal{R}, \text{ then } J \text{ is derivable in } \mathcal{R}.$$
+   $$\varphi(H \Vdash J) := \text{if every judgment that occurs in } H \text{ is derivable in } \mathcal R, \text{ then } J \text{ is derivable in } \mathcal R.$$
 
    - *Case* $\textsf{hyp}.$ The side condition says that $J$ occurs in $H.$ So if
-     every judgment that occurs in $H$ is derivable in $\mathcal{R},$ then $J$ is.
+     every judgment that occurs in $H$ is derivable in $\mathcal R,$ then $J$ is.
    - *Case* $\rho^{h},$ with premises $H \Vdash J_1, \dots, H \Vdash J_k$ and
      conclusion $H \Vdash J,$ where $J_1, \dots, J_k$ and $J$ are the premises and
      the conclusion of an instance of $\rho.$ Suppose that every judgment that
-     occurs in $H$ is derivable in $\mathcal{R}.$ By the induction hypotheses,
-     each $J_i$ is derivable in $\mathcal{R}.$ By $\rho,$ so is $J.$
+     occurs in $H$ is derivable in $\mathcal R.$ By the induction hypotheses,
+     each $J_i$ is derivable in $\mathcal R.$ By $\rho,$ so is $J.$
 
    Now let $H$ be the list $\cdot, J_1, \dots, J_k$ of the statement. By the
    clauses for $\mathrm{occ},$ a judgment that occurs in $H$ is identical to some
-   $J_i,$ so it is derivable in $\mathcal{R}$ by assumption. Since $H \Vdash J$ is
-   derivable in $\mathcal{R}^{h},$ the property gives that $J$ is derivable in
-   $\mathcal{R}.$
+   $J_i,$ so it is derivable in $\mathcal R$ by assumption. Since $H \Vdash J$ is
+   derivable in $\mathcal R^{h},$ the property gives that $J$ is derivable in
+   $\mathcal R.$
 3. Take an instance of $\rho$ with premises $J_1, \dots, J_k$ and
    conclusion $J.$ By hypothesis, $(\cdot, J_1, \dots, J_k) \Vdash J$ is derivable
-   in $\mathcal{R}^{h}.$ Every rule of $\mathcal{R}^{h}$ is a rule of
-   $\mathcal{R}'^{h},$ by item 4 of Definition 1.30, so part 1 makes this judgment
-   derivable in $\mathcal{R}'^{h}.$ Hence $\rho$ is derivable in $\mathcal{R}'.$ If
-   moreover each $J_i$ is derivable in $\mathcal{R}',$ part 2 makes $J$ derivable
-   in $\mathcal{R}',$ so $\rho$ is admissible in $\mathcal{R}'.$ The last sentence
-   is the case $\mathcal{R}' := \mathcal{R}.$ ∎
+   in $\mathcal R^{h}.$ Every rule of $\mathcal R^{h}$ is a rule of
+   $\mathcal R'^{h},$ by item 4 of Definition 1.30, so part 1 makes this judgment
+   derivable in $\mathcal R'^{h}.$ Hence $\rho$ is derivable in $\mathcal R'.$ If
+   moreover each $J_i$ is derivable in $\mathcal R',$ part 2 makes $J$ derivable
+   in $\mathcal R',$ so $\rho$ is admissible in $\mathcal R'.$ The last sentence
+   is the case $\mathcal R' := \mathcal R.$ ∎
 
 > **Strength note (Lemma 1.32).** Constructive. Parts 1 and 2 are instances of rule
-> induction, and so of P3.
+> induction.
 
 So a derivable rule survives every extension of the rule set. An admissible
 rule need not, as the next theorem shows.
@@ -1309,16 +1483,16 @@ $$\dfrac{n\ \mathsf{even}}{\mathsf{S}\ (\mathsf{S}\ (\mathsf{S}\ (\mathsf{S}\ n)
      for $\mathsf{even},$ so $m \equiv n$ by F3 for $\mathsf{S},$
      twice. Its premise $m\ \mathsf{even}$ is derivable, so $n\ \mathsf{even}$
      is derivable by substitutivity.
-3. Let $\mathcal{R}'$ be $\mathcal R_{\mathrm{ev}}$ extended with the axiom
+3. Let $\mathcal R'$ be $\mathcal R_{\mathrm{ev}}$ extended with the axiom
 
    $$\dfrac{}{3\ \mathsf{even}}\ (\textsf{ev-3}).$$
 
    Suppose $\textsf{ev-inv}$ were derivable in $\mathcal R_{\mathrm{ev}}.$ By
-   Lemma 1.32(3), it would be admissible in $\mathcal{R}'.$ Its instance with
-   $n := 1$ has premise $3\ \mathsf{even},$ which is derivable in $\mathcal{R}'$
+   Lemma 1.32(3), it would be admissible in $\mathcal R'.$ Its instance with
+   $n := 1$ has premise $3\ \mathsf{even},$ which is derivable in $\mathcal R'$
    by $\textsf{ev-3},$ so $1\ \mathsf{even}$ would be derivable in
-   $\mathcal{R}'.$ By inversion in $\mathcal{R}',$ some instance of a rule of
-   $\mathcal{R}'$ would have conclusion $1\ \mathsf{even}.$ The cases
+   $\mathcal R'.$ By inversion in $\mathcal R',$ some instance of a rule of
+   $\mathcal R'$ would have conclusion $1\ \mathsf{even}.$ The cases
    $\textsf{ev-z}$ and $\textsf{ev-ss}$ are excluded exactly as in
    Example 1.28. For $\textsf{ev-3},$ F3 for $\mathsf{even}$ would give
    $3 \equiv 1,$ and then
@@ -1348,12 +1522,13 @@ has to be re-proved as well.
 
 ## 1.10 Summary
 
-- The metalanguage is informal but precisely delimited: its objects are strings
-  of symbols and the expressions given by inductive definitions, and its
-  principles are P1
-  (intuitionistic many-sorted logic with identity), P2 (structural recursion)
-  and P3 (structural induction). Rule induction is derived. The strength is
-  roughly that of Heyting arithmetic.
+- The metalanguage is informal but precisely delimited. Its objects are strings of
+  symbols, and among them the expressions given by inductive definitions. Its
+  principles are S1–S6 for strings, the three principles that come with each
+  inductive definition, P1 (intuitionistic first-order logic with identity), P2
+  (definition of functions) and P3 (induction on the natural numbers). String
+  induction, structural induction and rule induction are derived. The strength is that of
+  Heyting arithmetic.
 - Statements about all inductive definitions, or about all rule sets, are schemas:
   they give one theorem for each definition that is written down.
 - Formal systems are rule sets, and a judgment holds when it has a derivation,
@@ -1362,6 +1537,29 @@ has to be re-proved as well.
   reasoning about all derivations.
 - Derivable rules survive extension of the rule set. Admissible rules need not
   (Theorem 1.33).
+
+## Sources
+
+The ingredients of this chapter are standard, but their combination is not taken
+from a single source.
+
+- S. Feferman, "Finitary inductively presented logics", in *Logic Colloquium '88*,
+  North-Holland, 1989, pp. 191–220. It presents a formal theory, FS₀, with the
+  same purpose as our metalanguage. Its atomic statements are also identities and
+  membership statements, and its inductively generated classes also satisfy a
+  formation and an induction principle. The main differences are these. Its objects
+  are binary trees, its logic is classical, and it has variables for classes and
+  functions. Its functions are defined by primitive recursion only. It assumes
+  induction for every inductively generated class, where we derive it from induction
+  on the natural numbers. And its induction is restricted to classes, which makes it
+  weaker: it has the strength of primitive recursive arithmetic.
+- J. Corcoran, W. Frank and M. Maloney, "String theory", *Journal of Symbolic
+  Logic* 39 (1974), pp. 625–637. It compares axiom systems for strings that go
+  back to Tarski and Hermes.
+- R. Harper, *Practical Foundations for Programming Languages*, Cambridge
+  University Press, Chapters 2 and 3. It treats judgments, rules, rule induction,
+  and derivable and admissible rules, as in §1.7–§1.9. It defines derivable rules by
+  adding the premises to the rule set as axioms, where we use Definition 1.30.
 
 ## Exercises
 
@@ -1372,18 +1570,18 @@ $A, B \in \mathit{Form},$ $A \equiv B$ or $A \not\equiv B.$ You may use
 Theorem 1.18.
 
 **Exercise 1.2.** Prove that $\mathsf{0} + n \equiv n$ and
-$m + n \equiv n + m$ for all $m, n \in \mathbb{N}.$ State which induction
+$m + n \equiv n + m$ for all $m, n \in \mathbb N.$ State which induction
 hypotheses each proof uses.
 
 **Exercise 1.3.** Prove that $(k + m) + n \equiv k + (m + n),$ and then that
 $\mathrm{length}(\Gamma \mathbin{+\negthinspace\negthinspace+} \Delta) \equiv \mathrm{length}(\Gamma) + \mathrm{length}(\Delta).$
 
-**Exercise 1.4.** Define $\mathrm{size} : \mathit{Form} \to \mathbb{N},$ the
+**Exercise 1.4.** Define $\mathrm{size} : \mathit{Form} \to \mathbb N,$ the
 number of occurrences of atoms and of $\to$ in a formula (an atom $p_n$ counts
 once, whatever $n$ is), by structural recursion. Prove that
 $\mathrm{size}(A) \equiv \mathrm{atoms}(A) + \mathrm{arrows}(A).$
 
-**Exercise 1.5.** The judgment form $m \le n$ ($m, n \in \mathbb{N}$) has the
+**Exercise 1.5.** The judgment form $m \le n$ ($m, n \in \mathbb N$) has the
 rules
 
 $$\dfrac{}{n \le n}\ (\textsf{le-refl}) \qquad\qquad \dfrac{m \le n}{m \le \mathsf{S}\ n}\ (\textsf{le-s})$$
@@ -1412,7 +1610,7 @@ Theorem 1.33, say which fact is used about which constructor.
 relies on.* Lean's foundation is a dependent type theory with a hierarchy of
 universes, an impredicative universe `Prop` of propositions, and optional
 classical axioms. It is a much stronger metatheory than the one of §1.4.
-Chapter 8 surveys it.
+Chapter 9 surveys it.
 
 The module `lean/CurryHoward/Ch01.lean` mirrors the chapter as follows.
 
@@ -1423,7 +1621,7 @@ The module `lean/CurryHoward/Ch01.lean` mirrors the chapter as follows.
   the type, not from a splitting lemma like Lemma 1.11.
 - Functions defined by pattern matching with recursive calls on immediate
   subterms are structural recursion (P2), and the `induction` tactic is
-  structural induction (P3).
+  structural induction.
 - The judgment $n\ \mathsf{even}$ becomes `Even : Nat → Prop`, with one
   constructor per rule. A proof of `Even n` records only *that* the judgment
   holds. Lean's `Nat` is defined by the same two constructors as

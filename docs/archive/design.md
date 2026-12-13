@@ -37,9 +37,13 @@ Instead the metatheory is made explicit and first-class:
    assumed. "Tree" names a way of picturing an expression. No sets in the ZFC
    sense. *(Amended 2026-12-11 in the chapter 1 review; originally, finite
    trees were primitive.)*
-3. **Reasoning principles, listed exhaustively.** Intuitionistic many-sorted
-   first-order logic; definition by structural recursion; proof by structural
-   induction and by rule induction. Any classical step is flagged. Strength:
+3. **Reasoning principles, listed exhaustively.** Intuitionistic first-order
+   logic over a single kind of object, strings; simple assumptions about strings
+   and about each inductive definition; definition by structural recursion; and
+   induction on the natural numbers, from which structural induction and rule
+   induction are derived. The exact list is in
+   [metalanguage-spec.md](metalanguage-spec.md), with its sources, and chapter 1
+   must agree with it. Any classical step is flagged. Strength:
    roughly Heyting arithmetic. Inductive definitions and rule sets are not
    objects, so theorems about all of them are schemas. No statement may contain
    an inductive definition that varies with a quantified object. *(Added
@@ -73,10 +77,12 @@ metatheory.
 | Calculus of Inductive Constructions; Lean's `Prop`, proof irrelevance, impredicativity | Rigorous survey |
 | Second-order propositional logic ↔ System F | Chapter: definitions and correspondence theorem; SN stated and cited |
 | Classical logic ↔ control operators (λμ, callcc) | Rigorous survey |
-| Intuitionistic logic ↔ cartesian closed categories (Lambek) | Rigorous survey |
+| Intuitionistic logic (→, ∧, ⊤) ↔ free cartesian closed category (Lambek) | Full (§3.5) |
 | Hilbert-style axioms ↔ S/K combinators | Rigorous survey |
 | Type inference (formal) | Full |
 | Type inference in Rust and Lean 4 | Descriptive, not formal |
+| ZFC as a formal system over the metatheory | Full for the parts listed in §3.4, otherwise survey |
+| General category theory, developed in ZFC | Full for the parts listed in §3.6, otherwise survey |
 
 ### 3.1 Metatheorems fully proved for the core system
 
@@ -89,7 +95,7 @@ For λP: substitution, conversion, Church–Rosser, subject reduction, strong
 normalization by erasure into λ→ (Harper–Honsell–Plotkin), and the
 correspondence with first-order logic.
 
-### 3.2 Type inference (chapter 9), full rigor
+### 3.2 Type inference (chapter 10), full rigor
 
 - Curry-style λ→; its relation to Church style (erasure, a theorem in each
   direction). Type inference reconstructs the proposition a proof proves; its
@@ -103,7 +109,7 @@ correspondence with first-order logic.
 - Undecidability of inference for System F (Wells 1999): stated and cited.
 - Bidirectional type checking: soundness proved.
 
-### 3.3 Type inference in practice (chapter 10)
+### 3.3 Type inference in practice (chapter 11)
 
 Marked **descriptive, not formal**. Every claim about a real implementation
 cites documentation or papers rather than being asserted. Each mechanism is
@@ -117,6 +123,75 @@ mapped onto the formal chapter it extends.
   (Miller); instance search as proof search; tactics as interactive
   construction of a term for a proposition.
 
+### 3.4 Set theory (chapter 14)
+
+*(Added 2026-12-13.)* ZFC is an object of study, like λ→. The metatheory does
+not come to rest on it. Two limits are stated at the start of the chapter:
+
+- The metatheory can neither exhibit a model of ZFC nor prove ZFC consistent
+  (Gödel's second incompleteness theorem, if ZFC is consistent). "Constructing a
+  set" in ZFC means deriving that exactly one set has a given property.
+- Formulas of ZFC are objects of the metatheory. So "for every formula φ, ZFC
+  derives …" is a single metatheorem, although it is a schema from the point of
+  view of ZFC.
+
+Full proofs:
+
+1. **The system.** First-order logic (chapter 9) with `=` and `∈`. Separation,
+   Replacement and ∈-induction are rules without premises that have a
+   metavariable ranging over formulas, so ZFC is a finite rule set in the sense
+   of chapter 1.
+2. **Choice implies excluded middle** (Diaconescu). The base logic is
+   intuitionistic, and Foundation is stated as ∈-induction, because its usual
+   form already implies excluded middle. Adding Choice gives full ZFC. Compare
+   Lean's `Classical.em`.
+3. **Definitions.** Defined relation and function symbols can be eliminated, and
+   adding them is conservative. This justifies ordinary mathematical prose as
+   shorthand for derivations.
+4. **Basic development.** Pairs, functions, ω, recursion on ω. Strings coded as
+   sets, with P2 and P3 of chapter 1 derived in ZFC for the coded expressions.
+5. **Ordinals** and transfinite recursion.
+
+Survey, with citations:
+
+- Cardinals.
+- Independence, as a translation of derivations: relative consistency is a
+  statement about strings, provable in the metatheory. Constructible sets and
+  forcing are described as translations of formulas, defined by recursion on
+  the formula. No forcing proofs.
+- The link to Curry–Howard: ZFC proofs as terms over axiom constants, and why
+  those constants block computation; Aczel's interpretation of sets as trees in
+  type theory; the strength of ZFC compared with Lean.
+
+### 3.5 The free cartesian closed category (chapter 6)
+
+*(Added 2026-12-13; replaces the survey of cartesian closed categories that was
+planned together with classical logic.)*
+
+The free cartesian closed category on the atoms is a formal system with
+judgments `f : A → B` and `f = g : A → B`. It corresponds to λ→ with × and 1 up
+to βη-equality: there are translations in both directions, which preserve
+derivable equality and are inverse to each other up to it. Full proofs, directly
+over the metatheory. The chapter completes the Curry–Howard–Lambek
+correspondence. It depends only on chapters 1–5 and uses no set theory.
+
+βη-equality for →, × and 1 is defined in chapter 4 for this purpose. The
+metatheorems of §3.1 remain about the reduction relation stated there, without η.
+
+### 3.6 General category theory (chapter 15)
+
+*(Added 2026-12-13.)* The metatheory cannot quantify over arbitrary categories,
+so general category theory is developed as theorems of ZFC. The chapter depends on
+chapter 14, except for its ordinals and surveys, and on chapter 6.
+
+1. **In ZFC, full proofs.** Small categories, functors, natural transformations,
+   the Yoneda lemma, adjunctions, and the interpretation of λ→ in any small
+   cartesian closed category. Large categories, such as the category of sets, are
+   given by formulas. Theorems about all of them are single metatheorems that
+   quantify over formulas.
+2. **Survey, with citations.** Lawvere's axioms for the category of sets;
+   categories in type theory, as in Lean.
+
 ## 4. Rigor policy
 
 - **Binding.** Named variables; α-equivalence and capture-avoiding
@@ -125,7 +200,7 @@ mapped onto the formal chapter it extends.
   it. De Bruijn indices in appendix B.
 - **Typing.** Church style throughout, so the correspondence is a genuine
   bijection between derivations and typed terms, proved as one. Curry style
-  appears in chapter 9.
+  appears in chapter 10.
 - **Logic side.** Sequent-style natural deduction (Γ ⊢ A) is primary; tree
   style shown once and proved equivalent. Sequent calculus LJ and cut
   elimination in appendix A.
@@ -162,7 +237,7 @@ mapped onto the formal chapter it extends.
     in `$x.$`. GitHub makes each formula a separate box, and a browser may
     otherwise start a new line between the box and the punctuation.
   - GitHub stops rendering formulas once a page's total cost passes 2,000, where
-    a formula costs one plus its number of `{`. Chapter 1 costs about 1,830. Keep
+    a formula costs one plus its number of `{`. Chapter 1 costs about 1,890. Keep
     each file below 1,900, by preferring `\mathcal R` to `\mathcal{R}` or by
     splitting the chapter.
 - `tools/check.mjs` checks a chapter against these rules and prints its cost.
@@ -192,21 +267,25 @@ mapped onto the formal chapter it extends.
 | `01-metatheory-and-inductive-definitions.md` | Object vs metalanguage, reasoning principles, inductive definitions, structural and rule induction, judgments, derivations |
 | `02-intuitionistic-natural-deduction.md` | BHK; sequent-style ND for →∧∨⊤⊥; equivalence with tree style; detours |
 | `03-untyped-lambda-calculus.md` | Syntax, α, substitution, Barendregt convention justified, β, Church–Rosser |
-| `04-simply-typed-lambda-calculus.md` | Church-style λ→ with ×, +, 1, 0; substitution, weakening, uniqueness of types, subject reduction, progress |
+| `04-simply-typed-lambda-calculus.md` | Church-style λ→ with ×, +, 1, 0; βη-equality; substitution, weakening, uniqueness of types, subject reduction, progress |
 | `05-the-correspondence.md` | Bijection theorem; normalization ↔ reduction; worked examples |
-| `06-normalization.md` | SN (Joachimski–Matthes, Tait); consistency; subformula property; strength notes |
-| `07-system-f.md` | Second-order propositional logic ↔ F; SN cited; Gödel note |
-| `08-dependent-types.md` | λP full; MLTT definitions; CIC and Lean survey |
-| `09-type-inference.md` | Curry style, unification, principal types, HM and W, bidirectional typing, undecidability for F |
-| `10-type-inference-in-practice.md` | Rust and Lean 4, descriptive, cited |
-| `11-classical-logic-and-categories.md` | λμ and callcc; CCCs (survey) |
-| `12-hilbert-systems-and-combinators.md` | Hilbert ↔ S/K; bracket abstraction (survey) |
+| `06-cartesian-closed-categories.md` | Free CCC ↔ λ→ with ×, 1 up to βη (Curry–Howard–Lambek) |
+| `07-normalization.md` | SN (Joachimski–Matthes, Tait); consistency; subformula property; strength notes |
+| `08-system-f.md` | Second-order propositional logic ↔ F; SN cited; Gödel note |
+| `09-dependent-types.md` | λP full; MLTT definitions; CIC and Lean survey |
+| `10-type-inference.md` | Curry style, unification, principal types, HM and W, bidirectional typing, undecidability for F |
+| `11-type-inference-in-practice.md` | Rust and Lean 4, descriptive, cited |
+| `12-classical-logic.md` | λμ and callcc (survey) |
+| `13-hilbert-systems-and-combinators.md` | Hilbert ↔ S/K; bracket abstraction (survey) |
+| `14-set-theory.md` | ZFC as a formal system; choice implies excluded middle; definitions; ω, coded strings, ordinals; cardinals and independence (survey) |
+| `15-category-theory.md` | General category theory in ZFC; categories as a foundation (survey) |
 | `appendix-a-sequent-calculus.md` | LJ and cut elimination |
 | `appendix-b-de-bruijn-indices.md` | The fully formal alternative to named variables |
 | `appendix-c-classical-metatheory.md` | How a classical metatheory would differ |
 | `appendix-d-solutions.md` | Exercise solutions |
 
-Ordering principle: each chapter depends only on earlier ones.
+Ordering principle: each chapter depends only on earlier ones. Chapters 14 and
+15 may each be split because of GitHub's formula limit (§5).
 
 ### 7.2 Lean (`lean/`)
 
@@ -217,9 +296,9 @@ nothing quoted in a chapter is unchecked. `lean/.lake/` is gitignored.
 
 `lean/audit/` holds machine checks of the text's own metatheory, which no chapter
 quotes and `lake build` does not cover. `Audit.lean` checks the string core of
-chapter 1, and `Rules.lean` checks §1.7–1.9. Run them from `lean/` with
-`lake env lean audit/Audit.lean` and `lake env lean audit/Rules.lean` whenever
-the definitions they model change.
+chapter 1, `Rules.lean` checks §1.7–1.9, and `Spec.lean` is a model of
+`metalanguage-spec.md`. Run each from `lean/`, for example with
+`lake env lean audit/Spec.lean`, whenever the definitions it models change.
 
 ### 7.3 Dev container
 
@@ -239,7 +318,7 @@ shared. `devcontainer.env` (secrets) stays gitignored.
 4. Write chapter 01 and the Lean skeleton. **Commit**, then stop for review;
    review changes go in a follow-up commit.
 5. Write the remaining chapters in order, without stopping, **committing after
-   each chapter** (appendices after chapter 12). All chapters are written by
+   each chapter** (appendices after chapter 15). All chapters are written by
    one author for consistent notation; after each, a separate reviewer
    subagent checks the proofs case by case for gaps and hand-waving, and its
    findings are fixed before moving on.
@@ -251,4 +330,4 @@ Commits go on branch `aicode`. Message form:
 
 Full metatheory of MLTT, CIC and System F; the unification algorithm for
 higher-order patterns (described, not specified); Mathlib; philosophy of
-intuitionism beyond BHK.
+intuitionism beyond BHK; proofs about cardinals, constructible sets and forcing.

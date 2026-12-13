@@ -52,60 +52,33 @@ theorem unique_class {s s' : S} {t : List C} (h : IsE args res s t) (h' : IsE ar
 theorem injective {s : S} {ss : List S} {t u a b : List C} (ht : IsE args res s t)
     (hu : IsE args res s u) (h : t ++ a = u ++ b) : t = u ∧ a = b := splitE ht u a b hu h
 
-/-- The parsing counter. -/
-def run (args : C → List S) : Nat → List C → Nat
-  | n, [] => n
-  | n, c :: w => run args (n - 1 + (args c).length) w
+/-- What is left of a string when reading starts with the counter at `n` and stops as
+soon as the counter is 0. -/
+def rest (args : C → List S) : Nat → List C → List C
+  | _, [] => []
+  | 0, c :: v => c :: v
+  | n + 1, c :: v => rest args (n + (args c).length) v
 
-theorem run_append (n : Nat) (a b : List C) : run args n (a ++ b) = run args (run args n a) b := by
-  induction a generalizing n with
-  | nil => rfl
-  | cons c a ih => exact ih _
-
-mutual
-/-- Claim (ii). -/
-theorem afterE {s : S} {t : List C} : IsE args res s t → ∀ n, run args (n + 1) t = n
-  | .mk c a _ ha _, n => by simpa [run] using afterA ha n
-theorem afterA {ss : List S} {a : List C} : IsA args res ss a →
-    ∀ n, run args (n + ss.length) a = n
-  | .nil, n => rfl
-  | .cons s ss t w ht hw, n => by
-    rw [run_append, List.length_cons, ← Nat.add_assoc, afterE ht, afterA hw]
-end
+theorem rest_zero (w : List C) : rest args 0 w = w := by cases w <;> rfl
 
 mutual
-/-- Claim (i): before each symbol `c` of `t` is read the counter is at least `n + 1`. -/
-theorem beforeE {s : S} {t : List C} : IsE args res s t → ∀ n p c q, t = p ++ c :: q →
-    n + 1 ≤ run args (n + 1) p
-  | .mk c a _ ha _, n, p, d, q, h => by
-    cases p with
-    | nil => exact Nat.le_refl _
-    | cons e p =>
-      simp only [List.cons_append, List.cons.injEq] at h
-      obtain ⟨he, h⟩ := h
-      subst he
-      simpa [run] using beforeA ha n p d q h
-theorem beforeA {ss : List S} {a : List C} : IsA args res ss a → ∀ n p c q, a = p ++ c :: q →
-    n + 1 ≤ run args (n + ss.length) p
-  | .nil, n, p, d, q, h => by simp at h
-  | .cons s ss t w ht hw, n, p, d, q, h => by
-    rw [List.length_cons, ← Nat.add_assoc]
-    rcases List.append_eq_append_iff.1 h with ⟨r, h1, h2⟩ | ⟨r, h1, h2⟩
-    · subst h1
-      rw [run_append, afterE ht]
-      exact beforeA hw n r d q h2
-    · cases r with
-      | nil =>
-        simp only [List.append_nil] at h1
-        subst h1
-        rw [afterE ht]
-        simpa [run] using beforeA hw n [] d q (by simpa using h2.symm)
-      | cons e r =>
-        have := beforeE ht (n + ss.length) p e r h1
-        omega
+/-- Correctness of parsing (§1.6): reading an expression `t` lowers the counter by 1. -/
+theorem restE {s : S} {t : List C} : IsE args res s t → ∀ n w,
+    rest args (n + 1) (t ++ w) = rest args n w
+  | .mk c a _ ha _, n, w => by
+    show rest args (n + (args c).length) (a ++ w) = rest args n w
+    exact restA ha n w
+theorem restA {ss : List S} {a : List C} : IsA args res ss a → ∀ n w,
+    rest args (n + ss.length) (a ++ w) = rest args n w
+  | .nil, _, _ => rfl
+  | .cons s ss t b ht hb, n, w => by
+    rw [List.append_assoc, List.length_cons, ← Nat.add_assoc, restE ht, restA hb]
 end
+
+/-- Reading with the counter at 1 stops exactly at the end of the expression. -/
+theorem parse {s : S} {t : List C} (h : IsE args res s t) (w : List C) :
+    rest args 1 (t ++ w) = w := (restE h 0 w).trans (rest_zero w)
 
 #print axioms splitE
 #print axioms unique_class
-#print axioms afterE
-#print axioms beforeE
+#print axioms parse
