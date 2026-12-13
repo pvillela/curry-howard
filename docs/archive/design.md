@@ -40,7 +40,10 @@ Instead the metatheory is made explicit and first-class:
 3. **Reasoning principles, listed exhaustively.** Intuitionistic many-sorted
    first-order logic; definition by structural recursion; proof by structural
    induction and by rule induction. Any classical step is flagged. Strength:
-   roughly Heyting arithmetic.
+   roughly Heyting arithmetic. Inductive definitions and rule sets are not
+   objects, so theorems about all of them are schemas. No statement may contain
+   an inductive definition that varies with a quantified object. *(Added
+   2026-12-13 after an audit of chapter 1.)*
 4. **Strength notes.** Each major theorem carries a note stating what it
    actually requires of the metatheory, and whether its proof is
    constructive.
@@ -142,7 +145,8 @@ mapped onto the formal chapter it extends.
   it.
 - GitHub runs Markdown over the formulas before MathJax sees them, so the
   following rules apply. *(Added 2026-12-12, after testing against GitHub's
-  renderer; `\textsc` was specified originally, but MathJax 3 lacks it.)*
+  renderer; `\textsc` was specified originally, but GitHub's converter
+  lacks it.)*
   - No backslash followed by punctuation, because GitHub drops the backslash.
     Use `\ ` for `\,` and `\;`, `\negthinspace` for `\!`, `\lbrace` and
     `\rbrace` for `\{` and `\}`, and `\cr` for `\\`.
@@ -154,7 +158,21 @@ mapped onto the formal chapter it extends.
   - Inside a list item, a display formula is on one line, `$$…$$`, with a blank
     line before and after. It contains no `\begin…\end`, which GitHub does not
     render there; put an `array` outside the list.
+  - A full stop, comma or semicolon after an inline formula goes inside it, as
+    in `$x.$`. GitHub makes each formula a separate box, and a browser may
+    otherwise start a new line between the box and the punctuation.
+  - GitHub stops rendering formulas once a page's total cost passes 2,000, where
+    a formula costs one plus its number of `{`. Chapter 1 costs about 1,830. Keep
+    each file below 1,900, by preferring `\mathcal R` to `\mathcal{R}` or by
+    splitting the chapter.
+- `tools/check.mjs` checks a chapter against these rules and prints its cost.
+  Run it after every change to a formula, from the project root:
+  `node tools/check.mjs docs/<chapter>.md`. Its header gives the one-time
+  install command.
 - The index carries a notation table; each symbol is introduced before use.
+- A term is set in bold italics, `***term***`, at the place where it is defined
+  and nowhere else. Plain italics are for emphasis, labels such as *Proof*, and
+  mentions before the definition.
 
 ## 6. Pedagogy
 
@@ -196,6 +214,12 @@ A Lake project: `lean/lean-toolchain` (`leanprover/lean4:v4.35.0`),
 `lean/lakefile.lean`, and `lean/CurryHoward/ChNN.lean`, one module per
 chapter. Core Lean 4 only, no Mathlib. `lake build` checks every module, so
 nothing quoted in a chapter is unchecked. `lean/.lake/` is gitignored.
+
+`lean/audit/` holds machine checks of the text's own metatheory, which no chapter
+quotes and `lake build` does not cover. `Audit.lean` checks the string core of
+chapter 1, and `Rules.lean` checks §1.7–1.9. Run them from `lean/` with
+`lake env lean audit/Audit.lean` and `lake env lean audit/Rules.lean` whenever
+the definitions they model change.
 
 ### 7.3 Dev container
 
