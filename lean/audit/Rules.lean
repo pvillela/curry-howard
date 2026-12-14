@@ -5,7 +5,7 @@ here, not functions into `Bool`. Not part of the `CurryHoward` library.
 Run from `lean/`: `lake env lean audit/Rules.lean`
 -/
 
-/- Definitions 1.19-1.20: a rule has values for its metavariables (V), premise patterns,
+/- Definitions 1.22-1.23: a rule has values for its metavariables (V), premise patterns,
    a conclusion pattern and a side condition. A rule set over J is a family of rules. -/
 structure Rule (J : Type) where
   V : Type
@@ -50,7 +50,7 @@ theorem closed {R : RuleSet J} (i : R.I) (a : (R.rule i).V) (hs : (R.rule i).sid
   obtain ⟨D, hD⟩ := finChoice _ (fun j D => PreDer.wf D ∧ D.concl = (R.rule i).prem a j) h
   exact ⟨.node i a D, ⟨hs, hD⟩, rfl⟩
 
-/-- Theorem 1.24, rule induction. -/
+/-- Theorem 1.27, rule induction. -/
 theorem ruleInd {R : RuleSet J} (φ : J → Prop)
     (h : ∀ i a, (R.rule i).side a → (∀ j, φ ((R.rule i).prem a j)) → φ ((R.rule i).concl a))
     {j : J} (hj : Derivable R j) : φ j := by
@@ -58,14 +58,14 @@ theorem ruleInd {R : RuleSet J} (φ : J → Prop)
   induction D with
   | node i a D ih => exact h i a hD.1 (fun j => (hD.2 j).2 ▸ ih j (hD.2 j).1)
 
-/-- Lemma 1.25, inversion. -/
+/-- Lemma 1.28, inversion. -/
 theorem inversion {R : RuleSet J} {j : J} (hj : Derivable R j) :
     ∃ i a, (R.rule i).side a ∧ (R.rule i).concl a = j ∧
       ∀ m, Derivable R ((R.rule i).prem a m) := by
   obtain ⟨⟨i, a, D⟩, hD, rfl⟩ := hj
   exact ⟨i, a, hD.1, rfl, fun m => ⟨D m, hD.2 m⟩⟩
 
-/-- Definition 1.30: lists of judgments, `occ`, and the rule set `R^h`. -/
+/-- Definition 1.33: lists of judgments, `occ`, and the rule set `R^h`. -/
 inductive Js (J : Type) | nil | snoc (H : Js J) (K : J)
 def occ (j : J) : Js J → Prop
   | .nil => False
@@ -88,20 +88,20 @@ theorem occ_ofFin {j : J} : ∀ (k : Nat) (f : Fin k → J), occ j (ofFin k f) �
     · obtain ⟨m, hm⟩ := occ_ofFin k _ h
       exact ⟨_, hm⟩
 
-/-- Definition 1.31. -/
+/-- Definition 1.34. -/
 def RuleDerivable (R : RuleSet J) (ρ : Rule J) : Prop :=
   ∀ a, ρ.side a → Derivable R.h (ofFin ρ.k (ρ.prem a), ρ.concl a)
 def Admissible (R : RuleSet J) (ρ : Rule J) : Prop :=
   ∀ a, ρ.side a → (∀ m, Derivable R (ρ.prem a m)) → Derivable R (ρ.concl a)
 def SubRS (R R' : RuleSet J) : Prop := ∀ i, ∃ i', R'.rule i' = R.rule i
 
-/-- Lemma 1.32(1). -/
+/-- Lemma 1.35(1). -/
 theorem mono {R R' : RuleSet J} (hs : SubRS R R') {j : J} (h : Derivable R j) : Derivable R' j := by
   refine ruleInd (Derivable R') (fun i => ?_) h
   obtain ⟨i', e⟩ := hs i
   rw [← e]; exact closed i'
 
-/-- Lemma 1.32(2), in the general form proved in the text. -/
+/-- Lemma 1.35(2), in the general form proved in the text. -/
 theorem discharge {R : RuleSet J} {p : Js J × J} (h : Derivable R.h p) :
     (∀ K, occ K p.1 → Derivable R K) → Derivable R p.2 := by
   refine ruleInd (fun p => (∀ K, occ K p.1 → Derivable R K) → Derivable R p.2) ?_ h
@@ -116,7 +116,7 @@ theorem sub_h {R R' : RuleSet J} (hs : SubRS R R') : SubRS R.h R'.h := by
   | none => exact ⟨none, rfl⟩
   | some i => obtain ⟨i', e⟩ := hs i; exact ⟨some i', congrArg lift e⟩
 
-/-- Lemma 1.32(3). -/
+/-- Lemma 1.35(3). -/
 theorem derivable_ext {R R' : RuleSet J} (hs : SubRS R R') {ρ : Rule J} (h : RuleDerivable R ρ) :
     RuleDerivable R' ρ ∧ Admissible R' ρ := by
   have h' : RuleDerivable R' ρ := fun a ha => mono (sub_h hs) (h a ha)
@@ -124,7 +124,7 @@ theorem derivable_ext {R R' : RuleSet J} (hs : SubRS R R') {ρ : Rule J} (h : Ru
   obtain ⟨m, rfl⟩ := occ_ofFin _ _ hK
   exact hp m
 
-/- Theorem 1.33. The judgment `n even` is represented by `n`. -/
+/- Theorem 1.36. The judgment `n even` is represented by `n`. -/
 abbrev evz : Rule Nat := ⟨Unit, 0, fun _ m => m.elim0, fun _ => 0, fun _ => True⟩
 abbrev evss : Rule Nat := ⟨Nat, 1, fun n _ => n, fun n => n+2, fun _ => True⟩
 abbrev ev4 : Rule Nat := ⟨Nat, 1, fun n _ => n, fun n => n+4, fun _ => True⟩

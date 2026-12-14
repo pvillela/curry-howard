@@ -19,7 +19,7 @@ the metalanguage, since Lean is much stronger.
 
 namespace Derive
 
-/-- The assumptions S1-S6. S4 is not needed here. -/
+/-- The assumptions S1-S6, except S4, which is a hypothesis of `identity_decidable`. -/
 structure Strings where
   Str : Type
   IsSym : Str → Prop
@@ -55,6 +55,23 @@ theorem stringInduction (φ : M.Str → Prop) (h0 : φ M.e)
       · rw [M.len_app a u ha] at hv
         exact h1 a u ha (ih u (Nat.succ.inj hv))
   exact fun v => key _ v rfl
+
+/-- Any two strings are identical or not. -/
+theorem identity_decidable (S4 : ∀ a b, M.IsSym a → M.IsSym b → a = b ∨ a ≠ b) :
+    ∀ v w : M.Str, v = w ∨ v ≠ w := by
+  refine stringInduction M (fun v => ∀ w, v = w ∨ v ≠ w) ?_ ?_
+  · intro w
+    rcases M.split w with rfl | ⟨b, u, hb, rfl⟩
+    · exact Or.inl rfl
+    · exact Or.inr fun h => M.app_ne b u hb h.symm
+  · intro a v ha ih w
+    rcases M.split w with rfl | ⟨b, u, hb, rfl⟩
+    · exact Or.inr (M.app_ne a v ha)
+    · rcases S4 a b ha hb with rfl | hab
+      · rcases ih u with rfl | hvu
+        · exact Or.inl rfl
+        · exact Or.inr fun h => hvu (M.cancel _ _ _ _ ha ha h).2
+      · exact Or.inr fun h => hab (M.cancel _ _ _ _ ha hb h).1
 
 /-- The concatenation `t_1 … t_k`. -/
 def cat : (k : Nat) → (Fin k → M.Str) → M.Str
@@ -322,6 +339,7 @@ theorem recS_clauses (e0 : P → V) (e1 : P → C → List C → Prog P V 1) (y 
 end Spec
 
 #print axioms Derive.stringInduction
+#print axioms Derive.identity_decidable
 #print axioms Derive.structuralInduction
 #print axioms Spec.S5
 #print axioms Spec.S6

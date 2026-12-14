@@ -21,36 +21,48 @@ Feferman, which presents a formal theory called FS₀ for the same purpose.
 
 ## 1. Objects
 
-There is one kind of object: ***strings***. Some strings are ***symbols***. A
-***variable*** is a letter of the metalanguage, such as $x,$ $n$ or $A,$ that stands
-for an arbitrary string. It is not a symbol, and never occurs in a string.
-Chapter 1 also calls it a *metavariable*.
+There is one kind of object: ***strings***. Some strings are ***symbols***.
 
 [Corcoran, Frank and Maloney study theories whose objects are strings, as here. The
 objects of Feferman's FS₀ are binary trees instead. Feferman mentions strings as
 the standard alternative.]
 
-## 2. Terms
+## 2. Variables and metaterms
 
-A ***term*** is notation for a string. Terms are built from
+A ***variable*** is a mark that is not a symbol and can be told apart from every symbol
+and every other variable. There are as many variables as needed. A variable stands for
+an arbitrary string and never occurs in a string. Chapter 1 also calls it a
+*metavariable*.
 
-- variables, the empty string $\varepsilon,$ and the symbols introduced so far;
-- concatenation, $t\ u;$ and
-- functions introduced by item 8, and the length of item 7, written
-  $f(t_1, \dots, t_n).$ This is always some string,
-  but something is assumed about it only for arguments of the stated classes.
+***Metaterms*** are formed by these rules, and by no others:
+
+1. Every variable, every symbol introduced so far and $\varepsilon$ is a metaterm.
+2. If $t$ and $u$ are metaterms, then so is $t\ u.$
+3. If $f$ is a function with $n$ arguments, introduced by item 8, or the length of
+   item 7, and $t_1, \dots, t_n$ are metaterms, then so is $f(t_1, \dots, t_n).$
+
+When strings are given as the values of its variables, a metaterm has a string as its
+value. For a function this is always some string, but something is assumed about it only
+for arguments of the stated classes.
+
+Variables and metaterms are what we write. They are not objects, and these rules are not
+an inductive definition in the sense of item 6.
 
 ## 3. Statements
 
-The ***atomic statements*** are
+***Statements*** are formed by these rules, and by no others:
 
-- identities, $t \equiv u;$ and
-- membership statements: "the string $t$ is a symbol" and, for each class $s$
-  introduced by item 6, "the string $t$ is of class $s$".
+1. If $t$ and $u$ are metaterms, then these are statements, called ***atomic
+   statements***: the identity $t \equiv u;$ and the membership statements, which say
+   that $t$ is a symbol or, for a class $s$ introduced by item 6, that $t$ is of class
+   $s.$
+2. Absurdity is a statement.
+3. If $\varphi$ and $\psi$ are statements, then so are: $\varphi$ and $\psi;$ $\varphi$
+   or $\psi;$ if $\varphi,$ then $\psi.$
+4. If $\varphi$ is a statement and $x$ a variable, then so are: for all strings $x,$
+   $\varphi;$ there exists a string $x$ such that $\varphi.$
 
-***Statements*** are built from atomic statements and absurdity with "and", "or",
-"implies", "for all strings $x$" and "there exists a string $x$". "Not" is
-"implies absurdity".
+"Not" is "implies absurdity".
 
 [Feferman's FS₀ has the same two kinds of atomic statement: identities
 $t_1 = t_2,$ and statements $t \in S,$ which say that an object $t$ belongs to a
@@ -64,7 +76,7 @@ Quantifiers over a class are abbreviations.
   string $x$ such that $x$ is of class $s$ and $\varphi(x)$".
 
 A ***predicate*** is a statement with variables in it. A name for a predicate or a
-term is an abbreviation, and is used only after it has been defined.
+metaterm is an abbreviation, and is used only after it has been defined.
 
 There are no variables for classes, functions, predicates or definitions. A
 result about all of them is a ***schema***: one result for each definition that is
@@ -163,7 +175,7 @@ as a principle of its own (P2).
 For each argument of a function, and for its values, a class is stated. In this item,
 the symbols and the strings count as classes too.
 
-**Explicit definition.** $f(x_1, \dots, x_n) := e,$ where $e$ is a term in
+**Explicit definition.** $f(x_1, \dots, x_n) := e,$ where $e$ is a metaterm in
 $x_1, \dots, x_n.$
 
 **Structural recursion** (P2). Let $s$ be a class and $y$ a list of parameters. For
@@ -171,7 +183,7 @@ each constructor $c$ with result class $s$ there is one clause
 
 $$f(y, c\ x_1 \cdots x_k) := e.$$
 
-The term $e$ may use $y,$ $x_1, \dots, x_k,$ earlier functions, and recursive calls
+The metaterm $e$ may use $y,$ $x_1, \dots, x_k,$ earlier functions, and recursive calls
 $f(t, x_i),$ where $s_i$ is $s.$ The parameters $t$ may themselves contain recursive
 calls. If several classes are defined together, several functions may be defined
 together in the same way.
@@ -179,7 +191,7 @@ together in the same way.
 **Recursion on strings.** The clauses are for $f(y, \varepsilon)$ and
 $f(y, a\ v),$ with $a$ a symbol. Recursive calls are on $v.$
 
-**Case distinctions.** Instead of a term $e,$ a clause of any kind may have the form
+**Case distinctions.** Instead of a metaterm $e,$ a clause of any kind may have the form
 "if $\psi,$ then $e_1,$ and otherwise $e_2$", where $e_1$ and $e_2$ may again have
 this form. The statement $\psi$ may contain the same things as $e,$ but a recursive
 call in it must not contain a variable bound by a quantifier of $\psi.$
@@ -230,6 +242,10 @@ $\varepsilon$ or of the form $a\ u.$
   and $\mathsf{S}\ |u| \equiv \mathsf{S}\ n,$ hence $|u| \equiv n.$ By the induction
   hypothesis, $\varphi(u)$ holds. Hence $\varphi(a\ u)$ holds. ∎
 
+**Identity of strings is decidable.** For all strings $v$ and $w,$ $v \equiv w$ or
+$v \not\equiv w.$ The proof is by string induction on $v,$ for all $w$ at once, and
+uses S2–S5.
+
 **Structural induction.** Choose a statement $\varphi_s(x)$ for each class $s$
 introduced by one inductive definition. Suppose that, for each constructor $c$ and
 all $x_1, \dots, x_k$ of its argument classes, $\varphi_s(c\ x_1 \cdots x_k)$ follows
@@ -256,7 +272,7 @@ $x \equiv \varepsilon\ x\ \varepsilon.$
 others use structural induction or exhaustion:
 
 - unique splitting, distinctness (F2) and injectivity (F3) of constructors;
-- identity is decidable, and every object has only one class;
+- every object has only one class;
 - the values of a function defined by item 8 are of the class stated for them, and
   the clauses determine exactly one value for all arguments of the stated classes
   (by induction on the last argument, for all parameters at once);
@@ -303,10 +319,10 @@ investigated whether the course could manage with less.
 
 **Machine check.** `lean/audit/Spec.lean` has two parts.
 
-1. It derives string induction and structural induction as in item 9. The assumptions
-   about strings and classes are hypotheses there, and the only induction used is on
-   natural numbers. Lean's own natural numbers stand for the class $\mathbb{N},$ so the
-   two facts about numbers in item 9 are not checked.
+1. It derives string induction, the decidability of identity and structural induction as
+   in item 9. The assumptions about strings and classes are hypotheses there, and the
+   only induction used is on natural numbers. Lean's own natural numbers stand for the
+   class $\mathbb{N},$ so the two facts about numbers in item 9 are not checked.
 2. It contains a model of the central parts of items 5–8, for arbitrary signatures:
    S1–S6, again with Lean's natural numbers, formation, exhaustion, and one recursive
    definition whose clauses each make finitely many recursive calls. It proves,

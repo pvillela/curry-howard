@@ -248,6 +248,11 @@ chapter 14, except for its ordinals and surveys, and on chapter 6.
 - A term is set in bold italics, `***term***`, at the place where it is defined
   and nowhere else. Plain italics are for emphasis, labels such as *Proof*, and
   mentions before the definition.
+- Metalanguage connectives and quantifiers (*and*, *or*, *if … then*, *not*, *for
+  all*, *there exists … such that*, *absurdity*) are in italics wherever the text
+  shows a statement: displayed, quoted, or given as the meaning of a name such as
+  $\varphi$. In a formula, use `\textit{…}`. In all other sentences they are plain.
+  Code font is for Lean only. *(Added 2026-12-13 in the chapter 1 review.)*
 
 ## 6. Pedagogy
 

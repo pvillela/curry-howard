@@ -4,7 +4,7 @@ counter, for arbitrary signatures. Not part of the `CurryHoward` library.
 Run from `lean/`: `lake env lean audit/Audit.lean`
 -/
 
-/- Expressions exactly as in Definition 1.4: strings (lists) of constructor symbols.
+/- Expressions exactly as in Definition 1.7: strings (lists) of constructor symbols.
    S = class symbols, C = constructor symbols, args/res = the signature of each constructor. -/
 variable {S C : Type} {args : C → List S} {res : C → S}
 
@@ -18,7 +18,7 @@ inductive IsA (args : C → List S) (res : C → S) : List S → List C → Prop
 end
 
 mutual
-/-- Lemma 1.11, unique splitting. -/
+/-- Lemma 1.14, unique splitting. -/
 theorem splitE {s : S} {t : List C} : IsE args res s t → ∀ (u w v : List C),
     IsE args res s u → t ++ w = u ++ v → t = u ∧ w = v
   | .mk c a _ ha _, u, w, v, hu, h => by
