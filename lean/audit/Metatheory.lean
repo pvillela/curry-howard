@@ -187,8 +187,7 @@ theorem injectivity (c : D.C) (t u : Fin (D.ar c) → M.Str) (ht : ∀ i, D.P (D
     (fun i p q => D.uniqueSplitting _ _ (ht i) _ p q (hu i)) (by rw [h])).1
 end Classes
 
-/-- The definitions of N, + and len, as hypotheses about new marks. (Outside) is left out for +,
-    because it is not used. -/
+/-- The definitions of N, + and len, as hypotheses about new marks. -/
 structure Numbers (M : Strings) where
   Z : M.Str
   S : M.Str
@@ -200,8 +199,9 @@ structure Numbers (M : Strings) where
   formS : ∀ x, N x → N (M.app S x)
   exh : ∀ y, N y → y = Z ∨ ∃ x, N x ∧ y = M.app S x
   add : M.Str → M.Str → M.Str
-  addZ : ∀ m, add m Z = m
-  addS : ∀ m n, N n → add m (M.app S n) = M.app S (add m n)
+  addZ : ∀ m, N m → add m Z = m
+  addS : ∀ m n, N m → N n → add m (M.app S n) = M.app S (add m n)
+  addO : ∀ m n, ¬ (N m ∧ N n) → add m n = M.e
   len : M.Str → M.Str
   lenE : len M.e = Z
   lenS : ∀ z x, M.Sym z → len (M.app z x) = M.app S (len x)
@@ -234,19 +234,82 @@ theorem succ_inj (m n : M.Str) (h : M.app A.S m = M.app A.S n) : m = n :=
 
 /-- Part 4. -/
 theorem add_N (m : M.Str) (hm : A.N m) : ∀ n, A.N n → A.N (A.add m n) :=
-  A.induction _ (by rw [A.addZ]; exact hm)
-    fun n hn ih => by rw [A.addS m n hn]; exact A.formS _ ih
+  A.induction _ (by rw [A.addZ m hm]; exact hm)
+    fun n hn ih => by rw [A.addS m n hm hn]; exact A.formS _ ih
 
 /-- Part 5. -/
 theorem len_N : ∀ x, A.N (A.len x) :=
   M.si _ (by rw [A.lenE]; exact A.formZ)
     fun z x hz ih => by rw [A.lenS z x hz]; exact A.formS _ ih
 
-/-- The example in §0.5.2. -/
-theorem add_assoc (x m : M.Str) (hm : A.N m) :
+/-! The examples in "Class conditions", §0.5.2. -/
+
+theorem e_not_N : ¬ A.N M.e := fun h => by
+  rcases A.exh _ h with h | ⟨n, _, h⟩
+  · exact M.s3 A.Z M.e A.newZ (by rw [M.app_e]; exact h.symm)
+  · exact M.s3 _ _ A.newS h.symm
+
+theorem S_not_N : ¬ A.N A.S := fun h => by
+  rcases A.exh _ h with h | ⟨n, hn, h⟩
+  · exact A.new h.symm
+  · have := (M.s2 A.S A.S M.e n A.newS A.newS (by rw [M.app_e]; exact h)).2
+    exact A.e_not_N (this ▸ hn)
+
+theorem outside_passed_on : A.add (A.add A.Z M.e) (M.app A.S A.Z) = M.e := by
+  rw [A.addO A.Z M.e fun h => A.e_not_N h.2]
+  exact A.addO _ _ fun h => A.e_not_N h.1
+
+theorem zero_add : ∀ n, A.N n → A.add A.Z n = n :=
+  A.induction _ (A.addZ _ A.formZ) fun n hn ih => by rw [A.addS _ n A.formZ hn, ih]
+
+theorem zero_add_S : A.add A.Z A.S = M.e ∧ M.e ≠ A.S :=
+  ⟨A.addO _ _ fun h => A.S_not_N h.2, fun h => M.s3 A.S M.e A.newS (by rw [M.app_e]; exact h.symm)⟩
+/-- Membership in N can be decided, given S4. -/
+theorem N_decided (s4 : ∀ x y, M.Sym x → M.Sym y → x = y ∨ x ≠ y) : ∀ x, A.N x ∨ ¬ A.N x := by
+  have hZ : ∀ x, A.N (M.app A.Z x) → x = M.e := fun x h => by
+    rcases A.exh _ h with h | ⟨y, _, h⟩
+    · exact (M.s2 _ _ _ _ A.newZ A.newZ (h.trans (M.app_e _).symm)).2
+    · exact absurd (M.s2 _ _ _ _ A.newZ A.newS h).1 A.new
+  refine M.si _ (.inr A.e_not_N) fun z x hz ih => ?_
+  rcases s4 z A.Z hz A.newZ with rfl | hzZ
+  · rcases M.equality_decidable s4 x M.e with rfl | hx
+    · exact .inl (by rw [M.app_e]; exact A.formZ)
+    · exact .inr fun h => hx (hZ x h)
+  · rcases s4 z A.S hz A.newS with rfl | hzS
+    · rcases ih with hx | hx
+      · exact .inl (A.formS x hx)
+      · refine .inr fun h => ?_
+        rcases A.exh _ h with h | ⟨y, hy, h⟩
+        · exact hzZ (M.s2 _ _ _ _ A.newS A.newZ (h.trans (M.app_e _).symm)).1
+        · exact hx ((M.s2 _ _ _ _ A.newS A.newS h).2 ▸ hy)
+    · refine .inr fun h => ?_
+      rcases A.exh _ h with h | ⟨y, _, h⟩
+      · exact hzZ (M.s2 _ _ _ _ hz A.newZ (h.trans (M.app_e _).symm)).1
+      · exact hzS (M.s2 _ _ _ _ hz A.newS h).1
+
+/-- Associativity for natural numbers. -/
+theorem add_assoc_N (x m : M.Str) (hx : A.N x) (hm : A.N m) :
     ∀ n, A.N n → A.add (A.add x m) n = A.add x (A.add m n) :=
-  A.induction _ (by rw [A.addZ, A.addZ]) fun n hn ih => by
-    rw [A.addS _ n hn, A.addS _ n hn, A.addS _ _ (A.add_N m hm n hn), ih]
+  A.induction _ (by rw [A.addZ _ (A.add_N x hx m hm), A.addZ m hm]) fun n hn ih => by
+    rw [A.addS _ n (A.add_N x hx m hm) hn, A.addS m n hm hn,
+      A.addS x _ hx (A.add_N m hm n hn), ih]
+
+/-- Associativity for all strings, because ε is passed on. -/
+theorem add_assoc (s4 : ∀ x y, M.Sym x → M.Sym y → x = y ∨ x ≠ y) (x m n : M.Str) :
+    A.add (A.add x m) n = A.add x (A.add m n) := by
+  have eL : ∀ n, A.add M.e n = M.e := fun n => A.addO _ _ fun h => A.e_not_N h.1
+  have eR : ∀ x, A.add x M.e = M.e := fun x => A.addO _ _ fun h => A.e_not_N h.2
+  rcases A.N_decided s4 x with hx | hx
+  · rcases A.N_decided s4 m with hm | hm
+    · rcases A.N_decided s4 n with hn | hn
+      · exact A.add_assoc_N x m hx hm n hn
+      · rw [A.addO _ n fun h => hn h.2, A.addO m n fun h => hn h.2, eR]
+    · rw [A.addO x m fun h => hm h.2, A.addO m n fun h => hm h.1, eL, eR]
+  · rcases A.N_decided s4 m with hm | hm
+    · rcases A.N_decided s4 n with hn | hn
+      · rw [A.addO x m fun h => hx h.1, eL, A.addO x _ fun h => hx h.1]
+      · rw [A.addO x m fun h => hx h.1, eL, A.addO m n fun h => hn h.2, eR]
+    · rw [A.addO x m fun h => hx h.1, eL, A.addO m n fun h => hm h.1, eR]
 end Numbers
 
 /-! ## Part 2. The steps of the proof of Theorem 0.12 -/
@@ -553,10 +616,25 @@ theorem new_decided [DecidableEq C] [DecidableEq I] (D : Def C E I) (cs : List D
           exact h ⟨c, all c, hc⟩
   exact fun i a => this _ a (Nat.lt_succ_self _) i
 
+/-! ### Function definitions. Each form is treated first without classes of parameters, when `δ`
+is left out, and then with them. -/
+
 /-- An explicit definition: exactly one function has the values of `e`. -/
 theorem explicit {A : Type} (e : A → List C) : ∃ f : A → List C, (∀ y, f y = e y) ∧
     ∀ g : A → List C, (∀ y, g y = e y) → g = f :=
   ⟨e, fun _ => rfl, fun _ h => funext h⟩
+
+/-- The same, where `δ` says that the parameters are in their classes. -/
+theorem explicit_classes {A : Type} (δ : A → Prop) [DecidablePred δ] (e : A → List C) :
+    let sol := fun f : A → List C => (∀ y, δ y → f y = e y) ∧ ∀ y, ¬ δ y → f y = []
+    ∃ f, sol f ∧ ∀ g, sol g → g = f := by
+  refine ⟨fun y => if δ y then e y else [],
+    ⟨fun y h => ite_eq_left h, fun y h => ite_eq_right h⟩, ?_⟩
+  intro g hg
+  funext y
+  by_cases h : δ y
+  · rw [hg.1 y h, ite_eq_left h]
+  · rw [hg.2 y h, ite_eq_right h]
 
 /-! ### Recursion. A right-hand side, after its recursive calls are evaluated one by one from the
 inside out: finitely many calls, whose parameters may depend on the values of earlier calls. -/
@@ -586,6 +664,32 @@ theorem string_recursion {A : Type} (e0 : A → List C) (e1 : A → C → List C
     intro y
     rw [h1]
     exact congrArg (fun r => eval r (e1 y z x)) (funext fun _ => funext ih)
+
+/-- The same, where `δ` says that the parameters are in their classes. -/
+theorem string_recursion_classes {A : Type} (δ : A → Prop) [DecidablePred δ] (e0 : A → List C)
+    (e1 : A → C → List C → Rhs C A 1) :
+    let sol := fun f : A → List C → List C =>
+      (∀ y, δ y → f y [] = e0 y) ∧
+      (∀ y z x, δ y → f y (z :: x) = eval (fun _ y' => f y' x) (e1 y z x)) ∧
+      (∀ y x, ¬ δ y → f y x = [])
+    ∃ f, sol f ∧ ∀ g, sol g → ∀ x y, g y x = f y x := by
+  intro sol
+  obtain ⟨f, ⟨f0, f1⟩, uniq⟩ := string_recursion (fun y => if δ y then e0 y else [])
+    (fun y z x => if δ y then e1 y z x else .ret [])
+  refine ⟨f, ⟨fun y h => ?_, fun y z x h => ?_, fun y x h => ?_⟩, fun g hg => uniq g ?_ ?_⟩
+  · rw [f0, ite_eq_left h]
+  · rw [f1, ite_eq_left h]
+  · cases x with
+    | nil => rw [f0, ite_eq_right h]
+    | cons z x => rw [f1, ite_eq_right h]; rfl
+  · intro y
+    by_cases h : δ y
+    · rw [hg.1 y h, ite_eq_left h]
+    · rw [hg.2.2 y _ h, ite_eq_right h]
+  · intro y z x
+    by_cases h : δ y
+    · rw [hg.2.1 y z x h, ite_eq_left h]
+    · rw [hg.2.2 y _ h, ite_eq_right h]; rfl
 
 /-- `a` is built by the constructor `p.1` from the strings `p.2`. -/
 def Built (D : Def C E I) (Q : E → List C → Prop) (P : I → List C → Prop) (i : I) (a : List C)
@@ -692,6 +796,34 @@ theorem structural_recursion {A : Type} (D : Def C E I) (Q : E → List C → Pr
       exact stable _ _ (t j) (by simp only [List.length_cons]; omega) (Nat.lt_succ_self _) i y'
   exact ⟨_, hF, fun g hg => funext fun i => funext fun y => funext fun a =>
     unique g (fun i y a => F (a.length + 1) i y a) hg hF _ a (Nat.lt_succ_self _) i y⟩
+
+/-- The same, where each `f i` has its own parameters and classes. `A` is a common type of lists of
+    parameters, and `δ i` says which of them `f i` accepts: those of the right length, with the
+    parameters in their classes. -/
+theorem structural_recursion_classes {A : Type} (δ : I → A → Prop) [∀ i, DecidablePred (δ i)]
+    (D : Def C E I) (Q : E → List C → Prop) (P : I → List C → Prop) (good : Good D Q P)
+    (dec : ∀ i a, P i a ∨ ¬ P i a) (hQ : ∀ s, Splits (Q s))
+    (e : (c : D.K) → A → (Fin (D.ar c) → List C) → Rhs C A (D.ar c)) :
+    let sol := fun f : I → A → List C → List C =>
+      (∀ c y t, δ (D.res c) y → (∀ j, Sum.elim Q P (D.arg c j) (t j)) →
+        f (D.res c) y (D.con c :: cat _ t) =
+          eval (fun j y' => (D.arg c j).elim (fun _ => []) fun i => f i y' (t j)) (e c y t)) ∧
+      (∀ i y a, ¬ (δ i y ∧ P i a) → f i y a = [])
+    ∃ f, sol f ∧ ∀ g, sol g → g = f := by
+  intro sol
+  obtain ⟨f, ⟨f1, f0⟩, uniq⟩ := structural_recursion D Q P good dec hQ
+    (fun c y t => if δ (D.res c) y then e c y t else .ret [])
+  refine ⟨f, ⟨fun c y t h ht => ?_, fun i y a h => ?_⟩, fun g hg => uniq g ⟨?_, ?_⟩⟩
+  · rw [f1 c y t ht, ite_eq_left h]
+  · rcases dec i a with hP | hP
+    · obtain ⟨c, t, rfl, rfl, ht⟩ := (good i a).1 hP
+      rw [f1 c y t ht, ite_eq_right fun hd => h ⟨hd, hP⟩]; rfl
+    · exact f0 i y a hP
+  · intro c y t ht
+    by_cases h : δ (D.res c) y
+    · rw [hg.1 c y t h ht, ite_eq_left h]
+    · rw [hg.2 _ y _ fun hh => h hh.1, ite_eq_right h]; rfl
+  · exact fun i y a h => hg.2 i y a fun hh => h hh.2
 end Model
 
 #print axioms Strings.equality_decidable
@@ -701,6 +833,9 @@ end Model
 #print axioms Numbers.induction
 #print axioms Numbers.add_N
 #print axioms Numbers.len_N
+#print axioms Numbers.outside_passed_on
+#print axioms Numbers.zero_add
+#print axioms Numbers.zero_add_S
 #print axioms Numbers.add_assoc
 #print axioms Model.strings
 #print axioms Model.cond_unique
@@ -710,5 +845,8 @@ end Model
 #print axioms Model.built_unique
 #print axioms Model.new_decided
 #print axioms Model.explicit
+#print axioms Model.explicit_classes
 #print axioms Model.string_recursion
+#print axioms Model.string_recursion_classes
 #print axioms Model.structural_recursion
+#print axioms Model.structural_recursion_classes

@@ -46,8 +46,8 @@ induction.
 ## 0.2 Language
 
 This section describes the language of $\mathbf M.$ An extension of $\mathbf M$ (§0.5) can have
-more marks, but its terms and formulas are formed, read and interpreted in the same way. So everything
-in this section and in §0.3 applies to $\mathbf M$ and to all its extensions.
+more marks, but its terms and formulas are formed, read and interpreted in the same way. So
+everything in this section and in §0.3 applies to $\mathbf M$ and to all its extensions.
 
 ### 0.2.1 Marks
 
@@ -87,10 +87,10 @@ vocabulary has this meaning:
 | $x, y, z, u, v, w, m, n$ | variables |
 | $c, d$ | constants |
 | $f, g$ | function marks |
-| $P, Q$ | class marks |
+| $P, Q, R$ | class marks |
 | $D$ | definitions (§0.5) |
 | $s, t, e$ | terms (§0.2.3) |
-| $\varphi, \psi, \chi, \theta$ | formulas (§0.2.3) |
+| $\varphi, \psi, \chi, \theta, \delta$ | formulas (§0.2.3) |
 | $\Gamma$ | finite lists of formulas |
 | $a, b$ | strings |
 | $\rho$ | assignments (§0.2.6) |
@@ -221,11 +221,13 @@ A formula is ***true*** in an interpretation if it is true under every assignmen
 **The intended interpretation.** $\mathbf M$ and each of its extensions have an ***intended
 interpretation***. The marks of the basic vocabulary denote what §0.2.1 says. Each constant added
 by a definition denotes a symbol, and different constants denote different symbols, as the
-defining stipulations (New a) and (New b) require (§0.5.1). What the class marks and function marks
-added by definitions denote is determined by their defining stipulations: there is exactly one
-class for each of these class marks and exactly one function for each of these function marks such
-that all defining stipulations are true (Theorem 0.12). For example, $\mathsf N$ denotes the class
-of natural numbers, and $+$ denotes addition. By Lemma 0.11, every theorem is true.
+defining stipulations (Constant) and (Difference) require (§0.5.1). What the class marks and
+function marks added by definitions denote is determined by their defining stipulations: there is
+exactly one class for each of these class marks and exactly one function for each of these
+function marks such that all defining stipulations are true (Theorem 0.12). For example,
+$\mathsf N$ denotes the class of natural numbers, and $+$ denotes addition. If $T$ is $\mathbf M$
+or an extension of $\mathbf M,$ then every theorem of $T$ is true in the intended interpretation
+of $T$ (Lemma 0.11).
 
 The interpretation explains why we choose the axioms that we do, but it is not part of
 $\mathbf M$ or of its extensions: a proof (§0.3) uses only axioms, defining stipulations and rules.
@@ -317,20 +319,33 @@ by definitions (§0.5), $\mathsf{cond}$ belongs to $\mathbf M$ itself.
 
 $\mathbf M$ itself never changes. Further marks are introduced by ***definitions***. A definition
 consists of new marks, and of ***defining stipulations***, or ***stipulations*** for short. These
-are formulas that say what the new marks mean. There are two kinds of definitions. Their exact forms
-are given in §0.5.1 and §0.5.2.
+are formulas that say what the new marks mean. There are two kinds of definitions. Their exact
+forms are given in §0.5.1 and §0.5.2. There, the stipulations of each definition are set out in a
+table. For particular definitions, such as that of the natural numbers, the line above the table
+names the definition and the theory to which it is added, and each stipulation has the label of
+the general form of which it is a case. If such a form has one line for each constructor, the
+label also names the constructor.
 
 | Definition | New marks | Defining stipulations |
 |---|---|---|
-| ***Inductive definition*** (§0.5.1) | class marks and constants | say that the new constants denote new symbols, and how the strings in the classes that the new class marks denote are built, for example $\mathsf N(x) \Rightarrow \mathsf N(\mathsf S\ x)$ |
-| ***Function definition*** (§0.5.2) | function marks | say what the values of the functions that the new function marks denote are, for example $m + \mathsf 0 \equiv m$ |
+| ***Inductive definition*** (§0.5.1) | class marks and constants | say that the new constants denote new symbols, and how the strings in the classes that the new class marks denote are built |
+| ***Function definition*** (§0.5.2) | function marks | say what the values of the functions that the new function marks denote are |
 
 **Extensions.** An ***extension*** of $\mathbf M$ is $\mathbf M$ together with a finite list of
 definitions $D_1, \dots, D_n.$ We write $\mathbf M(D_1, \dots, D_n)$ for it. Its vocabulary
 consists of the basic vocabulary and the new marks of all these definitions. Each $D_i$ may use
 the marks of $\mathbf M(D_1, \dots, D_{i-1}),$ which are called the ***earlier*** marks. Its new
-marks must be different from these. We allow $n$ to be 0, so $\mathbf M$ counts as an extension of
-itself.
+marks must be different from these. So $\mathbf M(D_1, \dots, D_n)$ is built step by step:
+$\mathbf M(D_1)$ extends $\mathbf M,$ $\mathbf M(D_1, D_2)$ extends $\mathbf M(D_1),$ and so on.
+The list shows everything that is added to $\mathbf M,$ and each $D_i$ contains only what is new
+in its step. We allow $n$ to be 0, so $\mathbf M$ counts as an extension of itself.
+
+Each $D_i$ is a single definition, either inductive or a function definition. A function
+definition defines one function, except that structural recursion can define one for each of
+several class marks of an inductive definition (§0.5.2). Several functions are otherwise defined
+by several definitions in the list. A function on a newly defined class is defined in a later step
+than the class, as in $\mathbf M(D_{\mathsf N}, D_+),$ where $D_{\mathsf N}$ defines the natural
+numbers and $D_+$ defines addition (§0.5.1, §0.5.2).
 
 An extension is a fixed theory, like $\mathbf M.$ A further definition does not change it, but gives
 another extension. Every theorem of $\mathbf M(D_1, \dots, D_n)$ is also a theorem of
@@ -355,26 +370,28 @@ never assume anything about an object-level system.
 An inductive definition has one or more new class marks. For each new class mark $P,$ it has
 defining stipulations that say how the strings in the class that $P$ denotes are built.
 
-**The natural numbers.** The first inductive definition has the new class mark $\mathsf N,$ and
-the new constants $\mathsf 0$ and $\mathsf S.$ The strings in the class that $\mathsf N$ denotes
-are called ***natural numbers***. They are built in two ways, which two stipulations describe:
+**The natural numbers.** The first definition is inductive. It has the new class mark $\mathsf N,$
+and the new constants $\mathsf 0$ and $\mathsf S.$ The strings in the class that $\mathsf N$
+denotes are called ***natural numbers***.
 
-$$\mathsf N(\mathsf 0)$$
+**Definition** $D_{\mathsf N}$ (natural numbers), added to $\mathbf M$:
 
-$$\mathsf N(x) \Rightarrow \mathsf N(\mathsf S\ x)$$
+| Label | Stipulation | Meaning |
+|---|---|---|
+| Constant | $\mathsf{Sym}(\mathsf 0),$ $\mathsf{Sym}(\mathsf S)$ | $\mathsf 0$ and $\mathsf S$ denote symbols. |
+| Difference | $\mathsf 0 \not\equiv \mathsf S$ | These symbols are different. |
+| Formation for $\mathsf 0$ | $\mathsf N(\mathsf 0)$ | $\mathsf 0$ is a natural number. |
+| Formation for $\mathsf S$ | $\mathsf N(x) \Rightarrow \mathsf N(\mathsf S\ x)$ | If $x$ is a natural number, then so is $\mathsf S\ x.$ |
+| Exhaustion | $\mathsf N(y) \Rightarrow y \equiv \mathsf 0 \curlyvee \bigvee x\ (\mathsf N(x) \curlywedge y \equiv \mathsf S\ x)$ | Every natural number is built as one of the two Formation stipulations says. |
 
 So $\mathsf 0,$ $\mathsf S\ \mathsf 0$ and $\mathsf S\ \mathsf S\ \mathsf 0$ are natural
-numbers. A third stipulation says that every natural number is built in one of these ways:
+numbers.
 
-$$\mathsf N(y) \Rightarrow y \equiv \mathsf 0 \curlyvee \bigvee x\ (\mathsf N(x) \curlywedge y \equiv \mathsf S\ x)$$
-
-The others say that $\mathsf 0$ and $\mathsf S$ denote different symbols:
-
-$$\mathsf{Sym}(\mathsf 0) \qquad\qquad \mathsf{Sym}(\mathsf S) \qquad\qquad \mathsf 0 \not\equiv \mathsf S$$
-
-A constant that denotes the first symbol of the strings built in one of these ways is called a
-***constructor***. Its ***signature*** is a short way to write the stipulation that says how it
-builds strings. The signature $\mathsf 0 : \mathsf N$ stands for the first stipulation above, and
+Each Formation stipulation describes one way to build natural numbers. The first builds the string
+$\mathsf 0,$ and the second builds the string $\mathsf S\ x$ from a natural number $x.$ Each of these
+strings begins with the symbol that one of the new constants denotes: $\mathsf 0$ in the first case,
+$\mathsf S$ in the second. Such a constant is called a ***constructor***. Its ***signature*** is a
+short way to write its Formation stipulation: $\mathsf 0 : \mathsf N$ stands for the first one, and
 $\mathsf S : \mathsf N \to \mathsf N$ for the second.
 
 **Example.** The formulas of a small object-level logic are to be built in two ways: from a
@@ -382,19 +399,26 @@ natural number, giving an atomic formula, and from two formulas, giving an impli
 object-level formulas are strings, unlike the formulas of $\mathbf M$ and its extensions. We
 introduce a class mark $\mathsf{Form},$ and constants $\mathsf p$ and $\mathsf{imp},$ one for each
 way. Their signatures are $\mathsf p : \mathsf N \to \mathsf{Form}$ and
-$\mathsf{imp} : \mathsf{Form} \times \mathsf{Form} \to \mathsf{Form},$ which stand for these
-stipulations:
+$\mathsf{imp} : \mathsf{Form} \times \mathsf{Form} \to \mathsf{Form}.$
 
-$$\mathsf N(x) \Rightarrow \mathsf{Form}(\mathsf p\ x)$$
+This definition, $D_{\mathsf{Form}},$ gives the extension
+$\mathbf M(D_{\mathsf N}, D_{\mathsf{Form}}).$ There is no extension
+$\mathbf M(D_{\mathsf{Form}}),$ because $D_{\mathsf{Form}}$ uses the class mark $\mathsf N,$ which
+is not a mark of $\mathbf M.$ A definition of $\mathsf{Form}$ that is added to $\mathbf M$
+directly would have to introduce $\mathsf N$ as well.
 
-$$\mathsf{Form}(x) \curlywedge \mathsf{Form}(y) \Rightarrow \mathsf{Form}(\mathsf{imp}\ x\ y)$$
+The earlier constants, apart from $\epsilon,$ are $\mathsf 0$ and $\mathsf S,$ so Difference also
+says that the new symbols differ from these.
 
-Again, a third stipulation says that every object-level formula is built in one of these ways:
+**Definition** $D_{\mathsf{Form}}$ (formulas of a small logic), added to $\mathbf M(D_{\mathsf N})$:
 
-$$\mathsf{Form}(z) \Rightarrow \bigvee x\ (\mathsf N(x) \curlywedge z \equiv \mathsf p\ x) \curlyvee \bigvee x \bigvee y\ (\mathsf{Form}(x) \curlywedge \mathsf{Form}(y) \curlywedge z \equiv \mathsf{imp}\ x\ y)$$
-
-Further stipulations say that $\mathsf p$ and $\mathsf{imp}$ denote symbols, different from each
-other and from $\mathsf 0$ and $\mathsf S.$
+| Label | Stipulation | Meaning |
+|---|---|---|
+| Constant | $\mathsf{Sym}(\mathsf p),$ $\mathsf{Sym}(\mathsf{imp})$ | $\mathsf p$ and $\mathsf{imp}$ denote symbols. |
+| Difference | $\mathsf 0 \not\equiv \mathsf p,$ $\mathsf S \not\equiv \mathsf p,$ $\mathsf 0 \not\equiv \mathsf{imp},$ $\mathsf S \not\equiv \mathsf{imp},$ $\mathsf p \not\equiv \mathsf{imp}$ | These symbols are different from each other and from the earlier ones. |
+| Formation for $\mathsf p$ | $\mathsf N(x) \Rightarrow \mathsf{Form}(\mathsf p\ x)$ | If $x$ is a natural number, then $\mathsf p\ x$ is an object-level formula. |
+| Formation for $\mathsf{imp}$ | $\mathsf{Form}(x) \curlywedge \mathsf{Form}(y) \Rightarrow \mathsf{Form}(\mathsf{imp}\ x\ y)$ | If $x$ and $y$ are object-level formulas, then so is $\mathsf{imp}\ x\ y.$ |
+| Exhaustion | $\mathsf{Form}(z) \Rightarrow \bigvee x\ (\mathsf N(x) \curlywedge z \equiv \mathsf p\ x) \curlyvee \bigvee x \bigvee y\ (\mathsf{Form}(x) \curlywedge \mathsf{Form}(y) \curlywedge z \equiv \mathsf{imp}\ x\ y)$ | Every object-level formula is built as one of the two Formation stipulations says. |
 
 The signs $:,$ $\times$ and $\to$ in signatures belong to this description. They are neither marks
 nor object-level signs.
@@ -409,24 +433,15 @@ nor object-level signs.
 
 The signatures determine the defining stipulations:
 
-- (New a) for each constructor $c$:
+| Label | One for each | Stipulation |
+|---|---|---|
+| Constant | constructor $c$ | $\mathsf{Sym}(c)$ |
+| Difference | constructor $c$ and constant $d$ other than $\epsilon$ that is an earlier one or comes before $c$ in the list $c_1, \dots, c_q$ | $d \not\equiv c$ |
+| Formation | constructor $c : Q_1 \times \dots \times Q_k \to P$ | $Q_1(x_1) \curlywedge \dots \curlywedge Q_k(x_k) \Rightarrow P(c\ x_1 \cdots x_k)$ |
+| Exhaustion | class mark $P$ among $P_1, \dots, P_r$ | $P(y) \Rightarrow \dots \curlyvee \bigvee x_1 \cdots \bigvee x_k\ (Q_1(x_1) \curlywedge \dots \curlywedge Q_k(x_k) \curlywedge y \equiv c\ x_1 \cdots x_k) \curlyvee \dots$ |
 
-  $$\mathsf{Sym}(c)$$
-
-- (New b) for each constructor $c$ and each constant $d$ other than $\epsilon$ that is an
-  earlier one or comes before $c$ in the list $c_1, \dots, c_q$:
-
-  $$d \not\equiv c$$
-
-- (Formation) for each constructor $c : Q_1 \times \dots \times Q_k \to P$:
-
-  $$Q_1(x_1) \curlywedge \dots \curlywedge Q_k(x_k) \Rightarrow P(c\ x_1 \cdots x_k)$$
-
-- (Exhaustion) for each $P$ among $P_1, \dots, P_r,$ a formula that joins by
-  $\curlyvee,$ to the right of $\Rightarrow,$ one part for each constructor
-  $c : Q_1 \times \dots \times Q_k \to P$:
-
-  $$P(y) \Rightarrow \dots \curlyvee \bigvee x_1 \cdots \bigvee x_k\ (Q_1(x_1) \curlywedge \dots \curlywedge Q_k(x_k) \curlywedge y \equiv c\ x_1 \cdots x_k) \curlyvee \dots$$
+To the right of $\Rightarrow,$ Exhaustion joins by $\curlyvee$ one part for each constructor
+$c : Q_1 \times \dots \times Q_k \to P.$ The table shows one such part.
 
 For a constructor $c : P,$ Formation is $P(c),$ and the part in Exhaustion is
 $y \equiv c.$ If $P$ has no constructor, Exhaustion for $P$ is $P(y) \Rightarrow \sharp.$
@@ -436,95 +451,134 @@ be formed by finitely many applications of Formation.
 
 ### 0.5.2 Function definitions
 
-**Example.** ***Addition*** is the function that the mark $+$ denotes. Its definition has the new
-function mark $+$ of arity 2, and three defining stipulations:
+**General forms.** There are three forms of function definition. In each, $\vec y$ is a list of
+variables $y_1, \dots, y_h,$ called ***parameters***. In (c), each new function mark has its own
+list.
 
-$$m + \mathsf 0 \equiv m$$
+**Classes of parameters.** Each parameter $y$ among $y_1, \dots, y_h$ may be given an earlier
+class mark $R.$ This is written $y : R,$ and means that the function is meant only for arguments
+in the class that $R$ denotes. A parameter without a class mark may be any string. $\delta$ stands
+for the conjunction of the formulas $R(y),$ one for each parameter that has a class mark. The
+stipulations say that the value is $\epsilon$ if $\delta$ is not true. In (c), $\delta_i$ is
+formed in the same way from the parameters of $f_i.$
 
-$$\mathsf N(n) \Rightarrow m + \mathsf S\ n \equiv \mathsf S\ (m + n)$$
+**(a) Explicit definition.** It has one new function mark $f,$ of arity $h \ge 1.$ $f(\vec y)$
+stands for $f(y_1, \dots, y_h).$ The term $e$ gives the value of $f(\vec y).$ Its constants and
+function marks are earlier ones, and its variables are among $\vec y.$
 
-$$\sim\negthinspace\mathsf N(n) \Rightarrow m + n \equiv \epsilon$$
+| Label | Stipulation |
+|---|---|
+| Explicit | $\delta \Rightarrow f(\vec y) \equiv e$ |
+| Outside | $\sim\negthinspace\delta \Rightarrow f(\vec y) \equiv \epsilon$ |
 
-The first two determine the value of $m + n$ if $n$ is a natural number. The third says that
-the value is $\epsilon$ if $n$ is not a natural number.
+If no parameter has a class mark, $\delta$ and Outside are left out, since Explicit then covers all
+arguments.
 
-**General forms.** There are three forms of function definition. In each, $\vec y$ is a list
-of variables $y_1, \dots, y_h,$ called ***parameters***, and $\vec t$ is a list of $h$ terms.
-$f(\vec y, x)$ stands for $f(y_1, \dots, y_h, x),$ and for $f(x)$ if $h$ is 0.
+**(b) Recursion on strings.** It has one new function mark $f,$ of arity $h + 1.$ Its last
+argument, $x,$ is called the ***recursion argument***. It is not a parameter. $f(\vec y, x)$
+stands for $f(y_1, \dots, y_h, x),$ and for $f(x)$ if $h$ is 0.
 
-The terms $e,$ $e_0,$ $e_1$ and $e_c$ below give the values. A term that begins with a new
-function mark and is part of $e_1$ or $e_c$ is called a ***recursive call***. Its terms
-$\vec t$ may again contain recursive calls.
+The terms $e_0$ and $e_1$ give the values of $f(\vec y, \epsilon)$ and $f(\vec y, z\ x).$ They must
+satisfy these conditions:
 
-**(a) Explicit definition.** It has one new function mark $f,$ of arity $h \ge 1.$ The constants
-and function marks of $e$ are earlier ones, and its variables are among $\vec y.$
+- The variables of $e_0$ are among $\vec y,$ and those of $e_1$ among $\vec y, z, x.$
+- The constants and function marks of $e_0$ are earlier ones, and those of $e_1$ are earlier ones
+  or $f.$
+- The recursion argument of each occurrence of $f$ in $e_1$ is the variable $x$ itself.
 
-- (Explicit)
+A term that begins with $f$ is called a ***recursive call***. For example, if $h$ is 1, then $e_1$
+may contain $f(f(y_1, x), x),$ but not $f(y_1, f(y_1, x)).$
 
-  $$f(\vec y) \equiv e$$
+| Label | Stipulation |
+|---|---|
+| Empty | $\delta \Rightarrow f(\vec y, \epsilon) \equiv e_0$ |
+| Symbol | $\delta \curlywedge \mathsf{Sym}(z) \Rightarrow f(\vec y, z\ x) \equiv e_1$ |
+| Outside | $\sim\negthinspace\delta \Rightarrow f(\vec y, x) \equiv \epsilon$ |
 
-**(b) Recursion on strings.** It has one new function mark $f,$ of arity $h + 1.$ The variables of
-$e_0$ are among $\vec y,$ and those of $e_1$ among $\vec y, z, x.$ The constants and function
-marks of $e_0$ and $e_1$ are earlier ones, except that $e_1$ may contain recursive calls of
-the form $f(\vec t, x).$
+If no parameter has a class mark, $\delta$ and Outside are left out, since every string is $\epsilon$
+or begins with a symbol, so Empty and Symbol then cover all arguments.
 
-- (Empty)
+**(c) Structural recursion.** This form of definition applies to the class marks $P_1, \dots, P_r$
+of one inductive definition. It has a new function mark $f_i$ for some of the class marks $P_i,$
+at least one. Each $f_i$ has its own parameters $\vec y,$ a list of $h_i$ variables, and its own
+$\delta_i.$ The arity of $f_i$ is $h_i + 1.$ The last argument, $x,$ is called the ***recursion
+argument***. It is not a parameter, and $f_i$ is meant for recursion arguments in the class that
+$P_i$ denotes. $f_i(\vec y, x)$ stands for $f_i(y_1, \dots, y_{h_i}, x),$ and for $f_i(x)$ if
+$h_i$ is 0.
 
-  $$f(\vec y, \epsilon) \equiv e_0$$
+For each constructor $c : Q_1 \times \dots \times Q_k \to P_i,$ the term $e_c$ gives the value of
+$f_i(\vec y, c\ x_1 \cdots x_k).$ It must satisfy these conditions:
 
-- (Symbol)
+- Its variables are among $\vec y, x_1, \dots, x_k,$ where $\vec y$ are the parameters of $f_i.$
+- Its constants and function marks are earlier ones or new function marks $f_l.$
+- The recursion argument of each occurrence of a new function mark $f_l$ is the variable $x_j$
+  itself, for some $j$ such that $Q_j$ is $P_l.$
 
-  $$\mathsf{Sym}(z) \Rightarrow f(\vec y, z\ x) \equiv e_1$$
+A term that begins with a new function mark is called a ***recursive call***.
 
-**(c) Structural recursion.** This form of definition applies to the class marks
-$P_1, \dots, P_r$ of one inductive definition.
+| Label | One for each | Stipulation |
+|---|---|---|
+| Constructor | new function mark $f_i$ and constructor $c : Q_1 \times \dots \times Q_k \to P_i$ | $\delta_i \curlywedge Q_1(x_1) \curlywedge \dots \curlywedge Q_k(x_k) \Rightarrow f_i(\vec y, c\ x_1 \cdots x_k) \equiv e_c$ |
+| Outside | new function mark $f_i$ | $\sim\negthinspace(\delta_i \curlywedge P_i(x)) \Rightarrow f_i(\vec y, x) \equiv \epsilon$ |
 
-Structural recursion has one new function mark $f_i$ for each $P_i,$ of arity $h + 1.$ For each
-constructor
-$c : Q_1 \times \dots \times Q_k \to P_i,$ the variables of $e_c$ are among
-$\vec y, x_1, \dots, x_k.$ Its constants and function marks are earlier ones, except that it
-may contain recursive calls of the form $f_l(\vec t, x_j),$ where $Q_j$ is $P_l.$
+If $k$ is 0, the Constructor stipulation is $\delta_i \Rightarrow f_i(\vec y, c) \equiv e_c.$
 
-- (Constructor) for each constructor $c : Q_1 \times \dots \times Q_k \to P_i$:
+If no parameter of $f_i$ has a class mark, $\delta_i$ is left out. Outside remains, with the
+condition $\sim\negthinspace P_i(x).$
 
-  $$Q_1(x_1) \curlywedge \dots \curlywedge Q_k(x_k) \Rightarrow f_i(\vec y, c\ x_1 \cdots x_k) \equiv e_c$$
+**Addition.** ***Addition*** is the function that the mark $+$ denotes. Its definition has form (c),
+for the class mark $\mathsf N.$ It has the new function mark $+$ of arity 2, with the parameter
+$m : \mathsf N$ and the recursion argument $n.$
 
-  If $k$ is 0, the stipulation is $f_i(\vec y, c) \equiv e_c.$
+**Definition** $D_+$ (addition), added to $\mathbf M(D_{\mathsf N})$:
 
-- (Outside) for each $P_i$:
+| Label | Stipulation | Meaning |
+|---|---|---|
+| Constructor for $\mathsf 0$ | $\mathsf N(m) \Rightarrow m + \mathsf 0 \equiv m$ | If $m$ is a natural number, the value for $m$ and $\mathsf 0$ is $m.$ |
+| Constructor for $\mathsf S$ | $\mathsf N(m) \curlywedge \mathsf N(n) \Rightarrow m + \mathsf S\ n \equiv \mathsf S\ (m + n)$ | If $m$ and $n$ are natural numbers, the value for $m$ and $\mathsf S\ n$ is determined by the value for $m$ and $n.$ |
+| Outside | $\sim\negthinspace(\mathsf N(m) \curlywedge \mathsf N(n)) \Rightarrow m + n \equiv \epsilon$ | If $m$ and $n$ are not both natural numbers, the value is $\epsilon.$ |
 
-  $$\sim\negthinspace P_i(x) \Rightarrow f_i(\vec y, x) \equiv \epsilon$$
+**Length.** The function mark $\mathsf{len},$ of arity 1, is defined by recursion on strings (form
+(b)), without parameters.
 
-The definition of addition has form (c), for the class mark $\mathsf N,$ with the parameter
-$m.$
+**Definition** $D_{\mathsf{len}}$ (length), added to $\mathbf M(D_{\mathsf N}, D_+)$:
 
-**Length.** The function mark $\mathsf{len},$ of arity 1, is defined by recursion on strings,
-without parameters:
-
-$$\mathsf{len}(\epsilon) \equiv \mathsf 0$$
-
-$$\mathsf{Sym}(z) \Rightarrow \mathsf{len}(z\ x) \equiv \mathsf S\ \mathsf{len}(x)$$
+| Label | Stipulation | Meaning |
+|---|---|---|
+| Empty | $\mathsf{len}(\epsilon) \equiv \mathsf 0$ | The empty string has length $\mathsf 0.$ |
+| Symbol | $\mathsf{Sym}(z) \Rightarrow \mathsf{len}(z\ x) \equiv \mathsf S\ \mathsf{len}(x)$ | A symbol in front of $x$ increases the length by one. |
 
 In the intended interpretation, its value is the length of a string, as a natural number.
 
-**The arithmetical extension.** The extension of $\mathbf M$ by the definitions of $\mathsf N,$
-$+$ and $\mathsf{len},$ in this order, is called the ***arithmetical extension***. All extensions
-that are used in later chapters begin with these three definitions.
+**The arithmetical extension.** The extension $\mathbf M(D_{\mathsf N}, D_+, D_{\mathsf{len}})$ is
+called the ***arithmetical extension***. All extensions that are used in later chapters begin with
+these three definitions.
 
 **Class conditions.** The defining stipulations give every term a value, also for arguments
-outside the classes for which the function is meant. Such a value has no significance, and
-familiar laws may fail for it. For example, $(\mathsf 0 + \epsilon) + \mathsf S\ \mathsf 0$ has
-the value $\mathsf S,$ but $\mathsf 0 + (\epsilon + \mathsf S\ \mathsf 0)$ has the value
-$\epsilon.$ Therefore:
+outside the classes for which a function is meant. In that case, the value is $\epsilon.$ No class
+that a class mark denotes contains $\epsilon$: it is not a symbol, and the strings of an
+inductively defined class begin with the symbol of a constructor. So if the value $\epsilon$ is
+again the argument of a function that is meant only for such a class, the result is $\epsilon$
+too. For example, $(\mathsf 0 + \epsilon) + \mathsf S\ \mathsf 0$ has the value $\epsilon.$
+The basic function marks $\ast$ and $\mathsf{cond}$ do not check their arguments. For example,
+$\mathsf S\ \epsilon,$ which is short for $\ast(\mathsf S, \epsilon),$ has the value $\mathsf S,$
+which is not a natural number either. Therefore:
 
 - A theorem about a function states the classes of its variables, unless it is true for all
   strings. For example:
 
-  $$\bigwedge x : \mathsf N\ \bigwedge m : \mathsf N\ \bigwedge n : \mathsf N\ \ (x + m) + n \equiv x + (m + n)$$
+  $$\bigwedge n : \mathsf N\ \ \mathsf 0 + n \equiv n$$
+
+  This is not true for all strings: $\mathsf 0 + \mathsf S$ has the value $\epsilon,$ and not
+  $\mathsf S.$
+
+  Some laws, however, hold for all strings, because $\epsilon$ is passed on. For example,
+  $(x + m) + n \equiv x + (m + n)$ is true for all strings: if $x,$ $m$ or $n$ is not a natural
+  number, both sides have the value $\epsilon.$
 
 - The defining stipulations of a function definition do not say to which class the values of the
   function belong. Where we need this, we prove it as a theorem. For example, the sum of two
-  natural numbers is a natural number:
+  natural numbers is a natural number (Theorem 0.8, part 4):
 
   $$\bigwedge m : \mathsf N\ \bigwedge n : \mathsf N\ \ \mathsf N(m + n)$$
 
@@ -653,7 +707,7 @@ $\epsilon$ for $u$ and $v.$ By S1b and Theorem 0.1, $x \equiv \epsilon\ x\ \epsi
 Suppose $P_i(x).$ By Exhaustion, there are a constructor
 $c : Q_1 \times \dots \times Q_k \to P_i$ and $x_1, \dots, x_k$ such that
 $x \equiv c\ x_1 \cdots x_k$ and $Q_1(x_1), \dots, Q_k(x_k).$ If $P_i$ has no constructor,
-Exhaustion says that this case does not occur. By (New a), $c$ is a symbol. So $x$ begins with a
+Exhaustion says that this case does not occur. By (Constant), $c$ is a symbol. So $x$ begins with a
 symbol. If $k$ is 0, this is because $c \equiv c\ \epsilon,$ by Theorem 0.1. We use this in both
 parts of the induction.
 
@@ -679,9 +733,9 @@ Then
 
 $$c\ x_1 \cdots x_k \not\equiv d\ y_1 \cdots y_l$$
 
-*Proof.* By (New a), $c$ and $d$ are symbols. If $k$ is 0, then $c \equiv c\ \epsilon$ by Theorem
+*Proof.* By (Constant), $c$ and $d$ are symbols. If $k$ is 0, then $c \equiv c\ \epsilon$ by Theorem
 0.1, and likewise for $d$ if $l$ is 0. So if the two strings were the same, then $c \equiv d$ by
-S2, against (New b). ∎
+S2, against (Difference). ∎
 
 **Theorem 0.6 (unique splitting).** Let $Q$ be a class mark. Then
 
@@ -698,7 +752,7 @@ Let $c : Q_1 \times \dots \times Q_k \to P_i$ be a constructor. Suppose
 $Q_1(x_1), \dots, Q_k(x_k)$ and the induction hypotheses. Let $y, u, v$ be strings with $P_i(y)$
 and $c\ x_1 \cdots x_k\ u \equiv y\ v.$ By Exhaustion, $y \equiv d\ y_1 \cdots y_l$ for a
 constructor $d$ of $P_i,$ where each $y_j$ belongs to the class required by the signature of $d.$
-By distinctness, $d$ is $c.$ So $l$ is $k,$ and we have $Q_1(y_1), \dots, Q_k(y_k).$ By (New a)
+By distinctness, $d$ is $c.$ So $l$ is $k,$ and we have $Q_1(y_1), \dots, Q_k(y_k).$ By (Constant)
 and S2,
 
 $$x_1\ x_2 \cdots x_k\ u \equiv y_1\ y_2 \cdots y_k\ v$$
@@ -713,7 +767,7 @@ $k \ge 1.$ Then
 
 $$Q_1(x_1) \curlywedge \dots \curlywedge Q_k(x_k) \curlywedge Q_1(y_1) \curlywedge \dots \curlywedge Q_k(y_k) \curlywedge c\ x_1 \cdots x_k \equiv c\ y_1 \cdots y_k \Rightarrow x_1 \equiv y_1 \curlywedge \dots \curlywedge x_k \equiv y_k$$
 
-*Proof.* By (New a) and S2, $x_1 \cdots x_k \equiv y_1 \cdots y_k.$ By Theorem 0.1, we may add
+*Proof.* By (Constant) and S2, $x_1 \cdots x_k \equiv y_1 \cdots y_k.$ By Theorem 0.1, we may add
 $\epsilon$ at the end of both sides. Then unique splitting for $Q_1, \dots, Q_k$ in turn gives
 $x_j \equiv y_j$ for every $j.$ ∎
 
@@ -735,7 +789,7 @@ $x_j \equiv y_j$ for every $j.$ ∎
 1. This is structural induction for $\mathsf N,$ whose constructors are $\mathsf 0 : \mathsf N$
    and $\mathsf S : \mathsf N \to \mathsf N.$
 2. By distinctness.
-3. By (New a) and S2.
+3. By (Constant) and S2.
 4. Suppose $\mathsf N(m).$ By number induction on $n.$ For $\mathsf 0,$
    $m + \mathsf 0 \equiv m,$ which is a natural number. Suppose $\mathsf N(n)$ and
    $\mathsf N(m + n).$ Then $m + \mathsf S\ n \equiv \mathsf S\ (m + n),$ which is a natural
@@ -845,10 +899,10 @@ what the value is, for all arguments.
 denote is determined, and that we can tell for each earlier class whether a given string belongs
 to it.
 
-*An inductive definition.* (New a) is true, because every constant other than $\epsilon$ denotes a
-symbol, and (New b), because different constants have different symbols. Formation and Exhaustion
-are true if and only if the classes that $P_1, \dots, P_r$ denote satisfy the following condition,
-for each $i$ and each string $a$:
+*An inductive definition.* (Constant) is true, because every constant other than $\epsilon$
+denotes a symbol, and (Difference), because different constants have different symbols. Formation
+and Exhaustion are true if and only if the classes that $P_1, \dots, P_r$ denote satisfy the
+following condition, for each $i$ and each string $a$:
 
 > $a$ belongs to the class of $P_i$ if and only if there are a constructor
 > $c : Q_1 \times \dots \times Q_k \to P_i$ and strings $a_1, \dots, a_k,$ such that $a$ is
@@ -861,41 +915,52 @@ There are only finitely many ways to write $a$ as $c\ a_1 \cdots a_k,$ so we can
 induction on the length of $a,$ the condition determines the classes, and there are classes that
 satisfy it.
 
-*An explicit definition.* The stipulation says what the value of $f$ is for all arguments: the
-value of $e.$
+*Function definitions.* The class marks in $\delta$ and $\delta_i$ are earlier ones. So for any given
+parameters, we can tell whether $\delta$ or $\delta_i$ is true. If it is left out, it counts as
+true.
+
+*An explicit definition.* If $\delta$ is true, only (Explicit) applies, and says that the value of
+$f$ is that of $e.$ Otherwise, only (Outside) applies, and the value is $\epsilon.$
 
 *A recursion on strings.* We show by induction on the length of $a$ that the stipulations
 determine the value of $f$ with the last argument $a,$ whatever the other arguments are. These
 other arguments are given to $\vec y$ in what follows.
 
-- If $a$ is empty, only (Empty) applies. It says that the value is that of $e_0.$
-- Otherwise, $a$ is $b\ a'$ in exactly one way, where $b$ is a symbol. Only (Symbol) applies. It says
-  that the value is that of $e_1$ when $z$ is given $b,$ and $x$ is given $a'.$ Every recursive call
-  in $e_1$ has $x$ as its last argument. Since $a'$ is shorter than $a,$ the value of the call is
-  known by the induction hypothesis, whatever its other arguments are. So the value of $e_1$ is
-  determined, working from the innermost recursive calls outwards.
+- If $\delta$ is not true, only (Outside) applies, and the value is $\epsilon.$
+- If $\delta$ is true and $a$ is empty, only (Empty) applies. It says that the value is that of
+  $e_0.$
+- Otherwise, $\delta$ is true, and $a$ is $b\ a'$ in exactly one way, where $b$ is a symbol. Only
+  (Symbol) applies. It says that the value is that of $e_1$ when $z$ is given $b,$ and $x$ is
+  given $a'.$ Every recursive call in $e_1$ has $x$ as its last argument. Since $a'$ is shorter
+  than $a,$ the value of the call is known by the induction hypothesis, whatever its other
+  arguments are. So the value of $e_1$ is determined, working from the innermost recursive calls
+  outwards.
 
 *A structural recursion.* We show the same, by induction on the length of the last argument $a,$
-for all the functions that $f_1, \dots, f_r$ denote together. We can tell whether $a$ belongs to
+for all the functions that the new function marks denote together. We can tell whether $a$ belongs to
 the class of $P_i.$
 
-- If it does not, then (Constructor) does not apply, because by Formation a string
-  $c\ a_1 \cdots a_k,$ where each $a_j$ belongs to the class of $Q_j,$ does belong to it. So only
-  (Outside) applies, and the value is $\epsilon.$
-- If it does, then (Outside) does not apply. By Exhaustion, $a$ is $c\ a_1 \cdots a_k,$ where each
-  $a_j$ belongs to the class of $Q_j.$ Here $c$ and $a_1, \dots, a_k$ are determined by $a,$ as
-  Theorems 0.5 and 0.7 say. These are theorems of the extension by the definitions before this
-  one, and all its axioms and defining stipulations are true. So Lemma 0.11 applies to it, and the
-  two theorems are true. Hence (Constructor) applies in exactly one way. It says that the value is
-  that of $e_c$ when $x_1, \dots, x_k$ are given $a_1, \dots, a_k.$ Every recursive call in $e_c$
-  has some $x_j$ as its last argument, and $a_j$ is shorter than $a.$ So its value is known by the
-  induction hypothesis, and the value of $e_c$ is determined as before. ∎
+- If $\delta_i$ is not true, then (Constructor) does not apply. So only (Outside) applies, and the
+  value is $\epsilon.$
+- If $a$ does not belong to the class, then (Constructor) does not apply either, because by
+  Formation a string $c\ a_1 \cdots a_k,$ where each $a_j$ belongs to the class of $Q_j,$ does
+  belong to it. So only (Outside) applies, and the value is $\epsilon.$
+- If $\delta_i$ is true and $a$ belongs to the class, then (Outside) does not apply. By Exhaustion,
+  $a$ is $c\ a_1 \cdots a_k,$ where each $a_j$ belongs to the class of $Q_j.$ Here $c$ and
+  $a_1, \dots, a_k$ are determined by $a,$ as Theorems 0.5 and 0.7 say. These are theorems of the
+  extension by the definitions before this one, and all its axioms and defining stipulations are
+  true. So Lemma 0.11 applies to it, and the two theorems are true. Hence (Constructor) applies in
+  exactly one way. It says that the value is that of $e_c$ when $x_1, \dots, x_k$ are given
+  $a_1, \dots, a_k.$ Every recursive call in $e_c$ has some $x_j$ as its last argument, and $a_j$
+  is shorter than $a.$ So its value is known by the induction hypothesis, and the value of $e_c$
+  is determined as before. ∎
 
 **Corollary 0.13 (consistency).** $\sharp$ is not a theorem of $\mathbf M,$ nor of any extension of
 $\mathbf M.$
 
-*Proof.* By Theorem 0.12, there is an interpretation in which all axioms and defining stipulations
-are true. By Lemma 0.11, all theorems are true in it. But $\sharp$ is never true. ∎
+*Proof.* Let an extension of $\mathbf M$ be given, possibly $\mathbf M$ itself. By Theorem 0.12, it
+has an interpretation in which all its axioms and defining stipulations are true. By Lemma 0.11,
+all its theorems are true in this interpretation. But $\sharp$ is never true. ∎
 
 **Remarks.**
 
