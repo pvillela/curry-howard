@@ -595,8 +595,7 @@ which is not a natural number either. Therefore:
 
 From here on, and in all later chapters, theorems about strings and their proofs are written in
 English mixed with formulas. This is only a more readable way to write formulas and proofs of an
-extension of $\mathbf M.$ The extension is always the one by all definitions that have been given
-up to that point, apart from those in examples.
+extension of $\mathbf M.$
 
 **Statements.** Every statement about strings stands for a formula, according to the table in
 §0.2.3. In addition, "not" stands for $\sim,$ and "if and only if" for $\Leftrightarrow.$ That $x$
@@ -643,9 +642,8 @@ justification:
 
 ## 0.7 Consequences
 
-The theorems of §0.7.1 are theorems of $\mathbf M.$ Those of §0.7.2 are theorems of every extension
-that contains the definitions they are about, and those of §0.7.3 are theorems of the arithmetical
-extension. By Lemma 0.9, all of them are also theorems of every further extension.
+The theorems of §0.7.1 are theorems of $\mathbf M,$ and those of §0.7.3 are theorems of the
+arithmetical extension. By Lemma 0.9, all of them are also theorems of every further extension.
 
 ### 0.7.1 Strings
 
@@ -685,13 +683,12 @@ $y \equiv u\ v$ where $u$ is a symbol. In the second case, $\epsilon \not\equiv 
 
 ### 0.7.2 Inductive definitions
 
-In this subsection, $P_1, \dots, P_r$ are the class marks of one inductive definition, and
-$c_1, \dots, c_q$ are its constructors.
-
-**Theorem 0.4 (structural induction).** Let formulas $\varphi_i,$ statements about the variable
-$x,$ be given for some of the class marks $P_i,$ at least one, such that $x_1, x_2, \dots$ are not
-free in them. For each constructor $c : Q_1 \times \dots \times Q_k \to P_i$ of a class mark $P_i$
-for which $\varphi_i$ is given, let $\chi_c$ be the formula
+**Theorem 0.4 (structural induction).** Let an extension of $\mathbf M$ be given, and let
+$P_1, \dots, P_r$ be the class marks of one of its inductive definitions. Let formulas
+$\varphi_i$ of this extension, statements about the variable $x,$ be given for some of the class
+marks $P_i,$ at least one, such that $x_1, x_2, \dots$ are not free in them. For each constructor
+$c : Q_1 \times \dots \times Q_k \to P_i$ of a class mark $P_i$ for which $\varphi_i$ is given,
+let $\chi_c$ be the formula
 
 $$\bigwedge x_1 \cdots \bigwedge x_k\ (Q_1(x_1) \curlywedge \dots \curlywedge Q_k(x_k) \curlywedge \psi_1 \curlywedge \dots \curlywedge \psi_k \Rightarrow \varphi_i[c\ x_1 \cdots x_k/x])$$
 
@@ -735,8 +732,8 @@ We prove the conjunction of the formulas $\theta_i$ by string induction on $w.$
 *For* $\epsilon.$ Suppose $\epsilon \equiv u\ x\ v$ and $P_i(x).$ By Theorem 0.2,
 $u \equiv \epsilon,$ or $u \equiv y\ u'$ where $y$ is a symbol. Then $u\ x\ v \equiv c\ (x'\ v),$
 or $u\ x\ v \equiv y\ (u'\ x\ v).$ By S3, neither is $\epsilon.$ This contradicts
-$\epsilon \equiv u\ x\ v.$ So $\varphi_i$ is true by $\sharp$ elimination, and $\theta_i$ is true for
-$\epsilon.$
+$\epsilon \equiv u\ x\ v.$ So $\varphi_i$ is true by $\sharp$ elimination, and $\theta_i$ is true
+for $\epsilon.$
 
 *For* $z\ w,$ where $z$ is a symbol. Suppose $z\ w \equiv u\ x\ v$ and $P_i(x).$ By Theorem 0.2,
 there are two cases.
@@ -748,46 +745,80 @@ there are two cases.
   for which $\varphi_l$ is given, then $\varphi_l$ is true for $x_j$ by the induction hypothesis
   $\theta_l,$ and this is $\psi_j.$ So all the formulas to the left of $\Rightarrow$ in $\chi_c$
   are true, and $\varphi_i$ is true for $c\ x_1 \cdots x_k.$ Since $x \equiv c\ x_1 \cdots x_k,$
-  $\varphi_i$ is true. ∎
+  $\varphi_i$ is true.
+
+In both cases, $\varphi_i$ follows from $z\ w \equiv u\ x\ v$ and $P_i(x).$ So $\theta_i$ is true
+for $z\ w.$ ∎
 
 A proof that uses this theorem is a proof ***by structural induction*** on $x.$
 
-**Theorem 0.5 (distinctness).** Let $c$ and $d$ be different constants other than $\epsilon.$
-Then
+**Theorem 0.5 (distinctness).** Let $c$ and $d$ be different constants of an extension of
+$\mathbf M,$ other than $\epsilon.$ Then
 
 $$c\ x_1 \cdots x_k \not\equiv d\ y_1 \cdots y_l$$
 
-*Proof.* By (Constant), $c$ and $d$ are symbols. If $k$ is 0, then $c \equiv c\ \epsilon$ by Theorem
-0.1, and likewise for $d$ if $l$ is 0. So if the two strings were the same, then $c \equiv d$ by
-S2, against (Difference). ∎
+*Proof.* The only constant in the basic vocabulary is $\epsilon,$ and function definitions add no
+constants. So $c$ and $d$ are constructors of inductive definitions. By the (Constant)
+stipulations of these definitions, $c$ and $d$ are symbols. One of $c$ and $d$ is added after the
+other: by a later definition, or by the same definition but later in its list of constructors. The
+(Difference) stipulations for that constant give $c \not\equiv d$ or $d \not\equiv c,$ and so
+$c \not\equiv d.$
 
-**Theorem 0.6 (unique splitting).** Let $Q$ be a class mark. Then
+Suppose $c\ x_1 \cdots x_k \equiv d\ y_1 \cdots y_l.$ Let $u$ be $x_1 \cdots x_k,$ and $\epsilon$
+if $k$ is 0, and likewise $v$ for $y_1 \cdots y_l.$ By Theorem 0.1, $c\ u \equiv d\ v.$ By S2,
+$c \equiv d.$ This contradicts $c \not\equiv d.$ So
+$c\ x_1 \cdots x_k \not\equiv d\ y_1 \cdots y_l.$ ∎
+
+**Theorem 0.6 (unique splitting).** Let $Q$ be a class mark of an extension of $\mathbf M.$ Then
 
 $$Q(x) \curlywedge Q(y) \curlywedge x\ u \equiv y\ v \Rightarrow x \equiv y \curlywedge u \equiv v$$
 
-*Proof.* For $\mathsf{Sym},$ this is S2. The other class marks are added by inductive
-definitions. We go through these in their order. So let $Q$ be one of $P_1, \dots, P_r,$ and
-suppose that the theorem has been proved for all earlier class marks. We use structural induction
-on $x,$ where $\varphi_i$ is
+*Proof.* For $\mathsf{Sym},$ this is S2. The other class marks are added by the inductive
+definitions of the extension. We prove the theorem for their class marks one definition at a
+time, in the order of the definitions in the extension. So let $D$ be one of these definitions,
+with class marks $P_1, \dots, P_r,$ and suppose that the theorem has been proved for the earlier
+definitions. For each $i,$ let $\varphi_i$ be the formula
 
 $$\bigwedge y \bigwedge u \bigwedge v\ (P_i(y) \curlywedge x\ u \equiv y\ v \Rightarrow x \equiv y \curlywedge u \equiv v)$$
 
-Let $c : Q_1 \times \dots \times Q_k \to P_i$ be a constructor. Suppose
-$Q_1(x_1), \dots, Q_k(x_k)$ and the induction hypotheses. Let $y, u, v$ be strings with $P_i(y)$
-and $c\ x_1 \cdots x_k\ u \equiv y\ v.$ By Exhaustion, $y \equiv d\ y_1 \cdots y_l$ for a
-constructor $d$ of $P_i,$ where each $y_j$ belongs to the class required by the signature of $d.$
-By distinctness, $d$ is $c.$ So $l$ is $k,$ and we have $Q_1(y_1), \dots, Q_k(y_k).$ By (Constant)
-and S2,
+By Theorem 0.4, with a formula for every class mark of $D,$ it suffices to prove $\chi_c$ for each
+constructor $c$ of $D.$ Then $\bigwedge x : P_i\ \ \varphi_i$ is true for each $i,$ and this is the
+theorem for $P_i.$
 
-$$x_1\ x_2 \cdots x_k\ u \equiv y_1\ y_2 \cdots y_k\ v$$
+So let $c : Q_1 \times \dots \times Q_k \to P_i$ be a constructor of $D.$ Suppose
+$Q_1(x_1), \dots, Q_k(x_k)$ and the induction hypotheses. For each $j$ such that $Q_j$ is a class
+mark $P_l$ of $D,$ the induction hypothesis is that $\varphi_l$ is true for $x_j$:
 
-If $k \ge 1,$ then unique splitting for $Q_1$ gives $x_1 \equiv y_1,$ and equality of the rests.
-It is available for $Q_1$: as an induction hypothesis if $Q_1$ is one of $P_1, \dots, P_r,$ and
-as proved before if not. Doing the same for $Q_2, \dots, Q_k$ in turn, we get $x_j \equiv y_j$ for
-every $j,$ and finally $u \equiv v.$ So $c\ x_1 \cdots x_k \equiv y$ and $u \equiv v.$ ∎
+$$\bigwedge y \bigwedge u \bigwedge v\ (P_l(y) \curlywedge x_j\ u \equiv y\ v \Rightarrow x_j \equiv y \curlywedge u \equiv v)$$
 
-**Theorem 0.7 (injectivity).** Let $c : Q_1 \times \dots \times Q_k \to P$ be a constructor with
-$k \ge 1.$ Then
+We show that $\varphi_i$ is true for $c\ x_1 \cdots x_k.$ Let $y, u$ and $v$ be strings with
+$P_i(y)$ and $c\ x_1 \cdots x_k\ u \equiv y\ v.$ By the Exhaustion stipulation of $D,$
+$y \equiv d\ y_1 \cdots y_l$ for a constructor $d$ of $P_i,$ where each $y_j$ belongs to the class
+that the signature of $d$ requires. If $d$ is not $c,$ distinctness gives
+$c\ x_1 \cdots x_k\ u \not\equiv d\ y_1 \cdots y_l\ v.$ This contradicts
+$c\ x_1 \cdots x_k\ u \equiv y\ v,$ so this case does not occur. So $d$ is $c,$ $l$ is $k,$ and
+$Q_1(y_1), \dots, Q_k(y_k).$ By the Constant stipulation of $D,$ $c$ is a symbol, and by S2,
+
+$$x_1 \cdots x_k\ u \equiv y_1 \cdots y_k\ v$$
+
+If $k$ is 0, this is $u \equiv v.$ Otherwise, for $j = 1, \dots, k$ in turn, we derive
+$x_j \equiv y_j$ and $x_{j+1} \cdots x_k\ u \equiv y_{j+1} \cdots y_k\ v,$ which for $j = k$ is
+$u \equiv v.$ Suppose $x_j \cdots x_k\ u \equiv y_j \cdots y_k\ v.$ For $j = 1,$ this is the
+equation above, and for each later $j,$ the previous step gave it. We have $Q_j(x_j)$ and
+$Q_j(y_j).$
+
+- If $Q_j$ is a class mark $P_l$ of $D,$ we use the induction hypothesis for $x_j,$ with $y_j$ for
+  $y,$ $x_{j+1} \cdots x_k\ u$ for $u,$ and $y_{j+1} \cdots y_k\ v$ for $v.$
+- Otherwise, $Q_j$ is $\mathsf{Sym}$ or a class mark of an earlier definition, and the theorem has
+  been proved for it. We use it with the same strings.
+
+In both cases, $x_j \equiv y_j$ and $x_{j+1} \cdots x_k\ u \equiv y_{j+1} \cdots y_k\ v.$
+
+So $x_j \equiv y_j$ for every $j,$ and $u \equiv v.$ Then
+$c\ x_1 \cdots x_k \equiv c\ y_1 \cdots y_k \equiv y.$ ∎
+
+**Theorem 0.7 (injectivity).** Let $c : Q_1 \times \dots \times Q_k \to P,$ with $k \ge 1,$ be a
+constructor of an inductive definition in an extension of $\mathbf M.$ Then
 
 $$Q_1(x_1) \curlywedge \dots \curlywedge Q_k(x_k) \curlywedge Q_1(y_1) \curlywedge \dots \curlywedge Q_k(y_k) \curlywedge c\ x_1 \cdots x_k \equiv c\ y_1 \cdots y_k \Rightarrow x_1 \equiv y_1 \curlywedge \dots \curlywedge x_k \equiv y_k$$
 
