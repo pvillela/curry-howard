@@ -267,6 +267,9 @@ from $\Gamma$ alone.
 | Reflexivity | none | $\Gamma \vdash t \equiv t$ |
 | Substitutivity | $\Gamma \vdash s \equiv t$ and $\Gamma \vdash \varphi[s/x]$ | $\Gamma \vdash \varphi[t/x]$ |
 
+In natural deduction, the usual name for systems of rules like these, Substitutivity is often called
+the elimination rule for equality, and Reflexivity its introduction rule.
+
 What is provable depends on the theory. In $\mathbf M,$ there are no defining stipulations. In an
 extension of $\mathbf M,$ there are those of its definitions. A ***theorem*** of $\mathbf M,$ or of
 an extension, is a formula $\varphi$ with $\vdash \varphi$ in that theory.
@@ -431,6 +434,9 @@ nor object-level signs.
   one of $P_1, \dots, P_r,$ and each $Q_j$ is one of them or an earlier class mark.
   If $k$ is 0, then $c$ is applied to nothing, and the signature is written $c : P.$
 
+Each of $P_1, \dots, P_r$ is the class of at least one constructor. This only rules out classes that
+are empty for the obvious reason, and saves special cases in what follows.
+
 The signatures determine the defining stipulations:
 
 | Label | One for each | Stipulation |
@@ -444,7 +450,7 @@ To the right of $\Rightarrow,$ Exhaustion joins by $\curlyvee$ one part for each
 $c : Q_1 \times \dots \times Q_k \to P.$ The table shows one such part.
 
 For a constructor $c : P,$ Formation is $P(c),$ and the part in Exhaustion is
-$y \equiv c.$ If $P$ has no constructor, Exhaustion for $P$ is $P(y) \Rightarrow \sharp.$
+$y \equiv c.$
 
 In the intended interpretation, $P_1, \dots, P_r$ denote the classes of all strings that can
 be formed by finitely many applications of Formation.
@@ -593,11 +599,13 @@ extension of $\mathbf M.$ The extension is always the one by all definitions tha
 up to that point, apart from those in examples.
 
 **Statements.** Every statement about strings stands for a formula, according to the table in
-§0.2.3. In addition, "not" stands for $\sim,$ and "if and only if" for $\Leftrightarrow.$ That
-$x$ is a symbol means $\mathsf{Sym}(x),$ and that $x$ is a natural number means
-$\mathsf N(x).$ We say that $\varphi$ is true for $t$ when we mean $\varphi[t/x].$ A theorem
-that contains schematic letters other than variables is a ***schema***: it is one theorem for
-each choice of these letters.
+§0.2.3. In addition, "not" stands for $\sim,$ and "if and only if" for $\Leftrightarrow.$ That $x$
+is a symbol means $\mathsf{Sym}(x),$ and that $x$ is a natural number means $\mathsf N(x).$ When a
+formula $\varphi$ is used as a statement about a variable $x,$ we say that $\varphi$ is true for
+$t$ when we mean $\varphi[t/x].$ Which variable is meant is said where $\varphi$ is introduced:
+for example, $x$ in SI and in Theorem 0.4, and $n$ in number induction. A theorem that contains
+schematic letters other than variables is a ***schema***: it is one theorem for each choice of
+these letters.
 
 **Proofs.** The steps of a proof stand for applications of the rules of §0.3:
 
@@ -609,6 +617,10 @@ each choice of these letters.
 | Either $\varphi$ or $\psi.$ In the first case … In the second case … | $\curlyvee$ elimination |
 | This is absurd. So this case does not occur. | $\sharp$ elimination |
 | By string induction on $x$ | SI, with the statement to be proved as $\varphi$ |
+
+In such a proof, a variable such as $x$ is not given a value. "Let $x$ be any string" and "suppose
+$P(x)$" introduce $x$ free in the formulas that follow. That $\varphi$ is true then means that
+$\varphi$ follows from the assumptions made so far, with $x$ free.
 
 In a proof by induction, the assumption that $\varphi$ is true for $x$ is called the
 ***induction hypothesis***. We use two things without mentioning them:
@@ -650,8 +662,9 @@ $$x \equiv \epsilon \curlyvee \bigvee y \bigvee z\ (\mathsf{Sym}(y) \curlywedge 
 *Proof.* By string induction on $x.$ For $\epsilon,$ the first part is true. For $z\ x,$ where
 $z$ is a symbol, the second part is true. ∎
 
-By S3, the two cases exclude each other. By S2, the symbol $y$ and the rest $z$ are determined
-by $x.$
+In Theorem 0.2, the two cases exclude each other: by S3, a string $y\ z,$ where $y$ is a symbol, is
+not $\epsilon.$ In the second case, $y$ and $z$ are determined by $x$: by S2, if $x \equiv y\ z$ and
+$x \equiv y'\ z',$ where $y$ and $y'$ are symbols, then $y \equiv y'$ and $z \equiv z'.$
 
 **Theorem 0.3 (equality is decidable).** Any two strings are the same or not:
 
@@ -660,8 +673,8 @@ $$x \equiv y \curlyvee x \not\equiv y$$
 *Proof.* By string induction on $x,$ we prove
 $\bigwedge y\ (x \equiv y \curlyvee x \not\equiv y).$
 
-*For* $\epsilon.$ Let $y$ be any string. By Theorem 0.2, either $y \equiv \epsilon,$ or $y$
-begins with a symbol. In the second case, $\epsilon \not\equiv y$ by S3.
+*For* $\epsilon.$ Let $y$ be any string. By Theorem 0.2, either $y \equiv \epsilon,$ or
+$y \equiv u\ v$ where $u$ is a symbol. In the second case, $\epsilon \not\equiv y$ by S3.
 
 *For* $z\ x,$ where $z$ is a symbol. Let $y$ be any string. By Theorem 0.2, there are two cases.
 
@@ -675,56 +688,67 @@ begins with a symbol. In the second case, $\epsilon \not\equiv y$ by S3.
 In this subsection, $P_1, \dots, P_r$ are the class marks of one inductive definition, and
 $c_1, \dots, c_q$ are its constructors.
 
-**Theorem 0.4 (structural induction).** Let $\varphi_1, \dots, \varphi_r$ be formulas in which
-$x_1, x_2, \dots$ are not free. For each constructor
-$c : Q_1 \times \dots \times Q_k \to P_i,$ let $\chi_c$ be the formula
+**Theorem 0.4 (structural induction).** Let formulas $\varphi_i,$ statements about the variable
+$x,$ be given for some of the class marks $P_i,$ at least one, such that $x_1, x_2, \dots$ are not
+free in them. For each constructor $c : Q_1 \times \dots \times Q_k \to P_i$ of a class mark $P_i$
+for which $\varphi_i$ is given, let $\chi_c$ be the formula
 
 $$\bigwedge x_1 \cdots \bigwedge x_k\ (Q_1(x_1) \curlywedge \dots \curlywedge Q_k(x_k) \curlywedge \psi_1 \curlywedge \dots \curlywedge \psi_k \Rightarrow \varphi_i[c\ x_1 \cdots x_k/x])$$
 
-Here $\psi_j$ is $\varphi_l[x_j/x]$ if $Q_j$ is $P_l,$ and $\psi_j$ is left out if $Q_j$ is an
-earlier class mark. If $k$ is 0, $\chi_c$ is $\varphi_i[c/x].$ Then, for each $i$:
+Here $\psi_j$ is $\varphi_l[x_j/x]$ if $Q_j$ is a class mark $P_l$ for which $\varphi_l$ is given,
+and $\psi_j$ is left out otherwise. If $k$ is 0, $\chi_c$ is $\varphi_i[c/x].$ Let
+$d_1, \dots, d_p$ be the constructors of all class marks for which a formula is given. Then, for
+each $i$ for which $\varphi_i$ is given:
 
-$$\chi_{c_1} \curlywedge \dots \curlywedge \chi_{c_q} \Rightarrow \bigwedge x : P_i\ \ \varphi_i$$
+$$\chi_{d_1} \curlywedge \dots \curlywedge \chi_{d_p} \Rightarrow \bigwedge x : P_i\ \ \varphi_i$$
 
-If $q$ is 0, the theorem is $\bigwedge x : P_i\ \ \varphi_i.$
+The premises are $\chi_c$ for the constructors of all class marks for which a formula is given,
+not only for those of $P_i.$ The reason is that a constructor $c$ of $P_i$ may have an argument
+$x_j$ whose class $Q_j$ is another such class mark $P_l.$ Its induction hypothesis $\psi_j$ is then
+$\varphi_l[x_j/x],$ and this is justified only by the premises for the constructors of $P_l.$
 
-In words: suppose that, for each constructor $c : Q_1 \times \dots \times Q_k \to P_i$ and all
-$x_1, \dots, x_k$ with $Q_1(x_1), \dots, Q_k(x_k),$ the following holds: if $\varphi_l$ is true
-for $x_j$ whenever $Q_j$ is $P_l,$ then $\varphi_i$ is true for $c\ x_1 \cdots x_k.$ Then, for
-each $i,$ $\varphi_i$ is true for every $x$ with $P_i(x).$ The formulas $\psi_j$ are the
-***induction hypotheses***.
+In words: suppose that, for each constructor $c : Q_1 \times \dots \times Q_k \to P_i$ of a class
+mark with a formula, and all $x_1, \dots, x_k$ with $Q_1(x_1), \dots, Q_k(x_k),$ the following
+holds: if $\varphi_l$ is true for $x_j$ whenever $Q_j$ is a class mark $P_l$ with a formula, then
+$\varphi_i$ is true for $c\ x_1 \cdots x_k.$ Then, for each $i$ for which $\varphi_i$ is given,
+$\varphi_i$ is true for every $x$ with $P_i(x).$ The formulas $\psi_j$ are the ***induction
+hypotheses***.
 
-*Proof.* Suppose $\chi_{c_1}, \dots, \chi_{c_q}.$ Let $\theta_i$ be the formula
+*Proof.* Suppose $\chi_{d_1}, \dots, \chi_{d_p}.$ For each $i$ for which $\varphi_i$ is given,
+let $\theta_i$ be the formula
 
 $$\bigwedge x \bigwedge u \bigwedge v\ (w \equiv u\ x\ v \curlywedge P_i(x) \Rightarrow \varphi_i)$$
 
-The variables $u, v, w,$ and also $y, z$ and $u'$ below, are chosen so that they are not free in
-$\varphi_1, \dots, \varphi_r.$ The formula $\theta_i$ says that $\varphi_i$ is true for every part
-$x$ of $w$ with $P_i(x).$ We prove $\theta_1 \curlywedge \dots \curlywedge \theta_r$ by string
-induction on $w.$ The theorem follows: for $x$ with $P_i(x),$ take $x$ itself for $w,$ and
-$\epsilon$ for $u$ and $v.$ By S1b and Theorem 0.1, $x \equiv \epsilon\ x\ \epsilon.$
+The variables $u, v, w,$ and also $x', y, z$ and $u'$ below, are chosen so that they are not free in
+the given formulas. The formula $\theta_i$ says that $\varphi_i$ is true for every part $x$ of $w$
+with $P_i(x).$ This suffices: for $x$ with $P_i(x),$ take $x$ itself for $w,$ and $\epsilon$ for
+$u$ and $v.$ By S1b and Theorem 0.1, $x \equiv \epsilon\ x\ \epsilon.$
 
-Suppose $P_i(x).$ By Exhaustion, there are a constructor
-$c : Q_1 \times \dots \times Q_k \to P_i$ and $x_1, \dots, x_k$ such that
-$x \equiv c\ x_1 \cdots x_k$ and $Q_1(x_1), \dots, Q_k(x_k).$ If $P_i$ has no constructor,
-Exhaustion says that this case does not occur. By (Constant), $c$ is a symbol. So $x$ begins with a
-symbol. If $k$ is 0, this is because $c \equiv c\ \epsilon,$ by Theorem 0.1. We use this in both
-parts of the induction.
+We use the following in both parts of the induction. Suppose $P_i(x).$ By Exhaustion, there are a
+constructor $c : Q_1 \times \dots \times Q_k \to P_i$ and $x_1, \dots, x_k$ such that
+$x \equiv c\ x_1 \cdots x_k$ and $Q_1(x_1), \dots, Q_k(x_k).$ By (Constant), $c$ is a symbol. So
+$x \equiv c\ x',$ where $x'$ is $x_1 \cdots x_k,$ and $\epsilon$ if $k$ is 0 (by Theorem 0.1,
+$c \equiv c\ \epsilon$).
 
-*For* $\epsilon.$ Suppose $\epsilon \equiv u\ x\ v$ and $P_i(x).$ By Theorem 0.2, $u$ is empty or
-begins with a symbol, and $x$ begins with a symbol. In both cases, $u\ x\ v$ begins with a symbol,
-which is absurd by S3.
+We prove the conjunction of the formulas $\theta_i$ by string induction on $w.$
+
+*For* $\epsilon.$ Suppose $\epsilon \equiv u\ x\ v$ and $P_i(x).$ By Theorem 0.2,
+$u \equiv \epsilon,$ or $u \equiv y\ u'$ where $y$ is a symbol. Then $u\ x\ v \equiv c\ (x'\ v),$
+or $u\ x\ v \equiv y\ (u'\ x\ v).$ By S3, neither is $\epsilon.$ This contradicts
+$\epsilon \equiv u\ x\ v.$ So $\varphi_i$ is true by $\sharp$ elimination, and $\theta_i$ is true for
+$\epsilon.$
 
 *For* $z\ w,$ where $z$ is a symbol. Suppose $z\ w \equiv u\ x\ v$ and $P_i(x).$ By Theorem 0.2,
 there are two cases.
 
 - $u \equiv y\ u',$ where $y$ is a symbol. By S2, $w \equiv u'\ x\ v.$ By the induction hypothesis
-  $\theta_i,$ $\varphi_i$ is true for $x.$
+  $\theta_i,$ $\varphi_i$ is true.
 - $u \equiv \epsilon.$ Then $z\ w \equiv c\ x_1 \cdots x_k\ v,$ and by S2,
-  $w \equiv x_1 \cdots x_k\ v.$ Hence each $x_j$ is a part of $w.$ If $Q_j$ is $P_l,$ then
-  $\varphi_l$ is true for $x_j$ by the induction hypothesis $\theta_l,$ and this is $\psi_j.$ So
-  all the formulas to the left of $\Rightarrow$ in $\chi_c$ are true, and $\varphi_i$ is true for
-  $c\ x_1 \cdots x_k.$ This is $x.$ ∎
+  $w \equiv x_1 \cdots x_k\ v.$ Hence each $x_j$ is a part of $w.$ If $Q_j$ is a class mark $P_l$
+  for which $\varphi_l$ is given, then $\varphi_l$ is true for $x_j$ by the induction hypothesis
+  $\theta_l,$ and this is $\psi_j.$ So all the formulas to the left of $\Rightarrow$ in $\chi_c$
+  are true, and $\varphi_i$ is true for $c\ x_1 \cdots x_k.$ Since $x \equiv c\ x_1 \cdots x_k,$
+  $\varphi_i$ is true. ∎
 
 A proof that uses this theorem is a proof ***by structural induction*** on $x.$
 
