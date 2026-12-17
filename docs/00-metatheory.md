@@ -20,28 +20,105 @@ it is true or its negation is.
 
 ## 0.1 Conventions
 
-**Strings.** $\mathbf M$ is about strings. A ***string*** is a finite sequence of
-***symbols***. It may be empty. The ***length*** of a string is the number of its symbols,
-and the ***concatenation*** of two strings is the first followed by the second. Any two
-symbols can be told apart, and there are always further symbols that we have not used yet.
-We do not distinguish a symbol from the string that consists of this symbol alone.
+### 0.1.1 What we presuppose
 
-**Classes.** A ***class*** is a collection of strings, given by a condition that says which
-strings belong to it. For example, the strings of length 1 form a class. $\mathbf M$ speaks
-about strings only. Classes occur in the intended interpretation (§0.2.6), where each class
-mark (§0.2.1) denotes a class.
+This chapter describes $\mathbf M$ from the outside. The description uses some notions that we
+take as given. They come in two layers.
+
+**The first layer: finite objects.** It is enough for writing the formulas of $\mathbf M,$ checking
+its proofs (§0.3) and extending it by definitions (§0.5), because the rules refer only to how
+formulas are written, and not to what they mean. We take as given:
+
+- **The natural numbers** 0, 1, 2, …, with ***induction***: if a statement is true for 0, and is
+  true for $k + 1$ whenever it is true for $k,$ then it is true for every number.
+- **Finite sets.** For example, $\lbrace 1, \dots, k \rbrace$ is the set of the numbers from 1 to
+  $k.$ For $k$ equal to 0, it is empty.
+- **Functions between finite sets.** A function from $A$ to $B$ gives each element of $A$ exactly
+  one element of $B,$ its value. The set $A$ is the ***domain*** of the function. Whenever a
+  condition determines exactly one element of $B$ for each element of $A,$ there is a function from
+  $A$ to $B$ with these values. Two functions are the same if they have the same domain and the same
+  value for each element of it.
+
+**Recursion.** Let objects of some kind be given, for example terms. Let $E$ be one of these
+objects, and let a rule be given that determines, for every number $k$ and every object $X$ of this
+kind, exactly one object $H(k, X)$ of this kind. Then:
+
+1. For every number $l,$ there is exactly one function $F_l$ with domain
+   $\lbrace 0, \dots, l \rbrace$ such that
+   - $F_l(0)$ is $E,$ and
+   - $F_l(k + 1)$ is $H(k, F_l(k))$ for every $k < l.$
+2. If $k \le l,$ then $F_l(k)$ is $F_k(k).$
+
+*Proof of 1.* By induction on $l.$ For $l$ equal to 0, the first condition gives the only value, and
+the second says nothing. Now suppose that it is true for $l.$
+
+- *There is such a function for* $l + 1.$ Let $G$ be the function with domain
+  $\lbrace 0, \dots, l + 1 \rbrace$ that has the same values as $F_l$ on
+  $\lbrace 0, \dots, l \rbrace,$ and for which $G(l + 1)$ is $H(l, F_l(l)).$ It satisfies both
+  conditions: for $k < l$ because $F_l$ does, and for $k = l$ by the choice of $G(l + 1).$
+- *There is only one.* Let $G'$ be any function with domain $\lbrace 0, \dots, l + 1 \rbrace$ that
+  satisfies both conditions. On $\lbrace 0, \dots, l \rbrace,$ it also satisfies the conditions for
+  $l,$ so it has the same values there as $F_l.$ So $G'(l + 1)$ is $H(l, G'(l)),$ which is
+  $H(l, F_l(l)),$ which is $G(l + 1).$ So $G'$ is $G.$
+
+*Proof of 2.* By the construction in 1, $F_{l+1}$ has the same values as $F_l$ on
+$\lbrace 0, \dots, l \rbrace.$ So $F_l(k)$ stays the same when $l$ increases from $k$ on, by
+induction on $l.$ ∎
+
+So $E$ and $H$ define one object for every number $k,$ namely $F_k(k).$ It is $E$ for $k$ equal to
+0, and for $k + 1$ it is obtained by $H$ from the one for $k.$ This is a definition by
+***recursion***. Induction and recursion may also start at another number, such as 1. They then
+cover the numbers from there on.
+
+For example, the definition of $x_1 \cdots x_k$ in §0.2.2 starts at 1. Its objects are terms, $E$
+is $x_1,$ and $H(k, X)$ is $X\ x_{k+1}.$
+
+**Lists.** A ***list*** of length $k$ of elements of $A$ is a function from
+$\lbrace 1, \dots, k \rbrace$ to $A.$ Its value for $i$ is its $i$-th ***entry***. The list of
+length 0 is ***empty***. An ***ordered pair*** is a list of length 2.
+
+**The second layer: infinite sets.** It is needed only to say what formulas mean (§0.2.6) and to
+reason about this (§0.8). Sets may now be infinite, and functions between them are as in the first
+layer. We also take as given, for any sets $A$ and $B$:
+
+1. The natural numbers form a set.
+2. The elements of $A$ together with those of $B$ form a set, $A \cup B.$
+3. The functions from $A$ to $B$ form a set.
+4. The lists of elements of $A,$ of all lengths, form a set.
+5. The subsets of $A$ form a set.
+6. The elements of $A$ that satisfy a given condition form a set.
+
+For example, the ordered pairs with first entry in $A$ and second entry in $B$ form a set
+$A \times B.$ They are the functions from $\lbrace 1, 2 \rbrace$ to $A \cup B$ whose value for 1 is
+in $A,$ and whose value for 2 is in $B.$ So they form a set by 2, 3 and 6.
+
+A set is always formed from sets that we already have. In particular, 6 selects elements from a
+given set $A,$ and there is no set of all sets. This excludes Russell's paradox, which needs the
+set of all sets that are not elements of themselves.
+
+**Outside and inside** $\mathbf M.$ The numbers, lists and induction of this section belong to the
+description of $\mathbf M$: we use them to speak of the length of a formula or the steps of a
+proof. $\mathbf M$ has its own means of speaking about numbers and of induction: the class mark
+$\mathsf N$ (§0.5.1) and string induction (§0.4). A proof in $\mathbf M$ uses only these, never
+those of this section.
+
+### 0.1.2 Strings, classes, marks and letters
+
+**Strings.** $\mathbf M$ is about strings. A ***string*** is a list of ***symbols***. Its
+***length*** is the number of its symbols, and the ***concatenation*** of two strings is the first
+followed by the second. The symbols are numbered 0, 1, 2, …, and different symbols have different
+numbers. So the symbols form a set, any two of them can be told apart, and there are always further
+symbols that we have not used yet. We do not distinguish a symbol from the string that consists of
+this symbol alone.
+
+**Classes.** A ***class*** is a set of strings. For example, the strings of length 1 form a class.
+$\mathbf M$ speaks about strings only. Classes occur in the intended interpretation (§0.2.6), where
+each class mark (§0.2.1) denotes a class.
 
 **Marks and schematic letters.** Just as strings are made of symbols, the formulas of
 $\mathbf M$ (§0.2.3) are made of ***marks***. ***Schematic letters*** do not occur in formulas of
 $\mathbf M.$ They belong to this description, and we use them to talk about the marks,
 terms (§0.2.3) and formulas of $\mathbf M.$
-
-**What we presuppose.** We can recognize written signs and tell them apart, write finite
-sequences of them, and apply rules finitely often. This is enough to write the formulas of
-$\mathbf M$ and to check its proofs (§0.3), because the rules refer only to how formulas are
-written, and not to what they mean. To say what they mean (§0.2.6), we also presuppose
-strings, classes of strings and functions on strings. §0.8 reasons about these by ordinary
-induction.
 
 ## 0.2 Language
 
@@ -116,18 +193,19 @@ notations $\varphi[t/x]$ (§0.2.4), $\mathrm{val}(t, \rho)$ (§0.2.6) and $\Gamm
 
 **Lists.** The letters $h, i, j, k, l, p, q, r,$ which range over numbers (table above), give the
 lengths of lists, and positions in them. A notation with dots stands for one definite text once
-these numbers are chosen:
+these numbers are chosen. It is defined by recursion on $k$ (§0.1.1):
 
-| Notation | For $k$ equal to 2 |
-|---|---|
-| $t_1, \dots, t_k$ | $t_1, t_2$ |
-| $f(t_1, \dots, t_k)$ (§0.2.3) | $f(t_1, t_2)$ |
-| $\bigwedge x_1 \cdots \bigwedge x_k\ \varphi$ (§0.2.3) | $\bigwedge x_1 \bigwedge x_2\ \varphi$ |
-| $\varphi_1 \curlywedge \dots \curlywedge \varphi_k$ (§0.2.3) | $\varphi_1 \curlywedge \varphi_2$ |
-| $x_1 \cdots x_k$ (§0.2.5) | $x_1\ x_2$ |
+| Notation | First case | For $k + 1$ |
+|---|---|---|
+| $t_1, \dots, t_k$ | $k$ is 0: the empty list | $t_1, \dots, t_k$ with $t_{k+1}$ added at the end |
+| $\bigwedge x_1 \cdots \bigwedge x_k\ \varphi$ (§0.2.3) | $k$ is 0: $\varphi$ | $\bigwedge x_1 \cdots \bigwedge x_k\ (\bigwedge x_{k+1}\ \varphi)$ |
+| $x_1 \cdots x_k$ (§0.2.5) | $k$ is 1: $x_1$ | $(x_1 \cdots x_k)\ x_{k+1}$ |
+| $\varphi_1 \curlywedge \dots \curlywedge \varphi_k$ (§0.2.3) | $k$ is 1: $\varphi_1$ | $(\varphi_1 \curlywedge \dots \curlywedge \varphi_k) \curlywedge \varphi_{k+1}$ |
 
-For $k$ equal to 0, the list is empty. What an empty list amounts to, for example an empty
-concatenation, is said where the notation is used. A list may also be given by a description,
+For example, for $k$ equal to 2, they are $t_1, t_2$ and $\bigwedge x_1 \bigwedge x_2\ \varphi$ and
+$x_1\ x_2$ and $\varphi_1 \curlywedge \varphi_2.$ The same notations are used with other letters,
+and for lists that begin at another position, such as $x_j \cdots x_k.$ What is meant by the last
+two notations when $k$ is 0 is said where they are used. A list may also be given by a description,
 such as "one part for each constructor" in §0.5.1. Its length is then the number of things
 described. Like the other schematic letters, $h, i, j, k, l, p, q, r$ do not occur in formulas
 of $\mathbf M$: a formula contains a definite list, never a letter $k.$
