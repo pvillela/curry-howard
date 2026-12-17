@@ -164,7 +164,8 @@ theorem split_cat : ∀ (k : Nat) (t u : Fin k → M.Str) (a b : M.Str),
     obtain ⟨h1, h⟩ := split_cat k _ _ _ _ (fun i => hs i.succ) h
     exact ⟨funext fun i => Fin.cases h0 (fun j => congrFun h1 j) i, h⟩
 
-/-- Theorem 0.6. -/
+/-- Theorem 0.6, with all inductive definitions taken together as one, so that it has no
+    premises. The form with premises, for one definition, is `new_split` in Part 2. -/
 theorem uniqueSplitting : ∀ s x, D.P s x → ∀ y u v, D.P s y → M.app x u = M.app y v →
     x = y ∧ u = v := by
   refine D.structuralInduction
@@ -178,7 +179,7 @@ theorem uniqueSplitting : ∀ s x, D.P s x → ∀ y u v, D.P s y → M.app x u 
   obtain ⟨rfl, hab⟩ := split_cat _ t u a b (fun i p q => ih i (u i) p q (hu i)) h
   exact ⟨rfl, hab⟩
 
-/-- Theorem 0.7. -/
+/-- Theorem 0.7, with the premises given by `uniqueSplitting`. -/
 theorem injectivity (c : D.C) (t u : Fin (D.ar c) → M.Str) (ht : ∀ i, D.P (D.arg c i) (t i))
     (hu : ∀ i, D.P (D.arg c i) (u i))
     (h : M.app (D.con c) (M.cat _ t) = M.app (D.con c) (M.cat _ u)) : t = u := by
@@ -466,7 +467,7 @@ theorem split_cat : ∀ (k : Nat) (t u : Fin k → List C) (a b : List C),
     obtain ⟨h1, h⟩ := split_cat k _ _ _ _ (fun j => hs j.succ) h
     exact ⟨funext fun j => Fin.cases h0 (fun j => congrFun h1 j) j, h⟩
 
-/-- If the earlier classes split uniquely, so do the new ones. -/
+/-- Theorem 0.6: if the earlier classes split uniquely, so do the new ones. -/
 theorem new_split (D : Def C E I) (Q : E → List C → Prop) (P : I → List C → Prop)
     (good : Good D Q P) (hQ : ∀ s, Splits (Q s)) : ∀ i, Splits (P i) := by
   have : ∀ n i x, x.length < n → ∀ y u v, P i x → P i y → x ++ u = y ++ v → x = y ∧ u = v := by

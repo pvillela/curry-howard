@@ -94,17 +94,43 @@ vocabulary has this meaning:
 | $\Gamma$ | finite lists of formulas |
 | $a, b$ | strings |
 | $\rho$ | assignments (§0.2.6) |
-| $h, i, j, k, l, q, r$ | numbers used for counting and indexing |
+| $h, i, j, k, l, p, q, r$ | numbers used for counting and indexing |
 
 For example, $(\varphi \Rightarrow \psi)$ is not itself a formula of $\mathbf M.$ It
-describes the form of many formulas, one for each choice of $\varphi$ and $\psi.$
+describes the form of many formulas, one for each choice of $\varphi$ and $\psi.$ The same holds
+for the letters that range over variables: $x \equiv y$ is not a formula of $\mathbf M$ either. It
+describes one formula for each choice of two variables, such as $\mathsf v_0 \equiv \mathsf v_1.$
+By the convention below, $x$ and $y$ are different variables.
 
 A schematic letter with an index or a prime, such as $t_1,$ $\varphi_i$ or $u',$ ranges over the
 same things as the letter itself. Letters for variables that differ in the letter, the index or
-the prime stand for different variables: $x,$ $y,$ $x_1$ and $x_2$ are four variables. All marks
-are written upright, such as $\mathsf{Sym}$ and $\mathsf{cond},$ or are special signs, such as
-$\ast.$ The notations $\varphi[t/x]$ (§0.2.4), $\mathrm{val}(t, \rho)$ (§0.2.6) and
-$\Gamma \vdash \varphi$ (§0.3) also belong to this description and not to $\mathbf M.$
+the prime stand for different variables: $x,$ $y,$ $x_1$ and $x_2$ are four variables. This
+convention applies to letters that stand for any variable. It does not apply to a letter defined
+as a particular variable, such as $z$ in §0.2.4: whether it differs from another variable must
+then be shown, as in the proof of Lemma 0.10. Other schematic letters may stand for the same
+thing: for example, $s$ and $t$ may be the same term, and $Q_1$ and $Q_2$ the same class mark.
+Where they must differ, this is said, as for $c$ and $d$ in Theorem 0.5. All marks are written
+upright, such as $\mathsf{Sym}$ and $\mathsf{cond},$ or are special signs, such as $\ast.$ The
+notations $\varphi[t/x]$ (§0.2.4), $\mathrm{val}(t, \rho)$ (§0.2.6) and $\Gamma \vdash \varphi$
+(§0.3) also belong to this description and not to $\mathbf M.$
+
+**Lists.** The letters $h, i, j, k, l, p, q, r,$ which range over numbers (table above), give the
+lengths of lists, and positions in them. A notation with dots stands for one definite text once
+these numbers are chosen:
+
+| Notation | For $k$ equal to 2 |
+|---|---|
+| $t_1, \dots, t_k$ | $t_1, t_2$ |
+| $f(t_1, \dots, t_k)$ (§0.2.3) | $f(t_1, t_2)$ |
+| $\bigwedge x_1 \cdots \bigwedge x_k\ \varphi$ (§0.2.3) | $\bigwedge x_1 \bigwedge x_2\ \varphi$ |
+| $\varphi_1 \curlywedge \dots \curlywedge \varphi_k$ (§0.2.3) | $\varphi_1 \curlywedge \varphi_2$ |
+| $x_1 \cdots x_k$ (§0.2.5) | $x_1\ x_2$ |
+
+For $k$ equal to 0, the list is empty. What an empty list amounts to, for example an empty
+concatenation, is said where the notation is used. A list may also be given by a description,
+such as "one part for each constructor" in §0.5.1. Its length is then the number of things
+described. Like the other schematic letters, $h, i, j, k, l, p, q, r$ do not occur in formulas
+of $\mathbf M$: a formula contains a definite list, never a letter $k.$
 
 ### 0.2.3 Terms and formulas
 
@@ -280,7 +306,8 @@ an extension, is a formula $\varphi$ with $\vdash \varphi$ in that theory.
   and so they are among the things that $\mathbf M$ speaks about.
 - **Proofs in** $\mathbf M$ **or in an extension.** They use its axioms, its defining stipulations
   and the rules of logic, and nothing else. The proofs in §0.7 and in later chapters, about strings
-  and about object-level systems, are of this kind. They are written in English (§0.6).
+  and about object-level systems, are of this kind. They are written in English (§0.6). The
+  proof of a schema is a pattern for such proofs, one for each choice of its letters (§0.6.2).
 - **Proofs about** $\mathbf M$ **and its extensions.** They show something about these theories
   themselves, for example that they are consistent. They use ordinary reasoning, and may refer to
   interpretations. They occur only in §0.8, and in no later chapter.
@@ -291,10 +318,11 @@ When a formula with free variables is given as an axiom, the axiom is the formul
 $\bigwedge x$ in front for each free variable $x,$ in any order. The same holds for the defining
 stipulations in §0.5 and the theorems in §0.7.
 
-Each row below is one axiom, except SI, which is an ***axiom schema***: it gives one axiom for
-each formula $\varphi$ in which $z$ is not free. It is the only schema. In an extension of
-$\mathbf M,$ it gives one axiom for each such formula of the extension. S1 is short for S1a and
-S1b together.
+Each row below is an ***axiom schema***: it gives one axiom for each choice of variables for its
+letters (§0.2.2). SI also contains the letter $\varphi$: it gives one axiom for each choice of
+variables and each formula $\varphi$ in which $z$ is not free. In an extension of $\mathbf M,$
+$\varphi$ ranges over the formulas of the extension. The defining stipulations of §0.5 are
+schemas in the same way. S1 is short for S1a and S1b together.
 
 **Fundamental axioms.** They say what strings are.
 
@@ -597,14 +625,14 @@ From here on, and in all later chapters, theorems about strings and their proofs
 English mixed with formulas. This is only a more readable way to write formulas and proofs of an
 extension of $\mathbf M.$
 
+### 0.6.1 Statements and proofs
+
 **Statements.** Every statement about strings stands for a formula, according to the table in
 §0.2.3. In addition, "not" stands for $\sim,$ and "if and only if" for $\Leftrightarrow.$ That $x$
 is a symbol means $\mathsf{Sym}(x),$ and that $x$ is a natural number means $\mathsf N(x).$ When a
 formula $\varphi$ is used as a statement about a variable $x,$ we say that $\varphi$ is true for
 $t$ when we mean $\varphi[t/x].$ Which variable is meant is said where $\varphi$ is introduced:
-for example, $x$ in SI and in Theorem 0.4, and $n$ in number induction. A theorem that contains
-schematic letters other than variables is a ***schema***: it is one theorem for each choice of
-these letters.
+for example, $x$ in SI and in Theorem 0.4, and $n$ in number induction.
 
 **Proofs.** The steps of a proof stand for applications of the rules of §0.3:
 
@@ -639,6 +667,76 @@ justification:
 - To derive absurdity from $\sim\negthinspace\varphi$ proves
   $\sim\sim\negthinspace\varphi,$ and not $\varphi.$ To derive absurdity from $\varphi$ does
   prove $\sim\negthinspace\varphi,$ since this is what $\sim\negthinspace\varphi$ means.
+
+### 0.6.2 Schemas and their proofs
+
+A theorem written with schematic letters is a ***schema***: it is one theorem for each choice of
+its letters. Every theorem in this chapter is a schema, since it is written with letters such as
+$x,$ never with the variables $\mathsf v_0, \mathsf v_1, \dots$ themselves. The same holds for the
+axioms (§0.4) and the defining stipulations (§0.5). There are two kinds of schema:
+
+- In Theorem 0.1, $x\ \epsilon \equiv x,$ the only letters range over variables. The theorems for
+  different choices differ only in their variables, and so do their proofs, which have the same
+  steps.
+- In Theorems 0.4 to 0.7, there are letters of other kinds: an inductive definition, formulas
+  $\varphi_i$ and numbers such as $k.$ A choice of these letters can change the number and the
+  kind of the steps of a proof.
+
+What follows is mainly about schemas of the second kind.
+
+**The proof of a schema is a pattern.** It contains the letters of the schema, and so it is not
+itself a proof in the extension. For each choice of the letters, filling them in gives a proof in
+the extension of the theorem for that choice. A proof that uses a schema uses the theorem for the
+choice at hand, just as a proof by string induction uses one axiom of SI.
+
+For example, let $k \ge 1.$ Then
+
+$$\mathsf{Sym}(x_1) \curlywedge \dots \curlywedge \mathsf{Sym}(x_k) \curlywedge \mathsf{Sym}(y_1) \curlywedge \dots \curlywedge \mathsf{Sym}(y_k) \curlywedge x_1 \cdots x_k \equiv y_1 \cdots y_k \Rightarrow x_1 \equiv y_1 \curlywedge \dots \curlywedge x_k \equiv y_k$$
+
+*Proof.* Suppose the formulas to the left of $\Rightarrow.$ For $j = 1, \dots, k - 1$ in turn, S2,
+with $x_{j+1} \cdots x_k$ for $u$ and $y_{j+1} \cdots y_k$ for $v,$ gives $x_j \equiv y_j$ and
+$x_{j+1} \cdots x_k \equiv y_{j+1} \cdots y_k$ from $\mathsf{Sym}(x_j),$ $\mathsf{Sym}(y_j)$ and
+$x_j \cdots x_k \equiv y_j \cdots y_k.$ For $j = 1,$ the last premise is the given equation, and for
+each later $j,$ the previous step gave it. After the step for $k - 1,$ we have $x_j \equiv y_j$ for
+$j < k,$ and $x_k \equiv y_k.$ If $k$ is 1, there are no steps, and the given equation is
+$x_1 \equiv y_1.$ ∎
+
+For $k$ equal to 3, the schema gives the theorem
+
+$$\mathsf{Sym}(x_1) \curlywedge \mathsf{Sym}(x_2) \curlywedge \mathsf{Sym}(x_3) \curlywedge \mathsf{Sym}(y_1) \curlywedge \mathsf{Sym}(y_2) \curlywedge \mathsf{Sym}(y_3) \curlywedge x_1\ x_2\ x_3 \equiv y_1\ y_2\ y_3 \Rightarrow x_1 \equiv y_1 \curlywedge x_2 \equiv y_2 \curlywedge x_3 \equiv y_3$$
+
+and the pattern gives its proof: suppose the formulas to the left of $\Rightarrow.$ S2, with
+$x_2\ x_3$ for $u$ and $y_2\ y_3$ for $v,$ gives $x_1 \equiv y_1$ and
+$x_2\ x_3 \equiv y_2\ y_3.$ S2 again, with $x_3$ for $u$ and $y_3$ for $v,$ gives $x_2 \equiv y_2$
+and $x_3 \equiv y_3.$ The words "in turn" have become two steps, written one after the other.
+
+**What the steps of a pattern become.** Filling in the letters turns each step of a pattern into
+definite steps:
+
+| In the pattern | In the proof, once the letters are filled in |
+|---|---|
+| a notation with dots (§0.2.2) | a definite list |
+| a description, such as "for each constructor" | one part for each thing described |
+| "for $j = 1, \dots, k$ in turn" | $k$ steps, one after the other |
+| a condition on the letters, such as "if $k$ is 1", or "if $d$ is not $c$" for constructors $d$ and $c$ | only the form of the pattern that applies |
+
+A condition on the letters is not a statement about strings. It is not proved, and it is not a
+case distinction by $\curlyvee$ elimination (§0.6.1). It is settled when the letters are filled
+in, by looking at what has been filled in.
+
+**Checking a pattern.** A proof is a sequence of applications of the rules (§0.3). It is correct
+when each application uses only premises that have been obtained before it. This can be checked
+for each step on its own. So a pattern is checked by checking each of its steps with the letters
+left open: the step for $j$ in the example once, with $j$ any of $1, \dots, k - 1,$ and not $k - 1$
+times. This shows at once that every filled-in pattern is a proof. It needs no induction, because
+the formulas of each step are given directly by the letters, and not by means of earlier steps.
+It is the same reading that a proof with a letter such as $\varphi$ needs: such a proof is checked
+once, for any formula $\varphi.$
+
+That every filled-in pattern is a proof is a statement about the proofs of the extension, not a
+formula of it. A number such as $k$ is not a variable of $\mathbf M$ (§0.2.2): a different $k$
+gives a different formula, not a different value. And the variables of $\mathbf M$ range over
+strings, not over its proofs.
 
 ## 0.7 Consequences
 
@@ -714,41 +812,43 @@ hypotheses***.
 *Proof.* Suppose $\chi_{d_1}, \dots, \chi_{d_p}.$ For each $i$ for which $\varphi_i$ is given,
 let $\theta_i$ be the formula
 
-$$\bigwedge x \bigwedge u \bigwedge v\ (w \equiv u\ x\ v \curlywedge P_i(x) \Rightarrow \varphi_i)$$
+$$\bigwedge x'' \bigwedge u \bigwedge v\ (w \equiv u\ x''\ v \curlywedge P_i(x'') \Rightarrow \varphi_i[x''/x])$$
 
-The variables $u, v, w,$ and also $x', y, z$ and $u'$ below, are chosen so that they are not free in
-the given formulas. The formula $\theta_i$ says that $\varphi_i$ is true for every part $x$ of $w$
-with $P_i(x).$ This suffices: for $x$ with $P_i(x),$ take $x$ itself for $w,$ and $\epsilon$ for
-$u$ and $v.$ By S1b and Theorem 0.1, $x \equiv \epsilon\ x\ \epsilon.$
+The variables $u, v, w, x'',$ and also $y, z$ and $u'$ below, are chosen so that they are not free
+in the given formulas. The formula $\theta_i$ says that $\varphi_i$ is true for every part $x''$
+of $w$ with $P_i(x'').$ This suffices: let $x$ be a string with $P_i(x),$ and take $x$ for $w$
+and for $x'',$ and $\epsilon$ for $u$ and $v.$ Since $x''$ is not free in $\varphi_i,$
+$\varphi_i[x''/x][x/x'']$ is $\varphi_i.$ By S1b and Theorem 0.1, $x \equiv \epsilon\ x\ \epsilon,$
+and so $\varphi_i$ is true.
 
-We use the following in both parts of the induction. Suppose $P_i(x).$ By Exhaustion, there are a
-constructor $c : Q_1 \times \dots \times Q_k \to P_i$ and $x_1, \dots, x_k$ such that
-$x \equiv c\ x_1 \cdots x_k$ and $Q_1(x_1), \dots, Q_k(x_k).$ By (Constant), $c$ is a symbol. So
-$x \equiv c\ x',$ where $x'$ is $x_1 \cdots x_k,$ and $\epsilon$ if $k$ is 0 (by Theorem 0.1,
-$c \equiv c\ \epsilon$).
+We use the following in both parts of the induction. Suppose $P_i(x'').$ By Exhaustion, there are
+a constructor $c : Q_1 \times \dots \times Q_k \to P_i$ and $x_1, \dots, x_k$ such that
+$x'' \equiv c\ x_1 \cdots x_k$ and $Q_1(x_1), \dots, Q_k(x_k).$ By (Constant), $c$ is a symbol. So
+$x'' \equiv c\ s,$ where $s$ is the term $x_1 \cdots x_k,$ and $\epsilon$ if $k$ is 0 (by Theorem
+0.1, $c \equiv c\ \epsilon$).
 
 We prove the conjunction of the formulas $\theta_i$ by string induction on $w.$
 
-*For* $\epsilon.$ Suppose $\epsilon \equiv u\ x\ v$ and $P_i(x).$ By Theorem 0.2,
-$u \equiv \epsilon,$ or $u \equiv y\ u'$ where $y$ is a symbol. Then $u\ x\ v \equiv c\ (x'\ v),$
-or $u\ x\ v \equiv y\ (u'\ x\ v).$ By S3, neither is $\epsilon.$ This contradicts
-$\epsilon \equiv u\ x\ v.$ So $\varphi_i$ is true by $\sharp$ elimination, and $\theta_i$ is true
-for $\epsilon.$
+*For* $\epsilon.$ Suppose $\epsilon \equiv u\ x''\ v$ and $P_i(x'').$ By Theorem 0.2,
+$u \equiv \epsilon,$ or $u \equiv y\ u'$ where $y$ is a symbol. Then $u\ x''\ v \equiv c\ (s\ v),$
+or $u\ x''\ v \equiv y\ (u'\ x''\ v).$ By S3, neither is $\epsilon.$ This contradicts
+$\epsilon \equiv u\ x''\ v.$ So $\varphi_i$ is true for $x''$ by $\sharp$ elimination, and
+$\theta_i$ is true for $\epsilon.$
 
-*For* $z\ w,$ where $z$ is a symbol. Suppose $z\ w \equiv u\ x\ v$ and $P_i(x).$ By Theorem 0.2,
-there are two cases.
+*For* $z\ w,$ where $z$ is a symbol. Suppose $z\ w \equiv u\ x''\ v$ and $P_i(x'').$ By Theorem
+0.2, there are two cases.
 
-- $u \equiv y\ u',$ where $y$ is a symbol. By S2, $w \equiv u'\ x\ v.$ By the induction hypothesis
-  $\theta_i,$ $\varphi_i$ is true.
+- $u \equiv y\ u',$ where $y$ is a symbol. By S2, $w \equiv u'\ x''\ v.$ By the induction
+  hypothesis $\theta_i,$ $\varphi_i$ is true for $x''.$
 - $u \equiv \epsilon.$ Then $z\ w \equiv c\ x_1 \cdots x_k\ v,$ and by S2,
   $w \equiv x_1 \cdots x_k\ v.$ Hence each $x_j$ is a part of $w.$ If $Q_j$ is a class mark $P_l$
   for which $\varphi_l$ is given, then $\varphi_l$ is true for $x_j$ by the induction hypothesis
   $\theta_l,$ and this is $\psi_j.$ So all the formulas to the left of $\Rightarrow$ in $\chi_c$
-  are true, and $\varphi_i$ is true for $c\ x_1 \cdots x_k.$ Since $x \equiv c\ x_1 \cdots x_k,$
-  $\varphi_i$ is true.
+  are true, and $\varphi_i$ is true for $c\ x_1 \cdots x_k.$ Since $x'' \equiv c\ x_1 \cdots x_k,$
+  $\varphi_i$ is true for $x''.$
 
-In both cases, $\varphi_i$ follows from $z\ w \equiv u\ x\ v$ and $P_i(x).$ So $\theta_i$ is true
-for $z\ w.$ ∎
+In both cases, that $\varphi_i$ is true for $x''$ follows from $z\ w \equiv u\ x''\ v$ and
+$P_i(x'').$ So $\theta_i$ is true for $z\ w.$ ∎
 
 A proof that uses this theorem is a proof ***by structural induction*** on $x.$
 
@@ -764,26 +864,32 @@ other: by a later definition, or by the same definition but later in its list of
 (Difference) stipulations for that constant give $c \not\equiv d$ or $d \not\equiv c,$ and so
 $c \not\equiv d.$
 
-Suppose $c\ x_1 \cdots x_k \equiv d\ y_1 \cdots y_l.$ Let $u$ be $x_1 \cdots x_k,$ and $\epsilon$
-if $k$ is 0, and likewise $v$ for $y_1 \cdots y_l.$ By Theorem 0.1, $c\ u \equiv d\ v.$ By S2,
+Suppose $c\ x_1 \cdots x_k \equiv d\ y_1 \cdots y_l.$ Let $s$ be the term $x_1 \cdots x_k,$ and
+$\epsilon$ if $k$ is 0, and likewise $t$ for $y_1 \cdots y_l.$ By Theorem 0.1, $c\ s \equiv d\ t.$
+By S2,
 $c \equiv d.$ This contradicts $c \not\equiv d.$ So
 $c\ x_1 \cdots x_k \not\equiv d\ y_1 \cdots y_l.$ ∎
 
-**Theorem 0.6 (unique splitting).** Let $Q$ be a class mark of an extension of $\mathbf M.$ Then
+**Theorem 0.6 (unique splitting).** Let an extension of $\mathbf M$ be given. For a class mark
+$Q$ of the extension, let $U_Q$ be the formula
 
-$$Q(x) \curlywedge Q(y) \curlywedge x\ u \equiv y\ v \Rightarrow x \equiv y \curlywedge u \equiv v$$
+$$\bigwedge x \bigwedge y \bigwedge u \bigwedge v\ (Q(x) \curlywedge Q(y) \curlywedge x\ u \equiv y\ v \Rightarrow x \equiv y \curlywedge u \equiv v)$$
 
-*Proof.* For $\mathsf{Sym},$ this is S2. The other class marks are added by the inductive
-definitions of the extension. We prove the theorem for their class marks one definition at a
-time, in the order of the definitions in the extension. So let $D$ be one of these definitions,
-with class marks $P_1, \dots, P_r,$ and suppose that the theorem has been proved for the earlier
-definitions. For each $i,$ let $\varphi_i$ be the formula
+Let $D$ be one of the inductive definitions of the extension, with class marks
+$P_1, \dots, P_r,$ and let $R_1, \dots, R_p$ be the class marks of earlier definitions that occur
+in the signatures of the constructors of $D.$ Then, for each $i$:
+
+$$U_{R_1} \curlywedge \dots \curlywedge U_{R_p} \Rightarrow U_{P_i}$$
+
+If $p$ is 0, this is $U_{P_i}.$
+
+*Proof.* Suppose $U_{R_1}, \dots, U_{R_p}.$ For each $i,$ let $\varphi_i$ be the formula
 
 $$\bigwedge y \bigwedge u \bigwedge v\ (P_i(y) \curlywedge x\ u \equiv y\ v \Rightarrow x \equiv y \curlywedge u \equiv v)$$
 
 By Theorem 0.4, with a formula for every class mark of $D,$ it suffices to prove $\chi_c$ for each
-constructor $c$ of $D.$ Then $\bigwedge x : P_i\ \ \varphi_i$ is true for each $i,$ and this is the
-theorem for $P_i.$
+constructor $c$ of $D.$ Then $\bigwedge x : P_i\ \ \varphi_i$ is true for each $i,$ and this gives
+$U_{P_i}.$
 
 So let $c : Q_1 \times \dots \times Q_k \to P_i$ be a constructor of $D.$ Suppose
 $Q_1(x_1), \dots, Q_k(x_k)$ and the induction hypotheses. For each $j$ such that $Q_j$ is a class
@@ -809,22 +915,27 @@ $Q_j(y_j).$
 
 - If $Q_j$ is a class mark $P_l$ of $D,$ we use the induction hypothesis for $x_j,$ with $y_j$ for
   $y,$ $x_{j+1} \cdots x_k\ u$ for $u,$ and $y_{j+1} \cdots y_k\ v$ for $v.$
-- Otherwise, $Q_j$ is $\mathsf{Sym}$ or a class mark of an earlier definition, and the theorem has
-  been proved for it. We use it with the same strings.
+- Otherwise, $Q_j$ is $\mathsf{Sym}$ or one of $R_1, \dots, R_p.$ We use S2 or $U_{Q_j},$
+  respectively, with the same strings.
 
 In both cases, $x_j \equiv y_j$ and $x_{j+1} \cdots x_k\ u \equiv y_{j+1} \cdots y_k\ v.$
 
 So $x_j \equiv y_j$ for every $j,$ and $u \equiv v.$ Then
 $c\ x_1 \cdots x_k \equiv c\ y_1 \cdots y_k \equiv y.$ ∎
 
+S2 is $U_{\mathsf{Sym}}.$ For example, the signatures of $D_{\mathsf N}$ contain only $\mathsf N,$
+so Theorem 0.6 gives $U_{\mathsf N}.$ For $D_{\mathsf{Form}},$ it gives
+$U_{\mathsf N} \Rightarrow U_{\mathsf{Form}},$ and so $U_{\mathsf{Form}}.$
+
 **Theorem 0.7 (injectivity).** Let $c : Q_1 \times \dots \times Q_k \to P,$ with $k \ge 1,$ be a
-constructor of an inductive definition in an extension of $\mathbf M.$ Then
+constructor of an inductive definition in an extension of $\mathbf M.$ Then, with $U_Q$ as in
+Theorem 0.6:
 
-$$Q_1(x_1) \curlywedge \dots \curlywedge Q_k(x_k) \curlywedge Q_1(y_1) \curlywedge \dots \curlywedge Q_k(y_k) \curlywedge c\ x_1 \cdots x_k \equiv c\ y_1 \cdots y_k \Rightarrow x_1 \equiv y_1 \curlywedge \dots \curlywedge x_k \equiv y_k$$
+$$U_{Q_1} \curlywedge \dots \curlywedge U_{Q_k} \curlywedge Q_1(x_1) \curlywedge \dots \curlywedge Q_k(x_k) \curlywedge Q_1(y_1) \curlywedge \dots \curlywedge Q_k(y_k) \curlywedge c\ x_1 \cdots x_k \equiv c\ y_1 \cdots y_k \Rightarrow x_1 \equiv y_1 \curlywedge \dots \curlywedge x_k \equiv y_k$$
 
-*Proof.* By (Constant) and S2, $x_1 \cdots x_k \equiv y_1 \cdots y_k.$ By Theorem 0.1, we may add
-$\epsilon$ at the end of both sides. Then unique splitting for $Q_1, \dots, Q_k$ in turn gives
-$x_j \equiv y_j$ for every $j.$ ∎
+*Proof.* By the Constant stipulation of the definition and S2,
+$x_1 \cdots x_k \equiv y_1 \cdots y_k.$ By Theorem 0.1, we may add $\epsilon$ at the end of both
+sides. Then $U_{Q_1}, \dots, U_{Q_k}$ in turn give $x_j \equiv y_j$ for every $j.$ ∎
 
 ### 0.7.3 Natural numbers
 
@@ -855,9 +966,12 @@ $x_j \equiv y_j$ for every $j.$ ∎
 
 ## 0.8 Theorems about the metatheory
 
-The theorems of this section are about $\mathbf M$ and its extensions. Their proofs are not proofs in
-these theories. They use ordinary reasoning about strings, classes and functions, as announced in
-§0.1. For strings $a$ and $b,$ we write $a\ b$ for their concatenation.
+The theorems of this section are about $\mathbf M$ and its extensions. Their proofs are not proofs
+in these theories. They use ordinary reasoning about strings, classes and functions, as announced
+in §0.1. For strings $a$ and $b,$ we write $a\ b$ for their concatenation. Where a statement in
+this section speaks of the axioms, the defining stipulations or the theorems, it speaks of every
+instance of their schemas (§0.6.2). The proofs are written with the schematic letters, and so they
+check an arbitrary instance.
 
 **Lemma 0.9 (further definitions).** Every theorem of $\mathbf M(D_1, \dots, D_n)$ is a theorem of
 $\mathbf M(D_1, \dots, D_n, D_{n+1}).$
@@ -1000,15 +1114,18 @@ the class of $P_i.$
 - If $a$ does not belong to the class, then (Constructor) does not apply either, because by
   Formation a string $c\ a_1 \cdots a_k,$ where each $a_j$ belongs to the class of $Q_j,$ does
   belong to it. So only (Outside) applies, and the value is $\epsilon.$
-- If $\delta_i$ is true and $a$ belongs to the class, then (Outside) does not apply. By Exhaustion,
-  $a$ is $c\ a_1 \cdots a_k,$ where each $a_j$ belongs to the class of $Q_j.$ Here $c$ and
-  $a_1, \dots, a_k$ are determined by $a,$ as Theorems 0.5 and 0.7 say. These are theorems of the
-  extension by the definitions before this one, and all its axioms and defining stipulations are
-  true. So Lemma 0.11 applies to it, and the two theorems are true. Hence (Constructor) applies in
-  exactly one way. It says that the value is that of $e_c$ when $x_1, \dots, x_k$ are given
-  $a_1, \dots, a_k.$ Every recursive call in $e_c$ has some $x_j$ as its last argument, and $a_j$
-  is shorter than $a.$ So its value is known by the induction hypothesis, and the value of $e_c$
-  is determined as before. ∎
+- If $\delta_i$ is true and $a$ belongs to the class, then (Outside) does not apply. By
+  Exhaustion, $a$ is $c\ a_1 \cdots a_k,$ where each $a_j$ belongs to the class of $Q_j.$ Here $c$
+  and $a_1, \dots, a_k$ are determined by $a,$ as Theorems 0.5 and 0.7 say. These are theorems of
+  the extension by the definitions before this one. So is $U_Q$ for every class mark $Q$ of this
+  extension, which Theorem 0.7 needs: for $\mathsf{Sym},$ it is S2, and for the class marks of its
+  inductive definitions, it follows by applying Theorem 0.6 to these definitions in their order.
+  The premises of each application are conclusions of earlier ones. All axioms and defining
+  stipulations of this extension are true. So Lemma 0.11 applies to it, and these theorems are
+  true. Hence (Constructor) applies in exactly one way. It says that the value is that of $e_c$
+  when $x_1, \dots, x_k$ are given $a_1, \dots, a_k.$ Every recursive call in $e_c$ has some $x_j$
+  as its last argument, and $a_j$ is shorter than $a.$ So its value is known by the induction
+  hypothesis, and the value of $e_c$ is determined as before. ∎
 
 **Corollary 0.13 (consistency).** $\sharp$ is not a theorem of $\mathbf M,$ nor of any extension of
 $\mathbf M.$
