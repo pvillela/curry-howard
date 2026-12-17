@@ -307,7 +307,8 @@ an extension, is a formula $\varphi$ with $\vdash \varphi$ in that theory.
 - **Proofs in** $\mathbf M$ **or in an extension.** They use its axioms, its defining stipulations
   and the rules of logic, and nothing else. The proofs in §0.7 and in later chapters, about strings
   and about object-level systems, are of this kind. They are written in English (§0.6). The
-  proof of a schema is a pattern for such proofs, one for each choice of its letters (§0.6.2).
+  proof of a schema is a pattern for such proofs, one for each choice of what its letters stand
+  for (§0.6.2).
 - **Proofs about** $\mathbf M$ **and its extensions.** They show something about these theories
   themselves, for example that they are consistent. They use ordinary reasoning, and may refer to
   interpretations. They occur only in §0.8, and in no later chapter.
@@ -671,44 +672,58 @@ justification:
 ### 0.6.2 Schemas and their proofs
 
 A theorem written with schematic letters is a ***schema***: it is one theorem for each choice of
-its letters. Every theorem in this chapter is a schema, since it is written with letters such as
-$x,$ never with the variables $\mathsf v_0, \mathsf v_1, \dots$ themselves. The same holds for the
-axioms (§0.4) and the defining stipulations (§0.5). There are two kinds of schema:
+what its letters stand for. Every theorem in this chapter is a schema, since it is written with
+letters such as $x,$ never with the variables $\mathsf v_0, \mathsf v_1, \dots$ themselves. The
+same holds for the axioms (§0.4) and the defining stipulations (§0.5). There are two kinds of
+schema:
 
 - In Theorem 0.1, $x\ \epsilon \equiv x,$ the only letters range over variables. The theorems for
   different choices differ only in their variables, and so do their proofs, which have the same
   steps.
-- In Theorems 0.4 to 0.7, there are letters of other kinds: an inductive definition, formulas
-  $\varphi_i$ and numbers such as $k.$ A choice of these letters can change the number and the
-  kind of the steps of a proof.
+- Theorems 0.4 to 0.7 also contain letters that range over other things: for example, $\varphi_i$
+  over formulas, $c$ over constants, $D$ over definitions, and $k$ over numbers. What these
+  letters stand for can change the number and the kind of the steps of a proof.
 
 What follows is mainly about schemas of the second kind.
 
 **The proof of a schema is a pattern.** It contains the letters of the schema, and so it is not
-itself a proof in the extension. For each choice of the letters, filling them in gives a proof in
-the extension of the theorem for that choice. A proof that uses a schema uses the theorem for the
-choice at hand, just as a proof by string induction uses one axiom of SI.
+itself a proof in the extension. For each choice of what the letters stand for, filling it in
+gives a proof in the extension of the theorem for that choice. A proof that uses a schema uses the
+theorem for the choice at hand, just as a proof by string induction uses one axiom of SI.
 
 For example, let $k \ge 1.$ Then
 
 $$\mathsf{Sym}(x_1) \curlywedge \dots \curlywedge \mathsf{Sym}(x_k) \curlywedge \mathsf{Sym}(y_1) \curlywedge \dots \curlywedge \mathsf{Sym}(y_k) \curlywedge x_1 \cdots x_k \equiv y_1 \cdots y_k \Rightarrow x_1 \equiv y_1 \curlywedge \dots \curlywedge x_k \equiv y_k$$
 
-*Proof.* Suppose the formulas to the left of $\Rightarrow.$ For $j = 1, \dots, k - 1$ in turn, S2,
-with $x_{j+1} \cdots x_k$ for $u$ and $y_{j+1} \cdots y_k$ for $v,$ gives $x_j \equiv y_j$ and
-$x_{j+1} \cdots x_k \equiv y_{j+1} \cdots y_k$ from $\mathsf{Sym}(x_j),$ $\mathsf{Sym}(y_j)$ and
-$x_j \cdots x_k \equiv y_j \cdots y_k.$ For $j = 1,$ the last premise is the given equation, and for
-each later $j,$ the previous step gave it. After the step for $k - 1,$ we have $x_j \equiv y_j$ for
-$j < k,$ and $x_k \equiv y_k.$ If $k$ is 1, there are no steps, and the given equation is
+In words: if two strings of $k$ symbols each are the same, then they have the same symbols in the
+same places. The idea of the proof is to remove the first symbol from both sides, again and again.
+
+*For* $k$ *equal to 3,* suppose that $x_1, x_2, x_3, y_1, y_2, y_3$ are symbols, and that
+$x_1\ x_2\ x_3 \equiv y_1\ y_2\ y_3.$
+
+1. The left side is the symbol $x_1$ followed by $x_2\ x_3,$ and the right side is the symbol $y_1$
+   followed by $y_2\ y_3.$ So, by S2, $x_1 \equiv y_1$ and $x_2\ x_3 \equiv y_2\ y_3.$
+2. In the second of these equations, the left side is the symbol $x_2$ followed by $x_3,$ and the
+   right side is the symbol $y_2$ followed by $y_3.$ So, by S2, $x_2 \equiv y_2$ and
+   $x_3 \equiv y_3.$
+
+This gives $x_1 \equiv y_1,$ $x_2 \equiv y_2$ and $x_3 \equiv y_3.$ ∎
+
+*For any* $k,$ the proof is a pattern. Suppose that $x_1, \dots, x_k, y_1, \dots, y_k$ are symbols,
+and that $x_1 \cdots x_k \equiv y_1 \cdots y_k.$ We call $x_j \cdots x_k \equiv y_j \cdots y_k$
+***equation*** $j.$ So equation 1 is the one we have supposed, and equation $k$ is
+$x_k \equiv y_k.$
+
+For $j = 1, \dots, k - 1$ in turn, we get $x_j \equiv y_j$ and equation $j + 1$ from equation $j.$
+In equation $j,$ the left side is the symbol $x_j$ followed by $x_{j+1} \cdots x_k,$ and the right
+side is the symbol $y_j$ followed by $y_{j+1} \cdots y_k.$ So S2 gives $x_j \equiv y_j$ and
+$x_{j+1} \cdots x_k \equiv y_{j+1} \cdots y_k,$ which is equation $j + 1.$
+
+These steps give $x_1 \equiv y_1, \dots, x_{k-1} \equiv y_{k-1},$ and the last one also gives
+equation $k,$ $x_k \equiv y_k.$ If $k$ is 1, there are no steps, and equation 1 is already
 $x_1 \equiv y_1.$ ∎
 
-For $k$ equal to 3, the schema gives the theorem
-
-$$\mathsf{Sym}(x_1) \curlywedge \mathsf{Sym}(x_2) \curlywedge \mathsf{Sym}(x_3) \curlywedge \mathsf{Sym}(y_1) \curlywedge \mathsf{Sym}(y_2) \curlywedge \mathsf{Sym}(y_3) \curlywedge x_1\ x_2\ x_3 \equiv y_1\ y_2\ y_3 \Rightarrow x_1 \equiv y_1 \curlywedge x_2 \equiv y_2 \curlywedge x_3 \equiv y_3$$
-
-and the pattern gives its proof: suppose the formulas to the left of $\Rightarrow.$ S2, with
-$x_2\ x_3$ for $u$ and $y_2\ y_3$ for $v,$ gives $x_1 \equiv y_1$ and
-$x_2\ x_3 \equiv y_2\ y_3.$ S2 again, with $x_3$ for $u$ and $y_3$ for $v,$ gives $x_2 \equiv y_2$
-and $x_3 \equiv y_3.$ The words "in turn" have become two steps, written one after the other.
+For $k$ equal to 3, "for $j = 1, \dots, k - 1$ in turn" becomes the two steps 1 and 2 above.
 
 **What the steps of a pattern become.** Filling in the letters turns each step of a pattern into
 definite steps:
