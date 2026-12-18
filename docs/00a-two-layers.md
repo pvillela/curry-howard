@@ -1,6 +1,6 @@
 # Appendix 0.A. Why the description has two layers
 
-This appendix explains why [Chapter 0](00-metatheory.md) describes $\mathbf M$ in two layers, and
+This appendix explains why [Chapter 0](00-metatheory.md) describes the metatheory in two layers, and
 the choices made in each: the first layer in §0.1, the second in §0.9. Section, theorem and
 corollary numbers refer to that chapter.
 

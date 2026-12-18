@@ -1,28 +1,69 @@
 # Chapter 0. The metatheory
 
-The ***metatheory*** is the theory in which we reason about the logics and type systems of
-later chapters. Those systems are called ***object-level***. The metatheory consists of the
-following, both fixed once and for all:
+A ***theory*** consists of a language, rules of logic and axioms. Its ***language*** consists of
+written ***signs***, and of rules by which signs form terms and formulas. Terms name the things the
+theory speaks about, and formulas are its statements. The axioms are particular formulas, and the
+rules of logic say how formulas are proved from other formulas. The formulas that can be proved
+from the axioms are the theorems of the theory. So the language decides which strings of signs are
+formulas, and the rules of logic and the axioms decide which formulas are theorems. A theory can be
+extended by definitions. A definition adds signs to the language, and formulas called defining
+stipulations that say what the new signs mean and are treated as additional axioms. The result is
+again a theory, called an extension of the first, and the definition is part of it: its signs
+belong to the language of the extension, and its defining stipulations are among the formulas from
+which the theorems of the extension are proved.
 
-- a theory $\mathbf M,$ which is a first-order intuitionistic theory of strings, with equality. It
-  consists of a language, rules of logic and axioms;
-- the forms of definition by which $\mathbf M$ may be extended. The natural numbers, and
-  the object-level systems of later chapters, are introduced by such definitions.
+In formal language theory, a language is a set of strings over an alphabet. The language of a
+theory is close to this: its alphabet is its signs, and its terms and formulas are the strings of
+signs that its rules form.
+
+The logics and type systems of later chapters are called ***object-level*** systems. We reason
+about them in the ***metatheory***. Just as a language consists of signs and of rules that form
+formulas from them, the metatheory consists of a theory and of rules that form further theories
+from it. Both are fixed once and for all:
+
+- the ***base theory*** $\mathbf M,$ which is a first-order intuitionistic theory of strings, with
+  equality;
+- the ***forms of definition*** (§0.5), by which $\mathbf M$ is extended. The natural numbers, and
+  the object-level systems of later chapters, are introduced by definitions of these forms.
+
+$\mathbf M$ and its extensions are the ***meta-level theories***. To reason in the metatheory is to
+prove theorems in one of them.
+
+The signs of the languages of the meta-level theories are called ***marks***. The strings that
+$\mathbf M$ and its extensions speak about are made of other signs, called ***symbols***. Marks are
+used to write the formulas of $\mathbf M$ and its extensions, and symbols to build the strings that
+their terms denote. So two kinds of strings must be kept apart. A formula of $\mathbf M$ or of one
+of its extensions, such as one that says that a string consists of one symbol, is a string of
+marks. The string that it speaks about is a string of symbols. From here on, a ***string*** by
+itself is a string of symbols. Strings of other signs, such as the terms and formulas of
+$\mathbf M$ and its extensions, are called strings of signs, or strings of marks.
+
+The object-level systems are of interest because they represent theories of logic and
+mathematics, with their own languages and rules. The meta-level theories treat them as strings:
+the formulas, terms, types and derivations of an object-level system are strings. So the language
+of an object-level system is a language in the sense above, whose signs are symbols. An extension
+of $\mathbf M$ introduces the system by definitions. An inductive definition says which strings
+are, for example, the formulas of a logic, and how they are built from symbols and from other such
+strings (§0.5.1). Function definitions add operations on these strings, such as substitution
+(§0.5.2). The theorems of the extension are then facts about the object-level system, for example
+that a formula is derivable in it. Part II gives a meaning to the formulas of $\mathbf M,$ not to
+the strings of an object-level system. Where these need a meaning, it is given by further
+definitions of the same kind.
 
 *First-order* means that the quantifiers of $\mathbf M$ range over strings only, and not over
 classes or functions. *Intuitionistic* means that we do not assume, for every statement, that
 it is true or its negation is.
 
-This chapter describes $\mathbf M$ from the outside. Any such description has to start with
+This chapter describes the metatheory from the outside. Any such description has to start with
 notions that are taken as given, and not built from others. Even set theory presupposes its own
 formulas, which are written signs, before any set exists. We therefore put written signs first.
 The notions we take as given come in two layers, and the chapter has a part for each.
 
 - **Part I: the first layer.** It consists of written signs, strings of signs, and instructions
   carried out step by step. It is enough to write the formulas of $\mathbf M,$ to check its proofs
-  and to extend it by definitions. Part I describes the layer (§0.1), and then $\mathbf M$: its
-  language (§0.2), its rules of logic (§0.3), its axioms (§0.4) and the forms of definition that
-  extend it (§0.5). It then says how proofs are written in English (§0.6), proves the theorems on
+  and to extend it by definitions. Part I describes the layer (§0.1), and then the metatheory: the
+  language of $\mathbf M$ (§0.2), its rules of logic (§0.3), its axioms (§0.4), and the forms of
+  definition (§0.5). It then says how proofs are written in English (§0.6), proves the theorems on
   which the later chapters rely (§0.7), and discusses the strength of $\mathbf M$ (§0.8).
 - **Part II: the second layer.** It consists of sets and functions, together with a small formal
   language of conditions. It is used only to say what formulas mean and to prove facts about
@@ -37,7 +78,7 @@ The notions we take as given come in two layers, and the chapter has a part for 
 
 ## 0.1 What the first layer presupposes
 
-**Signs and strings of signs.** We can recognize written ***signs*** and tell any two of them
+**Signs and strings of signs.** We can recognize written signs and tell any two of them
 apart. We can write finite sequences of signs, called ***strings of signs***, put two of them
 together, and compare two of them sign by sign. The empty string of signs is one too. The
 ***concatenation*** of two strings of signs is the first followed by the second.
@@ -60,27 +101,15 @@ of general statement rest on this:
   applying this method from the first case on gives the statement for $k.$ The proofs of
   schemas in §0.6.2 work in the same way.
 
-This layer is enough to write the formulas of $\mathbf M,$ to check its proofs (§0.3) and to extend
-it by definitions (§0.5), because the rules refer only to how formulas are written, and not to
-what they mean.
+This layer is enough for Part I because the rules of $\mathbf M$ refer only to how formulas are
+written, and not to what they mean.
 
-**Symbols.** $\mathbf M$ is about strings of ***symbols***, a kind of sign. From here on, a
-***string*** by itself is a string of symbols. Strings of other signs, such as the terms and
-formulas of $\mathbf M,$ which are strings of marks, are called strings of signs, or strings of
-marks. Any two symbols can be told apart, and there
-are always further symbols that we have not used yet. We do not distinguish a symbol from the
-string that consists of this symbol alone.
+**Symbols.** There are always further symbols that we have not used yet. We do not distinguish a
+symbol from the string that consists of this symbol alone.
 
-**Marks and schematic letters.** Just as strings are made of symbols, the formulas of
-$\mathbf M$ (§0.2.3) are made of ***marks***, another kind of sign. ***Schematic letters*** do not
-occur in formulas of $\mathbf M.$ They belong to this description, and we use them to talk about
+**Schematic letters.** ***Schematic letters*** do not occur in formulas of $\mathbf M.$ They belong to this description, and we use them to talk about
 what it describes: the marks of $\mathbf M,$ among them its variables, its terms and formulas,
 strings, among them symbols, numbers, and more. §0.2.2 lists what each letter ranges over.
-
-**Meanings.** Part I says what marks and formulas are meant to say, for example that
-$\mathsf{Sym}$ denotes the class of strings that consist of one symbol. These explanations help to
-read formulas, but proofs never use them. Classes and meanings are made precise in Part II:
-classes in §0.9, and what marks denote in §0.10.
 
 **Outside and inside** $\mathbf M.$ The numbers, strings and induction of this section, and the
 sets and functions of Part II, belong to the description of $\mathbf M$: we use them to speak of
@@ -90,7 +119,9 @@ induction (§0.4). A proof in $\mathbf M$ uses only these, never those of the de
 
 ## 0.2 Language
 
-This section describes the language of $\mathbf M.$ An extension of $\mathbf M$ (§0.5) can have
+This section describes the language of $\mathbf M.$ The first layer has no sets, so the formulas
+of $\mathbf M$ are not given as a set. They are given by the rules of §0.2.3, which let us check,
+for any given string of marks, whether it is a formula. An extension of $\mathbf M$ (§0.5) can have
 more marks, but its terms and formulas are formed, read and interpreted in the same way. So
 everything in this section and in §0.3 applies to $\mathbf M$ and to all its extensions.
 
@@ -115,8 +146,18 @@ these three kinds, for example those for the natural numbers.
 The marks $\bigwedge$ and $\bigvee$ are called ***quantifiers***. They form a formula from a
 variable and a formula. The mark $\sharp$ is a formula by itself.
 
-Each function mark has an ***arity***, the number of terms that it takes. The basic
-vocabulary has this meaning:
+Each function mark has an ***arity***, the number of terms that it takes.
+
+**Meanings.** Each mark of the vocabulary has a meaning, stated in English. A constant denotes a
+string. A function mark denotes a ***function*** on strings: a description that says, for given
+strings, which string results. A class mark denotes a ***class*** of strings: a property of
+strings. A string ***belongs*** to the class if it has the property. In Part I, a class or a
+function is no more than such a description: to say that a string belongs to the class that
+$\mathsf{Sym}$ denotes is to say that it consists of one symbol. Part II has a purpose of its own:
+to prove facts about $\mathbf M$ as a whole, such as its consistency, it treats classes and
+functions as objects of the second layer (§0.10). Part I does not depend on it.
+
+The basic vocabulary has this meaning:
 
 | Mark | Arity | Meaning |
 |---|---|---|
@@ -200,7 +241,9 @@ Formulas are read as follows:
 | $\bigwedge x\ \varphi$ | for all $x,$ $\varphi$ |
 | $\bigvee x\ \varphi$ | there exists $x$ such that $\varphi$ |
 
-For example, $\mathsf{Sym}(t)$ says that $t$ is a symbol.
+For example, $\mathsf{Sym}(t)$ says that $t$ is a symbol. With these readings and the meanings of
+the marks (§0.2.1), each formula says something about strings. The meanings help to read formulas,
+but proofs never use them.
 
 The logical marks differ from the object-level marks
 $\bot, \wedge, \vee, \to, \forall, \exists$ of later chapters.
