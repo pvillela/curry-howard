@@ -1,47 +1,92 @@
 # Chapter 0. The metatheory
 
 The ***metatheory*** is the theory in which we reason about the logics and type systems of
-later chapters. Those systems are called ***object-level***. The metatheory has two parts, both of
-which are fixed once and for all:
+later chapters. Those systems are called ***object-level***. The metatheory consists of the
+following, both fixed once and for all:
 
 - a theory $\mathbf M,$ which is a first-order intuitionistic theory of strings, with equality. It
-  consists of a language (§0.2), rules of logic (§0.3) and axioms (§0.4);
-- the forms of definition by which $\mathbf M$ may be extended (§0.5). The natural numbers, and
+  consists of a language, rules of logic and axioms;
+- the forms of definition by which $\mathbf M$ may be extended. The natural numbers, and
   the object-level systems of later chapters, are introduced by such definitions.
-
-§0.6 says how proofs are written in English, and §0.7 proves the theorems on which the later
-chapters rely. §0.8 proves two facts about $\mathbf M$ and all its extensions: their
-interpretation is determined, once the basic marks have their intended meaning and a symbol is
-chosen for each other constant, and they are consistent.
 
 *First-order* means that the quantifiers of $\mathbf M$ range over strings only, and not over
 classes or functions. *Intuitionistic* means that we do not assume, for every statement, that
 it is true or its negation is.
 
-## 0.1 Conventions
+This chapter describes $\mathbf M$ from the outside. Any such description has to start with
+notions that are taken as given, and not built from others. Even set theory presupposes its own
+formulas, which are written signs, before any set exists. We therefore put written signs first.
+The notions we take as given come in two layers, and the chapter has a part for each.
 
-**Strings.** $\mathbf M$ is about strings. A ***string*** is a finite sequence of
-***symbols***. It may be empty. The ***length*** of a string is the number of its symbols,
-and the ***concatenation*** of two strings is the first followed by the second. Any two
-symbols can be told apart, and there are always further symbols that we have not used yet.
-We do not distinguish a symbol from the string that consists of this symbol alone.
+- **Part I: the first layer.** It consists of written signs, strings of signs, and instructions
+  carried out step by step. It is enough to write the formulas of $\mathbf M,$ to check its proofs
+  and to extend it by definitions. Part I describes the layer (§0.1), and then $\mathbf M$: its
+  language (§0.2), its rules of logic (§0.3), its axioms (§0.4) and the forms of definition that
+  extend it (§0.5). It then says how proofs are written in English (§0.6), proves the theorems on
+  which the later chapters rely (§0.7), and discusses the strength of $\mathbf M$ (§0.8).
+- **Part II: the second layer.** It consists of sets and functions, together with a small formal
+  language of conditions. It is used only to say what formulas mean and to prove facts about
+  $\mathbf M.$ Part II describes the layer (§0.9), defines interpretations (§0.10), and proves two
+  facts about $\mathbf M$ and all its extensions (§0.11): their interpretation is determined, once
+  the basic marks have their intended meaning and a symbol is chosen for each other constant, and
+  they are consistent.
 
-**Classes.** A ***class*** is a collection of strings, given by a condition that says which
-strings belong to it. For example, the strings of length 1 form a class. $\mathbf M$ speaks
-about strings only. Classes occur in the intended interpretation (§0.2.6), where each class
-mark (§0.2.1) denotes a class.
+[Appendix 0.A](00a-two-layers.md) explains why the description is built in this way.
+
+## Part I. The first layer: signs and strings of signs
+
+## 0.1 What the first layer presupposes
+
+**Signs and strings of signs.** We can recognize written ***signs*** and tell any two of them
+apart. We can write finite sequences of signs, called ***strings of signs***, put two of them
+together, and compare two of them sign by sign. The empty string of signs is one too. The
+***concatenation*** of two strings of signs is the first followed by the second.
+
+**Natural numbers.** We can count: the ***natural numbers*** $0, 1, 2, \dots$ are given, and each
+number $k$ is followed by the next, $k + 1.$ The ***length*** of a string of signs is the number of
+its signs: the empty string of signs has length 0, and a string of signs with one sign more than
+one of length $k$ has length $k + 1.$
+
+**Instructions.** We can carry out an instruction step by step, a given number of times. Two kinds
+of general statement rest on this:
+
+- A notation is defined by ***recursion*** on a number $k$ when we say what it stands for in a
+  first case, such as $k = 0$ or $k = 1,$ and how what it stands for with $k + 1$ is written from
+  what it stands for with $k.$ For a given $k,$ following this instruction from the first case
+  on gives one definite string of signs, such as a term or a formula of $\mathbf M.$ The notations
+  with dots in §0.2.2 are defined in this way.
+- A statement about every number $k$ is proved by ***induction*** on $k$ when we show it for a
+  first case, and show how to obtain it for $k + 1$ once we have it for $k.$ For a given $k,$
+  applying this method from the first case on gives the statement for $k.$ The proofs of
+  schemas in §0.6.2 work in the same way.
+
+This layer is enough to write the formulas of $\mathbf M,$ to check its proofs (§0.3) and to extend
+it by definitions (§0.5), because the rules refer only to how formulas are written, and not to
+what they mean.
+
+**Symbols.** $\mathbf M$ is about strings of ***symbols***, a kind of sign. From here on, a
+***string*** by itself is a string of symbols. Strings of other signs, such as the terms and
+formulas of $\mathbf M,$ which are strings of marks, are called strings of signs, or strings of
+marks. Any two symbols can be told apart, and there
+are always further symbols that we have not used yet. We do not distinguish a symbol from the
+string that consists of this symbol alone.
 
 **Marks and schematic letters.** Just as strings are made of symbols, the formulas of
-$\mathbf M$ (§0.2.3) are made of ***marks***. ***Schematic letters*** do not occur in formulas of
-$\mathbf M.$ They belong to this description, and we use them to talk about the marks,
-terms (§0.2.3) and formulas of $\mathbf M.$
+$\mathbf M$ (§0.2.3) are made of ***marks***, another kind of sign. ***Schematic letters*** do not
+occur in formulas of $\mathbf M.$ They belong to this description, and we use them to talk about
+what it describes: the marks of $\mathbf M,$ among them its variables, its terms and formulas,
+strings, among them symbols, numbers, and more. §0.2.2 lists what each letter ranges over.
 
-**What we presuppose.** We can recognize written signs and tell them apart, write finite
-sequences of them, and apply rules finitely often. This is enough to write the formulas of
-$\mathbf M$ and to check its proofs (§0.3), because the rules refer only to how formulas are
-written, and not to what they mean. To say what they mean (§0.2.6), we also presuppose
-strings, classes of strings and functions on strings. §0.8 reasons about these by ordinary
-induction.
+**Meanings.** Part I says what marks and formulas are meant to say, for example that
+$\mathsf{Sym}$ denotes the class of strings that consist of one symbol. These explanations help to
+read formulas, but proofs never use them. Classes and meanings are made precise in Part II:
+classes in §0.9, and what marks denote in §0.10.
+
+**Outside and inside** $\mathbf M.$ The numbers, strings and induction of this section, and the
+sets and functions of Part II, belong to the description of $\mathbf M$: we use them to speak of
+the length of a formula, the steps of a proof, or what a formula means. $\mathbf M$ has its own
+means of speaking about numbers and of induction: the class mark $\mathsf N$ (§0.5.1) and string
+induction (§0.4). A proof in $\mathbf M$ uses only these, never those of the description.
 
 ## 0.2 Language
 
@@ -93,7 +138,6 @@ vocabulary has this meaning:
 | $\varphi, \psi, \chi, \theta, \delta$ | formulas (§0.2.3) |
 | $\Gamma$ | finite lists of formulas |
 | $a, b$ | strings |
-| $\rho$ | assignments (§0.2.6) |
 | $h, i, j, k, l, p, q, r$ | numbers used for counting and indexing |
 
 For example, $(\varphi \Rightarrow \psi)$ is not itself a formula of $\mathbf M.$ It
@@ -111,23 +155,24 @@ then be shown, as in the proof of Lemma 0.10. Other schematic letters may stand 
 thing: for example, $s$ and $t$ may be the same term, and $Q_1$ and $Q_2$ the same class mark.
 Where they must differ, this is said, as for $c$ and $d$ in Theorem 0.5. All marks are written
 upright, such as $\mathsf{Sym}$ and $\mathsf{cond},$ or are special signs, such as $\ast.$ The
-notations $\varphi[t/x]$ (§0.2.4), $\mathrm{val}(t, \rho)$ (§0.2.6) and $\Gamma \vdash \varphi$
-(§0.3) also belong to this description and not to $\mathbf M.$
+notations $\varphi[t/x]$ (§0.2.4) and $\Gamma \vdash \varphi$ (§0.3) also belong to this
+description and not to $\mathbf M.$
 
 **Lists.** The letters $h, i, j, k, l, p, q, r,$ which range over numbers (table above), give the
 lengths of lists, and positions in them. A notation with dots stands for one definite text once
-these numbers are chosen:
+these numbers are chosen. It is defined by recursion on $k$ (§0.1):
 
-| Notation | For $k$ equal to 2 |
-|---|---|
-| $t_1, \dots, t_k$ | $t_1, t_2$ |
-| $f(t_1, \dots, t_k)$ (§0.2.3) | $f(t_1, t_2)$ |
-| $\bigwedge x_1 \cdots \bigwedge x_k\ \varphi$ (§0.2.3) | $\bigwedge x_1 \bigwedge x_2\ \varphi$ |
-| $\varphi_1 \curlywedge \dots \curlywedge \varphi_k$ (§0.2.3) | $\varphi_1 \curlywedge \varphi_2$ |
-| $x_1 \cdots x_k$ (§0.2.5) | $x_1\ x_2$ |
+| Notation | First case | For $k + 1$ |
+|---|---|---|
+| $t_1, \dots, t_k$ | $k$ is 0: nothing | $t_1, \dots, t_k,$ followed by a comma and $t_{k+1}$ (no comma if $k$ is 0) |
+| $\bigwedge x_1 \cdots \bigwedge x_k\ \varphi$ (§0.2.3) | $k$ is 0: $\varphi$ | $\bigwedge x_1 \cdots \bigwedge x_k\ (\bigwedge x_{k+1}\ \varphi)$ |
+| $x_1 \cdots x_k$ (§0.2.5) | $k$ is 1: $x_1$ | $(x_1 \cdots x_k)\ x_{k+1}$ |
+| $\varphi_1 \curlywedge \dots \curlywedge \varphi_k$ (§0.2.3) | $k$ is 1: $\varphi_1$ | $(\varphi_1 \curlywedge \dots \curlywedge \varphi_k) \curlywedge \varphi_{k+1}$ |
 
-For $k$ equal to 0, the list is empty. What an empty list amounts to, for example an empty
-concatenation, is said where the notation is used. A list may also be given by a description,
+For example, for $k$ equal to 2, they are $t_1, t_2$ and $\bigwedge x_1 \bigwedge x_2\ \varphi$ and
+$x_1\ x_2$ and $\varphi_1 \curlywedge \varphi_2.$ The same notations are used with other letters,
+and for lists that begin at another position, such as $x_j \cdots x_k.$ What is meant by the last
+two notations when $k$ is 0 is said where they are used. A list may also be given by a description,
 such as "one part for each constructor" in §0.5.1. Its length is then the number of things
 described. Like the other schematic letters, $h, i, j, k, l, p, q, r$ do not occur in formulas
 of $\mathbf M$: a formula contains a definite list, never a letter $k.$
@@ -190,7 +235,6 @@ $\bigwedge y\ \psi[t/x]$ is $\bigwedge y\ (\psi[t/x]).$
 | Abbreviation | Stands for |
 |---|---|
 | $(s\ t)$ | $\ast(s, t)$ |
-| $(t_1\ t_2 \cdots t_k)$ | $((\dots(t_1\ t_2) \cdots)\ t_k)$ |
 | $(s + t)$ | $+(s, t),$ once $+$ is defined (§0.5.2) |
 | $\sim\negthinspace\varphi$ | $(\varphi \Rightarrow \sharp)$ |
 | $s \not\equiv t$ | $\sim\negthinspace(s \equiv t)$ |
@@ -207,56 +251,6 @@ from this order, from the strongest to the weakest:
 
 $\varphi \curlywedge \psi \curlywedge \chi$ stands for
 $(\varphi \curlywedge \psi) \curlywedge \chi,$ and likewise for $\curlyvee.$
-
-### 0.2.6 Interpretations
-
-An ***interpretation*** says what each mark of the vocabulary denotes: a string for each
-constant, a function on strings for each function mark, with as many arguments as its arity,
-and a class for each class mark. It then determines which string a term denotes, and when a
-formula is true.
-
-An ***assignment*** $\rho$ gives a string $\rho(x)$ to each variable $x.$ The assignment
-$\rho[a/x]$ gives $a$ to $x,$ and agrees with $\rho$ on all other variables.
-
-**Terms.** The ***value*** $\mathrm{val}(t, \rho)$ of a term is a string:
-
-| Term | Value |
-|---|---|
-| $x$ | $\rho(x)$ |
-| $c$ | what $c$ denotes |
-| $f(t_1, \dots, t_k)$ | the function that $f$ denotes, applied to $\mathrm{val}(t_1, \rho), \dots, \mathrm{val}(t_k, \rho)$ |
-
-A term without variables is called ***closed***. Its value does not depend on $\rho.$ For
-example, $\epsilon\ \epsilon$ and $\epsilon$ are different closed terms with the same value.
-
-**Formulas.** The table defines when a formula is ***true*** under $\rho$:
-
-| Formula | True under $\rho$ if and only if |
-|---|---|
-| $s \equiv t$ | $\mathrm{val}(s, \rho)$ and $\mathrm{val}(t, \rho)$ are the same string |
-| $P(t)$ | $\mathrm{val}(t, \rho)$ belongs to the class that $P$ denotes |
-| $\sharp$ | ($\sharp$ is never true) |
-| $\varphi \curlywedge \psi$ | $\varphi$ is true under $\rho,$ and $\psi$ is true under $\rho$ |
-| $\varphi \curlyvee \psi$ | $\varphi$ is true under $\rho,$ or $\psi$ is true under $\rho$ |
-| $\varphi \Rightarrow \psi$ | if $\varphi$ is true under $\rho,$ then $\psi$ is true under $\rho$ |
-| $\bigwedge x\ \varphi$ | for every string $a,$ $\varphi$ is true under $\rho[a/x]$ |
-| $\bigvee x\ \varphi$ | for some string $a,$ $\varphi$ is true under $\rho[a/x]$ |
-
-A formula is ***true*** in an interpretation if it is true under every assignment.
-
-**The intended interpretation.** $\mathbf M$ and each of its extensions have an ***intended
-interpretation***. The marks of the basic vocabulary denote what §0.2.1 says. Each constant added
-by a definition denotes a symbol, and different constants denote different symbols, as the
-defining stipulations (Constant) and (Difference) require (§0.5.1). What the class marks and
-function marks added by definitions denote is determined by their defining stipulations: there is
-exactly one class for each of these class marks and exactly one function for each of these
-function marks such that all defining stipulations are true (Theorem 0.12). For example,
-$\mathsf N$ denotes the class of natural numbers, and $+$ denotes addition. If $T$ is $\mathbf M$
-or an extension of $\mathbf M,$ then every theorem of $T$ is true in the intended interpretation
-of $T$ (Lemma 0.11).
-
-The interpretation explains why we choose the axioms that we do, but it is not part of
-$\mathbf M$ or of its extensions: a proof (§0.3) uses only axioms, defining stipulations and rules.
 
 ## 0.3 Logic
 
@@ -310,8 +304,8 @@ an extension, is a formula $\varphi$ with $\vdash \varphi$ in that theory.
   proof of a schema is a pattern for such proofs, one for each choice of what its letters stand
   for (§0.6.2).
 - **Proofs about** $\mathbf M$ **and its extensions.** They show something about these theories
-  themselves, for example that they are consistent. They use ordinary reasoning, and may refer to
-  interpretations. They occur only in §0.8, and in no later chapter.
+  themselves, for example that they are consistent. They use the second layer (Part II), and may
+  refer to interpretations. They occur only in §0.11, and in no later chapter.
 
 ## 0.4 The axioms
 
@@ -404,7 +398,9 @@ defining stipulations that say how the strings in the class that $P$ denotes are
 
 **The natural numbers.** The first definition is inductive. It has the new class mark $\mathsf N,$
 and the new constants $\mathsf 0$ and $\mathsf S.$ The strings in the class that $\mathsf N$
-denotes are called ***natural numbers***.
+denotes are the natural numbers of $\mathbf M.$ They are strings, and differ from the natural
+numbers of §0.1, which are lengths ("Outside and inside $\mathbf M$" in §0.1). Where no confusion
+is possible, we call them simply natural numbers.
 
 **Definition** $D_{\mathsf N}$ (natural numbers), added to $\mathbf M$:
 
@@ -481,7 +477,7 @@ $c : Q_1 \times \dots \times Q_k \to P.$ The table shows one such part.
 For a constructor $c : P,$ Formation is $P(c),$ and the part in Exhaustion is
 $y \equiv c.$
 
-In the intended interpretation, $P_1, \dots, P_r$ denote the classes of all strings that can
+In the intended interpretation (§0.10), $P_1, \dots, P_r$ denote the classes of all strings that can
 be formed by finitely many applications of Formation.
 
 ### 0.5.2 Function definitions
@@ -583,7 +579,7 @@ $m : \mathsf N$ and the recursion argument $n.$
 | Empty | $\mathsf{len}(\epsilon) \equiv \mathsf 0$ | The empty string has length $\mathsf 0.$ |
 | Symbol | $\mathsf{Sym}(z) \Rightarrow \mathsf{len}(z\ x) \equiv \mathsf S\ \mathsf{len}(x)$ | A symbol in front of $x$ increases the length by one. |
 
-In the intended interpretation, its value is the length of a string, as a natural number.
+In the intended interpretation (§0.10), its value is the length of a string, as a natural number.
 
 **The arithmetical extension.** The extension $\mathbf M(D_{\mathsf N}, D_+, D_{\mathsf{len}})$ is
 called the ***arithmetical extension***. All extensions that are used in later chapters begin with
@@ -653,7 +649,14 @@ $\varphi$ follows from the assumptions made so far, with $x$ free.
 In a proof by induction, the assumption that $\varphi$ is true for $x$ is called the
 ***induction hypothesis***. We use two things without mentioning them:
 
-- S1a, which says that the grouping of concatenations does not matter.
+- S1a, which says that the grouping of concatenations does not matter. For example, for every
+  $k \ge 2,$ $x_1 \cdots x_k \equiv x_1\ (x_2 \cdots x_k).$ This is shown by induction on $k$
+  (§0.1). For $k = 2,$ the two sides are the same term. From $k$ to $k + 1,$ the left side is
+  $(x_1 \cdots x_k)\ x_{k+1}$ (§0.2.2), and the claim for $k$ and one use of S1a give
+
+  $$(x_1 \cdots x_k)\ x_{k+1} \equiv (x_1\ (x_2 \cdots x_k))\ x_{k+1} \equiv x_1\ ((x_2 \cdots x_k)\ x_{k+1})$$
+
+  The last term is $x_1\ (x_2 \cdots x_{k+1}).$
 - The laws of equality. Reflexivity and Substitutivity give $t \equiv s$ from $s \equiv t,$ and
   $s \equiv u$ from $s \equiv t$ and $t \equiv u.$ They also allow us to exchange equal terms in
   any formula. We write $s \equiv t \equiv u$ for
@@ -743,10 +746,12 @@ in, by looking at what has been filled in.
 when each application uses only premises that have been obtained before it. This can be checked
 for each step on its own. So a pattern is checked by checking each of its steps with the letters
 left open: the step for $j$ in the example once, with $j$ any of $1, \dots, k - 1,$ and not $k - 1$
-times. This shows at once that every filled-in pattern is a proof. It needs no induction, because
-the formulas of each step are given directly by the letters, and not by means of earlier steps.
-It is the same reading that a proof with a letter such as $\varphi$ needs: such a proof is checked
-once, for any formula $\varphi.$
+times. This shows that every filled-in pattern is a proof. It is a method of the first layer
+(§0.1): for any given value of $j,$ it shows that the step for $j$ is correct. The formulas with
+dots in these steps are themselves defined by recursion (§0.2.2), and facts about them for every
+$k,$ such as the one about grouping in §0.6.1, are shown by induction. It is the same reading that
+a proof with a letter such as $\varphi$ needs: such a proof is checked once, for any formula
+$\varphi.$
 
 That every filled-in pattern is a proof is a statement about the proofs of the extension, not a
 formula of it. A number such as $k$ is not a variable of $\mathbf M$ (§0.2.2): a different $k$
@@ -979,14 +984,7 @@ sides. Then $U_{Q_1}, \dots, U_{Q_k}$ in turn give $x_j \equiv y_j$ for every $j
    and $\mathsf N(\mathsf{len}(x)),$ then
    $\mathsf{len}(z\ x) \equiv \mathsf S\ \mathsf{len}(x)$ is a natural number by Formation. ∎
 
-## 0.8 Theorems about the metatheory
-
-The theorems of this section are about $\mathbf M$ and its extensions. Their proofs are not proofs
-in these theories. They use ordinary reasoning about strings, classes and functions, as announced
-in §0.1. For strings $a$ and $b,$ we write $a\ b$ for their concatenation. Where a statement in
-this section speaks of the axioms, the defining stipulations or the theorems, it speaks of every
-instance of their schemas (§0.6.2). The proofs are written with the schematic letters, and so they
-check an arbitrary instance.
+### 0.7.4 Further definitions
 
 **Lemma 0.9 (further definitions).** Every theorem of $\mathbf M(D_1, \dots, D_n)$ is a theorem of
 $\mathbf M(D_1, \dots, D_n, D_{n+1}).$
@@ -996,6 +994,243 @@ including each case of SI, is an axiom of the second. Every defining stipulation
 of the second, and the rules are the same. So every proof in the first theory is a proof in the
 second. ∎
 
+## 0.8 Strength
+
+***Heyting arithmetic*** is the first-order theory of the natural numbers with addition,
+multiplication and induction, in intuitionistic logic. The arithmetical extension contains it once
+multiplication is defined too, with $\bigwedge n : \mathsf N$ and $\bigvee n : \mathsf N$ as its
+quantifiers. Its axioms follow from the (Constructor) stipulations for the two functions and from
+parts 1 to 3 of Theorem 0.8. Its rules for quantifiers also need that the sum and the product of
+two natural numbers are natural numbers. For the sum, this is part 4. For the product, it is
+proved in the same way.
+
+We expect that no extension of $\mathbf M$ proves more about numbers than Heyting arithmetic does, by
+coding strings as numbers. This is not proved here.
+
+## Part II. The second layer: sets and functions
+
+## 0.9 What the second layer presupposes
+
+The second layer is needed only to say what formulas mean (§0.10), and to reason about this
+(§0.11). It speaks of the following.
+
+- ***Sets*** and their ***elements***. An element may belong to several sets. A set $S$ is a
+  ***subset*** of a set $A$ if every element of $S$ is an element of $A.$
+- ***Functions***. A function $F$ has a set $A$ as its ***domain***, and gives each element $a$ of
+  $A$ exactly one ***value*** $F(a).$ If all its values are elements of a set $B,$ it is a function
+  from $A$ to $B.$ Two functions are the same if they have the same domain and the same value for
+  each element of it. A function may itself be an element of a set.
+- The natural numbers of §0.1 form a set $\mathbb N,$ with 0, the function $\mathit{succ}$ from
+  $\mathbb N$ to $\mathbb N$ that takes each $k$ to $k + 1,$ and the order $\le.$ For all numbers
+  $k$ and $l,$ $k + 1$ is not 0, and $k + 1$ is $l + 1$ only if $k$ is $l.$ Also, $k \le 0$ exactly
+  when $k$ is 0, and $k \le l + 1$ exactly when $k \le l$ or $k$ is $l + 1.$ The numbers 0 and 1
+  form a set $\lbrace 0, 1 \rbrace.$
+
+**Conditions.** The principles below use ***conditions***. A condition is a string of signs,
+written in a small formal language, so conditions belong to the first layer. It has
+***variables***, for which we write letters such as $v$ and $w,$ with different letters for
+different variables, and it has ***names*** for given elements and sets. An element or a set is
+***given*** if it has been obtained before the condition is used. A given function counts as a
+given element. A ***term*** is a variable or a name of an element. We write $s, t$ and $u$ for
+terms, $S$ for a name of a set, and $\varphi$ and $\psi$ for conditions. The conditions are the
+following:
+
+| Condition | Says that |
+|---|---|
+| $s = t$ | $s$ and $t$ are the same |
+| $s \in S$ | $s$ is an element of $S$ |
+| $s \le t$ | $s$ and $t$ are numbers, and $s \le t$ |
+| $t(s) = u$ | $t$ is a function, $s$ is in its domain, and its value for $s$ is $u$ |
+| $(\varphi \land \psi), (\varphi \lor \psi), \lnot \varphi, (\varphi \to \psi)$ | and, or, not, if … then |
+| $\forall v \in S\ \varphi, \exists v \in S\ \varphi$ | for every, or for some, element $v$ of $S,$ $\varphi$ |
+
+The signs $\land, \lor, \lnot, \to, \forall, \exists$ are not marks of $\mathbf M.$ Free and bound
+variables are as for formulas of $\mathbf M$ (§0.2.4). A condition whose free variables are among
+$v$ and $w$ ***holds for*** elements $a$ and $b$ if it is true when $v$ stands for $a$ and $w$ for
+$b.$
+
+A condition quantifies only over the elements of given sets, never over all sets. Reasoning in
+this layer is ***classical***: a condition is true or false once its free variables stand for
+elements. $\mathbf M$ itself is intuitionistic (§0.3). The classical reasoning of this layer is
+about $\mathbf M,$ not in it.
+
+**Principles.** We take as given:
+
+1. ***Function comprehension***. Let $A$ and $B$ be given sets, and $\varphi$ a condition whose
+   free variables are among $v$ and $w.$ If, for each element $a$ of $A,$ exactly one element $b$
+   of $B$ is such that $\varphi$ holds for $a$ and $b,$ then there is a function $F$ from $A$ to
+   $B$ such that $\varphi$ holds for $a$ and $F(a),$ for each element $a$ of $A.$ This is a schema,
+   with one principle for each condition, as SI is (§0.4).
+2. *Recursion on* $\mathbb N.$ Let $X$ be a set, $E$ an element of $X,$ and $R$ a function from $X$
+   to $X.$ Then there is exactly one function $F$ from $\mathbb N$ to $X$ such that $F(0)$ is $E,$
+   and $F(k + 1)$ is $R(F(k))$ for every $k.$
+3. ***Separation***. If $P$ is a function from a set $A$ to $\lbrace 0, 1 \rbrace,$ then there is a
+   subset of $A$ whose elements are exactly the elements $a$ of $A$ with $P(a) = 1.$
+4. The symbols form a set, and so do the marks (§0.2.1).
+5. For all sets $A$ and $B,$ there is a set $A \cup B$ whose elements are exactly the elements of
+   $A$ and the elements of $B.$
+6. For all sets $A$ and $B,$ there is a set $B^A$ whose elements are exactly the functions from $A$
+   to $B.$
+7. For every set $A,$ there is a set $A^\ast$ whose elements are exactly the functions from
+   $\lbrace 1, \dots, n \rbrace$ to $A,$ for all numbers $n.$ Here $\lbrace 1, \dots, n \rbrace$ is
+   the subset of $\mathbb N$ whose elements are the numbers $i$ with $1 \le i \le n.$ It
+   is obtained from the condition $(1 \le v \land v \le n)$ in the way described after this list.
+
+By 1 and 3, each condition $\varphi$ whose free variable is $v$ gives a subset of a given set $A,$
+whose elements are those for which $\varphi$ holds. Function comprehension, applied to the
+condition $((\varphi \land w = 1) \lor (\lnot \varphi \land w = 0)),$ gives a function $P$ from $A$
+to $\lbrace 0, 1 \rbrace,$ and separation gives the subset. Conversely, a subset of $A$ and the
+function from $A$ to $\lbrace 0, 1 \rbrace$ that has the value 1 exactly on it determine each other,
+so the functions in $\lbrace 0, 1 \rbrace^A$ stand for the subsets of $A.$
+
+**Sequences, strings and pairs.** A function from $\lbrace 1, \dots, n \rbrace$ to $A$ is a
+***finite sequence*** of ***length*** $n$ of elements of $A.$ Its value for $i$ is its $i$-th
+***entry***. For $n$ equal to 0, $\lbrace 1, \dots, n \rbrace$ is empty, and the only such function
+is the ***empty sequence***. A string of symbols of length $n$ corresponds to the sequence of length
+$n$ whose $i$-th entry is its $i$-th symbol, which is an element of $A^\ast$ when $A$ is the set of
+symbols. The concatenation of two strings corresponds to the sequence whose entries are those of
+the first, followed by those of the second. The same holds for strings of marks. So the two layers
+speak of the same strings of symbols and of marks, and we identify each of them with its sequence.
+In particular, a symbol,
+as a string, is the sequence of length 1 whose entry is that symbol (§0.1).
+
+The ***ordered pair*** $(a, b)$ of elements $a$ and $b$ is the sequence of length 2 with the
+entries $a$ and $b.$ For sets $A$ and $B,$ the pairs with first entry in $A$ and second entry in
+$B$ form a subset $A \times B$ of $(A \cup B)^\ast.$ For a function $F$ from $A \times B,$ we write
+$F(a, b)$ for $F((a, b)).$
+
+**Classes.** A ***class*** is a subset of the set of all strings, which is $A^\ast$ for $A$ the set
+of symbols. For example, the strings of length 1 form a class. $\mathbf M$ speaks about strings
+only. Classes occur in the intended interpretation (§0.10), where each class mark (§0.2.1) denotes
+a class.
+
+A set is always formed from sets that we already have. In particular, separation selects elements
+from a given set $A,$ and no principle gives a set of all sets. This avoids Russell's paradox,
+which needs the set of all sets that are not elements of themselves.
+
+**Induction on** $\mathbb N.$ If $P$ is a function from $\mathbb N$ to $\lbrace 0, 1 \rbrace$
+with $P(0) = 1,$ and $P(k + 1) = 1$ whenever $P(k) = 1,$ then $P(k) = 1$ for every $k.$
+
+*Proof.*
+
+- By separation, there is a subset $A$ of $\mathbb N$ whose elements are the numbers $k$ with
+  $P(k) = 1.$ It contains 0, and with each $k$ it contains $k + 1.$
+- By function comprehension with the condition $\mathit{succ}(v) = w,$ there is a function $R$
+  from $A$ to $A$ that takes each $k$ to $k + 1.$
+- By recursion on $\mathbb N,$ there is a function $G$ from $\mathbb N$ to $A$ with $G(0) = 0,$ and
+  $G(k + 1) = R(G(k))$ for every $k.$ All its values are in $A,$ and so in $\mathbb N.$ So $G$ is
+  also a function from $\mathbb N$ to $\mathbb N,$ with $G(k + 1) = G(k) + 1$ for every $k.$
+- By function comprehension with the condition $v = w,$ there is a function from $\mathbb N$ to
+  $\mathbb N$ that takes each $k$ to itself. It has the value 0 for 0, and the value $k + 1$ for
+  $k + 1.$
+- By the uniqueness in recursion on $\mathbb N,$ with $\mathbb N$ as $X,$ 0 as $E$ and
+  $\mathit{succ}$ as $R,$ these two functions are the same. So each $k$ is $G(k),$ which is an
+  element of $A.$ That is, $P(k) = 1.$ ∎
+
+**Recursion with the number of the step.** Let $X$ be a set, $E$ an element of $X,$ and $H$ a
+function from $\mathbb N \times X$ to $X.$ Then there is exactly one function $F$ from
+$\mathbb N$ to $X$ such that $F(0)$ is $E,$ and $F(k + 1)$ is $H(k, F(k))$ for every $k.$
+
+*Proof.*
+
+- *Existence.* By function comprehension, there is a function from $\mathbb N \times X$ to
+  $\mathbb N \times X$ that takes each pair $(k, Y)$ to $(k + 1, H(k, Y)).$ (The conditions used
+  in this proof can be written in the language of conditions, but they are long, so we do not
+  write them out.) Recursion on $\mathbb N,$ applied to this function and the pair $(0, E),$ gives
+  a function $G$ from $\mathbb N$ to $\mathbb N \times X$ with $G(0) = (0, E),$ and
+  $G(k + 1) = (j + 1, H(j, Y))$ whenever $G(k) = (j, Y).$
+  - By function comprehension, there is a function from $\mathbb N$ to $\mathbb N$ that takes each
+    $k$ to the first entry of $G(k).$ It has the value 0 for 0, and the value $j + 1$ for $k + 1$
+    whenever its value for $k$ is $j.$ By the uniqueness in recursion on $\mathbb N,$ as in the
+    proof of induction, it takes each $k$ to itself. By function comprehension, there is also a
+    function $F$ from $\mathbb N$ to $X$ that takes each $k$ to the second entry of $G(k).$ So
+    $G(k) = (k, F(k))$ for every $k.$
+  - Then $F(0)$ is $E,$ and $G(k + 1)$ is $(k + 1, H(k, F(k))).$ So $F(k + 1)$ is $H(k, F(k)).$
+- *Uniqueness.* If $F'$ also has the two properties, then the function that takes each $k$ to
+  $(k, F'(k))$ has the properties of $G.$ By the uniqueness in recursion on $\mathbb N,$ it is $G.$
+  So $F'$ is $F.$ ∎
+
+Recursion and induction are also used with the length of a string, or the number of marks in a
+formula, in place of the number $k.$ §0.10 and §0.11 use them in this way.
+
+**Sources.** The second layer is a light version of the ***elementary theory of the category of
+sets*** (ETCS) of Lawvere. As in ETCS, functions are central, subsets correspond to functions into
+a two-element set, and the natural numbers are given by recursion: recursion on $\mathbb N$ is
+Leinster's Axiom 9. Unlike ETCS, membership is primitive, and an element may belong to several
+sets. In ETCS, an element of a set is a function into it from a one-element set, and subsets are
+described by one-to-one functions. ETCS also takes only particular functions as given, in place of
+function comprehension ([Appendix 0.A](00a-two-layers.md) outlines this alternative), and it
+includes the axiom of choice, which we do not need. Leinster gives a short and readable account.
+
+- F. William Lawvere, "An elementary theory of the category of sets", *Proceedings of the National
+  Academy of Sciences of the USA* 52 (1964), 1506–1511. A long version, with commentary by Colin
+  McLarty and the author, is in *Reprints in Theory and Applications of Categories* 11 (2005),
+  1–35: [free PDF](https://tac.mta.ca/tac/reprints/articles/11/tr11.pdf).
+- Tom Leinster, "Rethinking set theory", *American Mathematical Monthly* 121 (2014), 403–415:
+  [arXiv:1212.6543](https://arxiv.org/abs/1212.6543), with a
+  [free PDF](https://arxiv.org/pdf/1212.6543).
+
+## 0.10 Interpretations
+
+An ***interpretation*** says what each mark of the vocabulary denotes: a string for each
+constant, a function on strings for each function mark, with as many arguments as its arity,
+and a class for each class mark. It then determines which string a term denotes, and when a
+formula is true.
+
+An ***assignment*** $\rho$ gives a string $\rho(x)$ to each variable $x.$ The assignment
+$\rho[a/x]$ gives $a$ to $x,$ and agrees with $\rho$ on all other variables. The letter $\rho,$
+which ranges over assignments, and the notation $\mathrm{val}(t, \rho)$ below belong to this
+description and not to $\mathbf M$ (§0.2.2).
+
+**Terms.** The ***value*** $\mathrm{val}(t, \rho)$ of a term is a string:
+
+| Term | Value |
+|---|---|
+| $x$ | $\rho(x)$ |
+| $c$ | what $c$ denotes |
+| $f(t_1, \dots, t_k)$ | the function that $f$ denotes, applied to $\mathrm{val}(t_1, \rho), \dots, \mathrm{val}(t_k, \rho)$ |
+
+A term without variables is called ***closed***. Its value does not depend on $\rho.$ For
+example, $\epsilon\ \epsilon$ and $\epsilon$ are different closed terms with the same value.
+
+**Formulas.** The table defines when a formula is ***true*** under $\rho$:
+
+| Formula | True under $\rho$ if and only if |
+|---|---|
+| $s \equiv t$ | $\mathrm{val}(s, \rho)$ and $\mathrm{val}(t, \rho)$ are the same string |
+| $P(t)$ | $\mathrm{val}(t, \rho)$ belongs to the class that $P$ denotes |
+| $\sharp$ | ($\sharp$ is never true) |
+| $\varphi \curlywedge \psi$ | $\varphi$ is true under $\rho,$ and $\psi$ is true under $\rho$ |
+| $\varphi \curlyvee \psi$ | $\varphi$ is true under $\rho,$ or $\psi$ is true under $\rho$ |
+| $\varphi \Rightarrow \psi$ | if $\varphi$ is true under $\rho,$ then $\psi$ is true under $\rho$ |
+| $\bigwedge x\ \varphi$ | for every string $a,$ $\varphi$ is true under $\rho[a/x]$ |
+| $\bigvee x\ \varphi$ | for some string $a,$ $\varphi$ is true under $\rho[a/x]$ |
+
+A formula is ***true*** in an interpretation if it is true under every assignment.
+
+**The intended interpretation.** $\mathbf M$ and each of its extensions have an ***intended
+interpretation***. The marks of the basic vocabulary denote what §0.2.1 says. Each constant added
+by a definition denotes a symbol, and different constants denote different symbols, as the
+defining stipulations (Constant) and (Difference) require (§0.5.1). What the class marks and
+function marks added by definitions denote is determined by their defining stipulations: there is
+exactly one class for each of these class marks and exactly one function for each of these
+function marks such that all defining stipulations are true (Theorem 0.12). For example,
+$\mathsf N$ denotes the class of natural numbers, and $+$ denotes addition. If $T$ is $\mathbf M$
+or an extension of $\mathbf M,$ then every theorem of $T$ is true in the intended interpretation
+of $T$ (Lemma 0.11).
+
+The interpretation explains why we choose the axioms that we do, but it is not part of
+$\mathbf M$ or of its extensions: a proof (§0.3) uses only axioms, defining stipulations and rules.
+
+## 0.11 Soundness, interpretation and consistency
+
+The theorems of this section are about $\mathbf M$ and its extensions. Their proofs are not proofs
+in these theories. They use the second layer (§0.9): sets, functions and classical reasoning.
+For strings $a$ and $b,$ we write $a\ b$ for their concatenation. Where a statement in
+this section speaks of the axioms, the defining stipulations or the theorems, it speaks of every
+instance of their schemas (§0.6.2). The proofs are written with the schematic letters, and so they
+check an arbitrary instance.
+
 **Lemma 0.10 (substitution).** Let an interpretation be given. Let $\rho$ be an assignment, $t$ a
 term, and $\rho'$ the assignment $\rho[a/x],$ where $a$ is $\mathrm{val}(t, \rho).$ Then:
 
@@ -1003,7 +1238,7 @@ term, and $\rho'$ the assignment $\rho[a/x],$ where $a$ is $\mathrm{val}(t, \rho
 2. $\varphi[t/x]$ is true under $\rho$ if and only if $\varphi$ is true under $\rho'.$
 
 *Proof.* The value of a term and the truth of a formula depend only on what the assignment gives
-to their free variables. This is clear from the tables in §0.2.6.
+to their free variables. This is clear from the tables in §0.10.
 
 Part 1 is clear from the table for terms. Part 2 is proved by induction on the number of logical
 marks in $\varphi.$ If $\varphi$ is $s \equiv t'$ or $P(s),$ it follows from part 1. If $\varphi$
@@ -1034,7 +1269,7 @@ theorems are true.
 *Proof.* By induction on the number of applications of rules. We check that each rule of §0.3
 preserves the property. For Assumption, Axiom and Stipulation, this is clear. For the rules for
 $\sharp,$ $\curlywedge,$ $\curlyvee$ and $\Rightarrow,$ and for Reflexivity, it follows directly
-from the table in §0.2.6. For the others, let $\rho$ be an assignment under which all formulas of
+from the table in §0.10. For the others, let $\rho$ be an assignment under which all formulas of
 $\Gamma$ are true.
 
 - $\bigwedge$ introduction. Let $a$ be any string. Since $x$ is not free in $\Gamma,$ all formulas
@@ -1159,17 +1394,4 @@ all its theorems are true in this interpretation. But $\sharp$ is never true. �
   interpretations in which all axioms and defining stipulations are true.
 - The corollary is a statement about provability. By coding formulas and proofs as strings, it can
   also be stated in an extension of $\mathbf M.$ But by Gödel's second incompleteness theorem, an
-  extension that contains arithmetic (§0.9) cannot prove its own consistency.
-
-## 0.9 Strength
-
-***Heyting arithmetic*** is the first-order theory of the natural numbers with addition,
-multiplication and induction, in intuitionistic logic. The arithmetical extension contains it once
-multiplication is defined too, with $\bigwedge n : \mathsf N$ and $\bigvee n : \mathsf N$ as its
-quantifiers. Its axioms follow from the (Constructor) stipulations for the two functions and from
-parts 1 to 3 of Theorem 0.8. Its rules for quantifiers also need that the sum and the product of
-two natural numbers are natural numbers. For the sum, this is part 4. For the product, it is
-proved in the same way.
-
-We expect that no extension of $\mathbf M$ proves more about numbers than Heyting arithmetic does, by
-coding strings as numbers. This is not proved here.
+  extension that contains arithmetic (§0.8) cannot prove its own consistency.

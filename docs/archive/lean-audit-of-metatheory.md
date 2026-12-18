@@ -5,7 +5,7 @@ Status as of 2026-12-15, after the review of Chapter 0 up to §0.5. This note de
 how the gaps could be closed. It is kept for later exploration.
 
 The audit has two parts. They correspond to the two kinds of proof in Chapter 0: proofs in
-$\mathbf M$ and its extensions (§0.7), and proofs about these theories (§0.8).
+$\mathbf M$ and its extensions (§0.7), and proofs about these theories (§0.11).
 
 ## Part 1: theorems derived from the axioms (§0.7)
 
@@ -32,9 +32,9 @@ intuitionistic theory requires. Some use `propext` and `Quot.sound`, which are h
   is checked by reading the proofs.
 - The statements in Lean are matched with those in the chapter by hand, not mechanically.
 
-## Part 2: the steps of Theorem 0.12 (§0.8)
+## Part 2: the steps of Theorem 0.12 (§0.11)
 
-Here Lean reasons about strings, as §0.8 does. Strings are modelled concretely, as lists of
+Here Lean reasons about strings, as §0.11 does. Strings are modelled concretely, as lists of
 symbols with decidable equality. For this model, the audit proves the steps of the proof of
 Theorem 0.12:
 
