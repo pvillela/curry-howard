@@ -1,0 +1,27 @@
+<!-- MathJax with the delimiters $…$ and $$…$$, which the chapters use so that Typora and GitHub
+     render them too. mdBook's own `mathjax-support` accepts neither, so it stays off.
+
+     By default, MathJax computes a spoken text for every formula. With over a thousand formulas on a
+     page, this blocks the browser for up to a minute. So it is off, and screen readers get hidden
+     MathML instead, which takes no noticeable time. -->
+<style>
+  mjx-container[display] {
+    overflow-x: auto;
+    overflow-y: hidden;
+  }
+</style>
+<script>
+  window.MathJax = {
+    loader: { load: ["a11y/assistive-mml"] },
+    tex: {
+      inlineMath: [["$", "$"]],
+      displayMath: [["$$", "$$"]],
+    },
+    options: {
+      menuOptions: {
+        settings: { enrich: false, speech: false, braille: false, assistiveMml: true },
+      },
+    },
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js"></script>

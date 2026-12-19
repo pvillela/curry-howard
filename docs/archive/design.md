@@ -237,9 +237,10 @@ chapter 14, except for its ordinals and surveys, and on chapter 6.
     in `$x.$`. GitHub makes each formula a separate box, and a browser may
     otherwise start a new line between the box and the punctuation.
   - GitHub stops rendering formulas once a page's total cost passes 2,000, where
-    a formula costs one plus its number of `{`. Chapter 1 costs about 1,630. Keep
-    each file below 1,900, by preferring `\mathcal R` to `\mathcal{R}` or by
-    splitting the chapter.
+    a formula costs one plus its number of `{`. This no longer constrains the
+    chapters: they are published with mdBook on GitHub Pages, which has no such
+    limit. GitHub's own view of a longer file is incomplete. *(Changed
+    2026-12-19; before, each file had to stay below 1,900.)*
 - `tools/check.mjs` checks a chapter against these rules and prints its cost.
   Run it after every change to a formula, from the project root:
   `node tools/check.mjs docs/<chapter>.md`. Its header gives the one-time
@@ -289,8 +290,7 @@ chapter 14, except for its ordinals and surveys, and on chapter 6.
 | `appendix-c-classical-metatheory.md` | How a classical metatheory would differ |
 | `appendix-d-solutions.md` | Exercise solutions |
 
-Ordering principle: each chapter depends only on earlier ones. Chapters 14 and
-15 may each be split because of GitHub's formula limit (§5).
+Ordering principle: each chapter depends only on earlier ones.
 
 ### 7.2 Lean (`lean/`)
 

@@ -1,0 +1,14 @@
+[book]
+title = "Types, Logic, and the Curry-Howard Correspondence"
+authors = ["pvillela"]
+language = "en"
+src = "docs"
+
+[output.html]
+git-repository-url = "https://github.com/pvillela/curry-howard"
+site-url = "/curry-howard/"
+# The chapter titles contain their own numbers.
+no-section-label = true
+# These extensions could change the text of formulas, which theme/head.hbs leaves to MathJax.
+smart-punctuation = false
+definition-lists = false

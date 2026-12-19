@@ -1,5 +1,6 @@
 // Checks the formulas of a chapter against the rendering rules of
-// docs/archive/design.md, section 5, and prints the page's GitHub formula cost.
+// docs/archive/design.md, section 5, and prints the page's GitHub formula cost. The cost is for
+// information only: GitHub's own file view stops rendering formulas at 2000, the book does not.
 //
 // Run from the project root:
 //   npm install --no-save --prefix tools @mathjax/src@4.1.3 commonmark@0.31.2
@@ -110,4 +111,4 @@ src.split("\n").forEach((l, k) => {
       say(i, "closing before " + b.slice(0, 3));
   }
 });
-console.log(`${n} formulas, ${bad} problems, cost ${cost}/2000`);
+console.log(`${n} formulas, ${bad} problems, GitHub cost ${cost} (file view stops at 2000)`);

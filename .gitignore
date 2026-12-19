@@ -205,6 +205,8 @@ wheels/
 
 ## Other
 # .devcontainer/
+# The site that mdBook builds
+/book/
 lean/.lake/
 .idea/
 .gradle/
