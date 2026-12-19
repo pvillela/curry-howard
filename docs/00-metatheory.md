@@ -39,16 +39,21 @@ itself is a string of symbols. Strings of other signs, such as the terms and for
 $\mathbf M$ and its extensions, are called strings of signs, or strings of marks.
 
 The object-level systems are of interest because they represent theories of logic and
-mathematics, with their own languages and rules. The meta-level theories treat them as strings:
-the formulas, terms, types and derivations of an object-level system are strings. So the language
-of an object-level system is a language in the sense above, whose signs are symbols. An extension
-of $\mathbf M$ introduces the system by definitions. An inductive definition says which strings
+mathematics, with their own languages and rules. The meta-level theories treat the formulas,
+terms, types and derivations of an object-level system as strings. So the language of an
+object-level system is a language in the sense above, whose signs are symbols. An extension of
+$\mathbf M$ introduces the system by definitions. An inductive definition says which strings
 are, for example, the formulas of a logic, and how they are built from symbols and from other such
 strings (§0.5.1). Function definitions add operations on these strings, such as substitution
 (§0.5.2). The theorems of the extension are then facts about the object-level system, for example
-that a formula is derivable in it. Part II gives a meaning to the formulas of $\mathbf M,$ not to
-the strings of an object-level system. Where these need a meaning, it is given by further
-definitions of the same kind.
+that a formula is derivable in it. Part II says what the formulas of $\mathbf M$ and its extensions
+mean. It does not say what the formulas of an object-level system mean: for the meta-level
+theories, these are only strings. But an extension of $\mathbf M$ can define what it is for such a
+string to be true. For example, a function definition can introduce a function mark whose value,
+for a formula of propositional logic and an assignment of truth values to its atoms, both given as
+strings, is the truth value of the formula. That the formula is true under the assignment is then
+a statement about strings, expressed by a formula of the extension. §0.5.2 carries this out for a
+small logic ("Example: truth of object-level formulas").
 
 *First-order* means that the quantifiers of $\mathbf M$ range over strings only, and not over
 classes or functions. *Intuitionistic* means that we do not assume, for every statement, that
@@ -658,6 +663,83 @@ which is not a natural number either. Therefore:
 
 - To say that a string is outside a class, we write $\sim\negthinspace P(x),$ and not
   $f(x) \equiv \epsilon.$
+
+**Example: truth of object-level formulas.** For the meta-level theories, the object-level formulas
+of the example in §0.5.1, which make up the class $\mathsf{Form},$ are only strings. Function
+definitions can say when such a string counts as true.
+
+Whether an object-level formula is true depends on which atomic formulas are true. As truth values
+we use two symbols that we already have: $\mathsf S$ for true and $\mathsf 0$ for false. An
+***assignment*** is a string $v$ of such symbols. Its last symbol is the truth value of
+$\mathsf p\ \mathsf 0,$ the symbol before it is the truth value of
+$\mathsf p\ \mathsf S\ \mathsf 0,$ and so on. So the truth value of $\mathsf p\ n$ is the symbol of
+$v$ that is followed by exactly $n$ symbols. If $v$ has no such symbol, $\mathsf p\ n$ counts as
+false.
+
+*Lookup.* The value of $\mathsf{at}(n, v)$ is the truth value that the assignment $v$ gives to
+$\mathsf p\ n.$ The function mark $\mathsf{at}$ is defined by recursion on strings (form (b)), with
+the parameter $n$ and the recursion argument $v.$ If an assignment is $z\ v,$ where $z$ is its first
+symbol, then $z$ is followed by $\mathsf{len}(v)$ symbols. So $z$ is the value we look for if $n$ is
+$\mathsf{len}(v),$ and otherwise we have to look in $v.$
+
+**Definition** $D_{\mathsf{at}}$ (lookup), added to
+$\mathbf M(D_{\mathsf N}, D_+, D_{\mathsf{len}}, D_{\mathsf{Form}})$:
+
+| Label | Stipulation | Meaning |
+|---|---|---|
+| Empty | $\mathsf{at}(n, \epsilon) \equiv \mathsf 0$ | The empty assignment has no symbol for $\mathsf p\ n,$ so the value is false. |
+| Symbol | $\mathsf{Sym}(z) \Rightarrow \mathsf{at}(n, z\ v) \equiv \mathsf{cond}(n, \mathsf{len}(v), z, \mathsf{at}(n, v))$ | If $n$ is the length of $v,$ the value is $z.$ Otherwise it is the value that $v$ gives. |
+
+*Truth value.* The value of $\mathsf{tr}(v, x)$ is the truth value of the object-level formula $x$
+under the assignment $v.$ The function mark $\mathsf{tr}$ is defined by structural recursion
+(form (c)) for the class mark $\mathsf{Form},$ with the parameter $v$ and the recursion argument
+$x.$
+
+**Definition** $D_{\mathsf{tr}}$ (truth value), added to
+$\mathbf M(D_{\mathsf N}, D_+, D_{\mathsf{len}}, D_{\mathsf{Form}}, D_{\mathsf{at}})$:
+
+| Label | Stipulation | Meaning |
+|---|---|---|
+| Constructor for $\mathsf p$ | $\mathsf N(n) \Rightarrow \mathsf{tr}(v, \mathsf p\ n) \equiv \mathsf{at}(n, v)$ | The truth value of the atomic formula $\mathsf p\ n$ is the one that $v$ gives to it. |
+| Constructor for $\mathsf{imp}$ | $\mathsf{Form}(x) \curlywedge \mathsf{Form}(y) \Rightarrow \mathsf{tr}(v, \mathsf{imp}\ x\ y) \equiv \mathsf{cond}(\mathsf{tr}(v, x), \mathsf S, \mathsf{tr}(v, y), \mathsf S)$ | If $x$ is true under $v,$ then $\mathsf{imp}\ x\ y$ has the truth value of $y.$ Otherwise it is true. |
+| Outside | $\sim\negthinspace\mathsf{Form}(x) \Rightarrow \mathsf{tr}(v, x) \equiv \epsilon$ | If $x$ is not an object-level formula, the value is $\epsilon.$ |
+
+For example, let $v$ be the assignment $\mathsf S\ \mathsf 0.$
+
+- $\mathsf{tr}(v, \mathsf p\ \mathsf 0)$ is $\mathsf 0,$ the last symbol of $v.$ So
+  $\mathsf p\ \mathsf 0$ is false under $v.$
+- $\mathsf{tr}(v, \mathsf p\ \mathsf S\ \mathsf 0)$ is $\mathsf S,$ the symbol before it. So
+  $\mathsf p\ \mathsf S\ \mathsf 0$ is true under $v.$
+- $\mathsf{imp}\ (\mathsf p\ \mathsf 0)\ (\mathsf p\ \mathsf S\ \mathsf 0)$ is true under $v,$
+  because $\mathsf p\ \mathsf 0$ is not true.
+- $\mathsf{imp}\ (\mathsf p\ \mathsf S\ \mathsf 0)\ (\mathsf p\ \mathsf 0)$ is false under $v,$
+  because $\mathsf p\ \mathsf S\ \mathsf 0$ is true, so that the value is that of
+  $\mathsf p\ \mathsf 0.$
+
+*In what sense this gives a meaning.* The stipulations say what the new marks $\mathsf{at}$ and
+$\mathsf{tr}$ mean. They say nothing about the meaning of an object-level formula $x$ itself, which
+remains a string. But with the new marks, the extension has the formula
+$\mathsf{tr}(v, x) \equiv \mathsf S,$ which says that $x$ is true under $v.$ In this sense, the
+definitions give a meaning to object-level formulas: they say under which assignments each of them
+is true. The following theorem of the extension shows that $\mathsf{imp}$ then means
+"if …, then …":
+
+$$\bigwedge v \bigwedge x : \mathsf{Form}\ \bigwedge y : \mathsf{Form}\ \ (\mathsf{tr}(v, \mathsf{imp}\ x\ y) \equiv \mathsf S \Leftrightarrow (\mathsf{tr}(v, x) \equiv \mathsf S \Rightarrow \mathsf{tr}(v, y) \equiv \mathsf S))$$
+
+*Proof.* By Theorem 0.3, $\mathsf{tr}(v, x)$ is $\mathsf S$ or not.
+
+- If $\mathsf{tr}(v, x) \equiv \mathsf S,$ then
+  $\mathsf{tr}(v, \mathsf{imp}\ x\ y) \equiv \mathsf{tr}(v, y)$ by the stipulation for
+  $\mathsf{imp}$ and Ca. So both sides of $\Leftrightarrow$ say that
+  $\mathsf{tr}(v, y) \equiv \mathsf S.$
+- If $\mathsf{tr}(v, x) \not\equiv \mathsf S,$ then
+  $\mathsf{tr}(v, \mathsf{imp}\ x\ y) \equiv \mathsf S$ by the stipulation for $\mathsf{imp}$ and
+  Cb, so the left side is true. The right side is true because its condition is not. ∎
+
+Truth under an assignment is defined inside an extension of $\mathbf M$ and concerns object-level
+formulas, which are strings of symbols. It must not be confused with truth in an interpretation
+(§0.10). That belongs to the description of $\mathbf M,$ and concerns the formulas of $\mathbf M$
+and its extensions, which are strings of marks.
 
 ## 0.6 Proofs in English
 
