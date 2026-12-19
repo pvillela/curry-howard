@@ -29,6 +29,15 @@ from it. Both are fixed once and for all:
 $\mathbf M$ and its extensions are the ***meta-level theories***. To reason in the metatheory is to
 prove theorems in one of them.
 
+*First-order* means that the quantifiers of $\mathbf M$ range over strings only, and not over
+classes or functions. *Intuitionistic* means that we do not assume, for every statement, that
+it is true or its negation is.
+
+This chapter describes the metatheory from the outside. Any such description has to start with
+notions that are taken as given, and not built from others. Even set theory presupposes its own
+formulas, which are written signs, before any set exists. We therefore put written signs first.
+Sets and functions are taken as given only in Part II, where we say what formulas mean.
+
 The signs of the languages of the meta-level theories are called ***marks***. The strings that
 $\mathbf M$ and its extensions speak about are made of other signs, called ***symbols***. Marks are
 used to write the formulas of $\mathbf M$ and its extensions, and symbols to build the strings that
@@ -55,14 +64,8 @@ strings, is the truth value of the formula. That the formula is true under the a
 a statement about strings, expressed by a formula of the extension. §0.5.2 carries this out for a
 small logic ("Example: truth of object-level formulas").
 
-*First-order* means that the quantifiers of $\mathbf M$ range over strings only, and not over
-classes or functions. *Intuitionistic* means that we do not assume, for every statement, that
-it is true or its negation is.
-
-This chapter describes the metatheory from the outside. Any such description has to start with
-notions that are taken as given, and not built from others. Even set theory presupposes its own
-formulas, which are written signs, before any set exists. We therefore put written signs first.
-The notions we take as given come in two layers, and the chapter has a part for each.
+The notions that this chapter takes as given come in two layers, and the chapter has a part for
+each.
 
 - **Part I: the first layer.** It consists of written signs, strings of signs, and instructions
   carried out step by step. It is enough to write the formulas of $\mathbf M,$ to check its proofs
