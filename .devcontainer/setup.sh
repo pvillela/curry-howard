@@ -55,6 +55,16 @@ curl -LO https://github.com/zellij-org/zellij/releases/download/v${ZELLIJ_VERSIO
 mv zellij ${LOCAL_BIN}/ && \
     rm zellij-x86_64-unknown-linux-musl.tar.gz
 
+# mdBook, to preview the book locally with `mdbook serve`. Keep the version and checksum the same as
+# in .github/workflows/pages.yml, so that the preview matches the published site.
+echo "Installing mdBook ..."
+MDBOOK_VERSION=0.5.4
+MDBOOK_SHA256=5222beabd3e37dc5be0d18ff99b79058469354db5c220153a1b92db5ba12be89
+curl -sSfL -o /tmp/mdbook.tar.gz https://github.com/rust-lang/mdBook/releases/download/v${MDBOOK_VERSION}/mdbook-v${MDBOOK_VERSION}-x86_64-unknown-linux-musl.tar.gz
+echo "${MDBOOK_SHA256}  /tmp/mdbook.tar.gz" | sha256sum -c
+tar -xzf /tmp/mdbook.tar.gz -C "${LOCAL_BIN}" mdbook
+rm /tmp/mdbook.tar.gz
+
 # Lean is not installed here: it is the host's elan, bind-mounted at ELAN_HOME (devcontainer.json).
 # ~/.bashrc is how it reaches every PATH: shells read it, and VS Code and `devcontainer exec` take
 # their environment from a login shell.
