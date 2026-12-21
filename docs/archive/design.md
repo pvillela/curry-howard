@@ -213,6 +213,10 @@ chapter 14, except for its ordinals and surveys, and on chapter 6.
 
 ## 5. Notation and rendering
 
+How the text is written (structure, order, sentences, proofs) is governed by
+[style-rules.md](style-rules.md), which takes precedence over this section where they differ. The
+rendering rules below are constraints that style-rules.md respects. *(Added 2026-12-21.)*
+
 - Targets: Typora (LaTeX enabled) and GitHub. Use the MathJax subset both
   render: `$…$`, `$$…$$`, `\dfrac`, `array`.
 - Inference rules: `$$\dfrac{\text{premises}}{\text{conclusion}}\ (\textsf{rule})$$`.
@@ -247,8 +251,9 @@ chapter 14, except for its ordinals and surveys, and on chapter 6.
   install command.
 - The index carries a notation table; each symbol is introduced before use.
 - A term is set in bold italics, `***term***`, at the place where it is defined
-  and nowhere else. Plain italics are for emphasis, labels such as *Proof*, and
-  mentions before the definition.
+  (inside its definition block, style-rules.md §1.3) and nowhere else. Plain
+  italics are for emphasis, labels such as *Proof*, and mentions before the
+  definition, which only an overview may make (style-rules.md §2).
 - Metalanguage connectives and quantifiers (*and*, *or*, *if … then*, *not*, *for
   all*, *there exists … such that*, *absurdity*) are in italics wherever the text
   shows a statement: displayed, quoted, or given as the meaning of a name such as

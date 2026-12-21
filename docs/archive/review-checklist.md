@@ -1,25 +1,32 @@
 # Review checklist
 
 How the chapters are reviewed, and when a review ends. The rules come from corrections made while
-chapter 0 was reviewed. They add to the conventions in [design.md](design.md), section 5.
+chapter 0 was reviewed. They add to the conventions in [design.md](design.md), section 5, and to
+the rules in [style-rules.md](style-rules.md). Where a rule here conflicts with style-rules.md,
+style-rules.md wins. *(Added 2026-12-21.)*
 
 ## What blocks a chapter
 
-Only these four kinds of defect have to be fixed before a chapter is done:
+Only these five kinds of defect have to be fixed before a chapter is done:
 
 1. **Unclear.** A reader who reads the chapter in order, and uses only what the text has said so
    far, does not know what a passage says, or cannot tell which of two things it says, or takes it
    to say something that is not meant.
 2. **False.** The claim is wrong, or contradicts another one in the chapter or in an earlier one.
 3. **Gap.** A step of an argument or proof is missing, and a reader cannot supply it easily.
-4. **Too early.** A term, notation or result is used before it is explained, without a reference to
-   the place where it is explained.
+4. **Too early.** A term or notation is used before it is defined, or a result is used without a
+   reference to the place where it is proved. An overview may mention a later term only as
+   style-rules.md §2 allows. *(Changed 2026-12-21: a reference no longer excuses the forward use
+   of a term or notation.)*
+5. **Style.** The text breaks a rule of style-rules.md, for example a run-on paragraph, a proof
+   without numbered and justified steps, or a block without the structure that §1 of those rules
+   requires. *(Added 2026-12-21.)*
 
 *Unclear* comes first, because only a definite claim can be true or false. A reader who supplies a
 meaning from knowledge of the subject, and finds that true, has not checked the passage.
 
-Wording does not block if the claim is clear and could merely be put more nicely. It is changed only
-together with something else.
+Wording does not block if the claim is clear, the passage breaks no rule of style-rules.md, and it
+could merely be put more nicely. It is changed only together with something else.
 
 ## The clarity test
 
@@ -70,7 +77,9 @@ Only a passage that is clear is then checked for the other defects.
 **Order**
 
 - The reader is told why something is needed before its details.
-- An example comes before the general form, or directly after it.
+- An example comes directly after the definition or general form that it illustrates. A preview
+  before it uses the terms defined there only as mentions (style-rules.md §2). *(Changed
+  2026-12-21: before, an example could come first.)*
 - An argument stands where the reader already knows the things that it is about.
 
 **Sentences**
@@ -89,12 +98,14 @@ Only a passage that is clear is then checked for the other defects.
 
 1. `node tools/check.mjs docs/<chapter>.md` reports no problems.
 2. Readers who did not write the text, and do not know its history, read the chapter from beginning
-   to end. They apply the clarity test first. They report defects of the four kinds, each with a
+   to end. They apply the clarity test first. They report defects of the five kinds, each with a
    quotation, and change nothing. They also report what they could supply only from their own
    knowledge.
 3. Each report is checked against the text before anything is changed. Rejected reports are noted,
    with the reason.
-4. Fixes are small. Each one changes only what its defect requires. After each round, the difference
+4. Fixes are small. Each one changes only what its defect requires. A fix may restructure a passage
+   when its defect is of kind 5 (style), or when the author has approved the restructuring, as for
+   the proposals in defects-20261220.md. After each round, the difference
    from the last accepted version is read once, to see that nothing settled has been undone.
 5. There are at most two rounds. If the second still finds blocking defects, the list goes to the
    author, who decides how to proceed.

@@ -1,0 +1,263 @@
+# Style rules
+
+How the chapters and appendices are written. The rules come from the review of chapter 0 in
+[defects-20261220.md](defects-20261220.md). They apply to chapter 0, its appendix, and all later
+chapters.
+
+They add to two existing documents, and do not repeat them:
+
+- [design.md](design.md), section 5: notation and rendering (LaTeX subset, `tools/check.mjs`,
+  bold italics for defined terms).
+- [review-checklist.md](review-checklist.md): the kinds of blocking defect, the clarity test, and
+  the review procedure.
+
+**Precedence.**
+
+- Where an earlier rule on how the text is written or reviewed conflicts with these rules, these
+  rules win. design.md §5 and review-checklist.md have been amended to agree with them, and say so.
+- The rendering rules of design.md §5 are constraints, which these rules respect. For example, a
+  formula never opens directly after `[` (§5.2).
+- The proposals in defects-20261220.md are drafts. Where their wording breaks one of these rules (for
+  example, a justification in brackets that opens with a formula), the rules win when the proposal
+  is carried out.
+
+Section 9 lists the decisions that are still open.
+
+## 1. Structure
+
+### 1.1 Headings
+
+| Level | Used for | Example |
+|---|---|---|
+| `##` | section | `## 0.5 Definitions and extensions` |
+| `###` | subsection | `### 0.5.2 Function definitions` |
+| `####` | numbered sub-subsection | `#### 0.5.2.2 General forms` |
+
+- Every logically cohesive block longer than about two paragraphs gets a numbered sub-subsection.
+  Then the hierarchy can be seen, and the block can be cited ("§0.5.2.2").
+- A bold run-in heading (`**Lists.**`) is used only for an item of a single paragraph.
+- An appendix numbers its sections in the same way: `## 0.A.1 …`.
+
+### 1.2 Roadmap
+
+A section or subsection that has parts opens with a one-line list of them.
+
+### 1.3 Labeled blocks
+
+- Definitions, examples, theorems, lemmas, corollaries and remarks each begin with a label in bold:
+  **Definition 0.n (name).**, **Theorem 0.n (name).**, **Example.**, **Remark.**
+- A defined term is set in bold italics only inside its definition block. This makes the rule of
+  design.md §5 ("at the place where it is defined and nowhere else") precise. A term must not look
+  defined where only an example or a preview of it is given.
+- An example that is a whole sub-subsection has a heading that says so: `#### Example: addition`.
+  A familiar notion that an example only illustrates, such as addition, is not set in bold italics.
+
+## 2. Order
+
+- **Define before use.** No passage relies on a mark, term, notation or label before the block
+  that introduces it: no claim, argument, example or table uses it. A reference to a later place
+  does not excuse such a use.
+  - *Mentions.* An overview (the introduction of a chapter, or a roadmap) may name a later term, to
+    say what is coming. It sets the term in plain italics, gives a pointer to its definition, and
+    says nothing that depends on what the term means. This is the only sense in which design.md §5
+    allows "mentions before the definition".
+  - *Results.* A theorem or lemma may be cited from a later place, but only to justify a claim, never
+    to explain what the claim means.
+- **Definitions, then examples.** A definition block comes first, and its examples directly after
+  it. Nothing that comes before the definition, such as a preview, uses the term defined, except as
+  a mention.
+- **Move material, rather than refer forward.** If an example or argument needs results that come
+  later, it moves to where they are available. For example, the truth example moves to §0.7.5,
+  because its proof uses Theorem 0.3 and the proof format of §0.6.
+- **Notation before the notations that rely on it.** Abbreviations and the omission of parentheses
+  come before any notation written with them.
+
+## 3. Sentences and paragraphs
+
+### 3.1 Layout
+
+- One idea per sentence. No sentence both introduces a notion and draws a conclusion from it.
+- No run-on paragraphs. Content with several parts is laid out as bullets, numbered steps or a
+  table, with sub-bullets for sub-parts.
+- A list of more than three items is never written as running prose.
+
+### 3.2 Saying why
+
+- Every remark says why it is there: what the reader can do or understand after it. A remark whose
+  point cannot be stated is deleted. (Example: "In Theorem 0.2, the two cases exclude each other",
+  which nothing used.)
+- If a step states its conclusion first, it says so: "We show $X$:", and then the steps.
+- A remark about a theorem goes with the statement of the theorem, not into an introduction
+  elsewhere.
+
+### 3.3 Precise wording
+
+- **Strings inside a meta-level theory.** Write the concatenation $a\ b,$ never the words *followed by*, as in: $a$ followed
+  by $b.$ Concatenation groups to the left, so state each regrouping (S1a) where it is needed. In the
+  first layer (§0.1), "followed by" is allowed for strings of signs: there, it defines
+  concatenation.
+- **Fixed choices, not freedom.** Where a choice is arbitrary, fix one, and show separately that
+  another choice gives the same result. Do not write "in any order".
+- **Dots.** Every notation with dots is one of the notations defined by recursion (§0.2.5), applied
+  to a named list. No open-ended dots such as $\dots \curlyvee \varphi \curlyvee \dots.$ A list that
+  depends on a description ("one part for each constructor") is given names and indices
+  ($d_1, \dots, d_l$).
+- **Typeface words.** Name the typeface exactly (sans-serif, italic), not loosely ("upright").
+- **Concrete contrast.** Where two similar notions must be kept apart, give one example of each, side
+  by side.
+
+## 4. Meaning and proof
+
+- In Part I, a claim about what a mark denotes is justified by its stipulations, not by the intended
+  interpretation. Where the meaning is mentioned, say that the stipulations leave only one possible
+  meaning, and cite Theorem 0.12.
+- A fact that can be proved inside a meta-level theory is stated as provable, with the axioms or
+  stipulations it uses, not as a fact about meaning. (Example: $\sim\negthinspace P(\epsilon)$ for the
+  class marks of inductive definitions.)
+
+## 5. Proofs
+
+### 5.1 Delimiting
+
+Every proof begins with an italic label and ends with ∎. The labels are *Proof.*,
+*Proof for* $k = 3.$ and *Schema proof* (any $k$). A proof never begins with an ordinary sentence.
+(A formula inside a label stays outside the italics, by design.md §5.)
+
+### 5.2 Steps
+
+- A proof is a numbered list of steps. Each step states one formula, in English or in symbols, and
+  gives its justification in brackets.
+- A justification is a rule of §0.3, the label of an axiom or stipulation, a theorem, a derived rule,
+  or the numbers of earlier steps.
+- Each bracket names the rule of that one step, not of several.
+- An axiom or stipulation used with particular terms says which: [S2, with $x_1,$ $y_1,$
+  $x_2\ x_3,$ $y_2\ y_3$ for $x,$ $y,$ $u,$ $v$].
+- Labels are cited one way everywhere: [Constant of $D_{\mathsf N}$], or [Constant] where the
+  definition is clear.
+- Routine steps may be merged into one step, but the bracket names them: [equality],
+  [regrouping], [renaming].
+- A justification that would begin with a formula begins with *by* instead:
+  [by $\Rightarrow$ introduction]. design.md §5 does not allow a formula directly after `[`.
+
+#### Chains
+
+Several steps may share one numbered line, as a *chain*: $X$ [rule], so $Y$ [rule], so $Z$
+[rule]. A chain is allowed under these conditions:
+
+- each step of the chain, after the first, uses the step just before it;
+- apart from that, a step uses only axioms, stipulations, theorems and the assumptions in force,
+  never another numbered step;
+- no step of the chain opens or closes a sub-proof (§5.3).
+
+Each step of a chain still has its own bracket. So a chain is only a way of writing steps, and it
+can always be written out with one step per line. Chapter 0 explains chains to the reader in §0.6.1, with an
+example of this conversion, so that later chapters can use them without explanation. The conversion:
+
+- each "so" starts a new numbered step;
+- the step that a link used, which the chain leaves implicit ("the one before"), is cited by its
+  number;
+- an assumption in force that a link used is cited by name ("the case").
+
+*Example.* Step 4 of the model proof (§5.6), as a chain:
+
+> 4. Case: there is a $y$ with $\mathsf N(y)$ and $x \equiv \mathsf S\ y.$ Take such a $y.$
+>    1. $\mathsf{Sym}(\mathsf S)$ [Constant], so $\mathsf S\ y \not\equiv \epsilon$ [S3], so $x \not\equiv \epsilon$ [equality, with the case].
+
+The same, with one step per line:
+
+> 4. Case: there is a $y$ with $\mathsf N(y)$ and $x \equiv \mathsf S\ y.$ Take such a $y.$
+>    1. $\mathsf{Sym}(\mathsf S)$ [Constant].
+>    2. $\mathsf S\ y \not\equiv \epsilon$ [S3, with $\mathsf S$ for $x$ and $y$ for $u,$ from 4.1].
+>    3. $x \not\equiv \epsilon$ [equality, from 4.2 and the case].
+
+### 5.3 Sub-proofs
+
+- A supposition, a case, "let $x$ be any string" and "take such a $y$" each open an indented
+  sub-list (steps 3.1, 3.2, …).
+- The step that closes a sub-list names the rule that ends it ($\Rightarrow$ introduction,
+  $\curlyvee$ elimination, $\bigwedge$ introduction, $\bigvee$ elimination), and the step it ends.
+- Each case of a $\curlyvee$ elimination ends with the formula to be proved, written out. The
+  closing step then cites only $\curlyvee$ elimination, and the last step of each case.
+- At the end of a $\bigvee$ elimination, say that the conclusion does not contain the variable that
+  was taken.
+
+### 5.4 Induction
+
+A proof by induction has a part *Base* and a part *Step*, each a numbered sub-list. It ends with the
+step that applies the induction axiom or theorem.
+
+### 5.5 Words used in proofs
+
+- "A symbol $x$" means a variable $x$ for which $\mathsf{Sym}(x)$ is in force.
+- "Let $x$ be any string" adds no assumption. It announces $\bigwedge$ introduction for $x.$
+
+### 5.6 Model
+
+> **Example.** No natural number is the empty string: $\bigwedge x\ (\mathsf N(x) \Rightarrow x \not\equiv \epsilon).$
+>
+> *Proof.*
+>
+> 1. Let $x$ be any string, and suppose $\mathsf N(x).$ We show $x \not\equiv \epsilon.$
+> 2. $x \equiv \mathsf 0,$ or there is a $y$ with $\mathsf N(y)$ and $x \equiv \mathsf S\ y$ [Exhaustion of $D_{\mathsf N}$].
+> 3. Case $x \equiv \mathsf 0.$ We first show $\mathsf 0 \not\equiv \epsilon.$
+>    1. Suppose $\mathsf 0 \equiv \epsilon.$
+>    2. $\mathsf{Sym}(\mathsf 0)$ [Constant], so $\mathsf{Sym}(\epsilon)$ [Substitutivity, with 3.1].
+>    3. $\epsilon\ \epsilon \not\equiv \epsilon$ [S3, with $\epsilon$ for $x$ and for $u,$ using 3.2].
+>    4. $\epsilon\ \epsilon \equiv \epsilon$ [S1b, with $\epsilon$ for $x$]. This contradicts 3.3.
+>    5. So $\mathsf 0 \not\equiv \epsilon$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+>    6. $x \not\equiv \epsilon$ [equality, from the case and 3.5].
+> 4. Case: there is a $y$ with $\mathsf N(y)$ and $x \equiv \mathsf S\ y.$ Take such a $y.$
+>    1. $\mathsf{Sym}(\mathsf S)$ [Constant], so $\mathsf S\ y \not\equiv \epsilon$ [S3], so $x \not\equiv \epsilon$ [equality, with the case].
+>    2. This formula does not contain $y,$ so it remains true when the case ends [by $\bigvee$ elimination].
+> 5. $x \not\equiv \epsilon$ [by $\curlyvee$ elimination on 2. Both cases end with this formula: 3.6 and 4.1].
+> 6. $\mathsf N(x) \Rightarrow x \not\equiv \epsilon$ [by $\Rightarrow$ introduction, which ends the supposition of step 1].
+> 7. $\bigwedge x\ (\mathsf N(x) \Rightarrow x \not\equiv \epsilon)$ [by $\bigwedge$ introduction, announced in step 1. No assumption is left, so $x$ is not free in any]. ∎
+
+## 6. Schemas
+
+- **Trivial schemas are single theorems.** In a theorem, letters for variables stand for fixed
+  variables. A theorem whose only letters range over variables, such as $x\ \epsilon \equiv x,$ is a
+  single theorem. Its other instances follow by renaming bound variables.
+- **Genuine schemas** (letters for numbers, formulas, constants, definitions) are presented in this
+  order:
+  1. a line *Letters:* that lists the letters and what they range over;
+  2. one small instance, written in full;
+  3. the general statement;
+  4. the proof of the instance, then the schema proof.
+- **A schema proof is a template.** It names its repeated step (*Step* $j$), states what the step
+  shows before how, and ends with a part *How to read it*. That part says how to write out the
+  proof for a particular choice, and shows the correspondence with the instance in a table.
+- **Two kinds of "if".** A condition on the letters ("if $k$ is 1") is settled before the proof is
+  written out. A case distinction about strings ("if $x \equiv y$") is a step of the proof. The text
+  keeps them apart.
+
+## 7. Function definitions
+
+Every function definition follows one template:
+
+1. *Purpose.* One line: what the value is.
+2. *Idea.* The recursion, in bullets, one per case.
+3. *Form.* Which form of §0.5.2, the parameters, and the recursion argument.
+4. *Stipulations.* The table of labeled stipulations.
+5. *Example.* A computation as a table of terms, each step with the stipulation used.
+
+## 8. Inductive definitions
+
+An inductive definition is presented as its signatures first, then the table of stipulations that
+the signatures determine (Constant, Difference, Formation, Exhaustion), then any comments on
+individual rows, after the table.
+
+## 9. Decisions
+
+Decided on 2026-12-21:
+
+- **Numbering.** Theorems, lemmas and corollaries share one counter per chapter. When new lemmas
+  are added, everything is renumbered, and all references are updated, including those in appendix
+  0.A and chapter 1.
+- **Definitions** have their own counter: Definition 0.1, 0.2, …
+- **Pages.** Chapter 0 is split into one mdBook page per part.
+
+- **Chains.** Several steps may share one numbered line, as a chain, under the conditions of
+  §5.2. Each step keeps its own bracket.
+
+No decisions are open.
