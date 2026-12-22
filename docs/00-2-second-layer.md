@@ -2,9 +2,17 @@
 
 ## 0.9 What the second layer presupposes
 
-The second layer is needed only to say what formulas mean (§0.10), and to reason about this
-(§0.11). In this section, some of the letters of §0.2.2 are used for other things. What each letter
-stands for is said where it is used. The second layer speaks of the following.
+The second layer is needed only to say what formulas mean (§0.10), and to reason about this (§0.11).
+In this section, some of the letters of §0.2.2 are used for other things. What each letter stands
+for is said where it is used.
+
+This section has six parts: sets, *functions* and numbers (§0.9.1), *conditions* (§0.9.2), the
+principles that we take as given (§0.9.3), sequences, strings, pairs and classes (§0.9.4), induction
+and recursion on numbers (§0.9.5), and sources (§0.9.6).
+
+### 0.9.1 Sets, functions and numbers
+
+The second layer speaks of the following.
 
 - ***Sets*** and their ***elements***. An element may belong to several sets. A set $S$ is a
   ***subset*** of a set $A$ if every element of $S$ is an element of $A.$ Two sets are the same if
@@ -20,7 +28,9 @@ stands for is said where it is used. The second layer speaks of the following.
   when $k$ is 0, and $k \le l + 1$ exactly when $k \le l$ or $k$ is $l + 1.$ The numbers 0 and 1
   form a set $\lbrace 0, 1 \rbrace.$
 
-**Conditions.** The principles below use ***conditions***. A condition is a string of signs, written
+### 0.9.2 Conditions
+
+The principles of §0.9.3 use ***conditions***. A condition is a string of signs, written
 in a small formal language. So the first layer is enough to say what the conditions are. The
 language has variables of its own, for which we write letters such as $v$ and $w,$ with different
 letters for different variables, and it has ***names*** for given elements and sets. An element or a
@@ -48,7 +58,9 @@ layer is ***classical***: a condition is true or false once its free variables s
 The meta-level theories are intuitionistic (§0.3). The classical reasoning of this layer is about
 these theories, not in them.
 
-**Principles.** We take as given:
+### 0.9.3 Principles
+
+We take as given:
 
 1. ***Function comprehension***. Let $A$ and $B$ be given sets, and $\varphi$ a condition whose
    free variables are among $v$ and $w.$ If, for each element $a$ of $A,$ exactly one element $b$
@@ -90,10 +102,11 @@ itself if and only if it is not, which is a contradiction. Here, neither is poss
 set of all sets, and the conditions above cannot say of a variable $v$ that it is not an element of
 itself, because in $s \in S,$ $S$ is the name of a given set.
 
-**Sequences, strings and pairs.** A function from $\lbrace 1, \dots, k \rbrace$ to $A$ is a
-***finite sequence*** of length $k$ of elements of $A.$ Its value for $i$ is its $i$-th ***entry***.
-For $k$ equal to 0, $\lbrace 1, \dots, k \rbrace$ is empty, and the only such function is the
-***empty sequence***.
+### 0.9.4 Sequences, strings, pairs and classes
+
+A function from $\lbrace 1, \dots, k \rbrace$ to $A$ is a ***finite sequence*** of length $k$ of
+elements of $A.$ Its value for $i$ is its $i$-th ***entry***. For $k$ equal to 0,
+$\lbrace 1, \dots, k \rbrace$ is empty, and the only such function is the ***empty sequence***.
 
 Let $A$ be the set of symbols. A string of length $k$ corresponds to the sequence of length $k$
 whose $i$-th entry is the $i$-th symbol of the string. This sequence is an element of $A^\ast.$ The
@@ -111,6 +124,8 @@ $F(a, b)$ for $F((a, b)).$
 the set of symbols. For example, the strings of length 1 form a class. The variables of the
 meta-level theories range over strings, and never over classes. Classes are what the class marks
 denote (§0.2.1).
+
+### 0.9.5 Induction and recursion on numbers
 
 **Induction on** $\mathbb N.$ If $P$ is a function from $\mathbb N$ to $\lbrace 0, 1 \rbrace$
 with $P(0) = 1,$ and $P(k + 1) = 1$ whenever $P(k) = 1,$ then $P(k) = 1$ for every $k.$
@@ -154,7 +169,9 @@ $\mathbb N$ to $X$ such that $F(0)$ is $E,$ and $F(k + 1)$ is $H(k, F(k))$ for e
   $(k, F'(k))$ has the properties of $G.$ By the uniqueness in recursion on $\mathbb N,$ it is $G.$
   So $F'$ is $F.$ ∎
 
-**Sources.** The second layer is a light version of the ***elementary theory of the category of
+### 0.9.6 Sources
+
+The second layer is a light version of the ***elementary theory of the category of
 sets*** (ETCS) of Lawvere. As in ETCS, functions are central, subsets correspond to functions into
 a two-element set, and the natural numbers are given by recursion: recursion on $\mathbb N$ is
 Leinster's Axiom 9. Unlike ETCS, membership is primitive, and an element may belong to several
@@ -173,6 +190,12 @@ it includes the axiom of choice, which we do not need. Leinster gives a short an
 
 ## 0.10 Interpretations
 
+This section has five parts: *interpretations* and *assignments* (§0.10.1), the values of terms
+(§0.10.2), the truth of formulas (§0.10.3), recursion and induction (§0.10.4), and the *intended
+interpretation* (§0.10.5).
+
+### 0.10.1 Interpretations and assignments
+
 An ***interpretation*** says what each mark of the vocabulary denotes: a string for each constant, a
 function on strings for each function mark, with as many arguments as its arity, and a class for
 each class mark. Once each variable is also given a string, this determines which string each term
@@ -183,7 +206,9 @@ gives $a$ to $x,$ and agrees with $\rho$ on all other variables. The letter $\rh
 over assignments, and the notation $\mathrm{val}(t, \rho)$ below belong to this description, and not
 to the languages of the meta-level theories (§0.2.2).
 
-**Terms.** The ***value of a term*** $t$ under $\rho$ is a string, written $\mathrm{val}(t, \rho)$:
+### 0.10.2 The values of terms
+
+The ***value of a term*** $t$ under $\rho$ is a string, written $\mathrm{val}(t, \rho)$:
 
 | Term | Value |
 |---|---|
@@ -194,7 +219,9 @@ to the languages of the meta-level theories (§0.2.2).
 A term without variables is called ***closed***. Its value does not depend on $\rho.$ For
 example, $\epsilon\ \epsilon$ and $\epsilon$ are different closed terms with the same value.
 
-**Formulas.** The table defines when a formula is ***true*** under $\rho$:
+### 0.10.3 The truth of formulas
+
+The table defines when a formula is ***true*** under $\rho$:
 
 | Formula | True under $\rho$ if and only if |
 |---|---|
@@ -216,9 +243,17 @@ $\varphi \curlyvee \sim\negthinspace\varphi$ is true in every interpretation. Th
 these formulas theorems of the meta-level theories. Their rules are intuitionistic (§0.3), and not
 every true formula can be proved by them.
 
-**Recursion and induction in this section and in §0.11.** The number $k$ is often the length of a string,
-the number of logical marks in a formula, or the number of applications of rules in a proof. Both
-methods may then use all smaller numbers, and not only the one before:
+**Two kinds of truth.** Truth in an interpretation belongs to the description of the metatheory, and
+concerns the formulas of $\mathbf M$ and its extensions, which are strings of marks. It must not be
+confused with truth under a truth assignment (§0.7.5). That is defined inside an extension of
+$\mathbf M,$ and concerns object-level formulas, which are strings of symbols.
+
+### 0.10.4 Recursion and induction
+
+**Smaller numbers.** In this section and in §0.11, we use recursion and induction on $\mathbb N$
+(§0.9.5). The number $k$ is often the length of a string, the number of logical marks in a formula,
+or the number of applications of rules in a proof. Both methods may then use all smaller numbers,
+and not only the one before:
 
 - A proof by induction may suppose that the statement is true for all smaller numbers. This is
   induction for the statement that $P(l) = 1$ for every $l \le k.$
@@ -227,23 +262,30 @@ methods may then use all smaller numbers, and not only the one before:
   functions that give a string to each pair of a term and an assignment, and let $F(k)$ be the
   element of $X$ that gives every term of length at most $k$ its value, and every longer term the
   value $\epsilon.$ Then $F(k + 1)$ is obtained from $k$ and $F(k),$ so this is recursion with the
-  number of the step (§0.9).
+  number of the step (§0.9.5).
 
-The other definitions by recursion are obtained in the same way. For the truth of formulas,
-$k$ is the number of logical marks, and $F(k)$ is a function to $\lbrace 0, 1 \rbrace$: it gives 1
-to a formula with at most $k$ logical marks and an assignment under which it is true, and 0 to all
-other pairs of a formula and an assignment. In the proof of Theorem 0.20, $k$ is the length of a
-string. There, $F(k)$ says which strings of length at most $k$ belong to the classes that are being
-defined, or which values the functions that are being defined have for last arguments of length at
-most $k.$
+**The sets of terms and formulas.** The set $X$ needs a set of all assignments and a set of all
+terms. The assignments are the functions from the set of variables to the set of strings (principle
+6 of §0.9.3). The set of terms is the subset of the set of strings of marks that the following
+condition gives (§0.9.3): there is a finite sequence of strings of marks whose last entry is the
+given string, and each entry is a variable, a constant, or $f(t_1, \dots, t_k)$ for a function mark
+$f$ of arity $k$ and earlier entries $t_1, \dots, t_k.$ The condition can be written in the language
+of §0.9.2, because the vocabulary of an extension has only finitely many constants and function
+marks. The set of formulas is obtained in the same way, by the forms of §0.2.3.1. We do not write
+these conditions out.
 
-**Two kinds of truth.** Truth in an interpretation belongs to the description of the metatheory, and
-concerns the formulas of $\mathbf M$ and its extensions, which are strings of marks. It must not be
-confused with truth under a truth assignment (§0.7.5). That is defined inside an extension of
-$\mathbf M,$ and concerns object-level formulas, which are strings of symbols.
+**Other recursions.** The other definitions by recursion are obtained in the same way. For the truth
+of formulas, $k$ is the number of logical marks, and $F(k)$ is a function to $\lbrace 0, 1 \rbrace$:
+it gives 1 to a formula with at most $k$ logical marks and an assignment under which it is true, and
+0 to all other pairs of a formula and an assignment. In the proof of Theorem 0.20, $k$ is the length
+of a string. There, $F(k)$ says which strings of length at most $k$ belong to the classes that are
+being defined, or which values the functions that are being defined have for last arguments of
+length at most $k.$
 
-**The intended interpretation.** $\mathbf M$ and each of its extensions have an ***intended
-interpretation***. It is fixed in three steps:
+### 0.10.5 The intended interpretation
+
+$\mathbf M$ and each of its extensions have an ***intended interpretation***. It is fixed in three
+steps:
 
 - The marks of the basic vocabulary denote what §0.2.1 says.
 - Each constant added by a definition denotes a symbol, and different constants denote different
@@ -281,7 +323,7 @@ term, and $\rho'$ the assignment $\rho[a/x],$ where $a$ is $\mathrm{val}(t, \rho
 2. $\varphi[t/x]$ is true under $\rho$ if and only if $\varphi$ is true under $\rho'.$
 
 *Proof.* The value of a term and the truth of a formula depend only on what the assignment gives
-to their free variables. This is clear from the tables in §0.10.
+to their free variables. This is clear from the tables in §0.10.2 and §0.10.3.
 
 Part 1 is clear from the table for terms. Part 2 is proved by induction on the number of logical
 marks in $\varphi.$ If $\varphi$ is $s \equiv t'$ or $P(s),$ it follows from part 1. If $\varphi$
@@ -312,7 +354,7 @@ theorems are true.
 *Proof.* By induction on the number of applications of rules. We check that each rule of §0.3
 preserves the property. For Assumption, Weakening, Axiom and Stipulation, this is clear. For the
 rules for $\sharp,$ $\curlywedge,$ $\curlyvee$ and $\Rightarrow,$ and for Reflexivity, it follows
-directly from the table in §0.10. For the others, let $\rho$ be an assignment under which all
+directly from the table in §0.10.3. For the others, let $\rho$ be an assignment under which all
 formulas of $\Gamma$ are true.
 
 - $\bigwedge$ introduction. Let $a$ be any string. Since $x$ is not free in $\Gamma,$ all formulas
@@ -372,7 +414,7 @@ following condition, for each $i$ and each string $a$:
 Formation is the part from right to left, and Exhaustion the part from left to right. Each $a_j$ is
 shorter than $a,$ because $c$ is a symbol. So the condition says whether $a$ belongs to the class of
 $P_i$ as soon as this is settled for all shorter strings and all of $P_1, \dots, P_r.$ Hence there
-are classes that satisfy the condition, by recursion on the length of $a$ (§0.9), and only one for
+are classes that satisfy the condition, by recursion on the length of $a$ (§0.9.5), and only one for
 each $P_i,$ by induction on the length of $a.$
 
 These classes consist of the strings that can be built by finitely many applications of Formation:
@@ -430,11 +472,11 @@ $P_i$ or it does not.
 and only if the value for each choice of arguments is the one that we have just found.
 
 - In an explicit definition, this value is described directly, by $\delta$ and $e.$ So there is
-  exactly one function with these values, by function comprehension (§0.9).
+  exactly one function with these values, by function comprehension (§0.9.3).
 - In the two forms of recursion, the value for a last argument $a$ is described from values for last
   arguments that are shorter than $a.$ So there are functions with these values, by recursion on the
-  length of the last argument (§0.9). There is only one for each new function mark, by the induction
-  above. ∎
+  length of the last argument (§0.9.5). There is only one for each new function mark, by the
+  induction above. ∎
 
 **Corollary 0.21 (consistency).** $\sharp$ is not a theorem of $\mathbf M,$ nor of any extension of
 $\mathbf M.$

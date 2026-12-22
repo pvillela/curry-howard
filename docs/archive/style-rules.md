@@ -158,8 +158,9 @@ sentence. (A formula inside a label stays outside the italics, by design.md §5.
 - A justification is a rule of §0.3, a derived rule, the label of an axiom or stipulation, a theorem
   or lemma, an example that has been proved, the name of a routine step, the numbers of earlier
   steps, or an assumption in force.
-- Each bracket names the rule of that one step, not of several. The routine steps below are the
-  only exception.
+- Each bracket names the rule of that one step, not of several. There are two exceptions: the
+  routine steps below, and one rule that is applied several times in a row. The bracket then says
+  how often, as in [by $\bigwedge$ introduction, twice].
 - An axiom or stipulation used with particular terms says which: [S2, with $x_1,$ $y_1,$
   $x_2\ x_3,$ $y_2\ y_3$ for $x,$ $y,$ $u,$ $v$].
 - Labels are cited one way everywhere: [Constant of $D_{\mathsf N}$], or [Constant] where the

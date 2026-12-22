@@ -46,10 +46,10 @@ proof of the statement for $k.$ Neither needs anything to be shown to exist.
 A string of signs of length $k$ could be defined as a function from $\lbrace 1, \dots, k \rbrace$ to
 a set of signs. We do not do this, for three reasons.
 
-- *It would be circular.* The conditions of the second layer (§0.9) are strings of signs. If strings
-  of signs were functions, the principles of the second layer would presuppose the functions that
-  they provide. A further layer of finite sets and functions underneath would not help, because it
-  would need its own way of saying which functions exist:
+- *It would be circular.* The conditions of the second layer (§0.9.2) are strings of signs. If
+  strings of signs were functions, the principles of the second layer would presuppose the functions
+  that they provide. A further layer of finite sets and functions underneath would not help, because
+  it would need its own way of saying which functions exist:
   - by conditions, which would be informal, or strings of signs again;
   - or by particular functions taken as given, which would then be presupposed in addition to the
     signs with which we write about them.
@@ -60,7 +60,7 @@ a set of signs. We do not do this, for three reasons.
   and not only the comparison of signs. Concatenation would be a defined operation, and its
   associativity, which is evident from how strings of signs are written, would need a proof.
 
-The second layer does treat finite sequences as functions (principle 7 of §0.9), and it identifies
+The second layer does treat finite sequences as functions (principle 7 of §0.9.3), and it identifies
 each string of symbols or of marks with the sequence of its signs. This is not circular, because the
 conditions that its principles use have already been described in the first layer, without
 functions. So both views are available, each where it is natural.
@@ -71,8 +71,8 @@ The second layer has two purposes:
 
 - *Saying when formulas are true.* To define this for all formulas at once, we use infinite
   totalities: the set of all strings, over which the variables range, its subsets, which the class
-  marks denote (§0.2.1), and assignments of strings to all variables (§0.10). The first layer has no
-  such totalities.
+  marks denote (§0.2.1), and assignments of strings to all variables (§0.10.1). The first layer has
+  no such totalities.
 - *Proving consistency.* Corollary 0.21 says that $\mathbf M$ and all its extensions are consistent.
   There is a strong reason to think that the first layer is not enough to prove this:
   1. By Gödel's second incompleteness theorem, an extension in which $+$ and $\cdot$ are defined
@@ -87,16 +87,16 @@ The second layer has two purposes:
 ## 0.A.5 Why functions and membership are primitive
 
 **Functions.** The main principles of the second layer are about functions: function comprehension
-(principle 1 of §0.9) says which functions exist, and recursion (principle 2) defines functions on
+(principle 1 of §0.9.3) says which functions exist, and recursion (principle 2) defines functions on
 $\mathbb N.$ So we take functions as given, and describe other things with them:
 
-- subsets, by functions into $\lbrace 0, 1 \rbrace$ (separation, principle 3 of §0.9);
-- pairs, as sequences of length 2, which are functions (§0.9).
+- subsets, by functions into $\lbrace 0, 1 \rbrace$ (separation, principle 3 of §0.9.3);
+- pairs, as sequences of length 2, which are functions (§0.9.4).
 
 **Compared with set theory.** Set theory usually goes the other way: pairs are particular sets, and
 functions are sets of pairs. That would serve too, but it would put a construction between the
 principles and what they are about. To take functions as primitive follows Lawvere's elementary
-theory of the category of sets (ETCS; see "Sources" in §0.9).
+theory of the category of sets (ETCS; see §0.9.6).
 
 **Membership.** Unlike ETCS, we take membership as primitive: sets have elements, and an element may
 belong to several sets. In ETCS, an element belongs to exactly one set, and subsets need one-to-one
@@ -105,13 +105,13 @@ of strings of symbols and of marks with sequences are immediate.
 
 ## 0.A.6 Why conditions are formal
 
-Function comprehension (principle 1 of §0.9) turns a condition that determines one value for each
+Function comprehension (principle 1 of §0.9.3) turns a condition that determines one value for each
 element into a function. If "condition" were left informal, it would be unclear what a condition may
 speak of and quantify over. Informal conditions can also lead to paradoxes, such as Berry's: "the
 least number that cannot be described in fewer than twenty words" is itself described by these
-twelve words. The formal conditions of §0.9 avoid this. The table there fixes what they can say, and
-it has no form that says of a number that some condition describes it. Three ways to avoid informal
-conditions are:
+twelve words. The formal conditions of §0.9.2 avoid this. The table there fixes what they can say,
+and it has no form that says of a number that some condition describes it. Three ways to avoid
+informal conditions are:
 
 1. *Formalize the conditions*, and take function comprehension as a schema, with one principle for
    each condition. This is what §0.9 does. Separation in ZF and string induction in $\mathbf M$ and
@@ -157,8 +157,8 @@ circular.
 
 ## 0.A.7 Why recursion is a principle
 
-As in Leinster's account of ETCS (see "Sources" in §0.9), the natural numbers are given with
-recursion, and induction is derived (§0.9). This is shorter than taking induction as given and
+As in Leinster's account of ETCS (see §0.9.6), the natural numbers are given with
+recursion, and induction is derived (§0.9.5). This is shorter than taking induction as given and
 proving recursion, and recursion is what definitions use.
 
 ## 0.A.8 Why the second layer is classical
@@ -170,7 +170,7 @@ function into $\lbrace 0, 1 \rbrace,$ and so into a subset.
 
 ## 0.A.9 Sources
 
-The sources for ETCS are given in §0.9. Those for §0.A.2 and §0.A.4 are:
+The sources for ETCS are given in §0.9.6. Those for §0.A.2 and §0.A.4 are:
 
 - David Hilbert, "Über das Unendliche", *Mathematische Annalen* 95 (1926), 161–190. English
   translation: "On the infinite", in Jean van Heijenoort (ed.), *From Frege to Gödel*, Harvard

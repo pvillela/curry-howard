@@ -146,9 +146,11 @@ same things as the letter itself.
 
 **Same or different.** Letters for variables that differ in the letter, the index or the prime stand
 for different variables: $x,$ $y,$ $x_1$ and $x_2$ are four variables. There is one exception: a
-letter that is defined as a particular variable. Whether it differs from another variable must then
-be shown. Other schematic letters may stand for the same thing. For example, $s$ and $t$ may be the
-same term, and $Q_1$ and $Q_2$ the same class mark. Where they must differ, this is said.
+letter that is defined as a particular variable, as in "let $z$ be the first of the variables
+$\mathsf v_0, \mathsf v_1, \dots$ that does not occur in $t$". Whether it differs from another
+variable must then be shown. Other schematic letters may stand for the same thing. For example, $s$
+and $t$ may be the same term, and $Q_1$ and $Q_2$ the same class mark. Where they must differ, this
+is said.
 
 **Definition 0.1 (schema, instance).** A string of signs written with schematic letters is a
 ***schema***. Each choice of what its letters stand for gives an ***instance*** of it. A schema is
@@ -195,7 +197,7 @@ by the form before the last.
 #### 0.2.3.2 Recognizing them
 
 The following steps decide whether a given string of marks is a term or a formula, and find its
-parts. This matters for two reasons. The first layer has no sets, so the formulas exist only through
+parts. This matters for two reasons. The first layer has no sets, so the formulas are given only by
 such a procedure. And proofs are checked by inspecting their formulas (§0.3), which presupposes that
 formulas can be recognized.
 
@@ -1145,8 +1147,9 @@ true, we mean $\Gamma \vdash \varphi,$ where $\Gamma$ is the list of these assum
   - a theorem or lemma, or an example that has been proved;
   - one of the names explained in §0.6.1.4;
   - the numbers of earlier steps, or an assumption in force, such as "the case".
-- Each bracket names the rule of one step. The only exceptions are the steps described in §0.6.1.4,
-  which may be merged into others.
+- Each bracket names the rule of one step. There are two exceptions. The steps described in §0.6.1.4
+  may be merged into others. And one step may apply the same rule several times in a row. The
+  bracket then says how often, as in [by $\bigwedge$ introduction, twice].
 - A justification that would begin with a formula begins with "by", as in [by $\Rightarrow$
   introduction].
 - An axiom or stipulation used with particular terms says which, as in [S3, with $\mathsf S$ for $x$
@@ -1273,17 +1276,17 @@ free $x$ of $\varphi$ has been replaced by $z.$
 
 1. From $\bigwedge x\ \varphi$ to $\bigwedge z\ \varphi[z/x].$
    1. Suppose $\bigwedge x\ \varphi.$
-   2. $\varphi[z/x]$ [by $\bigwedge$ elimination, with $z$ for $x$], so $\bigwedge z\ \varphi[z/x]$ [by $\bigwedge$ introduction]. This is allowed: $z$ is not free in the assumption, since it does not occur in $\varphi.$
+   2. $\varphi[z/x]$ [by $\bigwedge$ elimination, with $z$ for $x,$ from the supposition 1.1], so $\bigwedge z\ \varphi[z/x]$ [by $\bigwedge$ introduction]. This is allowed: $z$ is not free in the assumption, since it does not occur in $\varphi.$
 2. From $\bigwedge z\ \varphi[z/x]$ to $\bigwedge x\ \varphi.$
    1. Suppose $\bigwedge z\ \varphi[z/x].$
-   2. $\varphi[z/x][x/z],$ which is $\varphi$ [by $\bigwedge$ elimination, with $x$ for $z$], so $\bigwedge x\ \varphi$ [by $\bigwedge$ introduction]. This is allowed: $x$ is not free in the assumption.
+   2. $\varphi[z/x][x/z],$ which is $\varphi$ [by $\bigwedge$ elimination, with $x$ for $z,$ from the supposition 2.1], so $\bigwedge x\ \varphi$ [by $\bigwedge$ introduction]. This is allowed: $x$ is not free in the assumption.
 3. From $\bigvee x\ \varphi$ to $\bigvee z\ \varphi[z/x].$
    1. Suppose $\bigvee x\ \varphi.$ There is an $x$ such that $\varphi.$ Take such an $x.$
-   2. $\bigvee z\ \varphi[z/x]$ [by $\bigvee$ introduction, with $x$ for $z,$ since $\varphi[z/x][x/z]$ is $\varphi$].
+   2. $\bigvee z\ \varphi[z/x]$ [by $\bigvee$ introduction, with $x$ for $z,$ from $\varphi$ in 3.1, since $\varphi[z/x][x/z]$ is $\varphi$].
    3. $\bigvee z\ \varphi[z/x]$ [by $\bigvee$ elimination, from 3.2. The variable $x$ is free neither in this formula nor in the supposition 3.1].
 4. From $\bigvee z\ \varphi[z/x]$ to $\bigvee x\ \varphi.$
    1. Suppose $\bigvee z\ \varphi[z/x].$ There is a $z$ such that $\varphi[z/x].$ Take such a $z.$
-   2. $\bigvee x\ \varphi$ [by $\bigvee$ introduction, with $z$ for $x$].
+   2. $\bigvee x\ \varphi$ [by $\bigvee$ introduction, with $z$ for $x,$ from $\varphi[z/x]$ in 4.1].
    3. $\bigvee x\ \varphi$ [by $\bigvee$ elimination, from 4.2. The variable $z$ is free neither in this formula nor in the supposition 4.1]. ∎
 
 So in a proof, $\bigwedge x\ \varphi$ may be replaced by $\bigwedge z\ \varphi[z/x],$ and
@@ -1350,11 +1353,11 @@ $\sim\sim\sim\negthinspace\psi \Rightarrow \sim\negthinspace\psi$ is provable.
 
 1. Suppose $\sim\sim\sim\negthinspace\psi,$ and suppose $\psi.$
 2. Suppose $\sim\negthinspace\psi.$
-   1. $\sharp$ [by $\Rightarrow$ elimination, from the suppositions 2 and $\psi$].
-3. $\sim\sim\negthinspace\psi$ [by $\Rightarrow$ introduction, which ends the supposition 2].
-4. $\sharp$ [by $\Rightarrow$ elimination, from the supposition $\sim\sim\sim\negthinspace\psi$ and 3].
-5. $\sim\negthinspace\psi$ [by $\Rightarrow$ introduction, which ends the supposition $\psi$].
-6. $\sim\sim\sim\negthinspace\psi \Rightarrow \sim\negthinspace\psi$ [by $\Rightarrow$ introduction, which ends the supposition $\sim\sim\sim\negthinspace\psi$]. ∎
+3. $\sharp$ [by $\Rightarrow$ elimination, from the suppositions 2 and $\psi$].
+4. $\sim\sim\negthinspace\psi$ [by $\Rightarrow$ introduction, which ends the supposition 2].
+5. $\sharp$ [by $\Rightarrow$ elimination, from the supposition $\sim\sim\sim\negthinspace\psi$ and 4].
+6. $\sim\negthinspace\psi$ [by $\Rightarrow$ introduction, which ends the supposition $\psi$].
+7. $\sim\sim\sim\negthinspace\psi \Rightarrow \sim\negthinspace\psi$ [by $\Rightarrow$ introduction, which ends the supposition $\sim\sim\sim\negthinspace\psi$]. ∎
 
 ### 0.6.2 Schemas and their proofs
 
@@ -1617,7 +1620,7 @@ $\bigwedge y\ (x \equiv y \curlyvee x \not\equiv y).$
 **Theorem 0.10 (structural induction).** Let an extension of $\mathbf M$ be given, and let
 $P_1, \dots, P_r$ be the class marks of one of its inductive definitions. Let formulas
 $\varphi_i$ of this extension, statements about the variable $x,$ be given for some of the class
-marks $P_i,$ at least one, such that $x_1, x_2, \dots$ are not free in them. For each constructor
+marks $P_i,$ at least one, such that $x_1, x_2, \dots$ do not occur in them. For each constructor
 $c : Q_1 \times \dots \times Q_k \to P_i$ of a class mark $P_i$ for which $\varphi_i$ is given,
 let $\chi_c$ be the formula
 
@@ -1811,8 +1814,12 @@ earlier ones.
 
 *Proof.*
 
-1. This is structural induction for $\mathsf N,$ whose constructors are $\mathsf 0 : \mathsf N$
-   and $\mathsf S : \mathsf N \to \mathsf N.$
+1. This is structural induction for $\mathsf N,$ with $n$ for $x.$ The constructors are
+   $\mathsf 0 : \mathsf N$ and $\mathsf S : \mathsf N \to \mathsf N.$ For $x_1,$ we choose a
+   variable that does not occur in $\varphi.$ The premise $\chi_{\mathsf 0}$ is
+   $\varphi[\mathsf 0/n].$ The premise $\chi_{\mathsf S}$ is
+   $\bigwedge x_1\ (\mathsf N(x_1) \curlywedge \varphi[x_1/n] \Rightarrow \varphi[\mathsf S\ x_1/n]),$
+   and follows from the second premise of the statement, with $x_1$ for $n.$
 2. By distinctness.
 3. By the Constant stipulation and S2.
 4. Suppose $\mathsf N(m).$ By number induction on $n.$ For $\mathsf 0,$
@@ -1874,7 +1881,7 @@ $\mathsf N(z\ x) \curlyvee \sim\negthinspace\mathsf N(z\ x).$
    3. Case $z \equiv \mathsf 0.$
       1. $x \equiv \epsilon \curlyvee x \not\equiv \epsilon$ [Theorem 0.9, with $\epsilon$ for $y$].
       2. Case $x \equiv \epsilon.$
-         1. $\mathsf N(\mathsf 0)$ [Formation for $\mathsf 0$], so $\mathsf N(\mathsf 0\ \epsilon)$ [equality, with Theorem 0.6], so $\mathsf N(z\ x)$ [equality, with the cases $z \equiv \mathsf 0$ and $x \equiv \epsilon$], so $\theta$ [by $\curlyvee$ introduction].
+         1. $\mathsf N(\mathsf 0)$ [Formation for $\mathsf 0$], so $\mathsf N(\mathsf 0\ \epsilon)$ [equality, with Theorem 0.6, with $\mathsf 0$ for $x$], so $\mathsf N(z\ x)$ [equality, with the cases $z \equiv \mathsf 0$ and $x \equiv \epsilon$], so $\theta$ [by $\curlyvee$ introduction].
       3. Case $x \not\equiv \epsilon.$
          1. Suppose $\mathsf N(z\ x).$
          2. $\mathsf N(\mathsf 0\ x)$ [equality, with the supposition 2.3.3.1 and the case $z \equiv \mathsf 0$], so $x \equiv \epsilon$ [part 1], so $\sharp$ [by $\Rightarrow$ elimination, with the case $x \not\equiv \epsilon$].
@@ -2113,7 +2120,13 @@ extension of $\mathbf M$ proves every theorem of Heyting arithmetic that has no 
 the theorem is translated into the language of the extension. We expect that the meta-level theories
 prove nothing more about numbers.
 
-**Heyting arithmetic.** Its variables range over the natural numbers only. We write it with marks
+This section has five parts: Heyting arithmetic (§0.8.1), multiplication in an extension (§0.8.2),
+the translation (§0.8.3), why the translated theorems can be proved (§0.8.4), and the converse
+(§0.8.5).
+
+### 0.8.1 Heyting arithmetic
+
+The variables of Heyting arithmetic range over the natural numbers only. We write it with marks
 that we already have, and with $\cdot$ for multiplication. Its terms are formed from variables and
 $\mathsf 0$ with $\mathsf S,$ $+$ and $\cdot,$ where $\mathsf S\ t$ is the ***successor*** of $t,$
 the number that follows it. Its formulas are formed from equations $s \equiv t$ between such terms,
@@ -2130,18 +2143,49 @@ with the logical marks. Its rules of logic are those of §0.3, without Stipulati
 In terms, $\cdot$ is stronger than $+$ and weaker than concatenation, so $m \cdot \mathsf S\ n$ is
 $m \cdot (\mathsf S\ n).$
 
-**Multiplication in an extension.** The arithmetical extension has no mark for multiplication. We
-extend it by a definition of the function mark $\cdot,$ of the same form as that of $+.$ Its
-Constructor stipulations are:
+### 0.8.2 Multiplication in an extension
 
-$$\mathsf N(m) \Rightarrow m \cdot \mathsf 0 \equiv \mathsf 0 \qquad\qquad \mathsf N(m) \curlywedge \mathsf N(n) \Rightarrow m \cdot \mathsf S\ n \equiv (m \cdot n) + m$$
+The arithmetical extension has no mark for multiplication. We extend it by a definition of one,
+which has the same form as that of $+$ (§0.5.2.5).
 
-**Translation.** The variables of the extension range over all strings, and not only over numbers.
-So to translate a formula of Heyting arithmetic, we replace each $\bigwedge n$ by
-$\bigwedge n : \mathsf N,$ and each $\bigvee n$ by $\bigvee n : \mathsf N.$ Everything else stays as
-it is. For example, the translation of $\bigwedge m \bigwedge n\ \ m + n \equiv n + m$ is:
+- *Purpose.* $m \cdot n$ is the product of the natural numbers $m$ and $n.$ The function mark $\cdot$
+  has arity 2.
+- *Notation.* $(s \cdot t)$ stands for $\cdot(s, t).$ Parentheses are omitted as in §0.8.1.
+- *Idea.* Follow the way in which $n$ is built as a natural number:
+  - if $n$ is $\mathsf 0,$ the value is $\mathsf 0;$
+  - if $n$ is $\mathsf S\ n'$ for a natural number $n',$ the value is $(m \cdot n') + m.$
+- *Form.* Structural recursion (form (c)) for $\mathsf N,$ with the parameter $m : \mathsf N$ and
+  the recursion argument $n.$
+- *Stipulations.*
+
+  **Stipulations of** $D_\cdot$ (multiplication), added to the arithmetical extension:
+
+  | Label | Stipulation |
+  |---|---|
+  | Constructor for $\mathsf 0$ | $\mathsf N(m) \Rightarrow m \cdot \mathsf 0 \equiv \mathsf 0$ |
+  | Constructor for $\mathsf S$ | $\mathsf N(m) \curlywedge \mathsf N(n) \Rightarrow m \cdot \mathsf S\ n \equiv (m \cdot n) + m$ |
+  | Outside | $\sim\negthinspace(\mathsf N(m) \curlywedge \mathsf N(n)) \Rightarrow m \cdot n \equiv \epsilon$ |
+
+- *Example.* One times one is one:
+
+  | Term | Stipulation used |
+  |---|---|
+  | $\mathsf S\ \mathsf 0 \cdot \mathsf S\ \mathsf 0$ | |
+  | $\equiv (\mathsf S\ \mathsf 0 \cdot \mathsf 0) + \mathsf S\ \mathsf 0$ | Constructor for $\mathsf S,$ with $\mathsf S\ \mathsf 0$ for $m$ and $\mathsf 0$ for $n$ |
+  | $\equiv \mathsf 0 + \mathsf S\ \mathsf 0$ | Constructor for $\mathsf 0,$ with $\mathsf S\ \mathsf 0$ for $m$ |
+  | $\equiv \mathsf S\ (\mathsf 0 + \mathsf 0)$ | Constructor for $\mathsf S$ of $D_+,$ with $\mathsf 0$ for $m$ and for $n$ |
+  | $\equiv \mathsf S\ \mathsf 0$ | Constructor for $\mathsf 0$ of $D_+,$ with $\mathsf 0$ for $m$ |
+
+### 0.8.3 The translation
+
+The variables of the extension range over all strings, and not only over numbers. So to translate a
+formula of Heyting arithmetic, we replace each $\bigwedge n$ by $\bigwedge n : \mathsf N,$ and each
+$\bigvee n$ by $\bigvee n : \mathsf N.$ Everything else stays as it is. For example, the translation
+of $\bigwedge m \bigwedge n\ \ m + n \equiv n + m$ is:
 
 $$\bigwedge m : \mathsf N\ \bigwedge n : \mathsf N\ \ m + n \equiv n + m$$
+
+### 0.8.4 Why the translated theorems can be proved
 
 **If a formula without free variables is a theorem of Heyting arithmetic, then its translation is a
 theorem of the extension with multiplication.** The formula must not have free variables, because
@@ -2177,7 +2221,9 @@ $\mathsf 0$ for $x,$ and $\mathsf N(\mathsf 0)$ is a stipulation. So after each 
 assumption $\mathsf N(x)$ only for the variables $x$ that are free there. Since the theorem has no
 free variables, none is left at the end.
 
-**The converse.** We expect that the meta-level theories prove nothing more about numbers: if the
+### 0.8.5 The converse
+
+We expect that the meta-level theories prove nothing more about numbers: if the
 translation of a formula without free variables is a theorem of an extension in which $\cdot$ is
 defined in this way, then the formula is a theorem of Heyting arithmetic. To show this, one would
 represent each string by a number, and replace statements about strings by statements about the

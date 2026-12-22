@@ -56,7 +56,7 @@ introduced by definitions of these two forms.
 **Where the description begins.** This chapter describes the metatheory from the outside. Any such
 description has to start with notions that are taken as given, and not built from others. Even set
 theory presupposes its own formulas, which are written signs, before it can speak of any set. We
-therefore put written signs first. Sets and *functions* (§0.9) are taken as given only in Part II,
+therefore put written signs first. Sets and *functions* (§0.9.1) are taken as given only in Part II,
 where we say what formulas mean.
 
 ## Marks, symbols and strings
@@ -109,11 +109,11 @@ each.
   (§0.6), proves the theorems on which the later chapters rely (§0.7), and discusses the strength of
   the meta-level theories (§0.8).
 - **[Part II](00-2-second-layer.md)** is about the ***second layer***. This layer consists of sets
-  and *functions* (§0.9). Which of them exist is said with the help of a small formal language of
-  *conditions* (§0.9). The layer is used only to say what the formulas of the meta-level theories
+  and *functions* (§0.9.1). Which of them exist is said with the help of a small formal language of
+  *conditions* (§0.9.2). The layer is used only to say what the formulas of the meta-level theories
   mean, and to prove facts about these theories. Part II describes the layer (§0.9), and defines an
-  *interpretation* of a theory, which says what each mark denotes (§0.10). It then proves two facts
-  about $\mathbf M$ and all its extensions (§0.11):
+  *interpretation* of a theory, which says what each mark denotes (§0.10.1). It then proves two
+  facts about $\mathbf M$ and all its extensions (§0.11):
   - The axioms and stipulations determine what the marks denote, once the meaning of the most basic
     marks is fixed, and a symbol is chosen for each mark that a definition introduces as the name of
     a symbol.
