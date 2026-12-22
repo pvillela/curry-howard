@@ -74,7 +74,7 @@ A section or subsection that has parts opens with a one-line list of them.
   a mention.
 - **Move material, rather than refer forward.** If an example or argument needs results that come
   later, it moves to where they are available. For example, the truth example moves to §0.7.5,
-  because its proof uses Theorem 0.3 and the proof format of §0.6.
+  because its proof uses Theorem 0.8 and the proof format of §0.6.
 - **Notation before the notations that rely on it.** Abbreviations and the omission of parentheses
   come before any notation written with them.
 
@@ -90,7 +90,7 @@ A section or subsection that has parts opens with a one-line list of them.
 ### 3.2 Saying why
 
 - Every remark says why it is there: what the reader can do or understand after it. A remark whose
-  point cannot be stated is deleted. (Example: "In Theorem 0.2, the two cases exclude each other",
+  point cannot be stated is deleted. (Example: "In Theorem 0.7, the two cases exclude each other",
   which nothing used.)
 - If a step states its conclusion first, it says so: "We show $X$:", and then the steps.
 - A remark about a theorem goes with the statement of the theorem, not into an introduction
@@ -116,7 +116,7 @@ A section or subsection that has parts opens with a one-line list of them.
 
 - In Part I, a claim about what a mark denotes is justified by its stipulations, not by the intended
   interpretation. Where the meaning is mentioned, say that the stipulations leave only one possible
-  meaning, and cite Theorem 0.12.
+  meaning, and cite Theorem 0.18.
 - A fact that can be proved inside a meta-level theory is stated as provable, with the axioms or
   stipulations it uses, not as a fact about meaning. (Example: $\sim\negthinspace P(\epsilon)$ for the
   class marks of inductive definitions.)
@@ -135,13 +135,19 @@ Every proof begins with an italic label and ends with ∎. The labels are *Proof
   gives its justification in brackets.
 - A justification is a rule of §0.3, the label of an axiom or stipulation, a theorem, a derived rule,
   or the numbers of earlier steps.
-- Each bracket names the rule of that one step, not of several.
+- Each bracket names the rule of that one step, not of several. The routine steps below are the
+  only exception.
 - An axiom or stipulation used with particular terms says which: [S2, with $x_1,$ $y_1,$
   $x_2\ x_3,$ $y_2\ y_3$ for $x,$ $y,$ $u,$ $v$].
 - Labels are cited one way everywhere: [Constant of $D_{\mathsf N}$], or [Constant] where the
   definition is clear.
 - Routine steps may be merged into one step, but the bracket names them: [equality],
   [regrouping], [renaming].
+- Using an axiom, a stipulation or a theorem with particular terms is a routine step too. It
+  includes $\bigwedge$ elimination for its variables, and $\Rightarrow$ elimination if it has
+  premises (§0.6.1.4 of chapter 0). A premise that is a numbered step is cited.
+- A theorem stated with free variables is a closure. So its proof ends with $\bigwedge$ introduction
+  for these variables.
 - A justification that would begin with a formula begins with *by* instead:
   [by $\Rightarrow$ introduction]. design.md §5 does not allow a formula directly after `[`.
 
@@ -178,9 +184,11 @@ The same, with one step per line:
 
 ### 5.3 Sub-proofs
 
-- A supposition, a case, "let $x$ be any string" and "take such a $y$" each open an indented
-  sub-list (steps 3.1, 3.2, …).
-- The step that closes a sub-list names the rule that ends it ($\Rightarrow$ introduction,
+- A case opens an indented sub-list (steps 3.1, 3.2, …). So do the parts *Base* and *Step* (§5.4).
+- A supposition, "let $x$ be any string" or "take such a $y$" at the beginning of a proof or of a
+  sub-list stays on the level of the steps that follow it. Several of them may stand there, one
+  after another. One that comes later opens an indented sub-list of its own. *(Decided 2026-12-22.)*
+- The step that ends any of these names the rule ($\Rightarrow$ introduction,
   $\curlyvee$ elimination, $\bigwedge$ introduction, $\bigvee$ elimination), and the step it ends.
 - Each case of a $\curlyvee$ elimination ends with the formula to be proved, written out. The
   closing step then cites only $\curlyvee$ elimination, and the last step of each case.

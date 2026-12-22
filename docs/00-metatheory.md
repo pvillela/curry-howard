@@ -501,10 +501,14 @@ an extension, is a formula $\varphi$ with $\vdash \varphi$ in that theory.
 
 ### 0.3.2 Derived rules for equality
 
+In the proofs of Lemmas 0.2 and 0.3, each step states what is provable. The brackets after it name
+the rule, and the earlier steps that it uses.
+
 **Lemma 0.2 (symmetry and transitivity).** In $\mathbf M$ and in each of its extensions:
 
 1. If $\Gamma \vdash s \equiv t,$ then $\Gamma \vdash t \equiv s.$
 2. If $\Gamma \vdash e \equiv s$ and $\Gamma \vdash s \equiv t,$ then $\Gamma \vdash e \equiv t.$
+3. If $\Gamma \vdash s \not\equiv t,$ then $\Gamma \vdash t \not\equiv s.$
 
 *Proof.*
 
@@ -515,10 +519,18 @@ an extension, is a formula $\varphi$ with $\vdash \varphi$ in that theory.
 2. Choose a variable $x$ that does not occur in $e,$ and let $\varphi$ be $e \equiv x.$ Then
    $\varphi[s/x]$ is $e \equiv s,$ and $\varphi[t/x]$ is $e \equiv t.$
    1. $\Gamma \vdash e \equiv t$ [Substitutivity, from $\Gamma \vdash s \equiv t$ and
-      $\Gamma \vdash e \equiv s$]. ∎
+      $\Gamma \vdash e \equiv s$].
+3. By §0.2.4, $s \not\equiv t$ is $s \equiv t \Rightarrow \sharp,$ and $t \not\equiv s$ is
+   $t \equiv s \Rightarrow \sharp.$
+   1. $\Gamma, t \equiv s \vdash t \equiv s$ [Assumption].
+   2. $\Gamma, t \equiv s \vdash s \equiv t$ [part 1, from 3.1].
+   3. $\Gamma, t \equiv s \vdash s \not\equiv t$ [Weakening, from $\Gamma \vdash s \not\equiv t$].
+   4. $\Gamma, t \equiv s \vdash \sharp$ [by $\Rightarrow$ elimination, from 3.3 and 3.2].
+   5. $\Gamma \vdash t \not\equiv s$ [by $\Rightarrow$ introduction, from 3.4]. ∎
 
 A statement of this kind is a ***derived rule***. Each use of it stands for the steps of its proof.
-Part 1 is called ***Symmetry***, and part 2 ***Transitivity***.
+Part 1 is called ***Symmetry***, and part 2 ***Transitivity***. Part 3 is Symmetry for
+$\not\equiv.$
 
 ### 0.3.3 Three kinds of proof
 
@@ -551,15 +563,17 @@ elimination, and afterwards put them back by $\bigwedge$ introduction.
 $\bigwedge x \bigwedge y\ \varphi$ and $\bigwedge y \bigwedge x\ \varphi$ can be proved from each
 other.
 
-*Proof.* We prove $\bigwedge y \bigwedge x\ \varphi$ from $\bigwedge x \bigwedge y\ \varphi.$ The
-converse is the same, with $x$ and $y$ exchanged.
+*Proof.* Let $\Gamma$ be the list whose only formula is $\bigwedge x \bigwedge y\ \varphi.$ We prove
+$\Gamma \vdash \bigwedge y \bigwedge x\ \varphi.$ The converse is the same, with $x$ and $y$
+exchanged. By Lemma 0.1, part 1, substituting a variable for itself changes nothing.
 
-1. Suppose $\bigwedge x \bigwedge y\ \varphi.$
-2. $\bigwedge y\ \varphi$ [by $\bigwedge$ elimination, with $x$ for $x,$ and Lemma 0.1], so
-   $\varphi$ [by $\bigwedge$ elimination, with $y$ for $y,$ and Lemma 0.1].
-3. $\bigwedge x\ \varphi$ [by $\bigwedge$ introduction], so $\bigwedge y \bigwedge x\ \varphi$ [by
-   $\bigwedge$ introduction]. Both are allowed: the only assumption,
-   $\bigwedge x \bigwedge y\ \varphi,$ has neither $x$ nor $y$ free. ∎
+1. $\Gamma \vdash \bigwedge x \bigwedge y\ \varphi$ [Assumption].
+2. $\Gamma \vdash \bigwedge y\ \varphi$ [by $\bigwedge$ elimination, with $x$ for $x,$ from 1].
+3. $\Gamma \vdash \varphi$ [by $\bigwedge$ elimination, with $y$ for $y,$ from 2].
+4. $\Gamma \vdash \bigwedge x\ \varphi$ [by $\bigwedge$ introduction, from 3. The variable $x$ is
+   not free in $\Gamma$].
+5. $\Gamma \vdash \bigwedge y \bigwedge x\ \varphi$ [by $\bigwedge$ introduction, from 4. The
+   variable $y$ is not free in $\Gamma$]. ∎
 
 **Axiom schemas.** Each row below is an ***axiom schema***: it gives one axiom for each of its
 instances (Definition 0.1). In SI, $\varphi$ may be any formula in which $z$ is not free. In an
@@ -610,7 +624,6 @@ by definitions (§0.5), $\mathsf{cond}$ belongs to $\mathbf M$ itself.
 $\mathbf M$ itself never changes. Further marks are introduced by ***definitions***. A definition
 consists of new marks, and of ***defining stipulations***, or ***stipulations*** for short. These
 are formulas that say what the new marks mean. There are two kinds of definitions:
-
 
 | Definition | New marks | Defining stipulations |
 |---|---|---|
@@ -742,7 +755,12 @@ inside" in §0.1). Where no confusion is possible, we call them simply natural n
 There are no earlier constants other than $\epsilon,$ so Difference says only that $\mathsf 0$ and
 $\mathsf S$ differ. Here $\mathsf S\ x_1$ is the concatenation of $\mathsf S$ and $x_1$ (§0.2.4),
 that is, the string $x_1$ with the symbol $\mathsf S$ in front. So $\mathsf 0,$ $\mathsf S\ \mathsf 0$
-and $\mathsf S\ \mathsf S\ \mathsf 0$ are natural numbers.
+and $\mathsf S\ (\mathsf S\ \mathsf 0)$ are natural numbers.
+
+By §0.2.4, $\mathsf S\ \mathsf S\ \mathsf 0$ stands for $(\mathsf S\ \mathsf S)\ \mathsf 0,$ which is
+another term than $\mathsf S\ (\mathsf S\ \mathsf 0).$ By S1a, the two terms are equal. So
+$\mathsf S\ \mathsf S\ \mathsf 0$ is a natural number too, and we usually write it without the inner
+parentheses.
 
 **Which string represents which number.** The strings $\mathsf 0,$ $\mathsf S\ \mathsf 0$ and
 $\mathsf S\ \mathsf S\ \mathsf 0$ ***represent*** the numbers 0, 1 and 2 of §0.1. In general, the
@@ -914,7 +932,7 @@ $\sim\negthinspace P_i(x).$
   |---|---|
   | $\mathsf S\ \mathsf 0 + \mathsf S\ \mathsf 0$ | |
   | $\equiv \mathsf S\ (\mathsf S\ \mathsf 0 + \mathsf 0)$ | Constructor for $\mathsf S,$ with $\mathsf S\ \mathsf 0$ for $m$ and $\mathsf 0$ for $n$ |
-  | $\equiv \mathsf S\ \mathsf S\ \mathsf 0$ | Constructor for $\mathsf 0,$ with $\mathsf S\ \mathsf 0$ for $m$ |
+  | $\equiv \mathsf S\ \mathsf S\ \mathsf 0$ | Constructor for $\mathsf 0,$ with $\mathsf S\ \mathsf 0$ for $m;$ then S1a, since this gives $\mathsf S\ (\mathsf S\ \mathsf 0)$ |
 
 **Length.**
 
@@ -940,7 +958,7 @@ $\sim\negthinspace P_i(x).$
   |---|---|
   | $\mathsf{len}(\mathsf S\ \mathsf 0)$ | |
   | $\equiv \mathsf S\ \mathsf{len}(\mathsf 0)$ | Symbol, with $\mathsf S$ for $z$ and $\mathsf 0$ for $x$ |
-  | $\equiv \mathsf S\ \mathsf S\ \mathsf{len}(\epsilon)$ | Symbol, with $\mathsf 0$ for $z$ and $\epsilon$ for $x,$ since $\mathsf 0 \equiv \mathsf 0\ \epsilon$ (Theorem 0.6) |
+  | $\equiv \mathsf S\ \mathsf S\ \mathsf{len}(\epsilon)$ | Symbol, with $\mathsf 0$ for $z$ and $\epsilon$ for $x,$ since $\mathsf 0 \equiv \mathsf 0\ \epsilon$ (Theorem 0.6); then S1a, since this gives $\mathsf S\ (\mathsf S\ \mathsf{len}(\epsilon))$ |
   | $\equiv \mathsf S\ \mathsf S\ \mathsf 0$ | Empty |
 
 The stipulations leave only one possible meaning for $+$ and for $\mathsf{len}$ (Theorem 0.18). The
@@ -1014,7 +1032,7 @@ This subsection has five parts: statements (§0.6.1.1), the layout of a proof (�
 
 #### 0.6.1.1 Statements
 
-**Statements.** Every statement about strings stands for a formula, according to the table in
+Every statement about strings stands for a formula, according to the table in
 §0.2.3. In addition, "not" stands for $\sim,$ and "if and only if" for $\Leftrightarrow.$ That $x$
 is a symbol means $\mathsf{Sym}(x),$ and that $x$ is a natural number means $\mathsf N(x).$ When a
 formula $\varphi$ is used as a statement about a variable $x,$ we say that $\varphi$ is true for $t$
@@ -1056,14 +1074,20 @@ mean $\Gamma \vdash \varphi,$ where $\Gamma$ is the list of these assumptions.
 - The proof is a numbered list of steps. Each step states one formula, in English or in symbols,
   and gives its justification in brackets: a rule of §0.3, a derived rule (§0.3.2), the label of an
   axiom or stipulation, a theorem, or the numbers of earlier steps. Each bracket names the rule of
-  one step. A justification that would begin with a formula begins with "by", as in
-  [by $\Rightarrow$ introduction].
+  one step, apart from the routine steps of §0.6.1.4. A justification that would begin with a
+  formula begins with "by", as in [by $\Rightarrow$ introduction].
 - An axiom or stipulation used with particular terms says which, as in [S3, with $\mathsf S$ for $x$
   and $y$ for $u$].
-- A supposition, a case, "let $x$ be any string" and "take such a $y$" each open an indented
-  sub-list, numbered 3.1, 3.2, and so on. The step that closes it names the rule that ends it:
-  $\Rightarrow$ introduction, $\curlyvee$ elimination, $\bigwedge$ introduction or $\bigvee$
+- A case opens an indented sub-list, numbered 3.1, 3.2, and so on. So do the parts of a proof by
+  induction.
+- A supposition, "let $x$ be any string" or "take such a $y$" at the beginning of a proof or of a
+  sub-list stays on the level of the steps that follow it. Several of them may stand there, one
+  after another. One that comes later opens an indented sub-list of its own.
+- The step that ends a supposition, a case, "let $x$ be any string" or "take such a $y$" names the
+  rule: $\Rightarrow$ introduction, $\curlyvee$ elimination, $\bigwedge$ introduction or $\bigvee$
   elimination.
+- A theorem that is stated with free variables is the closure of the formula shown (§0.4). So its
+  proof ends with $\bigwedge$ introduction for these variables.
 - Each case of a $\curlyvee$ elimination ends with the formula to be proved. The step that closes
   the cases cites $\curlyvee$ elimination, and the last step of each case. At the end of a
   $\bigvee$ elimination, the proof says that the conclusion does not contain the variable that was
@@ -1120,7 +1144,7 @@ stands for these three steps:
 
 #### 0.6.1.4 Routine steps
 
-Four kinds of steps are so common that proofs in English usually do not show them. They are still
+Five kinds of steps are so common that proofs in English usually do not show them. They are still
 steps of the formal proof for which the English proof stands, and the reader can supply them. Where
 one of them is merged into another step, the bracket names it.
 
@@ -1128,10 +1152,20 @@ one of them is merged into another step, the bracket names it.
   $\varphi \curlywedge \psi,$ and also for each of $\varphi$ and $\psi.$ Passing between them, by
   $\curlywedge$ introduction and elimination, is not written as a step. So the parts of a
   conjunction that is in force are themselves in force.
+- *Using an axiom, a stipulation or a theorem.* The bracket names it, and the terms put for its
+  variables. The step then stands for several steps of the formal proof. For example,
+  $\epsilon\ \epsilon \not\equiv \epsilon$ [S3, with $\epsilon$ for $x$ and for $u$] stands for:
+  - the closure of S3 (§0.4), by the rule Axiom. For a stipulation, the rule is Stipulation. For a
+    theorem, it is the last step of its proof;
+  - $\mathsf{Sym}(\epsilon) \Rightarrow \epsilon\ \epsilon \not\equiv \epsilon,$ by $\bigwedge$
+    elimination, once for each variable;
+  - $\epsilon\ \epsilon \not\equiv \epsilon,$ by $\Rightarrow$ elimination. The premise,
+    $\mathsf{Sym}(\epsilon),$ must be in force or proved before. If the formula has no premises,
+    this step is left out.
 - *Regrouping* [regrouping], by S1a, which says that the grouping of concatenations does not
   matter. Lemma 0.4 below gives the form in which it is used.
-- *Equality* [equality]: Symmetry and Transitivity (§0.3.2), and Substitutivity, which allows us
-  to exchange equal terms in any formula. We write $t_1 \equiv t_2 \equiv t_3$ for
+- *Equality* [equality]: Reflexivity, the three parts of Lemma 0.2, and Substitutivity, which allows
+  us to exchange equal terms in any formula. We write $t_1 \equiv t_2 \equiv t_3$ for
   $t_1 \equiv t_2 \curlywedge t_2 \equiv t_3.$
 - *Renaming of bound variables* [renaming], by Lemma 0.5 below.
 
@@ -1140,15 +1174,17 @@ one of them is merged into another step, the bracket names it.
 $$x_1 \cdots x_k \equiv x_1\ (x_2 \cdots x_k)$$
 
 is a theorem of $\mathbf M$ and of each of its extensions. The same holds with other letters, and
-for lists that begin at another position.
+for lists that begin at another position. By $\bigwedge$ elimination, it also holds with terms in
+place of the variables, as in $c\ x_1\ x_2 \equiv c\ (x_1\ x_2)$ for a constant $c.$
 
 *Proof.* By induction on $k$ (§0.1). This proof belongs to the description: for each $k,$ it gives
-a proof in $\mathbf M$ and in each of its extensions.
+a proof in $\mathbf M$ and in each of its extensions. We prove the formula from no assumptions. Its
+closure then follows by $\bigwedge$ introduction.
 
 1. *Base:* $k$ is 2. Both sides are the term $x_1\ x_2,$ so the formula holds by Reflexivity.
 2. *Step:* suppose the formula is a theorem for $k.$ By §0.2.5, the left side for $k + 1$ is
    $(x_1 \cdots x_k)\ x_{k+1},$ and the right side is $x_1\ ((x_2 \cdots x_k)\ x_{k+1}).$
-   1. $x_1 \cdots x_k \equiv x_1\ (x_2 \cdots x_k)$ [the formula for $k$], so $(x_1 \cdots x_k)\ x_{k+1} \equiv (x_1\ (x_2 \cdots x_k))\ x_{k+1}$ [Substitutivity].
+   1. $x_1 \cdots x_k \equiv x_1\ (x_2 \cdots x_k)$ [the formula for $k$], so $(x_1 \cdots x_k)\ x_{k+1} \equiv (x_1\ (x_2 \cdots x_k))\ x_{k+1}$ [equality].
    2. $(x_1\ (x_2 \cdots x_k))\ x_{k+1} \equiv x_1\ ((x_2 \cdots x_k)\ x_{k+1})$ [S1a, with $x_1,$ $x_2 \cdots x_k$ and $x_{k+1}$ for $x,$ $y$ and $z$].
    3. $(x_1 \cdots x_k)\ x_{k+1} \equiv x_1\ ((x_2 \cdots x_k)\ x_{k+1})$ [Transitivity, from 2.1 and 2.2]. This is the formula for $k + 1.$ ∎
 
@@ -1180,7 +1216,7 @@ outermost quantifier, if the new variable does not occur in the formula.
 
 #### 0.6.1.5 What needs a justification
 
-**What needs a justification.** The logic is intuitionistic. So two familiar ways of arguing are not
+The logic is intuitionistic. So two familiar ways of arguing are not
 available in general:
 
 - *Distinguishing the cases* $\varphi$ *and* $\sim\negthinspace\varphi.$ This is $\curlyvee$
@@ -1260,7 +1296,8 @@ easier to read.
 3. $x_1 \equiv y_1$ and $x_2\ x_3 \equiv y_2\ y_3$ [S2, with $x_1,$ $y_1,$ $x_2\ x_3$ and $y_2\ y_3$ for $x,$ $y,$ $u$ and $v,$ from 2].
 4. $x_2 \equiv y_2$ and $x_3 \equiv y_3$ [S2, with $x_2,$ $y_2,$ $x_3$ and $y_3$ for $x,$ $y,$ $u$ and $v,$ from 3].
 5. $x_1 \equiv y_1 \curlywedge x_2 \equiv y_2 \curlywedge x_3 \equiv y_3$ [from 3 and 4, by §0.6.1.4].
-6. The instance [by $\Rightarrow$ introduction, which ends the supposition 1]. ∎
+6. The formula shown above for $k = 3$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+7. Its closure, which is the instance [by $\bigwedge$ introduction, once for each variable. No assumption is left]. ∎
 
 S2 applies in step 3 because of regrouping: $x_1\ x_2\ x_3$ is $(x_1\ x_2)\ x_3$ (§0.2.5), and S2
 needs a concatenation whose left part is a symbol. It applies in step 4 directly, since
@@ -1269,7 +1306,7 @@ $x_2\ x_3$ already has the symbol $x_2$ as its left part.
 *Schema proof* (any $k \ge 1$).
 
 1. Suppose $\mathsf{Sym}(x_1), \dots, \mathsf{Sym}(x_k),$ $\mathsf{Sym}(y_1), \dots, \mathsf{Sym}(y_k)$
-   and $x_1 \cdots x_k \equiv y_1 \cdots y_k.$ For each $j$ from 1 to $k,$ ***equation*** $j$ is
+   and $x_1 \cdots x_k \equiv y_1 \cdots y_k.$ For each $j$ from 1 to $k,$ equation $j$ is
    $x_j \cdots x_k \equiv y_j \cdots y_k.$ Equation 1 is supposed. Equation $k$ is
    $x_k \equiv y_k.$
 2. *Step* $j,$ a template, for each $j$ from 1 to $k - 1.$ From equation $j,$ we get
@@ -1281,8 +1318,9 @@ $x_2\ x_3$ already has the symbol $x_2$ as its left part.
       is equation $j + 1.$
 3. *Conclusion.* The steps for $j = 1, \dots, k - 1$ give $x_1 \equiv y_1, \dots, x_{k-1} \equiv y_{k-1},$
    and equation $k,$ which is $x_k \equiv y_k.$ If $k$ is 1, there are no such steps, and equation
-   1 is $x_1 \equiv y_1.$ These equations give the conclusion (§0.6.1.4), and $\Rightarrow$
-   introduction ends the supposition 1. ∎
+   1 is $x_1 \equiv y_1.$ These equations give the conclusion (§0.6.1.4). Then $\Rightarrow$
+   introduction ends the supposition 1, and $\bigwedge$ introduction, once for each variable, gives
+   the closure. ∎
 
 *How to read it.* For a particular $k,$ the proof consists of step 1, then step $j$ written out
 $k - 1$ times, with $j$ replaced by $1, 2, \dots, k - 1,$ and then the conclusion. For $k = 3$:
@@ -1294,7 +1332,7 @@ $k - 1$ times, with $j$ replaced by $1, 2, \dots, k - 1,$ and then the conclusio
 | Step $j$ for $j = 1,$ part 2 | step 3: $x_1 \equiv y_1$ and $x_2\ x_3 \equiv y_2\ y_3$ |
 | Step $j$ for $j = 2,$ part 1 | nothing to regroup: $x_2\ x_3$ already has the symbol $x_2$ as its left part |
 | Step $j$ for $j = 2,$ part 2 | step 4: $x_2 \equiv y_2$ and $x_3 \equiv y_3$ |
-| Conclusion | steps 5 and 6 |
+| Conclusion | steps 5, 6 and 7 |
 
 #### 0.6.2.4 Filling in and checking a schema proof
 
@@ -1329,7 +1367,7 @@ letter, the fact is proved by induction outside the theory: on the number $k,$ a
 
 #### 0.6.2.5 Why a schema is not a single theorem
 
-**Why a schema is not a single theorem.** That filling in the letters always gives a proof is a
+That filling in the letters always gives a proof is a
 statement about formulas and proofs of the extension. It belongs to the description ("Outside and
 inside" in §0.1). There are two reasons why the extension has no theorem that says it, such as one
 that begins with "for every $k$":
@@ -1425,7 +1463,7 @@ $\bigwedge y\ (x \equiv y \curlyvee x \not\equiv y).$
    7. $\bigwedge y\ (z\ x \equiv y \curlyvee z\ x \not\equiv y),$ which is $\varphi[z\ x/x]$ [by $\bigwedge$ introduction, announced in 2.2].
    8. $\mathsf{Sym}(z) \curlywedge \varphi \Rightarrow \varphi[z\ x/x]$ [by $\Rightarrow$ introduction, which ends the supposition of 2.1].
    9. $\bigwedge z \bigwedge x\ (\mathsf{Sym}(z) \curlywedge \varphi \Rightarrow \varphi[z\ x/x])$ [by $\bigwedge$ introduction, twice, announced in 2.1].
-3. $\bigwedge x\ \varphi$ [by $\Rightarrow$ elimination, with SI, from 1.6 and 2.9], so $x \equiv y \curlyvee x \not\equiv y$ [by $\bigwedge$ elimination, twice, with $x$ for $x$ and $y$ for $y$]. ∎
+3. $\bigwedge x\ \varphi,$ which is $\bigwedge x \bigwedge y\ (x \equiv y \curlyvee x \not\equiv y)$ [by $\Rightarrow$ elimination, with SI, from 1.6 and 2.9]. ∎
 
 ### 0.7.2 Inductive definitions
 
@@ -1515,8 +1553,8 @@ $$c\ x_1 \cdots x_k \not\equiv d\ y_1 \cdots y_l$$
 constants. So $c$ and $d$ are constructors of inductive definitions. By the Constant
 stipulations of these definitions, $c$ and $d$ are symbols. One of $c$ and $d$ is added after the
 other: by a later definition, or by the same definition but later in its list of constructors. The
-Difference stipulations for that constant give $c \not\equiv d$ or $d \not\equiv c,$ and so
-$c \not\equiv d.$
+Difference stipulations for that constant give $c \not\equiv d$ or $d \not\equiv c.$ In both cases,
+$c \not\equiv d,$ by Lemma 0.2, part 3.
 
 Suppose $c\ x_1 \cdots x_k \equiv d\ y_1 \cdots y_l.$ Let $s$ be the term $x_1 \cdots x_k,$ and
 $\epsilon$ if $k$ is 0, and likewise $t$ for $y_1 \cdots y_l.$ By Theorem 0.6, $c\ s \equiv d\ t.$
@@ -1647,7 +1685,6 @@ including each case of SI, is an axiom of the second. Every defining stipulation
 of the second, and the rules are the same. So every proof in the first theory is a proof in the
 second. ∎
 
-
 ### 0.7.5 Example: truth of object-level formulas
 
 For the meta-level theories, the object-level formulas of §0.5.1.4, which make up the class that
@@ -1671,6 +1708,10 @@ For example, let $v$ be $\mathsf S\ \mathsf 0.$ Then:
 - $\mathsf p\ \mathsf 0$ is true: position 0 holds $\mathsf S;$
 - $\mathsf p\ \mathsf S\ \mathsf 0$ is false: position 1 holds $\mathsf 0;$
 - $\mathsf p\ \mathsf S\ \mathsf S\ \mathsf 0$ is false: there is no position 2.
+
+Here $\mathsf p\ \mathsf S\ \mathsf 0$ is $\mathsf p\ n$ with $\mathsf S\ \mathsf 0$ for $n,$ because
+$\mathsf p\ \mathsf S\ \mathsf 0 \equiv \mathsf p\ (\mathsf S\ \mathsf 0)$ by regrouping (§0.6.1.4).
+The same holds for $\mathsf p\ \mathsf S\ \mathsf S\ \mathsf 0.$
 
 #### 0.7.5.2 Helpers: first symbol and rest
 
@@ -1763,7 +1804,7 @@ For example, let $v$ be $\mathsf S\ \mathsf 0.$ Then:
   | Object-level formula | Value | Stipulations used |
   |---|---|---|
   | $\mathsf p\ \mathsf 0$ | $\mathsf S$ (true) | Constructor for $\mathsf p;$ Constructor for $\mathsf 0$ of $D_{\mathsf{at}};$ Symbol of $D_{\mathsf{hd}}$ |
-  | $\mathsf p\ \mathsf S\ \mathsf 0$ | $\mathsf 0$ (false) | Constructor for $\mathsf p;$ the example of §0.7.5.3 |
+  | $\mathsf p\ \mathsf S\ \mathsf 0$ | $\mathsf 0$ (false) | regrouping; Constructor for $\mathsf p;$ the example of §0.7.5.3 |
   | $\mathsf{imp}\ (\mathsf p\ \mathsf 0)\ (\mathsf p\ \mathsf S\ \mathsf 0)$ | $\mathsf 0$ (false) | Constructor for $\mathsf{imp};$ Ca, since $\mathsf p\ \mathsf 0$ has the value $\mathsf S$ |
   | $\mathsf{imp}\ (\mathsf p\ \mathsf S\ \mathsf 0)\ (\mathsf p\ \mathsf 0)$ | $\mathsf S$ (true) | Constructor for $\mathsf{imp};$ Cb, since $\mathsf p\ \mathsf S\ \mathsf 0$ has the value $\mathsf 0,$ and $\mathsf 0 \not\equiv \mathsf S$ by Difference of $D_{\mathsf N}$ |
 
@@ -1782,43 +1823,45 @@ them is true. The following theorem shows that $\mathsf{imp}$ then means "if …
 
 $$\mathsf{Form}(x) \curlywedge \mathsf{Form}(y) \Rightarrow (\mathsf{tr}(v, \mathsf{imp}\ x\ y) \equiv \mathsf S \Leftrightarrow (\mathsf{tr}(v, x) \equiv \mathsf S \Rightarrow \mathsf{tr}(v, y) \equiv \mathsf S))$$
 
-*Proof.* Let $L$ be $\mathsf{tr}(v, \mathsf{imp}\ x\ y) \equiv \mathsf S,$ and $R$ be
+*Proof.* Let $\chi$ be $\mathsf{tr}(v, \mathsf{imp}\ x\ y) \equiv \mathsf S,$ and $\theta$ be
 $\mathsf{tr}(v, x) \equiv \mathsf S \Rightarrow \mathsf{tr}(v, y) \equiv \mathsf S.$ By §0.2.4,
-$L \Leftrightarrow R$ is $(L \Rightarrow R) \curlywedge (R \Rightarrow L).$ Let $t$ be the term
+$\chi \Leftrightarrow \theta$ is
+$(\chi \Rightarrow \theta) \curlywedge (\theta \Rightarrow \chi).$ Let $t$ be the term
 $\mathsf{cond}(\mathsf{tr}(v, x), \mathsf S, \mathsf{tr}(v, y), \mathsf S).$
 
 1. Suppose $\mathsf{Form}(x)$ and $\mathsf{Form}(y).$
 2. $\mathsf{tr}(v, \mathsf{imp}\ x\ y) \equiv t$ [Constructor for $\mathsf{imp}$ of $D_{\mathsf{tr}},$ with the supposition 1].
-3. $\mathsf{tr}(v, x) \equiv \mathsf S \curlyvee \mathsf{tr}(v, x) \not\equiv \mathsf S$ [Theorem 0.8, with $\mathsf{tr}(v, x)$ for $x$ and $\mathsf S$ for $y$]. We prove $L \Leftrightarrow R$ in each case.
+3. $\mathsf{tr}(v, x) \equiv \mathsf S \curlyvee \mathsf{tr}(v, x) \not\equiv \mathsf S$ [Theorem 0.8, with $\mathsf{tr}(v, x)$ for $x$ and $\mathsf S$ for $y$]. We prove $\chi \Leftrightarrow \theta$ in each case.
 4. Case $\mathsf{tr}(v, x) \equiv \mathsf S.$
-   1. $t \equiv \mathsf{tr}(v, y)$ [Ca, with the case].
+   1. $t \equiv \mathsf{tr}(v, y)$ [Ca, with $\mathsf{tr}(v, x),$ $\mathsf S,$ $\mathsf{tr}(v, y)$ and $\mathsf S$ for $x,$ $y,$ $u$ and $v,$ using the case].
    2. $\mathsf{tr}(v, \mathsf{imp}\ x\ y) \equiv \mathsf{tr}(v, y)$ [Transitivity, from 2 and 4.1].
-   3. Suppose $L.$
+   3. Suppose $\chi.$
       1. Suppose $\mathsf{tr}(v, x) \equiv \mathsf S.$
-         1. $\mathsf{tr}(v, y) \equiv \mathsf S$ [equality, from 4.2 and the supposition 4.3].
-      2. $R$ [by $\Rightarrow$ introduction, which ends the supposition 4.3.1].
-   4. $L \Rightarrow R$ [by $\Rightarrow$ introduction, which ends the supposition 4.3].
-   5. Suppose $R.$
+      2. $\mathsf{tr}(v, y) \equiv \mathsf S$ [equality, from 4.2 and the supposition 4.3].
+      3. $\theta$ [by $\Rightarrow$ introduction, which ends the supposition 4.3.1].
+   4. $\chi \Rightarrow \theta$ [by $\Rightarrow$ introduction, which ends the supposition 4.3].
+   5. Suppose $\theta.$
       1. $\mathsf{tr}(v, y) \equiv \mathsf S$ [by $\Rightarrow$ elimination, from the supposition 4.5 and the case].
-      2. $L$ [equality, from 4.2 and 4.5.1].
-   6. $R \Rightarrow L$ [by $\Rightarrow$ introduction, which ends the supposition 4.5].
-   7. $L \Leftrightarrow R$ [by $\curlywedge$ introduction, from 4.4 and 4.6].
+      2. $\chi$ [equality, from 4.2 and 4.5.1].
+   6. $\theta \Rightarrow \chi$ [by $\Rightarrow$ introduction, which ends the supposition 4.5].
+   7. $\chi \Leftrightarrow \theta$ [by $\curlywedge$ introduction, from 4.4 and 4.6].
 5. Case $\mathsf{tr}(v, x) \not\equiv \mathsf S.$
-   1. $t \equiv \mathsf S$ [Cb, with the case].
-   2. $L$ [Transitivity, from 2 and 5.1].
+   1. $t \equiv \mathsf S$ [Cb, with the same terms as in 4.1, using the case].
+   2. $\chi$ [Transitivity, from 2 and 5.1].
    3. Suppose $\mathsf{tr}(v, x) \equiv \mathsf S.$
       1. $\sharp$ [by $\Rightarrow$ elimination, from the case and the supposition 5.3].
       2. $\mathsf{tr}(v, y) \equiv \mathsf S$ [by $\sharp$ elimination].
-   4. $R$ [by $\Rightarrow$ introduction, which ends the supposition 5.3].
-   5. Suppose $L.$
-      1. $R$ [5.4].
-   6. $L \Rightarrow R$ [by $\Rightarrow$ introduction, which ends the supposition 5.5].
-   7. Suppose $R.$
-      1. $L$ [5.2].
-   8. $R \Rightarrow L$ [by $\Rightarrow$ introduction, which ends the supposition 5.7].
-   9. $L \Leftrightarrow R$ [by $\curlywedge$ introduction, from 5.6 and 5.8].
-6. $L \Leftrightarrow R$ [by $\curlyvee$ elimination on 3. Both cases end with this formula: 4.7 and 5.9].
-7. The theorem [by $\Rightarrow$ introduction, which ends the supposition 1]. ∎
+   4. $\theta$ [by $\Rightarrow$ introduction, which ends the supposition 5.3].
+   5. Suppose $\chi.$
+      1. $\theta$ [5.4].
+   6. $\chi \Rightarrow \theta$ [by $\Rightarrow$ introduction, which ends the supposition 5.5].
+   7. Suppose $\theta.$
+      1. $\chi$ [5.2].
+   8. $\theta \Rightarrow \chi$ [by $\Rightarrow$ introduction, which ends the supposition 5.7].
+   9. $\chi \Leftrightarrow \theta$ [by $\curlywedge$ introduction, from 5.6 and 5.8].
+6. $\chi \Leftrightarrow \theta$ [by $\curlyvee$ elimination on 3. Both cases end with this formula: 4.7 and 5.9].
+7. $\mathsf{Form}(x) \curlywedge \mathsf{Form}(y) \Rightarrow (\chi \Leftrightarrow \theta)$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+8. The closure of this formula, which is the theorem [by $\bigwedge$ introduction, once for each of $v,$ $x$ and $y.$ No assumption is left, so they are not free in any]. ∎
 
 In case 5, steps 5.5 and 5.7 suppose a formula and then repeat a formula that is already true. This
 is how $\Rightarrow$ introduction gives $\varphi \Rightarrow \psi$ when $\psi$ is true anyway.
@@ -1855,7 +1898,7 @@ $m \cdot (\mathsf S\ n).$
 
 **Multiplication in an extension.** The arithmetical extension has no mark for multiplication. We
 extend it by a definition of the function mark $\cdot,$ of the same form as that of $+.$ Its
-(Constructor) stipulations are:
+Constructor stipulations are:
 
 $$\mathsf N(m) \Rightarrow m \cdot \mathsf 0 \equiv \mathsf 0 \qquad\qquad \mathsf N(m) \curlywedge \mathsf N(n) \Rightarrow m \cdot \mathsf S\ n \equiv (m \cdot n) + m$$
 
@@ -1878,7 +1921,7 @@ $\mathsf N(x)$ for each free variable $x.$ The steps of the proof are then justi
 extension as follows.
 
 - *The axioms.* The first two are parts 2 and 3 of Theorem 0.13. Those for sums and products are the
-  (Constructor) stipulations of $+$ and $\cdot,$ with $\mathsf N(m)$ and $\mathsf N(n)$ among the
+  Constructor stipulations of $+$ and $\cdot,$ with $\mathsf N(m)$ and $\mathsf N(n)$ among the
   assumptions. The translation of induction for $\varphi$ is part 1 of Theorem 0.13 for the
   translation of $\varphi.$
 - $\bigwedge$ *introduction and* $\bigvee$ *elimination.* $\bigwedge n : \mathsf N\ \ \varphi$
@@ -2281,18 +2324,18 @@ as true. For each form, we show that for any given arguments exactly one stipula
 which value it requires. At the end, we conclude that there is exactly one such function for each
 new function mark.
 
-*An explicit definition.* If $\delta$ is true, only (Explicit) applies, and says that the value of
-$f$ is that of $e.$ Otherwise, only (Outside) applies, and the value is $\epsilon.$
+*An explicit definition.* If $\delta$ is true, only Explicit applies, and says that the value of
+$f$ is that of $e.$ Otherwise, only Outside applies, and the value is $\epsilon.$
 
 *A recursion on strings.* We show by induction on the length of $a$ that the stipulations
 determine the value of $f$ with the last argument $a,$ whatever the other arguments are. These
 other arguments are given to $\vec y$ in what follows.
 
-- If $\delta$ is not true, only (Outside) applies, and the value is $\epsilon.$
-- If $\delta$ is true and $a$ is empty, only (Empty) applies. It says that the value is that of
+- If $\delta$ is not true, only Outside applies, and the value is $\epsilon.$
+- If $\delta$ is true and $a$ is empty, only Empty applies. It says that the value is that of
   $e_0.$
 - Otherwise, $\delta$ is true, and $a$ is $b\ a'$ in exactly one way, where $b$ is a symbol. Only
-  (Symbol) applies. It says that the value is that of $e_1$ when $z$ is given $b,$ and $x$ is
+  Symbol applies. It says that the value is that of $e_1$ when $z$ is given $b,$ and $x$ is
   given $a'.$ Every recursive call in $e_1$ has $x$ as its last argument. Since $a'$ is shorter
   than $a,$ the value of the call is known by the induction hypothesis, whatever its other
   arguments are. So the value of $e_1$ is determined, working from the innermost recursive calls
@@ -2302,17 +2345,17 @@ other arguments are given to $\vec y$ in what follows.
 all the functions that the new function marks denote together. Either $a$ belongs to the class of
 $P_i$ or it does not.
 
-- If $\delta_i$ is not true, then (Constructor) does not apply. So only (Outside) applies, and the
+- If $\delta_i$ is not true, then Constructor does not apply. So only Outside applies, and the
   value is $\epsilon.$
-- If $a$ does not belong to the class, then (Constructor) does not apply either, because by
+- If $a$ does not belong to the class, then Constructor does not apply either, because by
   Formation a string $c\ a_1 \cdots a_k,$ where each $a_j$ belongs to the class of $Q_j,$ does
-  belong to it. So only (Outside) applies, and the value is $\epsilon.$
-- If $\delta_i$ is true and $a$ belongs to the class, then (Outside) does not apply. By Exhaustion,
+  belong to it. So only Outside applies, and the value is $\epsilon.$
+- If $\delta_i$ is true and $a$ belongs to the class, then Outside does not apply. By Exhaustion,
   $a$ is $c\ a_1 \cdots a_k,$ where each $a_j$ belongs to the class of $Q_j.$ Here $c$ and
   $a_1, \dots, a_k$ are determined by $a,$ as Theorems 0.10 and 0.12 say. These are theorems of the
   extension by the definitions before this one. So are the premises $U_Q$ that Theorem 0.12 needs, as
   explained after that theorem. All axioms and defining stipulations of this extension are true. So
-  Lemma 0.17 applies to it, and these theorems are true. Hence (Constructor) applies in exactly one
+  Lemma 0.17 applies to it, and these theorems are true. Hence Constructor applies in exactly one
   way. It says that the value is that of $e_c$ when $x_1, \dots, x_k$ are given $a_1, \dots, a_k.$
   Every recursive call in $e_c$ has some $x_j$ as its last argument, and $a_j$ is shorter than $a.$
   So its value is known by the induction hypothesis, and the value of $e_c$ is determined as before.
