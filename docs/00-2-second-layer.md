@@ -230,7 +230,7 @@ methods may then use all smaller numbers, and not only the one before:
 The other definitions by recursion are obtained in the same way. For the truth of formulas,
 $k$ is the number of logical marks, and $F(k)$ is a function to $\lbrace 0, 1 \rbrace$: it gives 1
 to a formula with at most $k$ logical marks and an assignment under which it is true, and 0 to all
-other pairs of a formula and an assignment. In the proof of Theorem 0.19, $k$ is the length of a
+other pairs of a formula and an assignment. In the proof of Theorem 0.20, $k$ is the length of a
 string. There, $F(k)$ says which strings of length at most $k$ belong to the classes that are being
 defined, or which values the functions that are being defined have for last arguments of length at
 most $k.$
@@ -249,7 +249,7 @@ interpretation***. It is fixed in three steps:
   these are is left open. We suppose that they have been chosen.
 - The class marks and function marks added by definitions denote the classes and functions for which
   all defining stipulations are true. There is exactly one such class for each of these class marks,
-  and exactly one such function for each of these function marks (Theorem 0.19).
+  and exactly one such function for each of these function marks (Theorem 0.20).
 
 For example, $\mathsf N$ denotes the class of the strings in which any number of symbols
 $\mathsf S,$ possibly none, is followed by the symbol $\mathsf 0.$ The function that $+$ denotes
@@ -257,7 +257,7 @@ takes the strings that represent $k$ and $l$ (§0.5.1) to the string that repres
 of its arguments does not belong to the class, its value is $\epsilon.$
 
 If $T$ is $\mathbf M$ or an extension of $\mathbf M,$ then every theorem of $T$ is true in the
-intended interpretation of $T$ (Lemma 0.18).
+intended interpretation of $T$ (Lemma 0.19).
 
 The interpretation explains why we choose the axioms that we do, but it is not part of
 $\mathbf M$ or of its extensions: a proof (§0.3) uses only axioms, defining stipulations and rules.
@@ -272,7 +272,7 @@ statement in this section speaks of the axioms, the defining stipulations or the
 of every instance of their schemas (§0.6.2). The proofs are written with the schematic letters, and
 so they check an arbitrary instance.
 
-**Lemma 0.17 (substitution).** Let an interpretation be given. Let $\rho$ be an assignment, $t$ a
+**Lemma 0.18 (substitution).** Let an interpretation be given. Let $\rho$ be an assignment, $t$ a
 term, and $\rho'$ the assignment $\rho[a/x],$ where $a$ is $\mathrm{val}(t, \rho).$ Then:
 
 1. $\mathrm{val}(s[t/x], \rho)$ is $\mathrm{val}(s, \rho').$
@@ -302,7 +302,7 @@ where $x$ is free in $\psi.$ For $\bigvee,$ replace "every" by "some".
   the induction hypothesis for $\psi,$ it means that $\psi$ is true under $\rho[b/z][a/x][b/y].$
   Since $z$ does not occur in $\psi,$ it means that $\psi$ is true under $\rho'[b/y].$ ∎
 
-**Lemma 0.18 (soundness).** Let an interpretation of an extension of $\mathbf M$ be given in which
+**Lemma 0.19 (soundness).** Let an interpretation of an extension of $\mathbf M$ be given in which
 all axioms and all defining stipulations are true. If $\Gamma \vdash \varphi,$ then $\varphi$ is
 true under every assignment under which all formulas of $\Gamma$ are true. In particular, all
 theorems are true.
@@ -316,17 +316,17 @@ formulas of $\Gamma$ are true.
 - $\bigwedge$ introduction. Let $a$ be any string. Since $x$ is not free in $\Gamma,$ all formulas
   of $\Gamma$ are true under $\rho[a/x].$ So $\varphi$ is true under $\rho[a/x].$
 - $\bigwedge$ elimination. $\varphi$ is true under $\rho[a/x]$ for every string $a,$ in particular
-  for $\mathrm{val}(t, \rho).$ By Lemma 0.17, $\varphi[t/x]$ is true under $\rho.$
-- $\bigvee$ introduction. By Lemma 0.17, $\varphi$ is true under $\rho[a/x],$ where $a$ is
+  for $\mathrm{val}(t, \rho).$ By Lemma 0.18, $\varphi[t/x]$ is true under $\rho.$
+- $\bigvee$ introduction. By Lemma 0.18, $\varphi$ is true under $\rho[a/x],$ where $a$ is
   $\mathrm{val}(t, \rho).$
 - $\bigvee$ elimination. There is a string $a$ such that $\varphi$ is true under $\rho[a/x].$ Since
   $x$ is not free in $\Gamma,$ all formulas of $\Gamma, \varphi$ are true under $\rho[a/x].$ So
   $\chi$ is true under $\rho[a/x],$ and, since $x$ is not free in $\chi,$ also under $\rho.$
-- Substitutivity. $s$ and $t$ have the same value $a$ under $\rho.$ By Lemma 0.17, both
+- Substitutivity. $s$ and $t$ have the same value $a$ under $\rho.$ By Lemma 0.18, both
   $\varphi[s/x]$ and $\varphi[t/x]$ are true under $\rho$ if and only if $\varphi$ is true under
   $\rho[a/x].$ ∎
 
-**Theorem 0.19 (interpretation).** Let an extension of $\mathbf M$ be given. Let a symbol be given
+**Theorem 0.20 (interpretation).** Let an extension of $\mathbf M$ be given. Let a symbol be given
 for each of its constants other than $\epsilon,$ and let different constants have different
 symbols. Then there is exactly one interpretation such that
 
@@ -345,11 +345,11 @@ SI, let $\rho$ be an assignment under which the two premises are true. We show, 
 the length of $a,$ that $\varphi$ is true under $\rho[a/x]$ for every string $a.$ So
 $\bigwedge x\ \varphi$ is true under $\rho.$
 
-- If $a$ is empty, this is the first premise, by Lemma 0.17.
+- If $a$ is empty, this is the first premise, by Lemma 0.18.
 - Otherwise, $a$ is $b\ a',$ where $b$ is a symbol. By the induction hypothesis, $\varphi$ is true
   under $\rho[a'/x].$ Since $z$ is not free in $\varphi,$ it is also true under $\rho[b/z][a'/x].$
   So by the second premise, $\varphi[z\ x/x]$ is true under $\rho[b/z][a'/x].$ The value of
-  $z\ x$ under this assignment is $a.$ By Lemma 0.17, $\varphi$ is true under $\rho[b/z][a/x],$ and
+  $z\ x$ under this assignment is $a.$ By Lemma 0.18, $\varphi$ is true under $\rho[b/z][a/x],$ and
   so under $\rho[a/x].$
 
 *The axioms for* $\mathsf{cond}.$ Any two strings are the same or not. So Ca and Cb say exactly
@@ -419,7 +419,7 @@ $P_i$ or it does not.
   $a_1, \dots, a_k$ are determined by $a,$ as Theorems 0.11 and 0.13 say. These are theorems of the
   extension by the definitions before this one. So are the premises $U_Q$ that Theorem 0.13 needs, as
   explained after that theorem. All axioms and defining stipulations of this extension are true. So
-  Lemma 0.18 applies to it, and these theorems are true. Hence Constructor applies in exactly one
+  Lemma 0.19 applies to it, and these theorems are true. Hence Constructor applies in exactly one
   way. It says that the value is that of $e_c$ when $x_1, \dots, x_k$ are given $a_1, \dots, a_k.$
   Every recursive call in $e_c$ has some $x_j$ as its last argument, and $a_j$ is shorter than $a.$
   So its value is known by the induction hypothesis, and the value of $e_c$ is determined as before.
@@ -434,17 +434,17 @@ and only if the value for each choice of arguments is the one that we have just 
   length of the last argument (§0.9). There is only one for each new function mark, by the induction
   above. ∎
 
-**Corollary 0.20 (consistency).** $\sharp$ is not a theorem of $\mathbf M,$ nor of any extension of
+**Corollary 0.21 (consistency).** $\sharp$ is not a theorem of $\mathbf M,$ nor of any extension of
 $\mathbf M.$
 
 *Proof.* Let an extension of $\mathbf M$ be given, possibly $\mathbf M$ itself. Choose a different
-symbol for each of its constants other than $\epsilon.$ By Theorem 0.19, the extension has an
-interpretation in which all its axioms and defining stipulations are true. By Lemma 0.18, all its
+symbol for each of its constants other than $\epsilon.$ By Theorem 0.20, the extension has an
+interpretation in which all its axioms and defining stipulations are true. By Lemma 0.19, all its
 theorems are true in this interpretation. But $\sharp$ is never true. ∎
 
 **Remarks.**
 
-- Theorem 0.19 justifies the definitions of §0.5. The defining stipulations of an extension can all
+- Theorem 0.20 justifies the definitions of §0.5. The defining stipulations of an extension can all
   be true together. Once the symbols for the constants are chosen, there is exactly one class for
   each new class mark, and exactly one function for each new function mark, for which they are true.
 - It does not depend on the choice of the symbols which formulas are true, as long as different
@@ -453,7 +453,7 @@ theorems are true in this interpretation. But $\sharp$ is never true. ∎
 - By definition, the variables range over all strings, and over nothing else. The axioms cannot
   enforce this. If variables may range over other objects than strings, there are further
   interpretations in which all axioms and defining stipulations are true.
-- Corollary 0.20 is a statement about provability. By coding formulas and proofs as strings
+- Corollary 0.21 is a statement about provability. By coding formulas and proofs as strings
   (§0.6.2.5), it can also be stated in an extension of $\mathbf M.$ But by Gödel's second
   incompleteness theorem, an extension in which $+$ and $\cdot$ are defined (§0.8) cannot prove its
   own consistency.

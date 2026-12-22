@@ -49,9 +49,9 @@ introduced by definitions of these two forms.
 **First-order and intuitionistic.** The meta-level theories are both.
 
 - ***First-order*** means that they can say "for every" and "there is" about strings of signs only,
-  and not about *classes* of them or *functions* on them (§0.2.1).
-- ***Intuitionistic*** means that we do not assume, for every statement, that the statement or its
-  *negation* (§0.2.4) is true.
+  and not, for example, about collections of them or operations on them.
+- ***Intuitionistic*** means that we do not assume, for every statement, that it is true or that it
+  is not true.
 
 **Where the description begins.** This chapter describes the metatheory from the outside. Any such
 description has to start with notions that are taken as given, and not built from others. Even set
@@ -91,9 +91,9 @@ certain formula can be derived in it.
 **What object-level formulas mean.** This is a separate question. Part II says what the formulas of
 $\mathbf M$ and its extensions mean, but for these theories, the formulas of an object-level system
 are only strings. An extension of $\mathbf M$ can, however, define what it is for such a string to
-be true. For example, it can have a sign for an operation on two strings, a formula of propositional
-logic and a *truth assignment*, that gives the *truth value* of the formula (§0.7.5). That the
-formula is true is then a statement about strings, expressed by a formula of the extension.
+be true. For example, it can have a sign for an operation on two strings, an object-level formula
+and a *truth assignment*, that gives the *truth value* of the formula (§0.7.5). That the formula is
+true is then a statement about strings, expressed by a formula of the extension.
 
 ## The two parts of this chapter
 
@@ -117,7 +117,7 @@ each.
   - The axioms and stipulations determine what the marks denote, once the meaning of the most basic
     marks is fixed, and a symbol is chosen for each mark that a definition introduces as the name of
     a symbol.
-  - The theories are *consistent*, which means that absurdity is not a theorem of any of them
-    (§0.11).
+  - The theories are *consistent*, which means that *absurdity* (§0.2.3), a statement that is never
+    true, is not a theorem of any of them (§0.11).
 
 [Appendix 0.A](00a-two-layers.md) explains why the description is built in this way.

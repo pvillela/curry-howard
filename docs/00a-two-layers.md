@@ -73,7 +73,7 @@ The second layer has two purposes:
   totalities: the set of all strings, over which the variables range, its subsets, which the class
   marks denote (§0.2.1), and assignments of strings to all variables (§0.10). The first layer has no
   such totalities.
-- *Proving consistency.* Corollary 0.20 says that $\mathbf M$ and all its extensions are consistent.
+- *Proving consistency.* Corollary 0.21 says that $\mathbf M$ and all its extensions are consistent.
   There is a strong reason to think that the first layer is not enough to prove this:
   1. By Gödel's second incompleteness theorem, an extension in which $+$ and $\cdot$ are defined
      does not prove its own consistency (§0.11).
@@ -122,7 +122,9 @@ described. Three ways to avoid informal conditions are:
      - identities and composition;
      - constant functions;
      - pairing, and the entries of pairs;
-     - evaluation and currying for function sets;
+     - evaluation, which takes a function $F$ from $A$ to $B$ and an element $a$ of $A$ to $F(a);$
+     - ***currying***, which turns a function $F$ from $A \times B$ to $C$ into the function from
+       $A$ to $C^B$ whose value for $a$ is the function that takes $b$ to $F(a, b);$
      - a test for each of the simple conditions $s = t,$ $s \in S,$ $s \le t$ and $t(s) = u.$ For
        example, for given sets $A$ and $S,$ the test for membership goes from $A$ to
        $\lbrace 0, 1 \rbrace,$ and its value is 1 exactly for the elements of $A$ that are elements

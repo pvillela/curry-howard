@@ -17,9 +17,9 @@ They add to two existing documents, and do not repeat them:
   rules win. design.md §5 and review-checklist.md have been amended to agree with them, and say so.
 - The rendering rules of design.md §5 are constraints, which these rules respect. For example, a
   formula never opens directly after `[` (§5.2).
-- The proposals in defects-20261220.md are drafts. Where their wording breaks one of these rules (for
-  example, a justification in brackets that opens with a formula), the rules win when the proposal
-  is carried out.
+- The proposals in defects-20261220.md are drafts. Where their wording breaks one of these rules
+  (for example, a justification in brackets that opens with a formula), the rules win when the
+  proposal is carried out.
 
 Section 9 lists the decisions that are still open.
 
@@ -32,18 +32,20 @@ Section 9 lists the decisions that are still open.
 | `#` | page: a chapter, a part of a chapter, or an appendix | `# Part I. The first layer: signs and strings of signs` |
 | `##` | section | `## 0.5 Definitions and extensions` |
 | `###` | subsection | `### 0.5.2 Function definitions` |
-| `####` | numbered sub-subsection | `#### 0.5.2.2 General forms` |
+| `####` | numbered sub-subsection | `#### 0.5.2.2 Form (a): explicit definition` |
 
 - Every logically cohesive block longer than about two paragraphs gets a numbered sub-subsection.
   Then the hierarchy can be seen, and the block can be cited ("§0.5.2.2").
-- A bold run-in heading (`**Lists.**`) is used only for an item of a single paragraph.
+- A bold run-in heading (`**Lists.**`) is used only for an item of a single paragraph. A list, table
+  or display that belongs to the paragraph counts as part of it. *(Made precise 2026-12-22.)*
 - The introduction of a chapter has headings without numbers: `## Theories`. *(Added 2026-12-22.)*
 - An appendix numbers its sections in the same way: `## 0.A.1 …`.
 
 ### 1.2 Roadmap
 
-A section or subsection that has parts opens with a one-line list of them. This list is part of its
-introduction, so terms that are defined in the parts are in italics there, with a pointer (§2).
+A section or subsection that has parts opens with a list of them, in one sentence. This list is part
+of its introduction, so terms that are defined in the parts are in italics there, with a pointer
+(§2).
 
 ### 1.3 Labeled blocks
 
@@ -58,13 +60,16 @@ introduction, so terms that are defined in the parts are in italics there, with 
 - A term may be defined for theories in general, and later made precise for the meta-level theories,
   such as "axiom". It is in bold italics at the general definition. The later passage says in plain
   text what the term amounts to there. *(Added 2026-12-22.)*
-- Every technical word has such a definition, also one that seems familiar, such as "axiom".
-  *(Added 2026-12-22.)*
+- Every technical word has such a definition, also one that seems familiar, such as "axiom". This
+  concerns the words of logic, which is the subject of the chapters. Words of general mathematics,
+  such as "composition", are presupposed (review-checklist.md, "The clarity test"). *(Added
+  2026-12-22.)*
 - Before its definition, a term appears only as a mention (§2): plain italics, with a pointer to
   the definition block ("Definition 0.4") or, for a term defined in a sentence, to its section
   ("§0.6.1"). After its definition, it appears in plain text.
-- An example that is a whole sub-subsection has a heading that says so: `#### Example: formulas of a small logic`.
-  A familiar notion that an example only illustrates, such as addition, is not set in bold italics.
+- An example that is a whole sub-subsection has a heading that says so:
+  `#### Example: formulas of a small logic`. A familiar notion that an example only illustrates,
+  such as addition, is not set in bold italics.
 
 ## 2. Order
 
@@ -72,15 +77,15 @@ introduction, so terms that are defined in the parts are in italics there, with 
   that introduces it: no claim, argument, example or table uses it. A reference to a later place
   does not excuse such a use.
   - *Mentions.* Only an introduction may name a later term, to say what is coming. An introduction
-    opens a chapter, a section or a subsection, and stands before its first part or labeled block. It
-    sets the term in plain italics, gives a pointer to its definition in the same sentence, and says
-    nothing that depends on what the term means. Everywhere else, the text is arranged so that the
-    definition comes first. *(Made precise 2026-12-22.)*
-  - *Ordinary words.* Some words, such as "value" and "condition", have their ordinary meaning until a
-    later section defines them as terms. Before that, they are not used in the technical sense.
+    opens a chapter, a section or a subsection, and stands before its first part or labeled block.
+    It sets the term in plain italics, gives a pointer to its definition in the same sentence, and
+    says nothing that depends on what the term means. Everywhere else, the text is arranged so that
+    the definition comes first. *(Made precise 2026-12-22.)*
+  - *Ordinary words.* Some words, such as "value" and "condition", have their ordinary meaning until
+    a later section defines them as terms. Before that, they are not used in the technical sense.
     `tools/check.mjs` lists these words.
-  - *Results.* A theorem or lemma may be cited from a later place, but only to justify a claim, never
-    to explain what the claim means.
+  - *Results.* A theorem or lemma may be cited from a later place, but only to justify a claim,
+    never to explain what the claim means.
 - **Definitions, then examples.** A definition block comes first, and its examples directly after
   it. Nothing that comes before the definition, such as a preview, uses the term defined, except as
   a mention.
@@ -111,36 +116,37 @@ introduction, so terms that are defined in the parts are in italics there, with 
 
 ### 3.3 Precise wording
 
-- **Strings inside a meta-level theory.** Write the concatenation $a\ b,$ never the words *followed by*, as in: $a$ followed
-  by $b.$ Concatenation groups to the left, so state each regrouping (S1a) where it is needed. In the
-  first layer (§0.1), "followed by" is allowed for strings of signs: there, it defines
-  concatenation.
+- **Strings inside a meta-level theory.** Write the concatenation $a\ b,$ never the words *followed
+  by*, as in: $a$ followed by $b.$ Concatenation groups to the left, so state each regrouping (S1a)
+  where it is needed. In the first layer (§0.1), "followed by" is allowed for strings of signs:
+  there, it defines concatenation.
 - **Fixed choices, not freedom.** Where a choice is arbitrary, fix one, and show separately that
   another choice gives the same result. Do not write "in any order".
-- **Dots.** Every notation with dots is one of the notations defined by recursion (§0.2.5), applied
-  to a named list. No open-ended dots such as $\dots \curlyvee \varphi \curlyvee \dots.$ A list that
-  depends on a description ("one part for each constructor") is given names and indices
+- **Dots.** Every notation with dots is a list such as $t_1, \dots, t_k$ (§0.2.2), an unending list
+  such as $\mathsf v_0, \mathsf v_1, \dots,$ or one of the notations defined by recursion (§0.2.5),
+  applied to a named list. No open-ended dots such as $\dots \curlyvee \varphi \curlyvee \dots.$ A
+  list that depends on a description ("one part for each constructor") is given names and indices
   ($d_1, \dots, d_l$).
 - **Typeface words.** Name the typeface exactly (sans-serif, italic), not loosely ("upright").
-- **Concrete contrast.** Where two similar notions must be kept apart, give one example of each, side
-  by side.
+- **Concrete contrast.** Where two similar notions must be kept apart, give one example of each,
+  side by side.
 
 ## 4. Meaning and proof
 
 - In Part I, a claim about what a mark denotes is justified by its stipulations, not by the intended
   interpretation. Where the meaning is mentioned, say that the stipulations leave only one possible
-  meaning, and cite Theorem 0.19.
+  meaning, and cite Theorem 0.20.
 - A fact that can be proved inside a meta-level theory is stated as provable, with the axioms or
-  stipulations it uses, not as a fact about meaning. (Example: $\sim\negthinspace P(\epsilon)$ for the
-  class marks of inductive definitions.)
+  stipulations it uses, not as a fact about meaning. (Example: $\sim\negthinspace P(\epsilon)$ for
+  the class marks of inductive definitions.)
 
 ## 5. Proofs
 
 ### 5.1 Delimiting
 
-Every proof begins with an italic label and ends with ∎. The labels are *Proof.*,
-*Proof for* $k = 3.$ and *Schema proof* (any $k$). A proof never begins with an ordinary sentence.
-(A formula inside a label stays outside the italics, by design.md §5.)
+Every proof begins with an italic label and ends with ∎. The labels are *Proof.*, *Proof for*
+$k = 3,$ *Proof of part 3.* and *Schema proof* (any $k$). A proof never begins with an ordinary
+sentence. (A formula inside a label stays outside the italics, by design.md §5.)
 
 ### 5.2 Steps
 
@@ -148,23 +154,24 @@ Every proof begins with an italic label and ends with ∎. The labels are *Proof
   gives its justification in brackets.
 - A proof that belongs to the description, such as that of Lemma 0.1, may give its justifications in
   words, because the rules of §0.3 do not apply to it. *(Added 2026-12-22.)*
-- A justification is a rule of §0.3, the label of an axiom or stipulation, a theorem, a derived rule,
-  or the numbers of earlier steps.
+- A justification is a rule of §0.3, a derived rule, the label of an axiom or stipulation, a theorem
+  or lemma, an example that has been proved, the name of a routine step, the numbers of earlier
+  steps, or an assumption in force.
 - Each bracket names the rule of that one step, not of several. The routine steps below are the
   only exception.
 - An axiom or stipulation used with particular terms says which: [S2, with $x_1,$ $y_1,$
   $x_2\ x_3,$ $y_2\ y_3$ for $x,$ $y,$ $u,$ $v$].
 - Labels are cited one way everywhere: [Constant of $D_{\mathsf N}$], or [Constant] where the
   definition is clear.
-- Routine steps may be merged into one step, but the bracket names them: [equality],
+- Routine steps may be merged into one step, but the bracket names them: [conjunctions], [equality],
   [regrouping], [renaming].
 - Using an axiom, a stipulation or a theorem with particular terms is a routine step too. It
   includes $\bigwedge$ elimination for its variables, and $\Rightarrow$ elimination if it has
   premises (§0.6.1.4 of chapter 0). A premise that is a numbered step is cited.
 - A theorem stated with free variables is a closure. So its proof ends with the closure: by
   $\bigwedge$ introduction for these variables, or by the induction axiom.
-- A justification that would begin with a formula begins with *by* instead:
-  [by $\Rightarrow$ introduction]. design.md §5 does not allow a formula directly after `[`.
+- A justification that would begin with a formula begins with *by* instead: [by $\Rightarrow$
+  introduction]. design.md §5 does not allow a formula directly after `[`.
 
 #### Chains
 
@@ -177,8 +184,9 @@ Several steps may share one numbered line, as a *chain*: $X$ [rule], so $Y$ [rul
 - no step of the chain opens or closes a sub-proof (§5.3).
 
 Each step of a chain still has its own bracket. So a chain is only a way of writing steps, and it
-can always be written out with one step per line. Chapter 0 explains chains to the reader in §0.6.1.3, with an
-example of this conversion, so that later chapters can use them without explanation. The conversion:
+can always be written out with one step per line. Chapter 0 explains chains to the reader in
+§0.6.1.3, with an example of this conversion, so that later chapters can use them without
+explanation. The conversion:
 
 - each "so" starts a new numbered step;
 - the step that a link used, which the chain leaves implicit ("the one before"), is cited by its
@@ -212,7 +220,8 @@ The same, with one step per line:
 ### 5.4 Induction
 
 A proof by induction has a part *Base* and a part *Step*, each a numbered sub-list. It ends with the
-step that applies the induction axiom or theorem.
+step that applies the induction axiom or theorem. A proof that belongs to the description, such as
+that of Lemma 0.1, may be arranged by the forms of formulas instead. *(Exception added 2026-12-22.)*
 
 ### 5.5 Words used in proofs
 

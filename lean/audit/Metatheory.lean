@@ -8,13 +8,13 @@ induction used is the axiom SI, except for Lean's induction on the number of arg
 constructor. SI is assumed for every Lean predicate. That the predicates used are given by
 formulas of M is not checked.
 
-Part 2 checks the steps of the proof of Theorem 0.19 for strings as lists of symbols: the
+Part 2 checks the steps of the proof of Theorem 0.20 for strings as lists of symbols: the
 fundamental axioms, `cond`, inductive definitions, and the three forms of function
 definition. It assumes of the earlier classes that membership can be decided and that they
 split uniquely, and proves the same for the new classes. So the steps can be applied one
 after another.
 
-Not covered: the formulas and proofs of M themselves (Lemmas 0.17 and 0.18), and the sequence
+Not covered: the formulas and proofs of M themselves (Lemmas 0.18 and 0.19), and the sequence
 of definitions as a whole.
 -/
 
@@ -243,7 +243,7 @@ theorem len_N : ∀ x, A.N (A.len x) :=
   M.si _ (by rw [A.lenE]; exact A.formZ)
     fun z x hz ih => by rw [A.lenS z x hz]; exact A.formS _ ih
 
-/-! The examples in "Functions meant for certain classes", §0.5.2.8. -/
+/-! The examples about functions meant for certain classes, §0.5.2.8 and §0.5.2.9, and Lemma 0.15. -/
 
 theorem e_not_N : ¬ A.N M.e := fun h => by
   rcases A.exh _ h with h | ⟨n, _, h⟩
@@ -265,28 +265,33 @@ theorem zero_add : ∀ n, A.N n → A.add A.Z n = n :=
 
 theorem zero_add_S : A.add A.Z A.S = M.e ∧ M.e ≠ A.S :=
   ⟨A.addO _ _ fun h => A.S_not_N h.2, fun h => M.s3 A.S M.e A.newS (by rw [M.app_e]; exact h.symm)⟩
-/-- Membership in N can be decided, given S4. -/
+
+/-- Lemma 0.15, part 1. -/
+theorem N_rest_zero (x : M.Str) (h : A.N (M.app A.Z x)) : x = M.e := by
+  rcases A.exh _ h with h | ⟨y, _, h⟩
+  · exact (M.s2 _ _ _ _ A.newZ A.newZ (h.trans (M.app_e _).symm)).2
+  · exact absurd (M.s2 _ _ _ _ A.newZ A.newS h).1 A.new
+
+/-- Part 2. -/
+theorem N_rest_succ (z x : M.Str) (hz : M.Sym z) (hzZ : z ≠ A.Z) (h : A.N (M.app z x)) :
+    z = A.S ∧ A.N x := by
+  rcases A.exh _ h with h | ⟨y, hy, h⟩
+  · exact absurd (M.s2 _ _ _ _ hz A.newZ (h.trans (M.app_e _).symm)).1 hzZ
+  · obtain ⟨hzS, hxy⟩ := M.s2 _ _ _ _ hz A.newS h
+    exact ⟨hzS, hxy ▸ hy⟩
+
+/-- Part 3. -/
 theorem N_decided (s4 : ∀ x y, M.Sym x → M.Sym y → x = y ∨ x ≠ y) : ∀ x, A.N x ∨ ¬ A.N x := by
-  have hZ : ∀ x, A.N (M.app A.Z x) → x = M.e := fun x h => by
-    rcases A.exh _ h with h | ⟨y, _, h⟩
-    · exact (M.s2 _ _ _ _ A.newZ A.newZ (h.trans (M.app_e _).symm)).2
-    · exact absurd (M.s2 _ _ _ _ A.newZ A.newS h).1 A.new
   refine M.si _ (.inr A.e_not_N) fun z x hz ih => ?_
-  rcases s4 z A.Z hz A.newZ with rfl | hzZ
+  rcases M.equality_decidable s4 z A.Z with rfl | hzZ
   · rcases M.equality_decidable s4 x M.e with rfl | hx
     · exact .inl (by rw [M.app_e]; exact A.formZ)
-    · exact .inr fun h => hx (hZ x h)
-  · rcases s4 z A.S hz A.newS with rfl | hzS
+    · exact .inr fun h => hx (A.N_rest_zero x h)
+  · rcases M.equality_decidable s4 z A.S with rfl | hzS
     · rcases ih with hx | hx
       · exact .inl (A.formS x hx)
-      · refine .inr fun h => ?_
-        rcases A.exh _ h with h | ⟨y, hy, h⟩
-        · exact hzZ (M.s2 _ _ _ _ A.newS A.newZ (h.trans (M.app_e _).symm)).1
-        · exact hx ((M.s2 _ _ _ _ A.newS A.newS h).2 ▸ hy)
-    · refine .inr fun h => ?_
-      rcases A.exh _ h with h | ⟨y, _, h⟩
-      · exact hzZ (M.s2 _ _ _ _ hz A.newZ (h.trans (M.app_e _).symm)).1
-      · exact hzS (M.s2 _ _ _ _ hz A.newS h).1
+      · exact .inr fun h => hx (A.N_rest_succ _ x hz hzZ h).2
+    · exact .inr fun h => hzS (A.N_rest_succ z x hz hzZ h).1
 
 /-- Associativity for natural numbers. -/
 theorem add_assoc_N (x m : M.Str) (hx : A.N x) (hm : A.N m) :
@@ -348,7 +353,7 @@ structure Truth (M : Strings) extends Numbers M where
 namespace Truth
 variable {M : Strings} (A : Truth M)
 
-/-- Theorem 0.16. -/
+/-- Theorem 0.17. -/
 theorem implication (s4 : ∀ x y, M.Sym x → M.Sym y → x = y ∨ x ≠ y) (v x y : M.Str)
     (hx : A.Form x) (hy : A.Form y) :
     A.tr v (M.app (M.app A.imp x) y) = A.S ↔ (A.tr v x = A.S → A.tr v y = A.S) := by
@@ -398,7 +403,7 @@ theorem tr_imp_true : A.tr (M.app A.S A.Z)
   rw [A.trImp _ _ _ h1 (A.formP _ A.formZ), A.cb _ _ _ _ (by rw [A.tr_p1]; exact A.new)]
 end Truth
 
-/-! ## Part 2. The steps of the proof of Theorem 0.19 -/
+/-! ## Part 2. The steps of the proof of Theorem 0.20 -/
 
 namespace Model
 variable {C : Type}  -- symbols
@@ -922,6 +927,7 @@ end Model
 #print axioms Numbers.outside_passed_on
 #print axioms Numbers.zero_add
 #print axioms Numbers.zero_add_S
+#print axioms Numbers.N_decided
 #print axioms Numbers.add_assoc
 #print axioms Truth.implication
 #print axioms Truth.look_past_end
