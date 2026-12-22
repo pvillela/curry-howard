@@ -119,9 +119,9 @@ not an element of itself, because in $s \in S,$ $S$ is the name of a given set.
 ### 0.9.4 Sequences, strings, pairs and classes
 
 **Finite sequences.** A function from $\lbrace 1, \dots, k \rbrace$ to $A$ is a ***finite
-sequence*** of length $k$ of elements of $A.$ Its value for $i$ is its $i$-th ***entry***. If $k$ is
-0, then $\lbrace 1, \dots, k \rbrace$ is empty. The only function from it to $A$ is called the
-***empty sequence***.
+sequence*** of length $k$ of elements of $A.$ Its value for $i$ is its $i$-th entry, as for a list.
+If $k$ is 0, then $\lbrace 1, \dots, k \rbrace$ is empty. The only function from it to $A$ is called
+the ***empty sequence***.
 
 **Strings.** Let $A$ be the set of symbols.
 

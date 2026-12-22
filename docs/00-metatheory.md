@@ -3,14 +3,20 @@
 This chapter says how facts are proved in the later chapters, and exactly what may be used to prove
 them.
 
+## Lists
+
+A ***list*** consists of finitely many things, its ***entries***, in a definite order. The same
+thing may be an entry more than once. We do not define lists by simpler notions, but take them as
+given, because everything that follows is built on them.
+
 ## Theories
 
 A ***theory*** consists of three things:
 
 - Its ***language*** consists of written ***signs***, and of rules by which signs form ***terms***
-  and ***formulas***. A finite sequence of signs is called a ***string of signs***. Terms and
-  formulas are strings of signs. Terms ***denote*** the things that the theory speaks about, and
-  formulas are its statements.
+  and ***formulas***. A list of signs is called a ***string of signs***. Its signs are written one
+  after the other. Terms and formulas are strings of signs. Terms ***denote*** the things that the
+  theory speaks about, and formulas are its statements.
 - Its ***axioms*** are particular formulas, which may be used without being proved.
 - Its ***rules of logic*** say how formulas are proved from other formulas.
 
@@ -20,8 +26,8 @@ strings of signs are formulas, and the axioms and the rules of logic decide whic
 theorems.
 
 This use of the word "language" is close to that of formal language theory, where a language is
-given by an alphabet and by certain finite sequences of its signs. Here, the alphabet is the signs,
-and the sequences are the terms and formulas.
+given by an alphabet and by certain strings of its signs. Here, the alphabet is the signs, and the
+strings of signs are the terms and formulas.
 
 ## Extending a theory
 
@@ -103,10 +109,10 @@ That the formula is true is then a statement about strings, expressed by a formu
 The notions that this chapter takes as given come in two layers, and the chapter has a part for
 each.
 
-**[Part I](00-1-first-layer.md)** is about the ***first layer***. This layer consists of strings of
-written signs, of the *natural numbers* (§0.1.1), with which we count, and of instructions carried
-out step by step. It is enough to write the formulas of the meta-level theories, to check their
-proofs, and to introduce definitions. Part I has eight sections:
+**[Part I](00-1-first-layer.md)** is about the ***first layer***. This layer consists of lists, in
+particular strings of written signs, of the *natural numbers* (§0.1.1), with which we count, and of
+instructions carried out step by step. It is enough to write the formulas of the meta-level
+theories, to check their proofs, and to introduce definitions. Part I has eight sections:
 
 - *What the first layer presupposes* (§0.1);
 - *Language* (§0.2), on the languages of the meta-level theories;

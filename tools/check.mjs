@@ -216,7 +216,7 @@ for (const f of fs.readdirSync(dir))
       elsewhere.set(m[1].replace(/\s+/g, " ").toLowerCase(), f);
 // Uses of a term before its definition, in the pages of the chapter in the order of SUMMARY.md.
 const ordinaryWords = new Set(
-  "element,value,condition,name,given,term,true,entry,domain,list,earlier,holds for,belong,free,bound,depth,finite sequence,true for,recursion on".split(
+  "element,value,condition,name,given,term,true,domain,earlier,holds for,belong,free,bound,depth,true for,recursion on".split(
     ",",
   ),
 );

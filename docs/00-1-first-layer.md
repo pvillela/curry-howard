@@ -2,20 +2,26 @@
 
 ## 0.1 What the first layer presupposes
 
-This section has three parts: *Signs and numbers* (§0.1.1), *Recursion and induction* (§0.1.2), and
-*The description* (§0.1.3).
+This section has three parts: *Lists, signs and numbers* (§0.1.1), *Recursion and induction*
+(§0.1.2), and *The description* (§0.1.3).
 
-### 0.1.1 Signs and numbers
+### 0.1.1 Lists, signs and numbers
 
-**Signs and strings of signs.** We can recognize written signs and tell any two of them apart. We
-can write strings of signs, put two of them together, and compare two of them sign by sign. One of
-them is the ***empty string of signs***, which has no signs. The ***concatenation*** of two strings
-of signs $a$ and $b$ is $a$ followed by $b.$ We write $a\ b$ for it.
+**Lists.** We can form lists of things that we already have, such as signs, strings of signs or
+numbers. We can go through a list entry by entry, and add an entry at its end. Two lists are the
+same if they have the same entries in the same order. The ***empty list*** has no entries. When we
+write a list out, we separate its entries by commas. Strings of signs are the exception: their signs
+are written without commas.
+
+**Signs and strings of signs.** We can recognize written signs and tell any two of them apart. So we
+can compare two strings of signs sign by sign. The string of signs that has no signs is called the
+***empty string of signs***. The ***concatenation*** of two strings of signs $a$ and $b$ consists of
+the signs of $a$ and then those of $b.$ We write $a\ b$ for it.
 
 **Natural numbers.** We can count: the ***natural numbers*** $0, 1, 2, \dots$ are given, and each
-number $k$ is followed by the next, $k + 1.$ The ***length*** of a string of signs is the number of
-its signs. So the empty string of signs has length 0. A string of signs with one sign more than one
-of length $k$ has length $k + 1.$
+number $k$ is followed by the next, $k + 1.$ The ***length*** of a list is the number of its
+entries. So the empty list has length 0, and a list with one entry more than one of length $k$ has
+length $k + 1.$ In particular, the length of a string of signs is the number of its signs.
 
 **Symbols.** However many symbols have been used, there is always another one. So a definition can
 always use new symbols. We do not distinguish a symbol from the string that consists of this symbol
@@ -50,9 +56,9 @@ statement, "it is true for all numbers up to $k$".
 **In a recursion.** What a notation stands for with $k + 1$ may depend on what it stands for with
 every number up to $k,$ and not only with $k.$ This can be reduced to a recursion of the kind above.
 Let the first case be 1, and write $s_k$ for what the notation stands for with $k.$ The definition
-says what $s_1$ is, and how to get $s_{k+1}$ from $s_1, s_2,$ and so on up to $s_k.$ Let $L_k$ be the
-list of these $k$ strings of signs, in this order. Then $s_k$ is the last entry of $L_k,$ and we get
-$L_{k+1}$ from $L_k$ alone:
+says what $s_1$ is, and how to get $s_{k+1}$ from $s_1, s_2,$ and so on up to $s_k.$ Let $L_k$ be
+the list of these $k$ strings of signs, in this order. Then $s_k$ is the last entry of $L_k,$ and we
+get $L_{k+1}$ from $L_k$ alone:
 
 - $L_1$ has the single entry $s_1.$
 - $L_{k+1}$ is $L_k$ with one more entry at the end. This entry is $s_{k+1},$ which we get from the
@@ -179,7 +185,7 @@ The basic vocabulary has this meaning:
 | $D$ | definitions (§0.5) |
 | $s, t, e$ | terms (§0.2.3) |
 | $\varphi, \psi, \chi, \theta, \delta$ | formulas (§0.2.3) |
-| $\Gamma, \Delta$ | finite sequences of formulas |
+| $\Gamma, \Delta$ | lists of formulas |
 | $a, b$ | strings of signs, in particular strings of symbols |
 | $h, i, j, k, l, p, q, r$ | numbers used for counting and indexing |
 
@@ -201,12 +207,11 @@ $\varphi$ and $\Gamma.$ There is one exception: the Greek letter $\epsilon$ is a
 the $\mathsf v$ of $\mathsf v_0$ (sans-serif) is part of a mark, while $v$ (italic) is a schematic
 letter for variables.
 
-**Lists.** A ***list*** is a finite sequence of things of one kind, such as terms, formulas or
-numbers, written with one schematic letter and the indices $1, \dots, k$: for example,
-$t_1, \dots, t_k$ is a list of $k$ terms. Like the strings of signs of §0.1, lists belong to the
-description. The number $k$ is the length of the list. It may be 0 only where this is said. Written
-out, $t_1, \dots, t_k$ is the terms one after the other, separated by commas. For $k$ equal to 0, it
-is nothing. Other notations for lists are defined in §0.2.5.
+**Notation for lists.** A list is often written with one schematic letter and the indices
+$1, \dots, k.$ For example, $t_1, \dots, t_k$ is a list of $k$ terms. The number $k$ is the length
+of the list. It may be 0 only where this is said, and $t_1, \dots, t_k$ is then the empty list.
+Further notations for lists are defined in §0.2.5. Like strings of signs, lists belong to the
+description.
 
 ### 0.2.3 Terms and formulas
 
@@ -508,7 +513,7 @@ below finitely often.
   end, and $\vdash \varphi$ means that $\varphi$ is provable from the empty list.
 - Each row of the table is a rule of logic. Like a formula with $\Rightarrow,$ a rule has premises
   and a conclusion: if its premises hold, then so does its conclusion.
-- A proof is a sequence of applications of these rules, in which each one uses only premises that
+- A proof is a list of applications of these rules, in which each one uses only premises that
   have been obtained before.
 
 | Rule | Premises | Conclusion |
@@ -1846,9 +1851,9 @@ $\varphi_i$ is true for $c\ x_1 \cdots x_k.$ Then, for each $i$ for which $\varp
 $\varphi_i$ is true for every $x$ with $P_i(x).$ The formulas $\psi_j$ are the induction
 hypotheses.
 
-**Example.** Take $D_{\mathsf{Form}}$ (§0.5.2.4) and one formula $\varphi$ for $\mathsf{Form}.$ There
-are two premises: $\varphi$ is true for $\mathsf p\ x_1$ for every natural number $x_1,$ and if
-$x_1$ and $x_2$ are object-level formulas for which $\varphi$ is true, then $\varphi$ is true for
+**Example.** Take $D_{\mathsf{Form}}$ (§0.5.2.4) and one formula $\varphi$ for $\mathsf{Form}.$
+There are two premises: $\varphi$ is true for $\mathsf p\ x_1$ for every natural number $x_1,$ and
+if $x_1$ and $x_2$ are object-level formulas for which $\varphi$ is true, then $\varphi$ is true for
 $\mathsf{imp}\ x_1\ x_2.$ If both are true, then $\varphi$ is true for every object-level formula.
 
 *Proof.* Suppose $\chi_{d_1}, \dots, \chi_{d_p}.$ For each $i$ for which $\varphi_i$ is given,

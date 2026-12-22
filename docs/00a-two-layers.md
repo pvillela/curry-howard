@@ -27,7 +27,8 @@ We start from written signs and strings of signs, for three reasons:
 - Writing formulas, checking proofs and extending $\mathbf M$ by definitions refer only to how
   formulas are written. Even whether a string of marks is a formula, and how it is built, is decided
   by inspecting its marks (§0.2.3). So these tasks need only what §0.1 takes as given:
-  - recognizing signs, and comparing strings of signs;
+  - recognizing signs;
+  - forming lists, such as strings of signs, and comparing them entry by entry;
   - counting;
   - carrying out instructions step by step;
   - new symbols when they are needed.
