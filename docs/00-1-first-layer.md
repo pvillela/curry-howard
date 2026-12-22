@@ -99,9 +99,9 @@ occur in the formulas of the meta-level theories. §0.2.2 lists what each letter
 **Outside and inside.** Two kinds of reasoning must be kept apart: ours about the meta-level
 theories, and that of the proofs in these theories.
 
-- *Outside*, when we describe the meta-level theories, we use the numbers, strings of signs and
-  induction of this section, and in Part II also its second layer. With them, we speak of the
-  length of a formula, the steps of a proof, or what a formula means.
+- *Outside*, when we describe the meta-level theories, we use the lists, numbers,
+  recursion and induction of this section, and in Part II also the second layer. With them, we speak
+  of the length of a formula, the steps of a proof, or what a formula means.
 - *Inside*, a proof in a meta-level theory uses only the axioms, the defining stipulations and the
   rules of logic of that theory. It uses none of the things just named.
 
@@ -210,8 +210,7 @@ letter for variables.
 **Notation for lists.** A list is often written with one schematic letter and the indices
 $1, \dots, k.$ For example, $t_1, \dots, t_k$ is a list of $k$ terms. The number $k$ is the length
 of the list. It may be 0 only where this is said, and $t_1, \dots, t_k$ is then the empty list.
-Further notations for lists are defined in §0.2.5. Like strings of signs, lists belong to the
-description.
+Further notations for lists are defined in §0.2.5.
 
 ### 0.2.3 Terms and formulas
 
