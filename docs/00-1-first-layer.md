@@ -1348,9 +1348,15 @@ a proof in the extension.
 A proof that uses a schema uses the theorem for the choice at hand, just as a proof by string
 induction uses one axiom of SI.
 
-**Presentation.** Each genuine schema is presented in this order: a line *Letters* that lists its
-letters and what they range over; one small instance, written in full; the general statement; the
-proof of the instance; and the schema proof.
+**Presentation.** Each genuine schema is presented in this order:
+
+1. a line *Letters* that lists its letters and what they range over;
+2. one small instance, written in full;
+3. the general statement;
+4. the proof of the instance, if the choice of the letters changes the steps of the proof, as in
+   §0.6.2.3. Otherwise, the proof of the instance is the general proof with the letters filled in,
+   and is not written out;
+5. the general proof.
 
 #### 0.6.2.3 Example: strings with the same symbols
 

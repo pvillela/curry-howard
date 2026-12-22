@@ -256,7 +256,10 @@ step that applies the induction axiom or theorem.
   1. a line *Letters:* that lists the letters and what they range over;
   2. one small instance, written in full;
   3. the general statement;
-  4. the proof of the instance, then the schema proof.
+  4. the proof of the instance, if the choice of the letters changes the steps of the proof.
+     Otherwise, it would only repeat the general proof with the letters filled in, and is left out.
+     *(Limited 2026-12-22.)*
+  5. the general proof.
 - **A schema proof is a template.** It names its repeated step (*Step* $j$), states what the step
   shows before how, and ends with a part *How to read it*. That part says how to write out the
   proof for a particular choice, and shows the correspondence with the instance in a table.
