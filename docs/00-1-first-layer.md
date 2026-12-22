@@ -453,10 +453,26 @@ an extension, is a formula $\varphi$ with $\vdash \varphi$ in that theory.
 
 ### 0.3.2 Derived rules for equality
 
-In the proofs of Lemmas 0.2 and 0.3, each step states what is provable. The brackets after it name
-the rule, and the earlier steps that it uses.
+**How schemas are presented.** From here on, some lemmas, theorems and examples are schemas whose
+letters range over other things than variables, such as terms, formulas or numbers. They begin with
+a line *Letters*, which lists the letters and what they range over, and a line *Instance*, which
+writes out one instance. The general statement follows, after the word *Statement*.
 
-**Lemma 0.2 (symmetry and transitivity).** In $\mathbf M$ and in each of its extensions:
+**How the first proofs are written.** In the proofs of Lemmas 0.2 and 0.3, each step states what is
+provable. The brackets after it name the rule, and the earlier steps that it uses.
+
+**Lemma 0.2 (symmetry and transitivity).**
+
+*Letters:* $\Gamma,$ a list of formulas; $s,$ $t$ and $e,$ terms.
+
+*Instance:* the terms are variables, and $\Gamma$ is the list of the formulas whose provability the
+part supposes. By Assumption, they are provable from $\Gamma.$ So the parts give:
+
+1. $\mathsf v_0 \equiv \mathsf v_1 \vdash \mathsf v_1 \equiv \mathsf v_0.$
+2. $\mathsf v_0 \equiv \mathsf v_1, \mathsf v_1 \equiv \mathsf v_2 \vdash \mathsf v_0 \equiv \mathsf v_2.$
+3. $\mathsf v_0 \not\equiv \mathsf v_1 \vdash \mathsf v_1 \not\equiv \mathsf v_0.$
+
+*Statement:* in $\mathbf M$ and in each of its extensions:
 
 1. If $\Gamma \vdash s \equiv t,$ then $\Gamma \vdash t \equiv s.$
 2. If $\Gamma \vdash e \equiv s$ and $\Gamma \vdash s \equiv t,$ then $\Gamma \vdash e \equiv t.$
@@ -518,7 +534,18 @@ exchanging neighbouring quantifiers, and Lemma 0.3 shows that one exchange does 
 be proved. For an exchange further inside, first remove the outer quantifiers by $\bigwedge$
 elimination, and afterwards put them back by $\bigwedge$ introduction.
 
-**Lemma 0.3 (order of quantifiers).** In $\mathbf M$ and in each of its extensions,
+**Lemma 0.3 (order of quantifiers).**
+
+*Letters:* $\varphi,$ a formula; $x$ and $y,$ variables.
+
+*Instance:* let $\varphi$ be
+$\mathsf{Sym}(\mathsf v_0) \Rightarrow \mathsf v_0\ \mathsf v_1 \not\equiv \epsilon,$ $x$ be
+$\mathsf v_0,$ and $y$ be $\mathsf v_1.$ The following two formulas can be proved from each other:
+
+- $\bigwedge \mathsf v_0 \bigwedge \mathsf v_1\ (\mathsf{Sym}(\mathsf v_0) \Rightarrow \mathsf v_0\ \mathsf v_1 \not\equiv \epsilon)$
+- $\bigwedge \mathsf v_1 \bigwedge \mathsf v_0\ (\mathsf{Sym}(\mathsf v_0) \Rightarrow \mathsf v_0\ \mathsf v_1 \not\equiv \epsilon)$
+
+*Statement:* in $\mathbf M$ and in each of its extensions,
 $\bigwedge x \bigwedge y\ \varphi$ and $\bigwedge y \bigwedge x\ \varphi$ can be proved from each
 other.
 
@@ -1159,7 +1186,14 @@ and the reader can supply them. Where one of them is merged into another step, t
   $t_1 \equiv t_2 \curlywedge t_2 \equiv t_3.$
 - *Renaming of bound variables* [renaming], by Lemma 0.5 below.
 
-**Lemma 0.4 (regrouping).** For every number $k \ge 2,$ the formula
+**Lemma 0.4 (regrouping).**
+
+*Letters:* $k \ge 2,$ a number; $x_1, \dots, x_k,$ variables.
+
+*Instance for* $k = 3$: $x_1\ x_2\ x_3 \equiv x_1\ (x_2\ x_3).$ The left side is $(x_1\ x_2)\ x_3$
+(§0.2.4), so this is S1a with other variables.
+
+*Statement:* for every number $k \ge 2,$ the formula
 
 $$x_1 \cdots x_k \equiv x_1\ (x_2 \cdots x_k)$$
 
@@ -1178,10 +1212,19 @@ closure then follows by $\bigwedge$ introduction.
    2. $(x_1\ (x_2 \cdots x_k))\ x_{k+1} \equiv x_1\ ((x_2 \cdots x_k)\ x_{k+1})$ [S1a, with $x_1,$ $x_2 \cdots x_k$ and $x_{k+1}$ for $x,$ $y$ and $z$].
    3. $(x_1 \cdots x_k)\ x_{k+1} \equiv x_1\ ((x_2 \cdots x_k)\ x_{k+1})$ [Transitivity, from 2.1 and 2.2]. This is the formula for $k + 1.$ ∎
 
-**Lemma 0.5 (renaming bound variables).** Let $z$ be a variable that does not occur in $\varphi.$
-Then, in $\mathbf M$ and in each of its extensions, $\bigwedge x\ \varphi$ and
-$\bigwedge z\ \varphi[z/x]$ can be proved from each other, and so can $\bigvee x\ \varphi$ and
-$\bigvee z\ \varphi[z/x].$
+**Lemma 0.5 (renaming bound variables).**
+
+*Letters:* $\varphi,$ a formula; $x,$ a variable; $z,$ a variable that does not occur in $\varphi.$
+
+*Instance:* let $\varphi$ be $\mathsf{Sym}(\mathsf v_0),$ $x$ be $\mathsf v_0,$ and $z$ be
+$\mathsf v_1.$ Then $\bigwedge \mathsf v_0\ \mathsf{Sym}(\mathsf v_0)$ and
+$\bigwedge \mathsf v_1\ \mathsf{Sym}(\mathsf v_1)$ can be proved from each other, and so can
+$\bigvee \mathsf v_0\ \mathsf{Sym}(\mathsf v_0)$ and
+$\bigvee \mathsf v_1\ \mathsf{Sym}(\mathsf v_1).$
+
+*Statement:* let $z$ be a variable that does not occur in $\varphi.$ Then, in $\mathbf M$ and in
+each of its extensions, $\bigwedge x\ \varphi$ and $\bigwedge z\ \varphi[z/x]$ can be proved from
+each other, and so can $\bigvee x\ \varphi$ and $\bigvee z\ \varphi[z/x].$
 
 *Proof.* We use Lemma 0.1, part 2: $\varphi[z/x][x/z]$ is $\varphi.$ We also use that $x$ is not
 free in $\varphi[z/x],$ since every free $x$ of $\varphi$ has been replaced by $z.$
@@ -1250,7 +1293,14 @@ The logic is intuitionistic. So two familiar ways of arguing are not available i
 By contrast, to prove $\sim\negthinspace\varphi,$ we may always suppose $\varphi$ and derive
 absurdity, since this is what $\sim\negthinspace\varphi$ means (§0.2.4).
 
-**Example.** For every formula $\psi,$
+**Example.** Three negations can be reduced to one.
+
+*Letters:* $\psi,$ a formula.
+
+*Instance:*
+$\sim\sim\sim\negthinspace\mathsf{Sym}(\mathsf v_0) \Rightarrow \sim\negthinspace\mathsf{Sym}(\mathsf v_0).$
+
+*Statement:* for every formula $\psi,$
 $\sim\sim\sim\negthinspace\psi \Rightarrow \sim\negthinspace\psi$ is provable.
 
 *Proof.*
