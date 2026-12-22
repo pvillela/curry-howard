@@ -35,11 +35,11 @@ intuitionistic theory requires. Some use `propext` and `Quot.sound`, which are h
   is checked by reading the proofs.
 - The statements in Lean are matched with those in the chapter by hand, not mechanically.
 
-## Part 2: the steps of Theorem 0.20 (§0.11)
+## Part 2: the steps of Theorem 0.23 (§0.11)
 
 Here Lean reasons about strings, as §0.11 does. Strings are modelled concretely, as lists of
 symbols with decidable equality. For this model, the audit proves the steps of the proof of
-Theorem 0.20:
+Theorem 0.23:
 
 - the fundamental axioms are true;
 - the axioms for $\mathsf{cond}$ determine it;
@@ -66,7 +66,7 @@ Proofs about $\mathbf M$ may use ordinary reasoning, including classical logic. 
 
 ## Not checked
 
-Lemmas 0.18 (substitution) and 0.19 (soundness) are about the formulas and proofs of
+Lemmas 0.21 (substitution) and 0.22 (soundness) are about the formulas and proofs of
 $\mathbf M$ as syntax. The audit has no representation of this syntax, so neither lemma is
 checked. This gap, together with the restriction of SI to formulas in part 1, is the largest.
 
@@ -77,8 +77,10 @@ Also not checked:
 - Lemma 0.2, about the rules for equality. Lean's own equality is used instead.
 - Lemma 0.4 (regrouping). In Lean, `cat` groups to the right, so the lemma is not needed there. That
   the groupings agree is not shown.
-- Lemma 0.16 (further definitions), which is about proofs.
-- The part of the proof of Theorem 0.20 which shows that the classes of an inductive definition
+- Lemma 0.16 (further definitions) and Theorem 0.18 (Heyting arithmetic), which are about proofs.
+- Lemmas 0.19 and 0.20 (induction and recursion on numbers), which derive from the principles of the
+  second layer what Lean has already.
+- The part of the proof of Theorem 0.23 which shows that the classes of an inductive definition
   consist of the strings that can be built by finitely many applications of Formation.
 
 Lemma 0.8 has no Lean theorem of its own. Its case distinction is part of the proof of
@@ -91,7 +93,7 @@ defined in Lean as data, and the following would be proved there:
 
 - the substitution lemma and the soundness lemma, for the interpretation over lists of symbols;
 - the theorems of §0.7 as proofs in $\mathbf M,$ so that SI is used only for formulas;
-- Theorem 0.20 for the whole sequence of definitions, with right-hand sides that are terms of
+- Theorem 0.23 for the whole sequence of definitions, with right-hand sides that are terms of
   $\mathbf M.$
 
 This is a substantial piece of work, but feasible. Its size has not been estimated.
@@ -100,7 +102,7 @@ This is a substantial piece of work, but feasible. Its size has not been estimat
 
 A smaller step, useful by itself: Lean code that checks mechanically that the definitions of an
 extension of $\mathbf M$ are well-formed. It takes the results about $\mathbf M$ as given, in
-particular Theorem 0.20, which says that every well-formed extension has exactly one intended
+particular Theorem 0.23, which says that every well-formed extension has exactly one intended
 interpretation. It only checks that a given extension is well-formed, and computes its
 stipulations.
 
@@ -165,7 +167,7 @@ Two questions decide much of the effort of the optional part:
   Constant does for $\mathsf 0$ and $\mathsf S.$ The rendering has to follow the same rules.
 
 The checker is also the first half of the possible extension above. Once the syntax exists as
-Lean data, Lemmas 0.18 and 0.19 and Theorem 0.20 can later be proved for all well-formed
+Lean data, Lemmas 0.21 and 0.22 and Theorem 0.23 can later be proved for all well-formed
 definitions at once.
 
 ## Running the audit

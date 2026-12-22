@@ -98,9 +98,9 @@ given set $A,$ and no principle gives a set of all sets.
 
 This avoids ***Russell's paradox***. Suppose that there were a set of all sets, and that we could
 select from it the sets that are not elements of themselves. The set of these would be an element of
-itself if and only if it is not, which is a contradiction. Here, neither is possible: there is no
-set of all sets, and the conditions above cannot say of a variable $v$ that it is not an element of
-itself, because in $s \in S,$ $S$ is the name of a given set.
+itself if and only if it is not, which is a contradiction. Here, neither step can be carried out: no
+principle gives a set of all sets, and the conditions above cannot say of a variable $v$ that it is
+not an element of itself, because in $s \in S,$ $S$ is the name of a given set.
 
 ### 0.9.4 Sequences, strings, pairs and classes
 
@@ -127,8 +127,9 @@ denote (§0.2.1).
 
 ### 0.9.5 Induction and recursion on numbers
 
-**Induction on** $\mathbb N.$ If $P$ is a function from $\mathbb N$ to $\lbrace 0, 1 \rbrace$
-with $P(0) = 1,$ and $P(k + 1) = 1$ whenever $P(k) = 1,$ then $P(k) = 1$ for every $k.$
+**Lemma 0.19 (induction on numbers).** If $P$ is a function from $\mathbb N$ to
+$\lbrace 0, 1 \rbrace$ with $P(0) = 1,$ and $P(k + 1) = 1$ whenever $P(k) = 1,$ then $P(k) = 1$ for
+every $k.$
 
 *Proof.*
 
@@ -146,8 +147,8 @@ with $P(0) = 1,$ and $P(k + 1) = 1$ whenever $P(k) = 1,$ then $P(k) = 1$ for eve
   $\mathit{succ}$ as $R,$ these two functions are the same. So each $k$ is $G(k),$ which is an
   element of $A.$ That is, $P(k) = 1.$ ∎
 
-**Recursion with the number of the step.** Let $X$ be a set, $E$ an element of $X,$ and $H$ a
-function from $\mathbb N \times X$ to $X.$ Then there is exactly one function $F$ from
+**Lemma 0.20 (recursion with the number of the step).** Let $X$ be a set, $E$ an element of $X,$ and
+$H$ a function from $\mathbb N \times X$ to $X.$ Then there is exactly one function $F$ from
 $\mathbb N$ to $X$ such that $F(0)$ is $E,$ and $F(k + 1)$ is $H(k, F(k))$ for every $k.$
 
 *Proof.*
@@ -161,7 +162,7 @@ $\mathbb N$ to $X$ such that $F(0)$ is $E,$ and $F(k + 1)$ is $H(k, F(k))$ for e
   - By function comprehension, there is a function from $\mathbb N$ to $\mathbb N$ that takes each
     $k$ to the first entry of $G(k).$ It has the value 0 for 0, and the value $j + 1$ for $k + 1$
     whenever its value for $k$ is $j.$ By the uniqueness in recursion on $\mathbb N,$ as in the
-    proof of induction, it takes each $k$ to itself. By function comprehension, there is also a
+    proof of Lemma 0.19, it takes each $k$ to itself. By function comprehension, there is also a
     function $F$ from $\mathbb N$ to $X$ that takes each $k$ to the second entry of $G(k).$ So
     $G(k) = (k, F(k))$ for every $k.$
   - Then $F(0)$ is $E,$ and $G(k + 1)$ is $(k + 1, H(k, F(k))).$ So $F(k + 1)$ is $H(k, F(k)).$
@@ -216,9 +217,6 @@ The ***value of a term*** $t$ under $\rho$ is a string, written $\mathrm{val}(t,
 | $c$ | what $c$ denotes |
 | $f(t_1, \dots, t_k)$ | the function that $f$ denotes, applied to $\mathrm{val}(t_1, \rho), \dots, \mathrm{val}(t_k, \rho)$ |
 
-A term without variables is called ***closed***. Its value does not depend on $\rho.$ For
-example, $\epsilon\ \epsilon$ and $\epsilon$ are different closed terms with the same value.
-
 ### 0.10.3 The truth of formulas
 
 The table defines when a formula is ***true*** under $\rho$:
@@ -262,7 +260,7 @@ and not only the one before:
   functions that give a string to each pair of a term and an assignment, and let $F(k)$ be the
   element of $X$ that gives every term of length at most $k$ its value, and every longer term the
   value $\epsilon.$ Then $F(k + 1)$ is obtained from $k$ and $F(k),$ so this is recursion with the
-  number of the step (§0.9.5).
+  number of the step (Lemma 0.20).
 
 **The sets of terms and formulas.** The set $X$ needs a set of all assignments and a set of all
 terms. The assignments are the functions from the set of variables to the set of strings (principle
@@ -277,7 +275,7 @@ these conditions out.
 **Other recursions.** The other definitions by recursion are obtained in the same way. For the truth
 of formulas, $k$ is the number of logical marks, and $F(k)$ is a function to $\lbrace 0, 1 \rbrace$:
 it gives 1 to a formula with at most $k$ logical marks and an assignment under which it is true, and
-0 to all other pairs of a formula and an assignment. In the proof of Theorem 0.20, $k$ is the length
+0 to all other pairs of a formula and an assignment. In the proof of Theorem 0.23, $k$ is the length
 of a string. There, $F(k)$ says which strings of length at most $k$ belong to the classes that are
 being defined, or which values the functions that are being defined have for last arguments of
 length at most $k.$
@@ -293,15 +291,15 @@ steps:
   these are is left open. We suppose that they have been chosen.
 - The class marks and function marks added by definitions denote the classes and functions for which
   all defining stipulations are true. There is exactly one such class for each of these class marks,
-  and exactly one such function for each of these function marks (Theorem 0.20).
+  and exactly one such function for each of these function marks (Theorem 0.23).
 
-For example, $\mathsf N$ denotes the class of the strings in which any number of symbols
-$\mathsf S,$ possibly none, is followed by the symbol $\mathsf 0.$ The function that $+$ denotes
-takes the strings that represent $k$ and $l$ (§0.5.1) to the string that represents $k + l.$ If one
-of its arguments does not belong to the class, its value is $\epsilon.$
+For example, $\mathsf N$ denotes the class of the strings that consist of $k$ symbols $\mathsf S$
+and then the symbol $\mathsf 0,$ for some number $k.$ The function that $+$ denotes takes the
+strings that represent $k$ and $l$ (§0.5.1) to the string that represents $k + l.$ If one of its
+arguments does not belong to the class, its value is $\epsilon.$
 
 If $T$ is $\mathbf M$ or an extension of $\mathbf M,$ then every theorem of $T$ is true in the
-intended interpretation of $T$ (Lemma 0.19).
+intended interpretation of $T$ (Lemma 0.22).
 
 The interpretation explains why we choose the axioms that we do, but it is not part of
 $\mathbf M$ or of its extensions: a proof (§0.3) uses only axioms, defining stipulations and rules.
@@ -316,7 +314,7 @@ statement in this section speaks of the axioms, the defining stipulations or the
 of every instance of their schemas (§0.6.2). The proofs are written with the schematic letters, and
 so they check an arbitrary instance.
 
-**Lemma 0.18 (substitution).** Let an interpretation be given. Let $\rho$ be an assignment, $t$ a
+**Lemma 0.21 (substitution).** Let an interpretation be given. Let $\rho$ be an assignment, $t$ a
 term, and $\rho'$ the assignment $\rho[a/x],$ where $a$ is $\mathrm{val}(t, \rho).$ Then:
 
 1. $\mathrm{val}(s[t/x], \rho)$ is $\mathrm{val}(s, \rho').$
@@ -326,27 +324,27 @@ term, and $\rho'$ the assignment $\rho[a/x],$ where $a$ is $\mathrm{val}(t, \rho
 to their free variables. This is clear from the tables in §0.10.2 and §0.10.3.
 
 Part 1 is clear from the table for terms. Part 2 is proved by induction on the number of logical
-marks in $\varphi.$ If $\varphi$ is $s \equiv t'$ or $P(s),$ it follows from part 1. If $\varphi$
-is $\sharp,$ then so is $\varphi[t/x],$ and $\sharp$ is never true. If $\varphi$ is formed by
-$\curlywedge,$ $\curlyvee$ or $\Rightarrow,$ it follows from the induction hypothesis for the
-parts. If $x$ is not free in $\varphi,$ then $\varphi[t/x]$ is $\varphi,$ and $\rho'$
-differs from $\rho$ only for $x.$ There remains the case that $\varphi$ is $\bigwedge y\ \psi,$
-where $x$ is free in $\psi.$ For $\bigvee,$ replace "every" by "some".
+marks in $\varphi.$ If $\varphi$ is $s \equiv t'$ or $P(s),$ it follows from part 1. If $\varphi$ is
+$\sharp,$ then so is $\varphi[t/x],$ and $\sharp$ is never true. If $\varphi$ is formed by
+$\curlywedge,$ $\curlyvee$ or $\Rightarrow,$ it follows from the induction hypothesis for the parts.
+If $x$ is not free in $\varphi,$ then $\varphi[t/x]$ is $\varphi,$ and $\rho'$ differs from $\rho$
+only for $x.$ There remains the case that $\varphi$ is $\bigwedge y\ \psi$ and $x$ is free in
+$\varphi.$ Then $y$ is not $x,$ and $x$ is free in $\psi.$ For $\bigvee,$ replace "every" by "some".
 
 - $y$ is not free in $t.$ Then $\bigwedge y\ \psi[t/x]$ is true under $\rho$ if and only if, for
   every string $b,$ $\psi[t/x]$ is true under $\rho[b/y].$ The value of $t$ under $\rho[b/y]$ is
   still $a,$ and $\rho[b/y][a/x]$ is $\rho'[b/y].$ So, by the induction hypothesis, this means that
   $\psi$ is true under $\rho'[b/y]$ for every $b.$
-- $y$ is free in $t.$ Then $\varphi[t/x]$ is $\bigwedge z\ \psi[z/y][t/x],$ where $z$
-  occurs neither in $\psi$ nor in $t.$ So $z$ is not $x,$ because $x$ occurs in $\psi.$ The formula
-  $\varphi[t/x]$ is true under $\rho$ if and only if, for every string
-  $b,$ $\psi[z/y][t/x]$ is true under $\rho[b/z].$ The value of $t$ under $\rho[b/z]$ is still $a.$
-  By the induction hypothesis for $\psi[z/y],$ which has as many logical marks as $\psi,$ this means
-  that $\psi[z/y]$ is true under $\rho[b/z][a/x].$ The value of $z$ under this assignment is $b.$ By
-  the induction hypothesis for $\psi,$ it means that $\psi$ is true under $\rho[b/z][a/x][b/y].$
-  Since $z$ does not occur in $\psi,$ it means that $\psi$ is true under $\rho'[b/y].$ ∎
+- $y$ is free in $t.$ Then $\varphi[t/x]$ is $\bigwedge z\ \psi[z/y][t/x],$ where $z$ occurs neither
+  in $\psi$ nor in $t.$ So $z$ is not $x,$ because $x$ occurs in $\psi.$ The formula $\varphi[t/x]$
+  is true under $\rho$ if and only if, for every string $b,$ $\psi[z/y][t/x]$ is true under
+  $\rho[b/z].$ The value of $t$ under $\rho[b/z]$ is still $a.$ By the induction hypothesis for
+  $\psi[z/y],$ which has as many logical marks as $\psi,$ this means that $\psi[z/y]$ is true under
+  $\rho[b/z][a/x].$ The value of $z$ under this assignment is $b.$ By the induction hypothesis for
+  $\psi,$ it means that $\psi$ is true under $\rho[b/z][a/x][b/y].$ Since $z$ does not occur in
+  $\psi,$ it means that $\psi$ is true under $\rho'[b/y].$ ∎
 
-**Lemma 0.19 (soundness).** Let an interpretation of an extension of $\mathbf M$ be given in which
+**Lemma 0.22 (soundness).** Let an interpretation of an extension of $\mathbf M$ be given in which
 all axioms and all defining stipulations are true. If $\Gamma \vdash \varphi,$ then $\varphi$ is
 true under every assignment under which all formulas of $\Gamma$ are true. In particular, all
 theorems are true.
@@ -360,17 +358,17 @@ formulas of $\Gamma$ are true.
 - $\bigwedge$ introduction. Let $a$ be any string. Since $x$ is not free in $\Gamma,$ all formulas
   of $\Gamma$ are true under $\rho[a/x].$ So $\varphi$ is true under $\rho[a/x].$
 - $\bigwedge$ elimination. $\varphi$ is true under $\rho[a/x]$ for every string $a,$ in particular
-  for $\mathrm{val}(t, \rho).$ By Lemma 0.18, $\varphi[t/x]$ is true under $\rho.$
-- $\bigvee$ introduction. By Lemma 0.18, $\varphi$ is true under $\rho[a/x],$ where $a$ is
+  for $\mathrm{val}(t, \rho).$ By Lemma 0.21, $\varphi[t/x]$ is true under $\rho.$
+- $\bigvee$ introduction. By Lemma 0.21, $\varphi$ is true under $\rho[a/x],$ where $a$ is
   $\mathrm{val}(t, \rho).$
 - $\bigvee$ elimination. There is a string $a$ such that $\varphi$ is true under $\rho[a/x].$ Since
   $x$ is not free in $\Gamma,$ all formulas of $\Gamma, \varphi$ are true under $\rho[a/x].$ So
   $\chi$ is true under $\rho[a/x],$ and, since $x$ is not free in $\chi,$ also under $\rho.$
-- Substitutivity. $s$ and $t$ have the same value $a$ under $\rho.$ By Lemma 0.18, both
+- Substitutivity. $s$ and $t$ have the same value $a$ under $\rho.$ By Lemma 0.21, both
   $\varphi[s/x]$ and $\varphi[t/x]$ are true under $\rho$ if and only if $\varphi$ is true under
   $\rho[a/x].$ ∎
 
-**Theorem 0.20 (interpretation).** Let an extension of $\mathbf M$ be given. Let a symbol be given
+**Theorem 0.23 (interpretation).** Let an extension of $\mathbf M$ be given. Let a symbol be given
 for each of its constants other than $\epsilon,$ and let different constants have different
 symbols. Then there is exactly one interpretation such that
 
@@ -389,11 +387,11 @@ SI, let $\rho$ be an assignment under which the two premises are true. We show, 
 the length of $a,$ that $\varphi$ is true under $\rho[a/x]$ for every string $a.$ So
 $\bigwedge x\ \varphi$ is true under $\rho.$
 
-- If $a$ is empty, this is the first premise, by Lemma 0.18.
+- If $a$ is empty, this is the first premise, by Lemma 0.21.
 - Otherwise, $a$ is $b\ a',$ where $b$ is a symbol. By the induction hypothesis, $\varphi$ is true
   under $\rho[a'/x].$ Since $z$ is not free in $\varphi,$ it is also true under $\rho[b/z][a'/x].$
   So by the second premise, $\varphi[z\ x/x]$ is true under $\rho[b/z][a'/x].$ The value of
-  $z\ x$ under this assignment is $a.$ By Lemma 0.18, $\varphi$ is true under $\rho[b/z][a/x],$ and
+  $z\ x$ under this assignment is $a.$ By Lemma 0.21, $\varphi$ is true under $\rho[b/z][a/x],$ and
   so under $\rho[a/x].$
 
 *The axioms for* $\mathsf{cond}.$ Any two strings are the same or not. So Ca and Cb say exactly
@@ -414,8 +412,8 @@ following condition, for each $i$ and each string $a$:
 Formation is the part from right to left, and Exhaustion the part from left to right. Each $a_j$ is
 shorter than $a,$ because $c$ is a symbol. So the condition says whether $a$ belongs to the class of
 $P_i$ as soon as this is settled for all shorter strings and all of $P_1, \dots, P_r.$ Hence there
-are classes that satisfy the condition, by recursion on the length of $a$ (§0.9.5), and only one for
-each $P_i,$ by induction on the length of $a.$
+are classes that satisfy the condition, by recursion on the length of $a$ (§0.10.4), and only one
+for each $P_i,$ by induction on the length of $a.$
 
 These classes consist of the strings that can be built by finitely many applications of Formation:
 
@@ -463,7 +461,7 @@ $P_i$ or it does not.
   $a_1, \dots, a_k$ are determined by $a,$ as Theorems 0.11 and 0.13 say. These are theorems of the
   extension by the definitions before this one. So are the premises $U_Q$ that Theorem 0.13 needs, as
   explained after that theorem. All axioms and defining stipulations of this extension are true. So
-  Lemma 0.19 applies to it, and these theorems are true. Hence Constructor applies in exactly one
+  Lemma 0.22 applies to it, and these theorems are true. Hence Constructor applies in exactly one
   way. It says that the value is that of $e_c$ when $x_1, \dots, x_k$ are given $a_1, \dots, a_k.$
   Every recursive call in $e_c$ has some $x_j$ as its last argument, and $a_j$ is shorter than $a.$
   So its value is known by the induction hypothesis, and the value of $e_c$ is determined as before.
@@ -475,20 +473,20 @@ and only if the value for each choice of arguments is the one that we have just 
   exactly one function with these values, by function comprehension (§0.9.3).
 - In the two forms of recursion, the value for a last argument $a$ is described from values for last
   arguments that are shorter than $a.$ So there are functions with these values, by recursion on the
-  length of the last argument (§0.9.5). There is only one for each new function mark, by the
+  length of the last argument (§0.10.4). There is only one for each new function mark, by the
   induction above. ∎
 
-**Corollary 0.21 (consistency).** $\sharp$ is not a theorem of $\mathbf M,$ nor of any extension of
+**Corollary 0.24 (consistency).** $\sharp$ is not a theorem of $\mathbf M,$ nor of any extension of
 $\mathbf M.$
 
 *Proof.* Let an extension of $\mathbf M$ be given, possibly $\mathbf M$ itself. Choose a different
-symbol for each of its constants other than $\epsilon.$ By Theorem 0.20, the extension has an
-interpretation in which all its axioms and defining stipulations are true. By Lemma 0.19, all its
+symbol for each of its constants other than $\epsilon.$ By Theorem 0.23, the extension has an
+interpretation in which all its axioms and defining stipulations are true. By Lemma 0.22, all its
 theorems are true in this interpretation. But $\sharp$ is never true. ∎
 
 **Remarks.**
 
-- Theorem 0.20 justifies the definitions of §0.5. The defining stipulations of an extension can all
+- Theorem 0.23 justifies the definitions of §0.5. The defining stipulations of an extension can all
   be true together. Once the symbols for the constants are chosen, there is exactly one class for
   each new class mark, and exactly one function for each new function mark, for which they are true.
 - It does not depend on the choice of the symbols which formulas are true, as long as different
@@ -497,7 +495,7 @@ theorems are true in this interpretation. But $\sharp$ is never true. ∎
 - By definition, the variables range over all strings, and over nothing else. The axioms cannot
   enforce this. If variables may range over other objects than strings, there are further
   interpretations in which all axioms and defining stipulations are true.
-- Corollary 0.21 is a statement about provability. By coding formulas and proofs as strings
+- Corollary 0.24 is a statement about provability. By coding formulas and proofs as strings
   (§0.6.2.5), it can also be stated in an extension of $\mathbf M.$ But by Gödel's second
   incompleteness theorem, an extension in which $+$ and $\cdot$ are defined (§0.8) cannot prove its
   own consistency.

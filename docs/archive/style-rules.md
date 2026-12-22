@@ -136,7 +136,7 @@ of its introduction, so terms that are defined in the parts are in italics there
 
 - In Part I, a claim about what a mark denotes is justified by its stipulations, not by the intended
   interpretation. Where the meaning is mentioned, say that the stipulations leave only one possible
-  meaning, and cite Theorem 0.20.
+  meaning, and cite Theorem 0.23.
 - A fact that can be proved inside a meta-level theory is stated as provable, with the axioms or
   stipulations it uses, not as a fact about meaning. (Example: $\sim\negthinspace P(\epsilon)$ for
   the class marks of inductive definitions.)
@@ -262,10 +262,10 @@ that of Lemma 0.1, may be arranged by the forms of formulas instead. *(Exception
 
 ## 6. Schemas
 
-- **Trivial schemas are single theorems.** In a theorem, letters for variables stand for fixed
-  variables. A theorem whose only letters range over variables, such as $x\ \epsilon \equiv x,$ is a
-  single theorem. Its other instances follow by $\bigwedge$ elimination, with the new variables, and
-  $\bigwedge$ introduction.
+- **Trivial schemas are single theorems.** In a theorem whose only letters range over variables,
+  such as $x\ \epsilon \equiv x,$ the letters stand for fixed variables. So it is a single theorem.
+  Its other instances follow by $\bigwedge$ elimination, with the new variables, and $\bigwedge$
+  introduction.
 - **Genuine schemas** (with letters for numbers, terms, formulas, constants or definitions) are
   presented in this order:
   1. a line *Letters:* that lists the letters and what they range over;

@@ -8,13 +8,13 @@ induction used is the axiom SI, except for Lean's induction on the number of arg
 constructor. SI is assumed for every Lean predicate. That the predicates used are given by
 formulas of M is not checked.
 
-Part 2 checks the steps of the proof of Theorem 0.20 for strings as lists of symbols: the
+Part 2 checks the steps of the proof of Theorem 0.23 for strings as lists of symbols: the
 fundamental axioms, `cond`, inductive definitions, and the three forms of function
 definition. It assumes of the earlier classes that membership can be decided and that they
 split uniquely, and proves the same for the new classes. So the steps can be applied one
 after another.
 
-Not covered: the formulas and proofs of M themselves (Lemmas 0.18 and 0.19), and the sequence
+Not covered: the formulas and proofs of M themselves (Lemmas 0.21 and 0.22), and the sequence
 of definitions as a whole.
 -/
 
@@ -403,7 +403,7 @@ theorem tr_imp_true : A.tr (M.app A.S A.Z)
   rw [A.trImp _ _ _ h1 (A.formP _ A.formZ), A.cb _ _ _ _ (by rw [A.tr_p1]; exact A.new)]
 end Truth
 
-/-! ## Part 2. The steps of the proof of Theorem 0.20 -/
+/-! ## Part 2. The steps of the proof of Theorem 0.23 -/
 
 namespace Model
 variable {C : Type}  -- symbols

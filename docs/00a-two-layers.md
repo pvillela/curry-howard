@@ -73,7 +73,7 @@ The second layer has two purposes:
   totalities: the set of all strings, over which the variables range, its subsets, which the class
   marks denote (§0.2.1), and assignments of strings to all variables (§0.10.1). The first layer has
   no such totalities.
-- *Proving consistency.* Corollary 0.21 says that $\mathbf M$ and all its extensions are consistent.
+- *Proving consistency.* Corollary 0.24 says that $\mathbf M$ and all its extensions are consistent.
   There is a strong reason to think that the first layer is not enough to prove this:
   1. By Gödel's second incompleteness theorem, an extension in which $+$ and $\cdot$ are defined
      does not prove its own consistency (§0.11).
@@ -158,7 +158,7 @@ circular.
 ## 0.A.7 Why recursion is a principle
 
 As in Leinster's account of ETCS (see §0.9.6), the natural numbers are given with
-recursion, and induction is derived (§0.9.5). This is shorter than taking induction as given and
+recursion, and induction is derived (Lemma 0.19). This is shorter than taking induction as given and
 proving recursion, and recursion is what definitions use.
 
 ## 0.A.8 Why the second layer is classical

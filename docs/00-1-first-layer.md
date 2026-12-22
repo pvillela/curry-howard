@@ -158,8 +158,8 @@ not itself a formula of $\mathbf M$ or of one of its extensions, because the let
 For example, $(\varphi \Rightarrow \psi)$ is a schema, with one instance for each choice of two
 formulas $\varphi$ and $\psi.$ Likewise, $x \equiv y$ is a schema, and
 $\mathsf v_0 \equiv \mathsf v_1$ is one of its instances. Here $x$ and $y$ are different variables,
-as just said. There is one exception: in a theorem, letters for variables stand for fixed variables.
-So a theorem whose only letters range over variables is not called a schema (§0.6.2.1).
+as just said. There is one exception: a theorem whose only letters range over variables. There, the
+letters stand for fixed variables, and the theorem is not called a schema (§0.6.2.1).
 
 **Telling letters from marks.** Marks are printed in sans-serif type, such as $\mathsf{Sym},$
 $\mathsf{cond}$ and $\mathsf v_0,$ or are special signs, such as $\ast,$ $\equiv$ and $\curlywedge.$
@@ -316,7 +316,7 @@ equation in $\sim\negthinspace(s \equiv t).$ They do not belong to the formula.
 ### 0.2.5 Notations with dots
 
 The letters that range over numbers give the lengths of lists (§0.2.2), and positions in them. A
-notation with dots stands for one string of marks once these numbers are chosen. It is defined by
+notation with dots stands for one string of signs once these numbers are chosen. It is defined by
 recursion on $k$ (§0.1). The last column writes every parenthesis, without the conventions of
 §0.2.4:
 
@@ -334,14 +334,15 @@ $\varphi_1 \curlywedge \varphi_2$ and $\varphi_1 \curlyvee \varphi_2.$ The same 
 with other letters, and for lists that begin at another position, such as $x_j \cdots x_k.$
 
 **No letters in formulas.** A formula of a meta-level theory never contains a letter such as $k.$
-Once the numbers are chosen, a notation with dots stands for the string of marks that its recursive
-definition produces.
+Once the numbers are chosen, a notation with dots stands for the string of signs that its recursive
+definition produces, such as $x_1\ x_2.$ It is a string of marks once the other letters are chosen
+too.
 
 **Lists made of parts.** A list may be written as several parts in a row, such as
 $c, x_1, \dots, x_k$ or $\varphi_1, \dots, \varphi_k, \psi.$ It is then the list of the members of
 the parts, in that order, numbered again from 1. A notation with dots for such a list means that
-notation for the renumbered list. For example, $c\ x_1 \cdots x_k$ is $u_1 \cdots u_{k+1},$ where
-$u_1$ is $c$ and $u_{j+1}$ is $x_j.$ So it is $c$ if $k$ is 0, and $(c\ x_1)\ x_2$ if $k$ is 2.
+notation for the renumbered list. For example, $c\ x_1 \cdots x_k$ is $t_1 \cdots t_{k+1},$ where
+$t_1$ is $c$ and $t_{j+1}$ is $x_j.$ So it is $c$ if $k$ is 0, and $(c\ x_1)\ x_2$ if $k$ is 2.
 Likewise, $\varphi_1 \curlywedge \dots \curlywedge \varphi_k \curlywedge \psi$ is $\psi$ if $k$ is
 0, and $(\varphi_1 \curlywedge \varphi_2) \curlywedge \psi$ if $k$ is 2.
 
@@ -533,8 +534,8 @@ The word "proof" can refer to three things, which must be kept apart:
   proofs are written in English (§0.6).
 - **Proofs that belong to the description.** They show something about the meta-level theories
   themselves, or about the notions with which we describe them. Some need only the first layer, such
-  as the proofs of Lemmas 0.1 to 0.5 and of Lemma 0.16. The proofs in §0.9 and §0.11 use the second
-  layer, for example to show that $\sharp$ is not a theorem of any meta-level theory.
+  as the proofs of Lemmas 0.1 to 0.5, Lemma 0.16 and Theorem 0.18. The proofs in §0.9 and §0.11 use
+  the second layer, for example to show that $\sharp$ is not a theorem of any meta-level theory.
 
 ## 0.4 The axioms
 
@@ -683,11 +684,11 @@ used in the same way. But they are different in kind:
   give the new marks a meaning for which the stipulations are true. Not every formula can be made
   true in this way. For example, no meaning of a class mark $P$ makes
   $P(\epsilon) \curlywedge \sim\negthinspace P(\epsilon)$ true. But for definitions of the forms in
-  §0.5.1 and §0.5.2, there is always such a meaning. This is part of Theorem 0.20.
+  §0.5.1 and §0.5.2, there is always such a meaning. This is part of Theorem 0.23.
 
 **Only one possible meaning.** The stipulations of a definition also leave only one possible meaning
 for its class marks and function marks: there is exactly one class for each class mark, and exactly
-one function for each function mark, for which all the stipulations are true (Theorem 0.20). We say
+one function for each function mark, for which all the stipulations are true (Theorem 0.23). We say
 this under three conditions:
 
 - the marks $\epsilon,$ $\ast$ and $\mathsf{Sym}$ have the meaning stated in §0.2.1;
@@ -768,7 +769,7 @@ nothing to the right of $\Rightarrow.$ A class can still be empty: for example, 
 constructor for $P$ is $c : P \to P.$
 
 The stipulations leave only one possible meaning for $P_1, \dots, P_r$ (§0.5): the classes of the
-strings that can be built by finitely many applications of Formation. The proof of Theorem 0.20
+strings that can be built by finitely many applications of Formation. The proof of Theorem 0.23
 shows this.
 
 #### 0.5.1.3 The natural numbers
@@ -796,8 +797,8 @@ $\mathsf S\ \mathsf 0$ and $\mathsf S\ (\mathsf S\ \mathsf 0)$ are natural numbe
 
 By §0.2.4, $\mathsf S\ \mathsf S\ \mathsf 0$ stands for $(\mathsf S\ \mathsf S)\ \mathsf 0,$ which
 is a different term from $\mathsf S\ (\mathsf S\ \mathsf 0).$ By S1a, the two terms are equal. So
-$\mathsf S\ \mathsf S\ \mathsf 0$ is a natural number too, and we usually write it without the inner
-parentheses.
+$\mathsf S\ \mathsf S\ \mathsf 0$ is a natural number too. From now on, we usually write
+$\mathsf S\ \mathsf S\ \mathsf 0$ instead of $\mathsf S\ (\mathsf S\ \mathsf 0).$
 
 **Which string represents which number.** The strings $\mathsf 0,$ $\mathsf S\ \mathsf 0$ and
 $\mathsf S\ \mathsf S\ \mathsf 0$ ***represent*** the numbers 0, 1 and 2 of §0.1. In general, the
@@ -807,7 +808,7 @@ $\mathsf 0.$ Putting one more $\mathsf S$ in front leads from $k$ to $k + 1.$
 **Only these strings.** The stipulations leave only one possible meaning for $\mathsf N$ (§0.5): the
 class of these strings. Formation puts each of them into the class. Exhaustion keeps every other
 string out, because a member is $\mathsf 0,$ or $\mathsf S\ x_1$ for a shorter member $x_1,$ and
-strings are finite. The proof of Theorem 0.20 shows this for every inductive definition. So each
+strings are finite. The proof of Theorem 0.23 shows this for every inductive definition. So each
 number of §0.1 is represented by exactly one string of the class.
 
 **Induction on natural numbers.** It is not among the stipulations. It does not have to be assumed,
@@ -1015,7 +1016,7 @@ numbers, so its definition comes later in the list than $D_{\mathsf N}.$
   | $\equiv \mathsf S\ \mathsf S\ \mathsf{len}(\epsilon)$ | Symbol, with $\mathsf 0$ for $z$ and $\epsilon$ for $x,$ since $\mathsf 0 \equiv \mathsf 0\ \epsilon$ (Theorem 0.6); then S1a, since this gives $\mathsf S\ (\mathsf S\ \mathsf{len}(\epsilon))$ |
   | $\equiv \mathsf S\ \mathsf S\ \mathsf 0$ | Empty |
 
-The stipulations leave only one possible meaning for $+$ and for $\mathsf{len}$ (Theorem 0.20). The
+The stipulations leave only one possible meaning for $+$ and for $\mathsf{len}$ (Theorem 0.23). The
 value of $\mathsf{len}(x)$ is the string that represents the length of $x.$
 
 #### 0.5.2.7 The arithmetical extension
@@ -1048,12 +1049,14 @@ $\mathsf 0 + \epsilon \equiv \epsilon,$ and then $\epsilon + \mathsf S\ \mathsf 
 
 **The value** $\epsilon$ **does not show membership.**
 
-- A value other than $\epsilon$ can lie outside the intended class. $\ast$ and $\mathsf{cond}$ are
-  meant for all strings, and do not pass $\epsilon$ on. For example, $\mathsf S\ \epsilon,$ short
-  for $\ast(\mathsf S, \epsilon),$ is $\mathsf S$ (Theorem 0.6), which is not $\epsilon.$ It is not
-  a natural number either: by Exhaustion, it would be $\mathsf 0,$ which Difference excludes, or
-  $\mathsf S\ x_1$ for a natural number $x_1.$ Since $\mathsf S \equiv \mathsf S\ \epsilon,$ S2
-  would then give $x_1 \equiv \epsilon,$ but $\epsilon$ is not a natural number, as shown above.
+- A value other than $\epsilon$ need not belong to the class that one expects. For example, one
+  could expect that $\mathsf S\ t$ is a natural number whenever it is not $\epsilon.$ But $\ast$ is
+  meant for all strings, and does not pass $\epsilon$ on, and the same is true of $\mathsf{cond}.$
+  So $\mathsf S\ \epsilon,$ short for $\ast(\mathsf S, \epsilon),$ is $\mathsf S$ (Theorem 0.6),
+  which is not $\epsilon.$ It is not a natural number either: by Exhaustion, it would be
+  $\mathsf 0,$ which Difference excludes, or $\mathsf S\ x_1$ for a natural number $x_1.$ Since
+  $\mathsf S \equiv \mathsf S\ \epsilon,$ S2 would then give $x_1 \equiv \epsilon,$ but $\epsilon$
+  is not a natural number, as shown above.
 - The value $\epsilon$ can occur for arguments inside the class. Nothing prevents a function from
   having the value $\epsilon$ for some of them.
 - So to say that a string is in a class, or outside it, we write $P(t)$ or
@@ -1289,8 +1292,9 @@ free $x$ of $\varphi$ has been replaced by $z.$
    2. $\bigvee x\ \varphi$ [by $\bigvee$ introduction, with $z$ for $x,$ from $\varphi[z/x]$ in 4.1].
    3. $\bigvee x\ \varphi$ [by $\bigvee$ elimination, from 4.2. The variable $z$ is free neither in this formula nor in the supposition 4.1]. ∎
 
-So in a proof, $\bigwedge x\ \varphi$ may be replaced by $\bigwedge z\ \varphi[z/x],$ and
-$\bigvee x\ \varphi$ by $\bigvee z\ \varphi[z/x],$ if $z$ does not occur in $\varphi.$
+So if $\bigwedge x\ \varphi$ has been proved or is in force at some point of a proof, the proof may
+go on with $\bigwedge z\ \varphi[z/x]$ instead, for any $z$ that does not occur in $\varphi.$ The
+same holds for $\bigvee x\ \varphi$ and $\bigvee z\ \varphi[z/x].$
 
 #### 0.6.1.5 Example: no natural number is empty
 
@@ -1371,8 +1375,8 @@ The axioms (§0.4), and the defining stipulations that contain schematic letters
 schemas. A stipulation without such letters, such as $\mathsf N(\mathsf 0),$ is a single formula.
 For theorems that are written with schematic letters, there are two cases:
 
-- *Letters for variables only.* In a theorem, letters for variables stand for fixed variables. So a
-  theorem whose only letters range over variables is a single theorem, and not a schema.
+- *Letters for variables only.* In a theorem whose only letters range over variables, the letters
+  stand for fixed variables. So it is a single theorem, and not a schema.
   - An example is the theorem of §0.6.1.5: it is
     $\bigwedge \mathsf v_0\ (\mathsf N(\mathsf v_0) \Rightarrow \mathsf v_0 \not\equiv \epsilon).$
   - With other variables, it follows by $\bigwedge$ elimination, with the new variables for the old
@@ -1667,22 +1671,23 @@ $\varphi_i.$
 
 *Preparation.* Both parts of the induction on $w,$ for $\epsilon$ and for $z\ w,$ use the following.
 Suppose $P_i(x'').$ By Exhaustion, there are a constructor $c : Q_1 \times \dots \times Q_k \to P_i$
-and $x_1, \dots, x_k$ such that $x'' \equiv c\ x_1 \cdots x_k$ and $Q_1(x_1), \dots, Q_k(x_k).$ By the
-Constant stipulation, $c$ is a symbol. So $x'' \equiv c\ s,$ where $s$ is the term $x_1 \cdots x_k,$ and
-$\epsilon$ if $k$ is 0 (by Theorem 0.6, $c \equiv c\ \epsilon$).
+and $x_1, \dots, x_k$ such that $x'' \equiv c\ x_1 \cdots x_k$ and $Q_1(x_1), \dots, Q_k(x_k).$ By
+the Constant stipulation, $c$ is a symbol. So $x'' \equiv c\ s,$ where $s$ is the term
+$x_1 \cdots x_k,$ by regrouping (Lemma 0.4). If $k$ is 0, $s$ is $\epsilon,$ and
+$c \equiv c\ \epsilon$ by Theorem 0.6.
 
 *For* $\epsilon.$ Suppose $\epsilon \equiv u\ x''\ v$ and $P_i(x'').$ By Theorem 0.7,
-$u \equiv \epsilon,$ or $u \equiv y\ u'$ where $y$ is a symbol. Then $u\ x''\ v \equiv c\ (s\ v),$
-or $u\ x''\ v \equiv y\ (u'\ x''\ v).$ By S3, neither is $\epsilon.$ This contradicts
-$\epsilon \equiv u\ x''\ v.$ So $\varphi_i$ is true for $x''$ by $\sharp$ elimination, and
-$\theta_i$ is true for $\epsilon.$
+$u \equiv \epsilon,$ or $u \equiv y\ u'$ where $y$ is a symbol. Then, by S1b and regrouping,
+$u\ x''\ v \equiv c\ (s\ v),$ or $u\ x''\ v \equiv y\ (u'\ x''\ v).$ By S3, neither is $\epsilon.$
+This contradicts $\epsilon \equiv u\ x''\ v.$ So $\varphi_i$ is true for $x''$ by $\sharp$
+elimination, and $\theta_i$ is true for $\epsilon.$
 
 *For* $z\ w,$ where $z$ is a symbol. Suppose $z\ w \equiv u\ x''\ v$ and $P_i(x'').$ By Theorem
 0.7, there are two cases.
 
-- $u \equiv y\ u',$ where $y$ is a symbol. By S2, $w \equiv u'\ x''\ v.$ By the induction
-  hypothesis $\theta_i,$ $\varphi_i$ is true for $x''.$
-- $u \equiv \epsilon.$ Then $z\ w \equiv c\ x_1 \cdots x_k\ v,$ and by S2,
+- $u \equiv y\ u',$ where $y$ is a symbol. By regrouping and S2, $w \equiv u'\ x''\ v.$ By the
+  induction hypothesis $\theta_i,$ $\varphi_i$ is true for $x''.$
+- $u \equiv \epsilon.$ Then $z\ w \equiv c\ x_1 \cdots x_k\ v,$ and by regrouping and S2,
   $w \equiv x_1 \cdots x_k\ v.$ Hence each $x_j$ is a part of $w.$ If $Q_j$ is a class mark $P_l$
   for which $\varphi_l$ is given, then $\varphi_l$ is true for $x_j$ by the induction hypothesis
   $\theta_l,$ and this is $\psi_j.$ So all the formulas to the left of $\Rightarrow$ in $\chi_c$
@@ -1707,10 +1712,9 @@ Difference stipulations for that constant give $c \not\equiv d$ or $d \not\equiv
 $c \not\equiv d,$ by Lemma 0.2, part 3.
 
 Suppose $c\ x_1 \cdots x_k \equiv d\ y_1 \cdots y_l.$ Let $s$ be the term $x_1 \cdots x_k,$ and
-$\epsilon$ if $k$ is 0, and likewise $t$ for $y_1 \cdots y_l.$ By Theorem 0.6, $c\ s \equiv d\ t.$
-By S2,
-$c \equiv d.$ This contradicts $c \not\equiv d.$ So
-$c\ x_1 \cdots x_k \not\equiv d\ y_1 \cdots y_l.$ ∎
+$\epsilon$ if $k$ is 0, and likewise $t$ for $y_1 \cdots y_l.$ Then $c\ s \equiv d\ t,$ by
+regrouping (Lemma 0.4), and by Theorem 0.6 where $k$ or $l$ is 0. By S2, $c \equiv d.$ This
+contradicts $c \not\equiv d.$ So $c\ x_1 \cdots x_k \not\equiv d\ y_1 \cdots y_l.$ ∎
 
 **Theorem 0.12 (unique splitting).** Let an extension of $\mathbf M$ be given. For a class mark
 $Q$ of the extension, let $U_Q$ be the formula
@@ -1755,15 +1759,17 @@ $y \equiv d\ y_1 \cdots y_h$ for a constructor $d$ of $P_i,$ where each $y_j$ be
 that the signature of $d$ requires. If $d$ is not $c,$ distinctness gives
 $c\ x_1 \cdots x_k\ u \not\equiv d\ y_1 \cdots y_h\ v.$ This contradicts
 $c\ x_1 \cdots x_k\ u \equiv y\ v,$ so this case does not occur. So $d$ is $c,$ $h$ is $k,$ and
-$Q_1(y_1), \dots, Q_k(y_k).$ By the Constant stipulation of $D,$ $c$ is a symbol, and by S2,
+$Q_1(y_1), \dots, Q_k(y_k).$ By the Constant stipulation of $D,$ $c$ is a symbol, and by regrouping
+and S2,
 
 $$x_1 \cdots x_k\ u \equiv y_1 \cdots y_k\ v$$
 
 If $k$ is 0, this is $u \equiv v.$ Otherwise, for $j = 1, \dots, k$ in turn, we derive
 $x_j \equiv y_j$ and $x_{j+1} \cdots x_k\ u \equiv y_{j+1} \cdots y_k\ v,$ which for $j = k$ is
 $u \equiv v.$ Suppose $x_j \cdots x_k\ u \equiv y_j \cdots y_k\ v.$ For $j = 1,$ this is the
-equation above, and for each later $j,$ the previous step gave it. We have $Q_j(x_j)$ and
-$Q_j(y_j).$
+equation above, and for each later $j,$ the previous step gave it. By regrouping, its left side is
+$x_j\ (x_{j+1} \cdots x_k\ u),$ and its right side $y_j\ (y_{j+1} \cdots y_k\ v).$ We have
+$Q_j(x_j)$ and $Q_j(y_j).$
 
 - If $Q_j$ is a class mark $P_l$ of $D,$ we use the induction hypothesis for $x_j,$ with $y_j$ for
   $y,$ $x_{j+1} \cdots x_k\ u$ for $u,$ and $y_{j+1} \cdots y_k\ v$ for $v.$
@@ -1785,9 +1791,10 @@ Theorem 0.12:
 
 $$U_{Q_1} \curlywedge \dots \curlywedge U_{Q_k} \curlywedge Q_1(x_1) \curlywedge \dots \curlywedge Q_k(x_k) \curlywedge Q_1(y_1) \curlywedge \dots \curlywedge Q_k(y_k) \curlywedge c\ x_1 \cdots x_k \equiv c\ y_1 \cdots y_k \Rightarrow x_1 \equiv y_1 \curlywedge \dots \curlywedge x_k \equiv y_k$$
 
-*Proof.* By the Constant stipulation of the definition and S2,
+*Proof.* By the Constant stipulation of the definition, regrouping and S2,
 $x_1 \cdots x_k \equiv y_1 \cdots y_k.$ By Theorem 0.6, we may add $\epsilon$ at the end of both
-sides. Then $U_{Q_1}, \dots, U_{Q_k}$ in turn give $x_j \equiv y_j$ for every $j.$ ∎
+sides. Then $U_{Q_1}, \dots, U_{Q_k}$ in turn, with a regrouping before each, give $x_j \equiv y_j$
+for every $j.$ ∎
 
 In a given extension, the premises $U_{Q_1}, \dots, U_{Q_k}$ are always theorems. For
 $\mathsf{Sym},$ this is S2. For the other class marks, we apply Theorem 0.12 to the inductive
@@ -2148,8 +2155,8 @@ $m \cdot (\mathsf S\ n).$
 The arithmetical extension has no mark for multiplication. We extend it by a definition of one,
 which has the same form as that of $+$ (§0.5.2.5).
 
-- *Purpose.* $m \cdot n$ is the product of the natural numbers $m$ and $n.$ The function mark $\cdot$
-  has arity 2.
+- *Purpose.* $m \cdot n$ is the product of the natural numbers $m$ and $n.$ The function mark
+  $\cdot$ has arity 2.
 - *Notation.* $(s \cdot t)$ stands for $\cdot(s, t).$ Parentheses are omitted as in §0.8.1.
 - *Idea.* Follow the way in which $n$ is built as a natural number:
   - if $n$ is $\mathsf 0,$ the value is $\mathsf 0;$
@@ -2187,16 +2194,22 @@ $$\bigwedge m : \mathsf N\ \bigwedge n : \mathsf N\ \ m + n \equiv n + m$$
 
 ### 0.8.4 Why the translated theorems can be proved
 
-**If a formula without free variables is a theorem of Heyting arithmetic, then its translation is a
-theorem of the extension with multiplication.** The formula must not have free variables, because
-the translation does not restrict these to numbers. For example, $n + \mathsf 0 \equiv n$ is a
-theorem of Heyting arithmetic. But in the extension, it would have to be true for all strings $n,$
-and it is not: $\mathsf S + \mathsf 0$ has the value $\epsilon.$
+**Theorem 0.18 (Heyting arithmetic).** If a formula without free variables is a theorem of Heyting
+arithmetic, then its translation is a theorem of the extension with multiplication.
 
-To see that the claim is true, take a proof in Heyting arithmetic, and translate each of its
-formulas. In the steps of the proof, formulas can have free variables. There we add the assumption
-$\mathsf N(x)$ for each free variable $x.$ The steps of the proof are then justified in the
-extension as follows.
+The formula must not have free variables, because the translation does not restrict these to
+numbers. For example, $n + \mathsf 0 \equiv n$ is a theorem of Heyting arithmetic. But in the
+extension, it would have to be true for all strings $n,$ and it is not: $\mathsf S + \mathsf 0$ has
+the value $\epsilon.$
+
+*Proof.* This proof belongs to the description. Take a proof in Heyting arithmetic, and translate
+each of its formulas. In the steps of the proof, formulas can have free variables. There we add the
+assumption $\mathsf N(x)$ for each free variable $x.$ Translation and substitution can be exchanged:
+the translation of $\varphi[t/x]$ is $\psi[t/x],$ where $\psi$ is the translation of $\varphi.$ The
+reason is that the translation only adds formulas $\mathsf N(y)$ for variables $y$ that already
+occur, so substitution renames the same bound variables in the same way.
+
+The steps of the proof are then justified in the extension as follows.
 
 - *The axioms.* The first two are parts 2 and 3 of Theorem 0.14. Those for sums and products are the
   Constructor stipulations of $+$ and $\cdot,$ with $\mathsf N(m)$ and $\mathsf N(n)$ among the
@@ -2219,7 +2232,7 @@ After a step, an assumption $\mathsf N(x)$ may be left over for a variable $x$ t
 free in the conclusion or in the other assumptions. We remove it before the next step: we put
 $\mathsf 0$ for $x,$ and $\mathsf N(\mathsf 0)$ is a stipulation. So after each step, there is an
 assumption $\mathsf N(x)$ only for the variables $x$ that are free there. Since the theorem has no
-free variables, none is left at the end.
+free variables, none is left at the end. ∎
 
 ### 0.8.5 The converse
 
