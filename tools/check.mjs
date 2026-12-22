@@ -4,7 +4,7 @@
 //
 // Also checks some rules of docs/archive/review-checklist.md:
 // - references to sections, theorems, lemmas and corollaries lead somewhere;
-// - a term in bold italics is defined only once;
+// - a term in bold italics is defined only once in the pages of a chapter;
 // - in a proof with numbered steps, a cited step exists and comes earlier, a case distinction cites
 //   the last step of each case, and a chain cites no numbered step (style-rules.md, section 5);
 // - the label of a stipulation is not written in parentheses;
@@ -194,9 +194,18 @@ src.split("\n").forEach((l, k) => {
   } else if (proof.length && /^ +\S/.test(l)) proof.at(-1).text += " " + l.trim();
   if (l.includes("∎")) checkSteps(proof), (proof = null);
 });
+// Terms defined on the other pages of the chapter, which are the files with the same number.
+const file = process.argv[2].slice(dir == "./" ? 0 : dir.length);
+const chapter = file.match(/^\d+/)?.[0];
+const elsewhere = new Map();
+for (const f of fs.readdirSync(dir))
+  if (chapter && f != file && f.endsWith(".md") && f.match(/^\d+/)?.[0] == chapter)
+    for (const m of fs.readFileSync(dir + f, "utf8").matchAll(/\*\*\*([^*]+)\*\*\*/g))
+      elsewhere.set(m[1].replace(/\s+/g, " ").toLowerCase(), f);
 const defined = new Map();
 for (const m of src.matchAll(/\*\*\*([^*]+)\*\*\*/g)) {
   const w = m[1].replace(/\s+/g, " ").toLowerCase();
+  if (elsewhere.has(w)) say(lineOf(m.index), `"${w}" is also defined in ${elsewhere.get(w)}`);
   if (defined.has(w)) say(lineOf(m.index), `"${w}" is already defined in line ${defined.get(w)}`);
   else defined.set(w, lineOf(m.index));
 }

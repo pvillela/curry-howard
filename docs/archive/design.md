@@ -275,6 +275,7 @@ rendering rules below are constraints that style-rules.md respects. *(Added 2026
 | File | Content |
 |---|---|
 | `00-index.md` | Roadmap, dependency graph, notation table, historical note, references |
+| `00-metatheory.md` | Introduction to chapter 0, the metatheory. Its parts are in `00-1-first-layer.md` and `00-2-second-layer.md`, and its appendix in `00a-two-layers.md` *(added 2026-12-22)* |
 | `01-metatheory-and-inductive-definitions.md` | Object vs metalanguage, reasoning principles, inductive definitions, structural and rule induction, judgments, derivations |
 | `02-intuitionistic-natural-deduction.md` | BHK; sequent-style ND for →∧∨⊤⊥; equivalence with tree style; detours |
 | `03-untyped-lambda-calculus.md` | Syntax, α, substitution, Barendregt convention justified, β, Church–Rosser |

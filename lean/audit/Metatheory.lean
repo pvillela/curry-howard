@@ -1,5 +1,5 @@
 /-
-Audit of docs/00-metatheory.md. Not part of the `CurryHoward` library.
+Audit of chapter 0 (docs/00-1-first-layer.md and docs/00-2-second-layer.md). Not part of the `CurryHoward` library.
 Run from `lean/`: `lake env lean audit/Metatheory.lean`
 
 Part 1 takes the fundamental axioms and the stipulations of inductive definitions as hypotheses

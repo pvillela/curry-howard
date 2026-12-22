@@ -2,8 +2,8 @@
 
 Status as of 2026-12-22. The Lean proofs date from 2026-12-15, except those about the truth example
 (§0.7.5), which were added on 2026-12-22. This note describes what `lean/audit/Metatheory.lean`
-checks about `docs/00-metatheory.md`, what it does not check, and how the gaps could be closed. It
-is kept for later exploration.
+checks about chapter 0 (`docs/00-1-first-layer.md` and `docs/00-2-second-layer.md`), what it does
+not check, and how the gaps could be closed. It is kept for later exploration.
 
 The audit has two parts. They correspond to the two kinds of proof in Chapter 0: proofs in
 $\mathbf M$ and its extensions (§0.7), and proofs about these theories (§0.11).

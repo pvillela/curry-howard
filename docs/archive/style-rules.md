@@ -29,6 +29,7 @@ Section 9 lists the decisions that are still open.
 
 | Level | Used for | Example |
 |---|---|---|
+| `#` | page: a chapter, a part of a chapter, or an appendix | `# Part I. The first layer: signs and strings of signs` |
 | `##` | section | `## 0.5 Definitions and extensions` |
 | `###` | subsection | `### 0.5.2 Function definitions` |
 | `####` | numbered sub-subsection | `#### 0.5.2.2 General forms` |
@@ -273,7 +274,8 @@ Decided on 2026-12-21:
   are added, everything is renumbered, and all references are updated, including those in appendix
   0.A and chapter 1.
 - **Definitions** have their own counter: Definition 0.1, 0.2, …
-- **Pages.** Chapter 0 is split into one mdBook page per part.
+- **Pages.** Chapter 0 is split into one mdBook page per part: `00-1-first-layer.md` and
+  `00-2-second-layer.md`. The introduction is in `00-metatheory.md`. *(Done 2026-12-22.)*
 
 - **Chains.** Several steps may share one numbered line, as a chain, under the conditions of
   §5.2. Each step keeps its own bracket.
