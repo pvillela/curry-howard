@@ -46,9 +46,15 @@ A section or subsection that has parts opens with a one-line list of them.
 
 - Definitions, examples, theorems, lemmas, corollaries and remarks each begin with a label in bold:
   **Definition 0.n (name).**, **Theorem 0.n (name).**, **Example.**, **Remark.**
-- A defined term is set in bold italics only inside its definition block. This makes the rule of
-  design.md §5 ("at the place where it is defined and nowhere else") precise. A term must not look
-  defined where only an example or a preview of it is given.
+- Main definitions, those that later text relies on in detail (for example inductive definition,
+  constructor, signature, schema proof), get a numbered definition block. A term that one sentence
+  defines fully may instead be defined in that sentence. *(Decided 2026-12-21.)*
+- Either way, a term is set in bold italics once: at its definition, which must be complete. It is
+  never set in bold italics in a preview or an example. This makes the rule of design.md §5 ("at
+  the place where it is defined and nowhere else") precise.
+- Before its definition, a term appears only as a mention (§2): plain italics, with a pointer to
+  the definition block ("Definition 0.4") or, for a term defined in a sentence, to its section
+  ("§0.6.1"). After its definition, it appears in plain text.
 - An example that is a whole sub-subsection has a heading that says so: `#### Example: addition`.
   A familiar notion that an example only illustrates, such as addition, is not set in bold italics.
 
@@ -150,7 +156,7 @@ Several steps may share one numbered line, as a *chain*: $X$ [rule], so $Y$ [rul
 - no step of the chain opens or closes a sub-proof (§5.3).
 
 Each step of a chain still has its own bracket. So a chain is only a way of writing steps, and it
-can always be written out with one step per line. Chapter 0 explains chains to the reader in §0.6.1, with an
+can always be written out with one step per line. Chapter 0 explains chains to the reader in §0.6.1.3, with an
 example of this conversion, so that later chapters can use them without explanation. The conversion:
 
 - each "so" starts a new numbered step;
