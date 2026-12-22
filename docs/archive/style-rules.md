@@ -99,6 +99,7 @@ introduction, so terms that are defined in the parts are in italics there, with 
   table, with sub-bullets for sub-parts.
 - A list of more than three items is never written as running prose. The list of parts that opens a
   section (§1.2) is an exception. *(Added 2026-12-22.)*
+
 ### 3.2 Saying why
 
 - Every remark says why it is there: what the reader can do or understand after it. A remark whose

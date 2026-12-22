@@ -144,19 +144,19 @@ The basic vocabulary has this meaning:
 A schematic letter with an index or a prime, such as $t_1,$ $\varphi_i$ or $u',$ ranges over the
 same things as the letter itself.
 
-**Definition 0.1 (schema, instance).** A string of signs written with schematic letters is a
-***schema***. Each choice of what its letters stand for gives an ***instance*** of it. A schema is
-not itself a formula of $\mathbf M$ or of one of its extensions, because the letters are not marks.
-For example, $(\varphi \Rightarrow \psi)$ is a schema, with one instance for each choice of two
-formulas $\varphi$ and $\psi.$ Likewise, $x \equiv y$ is a schema, and
-$\mathsf v_0 \equiv \mathsf v_1$ is one of its instances. By the convention below, $x$ and $y$ are
-different variables.
-
 **Same or different.** Letters for variables that differ in the letter, the index or the prime stand
 for different variables: $x,$ $y,$ $x_1$ and $x_2$ are four variables. There is one exception: a
 letter that is defined as a particular variable. Whether it differs from another variable must then
 be shown. Other schematic letters may stand for the same thing. For example, $s$ and $t$ may be the
 same term, and $Q_1$ and $Q_2$ the same class mark. Where they must differ, this is said.
+
+**Definition 0.1 (schema, instance).** A string of signs written with schematic letters is a
+***schema***. Each choice of what its letters stand for gives an ***instance*** of it. A schema is
+not itself a formula of $\mathbf M$ or of one of its extensions, because the letters are not marks.
+For example, $(\varphi \Rightarrow \psi)$ is a schema, with one instance for each choice of two
+formulas $\varphi$ and $\psi.$ Likewise, $x \equiv y$ is a schema, and
+$\mathsf v_0 \equiv \mathsf v_1$ is one of its instances. Here $x$ and $y$ are different variables,
+as just said.
 
 **Telling letters from marks.** Marks are printed in sans-serif type, such as $\mathsf{Sym},$
 $\mathsf{cond}$ and $\mathsf v_0,$ or are special signs, such as $\ast,$ $\equiv$ and $\curlywedge.$
@@ -395,11 +395,11 @@ This notation belongs to the description too. The list $\Gamma$ may be empty. $\
 the list $\Gamma$ with $\varphi$ added at the end, and $\vdash \varphi$ means that $\varphi$ is
 provable from the empty list.
 
-The table defines exactly when $\Gamma \vdash \varphi$ holds. Each row is a rule of logic. Like a
-formula with $\Rightarrow,$ a rule has premises and a conclusion: if its premises hold, then so does
-its conclusion. $\Gamma \vdash \varphi$ holds if it can be obtained by applying these rules finitely
-often. A proof is such a sequence of applications, in which each one uses only premises that
-have been obtained before. For a logical mark, an ***introduction*** rule says how to prove a
+The table in §0.3.1 defines exactly when $\Gamma \vdash \varphi$ holds. Each row is a rule of logic.
+Like a formula with $\Rightarrow,$ a rule has premises and a conclusion: if its premises hold, then
+so does its conclusion. $\Gamma \vdash \varphi$ holds if it can be obtained by applying these rules
+finitely often. A proof is such a sequence of applications, in which each one uses only premises
+that have been obtained before. For a logical mark, an ***introduction*** rule says how to prove a
 formula formed with it, and an ***elimination*** rule says how to use one.
 
 For example, the rule $\Rightarrow$ introduction says: if $\psi$ is provable from the
@@ -443,8 +443,9 @@ $\Rightarrow$ elimination leads from $\varphi \Rightarrow \psi$ and $\varphi$ to
 $\varphi$ and $\psi$ say, and whether they are true or not. So proofs can be checked without knowing
 what the formulas mean, and the first layer is enough for this.
 
-In natural deduction, the usual name for systems of rules like these, Substitutivity is often called
-the elimination rule for equality, and Reflexivity its introduction rule.
+Systems of rules like these are usually called natural deduction. In other texts about it, the last
+two rules often have other names: Reflexivity is the introduction rule for equality, and
+Substitutivity its elimination rule.
 
 What is provable depends on the theory. In $\mathbf M,$ there are no defining stipulations. In an
 extension of $\mathbf M,$ there are those of its definitions. A theorem of $\mathbf M,$ or of
@@ -500,9 +501,9 @@ The word "proof" can refer to three things, which must be kept apart:
 ## 0.4 The axioms
 
 This section lists the axioms of $\mathbf M$ and of its extensions. These are the formulas that the
-rule Axiom (§0.3.1) allows in a proof without proving them. This section first says how an
-axiom is obtained from a formula with free variables (§0.4.1). The axioms come in two groups: the
-*fundamental axioms*, about strings (§0.4.2), and the axioms for $\mathsf{cond}$ (§0.4.3).
+rule Axiom (§0.3.1) allows in a proof without proving them. We first say how an axiom is obtained
+from a formula with free variables (§0.4.1). The axioms come in two groups: the *fundamental
+axioms*, about strings (§0.4.2), and the axioms for $\mathsf{cond}$ (§0.4.3).
 
 ### 0.4.1 Closures
 
@@ -578,8 +579,8 @@ proof in a meta-level theory shows that a statement is true for all strings.
 
 ### 0.4.3 The axioms for cond
 
-They say what this mark means. Unlike the marks that are added by definitions (§0.5),
-$\mathsf{cond}$ belongs to $\mathbf M$ itself.
+The axioms for $\mathsf{cond}$ say what this mark means. Unlike the marks that are added by
+definitions (§0.5), $\mathsf{cond}$ belongs to $\mathbf M$ itself.
 
 | Label | Axiom |
 |---|---|
@@ -1084,8 +1085,9 @@ true, we mean $\Gamma \vdash \varphi,$ where $\Gamma$ is the list of these assum
   - the label of an axiom or stipulation;
   - a theorem;
   - the numbers of earlier steps.
-- Each bracket names the rule of one step. A justification that would begin with a
-  formula begins with "by", as in [by $\Rightarrow$ introduction].
+- Each bracket names the rule of one step.
+- A justification that would begin with a formula begins with "by", as in [by $\Rightarrow$
+  introduction].
 - An axiom or stipulation used with particular terms says which, as in [S3, with $\mathsf S$ for $x$
   and $y$ for $u$].
 - A case opens an indented sub-list, numbered 3.1, 3.2, and so on. So do the parts of a proof by
@@ -1345,11 +1347,14 @@ $x_2\ x_3$ already has the symbol $x_2$ as its left part.
    2. $x_j \equiv y_j$ and $x_{j+1} \cdots x_k \equiv y_{j+1} \cdots y_k$ [S2, with $x_j,$ $y_j,$
       $x_{j+1} \cdots x_k$ and $y_{j+1} \cdots y_k$ for $x,$ $y,$ $u$ and $v$]. The second equation
       is equation $j + 1.$
-3. *Conclusion.* The steps for $j = 1, \dots, k - 1$ give
-   $x_1 \equiv y_1, \dots, x_{k-1} \equiv y_{k-1},$ and equation $k,$ which is $x_k \equiv y_k.$ If
-   $k$ is 1, there are no such steps, and equation 1 is $x_1 \equiv y_1.$ These equations give the
-   conclusion (§0.6.1.4). Then $\Rightarrow$ introduction ends the supposition 1, and $\bigwedge$
-   introduction, once for each variable, gives the closure. ∎
+3. *Conclusion.*
+   1. $x_1 \equiv y_1 \curlywedge \dots \curlywedge x_k \equiv y_k$ [conjunctions, from step $j$ for
+      $j = 1, \dots, k - 1,$ and equation $k.$ If $k$ is 1, there are no such steps, and equation 1
+      is $x_1 \equiv y_1$].
+   2. The formula shown above as the statement [by $\Rightarrow$ introduction, which ends the
+      supposition 1].
+   3. The closure of this formula [by $\bigwedge$ introduction, once for each variable. No
+      assumption is left]. ∎
 
 *How to read it.* For a particular $k,$ the proof consists of step 1, then step $j$ written out
 $k - 1$ times, with $j$ replaced by $1, 2, \dots, k - 1,$ and then the conclusion. For $k = 3$:
@@ -1361,7 +1366,7 @@ $k - 1$ times, with $j$ replaced by $1, 2, \dots, k - 1,$ and then the conclusio
 | Step $j$ for $j = 1,$ part 2 | step 3: $x_1 \equiv y_1$ and $x_2\ x_3 \equiv y_2\ y_3$ |
 | Step $j$ for $j = 2,$ part 1 | nothing to regroup: $x_2\ x_3$ already has the symbol $x_2$ as its left part |
 | Step $j$ for $j = 2,$ part 2 | step 4: $x_2 \equiv y_2$ and $x_3 \equiv y_3$ |
-| Conclusion | steps 5, 6 and 7 |
+| Conclusion, parts 1, 2 and 3 | steps 5, 6 and 7 |
 
 #### 0.6.2.4 Filling in and checking a schema proof
 
@@ -1729,8 +1734,8 @@ second. ∎
 For the meta-level theories, the object-level formulas of §0.5.1.4, which make up the class that
 $\mathsf{Form}$ denotes, are only strings. This subsection shows how an extension can say when such
 a string counts as true, and proves that $\mathsf{imp}$ then behaves as "if …, then …". It has five
-parts: *truth assignments* (§0.7.5.1), two helper functions (§0.7.5.2), lookup (§0.7.5.3), the *truth
-value* of a formula (§0.7.5.4), and the theorem (§0.7.5.5).
+parts: *truth assignments* (§0.7.5.1), two helper functions (§0.7.5.2), lookup (§0.7.5.3), the
+*truth value* of a formula (§0.7.5.4), and the theorem (§0.7.5.5).
 
 **The extension used.** We start from the arithmetical extension, and add $D_{\mathsf{Form}}$ to it.
 In §0.5.1.4, $D_{\mathsf{Form}}$ was added to $\mathbf M(D_{\mathsf N}).$ Its stipulations are the
@@ -1739,8 +1744,8 @@ constants with the earlier ones, and $D_+$ and $D_{\mathsf{len}}$ add no constan
 
 #### 0.7.5.1 Truth values and truth assignments
 
-As ***truth values***, we use two symbols that we already have: $\mathsf S$ for true, and $\mathsf 0$ for
-false.
+As ***truth values***, we use two symbols that we already have: $\mathsf S$ for true, and
+$\mathsf 0$ for false.
 
 **Definition 0.6 (truth assignment).** A ***truth assignment*** is a string $v$ whose symbols are
 truth values. Its symbols are numbered from the front, starting with 0. The symbol at position $k$
@@ -1753,17 +1758,19 @@ For example, let $v$ be $\mathsf S\ \mathsf 0.$ Then:
 - $\mathsf p\ \mathsf S\ \mathsf 0$ is false: position 1 holds $\mathsf 0;$
 - $\mathsf p\ \mathsf S\ \mathsf S\ \mathsf 0$ is false: there is no position 2.
 
-Here $\mathsf p\ \mathsf S\ \mathsf 0$ is $\mathsf p\ n$ with $\mathsf S\ \mathsf 0$ for $n,$ because
-$\mathsf p\ \mathsf S\ \mathsf 0 \equiv \mathsf p\ (\mathsf S\ \mathsf 0)$ by regrouping (§0.6.1.4).
-The same holds for $\mathsf p\ \mathsf S\ \mathsf S\ \mathsf 0.$
+Here $\mathsf p\ \mathsf S\ \mathsf 0$ is $\mathsf p\ n$ with $\mathsf S\ \mathsf 0$ for $n,$
+because $\mathsf p\ \mathsf S\ \mathsf 0 \equiv \mathsf p\ (\mathsf S\ \mathsf 0)$ by regrouping
+(§0.6.1.4). The same holds for $\mathsf p\ \mathsf S\ \mathsf S\ \mathsf 0.$
 
 #### 0.7.5.2 Helpers: first symbol and rest
 
 - *Purpose.* $\mathsf{hd}(x)$ is the first symbol of $x,$ and $\mathsf{tl}(x)$ is the rest of $x.$
   Both function marks have arity 1.
-- *Idea.* A string that is not empty is $z\ x$ for a symbol $z$ (Theorem 0.7). Its first symbol is
-  $z,$ and its rest is $x.$ The empty string has no first symbol. We let $\mathsf{hd}(\epsilon)$ be
-  $\mathsf 0,$ so that positions past the end of a truth assignment count as false.
+- *Idea.* Every string is empty or begins with a symbol (Theorem 0.7):
+  - the empty string has no first symbol. We let $\mathsf{hd}(\epsilon)$ be $\mathsf 0,$ so that
+    positions past the end of a truth assignment count as false, and $\mathsf{tl}(\epsilon)$ be
+    $\epsilon;$
+  - the first symbol of $z\ x,$ for a symbol $z,$ is $z,$ and the rest is $x.$
 - *Form.* Recursion on strings (form (b)), with no parameters. Neither definition has a recursive
   call.
 - *Stipulations.*
@@ -1789,8 +1796,8 @@ The same holds for $\mathsf p\ \mathsf S\ \mathsf S\ \mathsf 0.$
 
 #### 0.7.5.3 Lookup
 
-- *Purpose.* $\mathsf{at}(v, n)$ is the truth value that the truth assignment $v$ gives to the atomic
-  formula $\mathsf p\ n.$ The function mark $\mathsf{at}$ has arity 2.
+- *Purpose.* $\mathsf{at}(v, n)$ is the truth value that the truth assignment $v$ gives to the
+  atomic formula $\mathsf p\ n.$ The function mark $\mathsf{at}$ has arity 2.
 - *Idea.* Step along $v$ while counting $n$ down:
   - if $n$ is $\mathsf 0,$ the value is the first symbol of $v,$ that is, $\mathsf{hd}(v);$
   - if $n$ is $\mathsf S\ m$ for a natural number $m,$ drop the first symbol of $v,$ and look up $m$
@@ -1832,7 +1839,7 @@ The same holds for $\mathsf p\ \mathsf S\ \mathsf S\ \mathsf 0.$
     otherwise.
 - *Form.* Structural recursion (form (c)) for $\mathsf{Form},$ with the parameter $v$ and the
   recursion argument $x.$ The second case uses $\mathsf{cond}$: its value is its third argument if
-  the first two are the same, and its fourth otherwise (§0.4).
+  the first two are the same, and its fourth otherwise (§0.4.3).
 - *Stipulations.*
 
   **Stipulations of** $D_{\mathsf{tr}}$ (truth value), added after $D_{\mathsf{at}}$:
