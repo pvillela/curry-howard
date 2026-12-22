@@ -313,6 +313,91 @@ theorem add_assoc (s4 : ∀ x y, M.Sym x → M.Sym y → x = y ∨ x ≠ y) (x m
     · rw [A.addO x m fun h => hx h.1, eL, A.addO m n fun h => hm h.1, eR]
 end Numbers
 
+/-- The definitions of §0.7.5, and the axioms Ca and Cb, as hypotheses about new marks. `at` is a
+    keyword of Lean, so the function mark is called `look` here. -/
+structure Truth (M : Strings) extends Numbers M where
+  cond : M.Str → M.Str → M.Str → M.Str → M.Str
+  ca : ∀ x y u v, x = y → cond x y u v = u
+  cb : ∀ x y u v, x ≠ y → cond x y u v = v
+  p : M.Str
+  imp : M.Str
+  Form : M.Str → Prop
+  newP : M.Sym p
+  newImp : M.Sym imp
+  diff : Z ≠ p ∧ S ≠ p ∧ Z ≠ imp ∧ S ≠ imp ∧ p ≠ imp
+  formP : ∀ x, N x → Form (M.app p x)
+  formImp : ∀ x y, Form x → Form y → Form (M.app (M.app imp x) y)
+  exhForm : ∀ y, Form y → (∃ x, N x ∧ y = M.app p x) ∨
+    ∃ x x', Form x ∧ Form x' ∧ y = M.app (M.app imp x) x'
+  hd : M.Str → M.Str
+  hdE : hd M.e = Z
+  hdS : ∀ z x, M.Sym z → hd (M.app z x) = z
+  tl : M.Str → M.Str
+  tlE : tl M.e = M.e
+  tlS : ∀ z x, M.Sym z → tl (M.app z x) = x
+  look : M.Str → M.Str → M.Str
+  lookZ : ∀ v, look v Z = hd v
+  lookS : ∀ v m, N m → look v (M.app S m) = look (tl v) m
+  lookO : ∀ v n, ¬ N n → look v n = M.e
+  tr : M.Str → M.Str → M.Str
+  trP : ∀ v n, N n → tr v (M.app p n) = look v n
+  trImp : ∀ v x y, Form x → Form y →
+    tr v (M.app (M.app imp x) y) = cond (tr v x) S (tr v y) S
+  trO : ∀ v x, ¬ Form x → tr v x = M.e
+
+namespace Truth
+variable {M : Strings} (A : Truth M)
+
+/-- Theorem 0.16. -/
+theorem implication (s4 : ∀ x y, M.Sym x → M.Sym y → x = y ∨ x ≠ y) (v x y : M.Str)
+    (hx : A.Form x) (hy : A.Form y) :
+    A.tr v (M.app (M.app A.imp x) y) = A.S ↔ (A.tr v x = A.S → A.tr v y = A.S) := by
+  rw [A.trImp v x y hx hy]
+  rcases M.equality_decidable s4 (A.tr v x) A.S with h | h
+  · rw [A.ca _ _ _ _ h]
+    exact ⟨fun h' _ => h', fun h' => h' h⟩
+  · rw [A.cb _ _ _ _ h]
+    exact ⟨fun _ h' => absurd h' h, fun _ => rfl⟩
+
+/-! The examples of §0.7.5, for the truth assignment S 0. -/
+
+theorem hd_example : A.hd (M.app A.S A.Z) = A.S := A.hdS _ _ A.newS
+
+theorem tl_example : A.tl (M.app A.S A.Z) = A.Z := A.tlS _ _ A.newS
+
+theorem hd_Z : A.hd A.Z = A.Z := by
+  have h := A.hdS A.Z M.e A.newZ
+  rwa [M.app_e] at h
+
+theorem look_example : A.look (M.app A.S A.Z) (M.app A.S A.Z) = A.Z := by
+  rw [A.lookS _ _ A.formZ, A.tl_example, A.lookZ, A.hd_Z]
+
+/-- There is no position 2. -/
+theorem look_past_end : A.look (M.app A.S A.Z) (M.app A.S (M.app A.S A.Z)) = A.Z := by
+  have h : A.tl A.Z = M.e := by
+    have h := A.tlS A.Z M.e A.newZ
+    rwa [M.app_e] at h
+  rw [A.lookS _ _ (A.formS _ A.formZ), A.tl_example, A.lookS _ _ A.formZ, h, A.lookZ, A.hdE]
+
+theorem tr_p0 : A.tr (M.app A.S A.Z) (M.app A.p A.Z) = A.S := by
+  rw [A.trP _ _ A.formZ, A.lookZ, A.hd_example]
+
+theorem tr_p1 : A.tr (M.app A.S A.Z) (M.app (M.app A.p A.S) A.Z) = A.Z := by
+  rw [M.s1a, A.trP _ _ (A.formS _ A.formZ), A.look_example]
+
+theorem tr_imp_false : A.tr (M.app A.S A.Z)
+    (M.app (M.app A.imp (M.app A.p A.Z)) (M.app (M.app A.p A.S) A.Z)) = A.Z := by
+  have h1 : A.Form (M.app (M.app A.p A.S) A.Z) := by
+    rw [M.s1a]; exact A.formP _ (A.formS _ A.formZ)
+  rw [A.trImp _ _ _ (A.formP _ A.formZ) h1, A.ca _ _ _ _ A.tr_p0, A.tr_p1]
+
+theorem tr_imp_true : A.tr (M.app A.S A.Z)
+    (M.app (M.app A.imp (M.app (M.app A.p A.S) A.Z)) (M.app A.p A.Z)) = A.S := by
+  have h1 : A.Form (M.app (M.app A.p A.S) A.Z) := by
+    rw [M.s1a]; exact A.formP _ (A.formS _ A.formZ)
+  rw [A.trImp _ _ _ h1 (A.formP _ A.formZ), A.cb _ _ _ _ (by rw [A.tr_p1]; exact A.new)]
+end Truth
+
 /-! ## Part 2. The steps of the proof of Theorem 0.19 -/
 
 namespace Model
@@ -838,6 +923,10 @@ end Model
 #print axioms Numbers.zero_add
 #print axioms Numbers.zero_add_S
 #print axioms Numbers.add_assoc
+#print axioms Truth.implication
+#print axioms Truth.look_past_end
+#print axioms Truth.tr_imp_false
+#print axioms Truth.tr_imp_true
 #print axioms Model.strings
 #print axioms Model.cond_unique
 #print axioms Model.classes_unique

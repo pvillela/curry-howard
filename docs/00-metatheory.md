@@ -931,7 +931,7 @@ $\sim\negthinspace P_i(x).$
   - if $n$ is $\mathsf 0,$ the value is $m;$
   - if $n$ is $\mathsf S\ n'$ for a natural number $n',$ the value is $m + n'$ with $\mathsf S$ in
     front.
-  
+
   The variables range over all strings, so the definition must also say what the value is if one of
   the arguments is not a natural number. It is then $\epsilon.$
 - *Form.* Structural recursion (form (c)) for $\mathsf N,$ with the parameter $m : \mathsf N$ and
@@ -982,8 +982,8 @@ $\sim\negthinspace P_i(x).$
   | $\equiv \mathsf S\ \mathsf S\ \mathsf{len}(\epsilon)$ | Symbol, with $\mathsf 0$ for $z$ and $\epsilon$ for $x,$ since $\mathsf 0 \equiv \mathsf 0\ \epsilon$ (Theorem 0.6); then S1a, since this gives $\mathsf S\ (\mathsf S\ \mathsf{len}(\epsilon))$ |
   | $\equiv \mathsf S\ \mathsf S\ \mathsf 0$ | Empty |
 
-The stipulations leave only one possible meaning for $+$ and for $\mathsf{len}$ (§0.5). The
-value of $\mathsf{len}(x)$ is the string that represents the length of $x.$
+The stipulations leave only one possible meaning for $+$ and for $\mathsf{len}$ (§0.5). The value of
+$\mathsf{len}(x)$ is the string that represents the length of $x.$
 
 #### 0.5.2.7 The arithmetical extension
 
@@ -1002,11 +1002,11 @@ an argument is outside its class. It is then $\epsilon.$
 and neither does the class of symbols. $\sim\negthinspace\mathsf{Sym}(\epsilon)$ can be proved from
 S3 and S1b. For each class mark $P$ of an inductive definition, $\sim\negthinspace P(\epsilon)$ can
 be proved in a similar way. By Exhaustion, a string of the class is $c\ x_1 \cdots x_k$ for a
-constructor $c,$ which is a symbol by Constant. If $k$ is 0, the string is $c,$ and is not $\epsilon,$
-as just shown for symbols. Otherwise, it is $c\ (x_1 \cdots x_k)$ by regrouping (Lemma 0.4), and is
-not $\epsilon$ by S3. So if $\epsilon$ is in turn the
-argument of a function that is meant only for such a class, the value is $\epsilon$ again. For
-example, $(\mathsf 0 + \epsilon) + \mathsf S\ \mathsf 0 \equiv \epsilon$: by Outside,
+constructor $c,$ which is a symbol by Constant. If $k$ is 0, the string is $c,$ and is not
+$\epsilon,$ as just shown for symbols. Otherwise, it is $c\ (x_1 \cdots x_k)$ by regrouping (Lemma
+0.4), and is not $\epsilon$ by S3. So if $\epsilon$ is in turn the argument of a function that is
+meant only for such a class, the value is $\epsilon$ again. For example,
+$(\mathsf 0 + \epsilon) + \mathsf S\ \mathsf 0 \equiv \epsilon$: by Outside,
 $\mathsf 0 + \epsilon \equiv \epsilon,$ and then $\epsilon + \mathsf S\ \mathsf 0 \equiv \epsilon.$
 
 **The value** $\epsilon$ **does not show membership.**
@@ -1057,13 +1057,12 @@ This subsection has five parts: statements (§0.6.1.1), the layout of a proof (�
 #### 0.6.1.1 Statements
 
 Every statement about strings stands for a formula, according to the table in §0.2.3. In addition,
-"not" stands for $\sim,$ and "if and only if" for $\Leftrightarrow.$ That $x$
-is a symbol means $\mathsf{Sym}(x),$ and that $x$ is a natural number means $\mathsf N(x).$ When a
-formula $\varphi$ is used as a statement about a variable $x,$ we say that $\varphi$ is true for $t$
-when we mean $\varphi[t/x].$ Which variable is meant is said where $\varphi$ is introduced, as in
-Theorem 0.10, or can be seen from the substitutions. In SI, it is $x,$ because SI contains
-$\varphi[\epsilon/x].$ In number induction (Theorem 0.14, part 1), it is $n,$ because this contains
-$\varphi[\mathsf 0/n].$
+"not" stands for $\sim,$ and "if and only if" for $\Leftrightarrow.$ That $x$ is a symbol means
+$\mathsf{Sym}(x),$ and that $x$ is a natural number means $\mathsf N(x).$ When a formula $\varphi$
+is used as a statement about a variable $x,$ we say that $\varphi$ is true for $t$ when we mean
+$\varphi[t/x].$ Which variable is meant is said where $\varphi$ is introduced, as in Theorem 0.10,
+or can be seen from the substitutions. In SI, it is $x,$ because SI contains $\varphi[\epsilon/x].$
+In number induction (Theorem 0.14, part 1), it is $n,$ because this contains $\varphi[\mathsf 0/n].$
 
 #### 0.6.1.2 The layout of a proof
 
@@ -1340,7 +1339,7 @@ easier to read.
 2. $x_1\ (x_2\ x_3) \equiv y_1\ (y_2\ y_3)$ [regrouping, on both sides of the supposed equation].
 3. $x_1 \equiv y_1$ and $x_2\ x_3 \equiv y_2\ y_3$ [S2, with $x_1,$ $y_1,$ $x_2\ x_3$ and $y_2\ y_3$ for $x,$ $y,$ $u$ and $v,$ from 2].
 4. $x_2 \equiv y_2$ and $x_3 \equiv y_3$ [S2, with $x_2,$ $y_2,$ $x_3$ and $y_3$ for $x,$ $y,$ $u$ and $v,$ from 3].
-5. $x_1 \equiv y_1 \curlywedge x_2 \equiv y_2 \curlywedge x_3 \equiv y_3$ [from 3 and 4, by §0.6.1.4].
+5. $x_1 \equiv y_1 \curlywedge x_2 \equiv y_2 \curlywedge x_3 \equiv y_3$ [conjunctions, from 3 and 4].
 6. The formula shown above for $k = 3$ [by $\Rightarrow$ introduction, which ends the supposition 1].
 7. Its closure, which is the instance [by $\bigwedge$ introduction, once for each variable. No assumption is left]. ∎
 
@@ -1412,10 +1411,9 @@ letter, the fact is proved by induction outside the theory: on the number $k,$ a
 
 #### 0.6.2.5 Why a schema is not a single theorem
 
-That filling in the letters always gives a proof is a
-statement about formulas and proofs of the extension. It belongs to the description ("Outside and
-inside" in §0.1). There are two reasons why the extension has no theorem that says it, such as one
-that begins with "for every $k$":
+That filling in the letters always gives a proof is a statement about formulas and proofs of the
+extension. It belongs to the description ("Outside and inside" in §0.1). There are two reasons why
+the extension has no theorem that says it, such as one that begins with "for every $k$":
 
 - The variables of the extension range over strings of symbols. Its formulas and proofs are strings
   of marks.
@@ -1748,6 +1746,11 @@ $\mathsf{Form}$ denotes, are only strings. This subsection shows how an extensio
 a string counts as true, and proves that $\mathsf{imp}$ then behaves as "if …, then …". It has five
 parts: truth assignments (§0.7.5.1), two helper functions (§0.7.5.2), lookup (§0.7.5.3), the truth
 value (§0.7.5.4), and the theorem (§0.7.5.5).
+
+**The extension used.** We start from the arithmetical extension, and add $D_{\mathsf{Form}}$ to it.
+In §0.5.1.4, $D_{\mathsf{Form}}$ was added to $\mathbf M(D_{\mathsf N}).$ Its stipulations are the
+same here. They depend on the earlier marks only through Difference, which compares the new
+constants with the earlier ones, and $D_+$ and $D_{\mathsf{len}}$ add no constants.
 
 #### 0.7.5.1 Truth values and truth assignments
 

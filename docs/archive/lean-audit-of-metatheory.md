@@ -1,9 +1,9 @@
 # How Lean checks the metatheory
 
-Status as of 2026-12-22. The Lean proofs date from 2026-12-15. Since then, only the theorem and
-section numbers in the comments have been updated. This note describes what
-`lean/audit/Metatheory.lean` checks about `docs/00-metatheory.md`, what it does not check, and
-how the gaps could be closed. It is kept for later exploration.
+Status as of 2026-12-22. The Lean proofs date from 2026-12-15, except those about the truth example
+(§0.7.5), which were added on 2026-12-22. This note describes what `lean/audit/Metatheory.lean`
+checks about `docs/00-metatheory.md`, what it does not check, and how the gaps could be closed. It
+is kept for later exploration.
 
 The audit has two parts. They correspond to the two kinds of proof in Chapter 0: proofs in
 $\mathbf M$ and its extensions (§0.7), and proofs about these theories (§0.11).
@@ -13,13 +13,15 @@ $\mathbf M$ and its extensions (§0.7), and proofs about these theories (§0.11)
 Lean is not told what a string is. The audit declares an abstract structure `Strings`, with a
 type `Str`, a predicate `Sym`, an element `e` for $\epsilon,$ and an operation `app` for
 $\ast.$ Its fields include the axioms S1a, S1b, S2, S3 and SI as hypotheses. S4 is an extra
-hypothesis of each theorem that needs it. The structures `Classes` and `Numbers` add, in the same
-way, the defining stipulations of inductive definitions and those of $\mathsf N,$ $+$ and
-$\mathsf{len}.$
+hypothesis of each theorem that needs it. The structures `Classes`, `Numbers` and `Truth` add, in
+the same way, the defining stipulations of inductive definitions, those of $\mathsf N,$ $+$ and
+$\mathsf{len},$ and those of $\mathsf{Form},$ $\mathsf{hd},$ $\mathsf{tl},$ $\mathsf{at}$ and
+$\mathsf{tr}$ (§0.7.5), with the axioms Ca and Cb.
 
-Theorems 0.6 to 0.14, and the examples in "Functions meant for certain classes" (§0.5.2.8), are
-proved in Lean from these hypotheses alone. Since `Str` is arbitrary, a Lean proof cannot use any
-property of strings that the axioms do not state.
+Theorems 0.6 to 0.14 and Theorem 0.16 (implication), the examples in "Functions meant for certain
+classes" (§0.5.2.8), and the examples of §0.7.5 are proved in Lean from these hypotheses alone.
+Since `Str` is arbitrary, a Lean proof cannot use any property of strings that the axioms do not
+state.
 
 The command `#print axioms` lists the axioms of Lean itself that each proof uses. None of the
 proofs in this part uses `Classical.choice`, so none uses excluded middle, as an
@@ -76,8 +78,6 @@ Also not checked:
 - Lemma 0.4 (regrouping). In Lean, `cat` groups to the right, so the lemma is not needed there. That
   the groupings agree is not shown.
 - Lemma 0.15 (further definitions), which is about proofs.
-- The function marks $\mathsf{hd},$ $\mathsf{tl},$ $\mathsf{at}$ and $\mathsf{tr}$ of §0.7.5, and
-  Theorem 0.16 (implication).
 - The part of the proof of Theorem 0.19 which shows that the classes of an inductive definition
   consist of the strings that can be built by finitely many applications of Formation.
 
