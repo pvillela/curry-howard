@@ -294,8 +294,8 @@ assignment (§0.7.5).
 
 **Smaller numbers.** In this section and in §0.11, we use recursion and induction on $\mathbb N$
 (§0.9.5). The number $k$ is often the length of a string, the number of logical marks in a formula,
-or the number of applications of rules in a proof. Both methods may then use all smaller numbers,
-and not only the one before:
+or the number of applications of rules in a proof. As in §0.1.2, both methods may use the cases of
+all smaller numbers:
 
 - A proof by induction may suppose the statement for all smaller numbers. This is induction for the
   statement "it is true for all numbers up to $k$" (§0.1.2).

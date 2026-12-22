@@ -36,13 +36,14 @@ We can carry out an instruction step by step, a given number of times. We use th
   $k$ equal to 3, we get the statement for 1, then for 2, and then for 3. In the same way, we get it
   for any given $k.$ What is supposed for $k$ is called the ***induction hypothesis***.
 
-Both can also go back further than to the number before.
+In the step from $k$ to $k + 1,$ we may use all the cases up to $k,$ and not only the case $k$:
 
-- In the step of an induction, we may suppose the statement for all numbers from the first case up
-  to $k,$ and not only for $k.$ This is induction for the statement "it is true for all numbers up
-  to $k$". So a proof by induction on the length of a string of signs may suppose the statement for
-  all shorter strings of signs.
-- In the same way, a recursion may use what has been fixed for all smaller numbers.
+- *In a recursion*, what the notation stands for with $k + 1$ may depend on what it stands for with
+  any of the numbers up to $k.$
+- *In an induction*, we may suppose that the statement is true for every number up to $k.$ This is
+  still an induction of the kind above, but one that proves "it is true for all numbers up to $k$"
+  for every $k.$ For example, in a proof by induction on the length of a string of signs, we may
+  suppose the statement for all shorter strings of signs.
 
 ### 0.1.3 The description
 
