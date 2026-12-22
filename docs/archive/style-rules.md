@@ -55,8 +55,9 @@ of its introduction, so terms that are defined in the parts are in italics there
   constructor, signature, schema proof), get a numbered definition block. A term that one sentence
   defines fully may instead be defined in that sentence. *(Decided 2026-12-21.)*
 - Either way, a term is set in bold italics once: at its definition, which must be complete. It is
-  never set in bold italics in a preview or an example. This makes the rule of design.md §5 ("at
-  the place where it is defined and nowhere else") precise.
+  not set in bold italics in a preview, nor in an example, unless the term belongs to what the
+  example introduces and is defined there, such as "atomic formula" in §0.5.1.4. This makes the rule
+  of design.md §5 ("at the place where it is defined and nowhere else") precise.
 - A term may be defined for theories in general, and later made precise for the meta-level theories,
   such as "axiom". It is in bold italics at the general definition. The later passage says in plain
   text what the term amounts to there. *(Added 2026-12-22.)*
@@ -167,7 +168,8 @@ sentence. (A formula inside a label stays outside the italics, by design.md §5.
   [regrouping], [renaming].
 - Using an axiom, a stipulation or a theorem with particular terms is a routine step too. It
   includes $\bigwedge$ elimination for its variables, and $\Rightarrow$ elimination if it has
-  premises (§0.6.1.4 of chapter 0). A premise that is a numbered step is cited.
+  premises (§0.6.1.4 of chapter 0). A premise that is a numbered step, a supposition or a case is
+  cited. Only a premise $\mathsf{Sym}(t)$ that is in force need not be.
 - A theorem stated with free variables is a closure. So its proof ends with the closure: by
   $\bigwedge$ introduction for these variables, or by the induction axiom.
 - A justification that would begin with a formula begins with *by* instead: [by $\Rightarrow$
@@ -179,8 +181,8 @@ Several steps may share one numbered line, as a *chain*: $X$ [rule], so $Y$ [rul
 [rule]. A chain is allowed under these conditions:
 
 - each step of the chain, after the first, uses the step just before it;
-- apart from that, a step uses only axioms, stipulations, theorems and the assumptions in force,
-  never another numbered step;
+- apart from that, a step uses only axioms, stipulations, the assumptions in force, and lemmas,
+  theorems and examples that have been proved, never another numbered step;
 - no step of the chain opens or closes a sub-proof (§5.3).
 
 Each step of a chain still has its own bracket. So a chain is only a way of writing steps, and it
@@ -209,10 +211,13 @@ The same, with one step per line:
 - A supposition, "let $x$ be any string" or "take such a $y$" at the beginning of a proof or of a
   sub-list stays on the level of the steps that follow it. Several of them may stand there, one
   after another. One that comes later opens an indented sub-list of its own. *(Decided 2026-12-22.)*
-- The step that ends any of these names the rule ($\Rightarrow$ introduction,
-  $\curlyvee$ elimination, $\bigwedge$ introduction, $\bigvee$ elimination), and the step it ends.
+- The step that ends any of these names the rule ($\Rightarrow$ introduction, $\curlyvee$
+  elimination, $\bigwedge$ introduction, $\bigvee$ elimination). For $\Rightarrow$ introduction, it
+  also names the supposition that it ends, and for $\bigwedge$ introduction the step that announced
+  it, if there is one.
 - Each case of a $\curlyvee$ elimination ends with the formula to be proved, written out. The
-  closing step then cites only $\curlyvee$ elimination, and the last step of each case.
+  closing step then cites $\curlyvee$ elimination, the disjunction on which it is used, and the last
+  step of each case, and nothing else.
 - Where a variable has been taken, the last step of the sub-list states the formula proved there
   again, and cites $\bigvee$ elimination. It says that the variable is not free in this formula. The
   closing step of a $\curlyvee$ elimination cites this step, not the one before it.
@@ -239,7 +244,7 @@ that of Lemma 0.1, may be arranged by the forms of formulas instead. *(Exception
 >
 > 1. Let $x$ be any string, and suppose $\mathsf N(x).$ We show $x \not\equiv \epsilon.$
 > 2. $x \equiv \mathsf 0,$ or there is an $x_1$ with $\mathsf N(x_1)$ and $x \equiv \mathsf S\ x_1$
->    [Exhaustion of $D_{\mathsf N},$ with $x$ for $y$].
+>    [Exhaustion of $D_{\mathsf N},$ with $x$ for $y,$ from the supposition of step 1].
 > 3. Case $x \equiv \mathsf 0.$ We first show $\mathsf 0 \not\equiv \epsilon.$
 >    1. Suppose $\mathsf 0 \equiv \epsilon.$
 >    2. $\mathsf{Sym}(\mathsf 0)$ [Constant], so $\mathsf{Sym}(\epsilon)$ [Substitutivity, with the supposition 3.1], so $\epsilon\ \epsilon \not\equiv \epsilon$ [S3, with $\epsilon$ for $x$ and for $u$].
@@ -260,8 +265,8 @@ that of Lemma 0.1, may be arranged by the forms of formulas instead. *(Exception
   variables. A theorem whose only letters range over variables, such as $x\ \epsilon \equiv x,$ is a
   single theorem. Its other instances follow by $\bigwedge$ elimination, with the new variables, and
   $\bigwedge$ introduction.
-- **Genuine schemas** (letters for numbers, formulas, constants, definitions) are presented in this
-  order:
+- **Genuine schemas** (with letters for numbers, terms, formulas, constants or definitions) are
+  presented in this order:
   1. a line *Letters:* that lists the letters and what they range over;
   2. one small instance, written in full;
   3. the general statement;
@@ -269,9 +274,9 @@ that of Lemma 0.1, may be arranged by the forms of formulas instead. *(Exception
      Otherwise, it would only repeat the general proof with the letters filled in, and is left out.
      *(Limited 2026-12-22.)*
   5. the general proof.
-- **A schema proof is a template.** It names its repeated step (*Step* $j$), states what the step
-  shows before how, and ends with a part *How to read it*. That part says how to write out the
-  proof for a particular choice, and shows the correspondence with the instance in a table.
+- **Repeated steps.** A schema proof that repeats a step names it (*Step* $j$), states what the step
+  shows before how, and ends with a part *How to read it*. That part says how to write out the proof
+  for a particular choice, and shows the correspondence with the instance in a table.
 - **Two kinds of "if".** A condition on the letters ("if $k$ is 1") is settled before the proof is
   written out. A case distinction about strings ("if $x \equiv y$") is a step of the proof. The text
   keeps them apart.

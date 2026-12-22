@@ -9,10 +9,11 @@ stands for is said where it is used. The second layer speaks of the following.
 - ***Sets*** and their ***elements***. An element may belong to several sets. A set $S$ is a
   ***subset*** of a set $A$ if every element of $S$ is an element of $A.$ Two sets are the same if
   they have the same elements.
-- ***Functions***. A function $F$ has a set $A$ as its ***domain***, and gives each element $a$ of
-  $A$ exactly one value $F(a).$ If all its values are elements of a set $B,$ it is a function
-  from $A$ to $B.$ Two functions are the same if they have the same domain and the same value for
-  each element of it. A function may itself be an element of a set.
+- Functions, which are now objects, and not only descriptions as in §0.2.1. A function $F$ has a set
+  $A$ as its ***domain***, and gives each element $a$ of $A$ exactly one value $F(a).$ If all its
+  values are elements of a set $B,$ it is a function from $A$ to $B.$ Two functions are the same if
+  they have the same domain and the same value for each element of it. A function may itself be an
+  element of a set.
 - The natural numbers of §0.1 form a set $\mathbb N,$ with 0, the function $\mathit{succ}$ from
   $\mathbb N$ to $\mathbb N$ that takes each $k$ to $k + 1,$ and the order $\le.$ For all numbers
   $k$ and $l,$ $k + 1$ is not 0, and $k + 1$ is $l + 1$ only if $k$ is $l.$ Also, $k \le 0$ exactly
@@ -20,12 +21,13 @@ stands for is said where it is used. The second layer speaks of the following.
   form a set $\lbrace 0, 1 \rbrace.$
 
 **Conditions.** The principles below use ***conditions***. A condition is a string of signs, written
-in a small formal language. So the first layer is enough to say what the conditions are. It has
-variables of its own, for which we write letters such as $v$ and $w,$ with different letters for
-different variables, and it has ***names*** for given elements and sets. An element or a set is
-***given*** if it has been obtained before the condition is used. A given function counts as a given
-element. A ***term*** is a variable or a name of an element. We write $s, t$ and $u$ for terms, $S$
-for a name of a set, and $\varphi$ and $\psi$ for conditions. The conditions are the following:
+in a small formal language. So the first layer is enough to say what the conditions are. The
+language has variables of its own, for which we write letters such as $v$ and $w,$ with different
+letters for different variables, and it has ***names*** for given elements and sets. An element or a
+set is ***given*** if it has been obtained before the condition is used. A given function counts as
+a given element. A term of this language is a variable or a name of an element. We write $s, t$ and
+$u$ for terms, $S$ for a name of a set, and $\varphi$ and $\psi$ for conditions. The conditions are
+the following:
 
 | Condition | Says that |
 |---|---|

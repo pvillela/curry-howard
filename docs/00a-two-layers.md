@@ -109,8 +109,9 @@ Function comprehension (principle 1 of §0.9) turns a condition that determines 
 element into a function. If "condition" were left informal, it would be unclear what a condition may
 speak of and quantify over. Informal conditions can also lead to paradoxes, such as Berry's: "the
 least number that cannot be described in fewer than twenty words" is itself described by these
-twelve words. The formal conditions of §0.9 avoid this, because none of them can say how a number is
-described. Three ways to avoid informal conditions are:
+twelve words. The formal conditions of §0.9 avoid this. The table there fixes what they can say, and
+it has no form that says of a number that some condition describes it. Three ways to avoid informal
+conditions are:
 
 1. *Formalize the conditions*, and take function comprehension as a schema, with one principle for
    each condition. This is what §0.9 does. Separation in ZF and string induction in $\mathbf M$ and
