@@ -60,7 +60,7 @@ $L_{k+1}$ from $L_k$ alone:
 
 **Example.** Let $b$ and $c$ be strings of signs. Let $s_1$ be $b,$ let $s_2$ be $c,$ and from then
 on, let $s_{k+1}$ be the concatenation of $s_k$ and $s_{k-1}.$ So $s_{k+1}$ depends on two earlier
-cases, and both are entries of $L_k.$ For instance, the last two entries of $L_3$ are $c$ and
+cases, and both are entries of $L_k.$ For example, the last two entries of $L_3$ are $c$ and
 $c\ b,$ so the new entry of $L_4$ is the concatenation of $c\ b$ and $c$:
 
 | $k$ | $s_k$ | $L_k$ |
