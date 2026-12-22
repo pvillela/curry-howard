@@ -9,13 +9,13 @@ This section has three parts: *Signs and numbers* (§0.1.1), *Recursion and indu
 
 **Signs and strings of signs.** We can recognize written signs and tell any two of them apart. We
 can write strings of signs, put two of them together, and compare two of them sign by sign. One of
-them is the empty string of signs, which has no signs. The ***concatenation*** of two strings of
-signs is the first followed by the second.
+them is the ***empty string of signs***, which has no signs. The ***concatenation*** of two strings
+of signs $a$ and $b$ is $a$ followed by $b.$ We write $a\ b$ for it.
 
 **Natural numbers.** We can count: the ***natural numbers*** $0, 1, 2, \dots$ are given, and each
 number $k$ is followed by the next, $k + 1.$ The ***length*** of a string of signs is the number of
-its signs: the empty string of signs has length 0, and a string of signs with one sign more than
-one of length $k$ has length $k + 1.$
+its signs. So the empty string of signs has length 0. A string of signs with one sign more than one
+of length $k$ has length $k + 1.$
 
 **Symbols.** However many symbols have been used, there is always another one. So a definition can
 always use new symbols. We do not distinguish a symbol from the string that consists of this symbol
@@ -46,10 +46,9 @@ Both can also go back further than to the number before.
 
 ### 0.1.3 The description
 
-**Schematic letters.** To speak about marks, terms, formulas, strings and numbers in general, we use
-letters such as $x,$ $t,$ $\varphi$ and $k,$ called ***schematic letters***. They belong to this
-description, and do not occur in the formulas of the meta-level theories. §0.2.2 lists what each
-letter ranges over.
+**Schematic letters.** To speak about marks, formulas or numbers in general, we use letters such as
+$x,$ $\varphi$ and $k,$ called ***schematic letters***. They belong to this description, and do not
+occur in the formulas of the meta-level theories. §0.2.2 lists what each letter ranges over.
 
 **Outside and inside.** Two kinds of reasoning must be kept apart: ours about the meta-level
 theories, and that of the proofs in these theories.
@@ -66,12 +65,11 @@ This section has six parts: *Marks* (§0.2.1), *Schematic letters* (§0.2.2), *T
 (§0.2.3), *Abbreviations* (§0.2.4), *Notations with dots* (§0.2.5), and *Free variables and
 substitution* (§0.2.6).
 
-This section describes the languages of $\mathbf M$ and its extensions. The first layer has no
-*sets* (§0.9.1), so the formulas of a language are not given all at once. They are given by the
-rules of §0.2.3, which let us check, for any given string of marks, whether it is a formula. An
-extension (§0.5) can have more marks than $\mathbf M,$ but its terms and formulas are formed, read
-and interpreted in the same way. So everything in this section and in §0.3 applies to $\mathbf M$
-and to all its extensions.
+This section describes the languages of $\mathbf M$ and its extensions. The formulas of a language
+are not given all at once. They are given by the rules of §0.2.3, which let us check, for any given
+string of marks, whether it is a formula. An extension (§0.5) can have more marks than $\mathbf M,$
+but its terms and formulas are formed and read in the same way. So everything in this section and in
+§0.3 applies to $\mathbf M$ and to all its extensions.
 
 ### 0.2.1 Marks
 
@@ -79,11 +77,9 @@ This subsection has two parts: *The kinds of marks* (§0.2.1.1) and *What the ma
 
 #### 0.2.1.1 The kinds of marks
 
-Marks are used to form terms, which denote strings, and formulas, which say something
-about strings. §0.2.3 gives the exact rules. There are seven kinds of marks. Those of the second,
-third and fourth kind form the ***vocabulary***. The table shows the vocabulary of $\mathbf M,$
-which is called the ***basic vocabulary***. An extension of $\mathbf M$ can have further marks of
-these three kinds.
+Marks are used to form terms, which denote strings, and formulas, which say something about strings.
+§0.2.3 gives the exact rules. There are seven kinds of marks. The table shows the marks of
+$\mathbf M$:
 
 | Kind | Used to | Marks |
 |---|---|---|
@@ -94,6 +90,10 @@ these three kinds.
 | ***Equality*** | form a formula from two terms | $\equiv$ |
 | ***Logical marks*** | form formulas from formulas | $\sharp, \curlywedge, \curlyvee, \Rightarrow, \bigwedge, \bigvee$ |
 | ***Punctuation*** | show how terms and formulas are built | parentheses and the comma |
+
+The constants, function marks and class marks of a theory form its ***vocabulary***. That of
+$\mathbf M$ is called the ***basic vocabulary***. An extension of $\mathbf M$ can have further marks
+of these three kinds.
 
 The marks $\bigwedge$ and $\bigvee$ are called ***quantifiers***. They form a formula from a
 variable and a formula. The mark $\sharp$ is a formula by itself.
@@ -139,8 +139,8 @@ The basic vocabulary has this meaning:
 | $D$ | definitions (§0.5) |
 | $s, t, e$ | terms (§0.2.3) |
 | $\varphi, \psi, \chi, \theta, \delta$ | formulas (§0.2.3) |
-| $\Gamma, \Delta$ | finite lists of formulas |
-| $a, b$ | strings |
+| $\Gamma, \Delta$ | finite sequences of formulas |
+| $a, b$ | strings of signs, in particular strings of symbols |
 | $h, i, j, k, l, p, q, r$ | numbers used for counting and indexing |
 
 A schematic letter with an index or a prime, such as $t_1,$ $\varphi_i$ or $u',$ ranges over the
@@ -154,15 +154,6 @@ variable must then be shown. Other schematic letters may stand for the same thin
 and $t$ may be the same term, and $Q_1$ and $Q_2$ the same class mark. Where they must differ, this
 is said.
 
-**Definition 0.1 (schema, instance).** A string of signs written with schematic letters is a
-***schema***. Each choice of what its letters stand for gives an ***instance*** of it. A schema is
-not itself a formula of $\mathbf M$ or of one of its extensions, because the letters are not marks.
-For example, $(\varphi \Rightarrow \psi)$ is a schema, with one instance for each choice of two
-formulas $\varphi$ and $\psi.$ Likewise, $x \equiv y$ is a schema, and
-$\mathsf v_0 \equiv \mathsf v_1$ is one of its instances. Here $x$ and $y$ are different variables,
-as just said. There is one exception: a theorem whose only letters range over variables. There, the
-letters stand for fixed variables, and the theorem is not called a schema (§0.6.2.1).
-
 **Telling letters from marks.** Marks are printed in sans-serif type, such as $\mathsf{Sym},$
 $\mathsf{cond}$ and $\mathsf v_0,$ or are special signs, such as $\ast,$ $\equiv$ and $\curlywedge.$
 Schematic letters are printed in italic, such as $x,$ $t$ and $P,$ or are Greek letters, such as
@@ -170,17 +161,17 @@ $\varphi$ and $\Gamma.$ There is one exception: the Greek letter $\epsilon$ is a
 the $\mathsf v$ of $\mathsf v_0$ (sans-serif) is part of a mark, while $v$ (italic) is a schematic
 letter for variables.
 
-**Lists.** A ***list*** is a finite sequence of things of one kind (terms, variables or formulas),
-written with one schematic letter and the indices $1, \dots, k$: for example, $t_1, \dots, t_k$ is
-a list of $k$ terms. Like the strings of signs of §0.1, lists belong to the description. The number
-$k$ is the length of the list. It may be 0 only where this is said. Written out,
-$t_1, \dots, t_k$ is the terms one after the other, separated by commas. For $k$ equal to 0, it is
-nothing. Other notations for lists are defined in §0.2.5.
+**Lists.** A ***list*** is a finite sequence of things of one kind, such as terms, formulas or
+numbers, written with one schematic letter and the indices $1, \dots, k$: for example,
+$t_1, \dots, t_k$ is a list of $k$ terms. Like the strings of signs of §0.1, lists belong to the
+description. The number $k$ is the length of the list. It may be 0 only where this is said. Written
+out, $t_1, \dots, t_k$ is the terms one after the other, separated by commas. For $k$ equal to 0, it
+is nothing. Other notations for lists are defined in §0.2.5.
 
 ### 0.2.3 Terms and formulas
 
-This subsection has three parts: *How they are formed* (§0.2.3.1), *Recognizing them* (§0.2.3.2),
-and *What formulas say* (§0.2.3.3).
+This subsection has four parts: *How they are formed* (§0.2.3.1), *Recognizing them* (§0.2.3.2),
+*What formulas say* (§0.2.3.3), and *Schemas* (§0.2.3.4).
 
 #### 0.2.3.1 How they are formed
 
@@ -203,17 +194,17 @@ parts. This matters for two reasons. The formulas are not given all at once, but
 procedure (§0.2). And proofs are checked by inspecting their formulas (§0.3), which presupposes that
 formulas can be recognized.
 
-- *The first mark decides which form is possible.* The empty string has no first mark, and is
-  neither a term nor a formula.
-  - For a term: a variable or a constant must be the whole string. A function mark $f$ can only
-    begin $f(t_1, \dots, t_k),$ where $k$ is the arity of $f.$ No other mark can begin a term.
+- *The first mark decides which form is possible.* The empty string of signs has no first mark, and
+  is neither a term nor a formula.
+  - For a term: a variable or a constant must be the whole string of marks. A function mark $f$ can
+    only begin $f(t_1, \dots, t_k),$ where $k$ is the arity of $f.$ No other mark can begin a term.
   - For a formula: a class mark $P$ can only begin $P(t).$ The mark $\sharp$ must be the whole
-    string. An opening parenthesis can only begin one of $(\varphi \curlywedge \psi),$
+    string of marks. An opening parenthesis can only begin one of $(\varphi \curlywedge \psi),$
     $(\varphi \curlyvee \psi)$ and $(\varphi \Rightarrow \psi).$ A quantifier can only begin
     $\bigwedge x\ \varphi$ or $\bigvee x\ \varphi.$ A variable, a constant or a function mark can
     only begin $s \equiv t.$ No other mark can begin a formula.
-- *Counting parentheses finds the parts.* The ***depth*** of a mark in a string is the number of
-  opening parentheses before it, minus the number of closing ones.
+- *Counting parentheses finds the parts.* The ***depth*** of a mark in a string of marks is the
+  number of opening parentheses before it, minus the number of closing ones before it.
   - In $f(t_1, \dots, t_k),$ the second mark is an opening parenthesis, the last one is a closing
     parenthesis, and every mark between them has depth at least 1. The commas between the $t_j$ are
     those at depth 1. Commas inside a $t_j$ are deeper. The number of parts between these commas
@@ -227,30 +218,48 @@ formulas can be recognized.
     is the rest.
 - *Repeat on the parts.* Each part must be a term or a formula, as the form requires. It is shorter
   than the whole, so the procedure ends.
-- *Reject everything else.* If one of these conditions fails, for the string or for one of its
-  parts, then the string is not a term or a formula. For example,
+- *Reject everything else.* If one of these conditions fails, for the string of marks or for one of
+  its parts, then it is not a term or a formula. For example,
   $\ast(\mathsf v_0, \mathsf v_1, \mathsf v_2)$ is not a term, because $\ast$ has arity 2.
 
-At each stage, only one form and one way of splitting are possible. So every term and formula is
-formed in exactly one way. This is called ***unique reading***. It is what makes definitions by the
-form of a formula possible: for each formula, exactly one clause applies, with one choice of parts.
-The facts about depth used above (the parentheses of every term and formula are balanced, and the
-parts lie at the depths stated) are proved by induction on the length of the term or formula (§0.1).
+At each stage, only one form and one way of splitting are possible. So every term and formula can be
+read in only one way. This is called ***unique reading***. It makes definitions by the form of a
+formula possible: for each formula, exactly one clause applies, with one choice of parts. The
+following lemma states this, and proves the facts about depth that were used above. The proof
+belongs to the description. Every proof begins with a label in italics, such as *Proof.*, and ends
+with the sign ∎.
+
+**Lemma 0.1 (unique reading).** Every string of marks is a term or a formula in at most one way: it
+has at most one of the forms of §0.2.3.1, with at most one choice of parts.
+
+*Proof.*
+
+1. In every term and formula, the number of opening parentheses is that of closing ones, every mark has depth at least 0, and every comma and every $\curlywedge,$ $\curlyvee$ and $\Rightarrow$ has depth at least 1. We prove this by induction on the length, according to the form:
+   1. A variable, a constant and $\sharp$ contain no parentheses, and none of the other marks named.
+   2. In $f(t_1, \dots, t_k)$ and $P(t),$ the first two marks have depth 0. Each part contains as many opening as closing parentheses, by the induction hypothesis. So the commas between the parts have depth 1, and so has the last closing parenthesis. A mark in a part is deeper by 1 than in the part alone, so its depth is at least 1.
+   3. In $(\varphi \curlywedge \psi),$ $(\varphi \curlyvee \psi)$ and $(\varphi \Rightarrow \psi),$ the first mark has depth 0. The mark between $\varphi$ and $\psi$ and the last closing parenthesis have depth 1, and a mark in $\varphi$ or $\psi$ has depth at least 1, for the same reasons.
+   4. In $s \equiv t,$ $\bigwedge x\ \varphi$ and $\bigvee x\ \varphi,$ a mark in a part has the same depth as in the part alone, and the other marks have depth 0. So the statement follows from the induction hypothesis.
+2. The form is determined. A term contains no $\equiv,$ and its first mark shows its form. A formula that begins with a variable, a constant or a function mark has the form $s \equiv t,$ and so contains $\equiv$ and is not a term. For every other formula, the first mark shows the form, except for the three forms that begin with a parenthesis. These are told apart in step 3.2.
+3. The parts are determined.
+   1. In $f(t_1, \dots, t_k),$ a comma in a part has depth at least 2, by step 1. So the commas between the parts are exactly those at depth 1.
+   2. In the three forms with two formulas, the mark between $\varphi$ and $\psi$ is, for the same reason, the only $\curlywedge,$ $\curlyvee$ or $\Rightarrow$ at depth 1. So it also shows which of the three forms it is.
+   3. In $s \equiv t,$ the mark $\equiv$ occurs only once, since terms contain no $\equiv.$
+   4. In $P(t),$ $\bigwedge x\ \varphi$ and $\bigvee x\ \varphi,$ the parts are what is left when the marks that belong to the form are removed. ∎
 
 #### 0.2.3.3 What formulas say
 
-Formulas are read as follows. ***Absurdity*** is a statement that is never true.
+***Absurdity*** is a statement that is never true. Formulas are read as follows:
 
 | Formula | Read as |
 |---|---|
 | $s \equiv t$ | $s$ and $t$ are the same string |
 | $P(t)$ | $t$ belongs to the class that $P$ denotes |
-| $\sharp$ | absurdity |
-| $(\varphi \curlywedge \psi)$ | $\varphi$ and $\psi$ |
-| $(\varphi \curlyvee \psi)$ | $\varphi$ or $\psi$ |
-| $(\varphi \Rightarrow \psi)$ | if $\varphi,$ then $\psi$ |
-| $\bigwedge x\ \varphi$ | for every string $x,$ $\varphi$ |
-| $\bigvee x\ \varphi$ | there is a string $x$ such that $\varphi$ |
+| $\sharp$ | *absurdity* |
+| $(\varphi \curlywedge \psi)$ | $\varphi$ *and* $\psi$ |
+| $(\varphi \curlyvee \psi)$ | $\varphi$ *or* $\psi$ |
+| $(\varphi \Rightarrow \psi)$ | *if* $\varphi,$ *then* $\psi$ |
+| $\bigwedge x\ \varphi$ | *for every* string $x,$ $\varphi$ |
+| $\bigvee x\ \varphi$ | *there is* a string $x$ *such that* $\varphi$ |
 
 For example, $\mathsf{Sym}(t)$ says that $t$ is a symbol. With these readings and the meanings of
 the marks (§0.2.1), each formula says something about strings. The meanings help to read formulas,
@@ -262,9 +271,23 @@ $(\varphi \curlywedge \psi)$ is called the ***conjunction*** of $\varphi$ and $\
 $(\varphi \Rightarrow \psi),$ $\varphi$ is the ***premise***, and $\psi$ the ***conclusion***. If
 the premise is a conjunction, the formulas joined in it are also called premises.
 
-**Similar signs.** The logical marks must not be confused with the signs
-$\bot, \wedge, \vee, \to, \forall, \exists,$ which later chapters use in the formulas of
-object-level systems.
+**Similar signs.** The logical marks must not be confused with the similar signs, such as $\wedge,$
+$\to$ and $\forall,$ which later chapters use in the formulas of object-level systems.
+
+#### 0.2.3.4 Schemas
+
+**Definition 0.1 (schema, instance).** A string of signs written with schematic letters is a
+***schema***. Each choice of what its letters stand for gives an ***instance*** of it.
+
+- A schema is not itself a formula of $\mathbf M$ or of one of its extensions, because the letters
+  are not marks.
+- There is one exception: a theorem whose only letters range over variables. There, the letters
+  stand for fixed variables, and the theorem is not called a schema (§0.6.2.1).
+
+**Example.** $(\varphi \Rightarrow \psi)$ is a schema, with one instance for each choice of two
+formulas $\varphi$ and $\psi.$ Likewise, $x \equiv y$ is a schema, and
+$\mathsf v_0 \equiv \mathsf v_1$ is one of its instances. Here $x$ and $y$ are different variables
+(§0.2.2).
 
 ### 0.2.4 Abbreviations
 
@@ -276,12 +299,13 @@ This subsection has two parts: *The abbreviations* (§0.2.4.1) and *Omitting par
 |---|---|
 | $(s\ t)$ | $\ast(s, t)$ |
 | $\sim\negthinspace\varphi$ | $(\varphi \Rightarrow \sharp)$ |
-| $s \not\equiv t$ | $\sim\negthinspace(s \equiv t)$ |
+| $s \not\equiv t$ | $(s \equiv t \Rightarrow \sharp)$ |
 | $(\varphi \Leftrightarrow \psi)$ | $((\varphi \Rightarrow \psi) \curlywedge (\psi \Rightarrow \varphi))$ |
 | $\bigwedge x : P\ \ \varphi$ | $\bigwedge x\ (P(x) \Rightarrow \varphi)$ |
 | $\bigvee x : P\ \ \varphi$ | $\bigvee x\ (P(x) \curlywedge \varphi)$ |
 
-The formula $\sim\negthinspace\varphi$ is called the ***negation*** of $\varphi.$
+The formula $\sim\negthinspace\varphi$ is called the ***negation*** of $\varphi.$ So
+$s \not\equiv t$ is the negation of $s \equiv t.$
 
 #### 0.2.4.2 Omitting parentheses
 
@@ -298,8 +322,7 @@ strength of the signs shows where they belong. From the strongest to the weakest
 A part that stands between two signs belongs to the stronger one. So the parentheses are restored
 around the stronger sign first. In particular, a quantifier or $\sim$ applies to the whole equation
 after it: in $\bigwedge x\ x \equiv y\ z,$ the quantifier applies to $x \equiv y\ z.$ But it does
-not apply to a further formula that is joined by $\curlywedge,$ $\curlyvee,$ $\Rightarrow$ or
-$\Leftrightarrow.$ For example:
+not apply to a further formula that is joined to it by a weaker sign. For example:
 
 | Written | With its parentheses restored | Not |
 |---|---|---|
@@ -317,8 +340,8 @@ equation in $\sim\negthinspace(s \equiv t).$ They do not belong to the formula.
 ### 0.2.5 Notations with dots
 
 The letters that range over numbers give the lengths of lists (§0.2.2), and positions in them. A
-notation with dots stands for one string of signs once these numbers are chosen. It is defined by
-recursion on $k$ (§0.1). The last column writes every parenthesis, without the conventions of
+***notation with dots*** stands for one string of signs once these numbers are chosen. It is defined
+by recursion on $k$ (§0.1). The last column writes every parenthesis, without the conventions of
 §0.2.4:
 
 | Notation | Smallest case | From $k$ to $k + 1$ | For $k = 3,$ with all parentheses |
@@ -329,10 +352,11 @@ recursion on $k$ (§0.1). The last column writes every parenthesis, without the 
 | $\varphi_1 \curlywedge \dots \curlywedge \varphi_k$ | $k = 1$: $\varphi_1$ | $(\varphi_1 \curlywedge \dots \curlywedge \varphi_k) \curlywedge \varphi_{k+1}$ | $((\varphi_1 \curlywedge \varphi_2) \curlywedge \varphi_3)$ |
 | $\varphi_1 \curlyvee \dots \curlyvee \varphi_k$ | $k = 1$: $\varphi_1$ | $(\varphi_1 \curlyvee \dots \curlyvee \varphi_k) \curlyvee \varphi_{k+1}$ | $((\varphi_1 \curlyvee \varphi_2) \curlyvee \varphi_3)$ |
 
-For example, for $k$ equal to 2, with the abbreviations of §0.2.4, the notations stand for
-$\bigwedge x_1 \bigwedge x_2\ \varphi,$ $\bigvee x_1 \bigvee x_2\ \varphi,$ $x_1\ x_2,$
-$\varphi_1 \curlywedge \varphi_2$ and $\varphi_1 \curlyvee \varphi_2.$ The same notations are used
-with other letters, and for lists that begin at another position, such as $x_j \cdots x_k.$
+**Example.** For $k$ equal to 2, with the abbreviations of §0.2.4, the first notation stands for
+$\bigwedge x_1 \bigwedge x_2\ \varphi,$ and the third for $x_1\ x_2.$
+
+**Other letters and positions.** The same notations are used with other letters, and for lists that
+begin at another position, such as $x_j \cdots x_k.$
 
 **No letters in formulas.** A formula of a meta-level theory never contains a letter such as $k.$
 Once the numbers are chosen, a notation with dots stands for the string of signs that its recursive
@@ -340,7 +364,7 @@ definition produces, such as $x_1\ x_2.$ It is a string of marks once the other 
 too.
 
 **Lists made of parts.** A list may be written as several parts in a row, such as
-$c, x_1, \dots, x_k$ or $\varphi_1, \dots, \varphi_k, \psi.$ It is then the list of the members of
+$c, x_1, \dots, x_k$ or $\varphi_1, \dots, \varphi_k, \psi.$ It is then the list of the things in
 the parts, in that order, numbered again from 1. A notation with dots for such a list means that
 notation for the renumbered list. For example, $c\ x_1 \cdots x_k$ is $t_1 \cdots t_{k+1},$ where
 $t_1$ is $c$ and $t_{j+1}$ is $x_j.$ So it is $c$ if $k$ is 0, and $(c\ x_1)\ x_2$ if $k$ is 2.
@@ -353,38 +377,48 @@ $\curlywedge$ and $\curlyvee$ are used only with lists of length at least 1.
 
 ### 0.2.6 Free variables and substitution
 
-In $\bigwedge x\ \varphi$ and $\bigvee x\ \varphi,$ the quantifier ***binds*** $x$: every
-occurrence of $x$ in these formulas is ***bound***. An occurrence of a variable that is not
-bound by any quantifier is ***free***. A variable is ***free in*** a formula if it has a free
-occurrence there, and it is free in $\Gamma$ if it is free in some formula of $\Gamma.$
-Every variable in a term is free in that term.
+This subsection has three parts: *Free and bound variables* (§0.2.6.1), *Substitution* (§0.2.6.2),
+and *Substituting variables* (§0.2.6.3).
 
-***Substitution*** replaces the free occurrences of a variable by a term. For a term $s,$
-$s[t/x]$ is $s$ with $t$ in place of every occurrence of $x.$ For a formula $\varphi,$ there are
-two cases. If $x$ is not free in $\varphi,$ then $\varphi[t/x]$ is $\varphi.$ If $x$ is free in
-$\varphi,$ then $\varphi[t/x]$ is defined by the form of $\varphi$:
+#### 0.2.6.1 Free and bound variables
 
-- If $\varphi$ begins with no quantifier, the substitution is carried out in each of its parts.
-- If $\varphi$ is $\bigwedge y\ \psi$ and $y$ is not free in $t,$ then $\varphi[t/x]$ is
-  $\bigwedge y\ \psi[t/x].$
-- If $\varphi$ is $\bigwedge y\ \psi$ and $y$ is free in $t,$ then $\varphi[t/x]$ is
-  $\bigwedge z\ \psi[z/y][t/x],$ where $z$ is the first of the variables
-  $\mathsf v_0, \mathsf v_1, \dots$ that occurs neither in $\psi$ nor in $t.$ This keeps the
-  variable $y$ of $t$ from being bound.
-- The same holds for $\bigvee.$
+- In $\bigwedge x\ \varphi$ and $\bigvee x\ \varphi,$ the quantifier ***binds*** $x.$ Every
+  occurrence of $x$ in these formulas is ***bound***.
+- An occurrence of a variable that is not bound by any quantifier is ***free***.
+- A variable is ***free in*** a formula if it has a free occurrence there. It is free in $\Gamma$ if
+  it is free in some formula of $\Gamma.$ Every variable in a term is free in that term.
+
+#### 0.2.6.2 Substitution
+
+**Definition 0.2 (substitution).** ***Substitution*** replaces the free occurrences of a variable
+$x$ by a term $t.$
+
+- For a term $s,$ $s[t/x]$ is $s$ with $t$ in place of every occurrence of $x.$
+- For a formula $\varphi$ in which $x$ is not free, $\varphi[t/x]$ is $\varphi.$
+- For a formula $\varphi$ in which $x$ is free, $\varphi[t/x]$ is defined by the form of $\varphi$:
+  - If $\varphi$ begins with no quantifier, the substitution is carried out in each of its parts.
+  - If $\varphi$ is $\bigwedge y\ \psi$ and $y$ is not free in $t,$ then $\varphi[t/x]$ is
+    $\bigwedge y\ \psi[t/x].$
+  - If $\varphi$ is $\bigwedge y\ \psi$ and $y$ is free in $t,$ then $\varphi[t/x]$ is
+    $\bigwedge z\ \psi[z/y][t/x],$ where $z$ is the first of the variables
+    $\mathsf v_0, \mathsf v_1, \dots$ that occurs neither in $\psi$ nor in $t.$ This keeps the
+    variable $y$ of $t$ from being bound.
+  - The same holds for $\bigvee.$
 
 This is a recursion on the length of $\varphi$ (§0.1): each case uses the substitution only for
-formulas shorter than $\varphi.$ In the third case, $\psi[z/y]$ is as long as $\psi,$ because one
+formulas shorter than $\varphi.$ Where $z$ is used, $\psi[z/y]$ is as long as $\psi,$ because one
 variable replaces another.
 
 The notation $[t/x]$ belongs to this description, and not to the languages of the meta-level
 theories. It applies only to what stands directly before it, so $\bigwedge y\ \psi[t/x]$ is
 $\bigwedge y\ (\psi[t/x]).$
 
+#### 0.2.6.3 Substituting variables
+
 Two facts about substitution are used later. They are proved by induction on the length of the
 formula (§0.1), and belong to the description.
 
-**Lemma 0.1 (substituting variables).** Let $\varphi$ be a formula, and $x$ a variable.
+**Lemma 0.2 (substituting variables).** Let $\varphi$ be a formula, and $x$ a variable.
 
 1. $\varphi[x/x]$ is $\varphi.$
 2. If $z$ is a variable that does not occur in $\varphi,$ then $\varphi[z/x][x/z]$ is $\varphi.$
@@ -407,7 +441,7 @@ then $z$ by $x$ gives $s$ back.
       give the part back, for terms as just said, and for formulas by the induction hypothesis.
    2. $\varphi$ is $\bigwedge y\ \psi.$ Then $y$ is not $x,$ as in part 1, and $y$ is not $z,$
       since $z$ does not occur in $\varphi.$ So $y$ is free neither in $z$ nor in $x,$ and the
-      third clause of substitution never applies. Hence $\varphi[z/x][x/z]$ is
+      clause of substitution that uses a new variable never applies. Hence $\varphi[z/x][x/z]$ is
       $\bigwedge y\ \psi[z/x][x/z],$ which is $\varphi$ by the induction hypothesis. The same holds
       for $\bigvee.$ ∎
 
@@ -416,23 +450,26 @@ then $z$ by $x$ gives $s$ back.
 This section has three parts: *The rules* (§0.3.1), *Derived rules for equality* (§0.3.2), and
 *Three kinds of proof* (§0.3.3).
 
-$\Gamma \vdash \varphi$ says that $\varphi$ is ***provable*** from the ***assumptions*** $\Gamma.$
-This notation belongs to the description too. The list $\Gamma$ may be empty. $\Gamma, \varphi$ is
-the list $\Gamma$ with $\varphi$ added at the end, and $\vdash \varphi$ means that $\varphi$ is
-provable from the empty list.
-
-The table in §0.3.1 defines exactly when $\Gamma \vdash \varphi$ holds. Each row is a rule of logic.
-Like a formula with $\Rightarrow,$ a rule has premises and a conclusion: if its premises hold, then
-so does its conclusion. $\Gamma \vdash \varphi$ holds if it can be obtained by applying these rules
-finitely often. A proof is such a sequence of applications, in which each one uses only premises
-that have been obtained before. For a logical mark, an ***introduction*** rule says how to prove a
-formula formed with it, and an ***elimination*** rule says how to use one.
-
-For example, the rule $\Rightarrow$ introduction says: if $\psi$ is provable from the
-assumptions $\Gamma$ together with $\varphi,$ then $\varphi \Rightarrow \psi$ is provable
-from $\Gamma$ alone.
-
 ### 0.3.1 The rules
+
+This subsection has two parts: *The table of rules* (§0.3.1.1) and *Comments on the rules*
+(§0.3.1.2).
+
+#### 0.3.1.1 The table of rules
+
+Most rules of logic are about one logical mark. An ***introduction*** rule for a mark says how to
+prove a formula formed with it, and an ***elimination*** rule says how to use one.
+
+**Definition 0.3 (provable).** $\Gamma \vdash \varphi$ says that $\varphi$ is ***provable*** from
+the ***assumptions*** $\Gamma.$ It holds if it can be obtained by applying the rules in the table
+below finitely often.
+
+- The list $\Gamma$ may be empty. $\Gamma, \varphi$ is the list $\Gamma$ with $\varphi$ added at the
+  end, and $\vdash \varphi$ means that $\varphi$ is provable from the empty list.
+- Each row of the table is a rule of logic. Like a formula with $\Rightarrow,$ a rule has premises
+  and a conclusion: if its premises hold, then so does its conclusion.
+- A proof is a sequence of applications of these rules, in which each one uses only premises that
+  have been obtained before.
 
 | Rule | Premises | Conclusion |
 |---|---|---|
@@ -454,25 +491,33 @@ from $\Gamma$ alone.
 | Reflexivity | none | $\Gamma \vdash t \equiv t$ |
 | Substitutivity | $\Gamma \vdash s \equiv t$ and $\Gamma \vdash \varphi[s/x]$ | $\Gamma \vdash \varphi[t/x]$ |
 
-Assumption, Axiom, Stipulation and Reflexivity have no premise of the form $\Gamma \vdash \psi.$
-Axiom, Stipulation and Reflexivity are stated for any $\Gamma.$ Stating them for the empty list
-alone would give the same theorems, by Weakening.
+**Example.** The rule $\Rightarrow$ introduction says: if $\psi$ is provable from the assumptions
+$\Gamma$ together with $\varphi,$ then $\varphi \Rightarrow \psi$ is provable from $\Gamma$ alone.
 
-Weakening says that further assumptions do no harm. In particular, what is provable from the empty
-list may be used under any assumptions.
+The notation $\Gamma \vdash \varphi$ belongs to the description.
 
-Whether a step of a proof follows a rule can be seen from how its formulas are written. For example,
-$\Rightarrow$ elimination leads from $\varphi \Rightarrow \psi$ and $\varphi$ to $\psi,$ whatever
-$\varphi$ and $\psi$ say, and whether they are true or not. So proofs can be checked without knowing
-what the formulas mean, and the first layer is enough for this.
+#### 0.3.1.2 Comments on the rules
 
-Systems of rules like these are usually called natural deduction. In other texts about it, the last
-two rules often have other names: Reflexivity is the introduction rule for equality, and
-Substitutivity its elimination rule.
+**Rules that start a proof.** Some rules have no premise with $\vdash,$ such as Axiom. A proof can
+only start with these. Axiom, Stipulation and Reflexivity are stated for any $\Gamma.$ Stating them
+for the empty list alone would give the same theorems, by Weakening.
 
-What is provable depends on the theory. In $\mathbf M,$ there are no defining stipulations. In an
-extension of $\mathbf M,$ there are those of its definitions. A theorem of $\mathbf M,$ or of
-an extension, is a formula $\varphi$ with $\vdash \varphi$ in that theory.
+**Weakening.** This rule says that further assumptions do no harm. In particular, what is provable
+from the empty list may be used under any assumptions.
+
+**Checking a proof.** Whether a step of a proof follows a rule can be seen from how its formulas are
+written. For example, $\Rightarrow$ elimination leads from $\varphi \Rightarrow \psi$ and $\varphi$
+to $\psi,$ whatever $\varphi$ and $\psi$ say, and whether they are true or not. So proofs can be
+checked without knowing what the formulas mean, and the first layer is enough for this.
+
+**Names in other texts.** A system of rules like these, with introduction and elimination rules, is
+called ***natural deduction***. In other texts about it, the last two rules often have other names:
+Reflexivity is the introduction rule for equality, and Substitutivity its elimination rule. This
+helps to compare the rules above with those of other systems.
+
+**Theorems.** What is provable depends on the theory. In $\mathbf M,$ there are no defining
+stipulations. In an extension of $\mathbf M,$ there are those of its definitions. A theorem of
+$\mathbf M,$ or of an extension, is a formula $\varphi$ with $\vdash \varphi$ in that theory.
 
 ### 0.3.2 Derived rules for equality
 
@@ -481,10 +526,10 @@ letters range over other things than variables, such as terms, formulas or numbe
 a line *Letters*, which lists the letters and what they range over, and a line *Instance*, which
 writes out one instance. The general statement follows, after the word *Statement*.
 
-**How the first proofs are written.** In the proofs of Lemmas 0.2 and 0.3, each step states what is
+**How the first proofs are written.** In the proofs of Lemmas 0.3 and 0.4, each step states what is
 provable. The brackets after it name the rule, and the earlier steps that it uses.
 
-**Lemma 0.2 (symmetry and transitivity).**
+**Lemma 0.3 (symmetry and transitivity).**
 
 *Letters:* $\Gamma,$ a list of formulas; $s,$ $t$ and $e,$ terms.
 
@@ -503,12 +548,10 @@ part supposes. By Assumption, they are provable from $\Gamma.$ So the parts give
 
 *Proof.*
 
-1. Choose a variable $x$ that does not occur in $s,$ and let $\varphi$ be $x \equiv s.$ Then
-   $\varphi[s/x]$ is $s \equiv s,$ and $\varphi[t/x]$ is $t \equiv s.$
+1. Let $x$ be the first of the variables $\mathsf v_0, \mathsf v_1, \dots$ that does not occur in $s,$ and let $\varphi$ be $x \equiv s.$ Then $\varphi[s/x]$ is $s \equiv s,$ and $\varphi[t/x]$ is $t \equiv s.$
    1. $\Gamma \vdash s \equiv s$ [Reflexivity].
    2. $\Gamma \vdash t \equiv s$ [Substitutivity, from $\Gamma \vdash s \equiv t$ and 1.1].
-2. Choose a variable $x$ that does not occur in $e,$ and let $\varphi$ be $e \equiv x.$ Then
-   $\varphi[s/x]$ is $e \equiv s,$ and $\varphi[t/x]$ is $e \equiv t.$
+2. Let $x$ be the first of the variables $\mathsf v_0, \mathsf v_1, \dots$ that does not occur in $e,$ and let $\varphi$ be $e \equiv x.$ Then $\varphi[s/x]$ is $e \equiv s,$ and $\varphi[t/x]$ is $e \equiv t.$
    1. $\Gamma \vdash e \equiv t$ [Substitutivity, from $\Gamma \vdash s \equiv t$ and
       $\Gamma \vdash e \equiv s$].
 3. By §0.2.4, $s \not\equiv t$ is $s \equiv t \Rightarrow \sharp,$ and $t \not\equiv s$ is
@@ -519,9 +562,10 @@ part supposes. By Assumption, they are provable from $\Gamma.$ So the parts give
    4. $\Gamma, t \equiv s \vdash \sharp$ [by $\Rightarrow$ elimination, from 3.3 and 3.2].
    5. $\Gamma \vdash t \not\equiv s$ [by $\Rightarrow$ introduction, from 3.4]. ∎
 
-A statement of this kind is a ***derived rule***. Each use of it stands for the steps of its proof.
-Part 1 is called ***Symmetry***, and part 2 ***Transitivity***. Part 3 is Symmetry for
-$\not\equiv.$
+A statement that $\Gamma \vdash \varphi$ holds whenever certain other statements of this form hold
+is a ***derived rule***. Each use of it stands for the steps of its proof. The three parts of the
+lemma are derived rules. Part 1 is called ***Symmetry***, and part 2 ***Transitivity***. Part 3 is
+Symmetry for $\not\equiv.$
 
 ### 0.3.3 Three kinds of proof
 
@@ -535,18 +579,23 @@ The word "proof" can refer to three things, which must be kept apart:
   proofs are written in English (§0.6).
 - **Proofs that belong to the description.** They show something about the meta-level theories
   themselves, or about the notions with which we describe them. Some need only the first layer, such
-  as the proofs of Lemmas 0.1 to 0.5, Lemma 0.16 and Theorem 0.18. The proofs in §0.9 and §0.11 use
-  the second layer, for example to show that $\sharp$ is not a theorem of any meta-level theory.
+  as the proofs of Lemmas 0.1 to 0.6. The proofs in §0.9 and §0.11 use the second layer, for example
+  to show that $\sharp$ is not a theorem of any meta-level theory.
 
 ## 0.4 The axioms
 
 This section has three parts: *Closures* (§0.4.1), *The fundamental axioms* (§0.4.2), and *The
 axioms for cond* (§0.4.3).
 
-This section lists the axioms of $\mathbf M$ and of its extensions. These are the formulas that the
-rule Axiom (§0.3.1) allows in a proof without proving them.
+The axioms of $\mathbf M$ and of its extensions are the formulas that the rule Axiom (§0.3.1) allows
+in a proof without proving them.
 
 ### 0.4.1 Closures
+
+This subsection has two parts: *The closure of a formula* (§0.4.1.1) and *The order of the
+quantifiers* (§0.4.1.2).
+
+#### 0.4.1.1 The closure of a formula
 
 When a formula $\varphi$ with free variables is given as an axiom, the axiom is its
 ***closure***: $\varphi$ with $\bigwedge x$ in front for each free variable $x,$ the one with the
@@ -554,15 +603,17 @@ lowest index outermost. For example, if $\mathsf v_3$ and $\mathsf v_1$ are free
 closure is $\bigwedge \mathsf v_1 \bigwedge \mathsf v_3\ \varphi.$ The same holds for the defining
 stipulations in §0.5 and the theorems in §0.7.
 
+#### 0.4.1.2 The order of the quantifiers
+
 Two formulas $\varphi$ and $\psi$ ***can be proved from each other*** if $\varphi \vdash \psi$ and
 $\psi \vdash \varphi.$
 
 Another order of the quantifiers would give the same theorems. Any two orders can be turned into
-each other by exchanging neighbouring quantifiers, and Lemma 0.3 shows that one exchange does not
+each other by exchanging neighbouring quantifiers, and Lemma 0.4 shows that one exchange does not
 change what can be proved. For an exchange further inside, first remove the outer quantifiers by
 $\bigwedge$ elimination, and afterwards put them back by $\bigwedge$ introduction.
 
-**Lemma 0.3 (order of quantifiers).**
+**Lemma 0.4 (order of quantifiers).**
 
 *Letters:* $\varphi,$ a formula; $x$ and $y,$ variables.
 
@@ -579,11 +630,11 @@ other.
 
 *Proof.* Let $\Gamma$ be the list whose only formula is $\bigwedge x \bigwedge y\ \varphi.$ We prove
 $\Gamma \vdash \bigwedge y \bigwedge x\ \varphi.$ The converse is the same, with $x$ and $y$
-exchanged. By Lemma 0.1, part 1, substituting a variable for itself changes nothing.
+exchanged. Lemma 0.2, part 1, says that substituting a variable for itself changes nothing.
 
 1. $\Gamma \vdash \bigwedge x \bigwedge y\ \varphi$ [Assumption].
-2. $\Gamma \vdash \bigwedge y\ \varphi$ [by $\bigwedge$ elimination, with $x$ for $x,$ from 1].
-3. $\Gamma \vdash \varphi$ [by $\bigwedge$ elimination, with $y$ for $y,$ from 2].
+2. $\Gamma \vdash \bigwedge y\ \varphi$ [by $\bigwedge$ elimination, with $x$ for $x,$ and Lemma 0.2, from 1].
+3. $\Gamma \vdash \varphi$ [by $\bigwedge$ elimination, with $y$ for $y,$ and Lemma 0.2, from 2].
 4. $\Gamma \vdash \bigwedge x\ \varphi$ [by $\bigwedge$ introduction, from 3. The variable $x$ is
    not free in $\Gamma$].
 5. $\Gamma \vdash \bigwedge y \bigwedge x\ \varphi$ [by $\bigwedge$ introduction, from 4. The
@@ -606,7 +657,12 @@ strings are proved (§0.7.1).
 | S4 | $\mathsf{Sym}(x) \curlywedge \mathsf{Sym}(y) \Rightarrow x \equiv y \curlyvee x \not\equiv y$ |
 | SI (***string induction***) | $\varphi[\epsilon/x] \curlywedge \bigwedge z \bigwedge x\ (\mathsf{Sym}(z) \curlywedge \varphi \Rightarrow \varphi[z\ x/x]) \Rightarrow \bigwedge x\ \varphi,$ where $z$ is not free in $\varphi$ |
 
-S1 is short for S1a and S1b together. In words:
+**True for a string.** When a formula $\varphi$ is used as a statement about a variable $x,$ we say
+that $\varphi$ is ***true for*** $t$ when we mean $\varphi[t/x].$ That $\varphi$ is true for every
+string means $\bigwedge x\ \varphi.$ Which variable is meant is said where $\varphi$ is introduced,
+or can be seen from the substitutions. In SI, it is $x,$ because SI contains $\varphi[\epsilon/x].$
+
+**The axioms in words.** S1 is short for S1a and S1b together.
 
 - S1a: the grouping of concatenations does not matter.
 - S1b: the empty string in front of a string changes nothing.
@@ -646,35 +702,36 @@ of the theory at hand in which $z$ is not free.
 
 ## 0.5 Definitions and extensions
 
-This section has two parts: *Inductive definitions* (§0.5.1) and *Function definitions* (§0.5.2).
+This section has three parts: *Definitions and extensions in general* (§0.5.1), *Inductive
+definitions* (§0.5.2), and *Function definitions* (§0.5.3).
 
 $\mathbf M$ itself never changes. Further marks are introduced by definitions. There are two kinds:
 
 | Definition | New marks | Defining stipulations |
 |---|---|---|
-| *Inductive definition* (§0.5.1) | class marks and constants | say that the new constants denote new symbols, and how the strings in the classes that the new class marks denote are built |
-| *Function definition* (§0.5.2) | function marks | say what the values of the functions that the new function marks denote are |
+| *Inductive definition* (Definition 0.5) | class marks and constants | say that the new constants denote new symbols, and how the strings in the classes that the new class marks denote are built |
+| *Function definition* (§0.5.3) | function marks | say what the values of the functions that the new function marks denote are |
 
-Before describing them, we say what a definition and an extension of $\mathbf M$ are in general.
+### 0.5.1 Definitions and extensions in general
 
 **What a definition is.** A definition consists of new marks, and of stipulations, which are
 formulas that say what the new marks mean. The rule Stipulation (§0.3.1) allows them in a proof
 without proving them. Not every choice of new marks and formulas is a definition: it must have one
-of the forms described in §0.5.1 and §0.5.2. The stipulations of each definition are set out in a
+of the forms described in §0.5.2 and §0.5.3. The stipulations of each definition are set out in a
 table, and each has a label, by which proofs refer to it. A stipulation that contains schematic
 letters is a schema, and each of its instances is a stipulation, as for axiom schemas (§0.4).
 
-**Definition 0.2 (extension).** An extension of $\mathbf M$ is $\mathbf M$ together with a finite
+**Definition 0.4 (extension).** An extension of $\mathbf M$ is $\mathbf M$ together with a finite
 list of definitions $D_1, \dots, D_k.$ We write $\mathbf M(D_1, \dots, D_k)$ for it. Its vocabulary
 consists of the basic vocabulary and the new marks of all these definitions. Each $D_i$ may use the
 marks of $\mathbf M(D_1, \dots, D_{i-1}),$ which are called the ***earlier marks***. Its new marks
 must be different from these, and from each other. So the extension is built step by step:
-$\mathbf M(D_1)$ extends $\mathbf M,$ $\mathbf M(D_1, D_2)$ extends $\mathbf M(D_1),$ and so on. We
-allow $k$ to be 0, so $\mathbf M$ counts as an extension of itself.
+$\mathbf M(D_1)$ extends $\mathbf M,$ $\mathbf M(D_1, D_2)$ extends $\mathbf M(D_1),$ and so on. The
+number $k$ may be 0. The extension is then $\mathbf M$ itself.
 
 An extension is a fixed theory, like $\mathbf M.$ A further definition does not change it, but gives
 another extension. Every theorem of $\mathbf M(D_1, \dots, D_k)$ is also a theorem of
-$\mathbf M(D_1, \dots, D_k, D_{k+1})$ (Lemma 0.16). So later chapters can use the results of earlier
+$\mathbf M(D_1, \dots, D_k, D_{k+1})$ (Lemma 0.19). So later chapters can use the results of earlier
 ones.
 
 **Axioms and stipulations.** An extension has the axioms of $\mathbf M$ and, in addition, the
@@ -684,14 +741,17 @@ used in the same way. But they are different in kind:
 - The axioms state the basic facts about strings, and say what $\mathsf{cond}$ means. We assume
   them.
 - The defining stipulations say what the new marks mean. They are not assumptions about strings: we
-  give the new marks a meaning for which the stipulations are true. Not every formula can be made
-  true in this way. For example, no meaning of a class mark $P$ makes
-  $P(\epsilon) \curlywedge \sim\negthinspace P(\epsilon)$ true. But for definitions of the forms in
-  §0.5.1 and §0.5.2, there is always such a meaning. This is part of Theorem 0.23.
+  give the new marks a meaning for which the stipulations are true.
+
+**When there is such a meaning.** Not every formula can be made true by giving a meaning to marks.
+For example, no meaning of a class mark $P$ makes
+$P(\epsilon) \curlywedge \sim\negthinspace P(\epsilon)$ true. But for definitions of the forms in
+§0.5.2 and §0.5.3, there is always a meaning for which the stipulations are true. This is part of
+Theorem 0.26.
 
 **Only one possible meaning.** The stipulations of a definition also leave only one possible meaning
 for its class marks and function marks: there is exactly one class for each class mark, and exactly
-one function for each function mark, for which all the stipulations are true (Theorem 0.23). We say
+one function for each function mark, for which all the stipulations are true (Theorem 0.26). We say
 this under three conditions:
 
 - the marks $\epsilon,$ $\ast$ and $\mathsf{Sym}$ have the meaning stated in §0.2.1;
@@ -701,49 +761,52 @@ this under three conditions:
   constants denote different symbols.
 
 **Object-level systems.** Later chapters introduce each object-level system by definitions: of its
-formulas, its rules and its derivations. If the system has axioms of its own, these are strings, and
-part of what is defined. They are neither axioms nor defining stipulations of the extension.
-Introducing a system adds definitions, and no axioms about the system. The only new axioms are the
-instances of SI for formulas with the new marks, and they state facts about strings. So every fact
-that an extension proves about the system, for example that a certain formula can be derived in it,
-follows from the definitions of the extension, and from axioms about strings and $\mathsf{cond}.$
-Nothing is assumed about the system.
+formulas, its rules and its derivations.
 
-### 0.5.1 Inductive definitions
+- If the system has axioms of its own, these are strings, and part of what is defined. They are
+  neither axioms nor defining stipulations of the extension.
+- The only new axioms are the instances of SI for formulas with the new marks. They state facts
+  about strings, and none about the system.
+- So every fact that an extension proves about the system follows from the definitions of the
+  extension, and from axioms about strings and $\mathsf{cond}.$ Nothing is assumed about the system.
 
-This subsection has four parts: *Constructors and signatures* (§0.5.1.1), *The defining
-stipulations* (§0.5.1.2), *The natural numbers* (§0.5.1.3), and *Example: formulas of a small logic*
-(§0.5.1.4).
+### 0.5.2 Inductive definitions
 
-An *inductive definition* (Definition 0.3) introduces new class marks, and says how the strings in
+This subsection has four parts: *Constructors and signatures* (§0.5.2.1), *The defining
+stipulations* (§0.5.2.2), *The natural numbers* (§0.5.2.3), and *Example: formulas of a small logic*
+(§0.5.2.4).
+
+An *inductive definition* (Definition 0.5) introduces new class marks, and says how the strings in
 the classes that they denote are built.
 
-#### 0.5.1.1 Constructors and signatures
+#### 0.5.2.1 Constructors and signatures
 
-**Definition 0.3 (inductive definition, constructor, signature).** An ***inductive definition***
+**Definition 0.5 (inductive definition, constructor, signature).** An ***inductive definition***
 introduces:
 
 - new class marks $P_1, \dots, P_r,$ all different;
 - new constants $c_1, \dots, c_q,$ all different, called its ***constructors***;
-- for each constructor $c,$ a ***signature*** $c : Q_1 \times \dots \times Q_k \to P.$ Here $P$ is
-  one of $P_1, \dots, P_r,$ and each $Q_j$ is one of them or an earlier class mark, such as
-  $\mathsf{Sym}.$ The signature says what $c$ builds: from strings $x_1, \dots, x_k$ in the classes
-  of $Q_1, \dots, Q_k,$ the string $c\ x_1 \cdots x_k$ in the class of $P.$ If $k$ is 0, the
-  signature is written $c : P,$ and $c$ itself is in the class of $P.$
+- for each constructor $c,$ a ***signature*** $c : Q_1 \times \dots \times Q_k \to P$:
+  - $Q_1 \times \dots \times Q_k$ is the list $Q_1, \dots, Q_k$ with $\times$ in place of the
+    commas. Each $Q_j$ is one of $P_1, \dots, P_r$ or an earlier class mark, such as $\mathsf{Sym}.$
+  - $P$ is one of $P_1, \dots, P_r.$
+  - The signature says what $c$ builds: from strings $x_1, \dots, x_k$ in the classes of
+    $Q_1, \dots, Q_k,$ the string $c\ x_1 \cdots x_k$ in the class of $P.$
+  - If $k$ is 0, the signature is written $c : P,$ and $c$ itself is in the class of $P.$
 
-Each of $P_1, \dots, P_r$ must have at least one constructor whose signature ends in it (§0.5.1.2
+Each of $P_1, \dots, P_r$ must have at least one constructor whose signature ends in it (§0.5.2.2
 says why).
 
 The signs $:,$ $\times$ and $\to$ belong to this description: they are neither marks nor symbols.
 A signature is not a formula. The signatures determine all the defining stipulations of the
-definition (§0.5.1.2).
+definition (§0.5.2.2).
 
-For example, the definition of the natural numbers (§0.5.1.3) has one class mark, $\mathsf N,$ and
+**Example.** The definition of the natural numbers (§0.5.2.3) has one class mark, $\mathsf N,$ and
 two constructors, with the signatures $\mathsf 0 : \mathsf N$ and
 $\mathsf S : \mathsf N \to \mathsf N.$ The first says that $\mathsf 0$ is in the class of
 $\mathsf N.$ The second says that $\mathsf S\ x_1$ is in it if $x_1$ is.
 
-#### 0.5.1.2 The defining stipulations
+#### 0.5.2.2 The defining stipulations
 
 For each constructor $c : Q_1 \times \dots \times Q_k \to P,$ let $\alpha_c$ be the formula
 
@@ -762,22 +825,22 @@ made of parts (§0.2.5). The signatures determine the following defining stipula
 For a constructor $c : P,$ Formation is $P(c),$ because the list of premises is empty (§0.2.5), and
 $\alpha_c$ is $y \equiv c.$
 
-For example, for the signatures $\mathsf 0 : \mathsf N$ and $\mathsf S : \mathsf N \to \mathsf N$ of
-§0.5.1.1, $\alpha_{\mathsf 0}$ is $y \equiv \mathsf 0,$ and $\alpha_{\mathsf S}$ is
+**Example.** For the signatures $\mathsf 0 : \mathsf N$ and $\mathsf S : \mathsf N \to \mathsf N$ of
+§0.5.2.1, $\alpha_{\mathsf 0}$ is $y \equiv \mathsf 0,$ and $\alpha_{\mathsf S}$ is
 $\bigvee x_1\ (\mathsf N(x_1) \curlywedge y \equiv \mathsf S\ x_1).$ So Exhaustion for $\mathsf N$
 is
 $\mathsf N(y) \Rightarrow y \equiv \mathsf 0 \curlyvee \bigvee x_1\ (\mathsf N(x_1) \curlywedge y \equiv \mathsf S\ x_1).$
 
-The condition of §0.5.1.1, that each class mark has a constructor, is needed for Exhaustion: without
+The condition of §0.5.2.1, that each class mark has a constructor, is needed for Exhaustion: without
 it, the list $\alpha_{d_1}, \dots, \alpha_{d_l}$ could be empty, and the stipulation would have
 nothing to the right of $\Rightarrow.$ A class can still be empty: for example, if the only
 constructor for $P$ is $c : P \to P.$
 
 The stipulations leave only one possible meaning for $P_1, \dots, P_r$ (§0.5): the classes of the
-strings that can be built by finitely many applications of Formation. The proof of Theorem 0.23
+strings that can be built by finitely many applications of Formation. The proof of Theorem 0.26
 shows this.
 
-#### 0.5.1.3 The natural numbers
+#### 0.5.2.3 The natural numbers
 
 The first definition is inductive. It has the class mark $\mathsf N$ and the constructors
 $\mathsf 0 : \mathsf N$ and $\mathsf S : \mathsf N \to \mathsf N.$ The strings in the class that
@@ -797,7 +860,7 @@ inside" in §0.1). Where no confusion is possible, we call them simply natural n
 
 There are no earlier constants other than $\epsilon,$ so Difference says only that $\mathsf 0$ and
 $\mathsf S$ differ. Here $\mathsf S\ x_1$ is the concatenation of $\mathsf S$ and $x_1$ (§0.2.4),
-that is, the string $x_1$ with the symbol $\mathsf S$ in front. So $\mathsf 0,$
+that is, the string $x_1$ with the symbol $\mathsf S$ in front. By Formation, $\mathsf 0,$
 $\mathsf S\ \mathsf 0$ and $\mathsf S\ (\mathsf S\ \mathsf 0)$ are natural numbers.
 
 By §0.2.4, $\mathsf S\ \mathsf S\ \mathsf 0$ stands for $(\mathsf S\ \mathsf S)\ \mathsf 0,$ which
@@ -812,26 +875,26 @@ $\mathsf 0.$ Putting one more $\mathsf S$ in front leads from $k$ to $k + 1.$
 
 **Only these strings.** The stipulations leave only one possible meaning for $\mathsf N$ (§0.5): the
 class of these strings. Formation puts each of them into the class. Exhaustion keeps every other
-string out, because a member is $\mathsf 0,$ or $\mathsf S\ x_1$ for a shorter member $x_1,$ and
-strings are finite. The proof of Theorem 0.23 shows this for every inductive definition. So each
-number of §0.1 is represented by exactly one string of the class.
+string out, because a string of the class is $\mathsf 0,$ or $\mathsf S\ x_1$ for a shorter string
+$x_1$ of the class, and strings are finite. The proof of Theorem 0.26 shows this for every inductive
+definition. So each number of §0.1 is represented by exactly one string of the class.
 
 **Induction on natural numbers.** It is not among the stipulations. It does not have to be assumed,
-because it can be proved from string induction (Theorem 0.10 and Theorem 0.14, part 1).
+because it can be proved from string induction (Theorem 0.12 and Theorem 0.17, part 1).
 
-#### 0.5.1.4 Example: formulas of a small logic
+#### 0.5.2.4 Example: formulas of a small logic
 
 The formulas of a small object-level logic are to be built in two ways:
 
 - An ***atomic formula*** is built from a natural number. It stands for a statement that this logic
   does not analyze further. The number tells the atomic formulas apart.
-- An ***implication*** is built from two formulas of this logic. It is read "if the first, then the
-  second".
+- An ***implication*** is built from two formulas of this logic. It is read "*if* the first, *then*
+  the second".
 
 These object-level formulas are strings, unlike the formulas of $\mathbf M$ and its extensions.
 
 The definition $D_{\mathsf{Form}}$ has the class mark $\mathsf{Form}$ and one constructor for each
-way (Definition 0.3):
+way (Definition 0.5):
 
 - $\mathsf p : \mathsf N \to \mathsf{Form}$ builds the atomic formula $\mathsf p\ x_1$ from a
   natural number $x_1;$
@@ -860,37 +923,35 @@ $\mathbf M(D_{\mathsf N})$:
 
 The earlier constants other than $\epsilon$ are $\mathsf 0$ and $\mathsf S,$ from $D_{\mathsf N}.$
 So Difference also makes $\mathsf p$ and $\mathsf{imp}$ differ from them. Exhaustion is
-$\mathsf{Form}(y) \Rightarrow \alpha_{\mathsf p} \curlyvee \alpha_{\mathsf{imp}}$ (§0.5.1.2).
+$\mathsf{Form}(y) \Rightarrow \alpha_{\mathsf p} \curlyvee \alpha_{\mathsf{imp}}$ (§0.5.2.2).
 
-### 0.5.2 Function definitions
+### 0.5.3 Function definitions
 
-This subsection has nine parts: *The recursion argument, parameters and their classes* (§0.5.2.1),
-*Form (a): explicit definition* (§0.5.2.2), *Form (b): recursion on strings* (§0.5.2.3), *Form (c):
-structural recursion* (§0.5.2.4), *Addition* (§0.5.2.5), *Length* (§0.5.2.6), *The arithmetical
-extension* (§0.5.2.7), *Functions meant for certain classes* (§0.5.2.8), and *Theorems about
-functions meant for certain classes* (§0.5.2.9).
+This subsection has nine parts: *The recursion argument, parameters and their classes* (§0.5.3.1),
+*Form (a): explicit definition* (§0.5.3.2), *Form (b): recursion on strings* (§0.5.3.3), *Form (c):
+structural recursion* (§0.5.3.4), *Addition* (§0.5.3.5), *Length* (§0.5.3.6), *The arithmetical
+extension* (§0.5.3.7), *Functions meant for certain classes* (§0.5.3.8), and *Theorems about
+functions meant for certain classes* (§0.5.3.9).
 
 A ***function definition*** introduces function marks, and says which values the functions have that
-these marks denote. There are three forms: (a) *explicit definition* (§0.5.2.2), (b) *recursion on
-strings* (§0.5.2.3), and (c) *structural recursion* (§0.5.2.4).
+these marks denote. There are three forms: (a) *explicit definition* (§0.5.3.2), (b) *recursion on
+strings* (§0.5.3.3), and (c) *structural recursion* (§0.5.3.4).
 
-#### 0.5.2.1 The recursion argument, parameters and their classes
+#### 0.5.3.1 The recursion argument, parameters and their classes
 
-- In forms (b) and (c), the value is given by going through the way in which one of the arguments is
-  built. This argument is always the last one, and is called the ***recursion argument***. Form (a)
-  has none.
+- Two of the three forms give the value by going through the way in which one of the arguments is
+  built. This argument is called the ***recursion argument***. It is always the last one.
 - The other arguments of a new function mark are variables $y_1, \dots, y_h,$ called
   ***parameters***. We write $\vec y$ for $y_1, \dots, y_h.$
 - A parameter $y$ may be given an earlier class mark $R.$ This is written $y : R,$ and says that the
   function is meant only for arguments in the class of $R.$ A parameter without a class mark may be
   any string. Like $:$ in signatures, $y : R$ belongs to the description.
 - $\delta$ is the conjunction of the formulas $R(y),$ one for each parameter $y : R,$ in the order
-  of the parameters. It says that all parameters are in their classes.
-- Each form has a stipulation, labeled Outside, that makes the value $\epsilon$ when $\delta$ is not
-  true. If no parameter has a class mark, $\delta$ is left out, and so is Outside in forms (a) and
-  (b).
+  of the parameters. It says that all parameters are in their classes. If no parameter has a class
+  mark, $\delta$ is left out of the stipulations.
+- In each form, the value is $\epsilon$ if $\delta$ is not true.
 
-#### 0.5.2.2 Form (a): explicit definition
+#### 0.5.3.2 Form (a): explicit definition
 
 An ***explicit definition*** has one new function mark $f,$ of arity $h \ge 1.$ $f(\vec y)$ stands
 for $f(y_1, \dots, y_h).$ The term $e$ gives the value of $f(\vec y).$ Its constants and function
@@ -901,9 +962,9 @@ marks are earlier ones, and its variables are among $\vec y.$
 | Explicit | $\delta \Rightarrow f(\vec y) \equiv e$ |
 | Outside | $\sim\negthinspace\delta \Rightarrow f(\vec y) \equiv \epsilon$ |
 
-If no parameter has a class mark, Explicit covers all arguments.
+If no parameter has a class mark, Outside is left out, and Explicit covers all arguments.
 
-#### 0.5.2.3 Form (b): recursion on strings
+#### 0.5.3.3 Form (b): recursion on strings
 
 A definition by ***recursion on strings*** has one new function mark $f,$ of arity $h + 1.$ The
 recursion argument is $x.$ The notation $f(\vec y, x)$ stands for $f(y_1, \dots, y_h, x),$ and for
@@ -927,15 +988,15 @@ sure that the value for $z\ x$ depends only on values for the shorter string $x.
 | Symbol | $\delta \curlywedge \mathsf{Sym}(z) \Rightarrow f(\vec y, z\ x) \equiv e_1$ |
 | Outside | $\sim\negthinspace\delta \Rightarrow f(\vec y, x) \equiv \epsilon$ |
 
-If no parameter has a class mark, Empty and Symbol cover all arguments, since every string is
-$\epsilon$ or begins with a symbol (Theorem 0.7).
+If no parameter has a class mark, Outside is left out. Empty and Symbol then cover all arguments,
+since every string is $\epsilon$ or begins with a symbol (Theorem 0.8).
 
-#### 0.5.2.4 Form (c): structural recursion
+#### 0.5.3.4 Form (c): structural recursion
 
 A definition by ***structural recursion*** is made for the class marks $P_1, \dots, P_r$ of one
 inductive definition. It has a new function mark $f_i$ for some of the class marks $P_i,$ at least
 one, and different function marks for different class marks. Each $f_i$ has its own parameters
-$\vec y,$ a list of $h_i$ variables, and its own $\delta_i,$ formed from them as in §0.5.2.1. The
+$\vec y,$ a list of $h_i$ variables, and its own $\delta_i,$ formed from them as in §0.5.3.1. The
 arity of $f_i$ is $h_i + 1.$ The recursion argument is $x,$ and $f_i$ is meant for recursion
 arguments in the class that $P_i$ denotes. The notation $f_i(\vec y, x)$ stands for
 $f_i(y_1, \dots, y_{h_i}, x),$ and for $f_i(x)$ if $h_i$ is 0.
@@ -959,10 +1020,10 @@ If $k$ is 0, the Constructor stipulation is $\delta_i \Rightarrow f_i(\vec y, c)
 parameter of $f_i$ has a class mark, $\delta_i$ is left out. Outside remains, with the condition
 $\sim\negthinspace P_i(x).$
 
-#### 0.5.2.5 Addition
+#### 0.5.3.5 Addition
 
-- *Purpose.* $m + n$ is the sum of the natural numbers $m$ and $n.$ The function mark $+$ has arity
-  2.
+- *Purpose.* For natural numbers $m$ and $n,$ the value is their sum. The function mark $+$ has
+  arity 2.
 - *Notation.* $(s + t)$ stands for $+(s, t).$ Parentheses are omitted as in §0.2.4, where $+$ stands
   between concatenation and $\equiv.$ So $s\ t + e$ is $((s\ t) + e),$ and not $(s\ (t + e)).$ As
   for concatenation, $t_1 + t_2 + t_3$ stands for $(t_1 + t_2) + t_3.$
@@ -986,7 +1047,8 @@ $\sim\negthinspace P_i(x).$
   | Outside | $\sim\negthinspace(\mathsf N(m) \curlywedge \mathsf N(n)) \Rightarrow m + n \equiv \epsilon$ | If $m$ and $n$ are not both natural numbers, the value is $\epsilon.$ |
 
 - *Example.* $\mathsf S\ \mathsf 0 + \mathsf S\ \mathsf 0,$ where $\mathsf 0$ and
-  $\mathsf S\ \mathsf 0$ are natural numbers by Formation:
+  $\mathsf S\ \mathsf 0$ are natural numbers by Formation. A row that begins with $\equiv$ gives a
+  term that is equal to the one in the row above it:
 
   | Term | Stipulation used |
   |---|---|
@@ -997,9 +1059,9 @@ $\sim\negthinspace P_i(x).$
 The result is the extension $\mathbf M(D_{\mathsf N}, D_+).$ Addition uses the marks for the natural
 numbers, so its definition comes later in the list than $D_{\mathsf N}.$
 
-#### 0.5.2.6 Length
+#### 0.5.3.6 Length
 
-- *Purpose.* $\mathsf{len}(x)$ is the string that represents the length of $x$ (§0.5.1.3). The
+- *Purpose.* $\mathsf{len}(x)$ is the string that represents the length of $x$ (§0.5.2.3). The
   function mark $\mathsf{len}$ has arity 1.
 - *Idea.* Follow the way in which any string is built:
   - if it is empty, its length is $\mathsf 0;$
@@ -1021,74 +1083,71 @@ numbers, so its definition comes later in the list than $D_{\mathsf N}.$
   |---|---|
   | $\mathsf{len}(\mathsf S\ \mathsf 0)$ | |
   | $\equiv \mathsf S\ \mathsf{len}(\mathsf 0)$ | Symbol, with $\mathsf S$ for $z$ and $\mathsf 0$ for $x$ |
-  | $\equiv \mathsf S\ \mathsf S\ \mathsf{len}(\epsilon)$ | Symbol, with $\mathsf 0$ for $z$ and $\epsilon$ for $x,$ since $\mathsf 0 \equiv \mathsf 0\ \epsilon$ (Theorem 0.6); then S1a, since this gives $\mathsf S\ (\mathsf S\ \mathsf{len}(\epsilon))$ |
+  | $\equiv \mathsf S\ \mathsf S\ \mathsf{len}(\epsilon)$ | Symbol, with $\mathsf 0$ for $z$ and $\epsilon$ for $x,$ since $\mathsf 0 \equiv \mathsf 0\ \epsilon$ (Theorem 0.7); then S1a, since this gives $\mathsf S\ (\mathsf S\ \mathsf{len}(\epsilon))$ |
   | $\equiv \mathsf S\ \mathsf S\ \mathsf 0$ | Empty |
 
-The stipulations leave only one possible meaning for $+$ and for $\mathsf{len}$ (Theorem 0.23). The
+The stipulations leave only one possible meaning for $+$ and for $\mathsf{len}$ (Theorem 0.26). The
 value of $\mathsf{len}(x)$ is the string that represents the length of $x.$
 
-#### 0.5.2.7 The arithmetical extension
+#### 0.5.3.7 The arithmetical extension
 
-**Definition 0.4 (arithmetical extension).** The extension
+**Definition 0.6 (arithmetical extension).** The extension
 $\mathbf M(D_{\mathsf N}, D_+, D_{\mathsf{len}})$ is called the ***arithmetical extension***.
 
 All extensions that are used in later chapters begin with these three definitions.
 
-#### 0.5.2.8 Functions meant for certain classes
+#### 0.5.3.8 Functions meant for certain classes
 
 Many functions are meant only for strings of certain classes, as addition is for natural numbers.
 But the variables range over all strings. So the defining stipulations also say what the value is if
 an argument is outside its class. It is then $\epsilon.$
 
 **The value** $\epsilon$ **is passed on.** No class of an inductive definition contains $\epsilon,$
-and neither does the class of symbols:
+and neither does the class of symbols: $\sim\negthinspace P(\epsilon)$ is a theorem for each of
+these class marks $P$ (Lemma 0.11).
 
-- For symbols, $\sim\negthinspace\mathsf{Sym}(\epsilon)$ can be proved from S3 and S1b.
-- For a class mark $P$ of an inductive definition, $\sim\negthinspace P(\epsilon)$ can be proved. By
-  Exhaustion, a string of the class is $c\ x_1 \cdots x_k$ for a constructor $c,$ which is a symbol
-  by Constant.
-  - If $k$ is 0, the string is $c,$ and is not $\epsilon,$ as just shown for symbols.
-  - Otherwise, it is $c\ (x_1 \cdots x_k)$ by regrouping (Lemma 0.4), and is not $\epsilon$ by S3.
-
-**What follows for functions.** If $\epsilon$ is in turn the argument of a function that is
-meant only for such a class, the value is $\epsilon$ again. For example,
+**What follows for functions.** If $\epsilon$ is in turn the argument of a function that is meant
+only for such a class, the value is $\epsilon$ again. For example,
 $(\mathsf 0 + \epsilon) + \mathsf S\ \mathsf 0 \equiv \epsilon$: by Outside,
 $\mathsf 0 + \epsilon \equiv \epsilon,$ and then $\epsilon + \mathsf S\ \mathsf 0 \equiv \epsilon.$
 
-**The value** $\epsilon$ **does not show membership.**
+**The string** $\mathsf S$ **is not a natural number.** By Exhaustion, it would be $\mathsf 0,$
+which Difference excludes, or $\mathsf S\ x_1$ for a natural number $x_1.$ Since
+$\mathsf S \equiv \mathsf S\ \epsilon$ (Theorem 0.7), S2 would then give $x_1 \equiv \epsilon,$ but
+$\epsilon$ is not a natural number (Lemma 0.11).
 
-- A value other than $\epsilon$ need not belong to the class that one expects. For example, one
-  could expect that $\mathsf S\ t$ is a natural number whenever it is not $\epsilon.$ But $\ast$ is
-  meant for all strings, and does not pass $\epsilon$ on, and the same is true of $\mathsf{cond}.$
-  So $\mathsf S\ \epsilon,$ short for $\ast(\mathsf S, \epsilon),$ is $\mathsf S$ (Theorem 0.6),
-  which is not $\epsilon.$ It is not a natural number either: by Exhaustion, it would be
-  $\mathsf 0,$ which Difference excludes, or $\mathsf S\ x_1$ for a natural number $x_1.$ Since
-  $\mathsf S \equiv \mathsf S\ \epsilon,$ S2 would then give $x_1 \equiv \epsilon,$ but $\epsilon$
-  is not a natural number, as shown above.
+**The value** $\epsilon$ **does not show whether a string belongs to a class.**
+
+- A value other than $\epsilon$ need not belong to the class that one expects. One could expect that
+  $\mathsf S\ t$ is a natural number whenever it is not $\epsilon.$ But $\ast$ is meant for all
+  strings, and does not pass $\epsilon$ on. So $\mathsf S\ \epsilon,$ short for
+  $\ast(\mathsf S, \epsilon),$ is $\mathsf S.$ This is not $\epsilon,$ and it is not a natural
+  number, as just shown. The mark $\mathsf{cond}$ does not pass $\epsilon$ on either.
 - The value $\epsilon$ can occur for arguments inside the class. Nothing prevents a function from
   having the value $\epsilon$ for some of them.
-- So to say that a string is in a class, or outside it, we write $P(t)$ or
-  $\sim\negthinspace P(t),$ and never $f(t) \not\equiv \epsilon$ or $f(t) \equiv \epsilon.$
+- So to say that a string is in a class, or outside it, we write $P(t)$ or $\sim\negthinspace P(t),$
+  and never $f(t) \not\equiv \epsilon$ or $f(t) \equiv \epsilon.$
 
-#### 0.5.2.9 Theorems about functions meant for certain classes
+#### 0.5.3.9 Theorems about functions meant for certain classes
 
 A theorem about such a function states the classes of its variables, unless it is true for all
 strings. For example:
 
 $$\bigwedge n : \mathsf N\ \ \mathsf 0 + n \equiv n$$
 
-This is not true for all strings: $\mathsf S$ is not a natural number, so
+This is not true for all strings: $\mathsf S$ is not a natural number (§0.5.3.8), so
 $\mathsf 0 + \mathsf S \equiv \epsilon$ by Outside, and $\epsilon$ is not $\mathsf S.$
 
 **Laws for all strings.** Some laws, however, hold for all strings, because $\epsilon$ is passed on.
-For example, $(x + m) + n \equiv x + (m + n)$ is true for all strings: if $x,$ $m$ or $n$ is not a
-natural number, both sides are $\epsilon.$ A proof of this has to distinguish whether each of them
-is a natural number. This is allowed (§0.6.1.6), because
-$\mathsf N(x) \curlyvee \sim\negthinspace\mathsf N(x)$ is a theorem (Lemma 0.15).
+For example, $(x + m) + n \equiv x + (m + n)$ is true for all strings. If $x,$ $m$ or $n$ is not a
+natural number, both sides are $\epsilon.$ If all three are, the formula is proved by induction on
+$n$ (Theorem 0.17, part 1). So a proof for all strings has to distinguish whether each of them is a
+natural number. This is allowed (§0.6.1.8), because
+$\mathsf N(x) \curlyvee \sim\negthinspace\mathsf N(x)$ is a theorem (Lemma 0.18).
 
 **The class of the values.** The defining stipulations of a function definition do not say to which
 class the values of the function belong. Where we need this, we prove it as a theorem. For example,
-the sum of two natural numbers is a natural number (Theorem 0.14, part 4):
+the sum of two natural numbers is a natural number (Theorem 0.17, part 4):
 
 $$\bigwedge m : \mathsf N\ \bigwedge n : \mathsf N\ \ \mathsf N(m + n)$$
 
@@ -1099,36 +1158,34 @@ This section has two parts: *Statements and proofs* (§0.6.1) and *Schemas and t
 
 From here on, and in all later chapters, theorems about strings and their proofs are written in
 English mixed with formulas. This is only a more readable way to write formulas and proofs of an
-extension of $\mathbf M.$ §0.6.1 says how statements and proofs are written, and §0.6.2 how schemas
-are proved.
+extension of $\mathbf M.$
 
 ### 0.6.1 Statements and proofs
 
-This subsection has six parts: *Statements* (§0.6.1.1), *The layout of a proof* (§0.6.1.2), *Chains*
-(§0.6.1.3), *Routine steps* (§0.6.1.4), *Example: no natural number is empty* (§0.6.1.5), and *What
-needs a justification* (§0.6.1.6).
+This subsection has nine parts: *Statements* (§0.6.1.1), *English phrases and rules* (§0.6.1.2),
+*The layout of a proof* (§0.6.1.3), *Chains* (§0.6.1.4), *Regrouping and renaming* (§0.6.1.5),
+*Routine steps* (§0.6.1.6), *Example: no natural number is empty* (§0.6.1.7), *What needs a
+justification* (§0.6.1.8), and *Example: three negations* (§0.6.1.9).
 
 #### 0.6.1.1 Statements
 
 Every statement about strings stands for a formula, according to the table in §0.2.3. In addition,
-"not" stands for $\sim,$ and "if and only if" for $\Leftrightarrow.$ That $x$ is a symbol means
-$\mathsf{Sym}(x),$ and that $x$ is a natural number means $\mathsf N(x).$ When a formula $\varphi$
-is used as a statement about a variable $x,$ we say that $\varphi$ is true for $t$ when we mean
-$\varphi[t/x].$ Which variable is meant is said where $\varphi$ is introduced, or can be seen from
-the substitutions. In SI, it is $x,$ because SI contains $\varphi[\epsilon/x].$
+"*not*" stands for $\sim,$ and "*if and only if*" for $\Leftrightarrow.$ That $x$ is a symbol means
+$\mathsf{Sym}(x),$ and that $x$ is a natural number means $\mathsf N(x).$ That $\varphi$ is true for
+$t$ means $\varphi[t/x],$ if $\varphi$ is a statement about $x$ (§0.4.2).
 
-#### 0.6.1.2 The layout of a proof
+#### 0.6.1.2 English phrases and rules
 
-**English phrases and rules.** The steps of a proof stand for applications of the rules of §0.3, as
-the table shows. In a proof by string induction, the assumption that $\varphi$ is true for $x$ is
-the induction hypothesis, as in §0.1.2.
+The steps of a proof stand for applications of the rules of §0.3, as the table shows. In a proof by
+string induction, the assumption that $\varphi$ is true for $x$ is the induction hypothesis, as in
+§0.1.2.
 
 | In English | Rule |
 |---|---|
 | Suppose $\varphi.$ Then $\psi.$ | $\Rightarrow$ introduction |
 | Let $x$ be any string. Then $\varphi.$ | $\bigwedge$ introduction |
 | There is an $x$ such that $\varphi.$ Take such an $x.$ | $\bigvee$ elimination |
-| Either $\varphi$ or $\psi.$ In the first case … In the second case … | $\curlyvee$ elimination |
+| Either $\varphi$ or $\psi.$ In the first case, $\chi.$ In the second case, $\chi.$ So $\chi.$ | $\curlyvee$ elimination |
 | This is absurd. So this case does not occur. | $\sharp$ elimination |
 | By string induction on $x$ | SI, with the statement to be proved as $\varphi$ |
 
@@ -1137,8 +1194,8 @@ string in a proof. It is a variable that is free in some of the formulas of the 
 point, some assumptions are ***in force***. When we say at that point that a formula $\varphi$ is
 true, we mean $\Gamma \vdash \varphi,$ where $\Gamma$ is the list of these assumptions.
 
-- "Suppose $\varphi$" adds the formula $\varphi$ to the assumptions. The assumption ends when
-  $\Rightarrow$ introduction is used.
+- "Suppose $\varphi$" adds the formula $\varphi$ to the assumptions, as a ***supposition***. The
+  supposition ends when $\Rightarrow$ introduction is used.
 - "Case $\varphi$" adds the formula $\varphi,$ which is one of the two formulas joined by
   $\curlyvee.$ The assumption ends when $\curlyvee$ elimination closes the cases.
 - "There is an $x$ such that $\varphi.$ Take such an $x$" adds the formula $\varphi$ to the
@@ -1151,19 +1208,20 @@ true, we mean $\Gamma \vdash \varphi,$ where $\Gamma$ is the list of these assum
   force when it is used (§0.3.1).
 - "A symbol $x$" means a variable $x$ for which $\mathsf{Sym}(x)$ is in force.
 
-**Layout.** A proof begins with an italic label, such as *Proof.*, and ends with ∎.
+#### 0.6.1.3 The layout of a proof
 
-- The proof is a numbered list of steps. Each step states one formula, in English or in symbols,
-  and gives its justification in brackets.
+A proof begins with an italic label, such as *Proof.*, and ends with ∎. In between is a numbered
+list of steps.
+
+- Each step states one formula, in English or in symbols, and gives its justification in brackets. A
+  step that only supposes something, opens a case, or begins with "let" has no justification.
 - A justification is one of these:
   - a rule of §0.3, or a derived rule (§0.3.2);
   - the label of an axiom or stipulation;
   - a theorem or lemma, or an example that has been proved;
-  - one of the names explained in §0.6.1.4;
   - the numbers of earlier steps, or an assumption in force, such as "the case".
-- Each bracket names the rule of one step. There are two exceptions. The steps described in §0.6.1.4
-  may be merged into others. And one step may apply the same rule several times in a row. The
-  bracket then says how often, as in [by $\bigwedge$ introduction, twice].
+- Each bracket names the rule of one step. One step may apply the same rule several times in a row.
+  The bracket then says how often, as in [by $\bigwedge$ introduction, twice].
 - A justification that would begin with a formula begins with "by", as in [by $\Rightarrow$
   introduction].
 - An axiom or stipulation used with particular terms says which, as in [S3, with $\mathsf S$ for $x$
@@ -1173,13 +1231,12 @@ true, we mean $\Gamma \vdash \varphi,$ where $\Gamma$ is the list of these assum
 - A supposition, "let $x$ be any string" or "take such a $y$" at the beginning of a proof or of a
   sub-list stays on the level of the steps that follow it. Several of them may stand there, one
   after another. One that comes later opens an indented sub-list of its own.
-- The step that ends a supposition, a case, "let $x$ be any string" or "take such a $y$" names the
-  rule: $\Rightarrow$ introduction, $\curlyvee$ elimination, $\bigwedge$ introduction or $\bigvee$
-  elimination.
+- The step that ends a case, or one of these, names the rule that the table of §0.6.1.2 gives for
+  it.
 - A theorem that is stated with free variables is the closure of the formula shown (§0.4). So its
   proof ends with the closure. This is the result of $\bigwedge$ introduction for these variables,
   or of SI, whose conclusion begins with $\bigwedge x.$ The quantifiers may stand in another order
-  than in the closure, because the two formulas can be proved from each other (Lemma 0.3).
+  than in the closure, because the two formulas can be proved from each other (Lemma 0.4).
 - Each case of a $\curlyvee$ elimination ends with the formula to be proved. The step that closes
   the cases cites $\curlyvee$ elimination, the formula with $\curlyvee$ on which it is used, and the
   last step of each case.
@@ -1189,15 +1246,15 @@ true, we mean $\Gamma \vdash \varphi,$ where $\Gamma$ is the list of these assum
 - A proof by induction has a part *Base* and a part *Step*, and ends with the step that applies the
   induction axiom or theorem.
 
-#### 0.6.1.3 Chains
+#### 0.6.1.4 Chains
 
 Several steps may share one numbered line, as a ***chain***: $\varphi$ [rule], so $\psi$ [rule], so
 $\chi$ [rule]. Each step of a chain still has its own bracket. A chain is allowed under these
 conditions:
 
 - each step, after the first, uses the step just before it;
-- apart from that, a step uses only axioms, stipulations, the assumptions in force, and lemmas,
-  theorems and examples that have been proved, never another numbered step;
+- apart from that, a step uses only axioms and stipulations, the assumptions in force, and results
+  that have been proved, never another numbered step;
 - no step of the chain begins or ends a supposition or a case.
 
 A chain is only a shorter way of writing steps. To write it out, start a new numbered step at each
@@ -1212,14 +1269,87 @@ stands for these three steps:
 > 2. $\mathsf{Sym}(\epsilon)$ [Substitutivity, from step 1 and the supposition 3.1].
 > 3. $\epsilon\ \epsilon \not\equiv \epsilon$ [S3, with $\epsilon$ for $x$ and for $u,$ from step 2].
 
-#### 0.6.1.4 Routine steps
+#### 0.6.1.5 Regrouping and renaming
 
-Five kinds of steps are so common that proofs in English usually do not show them. They are called
+Two lemmas are used so often that the steps that they justify have names. To change the grouping of
+a concatenation is called ***regrouping***, and rests on Lemma 0.5. To change a bound variable is
+called ***renaming***, and rests on Lemma 0.6.
+
+**Lemma 0.5 (regrouping).**
+
+*Letters:* $k \ge 2,$ a number; $x_1, \dots, x_k,$ variables.
+
+*Instance for* $k = 3$: $x_1\ x_2\ x_3 \equiv x_1\ (x_2\ x_3).$ The left side is $(x_1\ x_2)\ x_3$
+(§0.2.4), so this is S1a with other variables.
+
+*Statement:* for every number $k \ge 2,$ the formula
+
+$$x_1 \cdots x_k \equiv x_1\ (x_2 \cdots x_k)$$
+
+is a theorem of $\mathbf M$ and of each of its extensions. The same holds with other letters, and
+for lists that begin at another position. By $\bigwedge$ elimination, it also holds with terms in
+place of the variables, as in $c\ x_1\ x_2 \equiv c\ (x_1\ x_2)$ for a constant $c.$
+
+*Proof.* By induction on $k$ (§0.1). This proof belongs to the description: for each $k,$ it gives a
+proof in $\mathbf M$ and in each of its extensions.
+
+1. *Base:* $k$ is 2.
+   1. $x_1\ x_2 \equiv x_1\ x_2$ [Reflexivity]. This is the formula for $k = 2.$
+2. *Step.*
+   1. Suppose that the formula can be proved for $k$ (the induction hypothesis). By §0.2.5, its left side for $k + 1$ is $(x_1 \cdots x_k)\ x_{k+1},$ and its right side is $x_1\ ((x_2 \cdots x_k)\ x_{k+1}).$
+   2. $(x_1 \cdots x_k)\ x_{k+1} \equiv (x_1 \cdots x_k)\ x_{k+1}$ [Reflexivity], so $(x_1 \cdots x_k)\ x_{k+1} \equiv (x_1\ (x_2 \cdots x_k))\ x_{k+1}$ [Substitutivity, with the induction hypothesis].
+   3. $(x_1\ (x_2 \cdots x_k))\ x_{k+1} \equiv x_1\ ((x_2 \cdots x_k)\ x_{k+1})$ [S1a, with $x_1,$ $x_2 \cdots x_k$ and $x_{k+1}$ for $x,$ $y$ and $z$].
+   4. $(x_1 \cdots x_k)\ x_{k+1} \equiv x_1\ ((x_2 \cdots x_k)\ x_{k+1})$ [Transitivity, from 2.2 and 2.3]. This is the formula for $k + 1.$
+3. The formula can be proved for every $k \ge 2$ [by induction on $k,$ from 1.1 and 2.4].
+4. Its closure [by $\bigwedge$ introduction, once for each variable. No assumption is left]. ∎
+
+**Lemma 0.6 (renaming bound variables).**
+
+*Letters:* $\varphi,$ a formula; $x,$ a variable; $z,$ a variable that does not occur in $\varphi.$
+
+*Instance:* let $\varphi$ be $\mathsf{Sym}(\mathsf v_0),$ $x$ be $\mathsf v_0,$ and $z$ be
+$\mathsf v_1.$ Then $\bigwedge \mathsf v_0\ \mathsf{Sym}(\mathsf v_0)$ and
+$\bigwedge \mathsf v_1\ \mathsf{Sym}(\mathsf v_1)$ can be proved from each other, and so can
+$\bigvee \mathsf v_0\ \mathsf{Sym}(\mathsf v_0)$ and
+$\bigvee \mathsf v_1\ \mathsf{Sym}(\mathsf v_1).$
+
+*Statement:* let $z$ be a variable that does not occur in $\varphi.$ Then, in $\mathbf M$ and in
+each of its extensions, $\bigwedge x\ \varphi$ and $\bigwedge z\ \varphi[z/x]$ can be proved from
+each other, and so can $\bigvee x\ \varphi$ and $\bigvee z\ \varphi[z/x].$
+
+*Proof.* For each direction, we suppose the first formula and prove the second. The supposition is
+not ended, because the lemma says what can be proved from it. We use Lemma 0.2, part 2:
+$\varphi[z/x][x/z]$ is $\varphi.$ We also use that $x$ is not free in $\varphi[z/x],$ since every
+free $x$ of $\varphi$ has been replaced by $z.$
+
+1. From $\bigwedge x\ \varphi$ to $\bigwedge z\ \varphi[z/x].$
+   1. Suppose $\bigwedge x\ \varphi.$
+   2. $\varphi[z/x]$ [by $\bigwedge$ elimination, with $z$ for $x,$ from the supposition 1.1], so $\bigwedge z\ \varphi[z/x]$ [by $\bigwedge$ introduction. The variable $z$ is not free in the supposition 1.1, since it does not occur in $\varphi$].
+2. From $\bigwedge z\ \varphi[z/x]$ to $\bigwedge x\ \varphi.$
+   1. Suppose $\bigwedge z\ \varphi[z/x].$
+   2. $\varphi[z/x][x/z],$ which is $\varphi$ [by $\bigwedge$ elimination, with $x$ for $z,$ and Lemma 0.2, from the supposition 2.1], so $\bigwedge x\ \varphi$ [by $\bigwedge$ introduction. The variable $x$ is not free in the supposition 2.1].
+3. From $\bigvee x\ \varphi$ to $\bigvee z\ \varphi[z/x].$
+   1. Suppose $\bigvee x\ \varphi.$ There is an $x$ such that $\varphi.$ Take such an $x.$
+   2. $\bigvee z\ \varphi[z/x]$ [by $\bigvee$ introduction, with $x$ for $z,$ from $\varphi$ in 3.1, since $\varphi[z/x][x/z]$ is $\varphi$].
+   3. $\bigvee z\ \varphi[z/x]$ [by $\bigvee$ elimination, from 3.2. The variable $x$ is free neither in this formula nor in the supposition 3.1].
+4. From $\bigvee z\ \varphi[z/x]$ to $\bigvee x\ \varphi.$
+   1. Suppose $\bigvee z\ \varphi[z/x].$ There is a $z$ such that $\varphi[z/x].$ Take such a $z.$
+   2. $\bigvee x\ \varphi$ [by $\bigvee$ introduction, with $z$ for $x,$ from $\varphi[z/x]$ in 4.1].
+   3. $\bigvee x\ \varphi$ [by $\bigvee$ elimination, from 4.2. The variable $z$ is free neither in this formula nor in the supposition 4.1]. ∎
+
+**Remark.** So if $\bigwedge x\ \varphi$ has been proved or is in force at some point of a proof,
+the proof may go on with $\bigwedge z\ \varphi[z/x]$ instead, for any $z$ that does not occur in
+$\varphi.$ The same holds for $\bigvee x\ \varphi$ and $\bigvee z\ \varphi[z/x].$
+
+#### 0.6.1.6 Routine steps
+
+Some kinds of steps are so common that proofs in English usually do not show them. They are called
 ***routine steps***. The proof in the sense of §0.3 for which an English proof stands is called the
 ***formal proof***. Routine steps are still steps of the formal proof, and the reader can supply
-them. Where one of them is merged into another step, the bracket names it.
+them. A routine step may be merged into another step. The bracket then names it as well, so it names
+more than one rule. There are five kinds:
 
-- *Conjunctions.* A step or an assumption written as $\varphi$ and $\psi$ stands for
+- *Conjunctions* [conjunctions]. A step or an assumption written as $\varphi$ and $\psi$ stands for
   $\varphi \curlywedge \psi,$ and also for each of $\varphi$ and $\psi.$ Passing between them, by
   $\curlywedge$ introduction and elimination, is usually not written as a step. Where it is, the
   bracket says [conjunctions], or names the rule. So the parts of a conjunction that is in force are
@@ -1235,79 +1365,14 @@ them. Where one of them is merged into another step, the bracket names it.
     $\mathsf{Sym}(\epsilon),$ must be in force or proved before. The bracket cites it, but a premise
     $\mathsf{Sym}(t)$ that is in force need not be cited. If the formula has no premises, this step
     is left out.
-- *Regrouping* [regrouping], by S1a, which says that the grouping of concatenations does not
-  matter. Lemma 0.4 below gives the form in which it is used.
-- *Equality* [equality]: Reflexivity, the three parts of Lemma 0.2, and Substitutivity, which allows
+- *Regrouping* [regrouping], by Lemma 0.5.
+- *Equality* [equality]: Reflexivity, the three parts of Lemma 0.3, and Substitutivity, which allows
   us to exchange equal terms in a formula, at places where no quantifier of the formula binds a
   variable of these terms. We write $t_1 \equiv t_2 \equiv t_3$ for
   $t_1 \equiv t_2 \curlywedge t_2 \equiv t_3.$
-- *Renaming of bound variables* [renaming], by Lemma 0.5 below.
+- *Renaming* [renaming], by Lemma 0.6.
 
-**Lemma 0.4 (regrouping).**
-
-*Letters:* $k \ge 2,$ a number; $x_1, \dots, x_k,$ variables.
-
-*Instance for* $k = 3$: $x_1\ x_2\ x_3 \equiv x_1\ (x_2\ x_3).$ The left side is $(x_1\ x_2)\ x_3$
-(§0.2.4), so this is S1a with other variables.
-
-*Statement:* for every number $k \ge 2,$ the formula
-
-$$x_1 \cdots x_k \equiv x_1\ (x_2 \cdots x_k)$$
-
-is a theorem of $\mathbf M$ and of each of its extensions. The same holds with other letters, and
-for lists that begin at another position. By $\bigwedge$ elimination, it also holds with terms in
-place of the variables, as in $c\ x_1\ x_2 \equiv c\ (x_1\ x_2)$ for a constant $c.$
-
-*Proof.* By induction on $k$ (§0.1). This proof belongs to the description: for each $k,$ it gives
-a proof in $\mathbf M$ and in each of its extensions. We prove the formula from no assumptions. Its
-closure then follows by $\bigwedge$ introduction.
-
-1. *Base:* $k$ is 2. Both sides are the term $x_1\ x_2,$ so the formula holds by Reflexivity.
-2. *Step:* suppose the formula is a theorem for $k.$ By §0.2.5, the left side for $k + 1$ is
-   $(x_1 \cdots x_k)\ x_{k+1},$ and the right side is $x_1\ ((x_2 \cdots x_k)\ x_{k+1}).$
-   1. $x_1 \cdots x_k \equiv x_1\ (x_2 \cdots x_k)$ [the formula for $k$], so $(x_1 \cdots x_k)\ x_{k+1} \equiv (x_1\ (x_2 \cdots x_k))\ x_{k+1}$ [equality].
-   2. $(x_1\ (x_2 \cdots x_k))\ x_{k+1} \equiv x_1\ ((x_2 \cdots x_k)\ x_{k+1})$ [S1a, with $x_1,$ $x_2 \cdots x_k$ and $x_{k+1}$ for $x,$ $y$ and $z$].
-   3. $(x_1 \cdots x_k)\ x_{k+1} \equiv x_1\ ((x_2 \cdots x_k)\ x_{k+1})$ [Transitivity, from 2.1 and 2.2]. This is the formula for $k + 1.$ ∎
-
-**Lemma 0.5 (renaming bound variables).**
-
-*Letters:* $\varphi,$ a formula; $x,$ a variable; $z,$ a variable that does not occur in $\varphi.$
-
-*Instance:* let $\varphi$ be $\mathsf{Sym}(\mathsf v_0),$ $x$ be $\mathsf v_0,$ and $z$ be
-$\mathsf v_1.$ Then $\bigwedge \mathsf v_0\ \mathsf{Sym}(\mathsf v_0)$ and
-$\bigwedge \mathsf v_1\ \mathsf{Sym}(\mathsf v_1)$ can be proved from each other, and so can
-$\bigvee \mathsf v_0\ \mathsf{Sym}(\mathsf v_0)$ and
-$\bigvee \mathsf v_1\ \mathsf{Sym}(\mathsf v_1).$
-
-*Statement:* let $z$ be a variable that does not occur in $\varphi.$ Then, in $\mathbf M$ and in
-each of its extensions, $\bigwedge x\ \varphi$ and $\bigwedge z\ \varphi[z/x]$ can be proved from
-each other, and so can $\bigvee x\ \varphi$ and $\bigvee z\ \varphi[z/x].$
-
-*Proof.* For each direction, we suppose the first formula and prove the second. The supposition is
-not ended, because the lemma says what can be proved from it. We use Lemma 0.1, part 2:
-$\varphi[z/x][x/z]$ is $\varphi.$ We also use that $x$ is not free in $\varphi[z/x],$ since every
-free $x$ of $\varphi$ has been replaced by $z.$
-
-1. From $\bigwedge x\ \varphi$ to $\bigwedge z\ \varphi[z/x].$
-   1. Suppose $\bigwedge x\ \varphi.$
-   2. $\varphi[z/x]$ [by $\bigwedge$ elimination, with $z$ for $x,$ from the supposition 1.1], so $\bigwedge z\ \varphi[z/x]$ [by $\bigwedge$ introduction]. This is allowed: $z$ is not free in the assumption, since it does not occur in $\varphi.$
-2. From $\bigwedge z\ \varphi[z/x]$ to $\bigwedge x\ \varphi.$
-   1. Suppose $\bigwedge z\ \varphi[z/x].$
-   2. $\varphi[z/x][x/z],$ which is $\varphi$ [by $\bigwedge$ elimination, with $x$ for $z,$ from the supposition 2.1], so $\bigwedge x\ \varphi$ [by $\bigwedge$ introduction]. This is allowed: $x$ is not free in the assumption.
-3. From $\bigvee x\ \varphi$ to $\bigvee z\ \varphi[z/x].$
-   1. Suppose $\bigvee x\ \varphi.$ There is an $x$ such that $\varphi.$ Take such an $x.$
-   2. $\bigvee z\ \varphi[z/x]$ [by $\bigvee$ introduction, with $x$ for $z,$ from $\varphi$ in 3.1, since $\varphi[z/x][x/z]$ is $\varphi$].
-   3. $\bigvee z\ \varphi[z/x]$ [by $\bigvee$ elimination, from 3.2. The variable $x$ is free neither in this formula nor in the supposition 3.1].
-4. From $\bigvee z\ \varphi[z/x]$ to $\bigvee x\ \varphi.$
-   1. Suppose $\bigvee z\ \varphi[z/x].$ There is a $z$ such that $\varphi[z/x].$ Take such a $z.$
-   2. $\bigvee x\ \varphi$ [by $\bigvee$ introduction, with $z$ for $x,$ from $\varphi[z/x]$ in 4.1].
-   3. $\bigvee x\ \varphi$ [by $\bigvee$ elimination, from 4.2. The variable $z$ is free neither in this formula nor in the supposition 4.1]. ∎
-
-So if $\bigwedge x\ \varphi$ has been proved or is in force at some point of a proof, the proof may
-go on with $\bigwedge z\ \varphi[z/x]$ instead, for any $z$ that does not occur in $\varphi.$ The
-same holds for $\bigvee x\ \varphi$ and $\bigvee z\ \varphi[z/x].$
-
-#### 0.6.1.5 Example: no natural number is empty
+#### 0.6.1.7 Example: no natural number is empty
 
 **Example.** No natural number is the empty string:
 $\bigwedge x\ (\mathsf N(x) \Rightarrow x \not\equiv \epsilon).$
@@ -1316,7 +1381,7 @@ $\bigwedge x\ (\mathsf N(x) \Rightarrow x \not\equiv \epsilon).$
 
 1. Let $x$ be any string, and suppose $\mathsf N(x).$ We show $x \not\equiv \epsilon.$
 2. $x \equiv \mathsf 0,$ or there is an $x_1$ with $\mathsf N(x_1)$ and $x \equiv \mathsf S\ x_1$
-   [Exhaustion of $D_{\mathsf N},$ with $x$ for $y,$ from the supposition of step 1].
+   [Exhaustion of $D_{\mathsf N},$ with $x$ for $y,$ from the supposition 1].
 3. Case $x \equiv \mathsf 0.$ We first show $\mathsf 0 \not\equiv \epsilon.$
    1. Suppose $\mathsf 0 \equiv \epsilon.$
    2. $\mathsf{Sym}(\mathsf 0)$ [Constant], so $\mathsf{Sym}(\epsilon)$ [Substitutivity, with the supposition 3.1], so $\epsilon\ \epsilon \not\equiv \epsilon$ [S3, with $\epsilon$ for $x$ and for $u$].
@@ -1328,31 +1393,33 @@ $\bigwedge x\ (\mathsf N(x) \Rightarrow x \not\equiv \epsilon).$
    1. $\mathsf{Sym}(\mathsf S)$ [Constant], so $\mathsf S\ x_1 \not\equiv \epsilon$ [S3, with $\mathsf S$ for $x$ and $x_1$ for $u$], so $x \not\equiv \epsilon$ [equality, with the case].
    2. $x \not\equiv \epsilon$ [by $\bigvee$ elimination, from 4.1. The variable $x_1$ is not free in this formula].
 5. $x \not\equiv \epsilon$ [by $\curlyvee$ elimination on 2. Both cases end with this formula: 3.6 and 4.2].
-6. $\mathsf N(x) \Rightarrow x \not\equiv \epsilon$ [by $\Rightarrow$ introduction, which ends the supposition of step 1].
+6. $\mathsf N(x) \Rightarrow x \not\equiv \epsilon$ [by $\Rightarrow$ introduction, which ends the supposition 1].
 7. $\bigwedge x\ (\mathsf N(x) \Rightarrow x \not\equiv \epsilon)$ [by $\bigwedge$ introduction, announced in step 1. No assumption is left, so $x$ is not free in any]. ∎
 
-Step 3.4 uses the meaning of $\not\equiv$: by §0.2.4, $\epsilon\ \epsilon \not\equiv \epsilon$ is
-$\epsilon\ \epsilon \equiv \epsilon \Rightarrow \sharp.$ Steps 3.2 and 4.1 are chains
-(§0.6.1.3), and [equality] is a routine step (§0.6.1.4).
+**Remark.** Step 3.4 uses the meaning of $\not\equiv$: by §0.2.4,
+$\epsilon\ \epsilon \not\equiv \epsilon$ is $\epsilon\ \epsilon \equiv \epsilon \Rightarrow \sharp.$
+Steps 3.2 and 4.1 are chains (§0.6.1.4), and [equality] is a routine step (§0.6.1.6).
 
-#### 0.6.1.6 What needs a justification
+#### 0.6.1.8 What needs a justification
 
 The logic is intuitionistic. So two familiar ways of arguing are not available in general:
 
 - *Distinguishing the cases* $\varphi$ *and* $\sim\negthinspace\varphi.$ This is $\curlyvee$
   elimination, which needs $\varphi \curlyvee \sim\negthinspace\varphi$ as a premise. So this
   formula has to be proved first. If it can be proved, $\varphi$ is called ***decidable***. For
-  $s \equiv t,$ this is Theorem 0.9.
+  $s \equiv t,$ this is Theorem 0.10.
 - *Proving* $\varphi$ *by contradiction.* If absurdity follows from $\sim\negthinspace\varphi,$ then
   $\Rightarrow$ introduction gives $\sim\sim\negthinspace\varphi,$ and not $\varphi.$ To conclude
   $\varphi,$ we also need $\sim\sim\negthinspace\varphi \Rightarrow \varphi.$ This follows if
   $\varphi \curlyvee \sim\negthinspace\varphi$ has been proved: in the first case, $\varphi$ is
   true, and the second case contradicts $\sim\sim\negthinspace\varphi.$ For some formulas,
   $\sim\sim\negthinspace\varphi \Rightarrow \varphi$ can be proved in another way. This is so if
-  $\varphi$ is itself a negation, as the example below shows.
+  $\varphi$ is itself a negation, as §0.6.1.9 shows.
 
-By contrast, to prove $\sim\negthinspace\varphi,$ we may always suppose $\varphi$ and derive
+By contrast, to prove $\sim\negthinspace\varphi,$ we may always suppose $\varphi$ and prove
 absurdity, since this is what $\sim\negthinspace\varphi$ means (§0.2.4).
+
+#### 0.6.1.9 Example: three negations
 
 **Example.** Three negations can be reduced to one.
 
@@ -1390,7 +1457,7 @@ For theorems that are written with schematic letters, there are two cases:
 
 - *Letters for variables only.* In a theorem whose only letters range over variables, the letters
   stand for fixed variables. So it is a single theorem, and not a schema.
-  - An example is the theorem of §0.6.1.5: it is
+  - An example is the theorem of §0.6.1.7: it is
     $\bigwedge \mathsf v_0\ (\mathsf N(\mathsf v_0) \Rightarrow \mathsf v_0 \not\equiv \epsilon).$
   - With other variables, it follows by $\bigwedge$ elimination, with the new variables for the old
     ones, and then $\bigwedge$ introduction. For example, $\bigwedge$ elimination with $\mathsf v_1$
@@ -1404,7 +1471,7 @@ For theorems that are written with schematic letters, there are two cases:
 
 #### 0.6.2.2 Schema proofs
 
-**Definition 0.5 (schema proof).** Let a theorem of an extension of $\mathbf M,$ possibly
+**Definition 0.7 (schema proof).** Let a theorem of an extension of $\mathbf M,$ possibly
 $\mathbf M$ itself, be a schema. A ***schema proof*** of it is a text written with the same
 schematic letters such that, for every instance, filling in the letters gives a proof of that
 instance in the extension. Because it contains letters, a schema proof is not itself a proof in the
@@ -1451,9 +1518,9 @@ easier to read.
 6. The formula shown above for $k = 3$ [by $\Rightarrow$ introduction, which ends the supposition 1].
 7. Its closure, which is the instance [by $\bigwedge$ introduction, once for each variable. No assumption is left]. ∎
 
-S2 applies in step 3 because of regrouping: $x_1\ x_2\ x_3$ is $(x_1\ x_2)\ x_3$ (§0.2.5), and S2
-needs a concatenation whose left part is a symbol. It applies in step 4 directly, since
-$x_2\ x_3$ already has the symbol $x_2$ as its left part.
+**Remark.** S2 applies in step 3 because of regrouping: $x_1\ x_2\ x_3$ is $(x_1\ x_2)\ x_3$
+(§0.2.5), and S2 needs a concatenation whose left part is a symbol. It applies in step 4 directly,
+since $x_2\ x_3$ already has the symbol $x_2$ as its left part.
 
 *Schema proof* (any $k \ge 1$).
 
@@ -1461,8 +1528,7 @@ $x_2\ x_3$ already has the symbol $x_2$ as its left part.
    $\mathsf{Sym}(y_1), \dots, \mathsf{Sym}(y_k)$ and $x_1 \cdots x_k \equiv y_1 \cdots y_k.$ For
    each $j$ from 1 to $k,$ equation $j$ is $x_j \cdots x_k \equiv y_j \cdots y_k.$ Equation 1 is
    supposed. Equation $k$ is $x_k \equiv y_k.$
-2. *Step* $j,$ a template, for each $j$ from 1 to $k - 1.$ From equation $j,$ we get
-   $x_j \equiv y_j$ and equation $j + 1$:
+2. *Step* $j,$ a template, for each $j$ from 1 to $k - 1.$ We show, from equation $j,$ that $x_j \equiv y_j,$ and equation $j + 1$:
    1. $x_j\ (x_{j+1} \cdots x_k) \equiv y_j\ (y_{j+1} \cdots y_k)$ [regrouping, on both sides of
       equation $j$].
    2. $x_j \equiv y_j$ and $x_{j+1} \cdots x_k \equiv y_{j+1} \cdots y_k$ [S2, with $x_j,$ $y_j,$
@@ -1509,23 +1575,25 @@ steps:
   the part of the schema proof for that case is kept.
 - *A case distinction in the proof*, such as "if $x \equiv y$". It concerns strings, which the
   variables stand for. It is a step of the proof ($\curlyvee$ elimination), and needs
-  $x \equiv y \curlyvee x \not\equiv y$ as a premise (§0.6.1.6).
+  $x \equiv y \curlyvee x \not\equiv y$ as a premise (§0.6.1.8).
 
-**Checking a schema proof.** A schema proof is checked once, not instance by instance: there are
-infinitely many instances, whether the letter is $k$ or $\varphi.$ For each step, we check that
-it follows a rule of §0.3, whatever the letters stand for. This is possible because a rule applies
-by the shape of its formulas (§0.3.1), and a step written with letters shows that shape. For
-example, $\Rightarrow$ elimination leads from $\varphi \Rightarrow \psi$ and $\varphi$ to $\psi,$
-whatever formulas $\varphi$ and $\psi$ are. Where the check depends on a fact about all choices of a
-letter, the fact is proved by induction outside the theory: on the number $k,$ as for regrouping
-(Lemma 0.4), or on the length of a formula, as for substitution (Lemma 0.1).
+**Checking a schema proof.** A schema proof is checked once, and not instance by instance, because
+there are infinitely many instances.
+
+- For each step, we check that it follows a rule of §0.3, whatever the letters stand for. This is
+  possible because a rule applies by the shape of its formulas (§0.3.1), and a step written with
+  letters shows that shape. For example, $\Rightarrow$ elimination leads from
+  $\varphi \Rightarrow \psi$ and $\varphi$ to $\psi,$ whatever formulas $\varphi$ and $\psi$ are.
+- Where the check depends on a fact about all choices of a letter, the fact is proved by induction
+  outside the theory: on the number $k,$ as for regrouping (Lemma 0.5), or on the length of a
+  formula, as for substitution (Lemma 0.2).
 
 #### 0.6.2.5 Why a genuine schema is not a single theorem
 
 That filling in the letters always gives a proof is a statement about formulas and proofs of the
 extension in which the theorem is proved. It belongs to the description ("Outside and inside" in
 §0.1). There are two reasons why the extension has no theorem that says it, such as one that begins
-with "for every $k$":
+with "*for every* $k$":
 
 - The variables of the extension range over strings of symbols. Its formulas and proofs are strings
   of marks.
@@ -1544,39 +1612,51 @@ This section has five parts: *Strings* (§0.7.1), *Inductive definitions* (§0.7
 
 The theorems of §0.7.1 are theorems of $\mathbf M.$ Those of §0.7.2 are schemas that apply to any
 given extension of $\mathbf M,$ and are theorems of that extension. Those of §0.7.3 are theorems of
-the arithmetical extension. By Lemma 0.16 (§0.7.4), all of them are also theorems of every further
+the arithmetical extension. By Lemma 0.19 (§0.7.4), all of them are also theorems of every further
 extension. §0.7.5 gives an example of what an extension can define and prove: the truth of
 object-level formulas.
 
 ### 0.7.1 Strings
 
-**Theorem 0.6 (empty string on the right).** $x\ \epsilon \equiv x.$
+This subsection has four parts: *The empty string on the right* (§0.7.1.1), *The first symbol*
+(§0.7.1.2), *Comparing strings that begin with a symbol* (§0.7.1.3), and *Deciding equality*
+(§0.7.1.4).
+
+#### 0.7.1.1 The empty string on the right
+
+**Theorem 0.7 (empty string on the right).** $x\ \epsilon \equiv x.$
 
 *Proof.* By string induction on $x,$ with $\varphi$ the formula $x\ \epsilon \equiv x.$
 
-1. *Base:* $\epsilon\ \epsilon \equiv \epsilon$ [S1b, with $\epsilon$ for $x$].
+1. *Base.*
+   1. $\epsilon\ \epsilon \equiv \epsilon$ [S1b, with $\epsilon$ for $x$].
 2. *Step.*
    1. Let $z$ and $x$ be any strings, and suppose $\mathsf{Sym}(z)$ and $x\ \epsilon \equiv x$ (the induction hypothesis).
    2. $(z\ x)\ \epsilon \equiv z\ (x\ \epsilon)$ [S1a, with $z,$ $x$ and $\epsilon$ for $x,$ $y$ and $z$], so $(z\ x)\ \epsilon \equiv z\ x$ [equality, with the induction hypothesis].
-   3. $\mathsf{Sym}(z) \curlywedge x\ \epsilon \equiv x \Rightarrow (z\ x)\ \epsilon \equiv z\ x$ [by $\Rightarrow$ introduction, which ends the supposition of 2.1].
+   3. $\mathsf{Sym}(z) \curlywedge x\ \epsilon \equiv x \Rightarrow (z\ x)\ \epsilon \equiv z\ x$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
    4. $\bigwedge z \bigwedge x\ (\mathsf{Sym}(z) \curlywedge x\ \epsilon \equiv x \Rightarrow (z\ x)\ \epsilon \equiv z\ x)$ [by $\bigwedge$ introduction, twice, announced in 2.1].
-3. $\bigwedge x\ (x\ \epsilon \equiv x)$ [by $\Rightarrow$ elimination, with SI, from 1 and 2.4]. ∎
+3. $\bigwedge x\ (x\ \epsilon \equiv x)$ [by $\Rightarrow$ elimination, with SI, from 1.1 and 2.4]. ∎
 
-**Theorem 0.7 (first symbol).** Every string is empty or begins with a symbol:
+#### 0.7.1.2 The first symbol
+
+**Theorem 0.8 (first symbol).** Every string is empty or begins with a symbol:
 
 $$x \equiv \epsilon \curlyvee \bigvee u \bigvee v\ (\mathsf{Sym}(u) \curlywedge x \equiv u\ v)$$
 
 *Proof.* By string induction on $x,$ with $\varphi$ this formula.
 
-1. *Base:* $\epsilon \equiv \epsilon$ [Reflexivity], so $\varphi[\epsilon/x]$ [by $\curlyvee$ introduction].
+1. *Base.*
+   1. $\epsilon \equiv \epsilon$ [Reflexivity], so $\varphi[\epsilon/x]$ [by $\curlyvee$ introduction].
 2. *Step.*
    1. Let $z$ and $x$ be any strings, and suppose $\mathsf{Sym}(z)$ and $\varphi$ (the induction hypothesis, which is not needed).
-   2. $z\ x \equiv z\ x$ [Reflexivity], so $\bigvee u \bigvee v\ (\mathsf{Sym}(u) \curlywedge z\ x \equiv u\ v)$ [by $\bigvee$ introduction, twice, with $z$ for $u$ and $x$ for $v,$ using $\mathsf{Sym}(z)$], so $\varphi[z\ x/x]$ [by $\curlyvee$ introduction].
-   3. $\mathsf{Sym}(z) \curlywedge \varphi \Rightarrow \varphi[z\ x/x]$ [by $\Rightarrow$ introduction, which ends the supposition of 2.1].
+   2. $z\ x \equiv z\ x$ [Reflexivity], so $\bigvee u \bigvee v\ (\mathsf{Sym}(u) \curlywedge z\ x \equiv u\ v)$ [conjunctions, with $\mathsf{Sym}(z),$ and by $\bigvee$ introduction, twice, with $z$ for $u$ and $x$ for $v$], so $\varphi[z\ x/x]$ [by $\curlyvee$ introduction].
+   3. $\mathsf{Sym}(z) \curlywedge \varphi \Rightarrow \varphi[z\ x/x]$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
    4. $\bigwedge z \bigwedge x\ (\mathsf{Sym}(z) \curlywedge \varphi \Rightarrow \varphi[z\ x/x])$ [by $\bigwedge$ introduction, twice, announced in 2.1].
-3. $\bigwedge x\ \varphi$ [by $\Rightarrow$ elimination, with SI, from 1 and 2.4]. ∎
+3. $\bigwedge x\ \varphi$ [by $\Rightarrow$ elimination, with SI, from 1.1 and 2.4]. ∎
 
-**Lemma 0.8 (comparing strings that begin with a symbol).** To compare $z\ x$ and $u\ v$ for symbols
+#### 0.7.1.3 Comparing strings that begin with a symbol
+
+**Lemma 0.9 (comparing strings that begin with a symbol).** To compare $z\ x$ and $u\ v$ for symbols
 $z$ and $u,$ it is enough to be able to compare $x$ and $v$:
 
 $$\mathsf{Sym}(z) \curlywedge \mathsf{Sym}(u) \curlywedge (x \equiv v \curlyvee x \not\equiv v) \Rightarrow z\ x \equiv u\ v \curlyvee z\ x \not\equiv u\ v$$
@@ -1600,19 +1680,21 @@ $$\mathsf{Sym}(z) \curlywedge \mathsf{Sym}(u) \curlywedge (x \equiv v \curlyvee 
    3. $z\ x \not\equiv u\ v$ [by $\Rightarrow$ introduction, which ends the supposition 4.1].
    4. $z\ x \equiv u\ v \curlyvee z\ x \not\equiv u\ v$ [by $\curlyvee$ introduction, from 4.3].
 5. $z\ x \equiv u\ v \curlyvee z\ x \not\equiv u\ v$ [by $\curlyvee$ elimination on 2. Both cases end with this formula: 3.3 and 4.4].
-6. $\mathsf{Sym}(z) \curlywedge \mathsf{Sym}(u) \curlywedge (x \equiv v \curlyvee x \not\equiv v) \Rightarrow z\ x \equiv u\ v \curlyvee z\ x \not\equiv u\ v$ [by $\Rightarrow$ introduction, which ends the suppositions of step 1].
+6. $\mathsf{Sym}(z) \curlywedge \mathsf{Sym}(u) \curlywedge (x \equiv v \curlyvee x \not\equiv v) \Rightarrow z\ x \equiv u\ v \curlyvee z\ x \not\equiv u\ v$ [by $\Rightarrow$ introduction, which ends the suppositions 1].
 7. The closure of this formula, which is the lemma [by $\bigwedge$ introduction, four times, announced in step 1. No assumption is left]. ∎
 
-**Theorem 0.9 (equality is decidable).** Any two strings are the same or not:
+#### 0.7.1.4 Deciding equality
+
+**Theorem 0.10 (equality is decidable).** Any two strings are the same or not:
 
 $$x \equiv y \curlyvee x \not\equiv y$$
 
 *Proof.* By string induction on $x,$ with $\varphi$ the formula
 $\bigwedge y\ (x \equiv y \curlyvee x \not\equiv y).$
 
-1. *Base:* $\bigwedge y\ (\epsilon \equiv y \curlyvee \epsilon \not\equiv y).$
+1. *Base.* We show $\bigwedge y\ (\epsilon \equiv y \curlyvee \epsilon \not\equiv y)$:
    1. Let $y$ be any string.
-   2. $y \equiv \epsilon \curlyvee \bigvee u \bigvee v\ (\mathsf{Sym}(u) \curlywedge y \equiv u\ v)$ [Theorem 0.7, with $y$ for $x$]. We prove $\epsilon \equiv y \curlyvee \epsilon \not\equiv y$ in each case.
+   2. $y \equiv \epsilon \curlyvee \bigvee u \bigvee v\ (\mathsf{Sym}(u) \curlywedge y \equiv u\ v)$ [Theorem 0.8, with $y$ for $x$]. We prove $\epsilon \equiv y \curlyvee \epsilon \not\equiv y$ in each case.
    3. Case $y \equiv \epsilon.$
       1. $\epsilon \equiv y$ [Symmetry, from the case], so $\epsilon \equiv y \curlyvee \epsilon \not\equiv y$ [by $\curlyvee$ introduction].
    4. Case: there are $u$ and $v$ with $\mathsf{Sym}(u)$ and $y \equiv u\ v.$ Take such $u$ and $v.$
@@ -1623,21 +1705,79 @@ $\bigwedge y\ (x \equiv y \curlyvee x \not\equiv y).$
 2. *Step.*
    1. Let $z$ and $x$ be any strings, and suppose $\mathsf{Sym}(z)$ and $\bigwedge y\ (x \equiv y \curlyvee x \not\equiv y)$ (the induction hypothesis).
    2. Let $y$ be any string.
-   3. $y \equiv \epsilon \curlyvee \bigvee u \bigvee v\ (\mathsf{Sym}(u) \curlywedge y \equiv u\ v)$ [Theorem 0.7, with $y$ for $x$]. We prove $z\ x \equiv y \curlyvee z\ x \not\equiv y$ in each case.
+   3. $y \equiv \epsilon \curlyvee \bigvee u \bigvee v\ (\mathsf{Sym}(u) \curlywedge y \equiv u\ v)$ [Theorem 0.8, with $y$ for $x$]. We prove $z\ x \equiv y \curlyvee z\ x \not\equiv y$ in each case.
    4. Case $y \equiv \epsilon.$
       1. $z\ x \not\equiv \epsilon$ [S3, with $z$ for $x$ and $x$ for $u$], so $z\ x \not\equiv y$ [equality, with the case], so $z\ x \equiv y \curlyvee z\ x \not\equiv y$ [by $\curlyvee$ introduction].
    5. Case: there are $u$ and $v$ with $\mathsf{Sym}(u)$ and $y \equiv u\ v.$ Take such $u$ and $v.$
-      1. $x \equiv v \curlyvee x \not\equiv v$ [by $\bigwedge$ elimination on the induction hypothesis, with $v$ for $y$], so $z\ x \equiv u\ v \curlyvee z\ x \not\equiv u\ v$ [Lemma 0.8], so $z\ x \equiv y \curlyvee z\ x \not\equiv y$ [equality, with the case].
+      1. $x \equiv v \curlyvee x \not\equiv v$ [by $\bigwedge$ elimination on the induction hypothesis, with $v$ for $y$], so $z\ x \equiv u\ v \curlyvee z\ x \not\equiv u\ v$ [Lemma 0.9], so $z\ x \equiv y \curlyvee z\ x \not\equiv y$ [equality, with the case].
       2. $z\ x \equiv y \curlyvee z\ x \not\equiv y$ [by $\bigvee$ elimination, twice, from 2.5.1. Neither $u$ nor $v$ is free in this formula].
    6. $z\ x \equiv y \curlyvee z\ x \not\equiv y$ [by $\curlyvee$ elimination on 2.3. Both cases end with this formula: 2.4.1 and 2.5.2].
    7. $\bigwedge y\ (z\ x \equiv y \curlyvee z\ x \not\equiv y),$ which is $\varphi[z\ x/x]$ [by $\bigwedge$ introduction, announced in 2.2].
-   8. $\mathsf{Sym}(z) \curlywedge \varphi \Rightarrow \varphi[z\ x/x]$ [by $\Rightarrow$ introduction, which ends the supposition of 2.1].
+   8. $\mathsf{Sym}(z) \curlywedge \varphi \Rightarrow \varphi[z\ x/x]$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
    9. $\bigwedge z \bigwedge x\ (\mathsf{Sym}(z) \curlywedge \varphi \Rightarrow \varphi[z\ x/x])$ [by $\bigwedge$ introduction, twice, announced in 2.1].
 3. $\bigwedge x\ \varphi,$ which is $\bigwedge x \bigwedge y\ (x \equiv y \curlyvee x \not\equiv y)$ [by $\Rightarrow$ elimination, with SI, from 1.6 and 2.9]. ∎
 
 ### 0.7.2 Inductive definitions
 
-**Theorem 0.10 (structural induction).** Let an extension of $\mathbf M$ be given, and let
+This subsection has five parts: *The empty string* (§0.7.2.1), *Structural induction* (§0.7.2.2),
+*Different constants* (§0.7.2.3), *Unique splitting* (§0.7.2.4), and *Injectivity* (§0.7.2.5).
+
+#### 0.7.2.1 The empty string
+
+**Lemma 0.11 (the empty string).**
+
+*Letters:* $P,$ a class mark of an extension of $\mathbf M.$
+
+*Instance:* let $P$ be $\mathsf N.$ Then $\sim\negthinspace\mathsf N(\epsilon)$ is a theorem of
+$\mathbf M(D_{\mathsf N}).$
+
+*Statement:* $\sim\negthinspace P(\epsilon)$ is a theorem of the extension.
+
+*Proof for* $\mathsf N.$
+
+1. Suppose $\mathsf N(\epsilon).$
+2. $\epsilon \not\equiv \epsilon$ [the example of §0.6.1.7, with $\epsilon$ for $x,$ from the supposition 1].
+3. $\epsilon \equiv \epsilon$ [Reflexivity].
+4. $\sharp$ [by $\Rightarrow$ elimination, from 2 and 3].
+5. $\sim\negthinspace\mathsf N(\epsilon)$ [by $\Rightarrow$ introduction, which ends the supposition 1]. ∎
+
+*Proof for* $\mathsf{Sym}.$
+
+1. Suppose $\mathsf{Sym}(\epsilon).$
+2. $\epsilon\ \epsilon \not\equiv \epsilon$ [S3, with $\epsilon$ for $x$ and for $u,$ from the supposition 1].
+3. $\epsilon\ \epsilon \equiv \epsilon$ [S1b, with $\epsilon$ for $x$].
+4. $\sharp$ [by $\Rightarrow$ elimination, from 2 and 3].
+5. $\sim\negthinspace\mathsf{Sym}(\epsilon)$ [by $\Rightarrow$ introduction, which ends the supposition 1]. ∎
+
+*Schema proof* (any class mark $P$ of an inductive definition, with the constructors
+$d_1, \dots, d_l$).
+
+1. Suppose $P(\epsilon).$
+2. $\alpha_{d_1}[\epsilon/y] \curlyvee \dots \curlyvee \alpha_{d_l}[\epsilon/y],$ with the formulas $\alpha_c$ of §0.5.2.2 [Exhaustion, with $\epsilon$ for $y,$ from the supposition 1]. We prove $\sharp$ in each case.
+3. *Case* $j,$ a template, for each $j$ from 1 to $l.$ Let $c : Q_1 \times \dots \times Q_k \to P$ be the signature of $d_j.$ We show $\sharp$ from $\epsilon \equiv c\ x_1 \cdots x_k.$ Let $s$ be the term $x_1 \cdots x_k,$ and $\epsilon$ if $k$ is 0.
+   1. There are $x_1, \dots, x_k$ with $Q_1(x_1), \dots, Q_k(x_k)$ and $\epsilon \equiv c\ x_1 \cdots x_k.$ Take such $x_1, \dots, x_k.$ If $k$ is 0, the case is $\epsilon \equiv c,$ and nothing is taken.
+   2. $c\ x_1 \cdots x_k \equiv c\ s$ [regrouping, or, if nothing is taken, Theorem 0.7, with $c$ for $x$].
+   3. $c\ s \equiv \epsilon$ [equality, from the case and 3.2].
+   4. $c\ s \not\equiv \epsilon$ [S3, with $c$ for $x$ and $s$ for $u,$ using Constant].
+   5. $\sharp$ [by $\Rightarrow$ elimination, from 3.4 and 3.3].
+   6. $\sharp$ [by $\bigvee$ elimination, $k$ times, from 3.5. No variable is free in $\sharp$]. If $k$ is 0, this step is left out.
+4. $\sharp$ [by $\curlyvee$ elimination on 2, $l - 1$ times. Every case ends with this formula].
+5. $\sim\negthinspace P(\epsilon)$ [by $\Rightarrow$ introduction, which ends the supposition 1]. ∎
+
+*How to read it.* For a particular $P,$ step 3 is written out once for each constructor. For
+$\mathsf N$:
+
+| Step of the schema proof | For $\mathsf N$ |
+|---|---|
+| Case $j$ for $j = 1$ | $c$ is $\mathsf 0,$ $k$ is 0, and the case is $\epsilon \equiv \mathsf 0$ |
+| Case $j$ for $j = 2$ | $c$ is $\mathsf S,$ $k$ is 1, and the case is that $\epsilon \equiv \mathsf S\ x_1$ for some $x_1$ with $\mathsf N(x_1)$ |
+
+The proof for $\mathsf N$ above is shorter, because it uses the example of §0.6.1.7, whose steps 3
+and 4 treat the same two cases.
+
+#### 0.7.2.2 Structural induction
+
+**Theorem 0.12 (structural induction).** Let an extension of $\mathbf M$ be given, and let
 $P_1, \dots, P_r$ be the class marks of one of its inductive definitions. Let formulas
 $\varphi_i$ of this extension, statements about the variable $x,$ be given for some of the class
 marks $P_i,$ at least one, such that $x_1, x_2, \dots$ do not occur in them. For each constructor
@@ -1653,10 +1793,11 @@ each $i$ for which $\varphi_i$ is given:
 
 $$\chi_{d_1} \curlywedge \dots \curlywedge \chi_{d_p} \Rightarrow \bigwedge x : P_i\ \ \varphi_i$$
 
-The premises are $\chi_c$ for the constructors of all class marks for which a formula is given, not
-only for those of $P_i.$ The reason is that a constructor $c$ of $P_i$ may have an argument $x_j$
-whose class mark $Q_j$ is another such class mark $P_l.$ Its induction hypothesis $\psi_j$ is then
-$\varphi_l[x_j/x],$ and this is justified only by the premises for the constructors of $P_l.$
+**Remark.** The premises are $\chi_c$ for the constructors of all class marks for which a formula is
+given, not only for those of $P_i.$ The reason is that a constructor $c$ of $P_i$ may have an
+argument $x_j$ whose class mark $Q_j$ is another such class mark $P_l.$ Its induction hypothesis
+$\psi_j$ is then $\varphi_l[x_j/x],$ and this is justified only by the premises for the constructors
+of $P_l.$
 
 In words: suppose that, for each constructor $c : Q_1 \times \dots \times Q_k \to P_i$ of a class
 mark with a formula, and all $x_1, \dots, x_k$ with $Q_1(x_1), \dots, Q_k(x_k),$ the following
@@ -1665,7 +1806,7 @@ $\varphi_i$ is true for $c\ x_1 \cdots x_k.$ Then, for each $i$ for which $\varp
 $\varphi_i$ is true for every $x$ with $P_i(x).$ The formulas $\psi_j$ are the induction
 hypotheses.
 
-For example, take $D_{\mathsf{Form}}$ (§0.5.1) and one formula $\varphi$ for $\mathsf{Form}.$ There
+**Example.** Take $D_{\mathsf{Form}}$ (§0.5.2.4) and one formula $\varphi$ for $\mathsf{Form}.$ There
 are two premises: $\varphi$ is true for $\mathsf p\ x_1$ for every natural number $x_1,$ and if
 $x_1$ and $x_2$ are object-level formulas for which $\varphi$ is true, then $\varphi$ is true for
 $\mathsf{imp}\ x_1\ x_2.$ If both are true, then $\varphi$ is true for every object-level formula.
@@ -1675,13 +1816,14 @@ let $\theta_i$ be the formula
 
 $$\bigwedge x'' \bigwedge u \bigwedge v\ (w \equiv u\ x''\ v \curlywedge P_i(x'') \Rightarrow \varphi_i[x''/x])$$
 
-The variables $u, v, w, x'',$ and also $y, z$ and $u'$ below, are chosen so that they do not occur
-in the given formulas. The formula $\theta_i$ says that $\varphi_i$ is true for every part $x''$ of
-$w$ with $P_i(x'').$
+Here $u, v, w, x'',$ and also $y, z$ and $u'$ below, are the first seven variables of the list
+$\mathsf v_0, \mathsf v_1, \dots$ that are not $x$ and do not occur in the formulas $\varphi_i$ and
+$\chi_c.$ The formula $\theta_i$ says that $\varphi_i$ is true for every part $x''$ of $w$ with
+$P_i(x'').$
 
 *Plan.* We prove the conjunction of the formulas $\theta_i$ by string induction on $w.$ The theorem
 follows from it. For let $x$ be a string with $P_i(x).$ In $\theta_i,$ take $x$ for $w$ and for
-$x'',$ and $\epsilon$ for $u$ and $v.$ By S1b and Theorem 0.6, $x \equiv \epsilon\ x\ \epsilon.$ So
+$x'',$ and $\epsilon$ for $u$ and $v.$ By S1b and Theorem 0.7, $x \equiv \epsilon\ x\ \epsilon.$ So
 $\varphi_i[x''/x][x/x'']$ is true, and this is $\varphi_i,$ since $x''$ does not occur in
 $\varphi_i.$
 
@@ -1689,17 +1831,17 @@ $\varphi_i.$
 Suppose $P_i(x'').$ By Exhaustion, there are a constructor $c : Q_1 \times \dots \times Q_k \to P_i$
 and $x_1, \dots, x_k$ such that $x'' \equiv c\ x_1 \cdots x_k$ and $Q_1(x_1), \dots, Q_k(x_k).$ By
 the Constant stipulation, $c$ is a symbol. So $x'' \equiv c\ s,$ where $s$ is the term
-$x_1 \cdots x_k,$ by regrouping (Lemma 0.4). If $k$ is 0, $s$ is $\epsilon,$ and
-$c \equiv c\ \epsilon$ by Theorem 0.6.
+$x_1 \cdots x_k,$ by regrouping (Lemma 0.5). If $k$ is 0, $s$ is $\epsilon,$ and
+$c \equiv c\ \epsilon$ by Theorem 0.7.
 
-*For* $\epsilon.$ Suppose $\epsilon \equiv u\ x''\ v$ and $P_i(x'').$ By Theorem 0.7,
+*For* $\epsilon.$ Suppose $\epsilon \equiv u\ x''\ v$ and $P_i(x'').$ By Theorem 0.8,
 $u \equiv \epsilon,$ or $u \equiv y\ u'$ where $y$ is a symbol. Then, by S1b and regrouping,
 $u\ x''\ v \equiv c\ (s\ v),$ or $u\ x''\ v \equiv y\ (u'\ x''\ v).$ By S3, neither is $\epsilon.$
 This contradicts $\epsilon \equiv u\ x''\ v.$ So $\varphi_i$ is true for $x''$ by $\sharp$
 elimination, and $\theta_i$ is true for $\epsilon.$
 
 *For* $z\ w,$ where $z$ is a symbol. Suppose $z\ w \equiv u\ x''\ v$ and $P_i(x'').$ By Theorem
-0.7, there are two cases.
+0.8, there are two cases.
 
 - $u \equiv y\ u',$ where $y$ is a symbol. By regrouping and S2, $w \equiv u'\ x''\ v.$ By the
   induction hypothesis $\theta_i,$ $\varphi_i$ is true for $x''.$
@@ -1715,7 +1857,9 @@ $P_i(x'').$ So $\theta_i$ is true for $z\ w.$ ∎
 
 A proof that uses this theorem is a proof ***by structural induction*** on $x.$
 
-**Theorem 0.11 (distinctness).** Let $c$ and $d$ be different constants of an extension of
+#### 0.7.2.3 Different constants
+
+**Theorem 0.13 (distinctness).** Let $c$ and $d$ be different constants of an extension of
 $\mathbf M,$ other than $\epsilon.$ Then, for all numbers $k$ and $l,$ which may be 0:
 
 $$c\ x_1 \cdots x_k \not\equiv d\ y_1 \cdots y_l$$
@@ -1725,31 +1869,36 @@ constants. So $c$ and $d$ are constructors of inductive definitions. By the Cons
 stipulations of these definitions, $c$ and $d$ are symbols. One of $c$ and $d$ is added after the
 other: by a later definition, or by the same definition but later in its list of constructors. The
 Difference stipulations for that constant give $c \not\equiv d$ or $d \not\equiv c.$ In both cases,
-$c \not\equiv d,$ by Lemma 0.2, part 3.
+$c \not\equiv d,$ by Lemma 0.3, part 3.
 
 Suppose $c\ x_1 \cdots x_k \equiv d\ y_1 \cdots y_l.$ Let $s$ be the term $x_1 \cdots x_k,$ and
 $\epsilon$ if $k$ is 0, and likewise $t$ for $y_1 \cdots y_l.$ Then $c\ s \equiv d\ t,$ by
-regrouping (Lemma 0.4), and by Theorem 0.6 where $k$ or $l$ is 0. By S2, $c \equiv d.$ This
+regrouping (Lemma 0.5), and by Theorem 0.7 where $k$ or $l$ is 0. By S2, $c \equiv d.$ This
 contradicts $c \not\equiv d.$ So $c\ x_1 \cdots x_k \not\equiv d\ y_1 \cdots y_l.$ ∎
 
-**Theorem 0.12 (unique splitting).** Let an extension of $\mathbf M$ be given. For a class mark
-$Q$ of the extension, let $U_Q$ be the formula
+#### 0.7.2.4 Unique splitting
+
+**Definition 0.8 (unique splitting).** For a class mark $Q$ of an extension of $\mathbf M,$ let
+$U_Q$ be the formula
 
 $$\bigwedge x \bigwedge y \bigwedge u \bigwedge v\ (Q(x) \curlywedge Q(y) \curlywedge x\ u \equiv y\ v \Rightarrow x \equiv y \curlywedge u \equiv v)$$
 
-The formula $U_Q$ says that a string can begin with a string of the class of $Q$ in at most one way.
-This is not clear by itself, because a concatenation does not show where one part ends and the next
-begins. For example, $\mathsf S\ \mathsf S\ \mathsf 0$ is the concatenation of $\mathsf S$ and
-$\mathsf S\ \mathsf 0,$ and also that of $\mathsf S\ \mathsf S$ and $\mathsf 0.$ So for arbitrary
-strings, $x_1\ x_2 \equiv y_1\ y_2$ does not give $x_1 \equiv y_1.$
+It says that a string can begin with a string of the class of $Q$ in at most one way. This property
+of the class is called ***unique splitting***.
 
-We need this conclusion for the arguments of constructors. From $c\ x_1\ x_2 \equiv c\ y_1\ y_2,$ S2
-gives only $x_1\ x_2 \equiv y_1\ y_2.$ If $Q(x_1),$ $Q(y_1)$ and $U_Q$ are true, then
-$x_1 \equiv y_1$ and $x_2 \equiv y_2$ follow.
+**Remark.** The property is not clear by itself, because a concatenation does not show where one
+part ends and the next begins. For example, $\mathsf S\ \mathsf S\ \mathsf 0$ is the concatenation
+of $\mathsf S$ and $\mathsf S\ \mathsf 0,$ and also that of $\mathsf S\ \mathsf S$ and $\mathsf 0.$
+So for arbitrary strings, $x_1\ x_2 \equiv y_1\ y_2$ does not give $x_1 \equiv y_1.$
 
-Let $D$ be one of the inductive definitions of the extension, with class marks
-$P_1, \dots, P_r,$ and let $R_1, \dots, R_p$ be the class marks of earlier definitions that occur
-in the signatures of the constructors of $D.$ Then, for each $i$:
+**Remark.** We need the property for the arguments of constructors. From
+$c\ x_1\ x_2 \equiv c\ y_1\ y_2,$ S2 gives only $x_1\ x_2 \equiv y_1\ y_2.$ If $Q(x_1),$ $Q(y_1)$
+and $U_Q$ are true, then $x_1 \equiv y_1$ and $x_2 \equiv y_2$ follow.
+
+**Theorem 0.14 (unique splitting).** Let an extension of $\mathbf M$ be given. Let $D$ be one of its
+inductive definitions, with class marks $P_1, \dots, P_r,$ and let $R_1, \dots, R_p$ be the class
+marks of earlier definitions that occur in the signatures of the constructors of $D.$ Then, for each
+$i$:
 
 $$U_{R_1} \curlywedge \dots \curlywedge U_{R_p} \Rightarrow U_{P_i}$$
 
@@ -1759,7 +1908,7 @@ If $p$ is 0, this is $U_{P_i}.$
 
 $$\bigwedge y \bigwedge u \bigwedge v\ (P_i(y) \curlywedge x\ u \equiv y\ v \Rightarrow x \equiv y \curlywedge u \equiv v)$$
 
-By Theorem 0.10, with a formula for every class mark of $D,$ it suffices to prove $\chi_c$ for each
+By Theorem 0.12, with a formula for every class mark of $D,$ it suffices to prove $\chi_c$ for each
 constructor $c$ of $D.$ Then $\bigwedge x : P_i\ \ \varphi_i$ is true for each $i,$ and this gives
 $U_{P_i}.$
 
@@ -1780,7 +1929,7 @@ and S2,
 
 $$x_1 \cdots x_k\ u \equiv y_1 \cdots y_k\ v$$
 
-If $k$ is 0, this is $u \equiv v.$ Otherwise, for $j = 1, \dots, k$ in turn, we derive
+If $k$ is 0, this is $u \equiv v.$ Otherwise, for $j = 1, \dots, k$ in turn, we show
 $x_j \equiv y_j$ and $x_{j+1} \cdots x_k\ u \equiv y_{j+1} \cdots y_k\ v,$ which for $j = k$ is
 $u \equiv v.$ Suppose $x_j \cdots x_k\ u \equiv y_j \cdots y_k\ v.$ For $j = 1,$ this is the
 equation above, and for each later $j,$ the previous step gave it. By regrouping, its left side is
@@ -1797,29 +1946,43 @@ In both cases, $x_j \equiv y_j$ and $x_{j+1} \cdots x_k\ u \equiv y_{j+1} \cdots
 So $x_j \equiv y_j$ for every $j,$ and $u \equiv v.$ Then
 $c\ x_1 \cdots x_k \equiv c\ y_1 \cdots y_k \equiv y.$ ∎
 
-S2 is $U_{\mathsf{Sym}}.$ For example, the signatures of $D_{\mathsf N}$ contain only $\mathsf N,$
-so Theorem 0.12 gives $U_{\mathsf N}.$ For $D_{\mathsf{Form}},$ it gives
+**Example.** S2 is $U_{\mathsf{Sym}}.$ The signatures of $D_{\mathsf N}$ contain only $\mathsf N,$
+so Theorem 0.14 gives $U_{\mathsf N}.$ For $D_{\mathsf{Form}},$ it gives
 $U_{\mathsf N} \Rightarrow U_{\mathsf{Form}},$ and so $U_{\mathsf{Form}}.$
 
-**Theorem 0.13 (injectivity).** Let $c : Q_1 \times \dots \times Q_k \to P,$ with $k \ge 1,$ be a
+**Corollary 0.15 (all classes split uniquely).** Let $Q$ be a class mark of an extension of
+$\mathbf M.$ Then $U_Q$ is a theorem of this extension.
+
+*Proof.* This proof belongs to the description.
+
+1. If $Q$ is $\mathsf{Sym},$ then $U_Q$ is S2.
+2. Otherwise, $Q$ is a new class mark of one of the inductive definitions $D$ of the extension. We use induction on the position of $D$ in the list of definitions, and suppose the statement for the class marks of all earlier definitions (the induction hypothesis).
+   1. The premises $U_{R_1}, \dots, U_{R_p}$ of Theorem 0.14 for $D$ are theorems, by the induction hypothesis.
+   2. So $U_Q$ is a theorem, by Theorem 0.14 and $\Rightarrow$ elimination. ∎
+
+#### 0.7.2.5 Injectivity
+
+**Theorem 0.16 (injectivity).** Let $c : Q_1 \times \dots \times Q_k \to P,$ with $k \ge 1,$ be a
 constructor of an inductive definition in an extension of $\mathbf M.$ Then, with $U_Q$ as in
-Theorem 0.12:
+Definition 0.8:
 
 $$U_{Q_1} \curlywedge \dots \curlywedge U_{Q_k} \curlywedge Q_1(x_1) \curlywedge \dots \curlywedge Q_k(x_k) \curlywedge Q_1(y_1) \curlywedge \dots \curlywedge Q_k(y_k) \curlywedge c\ x_1 \cdots x_k \equiv c\ y_1 \cdots y_k \Rightarrow x_1 \equiv y_1 \curlywedge \dots \curlywedge x_k \equiv y_k$$
 
 *Proof.* By the Constant stipulation of the definition, regrouping and S2,
-$x_1 \cdots x_k \equiv y_1 \cdots y_k.$ By Theorem 0.6, we may add $\epsilon$ at the end of both
+$x_1 \cdots x_k \equiv y_1 \cdots y_k.$ By Theorem 0.7, we may add $\epsilon$ at the end of both
 sides. Then $U_{Q_1}, \dots, U_{Q_k}$ in turn, with a regrouping before each, give $x_j \equiv y_j$
 for every $j.$ ∎
 
-In a given extension, the premises $U_{Q_1}, \dots, U_{Q_k}$ are always theorems. For
-$\mathsf{Sym},$ this is S2. For the other class marks, we apply Theorem 0.12 to the inductive
-definitions of the extension in their order: the premises of each application are conclusions of
-earlier ones.
+**Remark.** The premises $U_{Q_1}, \dots, U_{Q_k}$ are always theorems, by Corollary 0.15.
 
 ### 0.7.3 Natural numbers
 
-**Theorem 0.14 (natural numbers).**
+This subsection has two parts: *Basic facts* (§0.7.3.1) and *Deciding whether a string is a natural
+number* (§0.7.3.2).
+
+#### 0.7.3.1 Basic facts
+
+**Theorem 0.17 (natural numbers).**
 
 1. (***Number induction***) For every formula $\varphi$:
 
@@ -1827,8 +1990,8 @@ earlier ones.
 
    Here $\varphi$ is used as a statement about $n,$ and is any formula of the extension at hand: the
    arithmetical extension or any further extension. For a formula with marks of a further
-   extension, this does not follow from Lemma 0.16. It follows because the proof below, from
-   Theorem 0.10, works in every extension.
+   extension, this does not follow from Lemma 0.19. It follows because the proof below, from
+   Theorem 0.12, works in every extension.
 
 2. $\mathsf S\ n \not\equiv \mathsf 0$
 3. $\mathsf S\ m \equiv \mathsf S\ n \Rightarrow m \equiv n$
@@ -1838,9 +2001,10 @@ earlier ones.
 *Proof.*
 
 1. This is structural induction for $\mathsf N,$ with $n$ for $x.$ The constructors are
-   $\mathsf 0 : \mathsf N$ and $\mathsf S : \mathsf N \to \mathsf N.$ For $x_1,$ we choose a
-   variable that does not occur in $\varphi.$ The premise $\chi_{\mathsf 0}$ is
-   $\varphi[\mathsf 0/n].$ The premise $\chi_{\mathsf S}$ is
+   $\mathsf 0 : \mathsf N$ and $\mathsf S : \mathsf N \to \mathsf N.$ For $x_1,$ we take the first
+   of the variables $\mathsf v_0, \mathsf v_1, \dots$ that is not $n$ and does not occur in
+   $\varphi.$ The premise $\chi_{\mathsf 0}$ is $\varphi[\mathsf 0/n].$ The premise
+   $\chi_{\mathsf S}$ is
    $\bigwedge x_1\ (\mathsf N(x_1) \curlywedge \varphi[x_1/n] \Rightarrow \varphi[\mathsf S\ x_1/n]),$
    and follows from the second premise of the statement, with $x_1$ for $n.$
 2. By distinctness.
@@ -1853,58 +2017,55 @@ earlier ones.
    and $\mathsf N(\mathsf{len}(x)),$ then
    $\mathsf{len}(z\ x) \equiv \mathsf S\ \mathsf{len}(x)$ is a natural number by Formation. ∎
 
-**Lemma 0.15 (being a natural number is decidable).**
+#### 0.7.3.2 Deciding whether a string is a natural number
+
+**Lemma 0.18 (being a natural number is decidable).**
 
 1. $\mathsf N(\mathsf 0\ x) \Rightarrow x \equiv \epsilon$
 2. $\mathsf{Sym}(z) \curlywedge z \not\equiv \mathsf 0 \curlywedge \mathsf N(z\ x) \Rightarrow z \equiv \mathsf S \curlywedge \mathsf N(x)$
 3. $\mathsf N(x) \curlyvee \sim\negthinspace\mathsf N(x)$
 
-Parts 1 and 2 say what the rest of a natural number is, once its first symbol is known. Part 3 uses
-them in a string induction.
+**Remark.** Parts 1 and 2 say what the rest of a natural number is, once its first symbol is known.
+Part 3 uses them in a string induction.
 
 *Proof of parts 1 and 2.*
 
 1. Part 1.
    1. Let $x$ be any string, and suppose $\mathsf N(\mathsf 0\ x).$
-   2. $\mathsf 0\ x \equiv \mathsf 0,$ or there is an $x_1$ with $\mathsf N(x_1)$ and $\mathsf 0\ x \equiv \mathsf S\ x_1$ [Exhaustion of $D_{\mathsf N},$ with $\mathsf 0\ x$ for $y,$ from the supposition of 1.1].
+   2. $\mathsf 0\ x \equiv \mathsf 0,$ or there is an $x_1$ with $\mathsf N(x_1)$ and $\mathsf 0\ x \equiv \mathsf S\ x_1$ [Exhaustion of $D_{\mathsf N},$ with $\mathsf 0\ x$ for $y,$ from the supposition 1.1].
    3. Case $\mathsf 0\ x \equiv \mathsf 0.$
-      1. $\mathsf 0\ \epsilon \equiv \mathsf 0$ [Theorem 0.6, with $\mathsf 0$ for $x$], so $\mathsf 0\ x \equiv \mathsf 0\ \epsilon$ [equality, with the case], so $x \equiv \epsilon$ [S2, with $\mathsf 0,$ $\mathsf 0,$ $x$ and $\epsilon$ for $x,$ $y,$ $u$ and $v,$ using Constant].
+      1. $\mathsf 0\ \epsilon \equiv \mathsf 0$ [Theorem 0.7, with $\mathsf 0$ for $x$], so $\mathsf 0\ x \equiv \mathsf 0\ \epsilon$ [equality, with the case], so $x \equiv \epsilon$ [S2, with $\mathsf 0,$ $\mathsf 0,$ $x$ and $\epsilon$ for $x,$ $y,$ $u$ and $v,$ using Constant].
    4. Case: there is an $x_1$ with $\mathsf N(x_1)$ and $\mathsf 0\ x \equiv \mathsf S\ x_1.$ Take such an $x_1.$
       1. $\mathsf 0 \equiv \mathsf S$ [S2, with $\mathsf 0,$ $\mathsf S,$ $x$ and $x_1$ for $x,$ $y,$ $u$ and $v,$ using the case and Constant], so $\sharp$ [by $\Rightarrow$ elimination, with Difference], so $x \equiv \epsilon$ [by $\sharp$ elimination].
       2. $x \equiv \epsilon$ [by $\bigvee$ elimination, from 1.4.1. The variable $x_1$ is not free in this formula].
    5. $x \equiv \epsilon$ [by $\curlyvee$ elimination on 1.2. Both cases end with this formula: 1.3.1 and 1.4.2].
-   6. $\mathsf N(\mathsf 0\ x) \Rightarrow x \equiv \epsilon$ [by $\Rightarrow$ introduction, which ends the supposition of 1.1].
+   6. $\mathsf N(\mathsf 0\ x) \Rightarrow x \equiv \epsilon$ [by $\Rightarrow$ introduction, which ends the supposition 1.1].
    7. The closure of this formula [by $\bigwedge$ introduction, announced in 1.1. No assumption is left].
 2. Part 2.
    1. Let $z$ and $x$ be any strings, and suppose $\mathsf{Sym}(z),$ $z \not\equiv \mathsf 0$ and $\mathsf N(z\ x).$
    2. $z\ x \equiv \mathsf 0,$ or there is an $x_1$ with $\mathsf N(x_1)$ and $z\ x \equiv \mathsf S\ x_1$ [Exhaustion of $D_{\mathsf N},$ with $z\ x$ for $y,$ from the supposition $\mathsf N(z\ x)$ of 2.1].
    3. Case $z\ x \equiv \mathsf 0.$
-      1. $\mathsf 0\ \epsilon \equiv \mathsf 0$ [Theorem 0.6, with $\mathsf 0$ for $x$], so $z\ x \equiv \mathsf 0\ \epsilon$ [equality, with the case], so $z \equiv \mathsf 0$ [S2, with $z,$ $\mathsf 0,$ $x$ and $\epsilon$ for $x,$ $y,$ $u$ and $v,$ using Constant], so $\sharp$ [by $\Rightarrow$ elimination, with the supposition $z \not\equiv \mathsf 0$], so $z \equiv \mathsf S \curlywedge \mathsf N(x)$ [by $\sharp$ elimination].
+      1. $\mathsf 0\ \epsilon \equiv \mathsf 0$ [Theorem 0.7, with $\mathsf 0$ for $x$], so $z\ x \equiv \mathsf 0\ \epsilon$ [equality, with the case], so $z \equiv \mathsf 0$ [S2, with $z,$ $\mathsf 0,$ $x$ and $\epsilon$ for $x,$ $y,$ $u$ and $v,$ using Constant], so $\sharp$ [by $\Rightarrow$ elimination, with the supposition $z \not\equiv \mathsf 0$], so $z \equiv \mathsf S \curlywedge \mathsf N(x)$ [by $\sharp$ elimination].
    4. Case: there is an $x_1$ with $\mathsf N(x_1)$ and $z\ x \equiv \mathsf S\ x_1.$ Take such an $x_1.$
-      1. $z \equiv \mathsf S$ and $x \equiv x_1$ [S2, with $z,$ $\mathsf S,$ $x$ and $x_1$ for $x,$ $y,$ $u$ and $v,$ using the case and Constant], so $z \equiv \mathsf S \curlywedge \mathsf N(x)$ [equality, with $\mathsf N(x_1)$ from the case].
+      1. $z \equiv \mathsf S$ and $x \equiv x_1$ [S2, with $z,$ $\mathsf S,$ $x$ and $x_1$ for $x,$ $y,$ $u$ and $v,$ using the case and Constant], so $z \equiv \mathsf S \curlywedge \mathsf N(x)$ [equality and conjunctions, with $\mathsf N(x_1)$ from the case].
       2. $z \equiv \mathsf S \curlywedge \mathsf N(x)$ [by $\bigvee$ elimination, from 2.4.1. The variable $x_1$ is not free in this formula].
    5. $z \equiv \mathsf S \curlywedge \mathsf N(x)$ [by $\curlyvee$ elimination on 2.2. Both cases end with this formula: 2.3.1 and 2.4.2].
-   6. The formula of part 2 [by $\Rightarrow$ introduction, which ends the suppositions of 2.1].
+   6. The formula of part 2 [by $\Rightarrow$ introduction, which ends the suppositions 2.1].
    7. The closure of this formula [by $\bigwedge$ introduction, twice, announced in 2.1. No assumption is left]. ∎
 
 *Proof of part 3.* By string induction on $x,$ with $\varphi$ the formula
 $\mathsf N(x) \curlyvee \sim\negthinspace\mathsf N(x).$ Let $\theta$ be $\varphi[z\ x/x],$ that is,
 $\mathsf N(z\ x) \curlyvee \sim\negthinspace\mathsf N(z\ x).$
 
-1. *Base:* $\varphi[\epsilon/x].$
-   1. Suppose $\mathsf N(\epsilon).$
-   2. $\epsilon \not\equiv \epsilon$ [the example of §0.6.1.5, with $\epsilon$ for $x,$ from the supposition 1.1].
-   3. $\epsilon \equiv \epsilon$ [Reflexivity].
-   4. $\sharp$ [by $\Rightarrow$ elimination, from 1.2 and 1.3].
-   5. $\sim\negthinspace\mathsf N(\epsilon)$ [by $\Rightarrow$ introduction, which ends the supposition 1.1].
-   6. $\mathsf N(\epsilon) \curlyvee \sim\negthinspace\mathsf N(\epsilon)$ [by $\curlyvee$ introduction, from 1.5].
+1. *Base.* We show $\varphi[\epsilon/x]$:
+   1. $\sim\negthinspace\mathsf N(\epsilon)$ [Lemma 0.11, for $\mathsf N$], so $\mathsf N(\epsilon) \curlyvee \sim\negthinspace\mathsf N(\epsilon)$ [by $\curlyvee$ introduction].
 2. *Step.*
    1. Let $z$ and $x$ be any strings, and suppose $\mathsf{Sym}(z)$ and $\varphi$ (the induction hypothesis).
-   2. $z \equiv \mathsf 0 \curlyvee z \not\equiv \mathsf 0$ [Theorem 0.9, with $z$ for $x$ and $\mathsf 0$ for $y$]. We prove $\theta$ in each case.
+   2. $z \equiv \mathsf 0 \curlyvee z \not\equiv \mathsf 0$ [Theorem 0.10, with $z$ for $x$ and $\mathsf 0$ for $y$]. We prove $\theta$ in each case.
    3. Case $z \equiv \mathsf 0.$
-      1. $x \equiv \epsilon \curlyvee x \not\equiv \epsilon$ [Theorem 0.9, with $\epsilon$ for $y$].
+      1. $x \equiv \epsilon \curlyvee x \not\equiv \epsilon$ [Theorem 0.10, with $\epsilon$ for $y$].
       2. Case $x \equiv \epsilon.$
-         1. $\mathsf N(\mathsf 0)$ [Formation for $\mathsf 0$], so $\mathsf N(\mathsf 0\ \epsilon)$ [equality, with Theorem 0.6, with $\mathsf 0$ for $x$], so $\mathsf N(z\ x)$ [equality, with the cases $z \equiv \mathsf 0$ and $x \equiv \epsilon$], so $\theta$ [by $\curlyvee$ introduction].
+         1. $\mathsf N(\mathsf 0)$ [Formation for $\mathsf 0$], so $\mathsf N(\mathsf 0\ \epsilon)$ [equality, with Theorem 0.7, with $\mathsf 0$ for $x$], so $\mathsf N(z\ x)$ [equality, with the cases $z \equiv \mathsf 0$ and $x \equiv \epsilon$], so $\theta$ [by $\curlyvee$ introduction].
       3. Case $x \not\equiv \epsilon.$
          1. Suppose $\mathsf N(z\ x).$
          2. $\mathsf N(\mathsf 0\ x)$ [equality, with the supposition 2.3.3.1 and the case $z \equiv \mathsf 0$], so $x \equiv \epsilon$ [part 1], so $\sharp$ [by $\Rightarrow$ elimination, with the case $x \not\equiv \epsilon$].
@@ -1912,7 +2073,7 @@ $\mathsf N(z\ x) \curlyvee \sim\negthinspace\mathsf N(z\ x).$
          4. $\theta$ [by $\curlyvee$ introduction, from 2.3.3.3].
       4. $\theta$ [by $\curlyvee$ elimination on 2.3.1. Both cases end with this formula: 2.3.2.1 and 2.3.3.4].
    4. Case $z \not\equiv \mathsf 0.$
-      1. $z \equiv \mathsf S \curlyvee z \not\equiv \mathsf S$ [Theorem 0.9, with $z$ for $x$ and $\mathsf S$ for $y$].
+      1. $z \equiv \mathsf S \curlyvee z \not\equiv \mathsf S$ [Theorem 0.10, with $z$ for $x$ and $\mathsf S$ for $y$].
       2. Case $z \equiv \mathsf S.$ By the induction hypothesis, there are two cases again.
          1. Case $\mathsf N(x).$
             1. $\mathsf N(\mathsf S\ x)$ [Formation for $\mathsf S,$ with $x$ for $x_1,$ from the case $\mathsf N(x)$], so $\mathsf N(z\ x)$ [equality, with the case $z \equiv \mathsf S$], so $\theta$ [by $\curlyvee$ introduction].
@@ -1929,13 +2090,13 @@ $\mathsf N(z\ x) \curlyvee \sim\negthinspace\mathsf N(z\ x).$
          4. $\theta$ [by $\curlyvee$ introduction, from 2.4.3.3].
       4. $\theta$ [by $\curlyvee$ elimination on 2.4.1. Both cases end with this formula: 2.4.2.3 and 2.4.3.4].
    5. $\theta$ [by $\curlyvee$ elimination on 2.2. Both cases end with this formula: 2.3.4 and 2.4.4].
-   6. $\mathsf{Sym}(z) \curlywedge \varphi \Rightarrow \varphi[z\ x/x]$ [by $\Rightarrow$ introduction, which ends the supposition of 2.1].
+   6. $\mathsf{Sym}(z) \curlywedge \varphi \Rightarrow \varphi[z\ x/x]$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
    7. $\bigwedge z \bigwedge x\ (\mathsf{Sym}(z) \curlywedge \varphi \Rightarrow \varphi[z\ x/x])$ [by $\bigwedge$ introduction, twice, announced in 2.1].
-3. $\bigwedge x\ \varphi$ [by $\Rightarrow$ elimination, with SI, from 1.6 and 2.7]. ∎
+3. $\bigwedge x\ \varphi$ [by $\Rightarrow$ elimination, with SI, from 1.1 and 2.7]. ∎
 
 ### 0.7.4 Further definitions
 
-**Lemma 0.16 (further definitions).** Every theorem of $\mathbf M(D_1, \dots, D_k)$ is a theorem of
+**Lemma 0.19 (further definitions).** Every theorem of $\mathbf M(D_1, \dots, D_k)$ is a theorem of
 $\mathbf M(D_1, \dots, D_k, D_{k+1}).$
 
 *Proof.* Every formula of the first theory is a formula of the second. So every axiom of the first,
@@ -1949,14 +2110,12 @@ This subsection has five parts: *Truth values and truth assignments* (§0.7.5.1)
 symbol and rest* (§0.7.5.2), *Lookup* (§0.7.5.3), *The truth value* (§0.7.5.4), and *Implication*
 (§0.7.5.5).
 
-For the meta-level theories, the object-level formulas of §0.5.1.4, which make up the class that
+For the meta-level theories, the object-level formulas of §0.5.2.4, which make up the class that
 $\mathsf{Form}$ denotes, are only strings. This subsection shows how an extension can say when such
-a string counts as true, and proves that $\mathsf{imp}$ then behaves as "if …, then …". It has five
-parts: *truth assignments* (§0.7.5.1), two helper functions (§0.7.5.2), lookup (§0.7.5.3), the
-*truth value* of a formula (§0.7.5.4), and the theorem (§0.7.5.5).
+a string counts as true, and proves that $\mathsf{imp}$ then behaves as "*if* …, *then* …".
 
 **The extension used.** We start from the arithmetical extension, and add $D_{\mathsf{Form}}$ to it.
-In §0.5.1.4, $D_{\mathsf{Form}}$ was added to $\mathbf M(D_{\mathsf N}).$ Its stipulations are the
+In §0.5.2.4, $D_{\mathsf{Form}}$ was added to $\mathbf M(D_{\mathsf N}).$ Its stipulations are the
 same here. Of the stipulations of a definition, only Difference depends on the extension to which
 the definition is added, because it compares the new constants with all earlier ones. But $D_+$ and
 $D_{\mathsf{len}}$ add no constants.
@@ -1966,12 +2125,12 @@ $D_{\mathsf{len}}$ add no constants.
 As ***truth values***, we use two symbols that we already have: $\mathsf S$ for true, and
 $\mathsf 0$ for false.
 
-**Definition 0.6 (truth assignment).** A ***truth assignment*** is a string $v$ whose symbols are
+**Definition 0.9 (truth assignment).** A ***truth assignment*** is a string $v$ whose symbols are
 truth values. Its symbols are numbered from the front, starting with 0. The symbol at position $k$
-is the truth value of the atomic formula $\mathsf p\ n,$ where $n$ represents $k$ (§0.5.1.3). If $v$
+is the truth value of the atomic formula $\mathsf p\ n,$ where $n$ represents $k$ (§0.5.2.3). If $v$
 has no symbol at position $k,$ then $\mathsf p\ n$ is false.
 
-For example, let $v$ be $\mathsf S\ \mathsf 0.$ Then:
+**Example.** Let $v$ be $\mathsf S\ \mathsf 0.$ Then:
 
 - $\mathsf p\ \mathsf 0$ is true: position 0 holds $\mathsf S;$
 - $\mathsf p\ \mathsf S\ \mathsf 0$ is false: position 1 holds $\mathsf 0;$
@@ -1979,13 +2138,13 @@ For example, let $v$ be $\mathsf S\ \mathsf 0.$ Then:
 
 Here $\mathsf p\ \mathsf S\ \mathsf 0$ is $\mathsf p\ n$ with $\mathsf S\ \mathsf 0$ for $n,$
 because $\mathsf p\ \mathsf S\ \mathsf 0 \equiv \mathsf p\ (\mathsf S\ \mathsf 0)$ by regrouping
-(§0.6.1.4). The same holds for $\mathsf p\ \mathsf S\ \mathsf S\ \mathsf 0.$
+(§0.6.1.6). The same holds for $\mathsf p\ \mathsf S\ \mathsf S\ \mathsf 0.$
 
 #### 0.7.5.2 Helpers: first symbol and rest
 
 - *Purpose.* $\mathsf{hd}(x)$ is the first symbol of $x,$ and $\mathsf{tl}(x)$ is the rest of $x.$
   Both function marks have arity 1.
-- *Idea.* Every string is empty or begins with a symbol (Theorem 0.7):
+- *Idea.* Every string is empty or begins with a symbol (Theorem 0.8):
   - the empty string has no first symbol. We let $\mathsf{hd}(\epsilon)$ be $\mathsf 0,$ so that
     positions past the end of a truth assignment count as false, and $\mathsf{tl}(\epsilon)$ be
     $\epsilon;$
@@ -2023,7 +2182,8 @@ because $\mathsf p\ \mathsf S\ \mathsf 0 \equiv \mathsf p\ (\mathsf S\ \mathsf 0
 - *Idea.* Step along $v$ while counting $n$ down:
   - if $n$ is $\mathsf 0,$ the value is the first symbol of $v,$ that is, $\mathsf{hd}(v);$
   - if $n$ is $\mathsf S\ m$ for a natural number $m,$ drop the first symbol of $v,$ and look up $m$
-    in the rest: the value is $\mathsf{at}(\mathsf{tl}(v), m).$
+    in the rest: the value is $\mathsf{at}(\mathsf{tl}(v), m);$
+  - if $n$ is not a natural number, the value is $\epsilon.$
 - *Form.* Structural recursion (form (c)) for $\mathsf N,$ with the parameter $v$ and the recursion
   argument $n.$ The conditions of form (c) hold: the only recursive call,
   $\mathsf{at}(\mathsf{tl}(v), m),$ has the variable $m$ itself as its recursion argument, and the
@@ -2038,7 +2198,8 @@ because $\mathsf p\ \mathsf S\ \mathsf 0 \equiv \mathsf p\ (\mathsf S\ \mathsf 0
   | Constructor for $\mathsf S$ | $\mathsf N(m) \Rightarrow \mathsf{at}(v, \mathsf S\ m) \equiv \mathsf{at}(\mathsf{tl}(v), m)$ |
   | Outside | $\sim\negthinspace\mathsf N(n) \Rightarrow \mathsf{at}(v, n) \equiv \epsilon$ |
 
-- *Example.* The value of $\mathsf p\ \mathsf S\ \mathsf 0$ under $\mathsf S\ \mathsf 0$:
+- *Example.* The value of $\mathsf p\ \mathsf S\ \mathsf 0$ under $\mathsf S\ \mathsf 0,$ where
+  $\mathsf 0$ is a natural number by Formation:
 
   | Term | Stipulation used |
   |---|---|
@@ -2046,7 +2207,7 @@ because $\mathsf p\ \mathsf S\ \mathsf 0 \equiv \mathsf p\ (\mathsf S\ \mathsf 0
   | $\equiv \mathsf{at}(\mathsf{tl}(\mathsf S\ \mathsf 0), \mathsf 0)$ | Constructor for $\mathsf S,$ with $\mathsf 0$ for $m$ |
   | $\equiv \mathsf{at}(\mathsf 0, \mathsf 0)$ | Symbol of $D_{\mathsf{tl}},$ with $\mathsf S$ for $z$ and $\mathsf 0$ for $x$ |
   | $\equiv \mathsf{hd}(\mathsf 0)$ | Constructor for $\mathsf 0$ |
-  | $\equiv \mathsf 0$ | Symbol of $D_{\mathsf{hd}},$ with $\mathsf 0$ for $z$ and $\epsilon$ for $x,$ since $\mathsf 0 \equiv \mathsf 0\ \epsilon$ (Theorem 0.6) |
+  | $\equiv \mathsf 0$ | Symbol of $D_{\mathsf{hd}},$ with $\mathsf 0$ for $z$ and $\epsilon$ for $x,$ since $\mathsf 0 \equiv \mathsf 0\ \epsilon$ (Theorem 0.7) |
 
   So $\mathsf p\ \mathsf S\ \mathsf 0$ is false under $\mathsf S\ \mathsf 0,$ as in the example of
   §0.7.5.1.
@@ -2058,7 +2219,8 @@ because $\mathsf p\ \mathsf S\ \mathsf 0 \equiv \mathsf p\ (\mathsf S\ \mathsf 0
 - *Idea.* Follow the way in which $x$ is built as an object-level formula:
   - an atomic formula $\mathsf p\ n$ has the truth value that $v$ gives to it, $\mathsf{at}(v, n);$
   - an implication $\mathsf{imp}\ x\ y$ has the truth value of $y$ if $x$ is true, and is true
-    otherwise.
+    otherwise;
+  - if $x$ is not an object-level formula, the value is $\epsilon.$
 - *Form.* Structural recursion (form (c)) for $\mathsf{Form},$ with the parameter $v$ and the
   recursion argument $x.$ The second case uses $\mathsf{cond}$: its value is its third argument if
   the first two are the same, and its fourth otherwise (§0.4.3).
@@ -2072,14 +2234,26 @@ because $\mathsf p\ \mathsf S\ \mathsf 0 \equiv \mathsf p\ (\mathsf S\ \mathsf 0
   | Constructor for $\mathsf{imp}$ | $\mathsf{Form}(x) \curlywedge \mathsf{Form}(y) \Rightarrow \mathsf{tr}(v, \mathsf{imp}\ x\ y) \equiv \mathsf{cond}(\mathsf{tr}(v, x), \mathsf S, \mathsf{tr}(v, y), \mathsf S)$ |
   | Outside | $\sim\negthinspace\mathsf{Form}(x) \Rightarrow \mathsf{tr}(v, x) \equiv \epsilon$ |
 
-- *Example.* Let $v$ be $\mathsf S\ \mathsf 0,$ as in §0.7.5.1:
+- *Example.* Let $v$ be $\mathsf S\ \mathsf 0,$ as in §0.7.5.1. We compute the truth value of the
+  implication $\mathsf{imp}\ (\mathsf p\ \mathsf 0)\ (\mathsf p\ \mathsf S\ \mathsf 0).$ Its parts
+  are object-level formulas by Formation.
 
-  | Object-level formula | Value | Stipulations used |
-  |---|---|---|
-  | $\mathsf p\ \mathsf 0$ | $\mathsf S$ (true) | Constructor for $\mathsf p;$ Constructor for $\mathsf 0$ of $D_{\mathsf{at}};$ Symbol of $D_{\mathsf{hd}}$ |
-  | $\mathsf p\ \mathsf S\ \mathsf 0$ | $\mathsf 0$ (false) | regrouping; Constructor for $\mathsf p;$ the example of §0.7.5.3 |
-  | $\mathsf{imp}\ (\mathsf p\ \mathsf 0)\ (\mathsf p\ \mathsf S\ \mathsf 0)$ | $\mathsf 0$ (false) | Constructor for $\mathsf{imp};$ Ca, since $\mathsf p\ \mathsf 0$ has the value $\mathsf S$ |
-  | $\mathsf{imp}\ (\mathsf p\ \mathsf S\ \mathsf 0)\ (\mathsf p\ \mathsf 0)$ | $\mathsf S$ (true) | Constructor for $\mathsf{imp};$ Cb, since $\mathsf p\ \mathsf S\ \mathsf 0$ has the value $\mathsf 0,$ and $\mathsf 0 \not\equiv \mathsf S$ by Difference of $D_{\mathsf N}$ |
+  | Term | Stipulation used |
+  |---|---|
+  | $\mathsf{tr}(v, \mathsf{imp}\ (\mathsf p\ \mathsf 0)\ (\mathsf p\ \mathsf S\ \mathsf 0))$ | |
+  | $\equiv \mathsf{cond}(\mathsf{tr}(v, \mathsf p\ \mathsf 0), \mathsf S, \mathsf{tr}(v, \mathsf p\ \mathsf S\ \mathsf 0), \mathsf S)$ | Constructor for $\mathsf{imp},$ with $\mathsf p\ \mathsf 0$ for $x$ and $\mathsf p\ \mathsf S\ \mathsf 0$ for $y$ |
+  | $\equiv \mathsf{cond}(\mathsf{at}(v, \mathsf 0), \mathsf S, \mathsf{tr}(v, \mathsf p\ \mathsf S\ \mathsf 0), \mathsf S)$ | Constructor for $\mathsf p,$ with $\mathsf 0$ for $n$ |
+  | $\equiv \mathsf{cond}(\mathsf{hd}(v), \mathsf S, \mathsf{tr}(v, \mathsf p\ \mathsf S\ \mathsf 0), \mathsf S)$ | Constructor for $\mathsf 0$ of $D_{\mathsf{at}}$ |
+  | $\equiv \mathsf{cond}(\mathsf S, \mathsf S, \mathsf{tr}(v, \mathsf p\ \mathsf S\ \mathsf 0), \mathsf S)$ | Symbol of $D_{\mathsf{hd}},$ with $\mathsf S$ for $z$ and $\mathsf 0$ for $x$ |
+  | $\equiv \mathsf{tr}(v, \mathsf p\ \mathsf S\ \mathsf 0)$ | Ca, with $\mathsf S$ for $x,$ $y$ and $v,$ and $\mathsf{tr}(v, \mathsf p\ \mathsf S\ \mathsf 0)$ for $u$ |
+  | $\equiv \mathsf{at}(v, \mathsf S\ \mathsf 0)$ | regrouping; then Constructor for $\mathsf p,$ with $\mathsf S\ \mathsf 0$ for $n$ |
+  | $\equiv \mathsf 0$ | the example of §0.7.5.3 |
+
+  So the implication is false: its premise $\mathsf p\ \mathsf 0$ is true, and its conclusion
+  $\mathsf p\ \mathsf S\ \mathsf 0$ is false. In the same way,
+  $\mathsf{imp}\ (\mathsf p\ \mathsf S\ \mathsf 0)\ (\mathsf p\ \mathsf 0)$ has the truth value
+  $\mathsf{cond}(\mathsf 0, \mathsf S, \mathsf S, \mathsf S).$ This is $\mathsf S$ by Cb, since
+  $\mathsf 0 \not\equiv \mathsf S$ by Difference of $D_{\mathsf N}.$ So this implication is true.
 
 All these definitions together give the extension
 $\mathbf M(D_{\mathsf N}, D_+, D_{\mathsf{len}}, D_{\mathsf{Form}}, D_{\mathsf{hd}}, D_{\mathsf{tl}}, D_{\mathsf{at}}, D_{\mathsf{tr}}).$
@@ -2090,9 +2264,9 @@ The stipulations say what the new marks mean. They say nothing about the meaning
 formula $x$ itself, which remains a string. But with the new marks, the extension has the formula
 $\mathsf{tr}(v, x) \equiv \mathsf S,$ which says that $x$ is true under $v.$ In this sense, the
 definitions give a meaning to object-level formulas: they say under which truth assignments each of
-them is true. The following theorem shows that $\mathsf{imp}$ then means "if …, then …".
+them is true. The following theorem shows that $\mathsf{imp}$ then means "*if* …, *then* …".
 
-**Theorem 0.17 (implication).** In the extension above:
+**Theorem 0.20 (implication).** In the extension above:
 
 $$\mathsf{Form}(x) \curlywedge \mathsf{Form}(y) \Rightarrow (\mathsf{tr}(v, \mathsf{imp}\ x\ y) \equiv \mathsf S \Leftrightarrow (\mathsf{tr}(v, x) \equiv \mathsf S \Rightarrow \mathsf{tr}(v, y) \equiv \mathsf S))$$
 
@@ -2104,7 +2278,7 @@ $\mathsf{cond}(\mathsf{tr}(v, x), \mathsf S, \mathsf{tr}(v, y), \mathsf S).$
 
 1. Suppose $\mathsf{Form}(x)$ and $\mathsf{Form}(y).$
 2. $\mathsf{tr}(v, \mathsf{imp}\ x\ y) \equiv t$ [Constructor for $\mathsf{imp}$ of $D_{\mathsf{tr}},$ with the supposition 1].
-3. $\mathsf{tr}(v, x) \equiv \mathsf S \curlyvee \mathsf{tr}(v, x) \not\equiv \mathsf S$ [Theorem 0.9, with $\mathsf{tr}(v, x)$ for $x$ and $\mathsf S$ for $y$]. We prove $\chi \Leftrightarrow \theta$ in each case.
+3. $\mathsf{tr}(v, x) \equiv \mathsf S \curlyvee \mathsf{tr}(v, x) \not\equiv \mathsf S$ [Theorem 0.10, with $\mathsf{tr}(v, x)$ for $x$ and $\mathsf S$ for $y$]. We prove $\chi \Leftrightarrow \theta$ in each case.
 4. Case $\mathsf{tr}(v, x) \equiv \mathsf S.$
    1. $t \equiv \mathsf{tr}(v, y)$ [Ca, with $\mathsf{tr}(v, x),$ $\mathsf S,$ $\mathsf{tr}(v, y)$ and $\mathsf S$ for $x,$ $y,$ $u$ and $v,$ using the case].
    2. $\mathsf{tr}(v, \mathsf{imp}\ x\ y) \equiv \mathsf{tr}(v, y)$ [Transitivity, from 2 and 4.1].
@@ -2123,7 +2297,7 @@ $\mathsf{cond}(\mathsf{tr}(v, x), \mathsf S, \mathsf{tr}(v, y), \mathsf S).$
    2. $\chi$ [Transitivity, from 2 and 5.1].
    3. Suppose $\mathsf{tr}(v, x) \equiv \mathsf S.$
       1. $\sharp$ [by $\Rightarrow$ elimination, from the case and the supposition 5.3].
-      2. $\mathsf{tr}(v, y) \equiv \mathsf S$ [by $\sharp$ elimination].
+      2. $\mathsf{tr}(v, y) \equiv \mathsf S$ [by $\sharp$ elimination, from 5.3.1].
    4. $\theta$ [by $\Rightarrow$ introduction, which ends the supposition 5.3].
    5. Suppose $\chi.$
       1. $\theta$ [5.4].
@@ -2136,28 +2310,35 @@ $\mathsf{cond}(\mathsf{tr}(v, x), \mathsf S, \mathsf{tr}(v, y), \mathsf S).$
 7. $\mathsf{Form}(x) \curlywedge \mathsf{Form}(y) \Rightarrow (\chi \Leftrightarrow \theta)$ [by $\Rightarrow$ introduction, which ends the supposition 1].
 8. The closure of this formula, which is the theorem [by $\bigwedge$ introduction, once for each of $v,$ $x$ and $y.$ No assumption is left, so they are not free in any]. ∎
 
-In case 5, steps 5.5 and 5.7 suppose a formula and then repeat a formula that is already true. This
-is how $\Rightarrow$ introduction gives $\varphi \Rightarrow \psi$ when $\psi$ is true anyway.
+**Remark.** In case 5, steps 5.5 and 5.7 suppose a formula and then repeat a formula that is already
+true. This is how $\Rightarrow$ introduction gives $\varphi \Rightarrow \psi$ when $\psi$ is true
+anyway.
 
-## 0.8 Strength
+## 0.8 What can be proved about natural numbers
 
 This section has five parts: *Heyting arithmetic* (§0.8.1), *Multiplication in an extension*
-(§0.8.2), *The translation* (§0.8.3), *Why the translated theorems can be proved* (§0.8.4), and *The
-converse* (§0.8.5).
+(§0.8.2), *The translation* (§0.8.3), *Why the translations of theorems can be proved* (§0.8.4), and
+*The converse* (§0.8.5).
 
-How much can the meta-level theories prove about natural numbers? We compare them with ***Heyting
-arithmetic***, the usual first-order intuitionistic theory of the natural numbers. We show that an
-extension of $\mathbf M$ proves every theorem of Heyting arithmetic that has no free variables, once
-the theorem is translated into the language of the extension. We expect that the meta-level theories
-prove nothing more about numbers.
+How much can the meta-level theories prove about natural numbers? We compare them with *Heyting
+arithmetic* (§0.8.1), the usual first-order intuitionistic theory of the natural numbers. We show
+that an extension of $\mathbf M$ proves every theorem of that theory that has no free variables,
+once the theorem is written in the language of the extension (§0.8.3). We expect that the meta-level
+theories prove nothing more about numbers.
 
 ### 0.8.1 Heyting arithmetic
 
-The variables of Heyting arithmetic range over the natural numbers only. We write it with marks
-that we already have, and with $\cdot$ for multiplication. Its terms are formed from variables and
-$\mathsf 0$ with $\mathsf S,$ $+$ and $\cdot,$ where $\mathsf S\ t$ is the ***successor*** of $t,$
-the number that follows it. Its formulas are formed from equations $s \equiv t$ between such terms,
-with the logical marks. Its rules of logic are those of §0.3, without Stipulation. Its axioms are:
+***Heyting arithmetic*** is a first-order intuitionistic theory. Its variables range over the
+natural numbers only. We write it with marks that we already have, and with $\cdot$ for
+multiplication:
+
+- Its terms are formed from variables and $\mathsf 0$ with $\mathsf S,$ $+$ and $\cdot,$ where
+  $\mathsf S\ t$ is the ***successor*** of $t,$ the number that follows it. In terms, $\cdot$ is
+  stronger than $+$ and weaker than concatenation, so $m \cdot \mathsf S\ n$ is
+  $m \cdot (\mathsf S\ n).$
+- Its formulas are formed from equations $s \equiv t$ between such terms, with the logical marks.
+- Its rules of logic are those of §0.3, without Stipulation.
+- Its axioms are:
 
 | Axiom | In words |
 |---|---|
@@ -2167,20 +2348,18 @@ with the logical marks. Its rules of logic are those of §0.3, without Stipulati
 | $m \cdot \mathsf 0 \equiv \mathsf 0$ and $m \cdot \mathsf S\ n \equiv (m \cdot n) + m$ | How to compute products |
 | $\varphi[\mathsf 0/n] \curlywedge \bigwedge n\ (\varphi \Rightarrow \varphi[\mathsf S\ n/n]) \Rightarrow \bigwedge n\ \varphi$ | Induction, for each formula $\varphi$ of Heyting arithmetic |
 
-In terms, $\cdot$ is stronger than $+$ and weaker than concatenation, so $m \cdot \mathsf S\ n$ is
-$m \cdot (\mathsf S\ n).$
-
 ### 0.8.2 Multiplication in an extension
 
 The arithmetical extension has no mark for multiplication. We extend it by a definition of one,
-which has the same form as that of $+$ (§0.5.2.5).
+which has the same form as that of $+$ (§0.5.3.5).
 
-- *Purpose.* $m \cdot n$ is the product of the natural numbers $m$ and $n.$ The function mark
-  $\cdot$ has arity 2.
+- *Purpose.* For natural numbers $m$ and $n,$ the value is their product. The function mark $\cdot$
+  has arity 2.
 - *Notation.* $(s \cdot t)$ stands for $\cdot(s, t).$ Parentheses are omitted as in §0.8.1.
 - *Idea.* Follow the way in which $n$ is built as a natural number:
   - if $n$ is $\mathsf 0,$ the value is $\mathsf 0;$
-  - if $n$ is $\mathsf S\ n'$ for a natural number $n',$ the value is $(m \cdot n') + m.$
+  - if $n$ is $\mathsf S\ n'$ for a natural number $n',$ the value is $(m \cdot n') + m;$
+  - if $m$ or $n$ is not a natural number, the value is $\epsilon.$
 - *Form.* Structural recursion (form (c)) for $\mathsf N,$ with the parameter $m : \mathsf N$ and
   the recursion argument $n.$
 - *Stipulations.*
@@ -2193,7 +2372,8 @@ which has the same form as that of $+$ (§0.5.2.5).
   | Constructor for $\mathsf S$ | $\mathsf N(m) \curlywedge \mathsf N(n) \Rightarrow m \cdot \mathsf S\ n \equiv (m \cdot n) + m$ |
   | Outside | $\sim\negthinspace(\mathsf N(m) \curlywedge \mathsf N(n)) \Rightarrow m \cdot n \equiv \epsilon$ |
 
-- *Example.* One times one is one:
+- *Example.* One times one is one, where $\mathsf 0$ and $\mathsf S\ \mathsf 0$ are natural numbers
+  by Formation:
 
   | Term | Stipulation used |
   |---|---|
@@ -2205,59 +2385,43 @@ which has the same form as that of $+$ (§0.5.2.5).
 
 ### 0.8.3 The translation
 
-The variables of the extension range over all strings, and not only over numbers. So to translate a
-formula of Heyting arithmetic, we replace each $\bigwedge n$ by $\bigwedge n : \mathsf N,$ and each
-$\bigvee n$ by $\bigvee n : \mathsf N.$ Everything else stays as it is. For example, the translation
-of $\bigwedge m \bigwedge n\ \ m + n \equiv n + m$ is:
+The variables of the extension range over all strings, and not only over numbers. The
+***translation*** of a formula of Heyting arithmetic is obtained by replacing each $\bigwedge n$ by
+$\bigwedge n : \mathsf N,$ and each $\bigvee n$ by $\bigvee n : \mathsf N.$ Everything else stays as
+it is.
+
+**Example.** The translation of $\bigwedge m \bigwedge n\ \ m + n \equiv n + m$ is:
 
 $$\bigwedge m : \mathsf N\ \bigwedge n : \mathsf N\ \ m + n \equiv n + m$$
 
-### 0.8.4 Why the translated theorems can be proved
+### 0.8.4 Why the translations of theorems can be proved
 
-**Theorem 0.18 (Heyting arithmetic).** If a formula without free variables is a theorem of Heyting
+**Theorem 0.21 (Heyting arithmetic).** If a formula without free variables is a theorem of Heyting
 arithmetic, then its translation is a theorem of the extension with multiplication.
 
-The formula must not have free variables, because the translation does not restrict these to
-numbers. For example, $n + \mathsf 0 \equiv n$ is a theorem of Heyting arithmetic. But in the
-extension, it would have to be true for all strings $n,$ and it is not: $\mathsf S + \mathsf 0$ has
-the value $\epsilon.$
+**Remark.** The formula must not have free variables, because the translation does not restrict
+these to numbers. For example, $n + \mathsf 0 \equiv n$ is a theorem of Heyting arithmetic. But in
+the extension, it would have to be true for all strings $n,$ and it is not: by Outside,
+$\mathsf S + \mathsf 0 \equiv \epsilon,$ since $\mathsf S$ is not a natural number (§0.5.3.8).
 
-*Proof.* This proof belongs to the description. Take a proof in Heyting arithmetic, and translate
-each of its formulas. In the steps of the proof, formulas can have free variables. There we add the
-assumption $\mathsf N(x)$ for each free variable $x.$ Translation and substitution can be exchanged:
-the translation of $\varphi[t/x]$ is $\psi[t/x],$ where $\psi$ is the translation of $\varphi.$ The
-reason is that the translation only adds formulas $\mathsf N(y)$ for variables $y$ that already
-occur, so substitution renames the same bound variables in the same way.
+*Proof.* This proof belongs to the description. Take a proof of the formula in Heyting arithmetic.
 
-The steps of the proof are then justified in the extension as follows.
-
-- *The axioms.* The first two are parts 2 and 3 of Theorem 0.14. Those for sums and products are the
-  Constructor stipulations of $+$ and $\cdot,$ with $\mathsf N(m)$ and $\mathsf N(n)$ among the
-  assumptions. The translation of induction for $\varphi$ is part 1 of Theorem 0.14 for the
-  translation of $\varphi.$
-- $\bigwedge$ *introduction and* $\bigvee$ *elimination.* $\bigwedge n : \mathsf N\ \ \varphi$
-  stands for $\bigwedge n\ (\mathsf N(n) \Rightarrow \varphi),$ and
-  $\bigvee n : \mathsf N\ \ \varphi$ for $\bigvee n\ (\mathsf N(n) \curlywedge \varphi)$ (§0.2.4).
-  So both rules allow us to use the assumption $\mathsf N(n)$ that we have added for $n.$
-- $\bigwedge$ *elimination and* $\bigvee$ *introduction.* These rules put a term $t$ for $n.$ For
-  the same reason, they now also need $\mathsf N(t).$ So we have to show that every term of Heyting
-  arithmetic denotes a natural number if its variables do. For $\mathsf 0$ and $\mathsf S\ t,$ this
-  is Formation for $\mathsf N.$ For sums, it is part 4 of Theorem 0.14. For products, it is proved
-  like part 4, by number induction on $n$: $m \cdot \mathsf 0$ is $\mathsf 0,$ and
-  $m \cdot \mathsf S\ n$ is the sum of the natural numbers $m \cdot n$ and $m.$
-- *The other rules.* The translation does not change the marks that these rules are about, so the
-  same rules apply.
-
-After a step, an assumption $\mathsf N(x)$ may be left over for a variable $x$ that is no longer
-free in the conclusion or in the other assumptions. We remove it before the next step: we put
-$\mathsf 0$ for $x,$ and $\mathsf N(\mathsf 0)$ is a stipulation. So after each step, there is an
-assumption $\mathsf N(x)$ only for the variables $x$ that are free there. Since the theorem has no
-free variables, none is left at the end. ∎
+1. We change the proof in two ways.
+   1. We translate each of its formulas.
+   2. In the steps of the proof, formulas can have free variables. There we add the assumption $\mathsf N(x)$ for each free variable $x.$
+2. Translation and substitution can be exchanged: the translation of $\varphi[t/x]$ is $\psi[t/x],$ where $\psi$ is the translation of $\varphi.$ The reason is that the translation only adds formulas $\mathsf N(y)$ for variables $y$ that already occur, so substitution renames the same bound variables in the same way.
+3. The changed steps are justified in the extension, according to the rule that they use:
+   1. *Axiom.* The first two axioms are parts 2 and 3 of Theorem 0.17. Those for sums and products are the Constructor stipulations of $+$ and $\cdot,$ with $\mathsf N(m)$ and $\mathsf N(n)$ among the assumptions. The translation of induction for $\varphi$ is part 1 of Theorem 0.17 for the translation of $\varphi.$
+   2. $\bigwedge$ *introduction and* $\bigvee$ *elimination.* $\bigwedge n : \mathsf N\ \ \varphi$ stands for $\bigwedge n\ (\mathsf N(n) \Rightarrow \varphi),$ and $\bigvee n : \mathsf N\ \ \varphi$ for $\bigvee n\ (\mathsf N(n) \curlywedge \varphi)$ (§0.2.4). So both rules allow us to use the assumption $\mathsf N(n)$ that we have added for $n.$
+   3. $\bigwedge$ *elimination and* $\bigvee$ *introduction.* These rules put a term $t$ for $n.$ For the same reason, they now also need $\mathsf N(t).$ So we have to show that every term of Heyting arithmetic denotes a natural number if its variables do. For $\mathsf 0$ and $\mathsf S\ t,$ this is Formation for $\mathsf N.$ For sums, it is part 4 of Theorem 0.17. For products, it is proved like part 4, by number induction on $n$: $m \cdot \mathsf 0$ is $\mathsf 0,$ and $m \cdot \mathsf S\ n$ is the sum of the natural numbers $m \cdot n$ and $m.$
+   4. *The other rules.* The translation does not change the marks that these rules are about, so the same rules apply.
+4. After a step, an assumption $\mathsf N(x)$ may be left over for a variable $x$ that is no longer free in the conclusion or in the other assumptions. We remove it before the next step: we put $\mathsf 0$ for $x,$ and $\mathsf N(\mathsf 0)$ is a stipulation. So after each step, there is an assumption $\mathsf N(x)$ only for the variables $x$ that are free there.
+5. Since the theorem has no free variables, none is left at the end. So its translation is a theorem of the extension. ∎
 
 ### 0.8.5 The converse
 
-We expect that the meta-level theories prove nothing more about numbers: if the
-translation of a formula without free variables is a theorem of an extension in which $\cdot$ is
-defined in this way, then the formula is a theorem of Heyting arithmetic. To show this, one would
-represent each string by a number, and replace statements about strings by statements about the
-numbers that represent them. This is not done here.
+We expect that the meta-level theories prove nothing more about numbers: if the translation of a
+formula without free variables is a theorem of an extension in which $\cdot$ is defined in this way,
+then the formula is a theorem of Heyting arithmetic. To show this, one would represent each string
+by a number, and replace statements about strings by statements about the numbers that represent
+them. This is not done here.

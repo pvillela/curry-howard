@@ -5,8 +5,9 @@
 // Also checks some rules of docs/archive/review-checklist.md:
 // - references to sections, theorems, lemmas and corollaries lead somewhere;
 // - a term in bold italics is defined only once in the pages of a chapter;
-// - before its definition, a term occurs only in an introduction, in italics and with a pointer in
-//   the same sentence (style-rules.md, section 2). Words in ordinaryWords below are not checked;
+// - before its definition, a term occurs only in an introduction, in italics and with a pointer to
+//   its definition in the same sentence (style-rules.md, section 2). Words in ordinaryWords below are
+//   not checked. The option --words prints their early occurrences, to be judged by reading;
 // - in a proof with numbered steps, a cited step exists and comes earlier, a case distinction cites
 //   the last step of each case, and a chain cites no numbered step (style-rules.md, section 5);
 // - a section with parts opens with a list of them, by their full headings;
@@ -127,7 +128,8 @@ src.split("\n").forEach((l, k) => {
 // The sentences that are meant to be about the base theory only, each given by a part of it.
 const baseTheoryOnly = [
   "the ***base theory*** $\\mathbf M,$",
-  "The table shows the vocabulary of $\\mathbf M,$",
+  "The table shows the marks of $\\mathbf M$:",
+  "That of $\\mathbf M$ is called the ***basic vocabulary***.",
   "In $\\mathbf M,$ there are no defining stipulations.",
   "$\\mathsf{cond}$ belongs to $\\mathbf M$ itself.",
   "$\\mathbf M$ itself never changes.",
@@ -152,6 +154,13 @@ const results = new Set(
 );
 for (const m of src.matchAll(/(?:Theorems?|Lemmas?|Corollary|Proposition)\s(\d+\.\d+)/g))
   if (!results.has(m[1])) say(lineOf(m.index), "no result " + m[0]);
+const kinds = new Map(
+  [...all.matchAll(/\*\*(Theorem|Lemma|Corollary|Proposition) (\d+\.\d+)/g)].map((m) => [m[2], m[1]]),
+);
+for (const m of src.matchAll(/(Theorem|Lemma|Corollary|Proposition)s?\s(\d+\.\d+)/g))
+  if (kinds.has(m[2]) && kinds.get(m[2]) != m[1])
+    say(lineOf(m.index), `${m[2]} is a ${kinds.get(m[2])}, not a ${m[1]}`);
+if (/^\*\*(?:Remarks|Examples)\.\*\*/m.test(src)) say("label", "one label for several remarks or examples");
 for (const m of src.matchAll(
   /\((?:Constant|Difference|Formation|Exhaustion|Explicit|Outside|Empty|Symbol|Constructor)\)/g,
 ))
@@ -207,7 +216,7 @@ for (const f of fs.readdirSync(dir))
       elsewhere.set(m[1].replace(/\s+/g, " ").toLowerCase(), f);
 // Uses of a term before its definition, in the pages of the chapter in the order of SUMMARY.md.
 const ordinaryWords = new Set(
-  "element,value,condition,name,given,term,true,entry,domain,list,earlier,holds for,belong,free,bound,depth,finite sequence".split(
+  "element,value,condition,name,given,term,true,entry,domain,list,earlier,holds for,belong,free,bound,depth,finite sequence,true for,recursion on".split(
     ",",
   ),
 );
@@ -227,7 +236,7 @@ const checkOrder = () => {
       .split("\n")
       .forEach((l, k) => {
         const level = l.match(/^(#+) /)?.[1].length ?? 0;
-        if (level || /^\*\*(?!\*)/.test(l) || !k) blocks.push({ f, level, lines: [] });
+        if (level || /^\*\*(?!\*)/.test(l) || !k) blocks.push({ f, level, head: l, lines: [] });
         blocks.at(-1).lines.push({ l: level ? "" : l.replace(/^\*\*(?!\*).*?\*\*(?!\*)/, ""), n: k + 1 });
       });
   // The names of sections in a list of parts are not mentions of the terms that they contain.
@@ -235,6 +244,7 @@ const checkOrder = () => {
     for (let k = 0; k < b.lines.length; k++)
       if (/^(?:This|The) (?:section|subsection|appendix) has \w+ parts:/.test(b.lines[k].l))
         for (; k < b.lines.length && b.lines[k].l.trim(); k++) b.lines[k].l = "";
+      else if (b.f == pages[0]) b.lines[k].l = b.lines[k].l.replace(/^- \*[A-Z][^*]*\* (?=\(§)/, "- ");
   // An introduction is the text of a heading that is followed by a part or by a labeled block.
   blocks.forEach((b, k) => {
     const next = blocks[k + 1];
@@ -242,32 +252,49 @@ const checkOrder = () => {
     if (b.f == pages[0]) b.intro = true;
     b.text = b.lines.map((x) => x.l).join("\n");
   });
+  // The place of each definition: its block, its position there, its section and its label, if any.
   const terms = new Map();
+  let section = "";
   blocks.forEach((b, k) => {
+    section = b.head.match(/^#+ (\d+(?:\.(?:\d+|[A-Z]))+)/)?.[1] ?? section;
     for (const m of b.text.matchAll(/\*\*\*([^*]+)\*\*\*/g)) {
       const w = singular(m[1].replace(/\s+/g, " ").toLowerCase());
-      if (!terms.has(w) && !ordinaryWords.has(w)) terms.set(w, k);
+      const label = b.head.match(/^\*\*(Definition \d+\.\d+)/)?.[1];
+      if (!terms.has(w)) terms.set(w, { at: k, pos: m.index, section, label });
     }
   });
-  for (const [w, at] of terms) {
+  // With --words, all early occurrences of the ordinary words are printed, to be judged by reading.
+  const words = process.argv.includes("--words");
+  for (const [w, { at, pos, section, label }] of terms) {
+    if (ordinaryWords.has(w) != words) continue;
     const forms = [w, w.endsWith("y") ? w.slice(0, -1) + "ies" : w + "s", w + "es"]
       .map((x) => x.replace(/[^\w ]/g, "\\$&").replace(/ /g, "\\s+"))
       .join("|");
     const longer = [...terms.keys()].filter((x) => x != w && x.includes(w));
-    blocks.slice(0, at).forEach((b) => {
+    blocks.slice(0, at + 1).forEach((b, k) => {
       if (b.f != file) return;
       for (const m of b.text.matchAll(new RegExp(`(?<![\\w-])(?:${forms})(?![\\w-])`, "gi"))) {
+        if (k == at && m.index >= pos) break;
         // A part of a longer term, such as "assignment" in "truth assignment", is not checked here.
         const near = b.text.slice(Math.max(0, m.index - 30), m.index + 40).replace(/\s+/g, " ").toLowerCase();
         if (longer.some((x) => bare(near).includes(bare(x)))) continue;
+        // A string of marks or of signs is not a string by itself, which is a string of symbols.
+        if (w == "string" && /^strings?\s+of\b/i.test(b.text.slice(m.index))) continue;
         // "Set theory" is the name of another theory, and "to set out" has nothing to do with sets.
         if (w == "set" && /^set\s+(theory|out|in)\b/i.test(b.text.slice(m.index))) continue;
         const line = b.lines[b.text.slice(0, m.index).split("\n").length - 1].n;
         const italic = b.text[m.index - 1] == "*" && b.text[m.index + m[0].length] == "*";
         const rest = b.text.slice(m.index).split(/(?<!Lemma|Theorem)[.:]\s+(?=[A-Z*])|\n\s*\n/)[0];
+        if (words) {
+          console.log(`${line}: "${w}": ${near.trim()}`);
+          continue;
+        }
+        const leads = [...rest.matchAll(/§([\d.A-Z]*\w)/g)].some((p) => `${section}.`.startsWith(`${p[1]}.`));
         if (!b.intro) say(line, `"${m[0]}" is used before its definition`);
         else if (!italic || !/§|Definition/.test(rest))
           say(line, `"${m[0]}" is mentioned without italics or pointer`);
+        else if (label ? !rest.includes(label) : !leads)
+          say(line, `"${m[0]}" has no pointer to its definition in ${label ?? "§" + section}`);
       }
     });
   }
@@ -275,6 +302,14 @@ const checkOrder = () => {
 checkOrder();
 // A section with parts opens with a list of them, by their full headings (style-rules.md, 1.2).
 const headings = [...src.matchAll(/^(#+) (\d+(?:\.(?:\d+|[A-Z]))+) (.*)$/gm)];
+// The introduction of the chapter lists the sections of its parts, with the same headings.
+if (/00-metatheory\.md$/.test(process.argv[2])) {
+  const listed = [...src.matchAll(/^- \*([A-Z][^*]*)\* \(§(0\.\d+)\)/gm)].map((m) => `${m[2]} ${m[1]}`);
+  const real = ["00-1-first-layer.md", "00-2-second-layer.md"].flatMap((f) =>
+    [...fs.readFileSync(process.argv[2].replace(/[^/]*$/, "") + f, "utf8").matchAll(/^## (0\..*)$/gm)].map((m) => m[1]),
+  );
+  if (listed.join() != real.join()) say("list", "the sections of the parts are not listed by their headings");
+}
 const counts = "zero one two three four five six seven eight nine ten".split(" ");
 headings.forEach((h, k) => {
   const parts = [];

@@ -31,11 +31,12 @@ Section 9 lists the decisions that are still open.
 |---|---|---|
 | `#` | page: a chapter, a part of a chapter, or an appendix | `# Part I. The first layer: signs and strings of signs` |
 | `##` | section | `## 0.5 Definitions and extensions` |
-| `###` | subsection | `### 0.5.2 Function definitions` |
-| `####` | numbered sub-subsection | `#### 0.5.2.2 Form (a): explicit definition` |
+| `###` | subsection | `### 0.5.3 Function definitions` |
+| `####` | numbered sub-subsection | `#### 0.5.3.2 Form (a): explicit definition` |
 
 - Every logically cohesive block longer than about two paragraphs gets a numbered sub-subsection.
-  Then the hierarchy can be seen, and the block can be cited ("§0.5.2.2").
+  Then the hierarchy can be seen, and the block can be cited ("§0.5.3.2").
+- A labeled block (§1.3) with its proof counts as such a block. *(Made precise 2026-12-22.)*
 - A bold run-in heading (`**Lists.**`) is used only for an item of a single paragraph. A list, table
   or display that belongs to the paragraph counts as part of it. *(Made precise 2026-12-22.)*
 - The introduction of a chapter has headings without numbers: `## Theories`. *(Added 2026-12-22.)*
@@ -47,18 +48,21 @@ A section or subsection that has parts opens with a list of them, in one sentenc
 named by its full heading, in italics and with a capital first letter, followed by its number: "This
 section has three parts: *Signs and numbers* (§0.1.1), *Recursion and induction* (§0.1.2), and *The
 description* (§0.1.3)." These are names of sections, and not mentions of terms (§2). So a term
-inside a name is not set in italics separately. *(Decided 2026-12-22.)*
+inside a name is not set in italics separately. *(Decided 2026-12-22.)* The introduction of the
+chapter lists the sections of each part in the same way, as bullets, and may add what each is about.
 
 ### 1.3 Labeled blocks
 
 - Definitions, examples, theorems, lemmas, corollaries and remarks each begin with a label in bold:
-  **Definition 0.n (name).**, **Theorem 0.n (name).**, **Example.**, **Remark.**
+  **Definition 0.n (name).**, **Theorem 0.n (name).**, **Example.**, **Remark.** Each has its own
+  label, so there is no **Remarks.** An example that is only part of a paragraph or of a list item
+  begins with "For example", and has no label. *(Made precise 2026-12-22.)*
 - Main definitions, those that later text relies on in detail (for example inductive definition,
   constructor, signature, schema proof), get a numbered definition block. A term that one sentence
   defines fully may instead be defined in that sentence. *(Decided 2026-12-21.)*
 - Either way, a term is set in bold italics once: at its definition, which must be complete. It is
   not set in bold italics in a preview, nor in an example, unless the term belongs to what the
-  example introduces and is defined there, such as "atomic formula" in §0.5.1.4. This makes the rule
+  example introduces and is defined there, such as "atomic formula" in §0.5.2.4. This makes the rule
   of design.md §5 ("at the place where it is defined and nowhere else") precise.
 - A term may be defined for theories in general, and later made precise for the meta-level theories,
   such as "axiom". It is in bold italics at the general definition. The later passage says in plain
@@ -67,9 +71,9 @@ inside a name is not set in italics separately. *(Decided 2026-12-22.)*
   concerns the words of logic, which is the subject of the chapters. Words of general mathematics,
   such as "composition", are presupposed (review-checklist.md, "The clarity test"). *(Added
   2026-12-22.)*
-- Before its definition, a term appears only as a mention (§2): plain italics, with a pointer to
-  the definition block ("Definition 0.4") or, for a term defined in a sentence, to its section
-  ("§0.6.1"). After its definition, it appears in plain text.
+- Before its definition, a term appears only as a mention (§2): plain italics, with a pointer to the
+  definition block ("Definition 0.6") or, for a term defined in a sentence, to its section
+  ("§0.6.1.4"). After its definition, it appears in plain text.
 - An example that is a whole sub-subsection has a heading that says so:
   `#### Example: formulas of a small logic`. A familiar notion that an example only illustrates,
   such as addition, is not set in bold italics.
@@ -86,7 +90,8 @@ inside a name is not set in italics separately. *(Decided 2026-12-22.)*
     the definition comes first. *(Made precise 2026-12-22.)*
   - *Ordinary words.* Some words, such as "value" and "condition", have their ordinary meaning until
     a later section defines them as terms. Before that, they are not used in the technical sense.
-    `tools/check.mjs` lists these words.
+    `tools/check.mjs` lists these words, and prints their early occurrences with the option
+    `--words`. In a review, each occurrence is judged by reading.
   - *Results.* A theorem or lemma may be cited from a later place, but only to justify a claim,
     never to explain what the claim means.
 - **Definitions, then examples.** A definition block comes first, and its examples directly after
@@ -94,7 +99,7 @@ inside a name is not set in italics separately. *(Decided 2026-12-22.)*
   a mention.
 - **Move material, rather than refer forward.** If an example or argument needs results that come
   later, it moves to where they are available. For example, the truth example moves to §0.7.5,
-  because its proof uses Theorem 0.9 and the proof format of §0.6.
+  because its proof uses Theorem 0.10 and the proof format of §0.6.
 - **Notation before the notations that rely on it.** Abbreviations and the omission of parentheses
   come before any notation written with them.
 
@@ -111,7 +116,7 @@ inside a name is not set in italics separately. *(Decided 2026-12-22.)*
 ### 3.2 Saying why
 
 - Every remark says why it is there: what the reader can do or understand after it. A remark whose
-  point cannot be stated is deleted. (Example: "In Theorem 0.7, the two cases exclude each other",
+  point cannot be stated is deleted. (Example: "In Theorem 0.8, the two cases exclude each other",
   which nothing used.)
 - If a step states its conclusion first, it says so: "We show $X$:", and then the steps.
 - A remark about a theorem goes with the statement of the theorem, not into an introduction
@@ -138,7 +143,7 @@ inside a name is not set in italics separately. *(Decided 2026-12-22.)*
 
 - In Part I, a claim about what a mark denotes is justified by its stipulations, not by the intended
   interpretation. Where the meaning is mentioned, say that the stipulations leave only one possible
-  meaning, and cite Theorem 0.23.
+  meaning, and cite Theorem 0.26.
 - A fact that can be proved inside a meta-level theory is stated as provable, with the axioms or
   stipulations it uses, not as a fact about meaning. (Example: $\sim\negthinspace P(\epsilon)$ for
   the class marks of inductive definitions.)
@@ -154,8 +159,10 @@ sentence. (A formula inside a label stays outside the italics, by design.md §5.
 ### 5.2 Steps
 
 - A proof is a numbered list of steps. Each step states one formula, in English or in symbols, and
-  gives its justification in brackets.
-- A proof that belongs to the description, such as that of Lemma 0.1, may give its justifications in
+  gives its justification in brackets. A step that only supposes something, opens a case, or begins
+  with "let" has no justification. *(Exception added 2026-12-22; the model in §5.6 always had such
+  steps.)*
+- A proof that belongs to the description, such as that of Lemma 0.2, may give its justifications in
   words, because the rules of §0.3 do not apply to it. *(Added 2026-12-22.)*
 - A justification is a rule of §0.3, a derived rule, the label of an axiom or stipulation, a theorem
   or lemma, an example that has been proved, the name of a routine step, the numbers of earlier
@@ -171,7 +178,7 @@ sentence. (A formula inside a label stays outside the italics, by design.md §5.
   [regrouping], [renaming].
 - Using an axiom, a stipulation or a theorem with particular terms is a routine step too. It
   includes $\bigwedge$ elimination for its variables, and $\Rightarrow$ elimination if it has
-  premises (§0.6.1.4 of chapter 0). A premise that is a numbered step, a supposition or a case is
+  premises (§0.6.1.6 of chapter 0). A premise that is a numbered step, a supposition or a case is
   cited. Only a premise $\mathsf{Sym}(t)$ that is in force need not be.
 - A theorem stated with free variables is a closure. So its proof ends with the closure: by
   $\bigwedge$ introduction for these variables, or by the induction axiom.
@@ -190,7 +197,7 @@ Several steps may share one numbered line, as a *chain*: $X$ [rule], so $Y$ [rul
 
 Each step of a chain still has its own bracket. So a chain is only a way of writing steps, and it
 can always be written out with one step per line. Chapter 0 explains chains to the reader in
-§0.6.1.3, with an example of this conversion, so that later chapters can use them without
+§0.6.1.4, with an example of this conversion, so that later chapters can use them without
 explanation. The conversion:
 
 - each "so" starts a new numbered step;
@@ -229,7 +236,7 @@ The same, with one step per line:
 
 A proof by induction has a part *Base* and a part *Step*, each a numbered sub-list. It ends with the
 step that applies the induction axiom or theorem. A proof that belongs to the description, such as
-that of Lemma 0.1, may be arranged by the forms of formulas instead. *(Exception added 2026-12-22.)*
+that of Lemma 0.2, may be arranged by the forms of formulas instead. *(Exception added 2026-12-22.)*
 
 ### 5.5 Words used in proofs
 
@@ -247,7 +254,7 @@ that of Lemma 0.1, may be arranged by the forms of formulas instead. *(Exception
 >
 > 1. Let $x$ be any string, and suppose $\mathsf N(x).$ We show $x \not\equiv \epsilon.$
 > 2. $x \equiv \mathsf 0,$ or there is an $x_1$ with $\mathsf N(x_1)$ and $x \equiv \mathsf S\ x_1$
->    [Exhaustion of $D_{\mathsf N},$ with $x$ for $y,$ from the supposition of step 1].
+>    [Exhaustion of $D_{\mathsf N},$ with $x$ for $y,$ from the supposition 1].
 > 3. Case $x \equiv \mathsf 0.$ We first show $\mathsf 0 \not\equiv \epsilon.$
 >    1. Suppose $\mathsf 0 \equiv \epsilon.$
 >    2. $\mathsf{Sym}(\mathsf 0)$ [Constant], so $\mathsf{Sym}(\epsilon)$ [Substitutivity, with the supposition 3.1], so $\epsilon\ \epsilon \not\equiv \epsilon$ [S3, with $\epsilon$ for $x$ and for $u$].
@@ -259,7 +266,7 @@ that of Lemma 0.1, may be arranged by the forms of formulas instead. *(Exception
 >    1. $\mathsf{Sym}(\mathsf S)$ [Constant], so $\mathsf S\ x_1 \not\equiv \epsilon$ [S3, with $\mathsf S$ for $x$ and $x_1$ for $u$], so $x \not\equiv \epsilon$ [equality, with the case].
 >    2. $x \not\equiv \epsilon$ [by $\bigvee$ elimination, from 4.1. The variable $x_1$ is not free in this formula].
 > 5. $x \not\equiv \epsilon$ [by $\curlyvee$ elimination on 2. Both cases end with this formula: 3.6 and 4.2].
-> 6. $\mathsf N(x) \Rightarrow x \not\equiv \epsilon$ [by $\Rightarrow$ introduction, which ends the supposition of step 1].
+> 6. $\mathsf N(x) \Rightarrow x \not\equiv \epsilon$ [by $\Rightarrow$ introduction, which ends the supposition 1].
 > 7. $\bigwedge x\ (\mathsf N(x) \Rightarrow x \not\equiv \epsilon)$ [by $\bigwedge$ introduction, announced in step 1. No assumption is left, so $x$ is not free in any]. ∎
 
 ## 6. Schemas
@@ -289,9 +296,9 @@ that of Lemma 0.1, may be arranged by the forms of formulas instead. *(Exception
 Every function definition follows one template:
 
 1. *Purpose.* One line: what the value is. If the function mark has a notation of its own, such as
-   $m + n,$ a line *Notation* follows.
+   $m + n,$ a line *Notation* follows, and the first line does not use it yet.
 2. *Idea.* The recursion, in bullets, one per case.
-3. *Form.* Which form of §0.5.2, the parameters, and the recursion argument.
+3. *Form.* Which form of §0.5.3, the parameters, and the recursion argument.
 4. *Stipulations.* The table of labeled stipulations.
 5. *Example.* A computation as a table of terms, each step with the stipulation used.
 

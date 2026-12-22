@@ -8,13 +8,13 @@ induction used is the axiom SI, except for Lean's induction on the number of arg
 constructor. SI is assumed for every Lean predicate. That the predicates used are given by
 formulas of M is not checked.
 
-Part 2 checks the steps of the proof of Theorem 0.23 for strings as lists of symbols: the
+Part 2 checks the steps of the proof of Theorem 0.26 for strings as lists of symbols: the
 fundamental axioms, `cond`, inductive definitions, and the three forms of function
 definition. It assumes of the earlier classes that membership can be decided and that they
 split uniquely, and proves the same for the new classes. So the steps can be applied one
 after another.
 
-Not covered: the formulas and proofs of M themselves (Lemmas 0.21 and 0.22), and the sequence
+Not covered: the formulas and proofs of M themselves (Lemmas 0.24 and 0.25), and the sequence
 of definitions as a whole.
 -/
 
@@ -35,19 +35,19 @@ structure Strings where
 namespace Strings
 variable (M : Strings)
 
-/-- Theorem 0.6. -/
+/-- Theorem 0.7. -/
 theorem app_e (x : M.Str) : M.app x M.e = x := by
   refine M.si (fun x => M.app x M.e = x) (M.s1b _) ?_ x
   intro z x _ ih
   show M.app (M.app z x) M.e = _
   rw [M.s1a, ih]
 
-/-- Theorem 0.7. -/
+/-- Theorem 0.8. -/
 theorem first_symbol (x : M.Str) : x = M.e ∨ ∃ y z, M.Sym y ∧ x = M.app y z :=
   M.si (fun x => x = M.e ∨ ∃ y z, M.Sym y ∧ x = M.app y z) (.inl rfl)
     (fun z x hz _ => .inr ⟨z, x, hz, rfl⟩) x
 
-/-- Theorem 0.9. -/
+/-- Theorem 0.10. -/
 theorem equality_decidable (s4 : ∀ x y, M.Sym x → M.Sym y → x = y ∨ x ≠ y) :
     ∀ x y : M.Str, x = y ∨ x ≠ y := by
   refine M.si (fun x => ∀ y, x = y ∨ x ≠ y) ?_ ?_
@@ -80,7 +80,7 @@ theorem part_cat : ∀ (k : Nat) (t : Fin k → M.Str) (i : Fin k),
       show M.app (t 0) (M.cat k fun i => t i.succ) = _
       rw [h, M.s1a]
 
-/-- Theorem 0.11. -/
+/-- Theorem 0.13. -/
 theorem distinctness (c d : M.Str) (hc : M.Sym c) (hd : M.Sym d) (new : c ≠ d) (u v : M.Str) :
     M.app c u ≠ M.app d v := fun h => new (M.s2 _ _ _ _ hc hd h).1
 end Strings
@@ -119,7 +119,16 @@ theorem exh (s : D.I) (x : M.Str) (h : D.Cls s x) : ∃ c t, s = D.res c ∧
   unfold P
   cases h : D.arg c i <;> rw [h] at this <;> exact this
 
-/-- Theorem 0.10. The formula for `Sym` or for an earlier class may be taken to be true. -/
+/-- Lemma 0.11. -/
+theorem not_empty (s : Option D.I) : ¬ D.P s M.e := by
+  intro h
+  cases s with
+  | none => exact M.s3 _ M.e h (M.s1b _)
+  | some s =>
+    obtain ⟨c, t, _, hx, _⟩ := D.exh s _ h
+    exact M.s3 _ _ (D.newSym c) hx.symm
+
+/-- Theorem 0.12. The formula for `Sym` or for an earlier class may be taken to be true. -/
 theorem structuralInduction (φ : Option D.I → M.Str → Prop) (h0 : ∀ x, M.Sym x → φ none x)
     (step : ∀ c t, (∀ i, D.P (D.arg c i) (t i)) → (∀ i, φ (D.arg c i) (t i)) →
       φ (some (D.res c)) (M.app (D.con c) (M.cat _ t))) :
@@ -164,8 +173,8 @@ theorem split_cat : ∀ (k : Nat) (t u : Fin k → M.Str) (a b : M.Str),
     obtain ⟨h1, h⟩ := split_cat k _ _ _ _ (fun i => hs i.succ) h
     exact ⟨funext fun i => Fin.cases h0 (fun j => congrFun h1 j) i, h⟩
 
-/-- Theorem 0.12, with all inductive definitions taken together as one, so that it has no
-    premises. The form with premises, for one definition, is `new_split` in Part 2. -/
+/-- Corollary 0.15: Theorem 0.14 with all inductive definitions taken together as one, so that
+    it has no premises. The form with premises, for one definition, is `new_split` in Part 2. -/
 theorem uniqueSplitting : ∀ s x, D.P s x → ∀ y u v, D.P s y → M.app x u = M.app y v →
     x = y ∧ u = v := by
   refine D.structuralInduction
@@ -179,7 +188,7 @@ theorem uniqueSplitting : ∀ s x, D.P s x → ∀ y u v, D.P s y → M.app x u 
   obtain ⟨rfl, hab⟩ := split_cat _ t u a b (fun i p q => ih i (u i) p q (hu i)) h
   exact ⟨rfl, hab⟩
 
-/-- Theorem 0.13, with the premises given by `uniqueSplitting`. -/
+/-- Theorem 0.16, with the premises given by `uniqueSplitting`. -/
 theorem injectivity (c : D.C) (t u : Fin (D.ar c) → M.Str) (ht : ∀ i, D.P (D.arg c i) (t i))
     (hu : ∀ i, D.P (D.arg c i) (u i))
     (h : M.app (D.con c) (M.cat _ t) = M.app (D.con c) (M.cat _ u)) : t = u := by
@@ -210,7 +219,7 @@ structure Numbers (M : Strings) where
 namespace Numbers
 variable {M : Strings} (A : Numbers M)
 
-/-- Theorem 0.14, part 1. -/
+/-- Theorem 0.17, part 1. -/
 theorem induction (φ : M.Str → Prop) (h0 : φ A.Z)
     (hS : ∀ n, A.N n → φ n → φ (M.app A.S n)) : ∀ n, A.N n → φ n := by
   refine M.si _ ?_ ?_
@@ -243,7 +252,7 @@ theorem len_N : ∀ x, A.N (A.len x) :=
   M.si _ (by rw [A.lenE]; exact A.formZ)
     fun z x hz ih => by rw [A.lenS z x hz]; exact A.formS _ ih
 
-/-! The examples about functions meant for certain classes, §0.5.2.8 and §0.5.2.9, and Lemma 0.15. -/
+/-! The examples about functions meant for certain classes, §0.5.3.8 and §0.5.3.9, and Lemma 0.18. -/
 
 theorem e_not_N : ¬ A.N M.e := fun h => by
   rcases A.exh _ h with h | ⟨n, _, h⟩
@@ -266,7 +275,7 @@ theorem zero_add : ∀ n, A.N n → A.add A.Z n = n :=
 theorem zero_add_S : A.add A.Z A.S = M.e ∧ M.e ≠ A.S :=
   ⟨A.addO _ _ fun h => A.S_not_N h.2, fun h => M.s3 A.S M.e A.newS (by rw [M.app_e]; exact h.symm)⟩
 
-/-- Lemma 0.15, part 1. -/
+/-- Lemma 0.18, part 1. -/
 theorem N_rest_zero (x : M.Str) (h : A.N (M.app A.Z x)) : x = M.e := by
   rcases A.exh _ h with h | ⟨y, _, h⟩
   · exact (M.s2 _ _ _ _ A.newZ A.newZ (h.trans (M.app_e _).symm)).2
@@ -353,7 +362,7 @@ structure Truth (M : Strings) extends Numbers M where
 namespace Truth
 variable {M : Strings} (A : Truth M)
 
-/-- Theorem 0.17. -/
+/-- Theorem 0.20. -/
 theorem implication (s4 : ∀ x y, M.Sym x → M.Sym y → x = y ∨ x ≠ y) (v x y : M.Str)
     (hx : A.Form x) (hy : A.Form y) :
     A.tr v (M.app (M.app A.imp x) y) = A.S ↔ (A.tr v x = A.S → A.tr v y = A.S) := by
@@ -403,7 +412,7 @@ theorem tr_imp_true : A.tr (M.app A.S A.Z)
   rw [A.trImp _ _ _ h1 (A.formP _ A.formZ), A.cb _ _ _ _ (by rw [A.tr_p1]; exact A.new)]
 end Truth
 
-/-! ## Part 2. The steps of the proof of Theorem 0.23 -/
+/-! ## Part 2. The steps of the proof of Theorem 0.26 -/
 
 namespace Model
 variable {C : Type}  -- symbols
@@ -543,7 +552,7 @@ theorem classes_exist (D : Def C E I) (Q : E → List C → Prop) : ∃ P, Good 
   refine ⟨fun i a => stage D Q (a.length + 1) i a, fun i a => ?_⟩
   exact step_congr D Q _ _ a (fun b hb => stable _ _ b hb (Nat.lt_succ_self _)) i
 
-/-- Unique splitting, as in Theorem 0.12. -/
+/-- Unique splitting, as in Theorem 0.14. -/
 def Splits (R : List C → Prop) : Prop :=
   ∀ x y u v, R x → R y → x ++ u = y ++ v → x = y ∧ u = v
 
@@ -557,7 +566,7 @@ theorem split_cat : ∀ (k : Nat) (t u : Fin k → List C) (a b : List C),
     obtain ⟨h1, h⟩ := split_cat k _ _ _ _ (fun j => hs j.succ) h
     exact ⟨funext fun j => Fin.cases h0 (fun j => congrFun h1 j) j, h⟩
 
-/-- Theorem 0.12: if the earlier classes split uniquely, so do the new ones. -/
+/-- Theorem 0.14: if the earlier classes split uniquely, so do the new ones. -/
 theorem new_split (D : Def C E I) (Q : E → List C → Prop) (P : I → List C → Prop)
     (good : Good D Q P) (hQ : ∀ s, Splits (Q s)) : ∀ i, Splits (P i) := by
   have : ∀ n i x, x.length < n → ∀ y u v, P i x → P i y → x ++ u = y ++ v → x = y ∧ u = v := by
@@ -581,7 +590,7 @@ theorem new_split (D : Def C E I) (Q : E → List C → Prop) (P : I → List C 
       exact ⟨rfl, hab⟩
   exact fun i x y u v hx hy h => this _ i x (Nat.lt_succ_self _) y u v hx hy h
 
-/-- A string is built in at most one way: Theorems 0.11 and 0.13 for the new classes. -/
+/-- A string is built in at most one way: Theorems 0.13 and 0.16 for the new classes. -/
 theorem built_unique (D : Def C E I) (Q : E → List C → Prop) (P : I → List C → Prop)
     (good : Good D Q P) (hQ : ∀ s, Splits (Q s)) (c : D.K) (t : Fin (D.ar c) → List C) (d : D.K)
     (u : Fin (D.ar d) → List C) (ht : ∀ j, Sum.elim Q P (D.arg c j) (t j))
@@ -918,6 +927,7 @@ theorem structural_recursion_classes {A : Type} (δ : I → A → Prop) [∀ i, 
 end Model
 
 #print axioms Strings.equality_decidable
+#print axioms Classes.not_empty
 #print axioms Classes.structuralInduction
 #print axioms Classes.uniqueSplitting
 #print axioms Classes.injectivity
