@@ -23,6 +23,11 @@ alone.
 
 ### 0.1.2 Recursion and induction
 
+This subsection has three parts: *The two methods* (§0.1.2.1), *Using all smaller cases* (§0.1.2.2),
+and *Induction and recursion on the length* (§0.1.2.3).
+
+#### 0.1.2.1 The two methods
+
 We can carry out an instruction step by step, a given number of times. We use this in two ways.
 
 - ***Recursion*** defines a notation that depends on a number $k.$ We say what it stands for in a
@@ -36,27 +41,45 @@ We can carry out an instruction step by step, a given number of times. We use th
   $k$ equal to 3, we get the statement for 1, then for 2, and then for 3. In the same way, we get it
   for any given $k.$ What is supposed for $k$ is called the ***induction hypothesis***.
 
-In the step from $k$ to $k + 1,$ we may use all the cases up to $k,$ and not only the case $k.$ For
-each of the two methods, this follows from the method as described above:
+#### 0.1.2.2 Using all smaller cases
 
-- *Induction.* To prove the statement for $k + 1,$ we may suppose that it is true for every number
-  up to $k.$ This is an induction of the kind above for another statement, "it is true for all
-  numbers up to $k$".
-- *Recursion.* What the notation stands for with $k + 1$ may depend on what it stands for with any
-  of the numbers up to $k.$ This is a recursion of the kind above for another notation, which stands
-  for the list of everything that the first one stands for with the numbers up to $k.$ The list for
-  $k + 1$ is the list for $k$ with one more entry, and the entries already in the list determine the
-  new one. What the first notation stands for with $k$ is the last entry of the list for $k.$
+**In an induction.** To prove a statement for $k + 1,$ we may suppose that it is true for every
+number up to $k,$ and not only for $k.$ This is an induction of the kind above for another
+statement, "it is true for all numbers up to $k$".
 
-**Induction and recursion on the length.** Both methods are also used for strings of signs, instead
-of numbers:
+**In a recursion.** What a notation stands for with $k + 1$ may depend on what it stands for with
+every number up to $k,$ and not only with $k.$ This can be reduced to a recursion of the kind above.
+Let the first case be 1, and write $s_k$ for what the notation stands for with $k.$ The definition
+says what $s_1$ is, and how to get $s_{k+1}$ from $s_1, s_2,$ and so on up to $s_k.$ Let $L_k$ be the
+list of these $k$ strings of signs, in this order. Then $s_k$ is the last entry of $L_k,$ and we get
+$L_{k+1}$ from $L_k$ alone:
+
+- $L_1$ has the single entry $s_1.$
+- $L_{k+1}$ is $L_k$ with one more entry at the end. This entry is $s_{k+1},$ which we get from the
+  entries of $L_k.$
+
+**Example.** Let $b$ and $c$ be strings of signs. Let $s_1$ be $b,$ let $s_2$ be $c,$ and from then
+on, let $s_{k+1}$ be the concatenation of $s_k$ and $s_{k-1}.$ So $s_{k+1}$ depends on two earlier
+cases, and both are entries of $L_k.$ For instance, the last two entries of $L_3$ are $c$ and
+$c\ b,$ so the new entry of $L_4$ is the concatenation of $c\ b$ and $c$:
+
+| $k$ | $s_k$ | $L_k$ |
+|---|---|---|
+| 1 | $b$ | $b$ |
+| 2 | $c$ | $b,$ $c$ |
+| 3 | $c\ b$ | $b,$ $c,$ $c\ b$ |
+| 4 | $c\ b\ c$ | $b,$ $c,$ $c\ b,$ $c\ b\ c$ |
+
+#### 0.1.2.3 Induction and recursion on the length
+
+Both methods are also used for strings of signs, instead of numbers:
 
 - *Induction on the length* proves a statement about every string of signs. To prove it for $a,$ we
   may suppose it for all strings of signs that are shorter than $a.$ This is an induction of the
   kind above for the statement "it is true for all strings of signs of length at most $k$".
 - *Recursion on the length* defines a notation that depends on a string of signs $a.$ What it stands
-  for with $a$ may depend on what it stands for with shorter strings of signs. A list as above would
-  not do here, because there can be infinitely many strings of signs of the same length. Instead, we
+  for with $a$ may depend on what it stands for with shorter strings of signs. Here we cannot use
+  the lists $L_k,$ because there can be infinitely many strings of signs of the same length. So we
   prove by induction on the length of $a$ that the notation stands for something definite with every
   $a.$ If it does so with all shorter strings of signs, then its definition says what it stands for
   with $a.$
@@ -422,7 +445,7 @@ $x$ by a term $t.$
     variable $y$ of $t$ from being bound.
   - The same holds for $\bigvee.$
 
-This is a recursion on the length of $\varphi$ (§0.1.2): each case uses the substitution only for
+This is a recursion on the length of $\varphi$ (§0.1.2.3): each case uses the substitution only for
 formulas shorter than $\varphi.$ Where $z$ is used, $\psi[z/y]$ is as long as $\psi,$ because one
 variable replaces another.
 
