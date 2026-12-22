@@ -206,7 +206,7 @@ for (const f of fs.readdirSync(dir))
       elsewhere.set(m[1].replace(/\s+/g, " ").toLowerCase(), f);
 // Uses of a term before its definition, in the pages of the chapter in the order of SUMMARY.md.
 const ordinaryWords = new Set(
-  "set,element,value,condition,name,given,term,true,entry,domain,list,earlier,holds for,belong,free,bound,depth,finite sequence".split(
+  "element,value,condition,name,given,term,true,entry,domain,list,earlier,holds for,belong,free,bound,depth,finite sequence".split(
     ",",
   ),
 );
@@ -254,6 +254,8 @@ const checkOrder = () => {
         // A part of a longer term, such as "assignment" in "truth assignment", is not checked here.
         const near = b.text.slice(Math.max(0, m.index - 30), m.index + 40).replace(/\s+/g, " ").toLowerCase();
         if (longer.some((x) => bare(near).includes(bare(x)))) continue;
+        // "Set theory" is the name of another theory, and "to set out" has nothing to do with sets.
+        if (w == "set" && /^set\s+(theory|out|in)\b/i.test(b.text.slice(m.index))) continue;
         const line = b.lines[b.text.slice(0, m.index).split("\n").length - 1].n;
         const italic = b.text[m.index - 1] == "*" && b.text[m.index + m[0].length] == "*";
         const rest = b.text.slice(m.index).split(/(?<!Lemma|Theorem)[.:]\s+(?=[A-Z*])|\n\s*\n/)[0];

@@ -6,7 +6,7 @@ The second layer is needed only to say what formulas mean (§0.10), and to reaso
 In this section, some of the letters of §0.2.2 are used for other things. What each letter stands
 for is said where it is used.
 
-This section has six parts: sets, *functions* and numbers (§0.9.1), *conditions* (§0.9.2), the
+This section has six parts: *sets*, *functions* and numbers (§0.9.1), *conditions* (§0.9.2), the
 principles that we take as given (§0.9.3), sequences, strings, pairs and classes (§0.9.4), induction
 and recursion on numbers (§0.9.5), and sources (§0.9.6).
 

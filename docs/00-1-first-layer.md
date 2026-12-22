@@ -62,9 +62,9 @@ theories, and that of the proofs in these theories.
 
 ## 0.2 Language
 
-This section describes the languages of $\mathbf M$ and its extensions. The first layer has no sets,
-so the formulas of a language are not given as a set. They are given by the rules of §0.2.3, which
-let us check, for any given string of marks, whether it is a formula. An extension (§0.5) can have
+This section describes the languages of $\mathbf M$ and its extensions. The first layer has no
+*sets* (§0.9.1), so the formulas of a language are not given all at once. They are given by the
+rules of §0.2.3, which let us check, for any given string of marks, whether it is a formula. An extension (§0.5) can have
 more marks than $\mathbf M,$ but its terms and formulas are formed, read and interpreted in the same
 way. So everything in this section and in §0.3 applies to $\mathbf M$ and to all its extensions.
 
@@ -197,8 +197,8 @@ by the form before the last.
 #### 0.2.3.2 Recognizing them
 
 The following steps decide whether a given string of marks is a term or a formula, and find its
-parts. This matters for two reasons. The first layer has no sets, so the formulas are given only by
-such a procedure. And proofs are checked by inspecting their formulas (§0.3), which presupposes that
+parts. This matters for two reasons. The formulas are not given all at once, but only by such a
+procedure (§0.2). And proofs are checked by inspecting their formulas (§0.3), which presupposes that
 formulas can be recognized.
 
 - *The first mark decides which form is possible.* The empty string has no first mark, and is
