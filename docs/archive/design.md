@@ -221,7 +221,10 @@ rendering rules below are constraints that style-rules.md respects. *(Added 2026
   render: `$…$`, `$$…$$`, `\dfrac`, `array`.
 - Inference rules: `$$\dfrac{\text{premises}}{\text{conclusion}}\ (\textsf{rule})$$`.
   Derivation trees are nested `\dfrac`. No `bussproofs`: GitHub does not load
-  it.
+  it. Exception: the rules of logic of the meta-level theories (§0.3.1) are set
+  out in a table, with the columns Rule, Premises and Conclusion, because there
+  are many of them and proofs refer to them by name. *(Exception added
+  2026-12-22.)*
 - GitHub runs Markdown over the formulas before MathJax sees them, so the
   following rules apply. *(Added 2026-12-12, after testing against GitHub's
   renderer; `\textsc` was specified originally, but GitHub's converter
