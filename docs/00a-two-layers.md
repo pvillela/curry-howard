@@ -1,13 +1,13 @@
 # Appendix 0.A. Why the description has two layers
 
 This appendix explains why [Chapter 0](00-metatheory.md) describes the metatheory in two layers, and
-the choices made in each: the first layer in §0.1, the second in §0.9. Section, theorem and
-corollary numbers refer to that chapter.
+the choices made in each: the first layer in §0.1, the second in §0.9. Numbers that begin with 0.A
+refer to this appendix, and all other numbers to that chapter.
 
-The appendix has eight parts: the starting point of every description (§0.A.1), signs first
+The appendix has nine parts: the starting point of every description (§0.A.1), signs first
 (§0.A.2), why strings are not functions (§0.A.3), why a second layer (§0.A.4), why functions and
 membership are primitive (§0.A.5), why conditions are formal (§0.A.6), why recursion is a principle
-(§0.A.7), and why the second layer is classical (§0.A.8).
+(§0.A.7), why the second layer is classical (§0.A.8), and sources (§0.A.9).
 
 ## 0.A.1 Every description has a starting point
 
@@ -26,17 +26,18 @@ We start from written signs and strings of signs, for three reasons:
   rest on strings of signs too.
 - Writing formulas, checking proofs and extending $\mathbf M$ by definitions refer only to how
   formulas are written. Even whether a string of marks is a formula, and how it is built, is decided
-  by inspecting its marks (§0.2.3). So these tasks need nothing beyond recognizing signs, comparing
-  strings of signs, counting, and carrying out instructions step by step.
+  by inspecting its marks (§0.2.3). So these tasks need only what §0.1 takes as given: recognizing
+  signs, comparing strings of signs, counting, carrying out instructions step by step, and new
+  symbols when they are needed.
 - Every foundation needs signs anyway, as ZF shows (§0.A.1).
 
-This view goes back to Hilbert.
+This view goes back to Hilbert (§0.A.9).
 
-In the first layer, a notation with dots stands for the string of signs that its recursive
-definition produces once the numbers are chosen (§0.1, §0.2.5). For $x_1 \cdots x_k,$ we start with
-$x_1,$ and concatenate the next $x_j$ to the right, $k - 1$ times. A proof by induction is a method
-that gives, for each $k,$ a proof of the statement for $k.$ Neither needs anything to be shown to
-exist.
+The recursion and induction of the first layer (§0.1) do not presuppose sets or functions either. A
+notation with dots stands for the string of signs that its recursive definition produces once the
+numbers are chosen (§0.2.5). For $x_1 \cdots x_k,$ we start with $x_1,$ and concatenate the next
+$x_j$ to the right, $k - 1$ times. A proof by induction is a method that gives, for each $k,$ a
+proof of the statement for $k.$ Neither needs anything to be shown to exist.
 
 ## 0.A.3 Why strings are not functions
 
@@ -64,26 +65,41 @@ functions. So both views are available, each where it is natural.
 
 ## 0.A.4 Why a second layer
 
-To define, for all formulas at once, when they are true, we use infinite totalities: the set of all
-strings, over which the variables range, its subsets, which the class marks denote (§0.2.1), and
-assignments of strings to all variables (§0.10). The first layer has no such totalities. It also
-cannot prove that $\mathbf M$ and all its extensions are consistent (Corollary 0.19). By Gödel's
-second incompleteness theorem, an extension of $\mathbf M$ that contains arithmetic does not prove
-its own consistency (§0.11). On the usual understanding of finitary reasoning, the reasoning of the
-first layer can be carried out in such an extension, so it does not prove the consistency either.
+The second layer has two purposes:
 
-## 0.A.5 Why functions, and why membership is primitive
+- *Saying when formulas are true.* To define this for all formulas at once, we use infinite
+  totalities: the set of all strings, over which the variables range, its subsets, which the class
+  marks denote (§0.2.1), and assignments of strings to all variables (§0.10). The first layer has no
+  such totalities.
+- *Proving consistency.* Corollary 0.20 says that $\mathbf M$ and all its extensions are consistent.
+  There is a strong reason to think that the first layer is not enough to prove this:
+  1. By Gödel's second incompleteness theorem, an extension in which $+$ and $\cdot$ are defined
+     does not prove its own consistency (§0.11).
+  2. The reasoning of the first layer is ***finitary***: it uses no infinite totalities. Tait argues
+     that finitary reasoning goes no further than ***primitive recursive arithmetic***, a theory of
+     the natural numbers that is weaker than Heyting arithmetic (§0.8). This is a thesis about an
+     informal notion, and not a theorem, and it has been disputed (§0.A.9).
+  3. If the thesis is right, then such an extension proves, by coding (§0.6.2.5), whatever the first
+     layer proves. So the first layer does not prove the consistency of the extension either.
 
-Functions are primitive, and not defined as sets of pairs, because pairs are themselves defined as
-functions: they are sequences of length 2 (§0.9). Subsets can then be described by functions into
-$\lbrace 0, 1 \rbrace$ (separation, principle 3 of §0.9), and the natural numbers by recursion
-(principle 2).
+## 0.A.5 Why functions and membership are primitive
 
-That functions are primitive follows Lawvere's elementary theory of the category of sets (ETCS; see
-"Sources" in §0.9). Unlike ETCS, we take membership as primitive: sets have elements, and an element
-may belong to several sets. In ETCS, an element belongs to exactly one set, and subsets need
-one-to-one functions and inverse images. With membership as primitive, subsets, unions, and the
-identification of strings of symbols and of marks with sequences are immediate.
+**Functions.** The main principles of the second layer are about functions: function comprehension
+(principle 1 of §0.9) says which functions exist, and recursion (principle 2) defines functions on
+$\mathbb N.$ So we take functions as given, and describe other things with them:
+
+- subsets, by functions into $\lbrace 0, 1 \rbrace$ (separation, principle 3 of §0.9);
+- pairs, as sequences of length 2, which are functions (§0.9).
+
+Set theory usually goes the other way: pairs are particular sets, and functions are sets of pairs.
+That would serve too, but it would put a construction between the principles and what they are
+about. To take functions as primitive follows Lawvere's elementary theory of the category of sets
+(ETCS; see "Sources" in §0.9).
+
+**Membership.** Unlike ETCS, we take membership as primitive: sets have elements, and an element may
+belong to several sets. In ETCS, an element belongs to exactly one set, and subsets need one-to-one
+functions and inverse images. With membership as primitive, subsets, unions, and the identification
+of strings of symbols and of marks with sequences are immediate.
 
 ## 0.A.6 Why conditions are formal
 
@@ -91,7 +107,8 @@ Function comprehension (principle 1 of §0.9) turns a condition that determines 
 element into a function. If "condition" were left informal, it would be unclear what a condition may
 speak of and quantify over. Informal conditions can also lead to paradoxes, such as Berry's: "the
 least number that cannot be described in fewer than twenty words" is itself described by these
-twelve words. Three ways to avoid informal conditions are:
+twelve words. The formal conditions of §0.9 avoid this, because none of them can say how a number is
+described. Three ways to avoid informal conditions are:
 
 1. *Formalize the conditions*, and take function comprehension as a schema, with one principle for
    each condition. This is what §0.9 does. Separation in ZF and string induction in $\mathbf M$ and
@@ -104,24 +121,28 @@ twelve words. Three ways to avoid informal conditions are:
      - constant functions;
      - pairing, and the entries of pairs;
      - evaluation and currying for function sets;
-     - the test for equality;
+     - a test for each of the simple conditions $s = t,$ $s \in S,$ $s \le t$ and $t(s) = u.$ For
+       example, for given sets $A$ and $S,$ the test for membership goes from $A$ to
+       $\lbrace 0, 1 \rbrace,$ and its value is 1 exactly for the elements of $A$ that are elements
+       of $S;$
      - the functions "and" and "not" on $\lbrace 0, 1 \rbrace;$
-     - for each set $S,$ two functions. $\forall_S$ goes from $\lbrace 0, 1 \rbrace^S$ to
+     - for each set $S,$ two functions. $\mathrm{all}(S)$ goes from $\lbrace 0, 1 \rbrace^S$ to
        $\lbrace 0, 1 \rbrace,$ and its value is 1 only for the function with constant value 1.
-       $\iota_S$ is defined for the functions from $S$ to $\lbrace 0, 1 \rbrace$ that have
+       $\mathrm{the}(S)$ is defined for the functions from $S$ to $\lbrace 0, 1 \rbrace$ that have
        the value 1 for exactly one element, and its value is that element.
    - Each instance of function comprehension would be proved in two steps:
      1. By recursion on how a condition is built, each condition whose free variables range over
         given sets gives a function from the product of these sets to $\lbrace 0, 1 \rbrace.$ For
-        example, $\land$ is given by "and", and $\forall v \in S$ by currying followed by
-        $\forall_S.$
+        example, $s = t$ is given by the test for equality, $\land$ by "and", and
+        $\forall v \in S$ by currying followed by $\mathrm{all}(S).$
      2. Suppose that the condition determines one element of $B$ for each element of $A.$ Currying
-        gives a function from $A$ to $\lbrace 0, 1 \rbrace^B,$ and $\iota_B$ turns each of
+        gives a function from $A$ to $\lbrace 0, 1 \rbrace^B,$ and $\mathrm{the}(B)$ turns each of
         its values into that element of $B.$ The result is the function from $A$ to $B$ that
         function comprehension provides.
    - *Advantage:* it needs principles for a few kinds of functions only, not one for each
      condition. It is closer to Lawvere and Leinster, who take only particular functions as given.
-   - *Disadvantage:* it is longer, and its details are not worked out here.
+   - *Disadvantage:* it is longer. Its details are not worked out here, so the list of functions
+     above may not be complete.
 3. *Formalize the whole second layer*, including its proofs, as a theory like $\mathbf M.$ This is
    the most precise, but that theory would have to be set up first, and the proofs of §0.11 would
    have to be carried out in it.
@@ -137,7 +158,18 @@ proving recursion, and recursion is what definitions use.
 
 ## 0.A.8 Why the second layer is classical
 
-$\mathbf M$ and its extensions are intuitionistic, but the second layer reasons about these theories,
-not in them. With classical reasoning, each condition is true or false once its free variables stand
-for elements. This is what lets function comprehension turn each condition into a function into
-$\lbrace 0, 1 \rbrace,$ and so into a subset.
+$\mathbf M$ and its extensions are intuitionistic, but the second layer reasons about these
+theories, not in them. With classical reasoning, each condition is true or false once its free
+variables stand for elements. This is what lets function comprehension turn each condition into a
+function into $\lbrace 0, 1 \rbrace,$ and so into a subset.
+
+## 0.A.9 Sources
+
+The sources for ETCS are given in §0.9. Those for §0.A.2 and §0.A.4 are:
+
+- David Hilbert, "Über das Unendliche", *Mathematische Annalen* 95 (1926), 161–190. English
+  translation: "On the infinite", in Jean van Heijenoort (ed.), *From Frege to Gödel*, Harvard
+  University Press, 1967, 367–392.
+- William W. Tait, "Finitism", *The Journal of Philosophy* 78 (1981), 524–546.
+- Matthias Schirn and Karl-Georg Niebergall, "Finitism = PRA? On a thesis of W. W. Tait", *Reports
+  on Mathematical Logic* 39 (2005), 3–26. They dispute Tait's thesis.

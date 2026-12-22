@@ -5,6 +5,9 @@
 // Also checks some rules of docs/archive/review-checklist.md:
 // - references to sections, theorems, lemmas and corollaries lead somewhere;
 // - a term in bold italics is defined only once;
+// - in a proof with numbered steps, a cited step exists and comes earlier, a case distinction cites
+//   the last step of each case, and a chain cites no numbered step (style-rules.md, section 5);
+// - the label of a stipulation is not written in parentheses;
 // - a sentence that names M, but no extension and not the meta-level theories, is about the base
 //   theory only. Such sentences are listed in baseTheoryOnly below.
 //
@@ -138,14 +141,59 @@ const all = fs
   .filter((f) => /^\d.*\.md$/.test(f))
   .map((f) => fs.readFileSync(dir + f, "utf8"))
   .join("\n");
-const sections = new Set([...all.matchAll(/^#+ (\d+(?:\.\d+)+)/gm)].map((m) => m[1]));
-for (const m of src.matchAll(/§(\d+(?:\.\d+)+)/g))
+const sections = new Set([...all.matchAll(/^#+ (\d+(?:\.(?:\d+|[A-Z]))+)/gm)].map((m) => m[1]));
+for (const m of src.matchAll(/§(\d+(?:\.(?:\d+|[A-Z]))+)/g))
   if (!sections.has(m[1])) say(lineOf(m.index), "no section " + m[0]);
 const results = new Set(
   [...all.matchAll(/\*\*(?:Theorem|Lemma|Corollary|Proposition) (\d+\.\d+)/g)].map((m) => m[1]),
 );
 for (const m of src.matchAll(/(?:Theorems?|Lemmas?|Corollary|Proposition)\s(\d+\.\d+)/g))
   if (!results.has(m[1])) say(lineOf(m.index), "no result " + m[0]);
+for (const m of src.matchAll(
+  /\((?:Constant|Difference|Formation|Exhaustion|Explicit|Outside|Empty|Symbol|Constructor)\)/g,
+))
+  say(lineOf(m.index), "label in parentheses " + m[0]);
+
+// The numbered steps of the proofs. A step is known by its full number, such as 2.5.1.
+const checkSteps = (steps) => {
+  const at = new Map(steps.map((s, k) => [s.num, k]));
+  const parent = (num) => num.replace(/\.?\d+$/, "");
+  steps.forEach(({ num, text, line }, k) => {
+    const plain = text
+      .replace(/\$[^$]*\$/g, "")
+      .replace(/(?:Theorem|Lemma|Definition|Corollary)s? \d+\.\d+|§\d+(?:\.\d+)*|parts? \d+/g, "");
+    const chain = plain.includes("], so ");
+    for (const [bracket] of plain.matchAll(/\[[^\]]*\]/g)) {
+      for (const [cited] of bracket.matchAll(/\b\d+(?:\.\d+)*\b/g))
+        if (!at.has(cited)) say(line, `step ${num} cites step ${cited}, which does not exist`);
+        else if (at.get(cited) >= k) say(line, `step ${num} cites the later step ${cited}`);
+      const numbered = bracket.replace(/suppositions?(?: of)?(?: step)? \d+(?:\.\d+)*/g, "");
+      if (chain && /\b\d+(?:\.\d+)*\b/.test(numbered))
+        say(line, `the chain in step ${num} cites a numbered step ${bracket}`);
+      const ends = bracket.match(/cases end with this formula: (.*)\]/);
+      if (ends)
+        for (const [cited] of ends[1].matchAll(/\d+(?:\.\d+)+/g)) {
+          const last = steps.filter((s) => parent(s.num) == parent(cited)).at(-1);
+          if (last && last.num != cited)
+            say(line, `step ${num} cites ${cited}, but the case ends with ${last.num}`);
+        }
+    }
+  });
+};
+let proof = null,
+  open = [];
+src.split("\n").forEach((l, k) => {
+  if (/^\*(?:Schema proof|Proof)/.test(l)) (proof = []), (open = []);
+  if (!proof) return;
+  const m = l.match(/^( *)\d+\. (.*)/);
+  if (m) {
+    while (open.length && open.at(-1).indent > m[1].length) open.pop();
+    if (open.length && open.at(-1).indent == m[1].length) open.at(-1).n++;
+    else open.push({ indent: m[1].length, n: 1 });
+    proof.push({ num: open.map((o) => o.n).join("."), text: m[2], line: k + 1 });
+  } else if (proof.length && /^ +\S/.test(l)) proof.at(-1).text += " " + l.trim();
+  if (l.includes("∎")) checkSteps(proof), (proof = null);
+});
 const defined = new Map();
 for (const m of src.matchAll(/\*\*\*([^*]+)\*\*\*/g)) {
   const w = m[1].replace(/\s+/g, " ").toLowerCase();

@@ -55,7 +55,7 @@ A section or subsection that has parts opens with a one-line list of them.
 - Before its definition, a term appears only as a mention (§2): plain italics, with a pointer to
   the definition block ("Definition 0.4") or, for a term defined in a sentence, to its section
   ("§0.6.1"). After its definition, it appears in plain text.
-- An example that is a whole sub-subsection has a heading that says so: `#### Example: addition`.
+- An example that is a whole sub-subsection has a heading that says so: `#### Example: formulas of a small logic`.
   A familiar notion that an example only illustrates, such as addition, is not set in bold italics.
 
 ## 2. Order
@@ -74,7 +74,7 @@ A section or subsection that has parts opens with a one-line list of them.
   a mention.
 - **Move material, rather than refer forward.** If an example or argument needs results that come
   later, it moves to where they are available. For example, the truth example moves to §0.7.5,
-  because its proof uses Theorem 0.8 and the proof format of §0.6.
+  because its proof uses Theorem 0.9 and the proof format of §0.6.
 - **Notation before the notations that rely on it.** Abbreviations and the omission of parentheses
   come before any notation written with them.
 
@@ -116,7 +116,7 @@ A section or subsection that has parts opens with a one-line list of them.
 
 - In Part I, a claim about what a mark denotes is justified by its stipulations, not by the intended
   interpretation. Where the meaning is mentioned, say that the stipulations leave only one possible
-  meaning, and cite Theorem 0.18.
+  meaning, and cite Theorem 0.19.
 - A fact that can be proved inside a meta-level theory is stated as provable, with the axioms or
   stipulations it uses, not as a fact about meaning. (Example: $\sim\negthinspace P(\epsilon)$ for the
   class marks of inductive definitions.)
@@ -146,8 +146,8 @@ Every proof begins with an italic label and ends with ∎. The labels are *Proof
 - Using an axiom, a stipulation or a theorem with particular terms is a routine step too. It
   includes $\bigwedge$ elimination for its variables, and $\Rightarrow$ elimination if it has
   premises (§0.6.1.4 of chapter 0). A premise that is a numbered step is cited.
-- A theorem stated with free variables is a closure. So its proof ends with $\bigwedge$ introduction
-  for these variables.
+- A theorem stated with free variables is a closure. So its proof ends with the closure: by
+  $\bigwedge$ introduction for these variables, or by the induction axiom.
 - A justification that would begin with a formula begins with *by* instead:
   [by $\Rightarrow$ introduction]. design.md §5 does not allow a formula directly after `[`.
 
@@ -170,17 +170,15 @@ example of this conversion, so that later chapters can use them without explanat
   number;
 - an assumption in force that a link used is cited by name ("the case").
 
-*Example.* Step 4 of the model proof (§5.6), as a chain:
+*Example.* Step 4.1 of the model proof (§5.6), as a chain:
 
-> 4. Case: there is a $y$ with $\mathsf N(y)$ and $x \equiv \mathsf S\ y.$ Take such a $y.$
->    1. $\mathsf{Sym}(\mathsf S)$ [Constant], so $\mathsf S\ y \not\equiv \epsilon$ [S3], so $x \not\equiv \epsilon$ [equality, with the case].
+> $\mathsf{Sym}(\mathsf S)$ [Constant], so $\mathsf S\ x_1 \not\equiv \epsilon$ [S3, with $\mathsf S$ for $x$ and $x_1$ for $u$], so $x \not\equiv \epsilon$ [equality, with the case].
 
 The same, with one step per line:
 
-> 4. Case: there is a $y$ with $\mathsf N(y)$ and $x \equiv \mathsf S\ y.$ Take such a $y.$
->    1. $\mathsf{Sym}(\mathsf S)$ [Constant].
->    2. $\mathsf S\ y \not\equiv \epsilon$ [S3, with $\mathsf S$ for $x$ and $y$ for $u,$ from 4.1].
->    3. $x \not\equiv \epsilon$ [equality, from 4.2 and the case].
+> 1. $\mathsf{Sym}(\mathsf S)$ [Constant].
+> 2. $\mathsf S\ x_1 \not\equiv \epsilon$ [S3, with $\mathsf S$ for $x$ and $x_1$ for $u,$ from step 1].
+> 3. $x \not\equiv \epsilon$ [equality, from step 2 and the case].
 
 ### 5.3 Sub-proofs
 
@@ -192,8 +190,9 @@ The same, with one step per line:
   $\curlyvee$ elimination, $\bigwedge$ introduction, $\bigvee$ elimination), and the step it ends.
 - Each case of a $\curlyvee$ elimination ends with the formula to be proved, written out. The
   closing step then cites only $\curlyvee$ elimination, and the last step of each case.
-- At the end of a $\bigvee$ elimination, say that the conclusion does not contain the variable that
-  was taken.
+- Where a variable has been taken, the last step of the sub-list states the formula proved there
+  again, and cites $\bigvee$ elimination. It says that the variable is not free in this formula. The
+  closing step of a $\curlyvee$ elimination cites this step, not the one before it.
 
 ### 5.4 Induction
 
@@ -203,27 +202,31 @@ step that applies the induction axiom or theorem.
 ### 5.5 Words used in proofs
 
 - "A symbol $x$" means a variable $x$ for which $\mathsf{Sym}(x)$ is in force.
+- "Suppose $\varphi$" and "Case $\varphi$" add $\varphi$ to the assumptions in force. "Take such an
+  $x$" adds the formula after "there is an $x$ such that".
 - "Let $x$ be any string" adds no assumption. It announces $\bigwedge$ introduction for $x.$
 
 ### 5.6 Model
 
-> **Example.** No natural number is the empty string: $\bigwedge x\ (\mathsf N(x) \Rightarrow x \not\equiv \epsilon).$
+> **Example.** No natural number is the empty string:
+> $\bigwedge x\ (\mathsf N(x) \Rightarrow x \not\equiv \epsilon).$
 >
 > *Proof.*
 >
 > 1. Let $x$ be any string, and suppose $\mathsf N(x).$ We show $x \not\equiv \epsilon.$
-> 2. $x \equiv \mathsf 0,$ or there is a $y$ with $\mathsf N(y)$ and $x \equiv \mathsf S\ y$ [Exhaustion of $D_{\mathsf N}$].
+> 2. $x \equiv \mathsf 0,$ or there is an $x_1$ with $\mathsf N(x_1)$ and $x \equiv \mathsf S\ x_1$
+>    [Exhaustion of $D_{\mathsf N},$ with $x$ for $y$].
 > 3. Case $x \equiv \mathsf 0.$ We first show $\mathsf 0 \not\equiv \epsilon.$
 >    1. Suppose $\mathsf 0 \equiv \epsilon.$
->    2. $\mathsf{Sym}(\mathsf 0)$ [Constant], so $\mathsf{Sym}(\epsilon)$ [Substitutivity, with 3.1].
->    3. $\epsilon\ \epsilon \not\equiv \epsilon$ [S3, with $\epsilon$ for $x$ and for $u,$ using 3.2].
->    4. $\epsilon\ \epsilon \equiv \epsilon$ [S1b, with $\epsilon$ for $x$]. This contradicts 3.3.
->    5. So $\mathsf 0 \not\equiv \epsilon$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+>    2. $\mathsf{Sym}(\mathsf 0)$ [Constant], so $\mathsf{Sym}(\epsilon)$ [Substitutivity, with the supposition 3.1], so $\epsilon\ \epsilon \not\equiv \epsilon$ [S3, with $\epsilon$ for $x$ and for $u$].
+>    3. $\epsilon\ \epsilon \equiv \epsilon$ [S1b, with $\epsilon$ for $x$].
+>    4. $\sharp$ [by $\Rightarrow$ elimination, from 3.2 and 3.3].
+>    5. $\mathsf 0 \not\equiv \epsilon$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
 >    6. $x \not\equiv \epsilon$ [equality, from the case and 3.5].
-> 4. Case: there is a $y$ with $\mathsf N(y)$ and $x \equiv \mathsf S\ y.$ Take such a $y.$
->    1. $\mathsf{Sym}(\mathsf S)$ [Constant], so $\mathsf S\ y \not\equiv \epsilon$ [S3], so $x \not\equiv \epsilon$ [equality, with the case].
->    2. This formula does not contain $y,$ so it remains true when the case ends [by $\bigvee$ elimination].
-> 5. $x \not\equiv \epsilon$ [by $\curlyvee$ elimination on 2. Both cases end with this formula: 3.6 and 4.1].
+> 4. Case: there is an $x_1$ with $\mathsf N(x_1)$ and $x \equiv \mathsf S\ x_1.$ Take such an $x_1.$
+>    1. $\mathsf{Sym}(\mathsf S)$ [Constant], so $\mathsf S\ x_1 \not\equiv \epsilon$ [S3, with $\mathsf S$ for $x$ and $x_1$ for $u$], so $x \not\equiv \epsilon$ [equality, with the case].
+>    2. $x \not\equiv \epsilon$ [by $\bigvee$ elimination, from 4.1. The variable $x_1$ is not free in this formula].
+> 5. $x \not\equiv \epsilon$ [by $\curlyvee$ elimination on 2. Both cases end with this formula: 3.6 and 4.2].
 > 6. $\mathsf N(x) \Rightarrow x \not\equiv \epsilon$ [by $\Rightarrow$ introduction, which ends the supposition of step 1].
 > 7. $\bigwedge x\ (\mathsf N(x) \Rightarrow x \not\equiv \epsilon)$ [by $\bigwedge$ introduction, announced in step 1. No assumption is left, so $x$ is not free in any]. ∎
 
@@ -231,7 +234,8 @@ step that applies the induction axiom or theorem.
 
 - **Trivial schemas are single theorems.** In a theorem, letters for variables stand for fixed
   variables. A theorem whose only letters range over variables, such as $x\ \epsilon \equiv x,$ is a
-  single theorem. Its other instances follow by renaming bound variables.
+  single theorem. Its other instances follow by $\bigwedge$ elimination, with the new variables, and
+  $\bigwedge$ introduction.
 - **Genuine schemas** (letters for numbers, formulas, constants, definitions) are presented in this
   order:
   1. a line *Letters:* that lists the letters and what they range over;

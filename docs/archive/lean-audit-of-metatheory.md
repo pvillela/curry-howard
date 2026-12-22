@@ -1,6 +1,7 @@
 # How Lean checks the metatheory
 
-Status as of 2026-12-15, after the review of Chapter 0 up to §0.5. This note describes what
+Status as of 2026-12-22. The Lean proofs date from 2026-12-15. Since then, only the theorem and
+section numbers in the comments have been updated. This note describes what
 `lean/audit/Metatheory.lean` checks about `docs/00-metatheory.md`, what it does not check, and
 how the gaps could be closed. It is kept for later exploration.
 
@@ -16,7 +17,7 @@ hypothesis of each theorem that needs it. The structures `Classes` and `Numbers`
 way, the defining stipulations of inductive definitions and those of $\mathsf N,$ $+$ and
 $\mathsf{len}.$
 
-Theorems 0.6 to 0.13, and the examples in "Functions meant for certain classes" (§0.5.2.6), are
+Theorems 0.6 to 0.14, and the examples in "Functions meant for certain classes" (§0.5.2.8), are
 proved in Lean from these hypotheses alone. Since `Str` is arbitrary, a Lean proof cannot use any
 property of strings that the axioms do not state.
 
@@ -32,11 +33,11 @@ intuitionistic theory requires. Some use `propext` and `Quot.sound`, which are h
   is checked by reading the proofs.
 - The statements in Lean are matched with those in the chapter by hand, not mechanically.
 
-## Part 2: the steps of Theorem 0.18 (§0.11)
+## Part 2: the steps of Theorem 0.19 (§0.11)
 
 Here Lean reasons about strings, as §0.11 does. Strings are modelled concretely, as lists of
 symbols with decidable equality. For this model, the audit proves the steps of the proof of
-Theorem 0.18:
+Theorem 0.19:
 
 - the fundamental axioms are true;
 - the axioms for $\mathsf{cond}$ determine it;
@@ -63,9 +64,25 @@ Proofs about $\mathbf M$ may use ordinary reasoning, including classical logic. 
 
 ## Not checked
 
-Lemmas 0.16 (substitution) and 0.17 (soundness) are about the formulas and proofs of
+Lemmas 0.17 (substitution) and 0.18 (soundness) are about the formulas and proofs of
 $\mathbf M$ as syntax. The audit has no representation of this syntax, so neither lemma is
 checked. This gap, together with the restriction of SI to formulas in part 1, is the largest.
+
+Also not checked:
+
+- Lemmas 0.1 (substituting variables) and 0.5 (renaming bound variables), which are about the syntax
+  of formulas, and Lemma 0.3 (order of quantifiers), which holds for the logic of Lean itself.
+- Lemma 0.2, about the rules for equality. Lean's own equality is used instead.
+- Lemma 0.4 (regrouping). In Lean, `cat` groups to the right, so the lemma is not needed there. That
+  the groupings agree is not shown.
+- Lemma 0.15 (further definitions), which is about proofs.
+- The function marks $\mathsf{hd},$ $\mathsf{tl},$ $\mathsf{at}$ and $\mathsf{tr}$ of §0.7.5, and
+  Theorem 0.16 (implication).
+- The part of the proof of Theorem 0.19 which shows that the classes of an inductive definition
+  consist of the strings that can be built by finitely many applications of Formation.
+
+Lemma 0.8 has no Lean theorem of its own. Its case distinction is part of the proof of
+`equality_decidable` (Theorem 0.9).
 
 ## Possible extension
 
@@ -74,7 +91,7 @@ defined in Lean as data, and the following would be proved there:
 
 - the substitution lemma and the soundness lemma, for the interpretation over lists of symbols;
 - the theorems of §0.7 as proofs in $\mathbf M,$ so that SI is used only for formulas;
-- Theorem 0.18 for the whole sequence of definitions, with right-hand sides that are terms of
+- Theorem 0.19 for the whole sequence of definitions, with right-hand sides that are terms of
   $\mathbf M.$
 
 This is a substantial piece of work, but feasible. Its size has not been estimated.
@@ -83,7 +100,7 @@ This is a substantial piece of work, but feasible. Its size has not been estimat
 
 A smaller step, useful by itself: Lean code that checks mechanically that the definitions of an
 extension of $\mathbf M$ are well-formed. It takes the results about $\mathbf M$ as given, in
-particular Theorem 0.18, which says that every well-formed extension has exactly one intended
+particular Theorem 0.19, which says that every well-formed extension has exactly one intended
 interpretation. It only checks that a given extension is well-formed, and computes its
 stipulations.
 
@@ -148,7 +165,7 @@ Two questions decide much of the effort of the optional part:
   Constant does for $\mathsf 0$ and $\mathsf S.$ The rendering has to follow the same rules.
 
 The checker is also the first half of the possible extension above. Once the syntax exists as
-Lean data, Lemmas 0.16 and 0.17 and Theorem 0.18 can later be proved for all well-formed
+Lean data, Lemmas 0.17 and 0.18 and Theorem 0.19 can later be proved for all well-formed
 definitions at once.
 
 ## Running the audit

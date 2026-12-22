@@ -1,0 +1,22 @@
+/* Numbers nested lists in full (2.5.1, not 1), because proofs cite their steps in this way.
+
+   `main` is the page of the book. `#write` is the page in Typora: to number the steps there too,
+   copy this file into the themes folder of Typora as `base.user.css`, or append it to that file. */
+main ol,
+#write ol {
+  list-style: none;
+  counter-reset: step;
+}
+main ol > li,
+#write ol > li {
+  counter-increment: step;
+  position: relative;
+}
+main ol > li::before,
+#write ol > li::before {
+  content: counters(step, ".") ".";
+  position: absolute;
+  right: 100%;
+  margin-right: 0.5em;
+  white-space: nowrap;
+}

@@ -5,6 +5,8 @@ language = "en"
 src = "docs"
 
 [output.html]
+# Full numbers for nested steps, such as 2.5.1, which the proofs cite.
+additional-css = ["theme/steps.css"]
 git-repository-url = "https://github.com/pvillela/curry-howard"
 site-url = "/curry-howard/"
 # The chapter titles contain their own numbers.
