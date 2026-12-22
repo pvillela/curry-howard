@@ -37,11 +37,13 @@ Section 9 lists the decisions that are still open.
 - Every logically cohesive block longer than about two paragraphs gets a numbered sub-subsection.
   Then the hierarchy can be seen, and the block can be cited ("§0.5.2.2").
 - A bold run-in heading (`**Lists.**`) is used only for an item of a single paragraph.
+- The introduction of a chapter has headings without numbers: `## Theories`. *(Added 2026-12-22.)*
 - An appendix numbers its sections in the same way: `## 0.A.1 …`.
 
 ### 1.2 Roadmap
 
-A section or subsection that has parts opens with a one-line list of them.
+A section or subsection that has parts opens with a one-line list of them. This list is part of its
+introduction, so terms that are defined in the parts are in italics there, with a pointer (§2).
 
 ### 1.3 Labeled blocks
 
@@ -53,6 +55,11 @@ A section or subsection that has parts opens with a one-line list of them.
 - Either way, a term is set in bold italics once: at its definition, which must be complete. It is
   never set in bold italics in a preview or an example. This makes the rule of design.md §5 ("at
   the place where it is defined and nowhere else") precise.
+- A term may be defined for theories in general, and later made precise for the meta-level theories,
+  such as "axiom". It is in bold italics at the general definition. The later passage says in plain
+  text what the term amounts to there. *(Added 2026-12-22.)*
+- Every technical word has such a definition, also one that seems familiar, such as "axiom".
+  *(Added 2026-12-22.)*
 - Before its definition, a term appears only as a mention (§2): plain italics, with a pointer to
   the definition block ("Definition 0.4") or, for a term defined in a sentence, to its section
   ("§0.6.1"). After its definition, it appears in plain text.
@@ -64,10 +71,14 @@ A section or subsection that has parts opens with a one-line list of them.
 - **Define before use.** No passage relies on a mark, term, notation or label before the block
   that introduces it: no claim, argument, example or table uses it. A reference to a later place
   does not excuse such a use.
-  - *Mentions.* An overview (the introduction of a chapter, or a roadmap) may name a later term, to
-    say what is coming. It sets the term in plain italics, gives a pointer to its definition, and
-    says nothing that depends on what the term means. This is the only sense in which design.md §5
-    allows "mentions before the definition".
+  - *Mentions.* Only an introduction may name a later term, to say what is coming. An introduction
+    opens a chapter, a section or a subsection, and stands before its first part or labeled block. It
+    sets the term in plain italics, gives a pointer to its definition in the same sentence, and says
+    nothing that depends on what the term means. Everywhere else, the text is arranged so that the
+    definition comes first. *(Made precise 2026-12-22.)*
+  - *Ordinary words.* Some words, such as "value" and "condition", have their ordinary meaning until a
+    later section defines them as terms. Before that, they are not used in the technical sense.
+    `tools/check.mjs` lists these words.
   - *Results.* A theorem or lemma may be cited from a later place, but only to justify a claim, never
     to explain what the claim means.
 - **Definitions, then examples.** A definition block comes first, and its examples directly after
@@ -86,8 +97,8 @@ A section or subsection that has parts opens with a one-line list of them.
 - One idea per sentence. No sentence both introduces a notion and draws a conclusion from it.
 - No run-on paragraphs. Content with several parts is laid out as bullets, numbered steps or a
   table, with sub-bullets for sub-parts.
-- A list of more than three items is never written as running prose.
-
+- A list of more than three items is never written as running prose. The list of parts that opens a
+  section (§1.2) is an exception. *(Added 2026-12-22.)*
 ### 3.2 Saying why
 
 - Every remark says why it is there: what the reader can do or understand after it. A remark whose
@@ -134,6 +145,8 @@ Every proof begins with an italic label and ends with ∎. The labels are *Proof
 
 - A proof is a numbered list of steps. Each step states one formula, in English or in symbols, and
   gives its justification in brackets.
+- A proof that belongs to the description, such as that of Lemma 0.1, may give its justifications in
+  words, because the rules of §0.3 do not apply to it. *(Added 2026-12-22.)*
 - A justification is a rule of §0.3, the label of an axiom or stipulation, a theorem, a derived rule,
   or the numbers of earlier steps.
 - Each bracket names the rule of that one step, not of several. The routine steps below are the
@@ -254,7 +267,8 @@ step that applies the induction axiom or theorem.
 
 Every function definition follows one template:
 
-1. *Purpose.* One line: what the value is.
+1. *Purpose.* One line: what the value is. If the function mark has a notation of its own, such as
+   $m + n,$ a line *Notation* follows.
 2. *Idea.* The recursion, in bullets, one per case.
 3. *Form.* Which form of §0.5.2, the parameters, and the recursion argument.
 4. *Stipulations.* The table of labeled stipulations.

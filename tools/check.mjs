@@ -5,6 +5,8 @@
 // Also checks some rules of docs/archive/review-checklist.md:
 // - references to sections, theorems, lemmas and corollaries lead somewhere;
 // - a term in bold italics is defined only once in the pages of a chapter;
+// - before its definition, a term occurs only in an introduction, in italics and with a pointer in
+//   the same sentence (style-rules.md, section 2). Words in ordinaryWords below are not checked;
 // - in a proof with numbered steps, a cited step exists and comes earlier, a case distinction cites
 //   the last step of each case, and a chain cites no numbered step (style-rules.md, section 5);
 // - the label of a stipulation is not written in parentheses;
@@ -202,6 +204,67 @@ for (const f of fs.readdirSync(dir))
   if (chapter && f != file && f.endsWith(".md") && f.match(/^\d+/)?.[0] == chapter)
     for (const m of fs.readFileSync(dir + f, "utf8").matchAll(/\*\*\*([^*]+)\*\*\*/g))
       elsewhere.set(m[1].replace(/\s+/g, " ").toLowerCase(), f);
+// Uses of a term before its definition, in the pages of the chapter in the order of SUMMARY.md.
+const ordinaryWords = new Set(
+  "set,element,value,condition,name,given,term,true,entry,domain,list,earlier,holds for,belong,free,bound,depth,finite sequence".split(
+    ",",
+  ),
+);
+const singular = (w) =>
+  w.endsWith("ies") ? w.slice(0, -3) + "y" : w.endsWith("sses") ? w.slice(0, -2) : w.replace(/([^s])s$/, "$1");
+const bare = (w) => w.replace(/s\b/g, "");
+const checkOrder = () => {
+  if (!fs.existsSync(dir + "SUMMARY.md")) return;
+  const pages = [...fs.readFileSync(dir + "SUMMARY.md", "utf8").matchAll(/\((\d+-[^)]*\.md)\)/g)]
+    .map((m) => m[1])
+    .filter((f) => f.match(/^\d+/)[0] == chapter);
+  if (!pages.includes(file)) return;
+  // A block begins at a heading, or at a paragraph that begins with a bold label.
+  const blocks = [];
+  for (const f of pages)
+    fs.readFileSync(dir + f, "utf8")
+      .split("\n")
+      .forEach((l, k) => {
+        const level = l.match(/^(#+) /)?.[1].length ?? 0;
+        if (level || /^\*\*(?!\*)/.test(l) || !k) blocks.push({ f, level, lines: [] });
+        blocks.at(-1).lines.push({ l: level ? "" : l.replace(/^\*\*(?!\*).*?\*\*(?!\*)/, ""), n: k + 1 });
+      });
+  // An introduction is the text of a heading that is followed by a part or by a labeled block.
+  blocks.forEach((b, k) => {
+    const next = blocks[k + 1];
+    b.intro = b.level > 0 && !!next && next.f == b.f && (!next.level || next.level > b.level);
+    if (b.f == pages[0]) b.intro = true;
+    b.text = b.lines.map((x) => x.l).join("\n");
+  });
+  const terms = new Map();
+  blocks.forEach((b, k) => {
+    for (const m of b.text.matchAll(/\*\*\*([^*]+)\*\*\*/g)) {
+      const w = singular(m[1].replace(/\s+/g, " ").toLowerCase());
+      if (!terms.has(w) && !ordinaryWords.has(w)) terms.set(w, k);
+    }
+  });
+  for (const [w, at] of terms) {
+    const forms = [w, w.endsWith("y") ? w.slice(0, -1) + "ies" : w + "s", w + "es"]
+      .map((x) => x.replace(/[^\w ]/g, "\\$&").replace(/ /g, "\\s+"))
+      .join("|");
+    const longer = [...terms.keys()].filter((x) => x != w && x.includes(w));
+    blocks.slice(0, at).forEach((b) => {
+      if (b.f != file) return;
+      for (const m of b.text.matchAll(new RegExp(`(?<![\\w-])(?:${forms})(?![\\w-])`, "gi"))) {
+        // A part of a longer term, such as "assignment" in "truth assignment", is not checked here.
+        const near = b.text.slice(Math.max(0, m.index - 30), m.index + 40).replace(/\s+/g, " ").toLowerCase();
+        if (longer.some((x) => bare(near).includes(bare(x)))) continue;
+        const line = b.lines[b.text.slice(0, m.index).split("\n").length - 1].n;
+        const italic = b.text[m.index - 1] == "*" && b.text[m.index + m[0].length] == "*";
+        const rest = b.text.slice(m.index).split(/(?<!Lemma|Theorem)[.:]\s+(?=[A-Z*])|\n\s*\n/)[0];
+        if (!b.intro) say(line, `"${m[0]}" is used before its definition`);
+        else if (!italic || !/§|Definition/.test(rest))
+          say(line, `"${m[0]}" is mentioned without italics or pointer`);
+      }
+    });
+  }
+};
+checkOrder();
 const defined = new Map();
 for (const m of src.matchAll(/\*\*\*([^*]+)\*\*\*/g)) {
   const w = m[1].replace(/\s+/g, " ").toLowerCase();

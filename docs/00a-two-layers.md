@@ -26,9 +26,11 @@ We start from written signs and strings of signs, for three reasons:
   rest on strings of signs too.
 - Writing formulas, checking proofs and extending $\mathbf M$ by definitions refer only to how
   formulas are written. Even whether a string of marks is a formula, and how it is built, is decided
-  by inspecting its marks (§0.2.3). So these tasks need only what §0.1 takes as given: recognizing
-  signs, comparing strings of signs, counting, carrying out instructions step by step, and new
-  symbols when they are needed.
+  by inspecting its marks (§0.2.3). So these tasks need only what §0.1 takes as given:
+  - recognizing signs, and comparing strings of signs;
+  - counting;
+  - carrying out instructions step by step;
+  - new symbols when they are needed.
 - Every foundation needs signs anyway, as ZF shows (§0.A.1).
 
 This view goes back to Hilbert (§0.A.9).
@@ -91,10 +93,10 @@ $\mathbb N.$ So we take functions as given, and describe other things with them:
 - subsets, by functions into $\lbrace 0, 1 \rbrace$ (separation, principle 3 of §0.9);
 - pairs, as sequences of length 2, which are functions (§0.9).
 
-Set theory usually goes the other way: pairs are particular sets, and functions are sets of pairs.
-That would serve too, but it would put a construction between the principles and what they are
-about. To take functions as primitive follows Lawvere's elementary theory of the category of sets
-(ETCS; see "Sources" in §0.9).
+**Compared with set theory.** Set theory usually goes the other way: pairs are particular sets, and
+functions are sets of pairs. That would serve too, but it would put a construction between the
+principles and what they are about. To take functions as primitive follows Lawvere's elementary
+theory of the category of sets (ETCS; see "Sources" in §0.9).
 
 **Membership.** Unlike ETCS, we take membership as primitive: sets have elements, and an element may
 belong to several sets. In ETCS, an element belongs to exactly one set, and subsets need one-to-one

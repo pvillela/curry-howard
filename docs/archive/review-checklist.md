@@ -97,17 +97,20 @@ Only a passage that is clear is then checked for the other defects.
 ## Procedure
 
 1. `node tools/check.mjs docs/<chapter>.md` reports no problems.
-2. Readers who did not write the text, and do not know its history, read the chapter from beginning
+2. Every technical word that the chapter uses is listed, and for each one the place of its definition
+   is noted. The list is made from the text, and not from the words in bold italics, because these
+   do not show which definitions are missing. *(Added 2026-12-22: "axiom" had no definition.)*
+3. Readers who did not write the text, and do not know its history, read the chapter from beginning
    to end. They apply the clarity test first. They report defects of the five kinds, each with a
    quotation, and change nothing. They also report what they could supply only from their own
    knowledge.
-3. Each report is checked against the text before anything is changed. Rejected reports are noted,
+4. Each report is checked against the text before anything is changed. Rejected reports are noted,
    with the reason.
-4. Fixes are small. Each one changes only what its defect requires. A fix may restructure a passage
+5. Fixes are small. Each one changes only what its defect requires. A fix may restructure a passage
    when its defect is of kind 5 (style), or when the author has approved the restructuring, as for
    the proposals in defects-20261220.md. After each round, the difference
    from the last accepted version is read once, to see that nothing settled has been undone.
-5. There are at most two rounds. If the second still finds blocking defects, the list goes to the
+6. There are at most two rounds. If the second still finds blocking defects, the list goes to the
    author, who decides how to proceed.
 
 A section that the author has accepted is changed only to fix a specific defect, and the change is

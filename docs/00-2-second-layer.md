@@ -10,7 +10,7 @@ stands for is said where it is used. The second layer speaks of the following.
   ***subset*** of a set $A$ if every element of $S$ is an element of $A.$ Two sets are the same if
   they have the same elements.
 - ***Functions***. A function $F$ has a set $A$ as its ***domain***, and gives each element $a$ of
-  $A$ exactly one ***value*** $F(a).$ If all its values are elements of a set $B,$ it is a function
+  $A$ exactly one value $F(a).$ If all its values are elements of a set $B,$ it is a function
   from $A$ to $B.$ Two functions are the same if they have the same domain and the same value for
   each element of it. A function may itself be an element of a set.
 - The natural numbers of §0.1 form a set $\mathbb N,$ with 0, the function $\mathit{succ}$ from
@@ -108,7 +108,7 @@ $F(a, b)$ for $F((a, b)).$
 **Classes.** In this layer, a class is a subset of the set of all strings, which is $A^\ast$ for $A$
 the set of symbols. For example, the strings of length 1 form a class. The variables of the
 meta-level theories range over strings, and never over classes. Classes are what the class marks
-(§0.2.1) denote in an interpretation (§0.10).
+denote (§0.2.1).
 
 **Induction on** $\mathbb N.$ If $P$ is a function from $\mathbb N$ to $\lbrace 0, 1 \rbrace$
 with $P(0) = 1,$ and $P(k + 1) = 1$ whenever $P(k) = 1,$ then $P(k) = 1$ for every $k.$
@@ -151,27 +151,6 @@ $\mathbb N$ to $X$ such that $F(0)$ is $E,$ and $F(k + 1)$ is $H(k, F(k))$ for e
 - *Uniqueness.* If $F'$ also has the two properties, then the function that takes each $k$ to
   $(k, F'(k))$ has the properties of $G.$ By the uniqueness in recursion on $\mathbb N,$ it is $G.$
   So $F'$ is $F.$ ∎
-
-**How §0.10 and §0.11 use recursion and induction.** The number $k$ is often the length of a string,
-the number of logical marks in a formula, or the number of applications of rules in a proof. Both
-methods may then use all smaller numbers, and not only the one before:
-
-- A proof by induction may suppose that the statement is true for all smaller numbers. This is
-  induction for the statement that $P(l) = 1$ for every $l \le k.$
-- A definition by recursion may use the values for all smaller numbers. For example, the value of a
-  term (§0.10) is defined from the values of its parts, which are shorter. Let $X$ be the set of the
-  functions that give a string to each pair of a term and an assignment, and let $F(k)$ be the
-  element of $X$ that gives every term of length at most $k$ its value, and every longer term the
-  value $\epsilon.$ Then $F(k + 1)$ is obtained from $k$ and $F(k),$ so this is recursion with the
-  number of the step.
-
-The other definitions by recursion are obtained in the same way. For the truth of formulas (§0.10),
-$k$ is the number of logical marks, and $F(k)$ is a function to $\lbrace 0, 1 \rbrace$: it gives 1
-to a formula with at most $k$ logical marks and an assignment under which it is true, and 0 to all
-other pairs of a formula and an assignment. In the proof of Theorem 0.19, $k$ is the length of a
-string. There, $F(k)$ says which strings of length at most $k$ belong to the classes that are being
-defined, or which values the functions that are being defined have for last arguments of length at
-most $k.$
 
 **Sources.** The second layer is a light version of the ***elementary theory of the category of
 sets*** (ETCS) of Lawvere. As in ETCS, functions are central, subsets correspond to functions into
@@ -235,6 +214,32 @@ $\varphi \curlyvee \sim\negthinspace\varphi$ is true in every interpretation. Th
 these formulas theorems of the meta-level theories. Their rules are intuitionistic (§0.3), and not
 every true formula can be proved by them.
 
+**Recursion and induction in this section and in §0.11.** The number $k$ is often the length of a string,
+the number of logical marks in a formula, or the number of applications of rules in a proof. Both
+methods may then use all smaller numbers, and not only the one before:
+
+- A proof by induction may suppose that the statement is true for all smaller numbers. This is
+  induction for the statement that $P(l) = 1$ for every $l \le k.$
+- A definition by recursion may use the values for all smaller numbers. For example, the value of a
+  term is defined from the values of its parts, which are shorter. Let $X$ be the set of the
+  functions that give a string to each pair of a term and an assignment, and let $F(k)$ be the
+  element of $X$ that gives every term of length at most $k$ its value, and every longer term the
+  value $\epsilon.$ Then $F(k + 1)$ is obtained from $k$ and $F(k),$ so this is recursion with the
+  number of the step (§0.9).
+
+The other definitions by recursion are obtained in the same way. For the truth of formulas,
+$k$ is the number of logical marks, and $F(k)$ is a function to $\lbrace 0, 1 \rbrace$: it gives 1
+to a formula with at most $k$ logical marks and an assignment under which it is true, and 0 to all
+other pairs of a formula and an assignment. In the proof of Theorem 0.19, $k$ is the length of a
+string. There, $F(k)$ says which strings of length at most $k$ belong to the classes that are being
+defined, or which values the functions that are being defined have for last arguments of length at
+most $k.$
+
+**Two kinds of truth.** Truth in an interpretation belongs to the description of the metatheory, and
+concerns the formulas of $\mathbf M$ and its extensions, which are strings of marks. It must not be
+confused with truth under a truth assignment (§0.7.5). That is defined inside an extension of
+$\mathbf M,$ and concerns object-level formulas, which are strings of symbols.
+
 **The intended interpretation.** $\mathbf M$ and each of its extensions have an ***intended
 interpretation***. It is fixed in three steps:
 
@@ -259,12 +264,13 @@ $\mathbf M$ or of its extensions: a proof (§0.3) uses only axioms, defining sti
 
 ## 0.11 Soundness, interpretation and consistency
 
-The theorems of this section are about $\mathbf M$ and its extensions. Their proofs are not proofs
-in these theories. They use the second layer (§0.9): sets, functions and classical reasoning.
-For strings $a$ and $b,$ we write $a\ b$ for their concatenation. Where a statement in
-this section speaks of the axioms, the defining stipulations or the theorems, it speaks of every
-instance of their schemas (§0.6.2). The proofs are written with the schematic letters, and so they
-check an arbitrary instance.
+A theory is ***consistent*** if $\sharp$ is not one of its theorems. The theorems of this section
+are about $\mathbf M$ and its extensions, and the last one says that they are consistent. Their
+proofs are not proofs in these theories. They use the second layer (§0.9): sets, functions and
+classical reasoning. For strings $a$ and $b,$ we write $a\ b$ for their concatenation. Where a
+statement in this section speaks of the axioms, the defining stipulations or the theorems, it speaks
+of every instance of their schemas (§0.6.2). The proofs are written with the schematic letters, and
+so they check an arbitrary instance.
 
 **Lemma 0.17 (substitution).** Let an interpretation be given. Let $\rho$ be an assignment, $t$ a
 term, and $\rho'$ the assignment $\rho[a/x],$ where $a$ is $\mathrm{val}(t, \rho).$ Then:
