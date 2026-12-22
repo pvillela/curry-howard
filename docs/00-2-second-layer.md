@@ -2,13 +2,13 @@
 
 ## 0.9 What the second layer presupposes
 
+This section has six parts: *Sets, functions and numbers* (§0.9.1), *Conditions* (§0.9.2),
+*Principles* (§0.9.3), *Sequences, strings, pairs and classes* (§0.9.4), *Induction and recursion on
+numbers* (§0.9.5), and *Sources* (§0.9.6).
+
 The second layer is needed only to say what formulas mean (§0.10), and to reason about this (§0.11).
 In this section, some of the letters of §0.2.2 are used for other things. What each letter stands
 for is said where it is used.
-
-This section has six parts: *sets*, *functions* and numbers (§0.9.1), *conditions* (§0.9.2), the
-principles that we take as given (§0.9.3), sequences, strings, pairs and classes (§0.9.4), induction
-and recursion on numbers (§0.9.5), and sources (§0.9.6).
 
 ### 0.9.1 Sets, functions and numbers
 
@@ -191,8 +191,8 @@ it includes the axiom of choice, which we do not need. Leinster gives a short an
 
 ## 0.10 Interpretations
 
-This section has five parts: *interpretations* and *assignments* (§0.10.1), the values of terms
-(§0.10.2), the truth of formulas (§0.10.3), recursion and induction (§0.10.4), and the *intended
+This section has five parts: *Interpretations and assignments* (§0.10.1), *The values of terms*
+(§0.10.2), *The truth of formulas* (§0.10.3), *Recursion and induction* (§0.10.4), and *The intended
 interpretation* (§0.10.5).
 
 ### 0.10.1 Interpretations and assignments

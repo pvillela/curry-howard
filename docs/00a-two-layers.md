@@ -4,10 +4,10 @@ This appendix explains why [Chapter 0](00-metatheory.md) describes the metatheor
 the choices made in each: the first layer in §0.1, the second in §0.9. Numbers that begin with 0.A
 refer to this appendix, and all other numbers to that chapter.
 
-The appendix has nine parts: the starting point of every description (§0.A.1), signs first
-(§0.A.2), why strings are not functions (§0.A.3), why a second layer (§0.A.4), why functions and
-membership are primitive (§0.A.5), why conditions are formal (§0.A.6), why recursion is a principle
-(§0.A.7), why the second layer is classical (§0.A.8), and sources (§0.A.9).
+The appendix has nine parts: *Every description has a starting point* (§0.A.1), *Signs first*
+(§0.A.2), *Why strings are not functions* (§0.A.3), *Why a second layer* (§0.A.4), *Why functions
+and membership are primitive* (§0.A.5), *Why conditions are formal* (§0.A.6), *Why recursion is a
+principle* (§0.A.7), *Why the second layer is classical* (§0.A.8), and *Sources* (§0.A.9).
 
 ## 0.A.1 Every description has a starting point
 

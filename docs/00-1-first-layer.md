@@ -2,8 +2,8 @@
 
 ## 0.1 What the first layer presupposes
 
-This section has three parts: signs and numbers (§0.1.1), *recursion* and *induction* (§0.1.2), and
-how we describe the meta-level theories (§0.1.3).
+This section has three parts: *Signs and numbers* (§0.1.1), *Recursion and induction* (§0.1.2), and
+*The description* (§0.1.3).
 
 ### 0.1.1 Signs and numbers
 
@@ -62,18 +62,20 @@ theories, and that of the proofs in these theories.
 
 ## 0.2 Language
 
+This section has six parts: *Marks* (§0.2.1), *Schematic letters* (§0.2.2), *Terms and formulas*
+(§0.2.3), *Abbreviations* (§0.2.4), *Notations with dots* (§0.2.5), and *Free variables and
+substitution* (§0.2.6).
+
 This section describes the languages of $\mathbf M$ and its extensions. The first layer has no
 *sets* (§0.9.1), so the formulas of a language are not given all at once. They are given by the
-rules of §0.2.3, which let us check, for any given string of marks, whether it is a formula. An extension (§0.5) can have
-more marks than $\mathbf M,$ but its terms and formulas are formed, read and interpreted in the same
-way. So everything in this section and in §0.3 applies to $\mathbf M$ and to all its extensions.
-
-The section has six parts: marks (§0.2.1), schematic letters (§0.2.2), terms and formulas (§0.2.3),
-abbreviations (§0.2.4), notations with dots (§0.2.5), and *substitution* (§0.2.6).
+rules of §0.2.3, which let us check, for any given string of marks, whether it is a formula. An
+extension (§0.5) can have more marks than $\mathbf M,$ but its terms and formulas are formed, read
+and interpreted in the same way. So everything in this section and in §0.3 applies to $\mathbf M$
+and to all its extensions.
 
 ### 0.2.1 Marks
 
-This subsection has two parts: the kinds of marks (§0.2.1.1), and what they mean (§0.2.1.2).
+This subsection has two parts: *The kinds of marks* (§0.2.1.1) and *What the marks mean* (§0.2.1.2).
 
 #### 0.2.1.1 The kinds of marks
 
@@ -177,8 +179,8 @@ nothing. Other notations for lists are defined in §0.2.5.
 
 ### 0.2.3 Terms and formulas
 
-This subsection has three parts: how terms and formulas are formed (§0.2.3.1), how they are
-recognized (§0.2.3.2), and what formulas say (§0.2.3.3).
+This subsection has three parts: *How they are formed* (§0.2.3.1), *Recognizing them* (§0.2.3.2),
+and *What formulas say* (§0.2.3.3).
 
 #### 0.2.3.1 How they are formed
 
@@ -266,8 +268,7 @@ object-level systems.
 
 ### 0.2.4 Abbreviations
 
-This subsection has two parts: the abbreviations (§0.2.4.1), and which parentheses may be omitted
-(§0.2.4.2).
+This subsection has two parts: *The abbreviations* (§0.2.4.1) and *Omitting parentheses* (§0.2.4.2).
 
 #### 0.2.4.1 The abbreviations
 
@@ -412,6 +413,9 @@ then $z$ by $x$ gives $s$ back.
 
 ## 0.3 Logic
 
+This section has three parts: *The rules* (§0.3.1), *Derived rules for equality* (§0.3.2), and
+*Three kinds of proof* (§0.3.3).
+
 $\Gamma \vdash \varphi$ says that $\varphi$ is ***provable*** from the ***assumptions*** $\Gamma.$
 This notation belongs to the description too. The list $\Gamma$ may be empty. $\Gamma, \varphi$ is
 the list $\Gamma$ with $\varphi$ added at the end, and $\vdash \varphi$ means that $\varphi$ is
@@ -427,9 +431,6 @@ formula formed with it, and an ***elimination*** rule says how to use one.
 For example, the rule $\Rightarrow$ introduction says: if $\psi$ is provable from the
 assumptions $\Gamma$ together with $\varphi,$ then $\varphi \Rightarrow \psi$ is provable
 from $\Gamma$ alone.
-
-The section has three parts: the rules (§0.3.1), *derived rules* for equality (§0.3.2), and the
-kinds of proof that must be kept apart (§0.3.3).
 
 ### 0.3.1 The rules
 
@@ -539,10 +540,11 @@ The word "proof" can refer to three things, which must be kept apart:
 
 ## 0.4 The axioms
 
+This section has three parts: *Closures* (§0.4.1), *The fundamental axioms* (§0.4.2), and *The
+axioms for cond* (§0.4.3).
+
 This section lists the axioms of $\mathbf M$ and of its extensions. These are the formulas that the
-rule Axiom (§0.3.1) allows in a proof without proving them. We first say how an axiom is obtained
-from a formula with free variables (§0.4.1). The axioms come in two groups: the *fundamental
-axioms*, about strings (§0.4.2), and the axioms for $\mathsf{cond}$ (§0.4.3).
+rule Axiom (§0.3.1) allows in a proof without proving them.
 
 ### 0.4.1 Closures
 
@@ -644,6 +646,8 @@ of the theory at hand in which $z$ is not free.
 
 ## 0.5 Definitions and extensions
 
+This section has two parts: *Inductive definitions* (§0.5.1) and *Function definitions* (§0.5.2).
+
 $\mathbf M$ itself never changes. Further marks are introduced by definitions. There are two kinds:
 
 | Definition | New marks | Defining stipulations |
@@ -651,8 +655,7 @@ $\mathbf M$ itself never changes. Further marks are introduced by definitions. T
 | *Inductive definition* (§0.5.1) | class marks and constants | say that the new constants denote new symbols, and how the strings in the classes that the new class marks denote are built |
 | *Function definition* (§0.5.2) | function marks | say what the values of the functions that the new function marks denote are |
 
-This section first says what a definition and an extension of $\mathbf M$ are in general. The two
-kinds of definitions are then described in §0.5.1 and §0.5.2.
+Before describing them, we say what a definition and an extension of $\mathbf M$ are in general.
 
 **What a definition is.** A definition consists of new marks, and of stipulations, which are
 formulas that say what the new marks mean. The rule Stipulation (§0.3.1) allows them in a proof
@@ -708,10 +711,12 @@ Nothing is assumed about the system.
 
 ### 0.5.1 Inductive definitions
 
+This subsection has four parts: *Constructors and signatures* (§0.5.1.1), *The defining
+stipulations* (§0.5.1.2), *The natural numbers* (§0.5.1.3), and *Example: formulas of a small logic*
+(§0.5.1.4).
+
 An *inductive definition* (Definition 0.3) introduces new class marks, and says how the strings in
-the classes that they denote are built. This subsection has four parts: *constructors* and
-*signatures* (§0.5.1.1), the defining stipulations (§0.5.1.2), the natural numbers (§0.5.1.3), and
-an example, the formulas of a small logic (§0.5.1.4).
+the classes that they denote are built.
 
 #### 0.5.1.1 Constructors and signatures
 
@@ -859,12 +864,15 @@ $\mathsf{Form}(y) \Rightarrow \alpha_{\mathsf p} \curlyvee \alpha_{\mathsf{imp}}
 
 ### 0.5.2 Function definitions
 
+This subsection has nine parts: *The recursion argument, parameters and their classes* (§0.5.2.1),
+*Form (a): explicit definition* (§0.5.2.2), *Form (b): recursion on strings* (§0.5.2.3), *Form (c):
+structural recursion* (§0.5.2.4), *Addition* (§0.5.2.5), *Length* (§0.5.2.6), *The arithmetical
+extension* (§0.5.2.7), *Functions meant for certain classes* (§0.5.2.8), and *Theorems about
+functions meant for certain classes* (§0.5.2.9).
+
 A ***function definition*** introduces function marks, and says which values the functions have that
 these marks denote. There are three forms: (a) *explicit definition* (§0.5.2.2), (b) *recursion on
-strings* (§0.5.2.3), and (c) *structural recursion* (§0.5.2.4). This subsection has nine parts: what
-the three forms have in common (§0.5.2.1), the forms themselves (§0.5.2.2 to §0.5.2.4), addition
-(§0.5.2.5), length (§0.5.2.6), the *arithmetical extension* (§0.5.2.7), functions that are meant
-only for certain classes (§0.5.2.8), and theorems about them (§0.5.2.9).
+strings* (§0.5.2.3), and (c) *structural recursion* (§0.5.2.4).
 
 #### 0.5.2.1 The recursion argument, parameters and their classes
 
@@ -1086,6 +1094,9 @@ $$\bigwedge m : \mathsf N\ \bigwedge n : \mathsf N\ \ \mathsf N(m + n)$$
 
 ## 0.6 Proofs in English
 
+This section has two parts: *Statements and proofs* (§0.6.1) and *Schemas and their proofs*
+(§0.6.2).
+
 From here on, and in all later chapters, theorems about strings and their proofs are written in
 English mixed with formulas. This is only a more readable way to write formulas and proofs of an
 extension of $\mathbf M.$ §0.6.1 says how statements and proofs are written, and §0.6.2 how schemas
@@ -1093,9 +1104,9 @@ are proved.
 
 ### 0.6.1 Statements and proofs
 
-This subsection has six parts: statements (§0.6.1.1), the layout of a proof (§0.6.1.2), *chains*
-(§0.6.1.3), *routine steps* (§0.6.1.4), an example (§0.6.1.5), and what needs a justification
-(§0.6.1.6).
+This subsection has six parts: *Statements* (§0.6.1.1), *The layout of a proof* (§0.6.1.2), *Chains*
+(§0.6.1.3), *Routine steps* (§0.6.1.4), *Example: no natural number is empty* (§0.6.1.5), and *What
+needs a justification* (§0.6.1.6).
 
 #### 0.6.1.1 Statements
 
@@ -1365,9 +1376,11 @@ $\sim\sim\sim\negthinspace\psi \Rightarrow \sim\negthinspace\psi$ is provable.
 
 ### 0.6.2 Schemas and their proofs
 
-Theorems are often schemas (Definition 0.1). This subsection has five parts: which theorems are
-schemas (§0.6.2.1), what a *schema proof* is (§0.6.2.2), an example (§0.6.2.3), how it is filled in
-and checked (§0.6.2.4), and why a *genuine schema* (§0.6.2.1) is not a single theorem (§0.6.2.5).
+This subsection has five parts: *Which theorems are schemas* (§0.6.2.1), *Schema proofs* (§0.6.2.2),
+*Example: strings with the same symbols* (§0.6.2.3), *Filling in and checking a schema proof*
+(§0.6.2.4), and *Why a genuine schema is not a single theorem* (§0.6.2.5).
+
+Theorems are often schemas (Definition 0.1).
 
 #### 0.6.2.1 Which theorems are schemas
 
@@ -1525,6 +1538,9 @@ The proofs of this chapter do not use it. It is mentioned in the last remark of 
 appendix (§0.A.4).
 
 ## 0.7 Consequences
+
+This section has five parts: *Strings* (§0.7.1), *Inductive definitions* (§0.7.2), *Natural numbers*
+(§0.7.3), *Further definitions* (§0.7.4), and *Example: truth of object-level formulas* (§0.7.5).
 
 The theorems of §0.7.1 are theorems of $\mathbf M.$ Those of §0.7.2 are schemas that apply to any
 given extension of $\mathbf M,$ and are theorems of that extension. Those of §0.7.3 are theorems of
@@ -1929,6 +1945,10 @@ second. ∎
 
 ### 0.7.5 Example: truth of object-level formulas
 
+This subsection has five parts: *Truth values and truth assignments* (§0.7.5.1), *Helpers: first
+symbol and rest* (§0.7.5.2), *Lookup* (§0.7.5.3), *The truth value* (§0.7.5.4), and *Implication*
+(§0.7.5.5).
+
 For the meta-level theories, the object-level formulas of §0.5.1.4, which make up the class that
 $\mathsf{Form}$ denotes, are only strings. This subsection shows how an extension can say when such
 a string counts as true, and proves that $\mathsf{imp}$ then behaves as "if …, then …". It has five
@@ -2121,15 +2141,15 @@ is how $\Rightarrow$ introduction gives $\varphi \Rightarrow \psi$ when $\psi$ i
 
 ## 0.8 Strength
 
+This section has five parts: *Heyting arithmetic* (§0.8.1), *Multiplication in an extension*
+(§0.8.2), *The translation* (§0.8.3), *Why the translated theorems can be proved* (§0.8.4), and *The
+converse* (§0.8.5).
+
 How much can the meta-level theories prove about natural numbers? We compare them with ***Heyting
 arithmetic***, the usual first-order intuitionistic theory of the natural numbers. We show that an
 extension of $\mathbf M$ proves every theorem of Heyting arithmetic that has no free variables, once
 the theorem is translated into the language of the extension. We expect that the meta-level theories
 prove nothing more about numbers.
-
-This section has five parts: Heyting arithmetic (§0.8.1), multiplication in an extension (§0.8.2),
-the translation (§0.8.3), why the translated theorems can be proved (§0.8.4), and the converse
-(§0.8.5).
 
 ### 0.8.1 Heyting arithmetic
 

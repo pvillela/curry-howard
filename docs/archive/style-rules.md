@@ -43,9 +43,11 @@ Section 9 lists the decisions that are still open.
 
 ### 1.2 Roadmap
 
-A section or subsection that has parts opens with a list of them, in one sentence. This list is part
-of its introduction, so terms that are defined in the parts are in italics there, with a pointer
-(§2).
+A section or subsection that has parts opens with a list of them, in one sentence. Each part is
+named by its full heading, in italics and with a capital first letter, followed by its number: "This
+section has three parts: *Signs and numbers* (§0.1.1), *Recursion and induction* (§0.1.2), and *The
+description* (§0.1.3)." These are names of sections, and not mentions of terms (§2). So a term
+inside a name is not set in italics separately. *(Decided 2026-12-22.)*
 
 ### 1.3 Labeled blocks
 

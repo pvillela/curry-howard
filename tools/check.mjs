@@ -9,6 +9,7 @@
 //   the same sentence (style-rules.md, section 2). Words in ordinaryWords below are not checked;
 // - in a proof with numbered steps, a cited step exists and comes earlier, a case distinction cites
 //   the last step of each case, and a chain cites no numbered step (style-rules.md, section 5);
+// - a section with parts opens with a list of them, by their full headings;
 // - the label of a stipulation is not written in parentheses;
 // - a sentence that names M, but no extension and not the meta-level theories, is about the base
 //   theory only. Such sentences are listed in baseTheoryOnly below.
@@ -229,6 +230,11 @@ const checkOrder = () => {
         if (level || /^\*\*(?!\*)/.test(l) || !k) blocks.push({ f, level, lines: [] });
         blocks.at(-1).lines.push({ l: level ? "" : l.replace(/^\*\*(?!\*).*?\*\*(?!\*)/, ""), n: k + 1 });
       });
+  // The names of sections in a list of parts are not mentions of the terms that they contain.
+  for (const b of blocks)
+    for (let k = 0; k < b.lines.length; k++)
+      if (/^(?:This|The) (?:section|subsection|appendix) has \w+ parts:/.test(b.lines[k].l))
+        for (; k < b.lines.length && b.lines[k].l.trim(); k++) b.lines[k].l = "";
   // An introduction is the text of a heading that is followed by a part or by a labeled block.
   blocks.forEach((b, k) => {
     const next = blocks[k + 1];
@@ -267,6 +273,22 @@ const checkOrder = () => {
   }
 };
 checkOrder();
+// A section with parts opens with a list of them, by their full headings (style-rules.md, 1.2).
+const headings = [...src.matchAll(/^(#+) (\d+(?:\.(?:\d+|[A-Z]))+) (.*)$/gm)];
+const counts = "zero one two three four five six seven eight nine ten".split(" ");
+headings.forEach((h, k) => {
+  const parts = [];
+  for (const g of headings.slice(k + 1)) {
+    if (g[1].length <= h[1].length) break;
+    if (g[1].length == h[1].length + 1) parts.push(`*${g[3]}* (§${g[2]})`);
+  }
+  if (!parts.length) return;
+  const list = parts.slice(0, -1).join(", ") + (parts.length > 2 ? ", and " : " and ") + parts.at(-1);
+  const what = h[1].length == 2 ? "section" : "subsection";
+  const opens = src.slice(h.index + h[0].length).trimStart().replace(/\s+/g, " ");
+  if (!opens.startsWith(`This ${what} has ${counts[parts.length]} parts: ${list}.`))
+    say(lineOf(h.index), `§${h[2]} does not open with the list of its parts`);
+});
 const defined = new Map();
 for (const m of src.matchAll(/\*\*\*([^*]+)\*\*\*/g)) {
   const w = m[1].replace(/\s+/g, " ").toLowerCase();
