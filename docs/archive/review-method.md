@@ -32,12 +32,30 @@ review-checklist.md, this document wins.
 
 ## Step 1. Test the reader
 
-A reader is a fresh agent that gets [review-reader.md](review-reader.md) and a text, and nothing
-else about the project. The instructions are tested together with the reader, because another
-wording can give another result.
+Two kinds of readers are used, each with its own instructions:
 
-**Texts.** Three earlier versions of the introduction and of §0.1 to §0.2.3, each read by a
-different reader. The commits are not named to the readers. The author's findings in them are:
+- [Foundations](review-reader-foundations.md): one reader checks what everything in the text rests
+  on.
+- [Sentence by sentence](review-reader-sentences.md): one reader for each portion of about 1,000 to
+  2,000 words examines every sentence of the portion.
+
+The instructions are tested together with the readers, because another wording can give another
+result.
+
+**Independence.** A reader is a separate Claude process, which is started in a folder outside the
+project that contains only the text and the instructions, and can only read:
+
+```sh
+claude -p --model claude-opus-5-6 --tools "Read" --allowedTools "Read" --strict-mcp-config \
+  --no-session-persistence < prompt.txt > report.md
+```
+
+Agents that are started from the session in which the text is written are not independent. They were
+shown remarks of the author and titles of commits. All readers before 2026-12-23 were started in
+that way.
+
+**Texts.** Three earlier versions of the introduction and of §0.1 to §0.2.3, each read by
+different readers. The commits are not named to the readers. The author's findings in them are:
 
 | Text | Version | Findings of the author |
 |---|---|---|
@@ -45,18 +63,18 @@ different reader. The commits are not named to the readers. The author's finding
 | 2 | `c28ee1e` | (a) The reduction of recursion with all smaller cases is circular: the lists are described by the values that they define. (b) "Like strings of signs, lists belong to the description" is pointless, because strings of signs are lists. (c) and (d) are (d) and (e) of text 1. |
 | 3 | `de44275` | (a) The paragraph "Step 1 uses only the entries …" does not make sense, or serves no purpose. (b) Step 2 speaks of $k$ where $k + 1$ is needed. (c) and (d) are (d) and (e) of text 1. |
 
-**Passing.** Each reader misses at most one of the author's findings in its text. A finding counts
-as made if the report names the same passage and the same fault, in whatever words. The other
-findings of each report are checked too: if more than half of them are wrong, the instructions are
-changed, because such reports cost more than they give.
+**Passing.** The readers of one text together miss at most one of the author's findings in it. A
+finding counts as made if a report names the same passage and the same fault, in whatever words. The
+other findings are checked too: if more than half of them are wrong, the instructions are changed,
+because such reports cost more than they give. *(In the first two rounds, one reader read the whole
+text, and had to pass alone.)*
 
 **If the test fails,** the instructions are changed and fresh readers are used. The change must be a
 general question, and must not name a subject or a passage of the test texts.
 
 **Limits of the test.** After such a change, the same texts are a weaker test, because the
 instructions were adapted to them. So findings that the author makes later are added to the table,
-and they are the better test. The session of a reader can also show it titles of recent commits,
-which it is asked to report.
+and they are the better test.
 
 ## Step 2. Foundations
 
@@ -96,3 +114,5 @@ on.
 | Date | Step | Result |
 |---|---|---|
 | 2026-12-23 | Method written | |
+| 2026-12-23 | Test, round 1: agents started from the session | Void: the readers had been shown the author's remarks on the test passages |
+| 2026-12-23 | Test, round 2: separate processes, one reader for each text | Failed: 2 of 5, 2 of 4 and 1 of 4 findings. The readers left out what they could work out by themselves. The instructions were split in two and made stricter |
