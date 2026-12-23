@@ -1,6 +1,6 @@
 # Part II. The second layer: sets and functions
 
-## 0.9 What the second layer presupposes
+## 0.9 What the second layer contains
 
 This section has six parts: *Sets, functions and numbers* (§0.9.1), *Conditions* (§0.9.2),
 *Principles* (§0.9.3), *Sequences, strings, pairs and classes* (§0.9.4), *Induction and recursion on

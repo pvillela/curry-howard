@@ -324,6 +324,10 @@ headings.forEach((h, k) => {
   if (!opens.startsWith(`This ${what} has ${counts[parts.length]} parts: ${list}.`))
     say(lineOf(h.index), `§${h[2]} does not open with the list of its parts`);
 });
+src.split("\n").forEach((line, i) => {
+  if (!line.startsWith("|") && /[.:;,)$] (?:-|\d\.) [A-Z*$]/.test(line))
+    say(i + 1, "a list item begins in the middle of a line");
+});
 const defined = new Map();
 for (const m of src.matchAll(/\*\*\*([^*]+)\*\*\*/g)) {
   const w = m[1].replace(/\s+/g, " ").toLowerCase();

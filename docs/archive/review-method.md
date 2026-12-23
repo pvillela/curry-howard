@@ -17,15 +17,15 @@ review-checklist.md, this document wins.
 - *Nobody tested the readers.* A report with few findings was taken as a sign that the text was good.
   It could as well have meant that the reader was not.
 - *Corrections were not reviewed.* Most of them added text, and only their author had read it.
-- *The text grew.* It went from about 27,000 to 35,600 words, counted with formulas, while it was
-  being reviewed. Some of the additions only defended other passages.
+- *Some additions only defended other passages,* instead of making those passages right.
 
 ## Principles
 
 1. **A review counts only if its reader has passed the test.** The test is a text with known defects,
    which the author found.
 2. **Every new or rewritten passage is reviewed** by such a reader before the author sees it.
-3. **Delete before explaining.** If a passage is unclear, the first question is whether it is needed.
+3. **Rigour and clarity decide, not length.** A passage that is wrong or unclear is made right, even
+   if it becomes longer. It is deleted if it says nothing, or if it hides what the reader needs.
 4. **The author samples, and does not proofread.**
 5. **Reports say what was not done.** This includes passages that were read less carefully, and
    findings that were rejected.
@@ -83,15 +83,18 @@ proof, what it rests on (pass 1 of the reader's instructions, for the whole chap
 that rests on nothing, on itself or on something later is corrected before anything else is done,
 since such a correction can change many passages.
 
-## Step 3. Cut
+## Step 3. Remove what stands in the way
 
-Each passage is read with one question: what would the reader not understand or be able to do without
-it? If there is no definite answer, it is deleted. This holds in particular for:
+The aim is not a shorter text. Each passage is read with one question: what would the reader not
+understand or be able to do without it? If there is no definite answer, it is deleted, because the
+reader looks for a meaning that is not there. This holds in particular for:
 
 - remarks that answer an objection that no reader of the text would have;
 - statements that follow trivially from the sentence before;
 - a second explanation of something, where the first can be made good enough;
 - announcements of what the text is about to do, except the list of parts.
+
+A repetition stays if it saves the reader from having to look something up.
 
 What is deleted is listed, with its place, so that the author can object. Theorems, definitions and
 proofs are not deleted without asking the author.
@@ -118,3 +121,5 @@ on.
 | 2026-12-23 | Test, round 2: separate processes, one reader for each text | Failed: 2 of 5, 2 of 4 and 1 of 4 findings. The readers left out what they could work out by themselves. The instructions were split in two and made stricter |
 | 2026-12-23 | Test, round 3: one foundations reader and two sentence readers for each text | Passed: 5 of 5, 4 of 4 and 3 of 4 findings. Missed: 3 (b), $k$ where $k + 1$ is needed. All other findings were read, and far fewer than half are wrong. Many of them also apply to the present text and are used in the next steps |
 | 2026-12-23 | Foundations: five readers, one for each portion of the chapter and the appendix | No false theorem and no circular proof. Corrections and deletions: [changes-20261223.md](changes-20261223.md). The new passages are still to be reviewed |
+| 2026-12-23 | Decision of the author: length is not a primary goal, rigour and clarity are | Principle 3 and step 3 changed |
+| 2026-12-23 | Step 4 begun before step 3: 19 sentence readers for the corrected chapter, without §0.7.2 to §0.7.4 | 10 reports complete. 9 readers were stopped by a usage limit and are started again |
