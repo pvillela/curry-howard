@@ -64,9 +64,11 @@ case be 1. Such a definition is carried out in two steps:
      $k,$ we take the $j$-th entry of $L_k.$
 2. What the notation stands for with $k$ is the last entry of $L_k.$
 
-Step 1 uses only the entries of $L_k$ to get $L_{k+1},$ and not the notation. Taking these entries
-was right: each list begins with the one before it, so the $j$-th entry of $L_k$ is the last entry
-of $L_j.$ By step 2, this is what the notation stands for with $j.$
+The notation obtained in this way is the one that the definition describes. The reason is that an
+entry never changes once it has been added. The $j$-th entry was added as the last entry of $L_j,$
+so it is what the notation stands for with $j.$ So the entries of $L_k$ are what the notation stands
+for with 1, 2, and so on up to $k.$ From these, the last entry of $L_{k+1}$ was obtained as the
+definition says, and it is what the notation stands for with $k + 1.$
 
 **Example.** Let $b$ and $c$ be strings of signs. Let $s_1$ be $b,$ let $s_2$ be $c,$ and if $k$ is
 at least 2, let $s_{k+1}$ be the concatenation of $s_k$ and $s_{k-1}.$ The lists are:
