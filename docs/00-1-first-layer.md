@@ -53,32 +53,32 @@ We can carry out an instruction step by step, a given number of times. We use th
 number up to $k,$ and not only for $k.$ This is an induction of the kind above for another
 statement, "it is true for all numbers up to $k$".
 
-**In a recursion.** What a notation stands for with $k + 1$ may depend on what it stands for with
-every number up to $k,$ and not only with $k.$ Let the first case be 1. The definition then consists
-of a string of signs $b$ for the first case, and of a rule that produces a string of signs from any
-list of strings of signs that is not empty. It is carried out in two steps:
+**In a recursion.** We may say how to get what a notation stands for with $k + 1$ from what it stands
+for with all the numbers up to $k,$ and not only from what it stands for with $k.$ Let the first
+case be 1. Such a definition is carried out in two steps:
 
-1. We define a list $L_k$ for each $k,$ by a recursion of the kind above:
-   - $L_1$ is the list with the single entry $b.$
-   - $L_{k+1}$ is $L_k$ with one more entry at the end: the string of signs that the rule produces
-     from $L_k.$
-2. What the notation stands for with $k$ is the last entry of $L_k.$ We write $s_k$ for it.
+1. We define a list $L_k$ with $k$ entries for each $k,$ by a recursion of the kind above:
+   - The single entry of $L_1$ is what the definition says for 1.
+   - $L_{k+1}$ is $L_k$ with one more entry at the end. We get this entry by doing what the
+     definition says for $k + 1.$ Where it uses what the notation stands for with a number $j$ up to
+     $k,$ we take the $j$-th entry of $L_k.$
+2. What the notation stands for with $k$ is the last entry of $L_k.$
 
-Step 1 gets $L_{k+1}$ from $L_k$ alone, and does not mention the notation. Each list begins with the
-one before it, so the entries of $L_k$ are $s_1, s_2,$ and so on up to $s_k.$ So $s_{k+1}$ is what
-the rule produces from the list of these, as intended.
+Step 1 uses only the entries of $L_k$ to get $L_{k+1},$ and not the notation. Taking these entries
+was right: each list begins with the one before it, so the $j$-th entry of $L_k$ is the last entry
+of $L_j.$ By step 2, this is what the notation stands for with $j.$
 
-**Example.** Let $b$ and $c$ be strings of signs, with $b$ for the first case. From a list with one
-entry, the rule produces $c.$ From a longer list, it produces the concatenation of the last entry
-and the one before it. The string that the rule produces in one row is the last entry of the list in
-the next:
+**Example.** Let $b$ and $c$ be strings of signs. Let $s_1$ be $b,$ let $s_2$ be $c,$ and if $k$ is
+at least 2, let $s_{k+1}$ be the concatenation of $s_k$ and $s_{k-1}.$ The lists are:
 
-| $k$ | $L_k$ | Produced from $L_k$ | $s_k$ |
-|---|---|---|---|
-| 1 | $b$ | $c$ | $b$ |
-| 2 | $b,$ $c$ | $c\ b$ | $c$ |
-| 3 | $b,$ $c,$ $c\ b$ | $c\ b\ c$ | $c\ b$ |
-| 4 | $b,$ $c,$ $c\ b,$ $c\ b\ c$ | $c\ b\ c\ c\ b$ | $c\ b\ c$ |
+| $k$ | Last entry of $L_k$ | $L_k$ |
+|---|---|---|
+| 1 | $b,$ as the definition says for 1 | $b$ |
+| 2 | $c,$ as the definition says for 2 | $b,$ $c$ |
+| 3 | $c\ b,$ from the second and the first entry of $L_2$ | $b,$ $c,$ $c\ b$ |
+| 4 | $c\ b\ c,$ from the third and the second entry of $L_3$ | $b,$ $c,$ $c\ b,$ $c\ b\ c$ |
+
+So $s_4$ is $c\ b\ c.$
 
 #### 0.1.2.3 Induction and recursion on the length
 
