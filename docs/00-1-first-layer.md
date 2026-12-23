@@ -237,9 +237,10 @@ list of $k$ terms, and the definition of terms uses itself for $t_1, \dots, t_k.
 the definition of formulas uses itself for $\varphi$ and $\psi$ on the right side. This is allowed in
 a recursion on the length, because these parts are shorter than the whole string of marks.
 
-**Example.** $\mathsf{Sym}(\mathsf v_0)$ is a formula by the second form. So
-$\bigwedge \mathsf v_0\ \mathsf{Sym}(\mathsf v_0),$ which is longer, is a formula by the form before
-the last.
+**Example.** $\mathsf v_0$ is a term of the form $x.$ So $\mathsf{Sym}(\mathsf v_0)$ is a formula of
+the form $P(t),$ with $\mathsf{Sym}$ for $P$ and $\mathsf v_0$ for $t.$ So
+$\bigwedge \mathsf v_0\ \mathsf{Sym}(\mathsf v_0)$ is a formula of the form $\bigwedge x\ \varphi,$ with
+$\mathsf v_0$ for $x$ and $\mathsf{Sym}(\mathsf v_0)$ for $\varphi.$
 
 #### 0.2.3.2 Recognizing them
 
@@ -406,8 +407,9 @@ by recursion on $k$ (§0.1). The last column writes every parenthesis, without t
 | $\varphi_1 \curlywedge \dots \curlywedge \varphi_k$ | $k = 1$: $\varphi_1$ | $(\varphi_1 \curlywedge \dots \curlywedge \varphi_k) \curlywedge \varphi_{k+1}$ | $((\varphi_1 \curlywedge \varphi_2) \curlywedge \varphi_3)$ |
 | $\varphi_1 \curlyvee \dots \curlyvee \varphi_k$ | $k = 1$: $\varphi_1$ | $(\varphi_1 \curlyvee \dots \curlyvee \varphi_k) \curlyvee \varphi_{k+1}$ | $((\varphi_1 \curlyvee \varphi_2) \curlyvee \varphi_3)$ |
 
-**Example.** For $k$ equal to 2, with the abbreviations of §0.2.4, the first notation stands for
-$\bigwedge x_1 \bigwedge x_2\ \varphi,$ and the third for $x_1\ x_2.$
+**Example.** Let $k$ be 2. With the abbreviations of §0.2.4,
+$\bigwedge x_1 \cdots \bigwedge x_k\ \varphi$ stands for $\bigwedge x_1 \bigwedge x_2\ \varphi,$ and
+$x_1 \cdots x_k$ stands for $x_1\ x_2.$
 
 **Other letters and positions.** The same notations are used with other letters, and for lists that
 begin at another position, such as $x_j \cdots x_k.$
