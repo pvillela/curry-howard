@@ -4,12 +4,12 @@ How the chapters and appendices are written. The rules come from the review of c
 [defects-20261220.md](defects-20261220.md). They apply to chapter 0, its appendix, and all later
 chapters.
 
-They add to two existing documents, and do not repeat them:
+They add to three other documents, and do not repeat them:
 
 - [design.md](design.md), section 5: notation and rendering (LaTeX subset, `tools/check.mjs`,
   bold italics for defined terms).
-- [review-checklist.md](review-checklist.md): the kinds of blocking defect, the clarity test, and
-  the review procedure.
+- [review-checklist.md](review-checklist.md): the kinds of blocking defect and the clarity test.
+- [review-method.md](review-method.md): how a chapter is reviewed. *(Added 2026-12-23.)*
 
 **Precedence.**
 

@@ -7,7 +7,7 @@ style-rules.md wins. *(Added 2026-12-21.)*
 
 ## What blocks a chapter
 
-Only these five kinds of defect have to be fixed before a chapter is done:
+Only these six kinds of defect have to be fixed before a chapter is done:
 
 1. **Unclear.** A reader who reads the chapter in order, and uses only what the text has said so
    far, does not know what a passage says, or cannot tell which of two things it says, or takes it
@@ -21,6 +21,8 @@ Only these five kinds of defect have to be fixed before a chapter is done:
 5. **Style.** The text breaks a rule of style-rules.md, for example a run-on paragraph, a proof
    without numbered and justified steps, or a block without the structure that §1 of those rules
    requires. *(Added 2026-12-21.)*
+6. **Superfluous.** Without the passage, a reader would understand and be able to do just as much.
+   *(Added 2026-12-23.)*
 
 *Unclear* comes first, because only a definite claim can be true or false. A reader who supplies a
 meaning from knowledge of the subject, and finds that true, has not checked the passage.
@@ -96,12 +98,16 @@ Only a passage that is clear is then checked for the other defects.
 
 ## Procedure
 
+*(Since 2026-12-23, [review-method.md](review-method.md) describes the procedure as a whole, and wins
+where the two differ. In particular, only readers that have passed its test count in step 3, and there
+is no limit of two rounds.)*
+
 1. `node tools/check.mjs docs/<chapter>.md` reports no problems.
 2. Every technical word that the chapter uses is listed, and for each one the place of its definition
    is noted. The list is made from the text, and not from the words in bold italics, because these
    do not show which definitions are missing. *(Added 2026-12-22: "axiom" had no definition.)*
 3. Readers who did not write the text, and do not know its history, read the chapter from beginning
-   to end. They apply the clarity test first. They report defects of the five kinds, each with a
+   to end. They apply the clarity test first. They report defects of the six kinds, each with a
    quotation, and change nothing. They also report what they could supply only from their own
    knowledge.
 4. Each report is checked against the text before anything is changed. Rejected reports are noted,
