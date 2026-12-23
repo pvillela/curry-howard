@@ -101,10 +101,19 @@ proofs are not deleted without asking the author.
 
 ## Step 4. Review what is new
 
-Readers that pass the test read the whole chapter, in portions small enough to be read carefully,
-each with everything before it. Each finding is checked against the text. Confirmed findings are
-fixed, and the rewritten passages are read again by a fresh reader. This goes on until a reader
-finds nothing that has to be fixed in them.
+The first round, with 19 readers and a record for every sentence, was made on 2026-12-23. It used
+far more of the author's plan than its result needed, and is not repeated. What remains is:
+
+1. The findings in [open-findings-20261223.md](open-findings-20261223.md) are checked against the
+   text and worked in, without new readers.
+2. Step 3 is done for the whole chapter.
+3. Two or three readers check what was rewritten since `fe8e619`. They get only these passages and
+   the definitions that they need, and report only findings. These instructions are shorter than
+   those that passed the test, so more slips can remain. The author accepted this.
+
+**Cost.** Before readers are started, the author is told how many, on which model, and how much each
+of them reads, and is asked. If they are stopped by a usage limit, they are not started again without
+asking.
 
 ## Step 5. The author samples
 
@@ -122,4 +131,5 @@ on.
 | 2026-12-23 | Test, round 3: one foundations reader and two sentence readers for each text | Passed: 5 of 5, 4 of 4 and 3 of 4 findings. Missed: 3 (b), $k$ where $k + 1$ is needed. All other findings were read, and far fewer than half are wrong. Many of them also apply to the present text and are used in the next steps |
 | 2026-12-23 | Foundations: five readers, one for each portion of the chapter and the appendix | No false theorem and no circular proof. Corrections and deletions: [changes-20261223.md](changes-20261223.md). The new passages are still to be reviewed |
 | 2026-12-23 | Decision of the author: length is not a primary goal, rigour and clarity are | Principle 3 and step 3 changed |
-| 2026-12-23 | Step 4 begun before step 3: 19 sentence readers for the corrected chapter, without §0.7.2 to §0.7.4 | 10 reports complete. 9 readers were stopped by a usage limit and are started again |
+| 2026-12-23 | Step 4 begun before step 3: 19 sentence readers for the corrected chapter, without §0.7.2 to §0.7.4 | All 19 reports complete, 9 of them in a second run after a usage limit. Worked in up to §0.5.2.3 (`c9a0328`). The rest is in [open-findings-20261223.md](open-findings-20261223.md) |
+| 2026-12-23 | The author finds the usage too high, and agrees to a cheaper plan | Step 4 changed |
