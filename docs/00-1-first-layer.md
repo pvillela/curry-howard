@@ -54,27 +54,31 @@ number up to $k,$ and not only for $k.$ This is an induction of the kind above f
 statement, "it is true for all numbers up to $k$".
 
 **In a recursion.** What a notation stands for with $k + 1$ may depend on what it stands for with
-every number up to $k,$ and not only with $k.$ This can be reduced to a recursion of the kind above.
-Let the first case be 1, and write $s_k$ for what the notation stands for with $k.$ The definition
-says what $s_1$ is, and how to get $s_{k+1}$ from $s_1, s_2,$ and so on up to $s_k.$ Let $L_k$ be
-the list of these $k$ strings of signs, in this order. Then $s_k$ is the last entry of $L_k,$ and we
-get $L_{k+1}$ from $L_k$ alone:
+every number up to $k,$ and not only with $k.$ Let the first case be 1. The definition then consists
+of a string of signs $b$ for the first case, and of a rule that produces a string of signs from any
+list of strings of signs that is not empty. It is carried out in two steps:
 
-- $L_1$ has the single entry $s_1.$
-- $L_{k+1}$ is $L_k$ with one more entry at the end. This entry is $s_{k+1},$ which we get from the
-  entries of $L_k.$
+1. We define a list $L_k$ for each $k,$ by a recursion of the kind above:
+   - $L_1$ is the list with the single entry $b.$
+   - $L_{k+1}$ is $L_k$ with one more entry at the end: the string of signs that the rule produces
+     from $L_k.$
+2. What the notation stands for with $k$ is the last entry of $L_k.$ We write $s_k$ for it.
 
-**Example.** Let $b$ and $c$ be strings of signs. Let $s_1$ be $b,$ let $s_2$ be $c,$ and from then
-on, let $s_{k+1}$ be the concatenation of $s_k$ and $s_{k-1}.$ So $s_{k+1}$ depends on two earlier
-cases, and both are entries of $L_k.$ For example, the last two entries of $L_3$ are $c$ and
-$c\ b,$ so the new entry of $L_4$ is the concatenation of $c\ b$ and $c$:
+Step 1 gets $L_{k+1}$ from $L_k$ alone, and does not mention the notation. Each list begins with the
+one before it, so the entries of $L_k$ are $s_1, s_2,$ and so on up to $s_k.$ So $s_{k+1}$ is what
+the rule produces from the list of these, as intended.
 
-| $k$ | $s_k$ | $L_k$ |
-|---|---|---|
-| 1 | $b$ | $b$ |
-| 2 | $c$ | $b,$ $c$ |
-| 3 | $c\ b$ | $b,$ $c,$ $c\ b$ |
-| 4 | $c\ b\ c$ | $b,$ $c,$ $c\ b,$ $c\ b\ c$ |
+**Example.** Let $b$ and $c$ be strings of signs, with $b$ for the first case. From a list with one
+entry, the rule produces $c.$ From a longer list, it produces the concatenation of the last entry
+and the one before it. The string that the rule produces in one row is the last entry of the list in
+the next:
+
+| $k$ | $L_k$ | Produced from $L_k$ | $s_k$ |
+|---|---|---|---|
+| 1 | $b$ | $c$ | $b$ |
+| 2 | $b,$ $c$ | $c\ b$ | $c$ |
+| 3 | $b,$ $c,$ $c\ b$ | $c\ b\ c$ | $c\ b$ |
+| 4 | $b,$ $c,$ $c\ b,$ $c\ b\ c$ | $c\ b\ c\ c\ b$ | $c\ b\ c$ |
 
 #### 0.1.2.3 Induction and recursion on the length
 
@@ -99,9 +103,9 @@ occur in the formulas of the meta-level theories. §0.2.2 lists what each letter
 **Outside and inside.** Two kinds of reasoning must be kept apart: ours about the meta-level
 theories, and that of the proofs in these theories.
 
-- *Outside*, when we describe the meta-level theories, we use the lists, numbers,
-  recursion and induction of this section, and in Part II also the second layer. With them, we speak
-  of the length of a formula, the steps of a proof, or what a formula means.
+- *Outside*, when we describe the meta-level theories, we use the lists, numbers, recursion
+  and induction of this section, and in Part II also the second layer. With them, we speak of the
+  length of a formula, the steps of a proof, or what a formula means.
 - *Inside*, a proof in a meta-level theory uses only the axioms, the defining stipulations and the
   rules of logic of that theory. It uses none of the things just named.
 
