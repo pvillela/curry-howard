@@ -13,18 +13,21 @@ same if they have the same entries in the same order. The ***empty list*** has n
 write a list out, we separate its entries by commas. Strings of signs are the exception: their signs
 are written without commas.
 
-**Signs and strings of signs.** We can recognize written signs and tell any two of them apart. So we
-can compare two strings of signs sign by sign. The string of signs that has no signs is called the
-***empty string of signs***. The ***concatenation*** of two strings of signs $a$ and $b$ consists of
-the signs of $a$ and then those of $b.$ We write $a\ b$ for it.
+**Signs and strings of signs.** We can recognize written signs, and see whether two of them are the
+same sign. So we can also see whether two strings of signs are the same. The string of signs that
+has no signs is called the ***empty string of signs***. The ***concatenation*** of two strings of
+signs $a$ and $b$ consists of the signs of $a$ and then those of $b.$ We write $a\ b$ for it.
 
 **Natural numbers.** We can count: the ***natural numbers*** $0, 1, 2, \dots$ are given, and each
-number $k$ is followed by the next, $k + 1.$ The ***length*** of a list is the number of its
-entries. So the empty list has length 0, and a list with one entry more than one of length $k$ has
-length $k + 1.$ In particular, the length of a string of signs is the number of its signs.
+number $k$ is followed by the next, $k + 1.$ We use the order of the numbers, their sums and their
+differences as they are known from school. The ***length*** of a list is the number of its entries.
+So the empty list has length 0, and a list with one entry more than one of length $k$ has length
+$k + 1.$ In particular, the length of a string of signs is the number of its signs.
 
-**Symbols.** However many symbols have been used, there is always another one. So a definition can
-always use new symbols. We do not distinguish a symbol from the string that consists of this symbol
+**New signs.** However many marks or symbols have been used, there is always another one. So a
+definition can always use new ones.
+
+**Single signs.** We do not distinguish a sign from the string of signs that consists of this sign
 alone.
 
 ### 0.1.2 Recursion and induction
@@ -34,28 +37,30 @@ and *Induction and recursion on the length* (§0.1.2.3).
 
 #### 0.1.2.1 The two methods
 
-We can carry out an instruction step by step, a given number of times. We use this in two ways.
+We can carry out an instruction step by step, a given number of times. We use this in two ways. Both
+begin with a first case, such as 0 or 1, and concern the numbers from there on.
 
-- ***Recursion*** defines a notation that depends on a number $k.$ We say what it stands for in a
-  first case, and how to get what it stands for with $k + 1$ from what it stands for with $k.$ For
-  example, for a string of signs $a,$ the notation $a^k$ stands for $a$ if $k$ is 1, and $a^{k+1}$
-  stands for the concatenation of $a^k$ and $a.$ For $k$ equal to 3, we get first $a,$ then
-  $a\ a,$ and then $a\ a\ a.$ In the same way, for any given $k,$ the notation stands for one
+- ***Recursion*** defines a notation that depends on a number $k.$ We say what it stands for in the
+  first case, and how to get what it stands for with $k + 1$ from $k$ and from what it stands for
+  with $k.$ For example, for a string of signs $a,$ the notation $a^k$ stands for $a$ if $k$ is 1,
+  and $a^{k+1}$ stands for the concatenation of $a^k$ and $a.$ For $k$ equal to 3, we get first $a,$
+  then $a\ a,$ and then $a\ a\ a.$ In the same way, for any given $k,$ the notation stands for one
   definite string of signs.
-- ***Induction*** proves a statement about every number $k.$ We prove it for a first case, and we
-  prove that if it is true for $k,$ then it is true for $k + 1.$ If the first case is 1, then for
-  $k$ equal to 3, we get the statement for 1, then for 2, and then for 3. In the same way, we get it
-  for any given $k.$ What is supposed for $k$ is called the ***induction hypothesis***.
+- ***Induction*** proves a statement about every number $k$ from the first case on. We prove it for
+  the first case, and we prove that if it is true for $k,$ then it is true for $k + 1.$ If the first
+  case is 1, then for $k$ equal to 3, we get the statement for 1, then for 2, and then for 3. In the
+  same way, we get it for any given $k.$ What is supposed for $k$ is called the ***induction
+  hypothesis***.
 
 #### 0.1.2.2 Using all smaller cases
 
 **In an induction.** To prove a statement for $k + 1,$ we may suppose that it is true for every
-number up to $k,$ and not only for $k.$ This is an induction of the kind above for another
-statement, "it is true for all numbers up to $k$".
+number from the first case up to $k,$ and not only for $k.$ This is an induction of the kind above
+for another statement, "it is true for all numbers from the first case up to $k$".
 
-**In a recursion.** We may say how to get what a notation stands for with $k + 1$ from what it stands
-for with all the numbers up to $k,$ and not only from what it stands for with $k.$ Let the first
-case be 1. Such a definition is carried out in two steps:
+**In a recursion.** We may say how to get what a notation stands for with $k + 1$ from what it
+stands for with all the numbers from the first case up to $k,$ and not only from what it stands for
+with $k.$ Let the first case be 1. Such a definition is carried out in two steps:
 
 1. We define a list $L_k$ with $k$ entries for each $k,$ by a recursion of the kind above:
    - The single entry of $L_1$ is what the definition says for 1.
@@ -65,49 +70,70 @@ case be 1. Such a definition is carried out in two steps:
 2. What the notation stands for with 1 is the single entry of $L_1,$ and what it stands for with
    $k + 1$ is the last entry of $L_{k+1}.$
 
-**Example.** Let $b$ and $c$ be strings of signs. Let $s_1$ be $b,$ let $s_2$ be $c,$ and if $k$ is
-at least 2, let $s_{k+1}$ be the concatenation of $s_k$ and $s_{k-1}.$ The lists are:
+**Example.** Let $a$ and $b$ be strings of signs. Let $a_1$ be $a,$ let $a_2$ be $b,$ and if $k$ is
+at least 2, let $a_{k+1}$ be the concatenation of $a_k$ and $a_{k-1}.$ The lists are:
 
 | $k$ | Last entry of $L_k$ | $L_k$ |
 |---|---|---|
-| 1 | $b,$ as the definition says for 1 | $b$ |
-| 2 | $c,$ as the definition says for 2 | $b,$ $c$ |
-| 3 | $c\ b,$ from the second and the first entry of $L_2$ | $b,$ $c,$ $c\ b$ |
-| 4 | $c\ b\ c,$ from the third and the second entry of $L_3$ | $b,$ $c,$ $c\ b,$ $c\ b\ c$ |
+| 1 | $a,$ as the definition says for 1 | $a$ |
+| 2 | $b,$ as the definition says for 2 | $a,$ $b$ |
+| 3 | $b\ a,$ from the second and the first entry of $L_2$ | $a,$ $b,$ $b\ a$ |
+| 4 | $b\ a\ b,$ from the third and the second entry of $L_3$ | $a,$ $b,$ $b\ a,$ $b\ a\ b$ |
 
-So $s_4$ is $c\ b\ c.$
+So $a_4$ is $b\ a\ b.$
 
 #### 0.1.2.3 Induction and recursion on the length
 
-Both methods are also used for strings of signs, instead of numbers:
+**Induction on the length** proves a statement about every string of signs. To prove it for a string
+of signs $a,$ we may suppose it for all strings of signs that are shorter than $a.$ This is an
+induction as in §0.1.2.2 for the statement "it is true for all strings of signs of length $k$".
 
-- *Induction on the length* proves a statement about every string of signs. To prove it for $a,$ we
-  may suppose it for all strings of signs that are shorter than $a.$ This is an induction of the
-  kind above for the statement "it is true for all strings of signs of length at most $k$".
-- *Recursion on the length* defines a notation that depends on a string of signs $a.$ What it stands
-  for with $a$ may depend on what it stands for with shorter strings of signs. Here we cannot use
-  the lists $L_k,$ because there can be infinitely many strings of signs of the same length. So we
-  prove by induction on the length of $a$ that the notation stands for something definite with every
-  $a.$ If it does so with all shorter strings of signs, then its definition says what it stands for
-  with $a.$
-- *A property* of strings of signs can be defined by recursion on the length in the same way. Whether
-  $a$ has the property may depend on which shorter strings of signs have it. So for every $a,$ it is
-  settled whether $a$ has it.
+**Recursion on the length** defines a notation that depends on a string of signs $a.$ What it stands
+for with $a$ may depend on what it stands for with shorter strings of signs, but only with finitely
+many, and the definition must say which. To find what the notation stands for with a given $a,$ we
+use a recursion as in §0.1.2.2:
+
+1. We make a list of the strings of signs that are needed. We begin with the list whose single entry
+   is $a,$ and go through it. For each entry, we add the shorter strings of signs that the
+   definition uses for it, unless they are in the list already. This comes to an end, because the
+   lengths decrease.
+2. We order the list by length, with the shortest strings of signs first. Let $b_1, \dots, b_n$ be
+   the result. Then $b_n$ is $a.$
+3. What the notation stands for with $b_k$ depends only on what it stands for with entries that come
+   before $b_k.$ So recursion on $k$ gives what it stands for with $b_1,$ then with $b_2,$ and so on
+   up to $b_n.$
+
+**Example.** We define the ***reverse*** of a string of signs. The empty string of signs is its own
+reverse. If $a$ consists of a string of signs $b$ and one more sign at the end, then the reverse of
+$a$ consists of this sign and then the reverse of $b.$ For the string of signs $1\ 2\ 3,$ we get:
+
+| $k$ | $b_k$ | Reverse of $b_k$ |
+|---|---|---|
+| 1 | the empty string of signs | the empty string of signs |
+| 2 | $1$ | $1$ |
+| 3 | $1\ 2$ | $2\ 1$ |
+| 4 | $1\ 2\ 3$ | $3\ 2\ 1$ |
+
+**Properties.** A property of strings of signs, such as that of being a formula, is defined by
+recursion on the length in the same way. The definition says whether $a$ has the property, and may
+use whether certain shorter strings of signs have it.
 
 ### 0.1.3 The description
 
 **Schematic letters.** To speak about marks, formulas or numbers in general, we use letters such as
 $x,$ $\varphi$ and $k,$ called ***schematic letters***. They belong to this description, and do not
-occur in the formulas of the meta-level theories. §0.2.2 lists what each letter ranges over.
+occur in the formulas of the meta-level theories. §0.2.2 lists what each letter ranges over, unless
+a passage says otherwise.
 
 **Outside and inside.** Two kinds of reasoning must be kept apart: ours about the meta-level
 theories, and that of the proofs in these theories.
 
-- *Outside*, when we describe the meta-level theories, we use the lists, numbers, recursion
-  and induction of this section, and in Part II also the second layer. With them, we speak of the
-  length of a formula, the steps of a proof, or what a formula means.
+- *Outside*, when we describe the meta-level theories, we use what this section takes as given, with
+  recursion and induction, and in Part II also the second layer. With them, we speak of the length
+  of a formula, the steps of a proof, or what a formula means. In Part I, we distinguish two cases
+  only where we can find out which of them holds, for example whether two signs are the same.
 - *Inside*, a proof in a meta-level theory uses only the axioms, the defining stipulations and the
-  rules of logic of that theory. It uses none of the things just named.
+  rules of logic of that theory.
 
 ## 0.2 Language
 
@@ -116,10 +142,10 @@ This section has six parts: *Marks* (§0.2.1), *Schematic letters* (§0.2.2), *T
 substitution* (§0.2.6).
 
 This section describes the languages of $\mathbf M$ and its extensions. The formulas of a language
-are not given all at once. They are given by the rules of §0.2.3, which let us check, for any given
-string of marks, whether it is a formula. An extension (§0.5) can have more marks than $\mathbf M,$
-but its terms and formulas are formed and read in the same way. So everything in this section and in
-§0.3 applies to $\mathbf M$ and to all its extensions.
+are given by the rules of §0.2.3, which let us check, for any given string of marks, whether it is a
+formula. An extension (§0.5) can have more marks than $\mathbf M,$ but its terms and formulas are
+formed and read in the same way. So everything in this section and in §0.3 applies to $\mathbf M$
+and to all its extensions.
 
 ### 0.2.1 Marks
 
@@ -128,8 +154,8 @@ This subsection has two parts: *The kinds of marks* (§0.2.1.1) and *What the ma
 #### 0.2.1.1 The kinds of marks
 
 Marks are used to form terms, which denote strings, and formulas, which say something about strings.
-§0.2.3 gives the exact rules. There are seven kinds of marks. The table shows the marks of
-$\mathbf M$:
+§0.2.3 gives the exact rules. There are seven kinds of marks, and each mark is of one kind. The
+table shows the marks of $\mathbf M$:
 
 | Kind | Used to | Marks |
 |---|---|---|
@@ -166,8 +192,13 @@ What a mark denotes depends on its kind:
   the class if it has the property. For example, to say that a string belongs to the class that
   $\mathsf{Sym}$ denotes is to say that it consists of one symbol.
 
-In Part I, a class or a function is no more than such a description. Only Part II treats classes and
-functions as objects (§0.9), in order to prove facts about the meta-level theories as a whole.
+Two descriptions give the same function if the values are the same for all arguments, and the same
+class if the same strings belong to it. Only Part II treats classes and functions as objects (§0.9),
+in order to prove facts about the meta-level theories as a whole.
+
+**Terms.** A term $f(t_1, \dots, t_k)$ denotes the value of the function that $f$ denotes, for the
+strings that $t_1, \dots, t_k$ denote. A term that contains variables denotes a particular string
+only once it is said which strings its variables stand for.
 
 The basic vocabulary has this meaning:
 
@@ -232,22 +263,25 @@ $$t ::= x \mid c \mid f(t_1, \dots, t_k) \qquad (f \text{ of arity } k)$$
 
 $$\varphi ::= s \equiv t \mid P(t) \mid \sharp \mid (\varphi \curlywedge \psi) \mid (\varphi \curlyvee \psi) \mid (\varphi \Rightarrow \psi) \mid \bigwedge x\ \varphi \mid \bigvee x\ \varphi$$
 
-Each schematic letter stands for anything that it ranges over (§0.2.2). So $t_1, \dots, t_k$ is a
-list of $k$ terms, and the definition of terms uses itself for $t_1, \dots, t_k.$ In the same way,
-the definition of formulas uses itself for $\varphi$ and $\psi$ on the right side. This is allowed in
-a recursion on the length, because these parts are shorter than the whole string of marks.
+On the right side, each schematic letter stands for anything that it ranges over (§0.2.2), whatever
+the letter on the left side stands for. The commas in $f(t_1, \dots, t_k)$ are marks: this string of
+marks consists of $f,$ an opening parenthesis, the terms $t_1, \dots, t_k$ with a comma between each
+two neighbours, and a closing parenthesis.
+
+The definition of terms uses itself for $t_1, \dots, t_k,$ and that of formulas uses itself for
+$\varphi$ and $\psi$ on the right side. This is allowed in a recursion on the length, because these
+parts are shorter than the whole string of marks.
 
 **Example.** $\mathsf v_0$ is a term of the form $x.$ So $\mathsf{Sym}(\mathsf v_0)$ is a formula of
 the form $P(t),$ with $\mathsf{Sym}$ for $P$ and $\mathsf v_0$ for $t.$ So
-$\bigwedge \mathsf v_0\ \mathsf{Sym}(\mathsf v_0)$ is a formula of the form $\bigwedge x\ \varphi,$ with
-$\mathsf v_0$ for $x$ and $\mathsf{Sym}(\mathsf v_0)$ for $\varphi.$
+$\bigwedge \mathsf v_0\ \mathsf{Sym}(\mathsf v_0)$ is a formula of the form $\bigwedge x\ \varphi,$
+with $\mathsf v_0$ for $x$ and $\mathsf{Sym}(\mathsf v_0)$ for $\varphi.$
 
 #### 0.2.3.2 Recognizing them
 
-The following steps decide whether a given string of marks is a term or a formula, and find its
-parts. This matters for two reasons. The formulas are not given all at once, but only by such a
-procedure (§0.2). And proofs are checked by inspecting their formulas (§0.3), which presupposes that
-formulas can be recognized.
+The following steps carry out the definitions of §0.2.3.1 for a given string of marks: they decide
+whether it is a term or a formula, and find its parts. So it can also be checked whether a proof
+follows the rules (§0.3), which are about the forms of formulas.
 
 - *The first mark decides which form is possible.* The empty string of signs has no first mark, and
   is neither a term nor a formula.
@@ -258,8 +292,10 @@ formulas can be recognized.
     $(\varphi \curlyvee \psi)$ and $(\varphi \Rightarrow \psi).$ A quantifier can only begin
     $\bigwedge x\ \varphi$ or $\bigvee x\ \varphi.$ A variable, a constant or a function mark can
     only begin $s \equiv t.$ No other mark can begin a formula.
-- *Counting parentheses finds the parts.* The ***depth*** of a mark in a string of marks is the
-  number of opening parentheses before it, minus the number of closing ones before it.
+- *Counting parentheses finds the parts.* A mark can stand at several places in a string of marks,
+  called its ***occurrences***. The ***depth*** of an occurrence is the number of opening
+  parentheses before it, minus the number of closing ones before it. We also call it the depth of
+  the mark at that place.
   - In $f(t_1, \dots, t_k),$ the second mark is an opening parenthesis, the last one is a closing
     parenthesis, and every mark between them has depth at least 1. The commas between the $t_j$ are
     those at depth 1. Commas inside a $t_j$ are deeper. The number of parts between these commas
@@ -272,29 +308,29 @@ formulas can be recognized.
   - In $\bigwedge x\ \varphi$ and $\bigvee x\ \varphi,$ the second mark is a variable, and $\varphi$
     is the rest.
 - *Repeat on the parts.* Each part must be a term or a formula, as the form requires. It is shorter
-  than the whole, so the procedure ends.
+  than the whole, so the procedure ends, as every recursion on the length does (§0.1.2.3).
 - *Reject everything else.* If one of these conditions fails, for the string of marks or for one of
   its parts, then it is not a term or a formula. For example,
   $\ast(\mathsf v_0, \mathsf v_1, \mathsf v_2)$ is not a term, because $\ast$ has arity 2.
 
 At each stage, only one form and one way of splitting are possible. So every term and formula can be
-read in only one way. This is called ***unique reading***. It makes definitions by the form of a
-formula possible: for each formula, exactly one clause applies, with one choice of parts. The
-following lemma states this, and proves the facts about depth that were used above. The proof
-belongs to the description. Every proof begins with a label in italics, such as *Proof.*, and ends
-with the sign ∎.
+read in only one way. This is called ***unique reading***. So a notation that depends on a term or
+formula can be defined by recursion on the length, with one clause for each form: exactly one clause
+applies, with one choice of parts. The following lemma states this, and proves the facts about depth
+that were used above. The proof belongs to the description. Every proof begins with a label in
+italics, such as *Proof.*, and ends with the sign ∎.
 
 **Lemma 0.1 (unique reading).** Every string of marks is a term or a formula in at most one way: it
 has at most one of the forms of §0.2.3.1, with at most one choice of parts.
 
 *Proof.*
 
-1. In every term and formula, the number of opening parentheses is that of closing ones, every mark has depth at least 0, and every comma and every $\curlywedge,$ $\curlyvee$ and $\Rightarrow$ has depth at least 1. We prove this by induction on the length, according to the form:
+1. In every term and formula, the number of opening parentheses is that of closing ones, every mark has depth at least 0, and every comma and every $\curlywedge,$ $\curlyvee$ and $\Rightarrow$ has depth at least 1. A term contains no $\equiv.$ We prove this by induction on the length, according to the form:
    1. A variable, a constant and $\sharp$ contain no parentheses, and none of the other marks named.
-   2. In $f(t_1, \dots, t_k)$ and $P(t),$ the first two marks have depth 0. Each part contains as many opening as closing parentheses, by the induction hypothesis. So the commas between the parts have depth 1, and so has the last closing parenthesis. A mark in a part is deeper by 1 than in the part alone, so its depth is at least 1.
-   3. In $(\varphi \curlywedge \psi),$ $(\varphi \curlyvee \psi)$ and $(\varphi \Rightarrow \psi),$ the first mark has depth 0. The mark between $\varphi$ and $\psi$ and the last closing parenthesis have depth 1, and a mark in $\varphi$ or $\psi$ has depth at least 1, for the same reasons.
+   2. In $f(t_1, \dots, t_k)$ and $P(t),$ the first two marks have depth 0. Each part contains as many opening as closing parentheses, by the induction hypothesis. So the commas between the parts have depth 1, and so has the last closing parenthesis, and the whole contains as many opening as closing parentheses. A mark in a part is deeper by 1 than in the part alone, so its depth is at least 1. In $f(t_1, \dots, t_k),$ no part contains $\equiv,$ again by the induction hypothesis.
+   3. In $(\varphi \curlywedge \psi),$ $(\varphi \curlyvee \psi)$ and $(\varphi \Rightarrow \psi),$ the first mark has depth 0. The mark between $\varphi$ and $\psi$ and the last closing parenthesis have depth 1, a mark in $\varphi$ or $\psi$ has depth at least 1, and the parentheses are equal in number, for the same reasons.
    4. In $s \equiv t,$ $\bigwedge x\ \varphi$ and $\bigvee x\ \varphi,$ a mark in a part has the same depth as in the part alone, and the other marks have depth 0. So the statement follows from the induction hypothesis.
-2. The form is determined. A term contains no $\equiv,$ and its first mark shows its form. A formula that begins with a variable, a constant or a function mark has the form $s \equiv t,$ and so contains $\equiv$ and is not a term. For every other formula, the first mark shows the form, except for the three forms that begin with a parenthesis. These are told apart in step 3.2.
+2. The form is determined. A term contains no $\equiv,$ by step 1, and its first mark shows its form, since each mark is of one kind. A formula that begins with a variable, a constant or a function mark has the form $s \equiv t,$ and so contains $\equiv$ and is not a term. For every other formula, the first mark shows the form, except for the three forms that begin with a parenthesis. These are told apart in step 3.2.
 3. The parts are determined.
    1. In $f(t_1, \dots, t_k),$ a comma in a part has depth at least 2, by step 1. So the commas between the parts are exactly those at depth 1.
    2. In the three forms with two formulas, the mark between $\varphi$ and $\psi$ is, for the same reason, the only $\curlywedge,$ $\curlyvee$ or $\Rightarrow$ at depth 1. So it also shows which of the three forms it is.
@@ -307,19 +343,25 @@ has at most one of the forms of §0.2.3.1, with at most one choice of parts.
 
 | Formula | Read as |
 |---|---|
-| $s \equiv t$ | $s$ and $t$ are the same string |
-| $P(t)$ | $t$ belongs to the class that $P$ denotes |
+| $s \equiv t$ | $s$ and $t$ denote the same string |
+| $P(t)$ | the string that $t$ denotes belongs to the class that $P$ denotes |
 | $\sharp$ | *absurdity* |
 | $(\varphi \curlywedge \psi)$ | $\varphi$ *and* $\psi$ |
 | $(\varphi \curlyvee \psi)$ | $\varphi$ *or* $\psi$ |
 | $(\varphi \Rightarrow \psi)$ | *if* $\varphi,$ *then* $\psi$ |
-| $\bigwedge x\ \varphi$ | *for every* string $x,$ $\varphi$ |
-| $\bigvee x\ \varphi$ | *there is* a string $x$ *such that* $\varphi$ |
+| $\bigwedge x\ \varphi$ | $\varphi,$ *for every* string that $x$ stands for |
+| $\bigvee x\ \varphi$ | *there is* a string for $x$ *such that* $\varphi$ |
 
-For example, $\mathsf{Sym}(t)$ says that $t$ is a symbol. With these readings and the meanings of
-the marks (§0.2.1), each formula says something about strings. The meanings help to read formulas,
-but a proof in a meta-level theory never uses them: it uses only axioms, defining stipulations and
-rules of logic (§0.3). Part II makes the meanings precise, and proves facts about them.
+For example, $\mathsf{Sym}(t)$ says that $t$ denotes a symbol. With these readings and the meanings
+of the marks (§0.2.1), each formula says something about strings. The meanings help to read
+formulas, but a proof in a meta-level theory never uses them: it uses only axioms, defining
+stipulations and rules of logic (§0.3). Part II makes the meanings precise, and proves facts about
+them.
+
+**Terms and what they denote.** Where no confusion is possible, we speak of the string $t$ and mean
+the string that the term $t$ denotes. For example, that $t$ is a symbol means that $t$ denotes a
+symbol. In the same way, we speak of the string $x$ for a variable $x,$ and of the symbol $c$ for a
+constant $c.$
 
 **Parts of formulas.** A formula $s \equiv t$ is called an ***equation***. The formula
 $(\varphi \curlywedge \psi)$ is called the ***conjunction*** of $\varphi$ and $\psi.$ In
@@ -331,18 +373,18 @@ $\to$ and $\forall,$ which later chapters use in the formulas of object-level sy
 
 #### 0.2.3.4 Schemas
 
-**Definition 0.1 (schema, instance).** A string of signs written with schematic letters is a
-***schema***. Each choice of what its letters stand for gives an ***instance*** of it.
+**Definition 0.1 (schema, instance).** A ***schema*** is a string of signs that is written with
+schematic letters, and used for all choices of what they stand for. Each choice gives an
+***instance***, in which every letter is replaced by what it stands for.
 
 - A schema is not itself a formula of $\mathbf M$ or of one of its extensions, because the letters
   are not marks.
-- There is one exception: a theorem whose only letters range over variables. There, the letters
-  stand for fixed variables, and the theorem is not called a schema (§0.6.2.1).
+- Letters for variables can also be used to write a single formula. They then stand for fixed
+  variables, and the formula is not a schema. Theorems whose only letters range over variables are
+  written in this way (§0.6.2.1).
 
-**Example.** $(\varphi \Rightarrow \psi)$ is a schema, with one instance for each choice of two
-formulas $\varphi$ and $\psi.$ Likewise, $x \equiv y$ is a schema, and
-$\mathsf v_0 \equiv \mathsf v_1$ is one of its instances. Here $x$ and $y$ are different variables
-(§0.2.2).
+**Example.** The formulas of the form $(\varphi \Rightarrow \psi)$ are given by a schema, with one
+instance for each choice of $\varphi$ and $\psi.$ The two may be the same formula.
 
 ### 0.2.4 Abbreviations
 
@@ -359,6 +401,10 @@ This subsection has two parts: *The abbreviations* (§0.2.4.1) and *Omitting par
 | $\bigwedge x : P\ \ \varphi$ | $\bigwedge x\ (P(x) \Rightarrow \varphi)$ |
 | $\bigvee x : P\ \ \varphi$ | $\bigvee x\ (P(x) \curlywedge \varphi)$ |
 
+The abbreviations belong to the description. An abbreviated term or formula is the string of marks
+that it stands for. In particular, for terms $s$ and $t,$ $s\ t$ always stands for a term with
+$\ast,$ and not for the concatenation of the two strings of marks (§0.1.1).
+
 The formula $\sim\negthinspace\varphi$ is called the ***negation*** of $\varphi.$ So
 $s \not\equiv t$ is the negation of $s \equiv t.$
 
@@ -372,7 +418,7 @@ strength of the signs shows where they belong. From the strongest to the weakest
 - quantifiers and $\sim;$
 - $\curlywedge;$
 - $\curlyvee;$
-- $\Rightarrow$ and $\Leftrightarrow.$
+- $\Rightarrow$ and $\Leftrightarrow.$ Where two of these meet, the parentheses are written.
 
 A part that stands between two signs belongs to the stronger one. So the parentheses are restored
 around the stronger sign first. In particular, a quantifier or $\sim$ applies to the whole equation
@@ -396,13 +442,13 @@ equation in $\sim\negthinspace(s \equiv t).$ They do not belong to the formula.
 
 The letters that range over numbers give the lengths of lists (§0.2.2), and positions in them. A
 ***notation with dots*** stands for one string of signs once these numbers are chosen. It is defined
-by recursion on $k$ (§0.1). The last column writes every parenthesis, without the conventions of
+by recursion on $k$ (§0.1.2.1). The last column writes every parenthesis, without the conventions of
 §0.2.4:
 
 | Notation | Smallest case | From $k$ to $k + 1$ | For $k = 3,$ with all parentheses |
 |---|---|---|---|
-| $\bigwedge x_1 \cdots \bigwedge x_k\ \varphi$ | $k = 0$: $\varphi$ | $\varphi$ replaced by $\bigwedge x_{k+1}\ \varphi$ | $\bigwedge x_1 \bigwedge x_2 \bigwedge x_3\ \varphi$ |
-| $\bigvee x_1 \cdots \bigvee x_k\ \varphi$ | $k = 0$: $\varphi$ | $\varphi$ replaced by $\bigvee x_{k+1}\ \varphi$ | $\bigvee x_1 \bigvee x_2 \bigvee x_3\ \varphi$ |
+| $\bigwedge x_1 \cdots \bigwedge x_k,$ in front of a formula $\varphi$ | $k = 0$: nothing | $\bigwedge x_{k+1}$ is added at the end | $\bigwedge x_1 \bigwedge x_2 \bigwedge x_3\ \varphi$ |
+| $\bigvee x_1 \cdots \bigvee x_k,$ in front of a formula $\varphi$ | $k = 0$: nothing | $\bigvee x_{k+1}$ is added at the end | $\bigvee x_1 \bigvee x_2 \bigvee x_3\ \varphi$ |
 | $x_1 \cdots x_k$ | $k = 1$: $x_1$ | $(x_1 \cdots x_k)\ x_{k+1}$ | $\ast(\ast(x_1, x_2), x_3)$ |
 | $\varphi_1 \curlywedge \dots \curlywedge \varphi_k$ | $k = 1$: $\varphi_1$ | $(\varphi_1 \curlywedge \dots \curlywedge \varphi_k) \curlywedge \varphi_{k+1}$ | $((\varphi_1 \curlywedge \varphi_2) \curlywedge \varphi_3)$ |
 | $\varphi_1 \curlyvee \dots \curlyvee \varphi_k$ | $k = 1$: $\varphi_1$ | $(\varphi_1 \curlyvee \dots \curlyvee \varphi_k) \curlyvee \varphi_{k+1}$ | $((\varphi_1 \curlyvee \varphi_2) \curlyvee \varphi_3)$ |
@@ -422,10 +468,11 @@ too.
 **Lists made of parts.** A list may be written as several parts in a row, such as
 $c, x_1, \dots, x_k$ or $\varphi_1, \dots, \varphi_k, \psi.$ It is then the list of the things in
 the parts, in that order, numbered again from 1. A notation with dots for such a list means that
-notation for the renumbered list. For example, $c\ x_1 \cdots x_k$ is $t_1 \cdots t_{k+1},$ where
-$t_1$ is $c$ and $t_{j+1}$ is $x_j.$ So it is $c$ if $k$ is 0, and $(c\ x_1)\ x_2$ if $k$ is 2.
-Likewise, $\varphi_1 \curlywedge \dots \curlywedge \varphi_k \curlywedge \psi$ is $\psi$ if $k$ is
-0, and $(\varphi_1 \curlywedge \varphi_2) \curlywedge \psi$ if $k$ is 2.
+notation for the renumbered list. The same holds for a list from which some entries are left out.
+For example, $c\ x_1 \cdots x_k$ is $t_1 \cdots t_{k+1},$ where $t_1$ is $c$ and $t_{j+1}$ is $x_j.$
+So it is $c$ if $k$ is 0, and $(c\ x_1)\ x_2$ if $k$ is 2. Likewise,
+$\varphi_1 \curlywedge \dots \curlywedge \varphi_k \curlywedge \psi$ is $\psi$ if $k$ is 0, and
+$(\varphi_1 \curlywedge \varphi_2) \curlywedge \psi$ if $k$ is 2.
 
 **No premises.** The formula $\varphi_1 \curlywedge \dots \curlywedge \varphi_k \Rightarrow \psi$
 with $k$ equal to 0 is $\psi.$ Apart from this case and lists made of parts, concatenation,
@@ -439,8 +486,10 @@ and *Substituting variables* (§0.2.6.3).
 #### 0.2.6.1 Free and bound variables
 
 - In $\bigwedge x\ \varphi$ and $\bigvee x\ \varphi,$ the quantifier ***binds*** $x.$ Every
-  occurrence of $x$ in these formulas is ***bound***.
-- An occurrence of a variable that is not bound by any quantifier is ***free***.
+  occurrence of $x$ in these formulas, and in every formula of which they are a part, is
+  ***bound***.
+- Every other occurrence of a variable in a formula is ***free***. So the same $x$ can be free when
+  $\varphi$ is considered by itself, and bound in $\bigwedge x\ \varphi.$
 - A variable is ***free in*** a formula if it has a free occurrence there. It is free in $\Gamma$ if
   it is free in some formula of $\Gamma.$ Every variable in a term is free in that term.
 
@@ -456,14 +505,17 @@ $x$ by a term $t.$
   - If $\varphi$ is $\bigwedge y\ \psi$ and $y$ is not free in $t,$ then $\varphi[t/x]$ is
     $\bigwedge y\ \psi[t/x].$
   - If $\varphi$ is $\bigwedge y\ \psi$ and $y$ is free in $t,$ then $\varphi[t/x]$ is
-    $\bigwedge z\ \psi[z/y][t/x],$ where $z$ is the first of the variables
-    $\mathsf v_0, \mathsf v_1, \dots$ that occurs neither in $\psi$ nor in $t.$ This keeps the
-    variable $y$ of $t$ from being bound.
+    $\bigwedge z\ \psi'[t/x].$ Here $z$ is the first of the variables
+    $\mathsf v_0, \mathsf v_1, \dots$ that occurs neither in $\psi$ nor in $t,$ and $\psi'$ is
+    $\psi$ with $z$ in place of every free occurrence of $y.$ This keeps the variable $y$ of $t$
+    from being bound.
   - The same holds for $\bigvee.$
 
 This is a recursion on the length of $\varphi$ (§0.1.2.3): each case uses the substitution only for
-formulas shorter than $\varphi.$ Where $z$ is used, $\psi[z/y]$ is as long as $\psi,$ because one
-variable replaces another.
+formulas shorter than $\varphi.$ In particular, $\psi'$ is a formula that is as long as $\psi,$
+because one variable replaces another. There is always a variable $z$ as required, because $\psi$
+and $t$ contain only finitely many variables. Since $z$ does not occur in $\psi,$ no quantifier of
+$\psi$ binds it, and so $\psi'$ is $\psi[z/y].$
 
 The notation $[t/x]$ belongs to this description, and not to the languages of the meta-level
 theories. It applies only to what stands directly before it, so $\bigwedge y\ \psi[t/x]$ is
@@ -471,17 +523,19 @@ $\bigwedge y\ (\psi[t/x]).$
 
 #### 0.2.6.3 Substituting variables
 
-Two facts about substitution are used later. They are proved by induction on the length of the
-formula (§0.1), and belong to the description.
+Three facts about substitution are used later. They are proved by induction on the length of the
+formula (§0.1.2.3), and belong to the description.
 
 **Lemma 0.2 (substituting variables).** Let $\varphi$ be a formula, and $x$ a variable.
 
 1. $\varphi[x/x]$ is $\varphi.$
 2. If $z$ is a variable that does not occur in $\varphi,$ then $\varphi[z/x][x/z]$ is $\varphi.$
+3. If $z$ is a variable that does not occur in $\varphi,$ and $t$ is a term that contains no variable other than $x,$ then $\varphi[t/x][z/x]$ is $\varphi[t[z/x]/x].$
 
-*Proof.* By induction on the length of $\varphi.$ For terms, both parts are clear: a variable
-replaced by itself gives the same term, and if $z$ does not occur in $s,$ replacing $x$ by $z$ and
-then $z$ by $x$ gives $s$ back.
+*Proof.* By induction on the length of $\varphi.$ For terms, all parts are clear: a variable
+replaced by itself gives the same term. If $z$ does not occur in $s,$ replacing $x$ by $z$ and then
+$z$ by $x$ gives $s$ back. And replacing $x$ by $t,$ and then the $x$ of these $t$ by $z,$ is the
+same as replacing $x$ by $t[z/x]$ at once.
 
 1. If $x$ is not free in $\varphi,$ then $\varphi[x/x]$ is $\varphi$ by definition. Otherwise, by
    the form of $\varphi$:
@@ -495,11 +549,14 @@ then $z$ by $x$ gives $s$ back.
    form of $\varphi$:
    1. $\varphi$ begins with no quantifier. The two substitutions are carried out in each part, and
       give the part back, for terms as just said, and for formulas by the induction hypothesis.
-   2. $\varphi$ is $\bigwedge y\ \psi.$ Then $y$ is not $x,$ as in part 1, and $y$ is not $z,$
-      since $z$ does not occur in $\varphi.$ So $y$ is free neither in $z$ nor in $x,$ and the
-      clause of substitution that uses a new variable never applies. Hence $\varphi[z/x][x/z]$ is
+   2. $\varphi$ is $\bigwedge y\ \psi.$ Then $y$ is not $x,$ as in part 1, and $y$ is not $z,$ since
+      $z$ does not occur in $\varphi.$ So $y$ is free neither in $z$ nor in $x,$ and the clause of
+      substitution that uses a new variable never applies. Hence $\varphi[z/x][x/z]$ is
       $\bigwedge y\ \psi[z/x][x/z],$ which is $\varphi$ by the induction hypothesis. The same holds
-      for $\bigvee.$ ∎
+      for $\bigvee.$
+3. If $x$ is not free in $\varphi,$ then both sides are $\varphi.$ Otherwise, by the form of $\varphi$:
+   1. $\varphi$ begins with no quantifier. The substitutions are carried out in each part, and the statement holds for the parts, for terms as just said, and for formulas by the induction hypothesis.
+   2. $\varphi$ is $\bigwedge y\ \psi.$ Then $y$ is neither $x$ nor $z,$ as in part 2. So $y$ is free in none of $t,$ $z$ and $t[z/x],$ and the clause of substitution that uses a new variable never applies. Hence the two sides are $\bigwedge y\ \psi[t/x][z/x]$ and $\bigwedge y\ \psi[t[z/x]/x],$ which are the same by the induction hypothesis. The same holds for $\bigvee.$ ∎
 
 ## 0.3 Logic
 
@@ -516,16 +573,18 @@ This subsection has two parts: *The table of rules* (§0.3.1.1) and *Comments on
 Most rules of logic are about one logical mark. An ***introduction*** rule for a mark says how to
 prove a formula formed with it, and an ***elimination*** rule says how to use one.
 
-**Definition 0.3 (provable).** $\Gamma \vdash \varphi$ says that $\varphi$ is ***provable*** from
-the ***assumptions*** $\Gamma.$ It holds if it can be obtained by applying the rules in the table
-below finitely often.
+**Definition 0.3 (proof, provable).** We write $\Gamma \vdash \varphi$ for a list $\Gamma$ of
+formulas, called ***assumptions***, and a formula $\varphi.$ A proof is a list of such entries, in
+which each entry $\Gamma \vdash \varphi$ follows by one of the rules in the table below from entries
+that come before it. The formula $\varphi$ is ***provable*** from $\Gamma$ if there is a proof whose
+last entry is $\Gamma \vdash \varphi.$ We then say that $\Gamma \vdash \varphi$ holds.
 
 - The list $\Gamma$ may be empty. $\Gamma, \varphi$ is the list $\Gamma$ with $\varphi$ added at the
   end, and $\vdash \varphi$ means that $\varphi$ is provable from the empty list.
 - Each row of the table is a rule of logic. Like a formula with $\Rightarrow,$ a rule has premises
-  and a conclusion: if its premises hold, then so does its conclusion.
-- A proof is a list of applications of these rules, in which each one uses only premises that
-  have been obtained before.
+  and a conclusion. An entry follows by the rule if it is the conclusion, the premises with $\vdash$
+  are entries that come before it, and what the premises say besides is true.
+- All formulas in a proof are formulas of the theory at hand.
 
 | Rule | Premises | Conclusion |
 |---|---|---|
@@ -550,7 +609,8 @@ below finitely often.
 **Example.** The rule $\Rightarrow$ introduction says: if $\psi$ is provable from the assumptions
 $\Gamma$ together with $\varphi,$ then $\varphi \Rightarrow \psi$ is provable from $\Gamma$ alone.
 
-The notation $\Gamma \vdash \varphi$ belongs to the description.
+The notation $\Gamma \vdash \varphi$ belongs to the description, and so do proofs, which are lists
+written with it.
 
 #### 0.3.1.2 Comments on the rules
 
@@ -613,7 +673,7 @@ part supposes. By Assumption, they are provable from $\Gamma.$ So the parts give
 3. By §0.2.4, $s \not\equiv t$ is $s \equiv t \Rightarrow \sharp,$ and $t \not\equiv s$ is
    $t \equiv s \Rightarrow \sharp.$
    1. $\Gamma, t \equiv s \vdash t \equiv s$ [Assumption].
-   2. $\Gamma, t \equiv s \vdash s \equiv t$ [part 1, from 3.1].
+   2. $\Gamma, t \equiv s \vdash s \equiv t$ [as in part 1, from 3.1].
    3. $\Gamma, t \equiv s \vdash s \not\equiv t$ [Weakening, from $\Gamma \vdash s \not\equiv t$].
    4. $\Gamma, t \equiv s \vdash \sharp$ [by $\Rightarrow$ elimination, from 3.3 and 3.2].
    5. $\Gamma \vdash t \not\equiv s$ [by $\Rightarrow$ introduction, from 3.4]. ∎
@@ -630,13 +690,14 @@ The word "proof" can refer to three things, which must be kept apart:
 - **Proofs in an object-level logic.** They are called ***derivations***. They are strings, and
   so they are among the things that the meta-level theories speak about.
 - **Proofs in** $\mathbf M$ **or in an extension.** They use its axioms, its defining stipulations
-  and the rules of logic, and nothing else. The theorems in §0.7 and in later chapters have proofs
-  of this kind. For a theorem that is a schema, one text gives such a proof for each instance. The
-  proofs are written in English (§0.6).
-- **Proofs that belong to the description.** They show something about the meta-level theories
-  themselves, or about the notions with which we describe them. Some need only the first layer, such
-  as the proofs of Lemmas 0.1 to 0.6. The proofs in §0.9 and §0.11 use the second layer, for example
-  to show that $\sharp$ is not a theorem of any meta-level theory.
+  and the rules of logic, and nothing else. The theorems in later chapters have proofs of this kind,
+  and so have those in §0.7, except Corollary 0.15 and Lemma 0.19. For a theorem that is a schema,
+  one text gives such a proof for each instance. The proofs are written in English (§0.6).
+- **Proofs that belong to the description.** What they prove is also called a lemma or a theorem,
+  but it is not a theorem of a theory. They show something about the meta-level theories themselves,
+  or about the notions with which we describe them. Some need only the first layer, such as the
+  proofs of Lemmas 0.1 to 0.6. The proofs in §0.9 and §0.11 use the second layer, for example to
+  show that $\sharp$ is not a theorem of any meta-level theory.
 
 ## 0.4 The axioms
 
@@ -666,8 +727,15 @@ $\psi \vdash \varphi.$
 
 Another order of the quantifiers would give the same theorems. Any two orders can be turned into
 each other by exchanging neighbouring quantifiers, and Lemma 0.4 shows that one exchange does not
-change what can be proved. For an exchange further inside, first remove the outer quantifiers by
-$\bigwedge$ elimination, and afterwards put them back by $\bigwedge$ introduction.
+change what can be proved. For an exchange further inside, let $\psi$ be the formula without the
+quantifiers outside the exchange, and $\psi'$ the same after the exchange:
+
+- By the lemma, $\psi \vdash \psi',$ and so $\vdash \psi \Rightarrow \psi'$ by $\Rightarrow$
+  introduction.
+- From the whole formula, $\bigwedge$ elimination gives $\psi,$ then $\Rightarrow$ elimination gives
+  $\psi',$ and $\bigwedge$ introduction puts the outer quantifiers back.
+
+Several exchanges, one after the other, are combined with $\Rightarrow$ in the same way.
 
 **Lemma 0.4 (order of quantifiers).**
 
@@ -774,16 +842,18 @@ $\mathbf M$ itself never changes. Further marks are introduced by definitions. T
 formulas that say what the new marks mean. The rule Stipulation (§0.3.1) allows them in a proof
 without proving them. Not every choice of new marks and formulas is a definition: it must have one
 of the forms described in §0.5.2 and §0.5.3. The stipulations of each definition are set out in a
-table, and each has a label, by which proofs refer to it. A stipulation that contains schematic
-letters is a schema, and each of its instances is a stipulation, as for axiom schemas (§0.4).
+table, and each has a label, by which proofs refer to it. Like the axioms (§0.4), stipulations are
+written with letters for variables, and are schemas: the closure of each instance is a stipulation.
+Other letters in the tables, such as $e$ in §0.5.3.2, stand for what the definition at hand
+contains.
 
 **Definition 0.4 (extension).** An extension of $\mathbf M$ is $\mathbf M$ together with a finite
 list of definitions $D_1, \dots, D_k.$ We write $\mathbf M(D_1, \dots, D_k)$ for it. Its vocabulary
 consists of the basic vocabulary and the new marks of all these definitions. Each $D_i$ may use the
 marks of $\mathbf M(D_1, \dots, D_{i-1}),$ which are called the ***earlier marks***. Its new marks
-must be different from these, and from each other. So the extension is built step by step:
-$\mathbf M(D_1)$ extends $\mathbf M,$ $\mathbf M(D_1, D_2)$ extends $\mathbf M(D_1),$ and so on. The
-number $k$ may be 0. The extension is then $\mathbf M$ itself.
+must be different from these, and from each other. This is a recursion on $k$ (§0.1.2.1), whose
+first case is 0: the extension is then $\mathbf M$ itself. Next, $\mathbf M(D_1)$ extends
+$\mathbf M,$ $\mathbf M(D_1, D_2)$ extends $\mathbf M(D_1),$ and so on.
 
 An extension is a fixed theory, like $\mathbf M.$ A further definition does not change it, but gives
 another extension. Every theorem of $\mathbf M(D_1, \dots, D_k)$ is also a theorem of
@@ -799,8 +869,9 @@ used in the same way. But they are different in kind:
 - The defining stipulations say what the new marks mean. They are not assumptions about strings: we
   give the new marks a meaning for which the stipulations are true.
 
-**When there is such a meaning.** Not every formula can be made true by giving a meaning to marks.
-For example, no meaning of a class mark $P$ makes
+**When there is such a meaning.** Part II defines what it is for a formula to be true if its marks
+have a given meaning (§0.10.3). Not every formula can be made true by giving a meaning to marks. For
+example, no meaning of a class mark $P$ makes
 $P(\epsilon) \curlywedge \sim\negthinspace P(\epsilon)$ true. But for definitions of the forms in
 §0.5.2 and §0.5.3, there is always a meaning for which the stipulations are true. This is part of
 Theorem 0.26.
@@ -821,10 +892,10 @@ formulas, its rules and its derivations.
 
 - If the system has axioms of its own, these are strings, and part of what is defined. They are
   neither axioms nor defining stipulations of the extension.
-- The only new axioms are the instances of SI for formulas with the new marks. They state facts
-  about strings, and none about the system.
+- The only new axioms are the instances of SI for formulas with the new marks. They are true
+  whatever these marks mean (§0.11.3), and so assume nothing about the system.
 - So every fact that an extension proves about the system follows from the definitions of the
-  extension, and from axioms about strings and $\mathsf{cond}.$ Nothing is assumed about the system.
+  extension, and from axioms about strings and $\mathsf{cond}.$
 
 ### 0.5.2 Inductive definitions
 
@@ -892,9 +963,10 @@ it, the list $\alpha_{d_1}, \dots, \alpha_{d_l}$ could be empty, and the stipula
 nothing to the right of $\Rightarrow.$ A class can still be empty: for example, if the only
 constructor for $P$ is $c : P \to P.$
 
-The stipulations leave only one possible meaning for $P_1, \dots, P_r$ (§0.5): the classes of the
-strings that can be built by finitely many applications of Formation. The proof of Theorem 0.26
-shows this.
+The stipulations leave only one possible meaning for $P_1, \dots, P_r$ (§0.5.1). By Formation and
+Exhaustion, a string belongs to one of these classes if and only if a constructor builds it from
+strings as its signature requires. These are shorter than the string itself, so this is a recursion
+on the length (§0.1.2.3).
 
 #### 0.5.2.3 The natural numbers
 
@@ -931,9 +1003,9 @@ $\mathsf 0.$ Putting one more $\mathsf S$ in front leads from $k$ to $k + 1.$
 
 **Only these strings.** The stipulations leave only one possible meaning for $\mathsf N$ (§0.5): the
 class of these strings. Formation puts each of them into the class. Exhaustion keeps every other
-string out, because a string of the class is $\mathsf 0,$ or $\mathsf S\ x_1$ for a shorter string
-$x_1$ of the class, and strings are finite. The proof of Theorem 0.26 shows this for every inductive
-definition. So each number of §0.1 is represented by exactly one string of the class.
+string out, by induction on the length (§0.1.2.3): a string of the class is $\mathsf 0,$ or
+$\mathsf S\ x_1$ for a shorter string $x_1$ of the class, which is one of these strings by the
+induction hypothesis. The proof of Theorem 0.26 treats every inductive definition in this way.
 
 **Induction on natural numbers.** It is not among the stipulations. It does not have to be assumed,
 because it can be proved from string induction (Theorem 0.12 and Theorem 0.17, part 1).
@@ -991,7 +1063,9 @@ functions meant for certain classes* (§0.5.3.9).
 
 A ***function definition*** introduces function marks, and says which values the functions have that
 these marks denote. There are three forms: (a) *explicit definition* (§0.5.3.2), (b) *recursion on
-strings* (§0.5.3.3), and (c) *structural recursion* (§0.5.3.4).
+strings* (§0.5.3.3), and (c) *structural recursion* (§0.5.3.4). Forms (b) and (c) are the
+counterpart, inside the meta-level theories, of the recursion with which we define notations from
+the outside (§0.1.2).
 
 #### 0.5.3.1 The recursion argument, parameters and their classes
 
@@ -1050,8 +1124,8 @@ since every string is $\epsilon$ or begins with a symbol (Theorem 0.8).
 #### 0.5.3.4 Form (c): structural recursion
 
 A definition by ***structural recursion*** is made for the class marks $P_1, \dots, P_r$ of one
-inductive definition. It has a new function mark $f_i$ for some of the class marks $P_i,$ at least
-one, and different function marks for different class marks. Each $f_i$ has its own parameters
+earlier inductive definition. It has a new function mark $f_i$ for some of the class marks $P_i,$ at
+least one, and different function marks for different class marks. Each $f_i$ has its own parameters
 $\vec y,$ a list of $h_i$ variables, and its own $\delta_i,$ formed from them as in §0.5.3.1. The
 arity of $f_i$ is $h_i + 1.$ The recursion argument is $x,$ and $f_i$ is meant for recursion
 arguments in the class that $P_i$ denotes. The notation $f_i(\vec y, x)$ stands for
@@ -1104,7 +1178,7 @@ $\sim\negthinspace P_i(x).$
 
 - *Example.* $\mathsf S\ \mathsf 0 + \mathsf S\ \mathsf 0,$ where $\mathsf 0$ and
   $\mathsf S\ \mathsf 0$ are natural numbers by Formation. A row that begins with $\equiv$ gives a
-  term that is equal to the one in the row above it:
+  term that is equal to the one in the row above it, by the stipulation named and Substitutivity:
 
   | Term | Stipulation used |
   |---|---|
@@ -1120,8 +1194,8 @@ numbers, so its definition comes later in the list than $D_{\mathsf N}.$
 - *Purpose.* $\mathsf{len}(x)$ is the string that represents the length of $x$ (§0.5.2.3). The
   function mark $\mathsf{len}$ has arity 1.
 - *Idea.* Follow the way in which any string is built:
-  - if it is empty, its length is $\mathsf 0;$
-  - if it is a string $x$ with a symbol $z$ in front, its length is that of $x,$ with $\mathsf S$ in
+  - if it is empty, the value is $\mathsf 0;$
+  - if it is a string $x$ with a symbol $z$ in front, the value is that for $x,$ with $\mathsf S$ in
     front.
 - *Form.* Recursion on strings (form (b)), with no parameters.
 - *Stipulations.*
@@ -1133,7 +1207,7 @@ numbers, so its definition comes later in the list than $D_{\mathsf N}.$
   | Empty | $\mathsf{len}(\epsilon) \equiv \mathsf 0$ | The empty string has length $\mathsf 0.$ |
   | Symbol | $\mathsf{Sym}(z) \Rightarrow \mathsf{len}(z\ x) \equiv \mathsf S\ \mathsf{len}(x)$ | A symbol in front of $x$ increases the length by one. |
 
-- *Example.* The string $\mathsf S\ \mathsf 0$ consists of two symbols:
+- *Example.* The string $\mathsf S\ \mathsf 0$ consists of two symbols, by Constant:
 
   | Term | Stipulation used |
   |---|---|
@@ -1197,8 +1271,8 @@ $\mathsf 0 + \mathsf S \equiv \epsilon$ by Outside, and $\epsilon$ is not $\math
 **Laws for all strings.** Some laws, however, hold for all strings, because $\epsilon$ is passed on.
 For example, $(x + m) + n \equiv x + (m + n)$ is true for all strings. If $x,$ $m$ or $n$ is not a
 natural number, both sides are $\epsilon.$ If all three are, the formula is proved by induction on
-$n$ (Theorem 0.17, part 1). So a proof for all strings has to distinguish whether each of them is a
-natural number. This is allowed (§0.6.1.8), because
+$n$ (Theorem 0.17, parts 1 and 4). So a proof for all strings has to distinguish whether each of
+them is a natural number. This is allowed (§0.6.1.8), because
 $\mathsf N(x) \curlyvee \sim\negthinspace\mathsf N(x)$ is a theorem (Lemma 0.18).
 
 **The class of the values.** The defining stipulations of a function definition do not say to which
@@ -1247,8 +1321,8 @@ string induction, the assumption that $\varphi$ is true for $x$ is the induction
 
 **Variables and assumptions in a proof.** A variable such as $x$ does not stand for a particular
 string in a proof. It is a variable that is free in some of the formulas of the proof. At each
-point, some assumptions are ***in force***. When we say at that point that a formula $\varphi$ is
-true, we mean $\Gamma \vdash \varphi,$ where $\Gamma$ is the list of these assumptions.
+point, some assumptions are ***in force***. A step that states a formula $\varphi$ at that point
+says that $\Gamma \vdash \varphi$ holds, where $\Gamma$ is the list of these assumptions.
 
 - "Suppose $\varphi$" adds the formula $\varphi$ to the assumptions, as a ***supposition***. The
   supposition ends when $\Rightarrow$ introduction is used.
@@ -1328,8 +1402,9 @@ stands for these three steps:
 #### 0.6.1.5 Regrouping and renaming
 
 Two lemmas are used so often that the steps that they justify have names. To change the grouping of
-a concatenation is called ***regrouping***, and rests on Lemma 0.5. To change a bound variable is
-called ***renaming***, and rests on Lemma 0.6.
+a concatenation is called ***regrouping***, and rests on S1a and Lemma 0.5, which may be used
+several times. To change the variable of the quantifier with which a formula begins is called
+***renaming***, and rests on Lemma 0.6.
 
 **Lemma 0.5 (regrouping).**
 
@@ -1352,7 +1427,7 @@ proof in $\mathbf M$ and in each of its extensions.
 1. *Base:* $k$ is 2.
    1. $x_1\ x_2 \equiv x_1\ x_2$ [Reflexivity]. This is the formula for $k = 2.$
 2. *Step.*
-   1. Suppose that the formula can be proved for $k$ (the induction hypothesis). By §0.2.5, its left side for $k + 1$ is $(x_1 \cdots x_k)\ x_{k+1},$ and its right side is $x_1\ ((x_2 \cdots x_k)\ x_{k+1}).$
+   1. The induction hypothesis is that the formula can be proved for $k.$ By §0.2.5, its left side for $k + 1$ is $(x_1 \cdots x_k)\ x_{k+1},$ and its right side is $x_1\ ((x_2 \cdots x_k)\ x_{k+1}).$
    2. $(x_1 \cdots x_k)\ x_{k+1} \equiv (x_1 \cdots x_k)\ x_{k+1}$ [Reflexivity], so $(x_1 \cdots x_k)\ x_{k+1} \equiv (x_1\ (x_2 \cdots x_k))\ x_{k+1}$ [Substitutivity, with the induction hypothesis].
    3. $(x_1\ (x_2 \cdots x_k))\ x_{k+1} \equiv x_1\ ((x_2 \cdots x_k)\ x_{k+1})$ [S1a, with $x_1,$ $x_2 \cdots x_k$ and $x_{k+1}$ for $x,$ $y$ and $z$].
    4. $(x_1 \cdots x_k)\ x_{k+1} \equiv x_1\ ((x_2 \cdots x_k)\ x_{k+1})$ [Transitivity, from 2.2 and 2.3]. This is the formula for $k + 1.$
@@ -1403,7 +1478,10 @@ Some kinds of steps are so common that proofs in English usually do not show the
 ***routine steps***. The proof in the sense of §0.3 for which an English proof stands is called the
 ***formal proof***. Routine steps are still steps of the formal proof, and the reader can supply
 them. A routine step may be merged into another step. The bracket then names it as well, so it names
-more than one rule. There are five kinds:
+more than one rule. There are six kinds:
+
+- *Assumptions.* A formula that is in force may be used without naming the rule Assumption. What has
+  been proved may still be used when further assumptions are in force, by Weakening.
 
 - *Conjunctions* [conjunctions]. A step or an assumption written as $\varphi$ and $\psi$ stands for
   $\varphi \curlywedge \psi,$ and also for each of $\varphi$ and $\psi.$ Passing between them, by
@@ -1416,7 +1494,9 @@ more than one rule. There are five kinds:
   - the closure of S3 (§0.4), by the rule Axiom. For a stipulation, the rule is Stipulation. For a
     theorem, it is the last step of its proof;
   - $\mathsf{Sym}(\epsilon) \Rightarrow \epsilon\ \epsilon \not\equiv \epsilon,$ by $\bigwedge$
-    elimination, once for each variable;
+    elimination, once for each variable. Where a term contains one of the variables that are still
+    bound, substitution gives the quantifier another variable (§0.2.6.2), so the term is not changed
+    by the next step;
   - $\epsilon\ \epsilon \not\equiv \epsilon,$ by $\Rightarrow$ elimination. The premise,
     $\mathsf{Sym}(\epsilon),$ must be in force or proved before. The bracket cites it, but a premise
     $\mathsf{Sym}(t)$ that is in force need not be cited. If the formula has no premises, this step
@@ -1503,7 +1583,8 @@ This subsection has five parts: *Which theorems are schemas* (§0.6.2.1), *Schem
 *Example: strings with the same symbols* (§0.6.2.3), *Filling in and checking a schema proof*
 (§0.6.2.4), and *Why a genuine schema is not a single theorem* (§0.6.2.5).
 
-Theorems are often schemas (Definition 0.1).
+What is stated as a theorem is often a schema (Definition 0.1). Each of its instances is then a
+theorem.
 
 #### 0.6.2.1 Which theorems are schemas
 
@@ -1512,7 +1593,8 @@ schemas. A stipulation without such letters, such as $\mathsf N(\mathsf 0),$ is 
 For theorems that are written with schematic letters, there are two cases:
 
 - *Letters for variables only.* In a theorem whose only letters range over variables, the letters
-  stand for fixed variables. So it is a single theorem, and not a schema.
+  stand for fixed variables: the first letter for $\mathsf v_0,$ the second for $\mathsf v_1,$ and
+  so on. So it is a single theorem, and not a schema.
   - An example is the theorem of §0.6.1.7: it is
     $\bigwedge \mathsf v_0\ (\mathsf N(\mathsf v_0) \Rightarrow \mathsf v_0 \not\equiv \epsilon).$
   - With other variables, it follows by $\bigwedge$ elimination, with the new variables for the old
@@ -1527,11 +1609,12 @@ For theorems that are written with schematic letters, there are two cases:
 
 #### 0.6.2.2 Schema proofs
 
-**Definition 0.7 (schema proof).** Let a theorem of an extension of $\mathbf M,$ possibly
-$\mathbf M$ itself, be a schema. A ***schema proof*** of it is a text written with the same
-schematic letters such that, for every instance, filling in the letters gives a proof of that
-instance in the extension. Because it contains letters, a schema proof is not itself a proof in the
-extension.
+**Definition 0.7 (schema proof).** Let a schema be given whose instances are formulas of an
+extension of $\mathbf M,$ possibly $\mathbf M$ itself. A ***schema proof*** of it is a text written
+with the same schematic letters such that, for every instance, filling in the letters gives a proof
+of that instance in the extension, written in English (§0.6.1). For a schema that says what can be
+proved from an assumption, such as Lemma 0.6, it gives a proof from this assumption. Because it
+contains letters, a schema proof is not itself a proof in the extension.
 
 A proof that uses a schema uses the theorem for the choice at hand, just as a proof by string
 induction uses one axiom of SI.
@@ -1620,7 +1703,8 @@ steps:
 |---|---|
 | a notation with dots (§0.2.5) | the string of marks that its recursive definition produces for the chosen numbers |
 | a description, such as "for each constructor" | one part for each thing described |
-| "for each $j$ from 1 to $k - 1$" | $k - 1$ steps, one after the other |
+| "there is a constructor $c$ such that" | one case for each constructor ($\curlyvee$ elimination) |
+| "for each $j$ from 1 to $k - 1$" | $k - 1$ steps, one after the other. Each may use the one before it |
 | a condition on the letters, such as "if $k$ is 1", or "if $d$ is not $c$" for constructors $d$ and $c$ | only the part of the schema proof for the case that applies |
 
 **Two kinds of "if".**
@@ -1651,8 +1735,8 @@ extension in which the theorem is proved. It belongs to the description ("Outsid
 §0.1). There are two reasons why the extension has no theorem that says it, such as one that begins
 with "*for every* $k$":
 
-- The variables of the extension range over strings of symbols. Its formulas and proofs are strings
-  of marks.
+- The variables of the extension range over strings of symbols. Its formulas are strings of marks,
+  and its proofs are lists formed from them.
 - The letter $k$ in the example is not a variable of the extension. A different $k$ gives a
   different formula, with a different number of variables, and not a different value of a variable.
 
@@ -1668,9 +1752,11 @@ This section has five parts: *Strings* (§0.7.1), *Inductive definitions* (§0.7
 
 The theorems of §0.7.1 are theorems of $\mathbf M.$ Those of §0.7.2 are schemas that apply to any
 given extension of $\mathbf M,$ and are theorems of that extension. Those of §0.7.3 are theorems of
-the arithmetical extension. By Lemma 0.19 (§0.7.4), all of them are also theorems of every further
-extension. §0.7.5 gives an example of what an extension can define and prove: the truth of
-object-level formulas.
+the arithmetical extension. A ***further extension*** of an extension has the same definitions, and
+then others. By Lemma 0.19 (§0.7.4), used once for each of these, all these theorems are also
+theorems of every further extension. Schemas for formulas, such as Theorem 0.12, are there also
+proved for formulas with the new marks, because their proofs are the same in every extension. §0.7.5
+gives an example of what an extension can define and prove: the truth of object-level formulas.
 
 ### 0.7.1 Strings
 
@@ -1975,7 +2061,7 @@ mark $P_l$ of $D,$ the induction hypothesis is that $\varphi_l$ is true for $x_j
 $$\bigwedge y \bigwedge u \bigwedge v\ (P_l(y) \curlywedge x_j\ u \equiv y\ v \Rightarrow x_j \equiv y \curlywedge u \equiv v)$$
 
 We show that $\varphi_i$ is true for $c\ x_1 \cdots x_k.$ Let $y, u$ and $v$ be strings with
-$P_i(y)$ and $c\ x_1 \cdots x_k\ u \equiv y\ v.$ By the Exhaustion stipulation of $D,$
+$P_i(y)$ and $c\ x_1 \cdots x_k\ u \equiv y\ v.$ By the Exhaustion stipulation of $D$ and renaming,
 $y \equiv d\ y_1 \cdots y_h$ for a constructor $d$ of $P_i,$ where each $y_j$ belongs to the class
 that the signature of $d$ requires. If $d$ is not $c,$ distinctness gives
 $c\ x_1 \cdots x_k\ u \not\equiv d\ y_1 \cdots y_h\ v.$ This contradicts
@@ -2002,17 +2088,18 @@ In both cases, $x_j \equiv y_j$ and $x_{j+1} \cdots x_k\ u \equiv y_{j+1} \cdots
 So $x_j \equiv y_j$ for every $j,$ and $u \equiv v.$ Then
 $c\ x_1 \cdots x_k \equiv c\ y_1 \cdots y_k \equiv y.$ ∎
 
-**Example.** S2 is $U_{\mathsf{Sym}}.$ The signatures of $D_{\mathsf N}$ contain only $\mathsf N,$
-so Theorem 0.14 gives $U_{\mathsf N}.$ For $D_{\mathsf{Form}},$ it gives
-$U_{\mathsf N} \Rightarrow U_{\mathsf{Form}},$ and so $U_{\mathsf{Form}}.$
+**Example.** S2 is $U_{\mathsf{Sym}},$ up to the order of the quantifiers (Lemma 0.4). The
+signatures of $D_{\mathsf N}$ contain only $\mathsf N,$ so Theorem 0.14 gives $U_{\mathsf N}.$ For
+$D_{\mathsf{Form}},$ it gives $U_{\mathsf N} \Rightarrow U_{\mathsf{Form}},$ and so
+$U_{\mathsf{Form}}.$
 
 **Corollary 0.15 (all classes split uniquely).** Let $Q$ be a class mark of an extension of
 $\mathbf M.$ Then $U_Q$ is a theorem of this extension.
 
 *Proof.* This proof belongs to the description.
 
-1. If $Q$ is $\mathsf{Sym},$ then $U_Q$ is S2.
-2. Otherwise, $Q$ is a new class mark of one of the inductive definitions $D$ of the extension. We use induction on the position of $D$ in the list of definitions, and suppose the statement for the class marks of all earlier definitions (the induction hypothesis).
+1. If $Q$ is $\mathsf{Sym},$ then $U_Q$ is S2, up to the order of the quantifiers (Lemma 0.4).
+2. Otherwise, $Q$ is a new class mark of one of the inductive definitions $D$ of the extension. We use induction on the position of $D$ in the list of definitions, and suppose the statement for the class marks of all earlier definitions, if there are any (the induction hypothesis).
    1. The premises $U_{R_1}, \dots, U_{R_p}$ of Theorem 0.14 for $D$ are theorems, by the induction hypothesis.
    2. So $U_Q$ is a theorem, by Theorem 0.14 and $\Rightarrow$ elimination. ∎
 
@@ -2062,7 +2149,8 @@ number* (§0.7.3.2).
    $\varphi.$ The premise $\chi_{\mathsf 0}$ is $\varphi[\mathsf 0/n].$ The premise
    $\chi_{\mathsf S}$ is
    $\bigwedge x_1\ (\mathsf N(x_1) \curlywedge \varphi[x_1/n] \Rightarrow \varphi[\mathsf S\ x_1/n]),$
-   and follows from the second premise of the statement, with $x_1$ for $n.$
+   and follows from the second premise of the statement, with $x_1$ for $n.$ Here
+   $\varphi[\mathsf S\ n/n][x_1/n]$ is $\varphi[\mathsf S\ x_1/n]$ by Lemma 0.2, part 3.
 2. By distinctness.
 3. By the Constant stipulation and S2.
 4. Suppose $\mathsf N(m).$ By number induction on $n.$ For $\mathsf 0,$
@@ -2234,14 +2322,18 @@ because $\mathsf p\ \mathsf S\ \mathsf 0 \equiv \mathsf p\ (\mathsf S\ \mathsf 0
 #### 0.7.5.3 Lookup
 
 - *Purpose.* $\mathsf{at}(v, n)$ is the truth value that the truth assignment $v$ gives to the
-  atomic formula $\mathsf p\ n.$ The function mark $\mathsf{at}$ has arity 2.
+  atomic formula $\mathsf p\ n.$ The function mark $\mathsf{at}$ has arity 2. The values for strings
+  $v$ that are not truth assignments are not used.
 - *Idea.* Step along $v$ while counting $n$ down:
   - if $n$ is $\mathsf 0,$ the value is the first symbol of $v,$ that is, $\mathsf{hd}(v);$
   - if $n$ is $\mathsf S\ m$ for a natural number $m,$ drop the first symbol of $v,$ and look up $m$
     in the rest: the value is $\mathsf{at}(\mathsf{tl}(v), m);$
   - if $n$ is not a natural number, the value is $\epsilon.$
+
+  So if $n$ represents $k,$ the value is the symbol of $v$ at position $k,$ and $\mathsf 0$ if there
+  is none, by induction on $k$ (§0.1.2.1). This is what Definition 0.9 says.
 - *Form.* Structural recursion (form (c)) for $\mathsf N,$ with the parameter $v$ and the recursion
-  argument $n.$ The conditions of form (c) hold: the only recursive call,
+  argument $n.$ The condition on recursive calls holds: the only one,
   $\mathsf{at}(\mathsf{tl}(v), m),$ has the variable $m$ itself as its recursion argument, and the
   signature $\mathsf S : \mathsf N \to \mathsf N$ gives $m$ the class mark $\mathsf N.$
 - *Stipulations.*
@@ -2292,7 +2384,7 @@ because $\mathsf p\ \mathsf S\ \mathsf 0 \equiv \mathsf p\ (\mathsf S\ \mathsf 0
 
 - *Example.* Let $v$ be $\mathsf S\ \mathsf 0,$ as in §0.7.5.1. We compute the truth value of the
   implication $\mathsf{imp}\ (\mathsf p\ \mathsf 0)\ (\mathsf p\ \mathsf S\ \mathsf 0).$ Its parts
-  are object-level formulas by Formation.
+  are object-level formulas by Formation, with a regrouping for the second one.
 
   | Term | Stipulation used |
   |---|---|
@@ -2384,17 +2476,21 @@ theories prove nothing more about numbers.
 
 ### 0.8.1 Heyting arithmetic
 
-***Heyting arithmetic*** is a first-order intuitionistic theory. Its variables range over the
-natural numbers only. We write it with marks that we already have, and with $\cdot$ for
-multiplication:
+***Heyting arithmetic*** is a first-order intuitionistic theory of the natural numbers of §0.1.1.
+Its variables range over these numbers only. It is neither a meta-level theory nor an object-level
+system of this text: we only compare the meta-level theories with it. We write it with marks that we
+already have, and with a function mark $\cdot$ of arity 2 for multiplication. So its terms and
+formulas are also terms and formulas of the extension of §0.8.2. As in §0.2.3.1, they are defined by
+recursion on the length:
 
-- Its terms are formed from variables and $\mathsf 0$ with $\mathsf S,$ $+$ and $\cdot,$ where
-  $\mathsf S\ t$ is the ***successor*** of $t,$ the number that follows it. In terms, $\cdot$ is
+- Its terms are the variables, $\mathsf 0,$ and $\mathsf S\ t,$ $(s + t)$ and $(s \cdot t)$ for such
+  terms $s$ and $t.$ As before, $\mathsf S\ t$ stands for $\ast(\mathsf S, t).$ In Heyting
+  arithmetic, it is the ***successor*** of $t,$ the number that follows it. The mark $\cdot$ is
   stronger than $+$ and weaker than concatenation, so $m \cdot \mathsf S\ n$ is
   $m \cdot (\mathsf S\ n).$
 - Its formulas are formed from equations $s \equiv t$ between such terms, with the logical marks.
 - Its rules of logic are those of §0.3, without Stipulation.
-- Its axioms are:
+- Its axioms are the closures (§0.4.1.1) of the instances of the following schemas:
 
 | Axiom | In words |
 |---|---|
@@ -2439,6 +2535,8 @@ which has the same form as that of $+$ (§0.5.3.5).
   | $\equiv \mathsf S\ (\mathsf 0 + \mathsf 0)$ | Constructor for $\mathsf S$ of $D_+,$ with $\mathsf 0$ for $m$ and for $n$ |
   | $\equiv \mathsf S\ \mathsf 0$ | Constructor for $\mathsf 0$ of $D_+,$ with $\mathsf 0$ for $m$ |
 
+The result is called the ***extension with multiplication***.
+
 ### 0.8.3 The translation
 
 The variables of the extension range over all strings, and not only over numbers. The
@@ -2456,23 +2554,26 @@ $$\bigwedge m : \mathsf N\ \bigwedge n : \mathsf N\ \ m + n \equiv n + m$$
 arithmetic, then its translation is a theorem of the extension with multiplication.
 
 **Remark.** The formula must not have free variables, because the translation does not restrict
-these to numbers. For example, $n + \mathsf 0 \equiv n$ is a theorem of Heyting arithmetic. But in
-the extension, it would have to be true for all strings $n,$ and it is not: by Outside,
-$\mathsf S + \mathsf 0 \equiv \epsilon,$ since $\mathsf S$ is not a natural number (§0.5.3.8).
+these to numbers. For example, the formula $n + \mathsf 0 \equiv n,$ in which $n$ is free, is
+provable in Heyting arithmetic. In the extension, it is not: with $\mathsf S$ for $n,$ it would give
+$\mathsf S + \mathsf 0 \equiv \mathsf S.$ But $\mathsf S + \mathsf 0 \equiv \epsilon$ by Outside,
+since $\mathsf S$ is not a natural number (§0.5.3.8), and $\mathsf S \not\equiv \epsilon.$ So
+$\sharp$ would be a theorem, contrary to Corollary 0.27.
 
-*Proof.* This proof belongs to the description. Take a proof of the formula in Heyting arithmetic.
+*Proof.* This proof belongs to the description. Suppose that $\Gamma \vdash \varphi$ holds in
+Heyting arithmetic. Let $\psi$ be the translation of $\varphi,$ and let $\Delta$ be the list of the
+translations of the formulas of $\Gamma,$ followed by $\mathsf N(x)$ for each variable $x$ that is
+free in $\Gamma$ or in $\varphi.$ We show that $\Delta \vdash \psi$ holds in the extension. For a
+formula $\varphi$ without free variables, and with no assumptions, this is the theorem.
 
-1. We change the proof in two ways.
-   1. We translate each of its formulas.
-   2. In the steps of the proof, formulas can have free variables. There we add the assumption $\mathsf N(x)$ for each free variable $x.$
-2. Translation and substitution can be exchanged: the translation of $\varphi[t/x]$ is $\psi[t/x],$ where $\psi$ is the translation of $\varphi.$ The reason is that the translation only adds formulas $\mathsf N(y)$ for variables $y$ that already occur, so substitution renames the same bound variables in the same way.
-3. The changed steps are justified in the extension, according to the rule that they use:
-   1. *Axiom.* The first two axioms are parts 2 and 3 of Theorem 0.17. Those for sums and products are the Constructor stipulations of $+$ and $\cdot,$ with $\mathsf N(m)$ and $\mathsf N(n)$ among the assumptions. The translation of induction for $\varphi$ is part 1 of Theorem 0.17 for the translation of $\varphi.$
-   2. $\bigwedge$ *introduction and* $\bigvee$ *elimination.* $\bigwedge n : \mathsf N\ \ \varphi$ stands for $\bigwedge n\ (\mathsf N(n) \Rightarrow \varphi),$ and $\bigvee n : \mathsf N\ \ \varphi$ for $\bigvee n\ (\mathsf N(n) \curlywedge \varphi)$ (§0.2.4). So both rules allow us to use the assumption $\mathsf N(n)$ that we have added for $n.$
-   3. $\bigwedge$ *elimination and* $\bigvee$ *introduction.* These rules put a term $t$ for $n.$ For the same reason, they now also need $\mathsf N(t).$ So we have to show that every term of Heyting arithmetic denotes a natural number if its variables do. For $\mathsf 0$ and $\mathsf S\ t,$ this is Formation for $\mathsf N.$ For sums, it is part 4 of Theorem 0.17. For products, it is proved like part 4, by number induction on $n$: $m \cdot \mathsf 0$ is $\mathsf 0,$ and $m \cdot \mathsf S\ n$ is the sum of the natural numbers $m \cdot n$ and $m.$
-   4. *The other rules.* The translation does not change the marks that these rules are about, so the same rules apply.
-4. After a step, an assumption $\mathsf N(x)$ may be left over for a variable $x$ that is no longer free in the conclusion or in the other assumptions. We remove it before the next step: we put $\mathsf 0$ for $x,$ and $\mathsf N(\mathsf 0)$ is a stipulation. So after each step, there is an assumption $\mathsf N(x)$ only for the variables $x$ that are free there.
-5. Since the theorem has no free variables, none is left at the end. So its translation is a theorem of the extension. ∎
+1. Every term $t$ of Heyting arithmetic is a natural number if its variables are: $\mathsf N(t)$ is provable from the formulas $\mathsf N(x)$ for the variables $x$ of $t.$ We show this by induction on the length of $t.$ For a variable, it is Assumption. For $\mathsf 0$ and $\mathsf S\ t,$ it is Formation for $\mathsf N.$ For sums, it is part 4 of Theorem 0.17. For products, it is proved like part 4, by number induction on $n$: $m \cdot \mathsf 0$ is $\mathsf 0,$ and $m \cdot \mathsf S\ n$ is the sum of the natural numbers $m \cdot n$ and $m.$
+2. Translation and substitution can be exchanged: the translation of $\varphi[t/x]$ is $\psi[t/x].$ We show this by induction on the length of $\varphi.$ The translation only adds formulas $\mathsf N(y)$ after quantifiers for $y.$ Substitution changes such a $y$ to a new variable $z$ only if $y$ is free in $t.$ Since $z$ must not occur in $t,$ it differs from $y$ anyway, and the added $\mathsf N(y)$ does not change which variable $z$ is chosen.
+3. We now show that $\Delta \vdash \psi$ holds, by induction on the number of entries in a proof of $\Gamma \vdash \varphi.$ By the induction hypothesis, the corresponding statement holds for the premises of the last rule. By Weakening, we may add the assumptions $\mathsf N(x)$ for all variables $x$ that are free in the premises or in the conclusion.
+   1. *Axiom.* After $\bigwedge$ and $\Rightarrow$ introduction, it remains to prove the translation of the formula shown in the table, from $\mathsf N(x)$ for its free variables $x.$ The first two axioms are parts 2 and 3 of Theorem 0.17. Those for sums and products are the Constructor stipulations of $+$ and $\cdot.$ The translation of induction for $\varphi$ is part 1 of Theorem 0.17 for the translation of $\varphi.$
+   2. $\bigwedge$ *introduction and* $\bigvee$ *elimination.* $\bigwedge n : \mathsf N\ \ \varphi$ stands for $\bigwedge n\ (\mathsf N(n) \Rightarrow \varphi),$ and $\bigvee n : \mathsf N\ \ \varphi$ for $\bigvee n\ (\mathsf N(n) \curlywedge \varphi)$ (§0.2.4). So both rules allow us to use the assumption $\mathsf N(n)$ that has been added for $n.$
+   3. $\bigwedge$ *elimination and* $\bigvee$ *introduction.* These rules put a term $t$ for $n.$ For the same reason, they now also need $\mathsf N(t),$ which holds by step 1. They also need step 2.
+   4. *The other rules.* The same rule applies to the translations. Substitutivity also needs step 2.
+4. This leaves an assumption $\mathsf N(x)$ too many for each variable $x$ that is free in a premise, but neither in $\Gamma$ nor in $\varphi.$ We remove it: $\Rightarrow$ introduction and $\bigwedge$ introduction give $\bigwedge x\ (\mathsf N(x) \Rightarrow \psi),$ and $\bigwedge$ elimination, with $\mathsf 0$ for $x,$ gives $\mathsf N(\mathsf 0) \Rightarrow \psi.$ Since $\mathsf N(\mathsf 0)$ is a stipulation, $\Rightarrow$ elimination gives $\psi.$ ∎
 
 ### 0.8.5 The converse
 

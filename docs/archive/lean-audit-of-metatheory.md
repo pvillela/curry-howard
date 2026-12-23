@@ -82,8 +82,6 @@ Also not checked:
 - Lemma 0.19 (further definitions) and Theorem 0.21 (Heyting arithmetic), which are about proofs.
 - Lemmas 0.22 and 0.23 (induction and recursion on numbers), which derive from the principles of the
   second layer what Lean has already.
-- The part of the proof of Theorem 0.26 which shows that the classes of an inductive definition
-  consist of the strings that can be built by finitely many applications of Formation.
 
 Lemma 0.9 has no Lean theorem of its own. Its case distinction is part of the proof of
 `equality_decidable` (Theorem 0.10).

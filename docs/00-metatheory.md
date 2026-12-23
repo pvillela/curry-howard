@@ -17,13 +17,13 @@ A ***theory*** consists of three things:
   and ***formulas***. A list of signs is called a ***string of signs***. Its signs are written one
   after the other. Terms and formulas are strings of signs. Terms ***denote*** the things that the
   theory speaks about, and formulas are its statements.
-- Its ***axioms*** are particular formulas, which may be used without being proved.
+- Some of its formulas may be used without being proved, such as its ***axioms***.
 - Its ***rules of logic*** say how formulas are proved from other formulas.
 
-A ***proof*** of a formula leads to it from axioms, in steps that follow the rules of logic. The
-formulas that have a proof are the ***theorems*** of the theory. So the language decides which
-strings of signs are formulas, and the axioms and the rules of logic decide which formulas are
-theorems.
+A ***proof*** of a formula leads to it from formulas that may be used without being proved, in steps
+that follow the rules of logic. The formulas that have a proof are the ***theorems*** of the theory.
+So the language decides which strings of signs are formulas, and the other two decide which formulas
+are theorems.
 
 This use of the word "language" is close to that of formal language theory, where a language is
 given by an alphabet and by certain strings of its signs. Here, the alphabet is the signs, and the
@@ -32,10 +32,12 @@ strings of signs are the terms and formulas.
 ## Extending a theory
 
 A ***definition*** adds signs to the language of a theory, and formulas called ***defining
-stipulations***, or ***stipulations*** for short. They say what the new signs mean, and may be used
-in proofs like axioms. The result is again a theory, called an ***extension*** of the first. The
-definition is part of it: its signs belong to the language of the extension, and its stipulations
-are among the formulas from which the theorems of the extension are proved.
+stipulations***, or ***stipulations*** for short. They say what the new signs mean. Like axioms,
+they may be used without being proved. The result is again a theory, called an ***extension*** of
+the first. It can also have further axioms, about formulas that contain the new signs (§0.5.1).
+
+The word "definition" is also used in its ordinary sense, for an explanation of a word or a
+notation, as in Definition 0.1. Such a definition adds nothing to a theory.
 
 ## Object level and metatheory
 
@@ -55,8 +57,9 @@ introduced by definitions of these two forms.
 
 **First-order and intuitionistic.** The meta-level theories are both.
 
-- ***First-order*** means that they can say "*for every*" and "*there is*" about strings of signs
-  only, and not, for example, about collections of them or operations on them.
+- ***First-order*** means that they can say "*for every*" and "*there is*" only about the things
+  that they speak about, here strings of signs, and not, for example, about collections of them or
+  operations on them.
 - ***Intuitionistic*** means that we do not assume, for every statement, that it is true or that it
   is not true.
 
@@ -85,8 +88,7 @@ string that it speaks about is a string of symbols.
 ## Object-level systems as strings
 
 The meta-level theories treat the formulas and proofs of an object-level system, and everything else
-that belongs to it, as strings. Its proofs are called *derivations* (§0.3.3). So the language of an
-object-level system is a language in the sense above, whose signs are symbols. An extension of
+that belongs to it, as strings. Its proofs are called *derivations* (§0.3.3). An extension of
 $\mathbf M$ introduces the system by definitions:
 
 - An *inductive definition* (Definition 0.5) says which strings are, for example, the formulas of a
@@ -109,10 +111,10 @@ That the formula is true is then a statement about strings, expressed by a formu
 The notions that this chapter takes as given come in two layers, and the chapter has a part for
 each.
 
-**[Part I](00-1-first-layer.md)** is about the ***first layer***. This layer consists of lists, in
-particular strings of written signs, of the *natural numbers* (§0.1.1), with which we count, and of
-instructions carried out step by step. It is enough to write the formulas of the meta-level
-theories, to check their proofs, and to introduce definitions. Part I has eight sections:
+**[Part I](00-1-first-layer.md)** is about the ***first layer***. This layer consists of what §0.1
+takes as given: lists, in particular strings of written signs, the *natural numbers* (§0.1.1), with
+which we count, and instructions carried out step by step. It is enough to write the formulas of the
+meta-level theories, to check their proofs, and to introduce definitions. Part I has eight sections:
 
 - *What the first layer presupposes* (§0.1);
 - *Language* (§0.2), on the languages of the meta-level theories;
@@ -129,13 +131,13 @@ meta-level theories mean, and to prove facts about these theories. Part II has t
 
 - *What the second layer presupposes* (§0.9). A small formal language of *conditions* (§0.9.2) is
   used to say what this layer contains.
-- *Interpretations* (§0.10). An *interpretation* (Definition 0.10) of a theory says what each mark
-  denotes.
+- *Interpretations* (§0.10). An *interpretation* (Definition 0.10) of a theory says what the marks
+  of its *vocabulary* (§0.2.1.1) denote.
 - *Soundness, interpretation and consistency* (§0.11). This section proves two facts about
   $\mathbf M$ and all its extensions:
-  - The axioms and stipulations determine what the marks denote, once the meaning of the most basic
-    marks is fixed, and a symbol is chosen for each *constant* (§0.2.1.1) that a definition
-    introduces.
+  - The axioms and stipulations determine what these marks denote, once the meaning of three of them
+    is fixed, and a symbol is chosen for each *constant* (§0.2.1.1) that a definition introduces, a
+    different one for each.
   - The theories are *consistent* (§0.11.4), which means that *absurdity* (§0.2.3.3), a statement
     that is never true, is not a theorem of any of them.
 

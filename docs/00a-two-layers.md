@@ -36,11 +36,14 @@ We start from written signs and strings of signs, for three reasons:
 
 This view goes back to Hilbert (§0.A.9).
 
-The recursion and induction of the first layer (§0.1) do not presuppose sets or functions either. A
-notation with dots stands for the string of signs that its recursive definition produces once the
-numbers are chosen (§0.2.5). For $x_1 \cdots x_k,$ we start with $x_1,$ and concatenate the next
-$x_j$ to the right, $k - 1$ times. A proof by induction is a method that gives, for each $k,$ a
-proof of the statement for $k.$ Neither needs anything to be shown to exist.
+The recursion and induction of the first layer (§0.1.2) do not presuppose sets or functions either:
+
+- A definition by recursion is an instruction. For each given number or string of signs, it produces
+  what the notation stands for, in finitely many steps. For example, for $x_1 \cdots x_k$ (§0.2.5),
+  we start with the term $x_1,$ and then $k - 1$ times form the term $(s\ x_j)$ from the term $s$
+  that we have and the next variable $x_j.$
+- A proof by induction is a method that gives a proof of the statement for each given number or
+  string of signs.
 
 ## 0.A.3 Why strings are not functions
 
@@ -78,13 +81,13 @@ The second layer has two purposes:
   There is a strong reason to think that the first layer is not enough to prove this:
   1. By Gödel's second incompleteness theorem, an extension in which $+$ and $\cdot$ are defined
      does not prove its own consistency (§0.11.4).
-  2. The reasoning of the first layer is ***finitary***: it uses no infinite totalities. Tait argues
-     that finitary reasoning goes no further than primitive recursive arithmetic, a theory of the
-     natural numbers whose formulas have no quantifiers. It proves fewer facts about numbers than
-     Heyting arithmetic (§0.8.1). This is a thesis about an informal notion, and not a theorem, and
-     it has been disputed (§0.A.9).
-  3. If the thesis is right, then such an extension proves, by coding (§0.6.2.5), whatever the first
-     layer proves. So the first layer does not prove the consistency of the extension either.
+  2. The reasoning of the first layer is ***finitary***: it uses no infinite totalities, but only
+     speaks of given numbers and strings of signs, one at a time. Tait argues that finitary
+     reasoning goes no further than primitive recursive arithmetic, a theory of the natural numbers
+     whose formulas have no quantifiers. It proves fewer facts about numbers than Heyting arithmetic
+     (§0.8.1). This is a thesis about an informal notion, and not a theorem, and it has been
+     disputed (§0.A.9).
+  3. Such an extension proves the theorems of Heyting arithmetic, translated as in §0.8.3 (Theorem 0.21). So if the thesis is right, it proves, by coding (§0.6.2.5), whatever the first layer proves. So the first layer does not prove the consistency of the extension either.
 
 ## 0.A.5 Why functions and membership are taken as given
 
@@ -102,8 +105,8 @@ of the category of sets (ETCS; see §0.9.6).
 
 **Membership.** Unlike ETCS, we take membership as given: sets have elements, and an element may
 belong to several sets. In ETCS, an element belongs to exactly one set, and subsets need one-to-one
-functions and inverse images. With membership as given, subsets, unions, and the identification of
-strings of symbols and of marks with sequences are immediate.
+functions and inverse images. With membership as given, subsets and unions can be described by their
+elements (principles 3 and 5 of §0.9.3.1).
 
 ## 0.A.6 Why conditions are formal
 
@@ -118,8 +121,8 @@ each element into a function. Informal conditions would have two problems:
 - It would be unclear what a condition may speak of and quantify over.
 - Informal conditions can lead to paradoxes, such as Berry's: "the least number that cannot be
   described in fewer than twenty words" is itself described by these twelve words. The formal
-  conditions of §0.9.2 avoid this. The table there fixes what they can say, and it has no form that
-  says of a number that some condition describes it.
+  conditions of §0.9.2 avoid this. The table there fixes what they can say, and none of its forms
+  says that something can be described.
 
 ### 0.A.6.2 Three ways to avoid these problems
 
@@ -150,9 +153,10 @@ complete. The given functions would be:
 - evaluation, which takes a function $F$ from $A$ to $B$ and an element $a$ of $A$ to $F(a);$
 - ***currying***, which turns a function $F$ from $A \times B$ to $C$ into the function from $A$ to
   $C^B$ whose value for $a$ is the function that takes $b$ to $F(a, b);$
-- a test for each of the conditions in the first four rows of the table in §0.9.2. For example, for
-  given sets $A$ and $S,$ the test for membership goes from $A$ to $\lbrace 0, 1 \rbrace,$ and its
-  value is 1 exactly for the elements of $A$ that are elements of $S;$
+- a test for each of the conditions in the first four rows of the table in §0.9.2. The conditions
+  with $\lor,$ $\to$ and $\exists$ can be expressed by the others. For example, for given sets $A$
+  and $S,$ the test for membership goes from $A$ to $\lbrace 0, 1 \rbrace,$ and its value is 1
+  exactly for the elements of $A$ that are elements of $S;$
 - the functions "*and*" and "*not*" on $\lbrace 0, 1 \rbrace;$
 - for each set $S,$ two functions:
   - $\mathrm{all}(S)$ goes from $\lbrace 0, 1 \rbrace^S$ to $\lbrace 0, 1 \rbrace,$ and its value is
@@ -174,8 +178,9 @@ Each instance of function comprehension would be proved in two steps:
 ## 0.A.7 Why recursion is a principle
 
 As in Leinster's account of ETCS (see §0.9.6), the natural numbers are given with recursion, and
-induction is proved (Lemma 0.22). This is shorter than taking induction as given and proving
-recursion, and recursion is what definitions use.
+induction for statements about sets and functions is proved (Lemma 0.22). The induction of §0.1.2
+covers only statements of the first layer (§0.9.5). This is shorter than taking induction as given
+and proving recursion, and recursion is what definitions use.
 
 ## 0.A.8 Why the second layer is classical
 
@@ -188,6 +193,9 @@ function into $\lbrace 0, 1 \rbrace,$ and so into a subset.
 
 The sources for ETCS are given in §0.9.6. Those for §0.A.2 and §0.A.4 are:
 
+- Kurt Gödel, "Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme
+  I", *Monatshefte für Mathematik und Physik* 38 (1931), 173–198. The second incompleteness theorem
+  is Theorem XI there.
 - David Hilbert, "Über das Unendliche", *Mathematische Annalen* 95 (1926), 161–190. English
   translation: "On the infinite", in Jean van Heijenoort (ed.), *From Frege to Gödel*, Harvard
   University Press, 1967, 367–392.

@@ -12,7 +12,7 @@ for is said where it is used.
 
 ### 0.9.1 Sets, functions and numbers
 
-The second layer speaks of the following.
+The second layer takes the following as given, together with the principles of §0.9.3.
 
 - ***Sets*** and their ***elements***. The relation between an element and its set is called
   ***membership***.
@@ -38,8 +38,9 @@ The second layer speaks of the following.
 
 The principles of §0.9.3 use ***conditions***. A condition is a string of signs, written in a small
 formal language. So the first layer is enough to say what the conditions are. An element or a set is
-***given*** if it has been obtained before the condition is used. A given function counts as a given
-element. The language has:
+***given*** if it has been introduced before the condition is used: because §0.9.1 or §0.9.3 names
+it, because a principle provides it, or as an arbitrary one, as in "let $A$ be a set". A given
+function counts as a given element. The language has:
 
 - variables of its own, for which we write letters such as $v$ and $w,$ with different letters for
   different variables;
@@ -47,8 +48,9 @@ element. The language has:
 - terms. A term is a variable or a name of an element.
 
 We write $s, t$ and $u$ for terms, $S$ for a name of a set, and $\varphi$ and $\psi$ for conditions.
-The table shows the forms of conditions. As for formulas (§0.2.3.1), this is a recursion on the
-length: the conditions $\varphi$ and $\psi$ in the last two rows are shorter than the whole.
+The table shows the forms of conditions. As for formulas (§0.2.3), this is a recursion on the
+length: the conditions $\varphi$ and $\psi$ in the last two rows are shorter than the whole. For the
+same reasons as formulas, conditions can be read in only one way.
 
 | Condition | Says that |
 |---|---|
@@ -60,14 +62,15 @@ length: the conditions $\varphi$ and $\psi$ in the last two rows are shorter tha
 | $\forall v \in S\ \varphi, \exists v \in S\ \varphi$ | *for every*, or *for some*, element $v$ of $S,$ $\varphi$ |
 
 The signs of the last two rows, such as $\land$ and $\forall,$ are not marks. Free and bound
-variables are as for the formulas of $\mathbf M$ and its extensions (§0.2.6). A condition whose free
-variables are among $v$ and $w$ ***holds for*** elements $a$ and $b$ if it is true when $v$ stands
-for $a$ and $w$ for $b.$
+variables are as for the formulas of $\mathbf M$ and its extensions (§0.2.6). We take as given what
+the table says: once the free variables of a condition stand for elements, the condition is true or
+false. A condition whose free variables are among $v$ and $w$ ***holds for*** elements $a$ and $b$
+if it is true when $v$ stands for $a$ and $w$ for $b,$ and likewise for one variable.
 
 A condition quantifies only over the elements of given sets, never over all sets. Reasoning in this
-layer is ***classical***: a condition is true or false once its free variables stand for elements.
-The meta-level theories are intuitionistic (§0.3). The classical reasoning of this layer is about
-these theories, not in them.
+layer is ***classical***: it may use that each condition is true or false. The meta-level theories
+are intuitionistic (§0.3). The classical reasoning of this layer is about these theories, not in
+them.
 
 ### 0.9.3 Principles
 
@@ -75,7 +78,7 @@ This subsection has two parts: *What is given* (§0.9.3.1) and *No set of all se
 
 #### 0.9.3.1 What is given
 
-We take as given:
+We also take as given:
 
 1. ***Function comprehension***. Let $A$ and $B$ be given sets, and $\varphi$ a condition whose
    free variables are among $v$ and $w.$ If, for each element $a$ of $A,$ exactly one element $b$
@@ -91,9 +94,10 @@ We take as given:
    subset of $A$ whose elements are those for which $\varphi$ holds. Principle 1, applied to the
    condition $((\varphi \land w = 1) \lor (\lnot \varphi \land w = 0)),$ gives a function $P$ from
    $A$ to $\lbrace 0, 1 \rbrace,$ and separation gives the subset.
-4. The symbols form a set, and so do the marks (§0.2.1). There is a function from $\mathbb N$ to the
-   set of marks that takes each $k$ to the variable $\mathsf v_k.$ It gives the order of the
-   variables, which substitution uses (§0.2.6).
+4. The symbols form a set, and so do the marks of any given extension of $\mathbf M$ (§0.2.1). As in
+   §0.1.1, there is always another symbol. There is a function from $\mathbb N$ to the set of marks
+   that takes each $k$ to the variable $\mathsf v_k.$ It gives the order of the variables, which
+   substitution uses (§0.2.6).
 5. For all sets $A$ and $B,$ there is a set $A \cup B$ whose elements are exactly the elements of
    $A$ and the elements of $B.$
 6. For all sets $A$ and $B,$ there is a set $B^A$ whose elements are exactly the functions from $A$
@@ -132,14 +136,20 @@ the ***empty sequence***.
   and then those of the second.
 - The same holds for strings of marks, with the set of marks as $A.$
 
-So the two layers speak of the same strings of symbols and of marks, and we identify each of them
-with its sequence. In particular, a symbol, as a string, is the sequence of length 1 whose entry is
-that symbol (§0.1).
+We take it as given that strings and sequences correspond in this way, and that there is a function
+that gives the concatenation of any two of them. So what is clear about strings of signs from the
+way in which they are written also holds for sequences. From here on, a string is its sequence. In
+particular, a symbol, where it is used as a string (§0.1.1), is the sequence of length 1 whose entry
+is that symbol.
 
 **Ordered pairs.** The ***ordered pair*** $(a, b)$ of elements $a$ and $b$ is the sequence of length
 2 with the entries $a$ and $b.$ For sets $A$ and $B,$ the pairs with first entry in $A$ and second
-entry in $B$ form a subset $A \times B$ of $(A \cup B)^\ast.$ For a function $F$ from $A \times B,$
-we write $F(a, b)$ for $F((a, b)).$
+entry in $B$ form a subset $A \times B$ of $(A \cup B)^\ast$ (principle 3). For a function $F$ from
+$A \times B,$ we write $F(a, b)$ for $F((a, b)).$
+
+**Functions with several arguments.** A function on strings with $k$ arguments is a function whose
+domain is the set of all sequences of $k$ strings, or, if $k$ is 1, the set of all strings. For $k$
+equal to 2, its arguments are ordered pairs.
 
 **Classes.** In this layer, a class is a subset of the set of all strings, which is $A^\ast$ for $A$
 the set of symbols. For example, the strings of length 1 form a class. The variables of the
@@ -150,6 +160,10 @@ denote (§0.2.1).
 
 This subsection has two parts: *Induction* (§0.9.5.1) and *Recursion with the number of the step*
 (§0.9.5.2).
+
+The recursion and the induction of §0.1.2 belong to the first layer. They define notations and prove
+statements that speak only of what the first layer takes as given. For statements about sets and
+functions, we do not take induction as given, but prove it from the principles.
 
 #### 0.9.5.1 Induction
 
@@ -172,6 +186,10 @@ every $k.$
 - By the uniqueness in recursion on $\mathbb N,$ with $\mathbb N$ as $X,$ 0 as $E$ and
   $\mathit{succ}$ as $R,$ these two functions are the same. So each $k$ is $G(k),$ which is an
   element of $A.$ That is, $P(k) = 1.$ ∎
+
+**Use.** To prove by induction that a condition $\varphi,$ whose only free variable is $v,$ holds
+for every number, we use the function $P$ that principles 1 and 3 of §0.9.3.1 give for it: $P(k)$ is
+1 if $\varphi$ holds for $k,$ and 0 otherwise.
 
 #### 0.9.5.2 Recursion with the number of the step
 
@@ -231,11 +249,11 @@ interpretation* (§0.10.5).
 
 ### 0.10.1 Interpretations and assignments
 
-**Definition 0.10 (interpretation, assignment).** An ***interpretation*** says what each mark of the
-vocabulary denotes:
+**Definition 0.10 (interpretation, assignment).** An ***interpretation*** of $\mathbf M$ or of an
+extension says what each mark of its vocabulary denotes:
 
 - a string for each constant;
-- a function on strings for each function mark, with as many arguments as its arity;
+- a function on strings for each function mark, with as many arguments as its arity (§0.9.4);
 - a class for each class mark.
 
 An ***assignment*** $\rho$ gives a string $\rho(x)$ to each variable $x.$ The assignment $\rho[a/x]$
@@ -248,7 +266,8 @@ languages of the meta-level theories (§0.2.2).
 
 **Definition 0.11 (value of a term).** Let an interpretation and an assignment $\rho$ be given. The
 ***value of a term*** $t$ under $\rho$ is a string, written $\mathrm{val}(t, \rho).$ The table
-defines it by recursion on the length of $t$:
+defines it by recursion on the length of $t$ (§0.10.4). By Lemma 0.1, only one row applies, with one
+choice of parts:
 
 | Term | Value |
 |---|---|
@@ -260,7 +279,7 @@ defines it by recursion on the length of $t$:
 
 **Definition 0.12 (truth of a formula).** Let an interpretation and an assignment $\rho$ be given.
 The table defines when a formula is ***true*** under $\rho,$ by recursion on the number of logical
-marks in the formula:
+marks in the formula (§0.10.4). Again, Lemma 0.1 is used:
 
 | Formula | True under $\rho$ if and only if |
 |---|---|
@@ -277,11 +296,11 @@ A formula is ***true in an interpretation*** if it is true under every assignmen
 
 **Remark.** Reasoning in the second layer is classical. So every formula
 $\varphi \curlyvee \sim\negthinspace\varphi$ is true in every interpretation. This does not make all
-these formulas theorems of the meta-level theories. Their rules are intuitionistic (§0.3), and not
-every true formula can be proved by them.
+these formulas theorems of the meta-level theories, whose rules are intuitionistic (§0.3).
 
 **Two kinds of truth.** Truth in an interpretation must not be confused with truth under a truth
-assignment (§0.7.5).
+assignment (§0.7.5). And neither is meant when an English proof says that $\varphi$ is true for $t$:
+this stands for the formula $\varphi[t/x]$ (§0.4.2).
 
 - Truth in an interpretation belongs to the description of the metatheory, and concerns the formulas
   of $\mathbf M$ and its extensions, which are strings of marks. For example,
@@ -295,18 +314,21 @@ assignment (§0.7.5).
 
 **Smaller numbers.** In this section and in §0.11, we use recursion and induction on $\mathbb N$
 (§0.9.5). The number $k$ is often the length of a string, the number of logical marks in a formula,
-or the number of applications of rules in a proof. As in §0.1.2.2, both methods may use the cases of
-all smaller numbers:
+the number of entries in a proof, or the number of definitions in an extension. As in §0.1.2.2, both
+methods may use the cases of all smaller numbers:
 
 - A proof by induction may suppose the statement for all smaller numbers. This is induction for the
   statement "it is true for all numbers up to $k$" (§0.1.2.2).
-- A definition by recursion may use the values for all smaller numbers. For example, the value of a
-  term is defined from the values of its parts, which are shorter:
-  - Let $X$ be the set of the functions that give a string to each pair of a term and an assignment.
-  - Let $F(k)$ be the element of $X$ that gives every term of length at most $k$ its value, and
-    every longer term the value $\epsilon.$
-  - Then $F(k + 1)$ is obtained from $k$ and $F(k),$ so this is recursion with the number of the
-    step (Lemma 0.23).
+- A definition by recursion may use the values for all smaller numbers. We show this for the values
+  of terms.
+
+**The values of terms.** The value of a term is defined from the values of its parts, which are
+shorter. An interpretation is given.
+
+1. Let $X$ be the set of the functions that give a string to each pair of a term and an assignment, and let $E$ be the function in $X$ all of whose values are $\epsilon.$
+2. For a number $k$ and a function $G$ in $X,$ let $H(k, G)$ be the following function in $X.$ To a term of length $k + 1$ and an assignment, it gives the string that the table of §0.10.2 says, with the values of the parts of the term taken from $G.$ To every other pair, it gives the same string as $G.$
+3. By Lemma 0.23, there is exactly one function $F$ from $\mathbb N$ to $X$ such that $F(0)$ is $E,$ and $F(k + 1)$ is $H(k, F(k))$ for every $k.$
+4. The value of a term of length $k$ under $\rho$ is the string that $F(k)$ gives to the term and $\rho.$ By step 2, $F(k + 1),$ $F(k + 2)$ and so on give the same string to them. So the values have the properties that the table of §0.10.2 states.
 
 **The sets of terms and formulas.** The set $X$ needs a set of all assignments and a set of all
 terms.
@@ -318,22 +340,31 @@ terms.
   given string, and each entry is a variable, a constant, or $f(t_1, \dots, t_k)$ for a function
   mark $f$ of arity $k$ and earlier entries $t_1, \dots, t_k.$ The condition can be written in the
   language of §0.9.2, because the vocabulary of an extension has only finitely many constants and
-  function marks.
+  function marks. These are the terms of §0.2.3.1: a term and its parts, ordered by length, form
+  such a sequence. Conversely, every entry of such a sequence is a term, by induction on its
+  position.
 - *Formulas.* Their set is obtained in the same way, by the forms of §0.2.3.1.
+- *Substitution and proofs.* In the same way, there are a function that gives $\varphi[t/x]$ to
+  $\varphi,$ $t$ and $x,$ and a set of all proofs (Definition 0.3).
 
 We do not write these conditions out.
 
-**The truth of formulas.** Its definition by recursion is obtained in the same way. Here $k$ is the
-number of logical marks, and $F(k)$ is a function to $\lbrace 0, 1 \rbrace.$ It gives 1 to a formula
-with at most $k$ logical marks and an assignment under which it is true, and 0 to all other pairs of
-a formula and an assignment.
+**The truth of formulas.** Its definition by recursion is obtained like that of the values of terms,
+with the number of logical marks in place of the length, and with functions to
+$\lbrace 0, 1 \rbrace,$ where 1 stands for true:
+
+- $E$ gives to the formulas without logical marks what the table of §0.10.3 says, and 0 to all
+  others.
+- $H(k, G)$ gives to the formulas with $k + 1$ logical marks what the table says, with the truth of
+  their parts taken from $G,$ and to all others the same as $G.$
 
 ### 0.10.5 The intended interpretation
 
-$\mathbf M$ and each of its extensions have an ***intended interpretation***. It is fixed in three
-steps:
+$\mathbf M$ and each of its extensions have an ***intended interpretation***, which is fixed in
+three steps:
 
-- The marks of the basic vocabulary denote what §0.2.1 says.
+- The marks of the basic vocabulary denote what §0.2.1 says. For $\mathsf{cond},$ this is also what
+  the axioms Ca and Cb require.
 - Each constant added by a definition denotes a symbol, and different constants denote different
   symbols, as the defining stipulations Constant and Difference require (§0.5.2). Which symbols
   these are is left open. We suppose that they have been chosen.
@@ -347,7 +378,8 @@ strings that represent $k$ and $l$ (§0.5.2) to the string that represents $k + 
 arguments does not belong to the class, its value is $\epsilon.$
 
 **Theorems are true.** If $T$ is $\mathbf M$ or an extension of $\mathbf M,$ then every theorem of
-$T$ is true in the intended interpretation of $T$ (Lemma 0.25).
+$T$ is true in the intended interpretation of $T.$ By Theorem 0.26, the axioms and defining
+stipulations of $T$ are true in it, and by Lemma 0.25, so are all theorems.
 
 **Remark.** The interpretation explains why we choose the axioms that we do, but it is not part of
 $\mathbf M$ or of its extensions: a proof (§0.3) uses only axioms, defining stipulations and rules.
@@ -368,17 +400,21 @@ in these theories.
 
 ### 0.11.1 Substitution
 
-**Lemma 0.24 (substitution).** Let an interpretation be given. Let $\rho$ be an assignment, $t$ a
-term, and $\rho'$ the assignment $\rho[a/x],$ where $a$ is $\mathrm{val}(t, \rho).$ Then:
+**Lemma 0.24 (substitution).** Let an interpretation be given. For every assignment $\rho,$ every
+variable $x$ and every term $t,$ let $\rho'$ be the assignment $\rho[a/x],$ where $a$ is
+$\mathrm{val}(t, \rho).$ Then, for every term $s$ and every formula $\varphi$:
 
 1. $\mathrm{val}(s[t/x], \rho)$ is $\mathrm{val}(s, \rho').$
 2. $\varphi[t/x]$ is true under $\rho$ if and only if $\varphi$ is true under $\rho'.$
 
-*Proof.* The value of a term and the truth of a formula depend only on what the assignment gives
-to their free variables. This is clear from the tables in §0.10.2 and §0.10.3.
+*Proof.* The value of a term and the truth of a formula depend only on what the assignment gives to
+their free variables. This follows from the tables in §0.10.2 and §0.10.3, by induction on the
+length of the term and on the number of logical marks in the formula.
 
-Part 1 is clear from the table for terms. Part 2 is proved by induction on the number of logical
-marks in $\varphi,$ by the form of $\varphi$:
+Part 1 follows from the table for terms, by induction on the length of $s.$ Part 2 is proved by
+induction on the number of logical marks in $\varphi.$ The induction hypothesis is that part 2 is
+true for all formulas with fewer logical marks, and for every assignment, variable and term. We
+distinguish the forms of $\varphi$:
 
 - $\varphi$ is $s \equiv t'$ or $P(s).$ This follows from part 1.
 - $\varphi$ is $\sharp.$ Then so is $\varphi[t/x],$ and $\sharp$ is never true.
@@ -412,8 +448,9 @@ all axioms and all defining stipulations are true. If $\Gamma \vdash \varphi,$ t
 true under every assignment under which all formulas of $\Gamma$ are true. In particular, all
 theorems are true.
 
-*Proof.* By induction on the number of applications of rules. We check that each rule of §0.3
-preserves the property.
+*Proof.* By induction on the number of entries in a proof of $\Gamma \vdash \varphi$ (§0.10.4). By
+the induction hypothesis, the statement holds for the premises of the rule that gives the last
+entry. We show for each rule of §0.3 that it then holds for the conclusion.
 
 - For Assumption and Weakening, this is clear. For Axiom and Stipulation, it is what the lemma
   supposes.
@@ -450,11 +487,15 @@ $\mathsf{cond},$ the class marks other than $\mathsf{Sym},$ and the other functi
 $\ast$ denote: for each of them, exactly one class or function makes them true. We write $c$ also
 for the symbol that a constant $c$ denotes.
 
-*The fundamental axioms* (S1 to S4 and SI) are true, whatever these marks denote. For S1 to S4,
-this is clear from what strings are, and from the fact that any two symbols can be told apart. For
-SI, let $\rho$ be an assignment under which the two premises are true. We show, by induction on
-the length of $a,$ that $\varphi$ is true under $\rho[a/x]$ for every string $a.$ So
-$\bigwedge x\ \varphi$ is true under $\rho.$
+Axioms and defining stipulations are closures (§0.4.1.1). By the table of §0.10.3, a closure is true
+if and only if the formula after its quantifiers is true under every assignment. So we leave these
+quantifiers out.
+
+*The fundamental axioms* (S1 to S4 and SI) are true, whatever these marks denote. For S1 to S4, this
+is clear from the way in which strings are written (§0.9.4), and from the fact that any two symbols
+are the same or not. For SI, let $\rho$ be an assignment under which the two premises are true. We
+show, by induction on the length of $a,$ that $\varphi$ is true under $\rho[a/x]$ for every string
+$a.$ So $\bigwedge x\ \varphi$ is true under $\rho.$
 
 - If $a$ is empty, this is the first premise, by Lemma 0.24.
 - Otherwise, $a$ is $b\ a',$ where $b$ is a symbol. By the induction hypothesis, $\varphi$ is true
@@ -466,8 +507,10 @@ $\bigwedge x\ \varphi$ is true under $\rho.$
 *The axioms for* $\mathsf{cond}.$ Any two strings are the same or not. So Ca and Cb say exactly
 what the value is, for all arguments.
 
-*Definitions.* We go through the definitions in their order. Suppose that it has been shown for all
-earlier marks that what they denote exists and is determined.
+*Definitions.* We use induction on the number of definitions of the extension. If there are none,
+nothing remains to be shown. Otherwise, we consider the last definition, and suppose the theorem for
+the extension by the definitions before it (the induction hypothesis). So what the earlier marks
+denote exists and is determined, and the earlier stipulations are true.
 
 *An inductive definition.* Constant is true, because every constant other than $\epsilon$
 denotes a symbol, and Difference, because different constants have different symbols. Formation
@@ -481,24 +524,17 @@ following condition, for each $i$ and each string $a$:
 Formation is the part from right to left, and Exhaustion the part from left to right. Each $a_j$ is
 shorter than $a,$ because $c$ is a symbol. So the condition says whether $a$ belongs to the class of
 $P_i$ as soon as this is settled for all shorter strings and all of $P_1, \dots, P_r.$ Hence there
-are classes that satisfy the condition, by recursion on the length of $a$ (§0.10.4): in this
-recursion, $F(k)$ says which strings of length at most $k$ belong to the classes. There is only one
-such class for each $P_i,$ by induction on the length of $a.$
-
-These classes consist of the strings that can be built by finitely many applications of Formation:
-
-- Every string that can be built in this way belongs to its class, by the condition from right to
-  left, used once for each application.
-- Conversely, every $a$ in the class of $P_i$ can be built in this way. We show this by induction on
-  the length of $a.$ By the condition, $a$ is $c\ a_1 \cdots a_k.$ Each $a_j$ for which $Q_j$ is one
-  of $P_1, \dots, P_r$ is shorter than $a,$ so it can be built. One more application of Formation
-  then builds $a.$
+are classes that satisfy the condition, by recursion on the length of $a,$ as for the values of
+terms in §0.10.4: once it is settled which strings of length at most $k$ belong to the classes, the
+condition says which strings of length $k + 1$ do. There is only one such class for each $P_i,$ by
+induction on the length of $a.$
 
 *Function definitions.* The class marks in $\delta$ and $\delta_i$ are earlier ones. So for any
 given parameters, it is settled whether $\delta$ or $\delta_i$ is true. If it is left out, it counts
-as true. For each form, we show that for any given arguments exactly one stipulation applies, and
-which value it requires. At the end, we conclude that there is exactly one such function for each
-new function mark.
+as true. We say that a stipulation *applies* to given arguments if they have the form that it shows
+to the left of $\equiv,$ and its premises are true. For each form, we show that for any given
+arguments exactly one stipulation applies, and which value it requires. At the end, we conclude that
+there is exactly one such function for each new function mark.
 
 *An explicit definition.* If $\delta$ is true, only Explicit applies, and says that the value of
 $f$ is that of $e.$ Otherwise, only Outside applies, and the value is $\epsilon.$
@@ -511,11 +547,11 @@ other arguments are given to $\vec y$ in what follows.
 - If $\delta$ is true and $a$ is empty, only Empty applies. It says that the value is that of
   $e_0.$
 - Otherwise, $\delta$ is true, and $a$ is $b\ a'$ in exactly one way, where $b$ is a symbol. Only
-  Symbol applies. It says that the value is that of $e_1$ when $z$ is given $b,$ and $x$ is
-  given $a'.$ Every recursive call in $e_1$ has $x$ as its last argument. Since $a'$ is shorter
-  than $a,$ the value of the call is known by the induction hypothesis, whatever its other
-  arguments are. So the value of $e_1$ is determined, working from the innermost recursive calls
-  outwards.
+  Symbol applies. It says that the value is that of $e_1$ when $z$ is given $b,$ and $x$ is given
+  $a'.$ Every recursive call in $e_1$ has $x$ as its last argument. Since $a'$ is shorter than $a,$
+  the value of the call is known by the induction hypothesis, whatever its other arguments are. So
+  the value of $e_1$ is determined: we compute it as the table of §0.10.2 says, and use for each
+  recursive call the value that is already known.
 
 *A structural recursion.* We show the same, by induction on the length of the last argument $a,$ for
 all the functions that the new function marks denote together. Either $a$ belongs to the class of
@@ -545,9 +581,9 @@ and only if the value for each choice of arguments is the one that we have just 
   exactly one function with these values, by function comprehension (§0.9.3.1).
 - In the two forms of recursion, the value for a last argument $a$ is described from values for last
   arguments that are shorter than $a.$ So there are functions with these values, by recursion on the
-  length of the last argument (§0.10.4). In this recursion, $F(k)$ says which values the functions
-  have for last arguments of length at most $k.$ There is only one function for each new function
-  mark, by the induction above. ∎
+  length of the last argument (§0.10.4). From the values for last arguments of length at most $k,$
+  we get those for last arguments of length $k + 1,$ as just described. There is only one function
+  for each new function mark, by the induction above. ∎
 
 **Remark.** Theorem 0.26 justifies the definitions of §0.5. The defining stipulations of an
 extension can all be true together. Once the symbols for the constants are chosen, there is exactly
@@ -558,11 +594,6 @@ they are true.
 different constants have different symbols. Another choice only exchanges some symbols for others in
 all strings. This is why §0.10.5 can leave the choice open.
 
-**Remark.** By definition, the variables range over all strings, and over nothing else. The axioms
-cannot enforce this. If variables may range over other objects than strings, there are further
-interpretations in which all axioms and defining stipulations are true. This is why an
-interpretation must be described from the outside, and not only by the axioms.
-
 ### 0.11.4 Consistency
 
 A theory is ***consistent*** if $\sharp$ is not one of its theorems.
@@ -571,11 +602,11 @@ A theory is ***consistent*** if $\sharp$ is not one of its theorems.
 $\mathbf M.$
 
 *Proof.* Let an extension of $\mathbf M$ be given, possibly $\mathbf M$ itself. Choose a different
-symbol for each of its constants other than $\epsilon.$ By Theorem 0.26, the extension has an
-interpretation in which all its axioms and defining stipulations are true. By Lemma 0.25, all its
-theorems are true in this interpretation. But $\sharp$ is never true. ∎
+symbol for each of its constants other than $\epsilon$ (principle 4 of §0.9.3.1). By Theorem 0.26,
+the extension has an interpretation in which all its axioms and defining stipulations are true. By
+Lemma 0.25, all its theorems are true in this interpretation. But $\sharp$ is never true. ∎
 
 **Remark.** Corollary 0.27 is a statement about provability. By coding formulas and proofs as
 strings (§0.6.2.5), it can also be stated in an extension of $\mathbf M.$ But by Gödel's second
-incompleteness theorem, an extension in which $+$ and $\cdot$ are defined (§0.8) cannot prove its
-own consistency.
+incompleteness theorem (§0.A.9), which we do not prove, an extension in which $+$ and $\cdot$ are
+defined (§0.8) cannot prove its own consistency.
