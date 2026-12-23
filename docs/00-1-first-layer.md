@@ -90,6 +90,9 @@ Both methods are also used for strings of signs, instead of numbers:
   prove by induction on the length of $a$ that the notation stands for something definite with every
   $a.$ If it does so with all shorter strings of signs, then its definition says what it stands for
   with $a.$
+- *A property* of strings of signs can be defined by recursion on the length in the same way. Whether
+  $a$ has the property may depend on which shorter strings of signs have it. So for every $a,$ it is
+  settled whether $a$ has it.
 
 ### 0.1.3 The description
 
@@ -220,17 +223,23 @@ This subsection has four parts: *How they are formed* (§0.2.3.1), *Recognizing 
 
 #### 0.2.3.1 How they are formed
 
-Terms and formulas are formed by the following rules. The sign $::=$ is read "has one of
-the forms", and $\mid$ separates the forms. Each schematic letter may be replaced by anything
-that it ranges over. The terms and formulas used must already be formed.
+We define which strings of marks are terms, and then which are formulas. Both definitions are
+recursions on the length (§0.1.2.3). A string of marks is a term if it has one of the forms in the
+first line, and a formula if it has one of the forms in the second line. The sign $::=$ is read "has
+one of the forms", and $\mid$ separates the forms:
 
 $$t ::= x \mid c \mid f(t_1, \dots, t_k) \qquad (f \text{ of arity } k)$$
 
 $$\varphi ::= s \equiv t \mid P(t) \mid \sharp \mid (\varphi \curlywedge \psi) \mid (\varphi \curlyvee \psi) \mid (\varphi \Rightarrow \psi) \mid \bigwedge x\ \varphi \mid \bigvee x\ \varphi$$
 
-Here $t_1, \dots, t_k$ is a list of $k$ terms (§0.2.2). For example, $\mathsf{Sym}(\mathsf v_0)$ is
-a formula by the second form, and so $\bigwedge \mathsf v_0\ \mathsf{Sym}(\mathsf v_0)$ is a formula
-by the form before the last.
+Each schematic letter stands for anything that it ranges over (§0.2.2). So $t_1, \dots, t_k$ is a
+list of $k$ terms, and the definition of terms uses itself for $t_1, \dots, t_k.$ In the same way,
+the definition of formulas uses itself for $\varphi$ and $\psi$ on the right side. This is allowed in
+a recursion on the length, because these parts are shorter than the whole string of marks.
+
+**Example.** $\mathsf{Sym}(\mathsf v_0)$ is a formula by the second form. So
+$\bigwedge \mathsf v_0\ \mathsf{Sym}(\mathsf v_0),$ which is longer, is a formula by the form before
+the last.
 
 #### 0.2.3.2 Recognizing them
 

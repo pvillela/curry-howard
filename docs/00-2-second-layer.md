@@ -47,7 +47,8 @@ element. The language has:
 - terms. A term is a variable or a name of an element.
 
 We write $s, t$ and $u$ for terms, $S$ for a name of a set, and $\varphi$ and $\psi$ for conditions.
-The conditions are the following:
+The table shows the forms of conditions. As for formulas (§0.2.3.1), this is a recursion on the
+length: the conditions $\varphi$ and $\psi$ in the last two rows are shorter than the whole.
 
 | Condition | Says that |
 |---|---|
