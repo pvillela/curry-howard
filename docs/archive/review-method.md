@@ -116,3 +116,4 @@ on.
 | 2026-12-23 | Method written | |
 | 2026-12-23 | Test, round 1: agents started from the session | Void: the readers had been shown the author's remarks on the test passages |
 | 2026-12-23 | Test, round 2: separate processes, one reader for each text | Failed: 2 of 5, 2 of 4 and 1 of 4 findings. The readers left out what they could work out by themselves. The instructions were split in two and made stricter |
+| 2026-12-23 | Test, round 3: one foundations reader and two sentence readers for each text | Passed: 5 of 5, 4 of 4 and 3 of 4 findings. Missed: 3 (b), $k$ where $k + 1$ is needed. All other findings were read, and far fewer than half are wrong. Many of them also apply to the present text and are used in the next steps |
