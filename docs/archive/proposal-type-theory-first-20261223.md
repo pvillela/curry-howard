@@ -367,8 +367,8 @@ The trial begins with signs, and not with chapter 3, because chapter 3 cannot be
 chapters before it. It also tests the main claim of this proposal: that a type theory can be built
 from lists of signs in a way that the reader can follow.
 
-If the trial convinces, design.md is rewritten first. Its §2.2, §3, §4 and §7 would change most. The
-work on chapter 0 and on the typed $\mathbf M$ would then stop.
+On 2026-12-24, the author chose this approach, and [design.md](design.md) was rewritten for it. Where
+the two differ on the plan of the book, design.md wins. Part 2 of the trial has not been written.
 
 ## 10. Sources
 

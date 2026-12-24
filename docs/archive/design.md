@@ -1,236 +1,282 @@
-# Design: A Rigorous Exposition of the Curry–Howard Correspondence
+# Design: a rigorous exposition of the Curry–Howard correspondence, built on one type theory
 
-> **Status (2026-12-24).** This describes the earlier plan, in which the base is a metatheory. Its
-> files are on the branches `metatheory` and `typed-metatheory`. The book now follows
-> [proposal-type-theory-first-20261223.md](proposal-type-theory-first-20261223.md). Of this
-> document, only the rendering rules of §5 are known to apply unchanged. The rest has not been
-> revised yet.
+What the book contains, how it is built, and how the work is done. Rewritten on 2026-12-24 for the
+type-first book, after the author accepted the decisions in §8 of
+[proposal-type-theory-first-20261223.md](proposal-type-theory-first-20261223.md). The proposal gives
+the reasons. Where the two differ on the plan of the book, this document wins.
 
-Decisions settled in a design interview on 2026-12-11, refining
-[Prompt-20261211.md](Prompt-20261211.md). The chapters, and any later revision
-of them, are checked against this document.
+The design of the earlier book, which was settled in an interview on 2026-12-11, is on the branch
+`metatheory`. §10 says what changed.
+
+Three marks are used:
+
+- **Decided**: the author has decided this.
+- **Kept**: this was decided for the earlier book, between 2026-12-11 and 2026-12-22, and still fits.
+- **Proposed**: the author has not decided this yet. Points marked in this way need no decision before
+  the work goes on.
 
 ## 1. Goal
 
-A rigorous, formal exposition of the Curry–Howard correspondence with no
-hand-waving. Type theory is constructed and explained, not assumed. The reader
-is learning Lean 4 in parallel.
+*Kept.* A rigorous, formal exposition of the Curry–Howard correspondence with no hand-waving. Type
+theory is constructed and explained, not assumed. The reader learns Lean 4 in parallel.
 
-## 2. Assumed background and metatheory
+*Decided 2026-12-24.* The book describes one type theory, $\mathbf T,$ starting from written signs.
+From chapter 4 on, it works inside $\mathbf T.$ Logics, λ-calculi and set theory are then studied in
+$\mathbf T.$ $\mathbf T$ is chosen as a part of the theory of Lean, so that Lean can check the later
+chapters.
 
-### 2.1 Assumed of the reader
+**The reader** is described in the introduction of
+[style-rules-type-first.md](style-rules-type-first.md). The reader has studied mathematics beyond a
+first college level, need not know logic or type theory, and wants a rigorous foundation.
 
-Familiarity with: BNF grammars; functions and relations as informal notions;
-proof by induction on ℕ; the idea of a formal language; the *syntax* of
-first-order logic, used only as notation in the metalanguage. Every proof
-system and every type system is built from scratch.
+## 2. Foundation
 
-### 2.2 The metatheory (chapter 1)
+### 2.1 Three levels
 
-ZFC is **not** assumed: it would place a powerful formal theory in the
-background of a work whose point is to build formal systems from nothing.
-Instead the metatheory is made explicit and first-class:
+*Decided.* Chapter 0 explains them to the reader.
 
-1. **Object language vs metalanguage.** The distinction is stated explicitly.
-   The regress must stop at an informal but precisely delimited metalanguage;
-   the text says so and says exactly where it stops.
-2. **Objects.** The primitive objects are strings over symbols. The
-   expressions of an inductive definition (terms, types, contexts,
-   derivations) are strings in prefix form, `c t₁ … tₖ`, where each constructor
-   symbol `c` has a fixed signature and constants have arity 0. A signature is
-   itself a string, built from symbols of a second kind, the class symbols.
-   Distinctness and injectivity of constructors are proved by a unique-splitting
-   lemma, not assumed. "Tree" names a way of picturing an expression. No sets in the ZFC
-   sense. *(Amended 2026-12-11 in the chapter 1 review; originally, finite
-   trees were primitive.)*
-3. **Reasoning principles, listed exhaustively.** Intuitionistic first-order
-   logic over a single kind of object, strings; simple assumptions about strings
-   and about each inductive definition; definition by structural recursion; and
-   induction on the natural numbers, from which structural induction and rule
-   induction are derived. The exact list is in
-   [metalanguage-spec.md](https://github.com/pvillela/curry-howard/blob/metatheory/docs/archive/metalanguage-spec.md), with its sources, and chapter 1
-   must agree with it. Any classical step is flagged. Strength:
-   roughly Heyting arithmetic. Inductive definitions and rule sets are not
-   objects, so theorems about all of them are schemas. No statement may contain
-   an inductive definition that varies with a quantified object. *(Added
-   2026-12-13 after an audit of chapter 1.)*
-4. **Strength notes.** Each major theorem carries a note stating what it
-   actually requires of the metatheory, and whether its proof is
-   constructive.
-5. **Normalization.** For λ→ and λP the primary strong normalization proof is
-   Joachimski–Matthes (inductive characterization of SN terms, nested
-   structural induction, formalizable in arithmetic). Tait's reducibility
-   method is given second, with an exact account of why, done naively, it is a
-   per-type schema and what stronger metatheory makes it uniform. For System F,
-   reducibility candidates require impredicative second-order comprehension;
-   SN for F implies the consistency of second-order arithmetic, so by Gödel's
-   second incompleteness theorem no weaker metatheory proves it. Stated and
-   cited, not proved.
-6. **Addendum (appendix C).** How the exposition would differ under a
-   classical metatheory (roughly Peano arithmetic).
+| Level | What it is | What may be used there |
+|---|---|---|
+| The description | English, restricted to exact forms of statements | what §1.1 of the book takes as given |
+| $\mathbf T$ | the theory in which the book works | the rules of $\mathbf T$ |
+| Systems studied in $\mathbf T$ | logics, λ-calculi, set theory | the rules of the system |
 
-The Lean sections note that Lean's own foundation is a further, much stronger
-metatheory.
+ZFC is not assumed on any level.
+
+### 2.2 The description
+
+*Decided.* It is finitary: it speaks only about numbers, signs and lists, and not about sets. What
+is taken as given is stated in §1.1, once and completely:
+
+- numbers, signs and lists;
+- functions given by equations of three exact forms;
+- the rules of intuitionistic logic;
+- induction on numbers, for the statements that §1.1 defines.
+
+Everything else is defined or proved from this. The strength is that of Heyting arithmetic.
+
+### 2.3 The theory $\mathbf T$
+
+*Decided*, except where marked:
+
+- *Functions*: dependent function types. Arrows are the special case.
+- *Universes*: $\mathsf U_0, \mathsf U_1, \dots,$ where each is an element of the next.
+- *Inductive types and families*, by a general form of definition, and not by a fixed list of types.
+  Each comes with its constructors and one recursor, which serves for recursion and induction. The
+  form allows families with parameters and indices, one type at a time. In the arguments of a
+  constructor, the new type occurs only as the type of the argument, or as the type of the values of
+  a function. This is a part of what Lean allows. The exact form, with its universes, still has to
+  be written out.
+- *Equality by computation* is a judgment. It is derived step by step, by rules that a proof names.
+- *Bound variables* have names. Expressions that differ only in these names are equal by
+  computation.
+- *Names* may be given to expressions.
+- *Left out*: Lean's `Prop`, proof irrelevance, quotients, the axioms of classical logic, and a rule
+  that would make pattern matching available as in Lean. Chapter 23 discusses them.
+- *Strength.* $\mathbf T$ may be much stronger than arithmetic, as long as it is built from signs.
+
+The rules are introduced in stages, over chapters 3 to 9. After chapter 9, they do not change.
+Chapter 3 gives the rules for functions and universes in full, and does not begin with functions
+without dependence. So they are stated once, and chapter 5 is about how they are used. Each
+type of chapters 4 to 8 is introduced with its own rules. Chapter 9 gives the general form, and shows
+that these rules are cases of it.
+
+### 2.4 What is proved about $\mathbf T,$ and what is cited
+
+| Claim | Treatment |
+|---|---|
+| Unique reading, and substitution gives expressions | proved in the description |
+| Whether a list of judgments is a derivation can be checked by comparing signs | stated in §0.1.1 of the book, and shown with an example in chapter 3; not proved so far |
+| Consistency, normalization, and decidability of equality by computation | cited, with an exact statement of what was proved for which theory |
+| Why the description cannot be expected to prove consistency | explained in §0.6 of the book, and in chapter 10 |
+
+### 2.5 Strength notes
+
+*Kept in a new form.* Each major theorem of part II has a note. It says which universes the proof
+uses, and whether Heyting arithmetic would be enough, if this is known. A claim about strength is
+proved or cited.
 
 ## 3. Scope
 
-| Logic ↔ type system | Treatment |
-|---|---|
-| Implicational intuitionistic propositional logic ↔ λ→ | Full |
-| Adding ∧, ∨, ⊤, ⊥ ↔ ×, +, 1, 0 | Full |
-| Many-sorted first-order intuitionistic logic ↔ λP with Σ, +, ⊥ | Full |
-| Martin-Löf type theory (Π, Σ, +, 0, 1, Id, ℕ, universes) | Definitions only, no metatheory |
-| Calculus of Inductive Constructions; Lean's `Prop`, proof irrelevance, impredicativity | Rigorous survey |
-| Second-order propositional logic ↔ System F | Chapter: definitions and correspondence theorem; SN stated and cited |
-| Classical logic ↔ control operators (λμ, callcc) | Rigorous survey |
-| Intuitionistic logic (→, ∧, ⊤) ↔ free cartesian closed category (Lambek) | Full (§3.5) |
-| Hilbert-style axioms ↔ S/K combinators | Rigorous survey |
-| Type inference (formal) | Full |
-| Type inference in Rust and Lean 4 | Descriptive, not formal |
-| ZFC as a formal system over the metatheory | Full for the parts listed in §3.4, otherwise survey |
-| General category theory, developed in ZFC | Full for the parts listed in §3.6, otherwise survey |
+| Subject | Treatment | Chapter |
+|---|---|---|
+| The type theory $\mathbf T$ | Full description; theorems about it as in §2.4 | 1–10 |
+| A small logic ↔ part of $\mathbf T,$ proved from the outside | Full | 6 |
+| Intuitionistic propositional logic with →, ∧, ∨, ⊤, ⊥ ↔ λ→ with ×, +, 1, 0, proved in $\mathbf T$ | Full | 11–14 |
+| Intuitionistic logic (→, ∧, ⊤) ↔ free cartesian closed category (Lambek) | Full (§3.4) | 16 |
+| Second-order propositional logic ↔ System F | Definitions and correspondence theorem; strong normalization stated and cited | 17 |
+| Many-sorted first-order intuitionistic logic ↔ λP with Σ, +, ⊥ | Full | 18 |
+| Type inference (formal) | Full (§3.2) | 19 |
+| Type inference in Rust and Lean 4 | Descriptive, not formal (§3.3) | 20 |
+| Classical logic ↔ control operators (λμ, callcc) | Rigorous survey | 21 |
+| Hilbert-style axioms ↔ S/K combinators | Rigorous survey | 22 |
+| `Prop`, proof irrelevance, impredicativity, quotients, choice | Rigorous survey | 23 |
+| ZFC as a system studied in $\mathbf T$ | Full for the parts listed in §3.5, otherwise survey | 24 |
+| General category theory, developed in $\mathbf T$ | Full for the parts listed in §3.6, otherwise survey | 25 |
 
-### 3.1 Metatheorems fully proved for the core system
+### 3.1 Theorems fully proved for the core system
 
-Substitution lemma; weakening; uniqueness of types; subject reduction;
-progress; Church–Rosser via Tait–Martin-Löf parallel reduction; strong
-normalization (Joachimski–Matthes, then Tait); weak normalization;
-consistency and the subformula property as corollaries.
+*Kept.* Substitution lemma; weakening; uniqueness of types; subject reduction; progress;
+Church–Rosser by parallel reduction (Tait and Martin-Löf); strong normalization; weak normalization;
+consistency and the subformula property.
 
-For λP: substitution, conversion, Church–Rosser, subject reduction, strong
-normalization by erasure into λ→ (Harper–Honsell–Plotkin), and the
-correspondence with first-order logic.
+For λP: substitution, conversion, Church–Rosser, subject reduction, strong normalization by erasure
+into λ→ (Harper, Honsell and Plotkin), and the correspondence with first-order logic.
 
-### 3.2 Type inference (chapter 10), full rigor
+**Normalization and consistency** (chapter 15) are proved in this order:
 
-- Curry-style λ→; its relation to Church style (erasure, a theorem in each
-  direction). Type inference reconstructs the proposition a proof proves; its
-  dual, proof search, finds a term for a given type.
-- First-order unification (Robinson): termination, soundness, most-general
-  unifier, all proved.
-- Principal types for λ→ (Hindley), via constraint generation and
-  unification, proved.
-- Hindley–Milner `let`-polymorphism and Algorithm W: soundness and
-  completeness stated, soundness proved.
-- Undecidability of inference for System F (Wells 1999): stated and cited.
+1. *Consistency, directly.* Each formula is mapped to a type of $\mathbf T,$ and each derivation to
+   an element of it. This is the proof of §2.3 of the proposal.
+2. *Strong normalization by the method of Joachimski and Matthes*, with an inductive description of
+   the normalizing terms.
+3. *Strong normalization by Tait's method.* In $\mathbf T,$ reducibility can be defined by recursion
+   on types, with a universe. So this is one proof for all types.
+
+For System F, strong normalization is stated and cited. That $\mathbf T$ cannot prove it is
+expected, and has to be checked before the chapter says so.
+
+### 3.2 Type inference (chapter 19)
+
+*Kept.*
+
+- Curry-style λ→, and its relation to Church style: erasure, with a theorem in each direction. Type
+  inference finds the proposition that a proof proves. Proof search finds a term for a given type.
+- First-order unification (Robinson): termination, soundness and most general unifiers, all proved.
+- Principal types for λ→ (Hindley), by constraints and unification, proved.
+- Hindley–Milner polymorphism and Algorithm W: soundness and completeness stated, soundness proved.
+- Undecidability of type inference for System F (Wells 1999): stated and cited.
 - Bidirectional type checking: soundness proved.
+- *New:* how a computer finds the steps that show that two expressions of $\mathbf T$ are equal by
+  computation. That this always works is cited (§2.4).
 
-### 3.3 Type inference in practice (chapter 11)
+### 3.3 Type inference in practice (chapter 20)
 
-Marked **descriptive, not formal**. Every claim about a real implementation
-cites documentation or papers rather than being asserted. Each mechanism is
-mapped onto the formal chapter it extends.
+*Kept.* Marked **descriptive, not formal**. Every claim about a real implementation cites
+documentation or papers. Each mechanism is related to the formal chapter that it extends.
 
-- **Rust:** HM-style local inference without `let`-generalization; trait
-  resolution as Horn-clause proof search; lifetime inference as region
-  constraint solving.
-- **Lean 4:** bidirectional elaboration; metavariables; undecidability of
-  higher-order unification (Huet) and decidability of the pattern fragment
-  (Miller); instance search as proof search; tactics as interactive
-  construction of a term for a proposition.
+- **Rust:** local inference in the style of Hindley and Milner, without generalization at `let`;
+  trait resolution as proof search with Horn clauses; lifetime inference as solving region
+  constraints.
+- **Lean 4:** bidirectional elaboration; metavariables; undecidability of higher-order unification
+  (Huet) and decidability of the pattern fragment (Miller); instance search as proof search; tactics
+  as interactive construction of a term for a proposition.
 
-### 3.4 Set theory (chapter 14)
+### 3.4 The free cartesian closed category (chapter 16)
 
-*(Added 2026-12-13.)* ZFC is an object of study, like λ→. The metatheory does
-not come to rest on it. Two limits are stated at the start of the chapter:
+*Kept.* The free cartesian closed category on the atoms is a formal system with the judgments
+$f : A \to B$ and $f = g : A \to B.$ It corresponds to λ→ with × and 1 up to βη-equality: there are
+translations in both directions, which preserve derivable equality, and are inverse to each other up
+to it. Full proofs, in $\mathbf T.$ This completes the Curry–Howard–Lambek correspondence.
+βη-equality for →, × and 1 is defined in chapter 13 for this purpose.
 
-- The metatheory can neither exhibit a model of ZFC nor prove ZFC consistent
-  (Gödel's second incompleteness theorem, if ZFC is consistent). "Constructing a
-  set" in ZFC means deriving that exactly one set has a given property.
-- Formulas of ZFC are objects of the metatheory. So "for every formula φ, ZFC
-  derives …" is a single metatheorem, although it is a schema from the point of
-  view of ZFC.
+### 3.5 Set theory (chapter 24)
 
-Full proofs:
+ZFC is studied in $\mathbf T,$ like λ→. The book does not come to rest on it.
 
-1. **The system.** First-order logic (chapter 9) with `=` and `∈`. Separation,
-   Replacement and ∈-induction are rules without premises that have a
-   metavariable ranging over formulas, so ZFC is a finite rule set in the sense
-   of chapter 1.
-2. **Choice implies excluded middle** (Diaconescu). The base logic is
-   intuitionistic, and Foundation is stated as ∈-induction, because its usual
-   form already implies excluded middle. Adding Choice gives full ZFC. Compare
-   Lean's `Classical.em`.
-3. **Definitions.** Defined relation and function symbols can be eliminated, and
-   adding them is conservative. This justifies ordinary mathematical prose as
-   shorthand for derivations.
-4. **Basic development.** Pairs, functions, ω, recursion on ω. Strings coded as
-   sets, with P2 and P3 of chapter 1 derived in ZFC for the coded expressions.
+Full proofs (*kept*, adapted to $\mathbf T$):
+
+1. **The system.** The first-order logic of chapter 18 with `=` and `∈`. Separation, Replacement and
+   ∈-induction are axiom schemas, one axiom for each formula. In $\mathbf T,$ "for every formula" is
+   part of a single theorem.
+2. **Choice implies excluded middle** (Diaconescu). The logic is intuitionistic, and Foundation is
+   stated as ∈-induction, because its usual form already implies excluded middle. Adding Choice
+   gives full ZFC. Compare Lean's `Classical.em`.
+3. **Definitions.** Defined relation and function symbols can be eliminated, and adding them is
+   conservative. This justifies ordinary mathematical prose as shorthand for derivations.
+4. **Basic development.** Pairs, functions, ω, recursion on ω. Strings of signs coded as sets, with
+   recursion and induction for them derived in ZFC.
 5. **Ordinals** and transfinite recursion.
 
-Survey, with citations:
+*New, decided with the proposal:* sets as trees in $\mathbf T,$ which gives a model of a constructive
+set theory (Aczel).
 
-- Cardinals.
-- Independence, as a translation of derivations: relative consistency is a
-  statement about strings, provable in the metatheory. Constructible sets and
-  forcing are described as translations of formulas, defined by recursion on
-  the formula. No forcing proofs.
-- The link to Curry–Howard: ZFC proofs as terms over axiom constants, and why
-  those constants block computation; Aczel's interpretation of sets as trees in
-  type theory; the strength of ZFC compared with Lean.
+Survey, with citations: cardinals; relative consistency and independence as statements about
+derivations, with constructible sets and forcing described as translations of formulas, and no
+forcing proofs; ZFC proofs as terms over constants for the axioms, and why these constants block
+computation; the strength of ZFC compared with $\mathbf T$ and with Lean.
 
-### 3.5 The free cartesian closed category (chapter 6)
+**Limits**, stated at the start of the chapter: that $\mathbf T$ proves neither the consistency of
+ZFC nor the existence of a model is expected from Gödel's second incompleteness theorem and the
+known results on strength. The chapter says exactly what is cited for this.
 
-*(Added 2026-12-13; replaces the survey of cartesian closed categories that was
-planned together with classical logic.)*
+### 3.6 Category theory (chapter 25)
 
-The free cartesian closed category on the atoms is a formal system with
-judgments `f : A → B` and `f = g : A → B`. It corresponds to λ→ with × and 1 up
-to βη-equality: there are translations in both directions, which preserve
-derivable equality and are inverse to each other up to it. Full proofs, directly
-over the metatheory. The chapter completes the Curry–Howard–Lambek
-correspondence. It depends only on chapters 1–5 and uses no set theory.
+*Decided with the proposal.* It is developed in $\mathbf T,$ and no longer in ZFC. The arrows between
+two objects come with an equality of their own, because $\mathbf T$ does not prove that functions
+with equal values are equal.
 
-βη-equality for →, × and 1 is defined in chapter 4 for this purpose. The
-metatheorems of §3.1 remain about the reduction relation stated there, without η.
+- Full proofs: categories, functors, natural transformations, the Yoneda lemma, adjunctions, and the
+  interpretation of λ→ in any cartesian closed category.
+- Survey: Lawvere's axioms for the category of sets; categories in Lean.
 
-### 3.6 General category theory (chapter 15)
+## 4. Rigour
 
-*(Added 2026-12-13.)* The metatheory cannot quantify over arbitrary categories,
-so general category theory is developed as theorems of ZFC. The chapter depends on
-chapter 14, except for its ordinals and surveys, and on chapter 6.
+- *Decided.* **Proofs** follow §6 of the style rules. In the description, every step names its rule.
+  Proofs inside $\mathbf T$ follow §4.1.
+- *Decided.* **No implicit assumptions.** What a proof uses is given in §1.1, is a rule of
+  $\mathbf T,$ or has been proved. What is cited is marked as cited, and nothing that is proved
+  later rests on it, unless the text says so.
+- *Kept.* **Binding.** Named variables, for $\mathbf T$ as well as for the systems studied.
+  Capture-avoiding substitution is formally defined, with the needed lemmas proved. The variable
+  convention of Barendregt is introduced only after a lemma that justifies it. De Bruijn indices are
+  in appendix B.
+- *Kept.* **Typing.** Church style throughout part II, so that the correspondence is a bijection
+  between derivations and typed terms, and is proved as one. Terms and derivations are defined
+  independently of each other. Curry style appears in chapter 19.
+- *Kept.* **Logic.** Natural deduction with sequents is primary. The tree style is shown once and
+  proved equivalent. The sequent calculus LJ and cut elimination are in appendix A.
+- *Kept.* **Proofs by cases on the form** are written out in every case for the core system. A case
+  may be given by exchanging named signs in another one, if this really gives the proof. Later
+  systems may list only the new cases.
+- *Kept.* **Motivation.** The interpretation of Brouwer, Heyting and Kolmogorov is required
+  motivation, now in chapter 6. The index has a historical note of one page, with primary
+  references. No philosophy beyond that.
 
-1. **In ZFC, full proofs.** Small categories, functors, natural transformations,
-   the Yoneda lemma, adjunctions, and the interpretation of λ→ in any small
-   cartesian closed category. Large categories, such as the category of sets, are
-   given by formulas. Theorems about all of them are single metatheorems that
-   quantify over formulas.
-2. **Survey, with citations.** Lawvere's axioms for the category of sets;
-   categories in type theory, as in Lean.
+**The correspondence before it is a theorem in** $\mathbf T.$ *Decided.* Chapter 6 first describes a
+small logic from signs, and proves from the outside that its derivations correspond to elements of
+types of $\mathbf T.$ Then it adopts the definition: a proposition is a type, and a proof is an
+element of it. Chapter 14 proves the correspondence inside $\mathbf T.$
 
-## 4. Rigor policy
+### 4.1 Proofs inside $\mathbf T$
 
-- **Binding.** Named variables; α-equivalence and capture-avoiding
-  substitution formally defined, with the needed lemmas proved. The Barendregt
-  variable convention is introduced only after a stated lemma that justifies
-  it. De Bruijn indices in appendix B.
-- **Typing.** Church style throughout, so the correspondence is a genuine
-  bijection between derivations and typed terms, proved as one. Curry style
-  appears in chapter 10.
-- **Logic side.** Sequent-style natural deduction (Γ ⊢ A) is primary; tree
-  style shown once and proved equivalent. Sequent calculus LJ and cut
-  elimination in appendix A.
-- **Inductive proofs.** Every case written out for the core system. "Similar"
-  is allowed only for exact mirror cases (inl/inr, fst/snd), and the mirror is
-  named explicitly each time. Extension chapters may list only the new cases.
-- **Motivation.** The BHK interpretation is required motivation in chapter 2.
-  A one-page historical note in the index, with primary references. No
-  philosophy beyond that.
+*Decided 2026-12-24.* A theorem of $\mathbf T$ is a type, and a proof of it is a term with a
+derivation. From chapter 4 on, the text gives such a proof in English, in numbered steps:
+
+- **Phrases.** A fixed table in the book says which English phrase stands for which part of a term.
+  For example, "Suppose $A,$ and call the proof $x$" stands for $\lambda x : A.$ A new phrase is
+  added to the table before it is used.
+- **What is written.** Every step that builds a part of the term is written, and names its rule or
+  lemma. Every step that uses equality by computation is written too.
+- **What is left out.** Only the steps of these two kinds may be left out:
+  1. those showing that an expression is a type, if they use neither the rule Conversion nor a rule
+     whose conclusion is an equation;
+  2. those showing that a context is in order, if the steps for the types declared in it fulfil the
+     same condition.
+
+  Any further kind is added to this list in the book before it is left out.
+- **Universes.** Where the text defines a type, it says in which universe the type is.
+- **Lean.** The full term stands in the section "In Lean 4", where Lean checks its type.
+
+*Why there is a condition.* It is not always obvious that an expression is a type. Let
+$\mathsf{Vec}\ A\ n$ be the type of the lists of $n$ elements of $A.$ An equation between an element
+of $\mathsf{Vec}\ A\ (n + 1)$ and one of $\mathsf{Vec}\ A\ (\mathsf{succ}\ n)$ is a type only
+because $n + 1$ is equal to $\mathsf{succ}\ n$ by computation. And the equation
+$(u \mathbin{+\negthinspace+} v) \mathbin{+\negthinspace+} w = u \mathbin{+\negthinspace+} (v \mathbin{+\negthinspace+} w)$
+is not a type for such lists, although it looks right: the lengths $(n + m) + k$ and $n + (m + k)$
+are not equal by computation. Under the condition, the types fit together sign for sign.
 
 ## 5. Notation and rendering
 
 How the text is written (structure, order, sentences, proofs) is governed by
-[style-rules-type-first.md](style-rules-type-first.md), which takes precedence over this section where they differ. The
-rendering rules below are constraints that those rules respect. *(Added 2026-12-21.)*
+[style-rules-type-first.md](style-rules-type-first.md), which takes precedence over this section
+where they differ. The rendering rules below are constraints that those rules respect.
 
-- Targets: Typora (LaTeX enabled) and GitHub. Use the MathJax subset both
-  render: `$…$`, `$$…$$`, `\dfrac`, `array`.
-- Inference rules: `$$\dfrac{\text{premises}}{\text{conclusion}}\ (\textsf{rule})$$`.
-  Derivation trees are nested `\dfrac`. No `bussproofs`: GitHub does not load
-  it. Exception: the rules of logic of the meta-level theories (§0.3.1) are set
-  out in a table, with the columns Rule, Premises and Conclusion, because there
-  are many of them and proofs refer to them by name. *(Exception added
-  2026-12-22.)*
+- Targets: the site built with mdBook, Typora (LaTeX enabled) and GitHub. Use the MathJax subset that
+  all of them render: `$…$`, `$$…$$`, `\dfrac`, `array`.
+- Rules of $\mathbf T$ and of the description are set out in tables, with a name for each rule. For
+  the systems of part II, inference rules may also be written as
+  `$$\dfrac{\text{premises}}{\text{conclusion}}\ (\textsf{rule})$$`, and derivation trees as nested
+  `\dfrac`. No `bussproofs`: GitHub does not load it.
 - GitHub runs Markdown over the formulas before MathJax sees them, so the
   following rules apply. *(Added 2026-12-12, after testing against GitHub's
   renderer; `\textsc` was specified originally, but GitHub's converter
@@ -259,95 +305,139 @@ rendering rules below are constraints that those rules respect. *(Added 2026-12-
   `node tools/check.mjs docs/<chapter>.md`. Its header gives the one-time
   install command.
 - The index carries a notation table; each symbol is introduced before use.
-- A term is set in bold italics, `***term***`, at the place where it is defined
-  (inside its definition block, style-rules-type-first.md §1.3) and nowhere else. Plain
-  italics are for emphasis, labels such as *Proof*, and mentions before the
-  definition, which only an overview may make (style-rules-type-first.md §2).
-- Metalanguage connectives and quantifiers (*and*, *or*, *if … then*, *not*, *for
-  all*, *there exists … such that*, *absurdity*) are in italics wherever the text
-  shows a statement: displayed, quoted, or given as the meaning of a name such as
-  $\varphi$. In a formula, use `\textit{…}`. In all other sentences they are plain.
-  Code font is for Lean only. *(Added 2026-12-13 in the chapter 1 review.)*
+- A term is set in bold italics, `***term***`, at the place where it is defined, and nowhere else
+  (style-rules-type-first.md §1.3). Plain italics are for emphasis, labels such as *Proof*, and
+  mentions before the definition, which only an introduction may make (§2 there).
+- Code font is for Lean and for file names only.
 
 ## 6. Pedagogy
 
-- Worked examples in every chapter: each proof shown side by side with its
+- *Kept.* Worked examples in every chapter. In part II, each proof is shown side by side with its
   term, and each normalization step with its reduction step.
-- Exercises at the end of each chapter; solutions in appendix D.
-- Each chapter ends with a clearly separated **"In Lean 4"** section quoting
-  its Lean module verbatim. Illustration, not proof.
+- *Kept.* Exercises at the end of each chapter; solutions in appendix C.
+- *Kept, extended.* From chapter 4 on, each chapter ends with a separate section **"In Lean 4"**, which
+  quotes its Lean module. The text contains the proofs. Lean checks them, but does not replace them.
+  *Decided:* the Lean version of a theorem stands only in this section, and not next to the theorem.
 
 ## 7. Layout
 
 ### 7.1 Documents (`docs/`)
 
+The chapter plan is that of §4 of the proposal. The file names are *proposed*.
+
+**Part I. The type theory**
+
 | File | Content |
 |---|---|
-| `00-index.md` | Roadmap, dependency graph, notation table, historical note, references |
-| `00-metatheory.md` | Introduction to chapter 0, the metatheory. Its parts are in `00-1-first-layer.md` and `00-2-second-layer.md`, and its appendix in `00a-two-layers.md` *(added 2026-12-22)* |
-| `01-metatheory-and-inductive-definitions.md` | Object vs metalanguage, reasoning principles, inductive definitions, structural and rule induction, judgments, derivations |
-| `02-intuitionistic-natural-deduction.md` | BHK; sequent-style ND for →∧∨⊤⊥; equivalence with tree style; detours |
-| `03-untyped-lambda-calculus.md` | Syntax, α, substitution, Barendregt convention justified, β, Church–Rosser |
-| `04-simply-typed-lambda-calculus.md` | Church-style λ→ with ×, +, 1, 0; βη-equality; substitution, weakening, uniqueness of types, subject reduction, progress |
-| `05-the-correspondence.md` | Bijection theorem; normalization ↔ reduction; worked examples |
-| `06-cartesian-closed-categories.md` | Free CCC ↔ λ→ with ×, 1 up to βη (Curry–Howard–Lambek) |
-| `07-normalization.md` | SN (Joachimski–Matthes, Tait); consistency; subformula property; strength notes |
-| `08-system-f.md` | Second-order propositional logic ↔ F; SN cited; Gödel note |
-| `09-dependent-types.md` | λP full; MLTT definitions; CIC and Lean survey |
-| `10-type-inference.md` | Curry style, unification, principal types, HM and W, bidirectional typing, undecidability for F |
-| `11-type-inference-in-practice.md` | Rust and Lean 4, descriptive, cited |
-| `12-classical-logic.md` | λμ and callcc (survey) |
-| `13-hilbert-systems-and-combinators.md` | Hilbert ↔ S/K; bracket abstraction (survey) |
-| `14-set-theory.md` | ZFC as a formal system; choice implies excluded middle; definitions; ω, coded strings, ordinals; cardinals and independence (survey) |
-| `15-category-theory.md` | General category theory in ZFC; categories as a foundation (survey) |
-| `appendix-a-sequent-calculus.md` | LJ and cut elimination |
-| `appendix-b-de-bruijn-indices.md` | The fully formal alternative to named variables |
-| `appendix-c-classical-metatheory.md` | How a classical metatheory would differ |
-| `appendix-d-solutions.md` | Exercise solutions |
+| `index.md` | Roadmap, dependencies, notation table, historical note, references |
+| `00-theories-and-metatheory.md` | Theories; object language and metalanguage; the three levels; where the description begins |
+| `01-numbers-signs-and-lists.md` | What is taken as given; how proofs are written; numbers, lists, inductive definitions |
+| `02-expressions.md` | Signs, expressions, unique reading, free and bound variables, substitution |
+| `03-judgments-and-derivations.md` | Contexts, rules for functions and universes, equality by computation, checking a derivation |
+| `04-data-and-recursion.md` | Truth values, natural numbers, pairs, sums, lists, the empty type |
+| `05-dependent-types.md` | Families of types, dependent pairs, induction as recursion with dependent types |
+| `06-propositions-as-types.md` | Motivation; the correspondence for a small logic; the logical signs as types; what is not provable |
+| `07-proofs-in-english.md` | How a written proof stands for a term, and how it looks in Lean |
+| `08-equality.md` | The type of equalities; 0 is not a successor; deciding equality; what cannot be proved about functions |
+| `09-inductive-definitions.md` | The general form, families, rule induction, inversion |
+| `10-what-the-theory-is.md` | Consistency, strength, normalization, limits of the description; with citations |
 
-Ordering principle: each chapter depends only on earlier ones.
+**Part II. Logics and λ-calculi**
+
+| File | Content |
+|---|---|
+| `11-natural-deduction.md` | Intuitionistic propositional logic; equivalence with tree style; detours |
+| `12-untyped-lambda-calculus.md` | Syntax, substitution, the variable convention justified, β, Church–Rosser |
+| `13-simply-typed-lambda-calculus.md` | Church-style λ→ with ×, +, 1, 0; βη-equality; substitution, weakening, uniqueness of types, subject reduction, progress |
+| `14-the-correspondence.md` | Bijection theorem; normalization ↔ reduction; worked examples |
+| `15-normalization-and-consistency.md` | §3.1 above; subformula property |
+| `16-cartesian-closed-categories.md` | §3.4 above |
+| `17-system-f.md` | Second-order propositional logic ↔ System F |
+| `18-dependent-types-as-an-object.md` | First-order logic and λP, defined in $\mathbf T$ and compared |
+| `19-type-inference.md` | §3.2 above |
+| `20-type-inference-in-practice.md` | §3.3 above |
+
+**Part III. Beyond the theory**
+
+| File | Content |
+|---|---|
+| `21-classical-logic.md` | λμ and callcc (survey); classical reasoning compared with that of the book |
+| `22-hilbert-systems-and-combinators.md` | Hilbert systems ↔ S/K; bracket abstraction (survey) |
+| `23-from-the-theory-to-lean.md` | `Prop`, proof irrelevance, quotients, choice, and what each of them adds (survey) |
+| `24-set-theory.md` | §3.5 above |
+| `25-category-theory.md` | §3.6 above |
+| `appendix-a-sequent-calculus.md` | LJ and cut elimination |
+| `appendix-b-de-bruijn-indices.md` | The alternative to named variables |
+| `appendix-c-solutions.md` | Exercise solutions |
+
+Each chapter depends only on earlier ones.
+
+**The trial.** Chapters 0 to 3 exist as a trial in `docs/archive/`, and the site shows them. When the
+author has accepted them, each becomes a file of its own under the name above, without the notes on
+the trial.
 
 ### 7.2 Lean (`lean/`)
 
-A Lake project: `lean/lean-toolchain` (`leanprover/lean4:v4.35.0`),
-`lean/lakefile.lean`, and `lean/CurryHoward/ChNN.lean`, one module per
-chapter. Core Lean 4 only, no Mathlib. `lake build` checks every module, so
-nothing quoted in a chapter is unchecked. `lean/.lake/` is gitignored.
-
-`lean/audit/` holds machine checks of the text's own metatheory, which no chapter
-quotes and `lake build` does not cover. `Audit.lean` checks the string core of
-chapter 1, `Rules.lean` checks §1.7–1.9, and `Spec.lean` is a model of
-`metalanguage-spec.md`. Run each from `lean/`, for example with
-`lake env lean audit/Spec.lean`, whenever the definitions it models change.
+- *Kept.* A Lake project with `lean/lean-toolchain` (`leanprover/lean4:v4.35.0`) and
+  `lean/lakefile.lean`. Core Lean 4 only, no Mathlib. `lake build` checks every module, so nothing
+  quoted in a chapter is unchecked.
+- *Decided with the proposal.* From chapter 4 on, each definition and theorem has a counterpart in
+  `lean/CurryHoward/ChNN.lean`. It is written with recursors, and with types of its own in place of
+  those in Lean that belong to `Prop`, above all equality.
+- *Decided with the proposal.* A script checks for each theorem that it uses no axioms, and that
+  nothing on which it depends belongs to `Prop`. The script does not show that Lean uses only the
+  equalities by computation that $\mathbf T$ has (§5 of the proposal). The chapters name this limit.
+- *Proposed.* `lean/audit/` holds Lean proofs of the lemmas of chapters 1 and 2. They define numbers,
+  signs and lists anew. No chapter quotes them, and `lake build` does not cover them.
 
 ### 7.3 Dev container
 
-`.devcontainer/` is adapted from the Lean tutorial's devcontainer, keeping
-only the host-elan pieces: the same-path `~/.elan` mount, `ELAN_HOME`, the
-PATH line in `setup.sh`, the `leanprover.lean4` extension and the same-path
-`workspaceMount`. It drops Charon, the Rust nightly and Aeneas, the Mathlib
-cache mount and `MATHLIB_CACHE_DIR`, and the `bootstrap.sh` call. The base
-image and the Rust and Node features are unchanged, so Docker's layer cache is
-shared. `devcontainer.env` (secrets) stays gitignored.
+*Kept.* `.devcontainer/` is adapted from that of a Lean tutorial. It keeps the mount of `~/.elan`,
+`ELAN_HOME`, the `PATH` line in `setup.sh`, the extension `leanprover.lean4` and the
+`workspaceMount`. `devcontainer.env` contains secrets and is not tracked by git.
 
 ## 8. Process
 
-1. Write this document.
-2. Adapt `.devcontainer/`; the user reviews the diff. **Commit.**
-3. The user rebuilds the container.
-4. Write chapter 01 and the Lean skeleton. **Commit**, then stop for review;
-   review changes go in a follow-up commit.
-5. Write the remaining chapters in order, without stopping, **committing after
-   each chapter** (appendices after chapter 15). All chapters are written by
-   one author for consistent notation; after each, a separate reviewer
-   subagent checks the proofs case by case for gaps and hand-waving, and its
-   findings are fixed before moving on.
+*Proposed*, following how the trial has been done:
 
-Commits go on branch `aicode`. Message form:
-`docs: chapter 04 — simply typed λ-calculus`.
+1. The author reviews chapters 0 to 3. Each remark leads to a correction there and in similar
+   passages, to a rule in the style rules if it is general, and to a new run of the checks.
+2. Before chapter 4, the general form of inductive definitions is written out, and the author has
+   accepted it.
+3. The other chapters are written one at a time, in order. Each one is checked by the programs, and
+   by reading it against the style rules and [review-checklist.md](review-checklist.md). Then the
+   work stops until the author has reviewed it.
+4. Independent readers, as in [review-method.md](review-method.md), are used only after the author
+   has agreed to their number and cost.
 
-## 9. Out of scope
+Commits go on the branch `aicode`, when the author asks for them. The author merges and pushes. The
+site is built from `main`.
 
-Full metatheory of MLTT, CIC and System F; the unification algorithm for
-higher-order patterns (described, not specified); Mathlib; philosophy of
-intuitionism beyond BHK; proofs about cardinals, constructible sets and forcing.
+## 9. Decided points, and what is out of scope
+
+**Decided on 2026-12-24:** the order of the rules for functions (§2.3), the direction for the general
+form of inductive definitions (§2.3), proofs inside $\mathbf T$ (§4.1), and the place of the Lean
+versions (§6).
+
+**Still to be written out:** the exact general form of inductive definitions. This comes before
+chapters 1 and 2 are final, because new types, constructors and recursors need signs of their own.
+
+**Out of scope.** *Kept, adapted.* Proofs of normalization and consistency for $\mathbf T;$ theorems
+about Lean's own theory; strong normalization of System F; an exact account of higher-order
+unification; Mathlib; the philosophy of intuitionism beyond what chapter 6 needs; proofs about
+cardinals, constructible sets and forcing.
+
+## 10. What changed from the design of the earlier book
+
+| Earlier | Now |
+|---|---|
+| The base is a metatheory $\mathbf M$ about strings, extended by definitions | One type theory $\mathbf T,$ described from signs (§2) |
+| Theorems about all inductive definitions or all predicates are schemas | Those about all predicates in a universe are single theorems. Those about all inductive definitions stay schemas. |
+| Metatheory of strength Heyting arithmetic, proved consistent with the help of sets | The description has this strength. $\mathbf T$ is much stronger, and its consistency is cited. |
+| Martin-Löf type theory: definitions only, in chapter 9 | It is the theory of the book |
+| Cartesian closed categories before normalization | After it (chapter 16) |
+| Category theory in ZFC | In $\mathbf T$ (chapter 25) |
+| Appendix C on a classical metatheory | Part of chapter 21. The solutions are now appendix C. |
+| Lean sections are illustrations | From chapter 4 on, Lean checks every definition and theorem |
+| Chapters written one after the other without stopping | One at a time, with a review after each (*proposed*) |
+| Italics for *and*, *or*, *if … then* wherever a statement is shown | Left out: the trial does not use them, because its statements are English sentences (*proposed*) |

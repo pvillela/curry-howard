@@ -476,16 +476,14 @@ and the rule is made general enough to cover similar passages.
 | Proofs that did not name the rules of logic, and did not end suppositions, cases and choices | The rules differ from the original ones. Rigour, precision and clarity come before brevity | §6.1, §6.4, §6.6, §8 |
 | Chapters 1 to 3, without an introduction to theories, languages and metatheory; "the description" used without being explained | Preliminaries of the earlier book were lost. A version that suits $\mathbf T$ is needed | §4.2 |
 
-## 10. Open decisions
+## 10. Decisions for the later chapters
 
-These are to be decided when the chapters concerned are written:
+Decided on 2026-12-24:
 
-1. *Proofs inside* $\mathbf T.$ How a proof in English stands for a term, and which steps it may
-   leave out (chapter 7 of the proposed book). Until then, only full derivations are used.
-2. *Shorter derivations.* Which steps may be left out after chapter 3, for example those that only
-   show that something is a context.
-3. *Lean.* Whether the Lean version of a definition or proof stands next to it, or in a separate
-   place.
+- *Proofs inside* $\mathbf T,$ and what they may leave out: design.md §4.1. In chapter 3, only full
+  derivations are used.
+- *Lean.* The Lean version of a definition or proof stands only in the section "In Lean 4" at the end
+  of the chapter.
 
 ## 11. What became of the rules of the earlier book
 
