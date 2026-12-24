@@ -6,8 +6,9 @@
 // - references to sections, theorems, lemmas and corollaries lead somewhere;
 // - a term in bold italics is defined only once in the pages of a chapter;
 // - before its definition, a term occurs only in an introduction, in italics and with a pointer to
-//   its definition in the same sentence (style-rules-type-first.md, section 2). Words in ordinaryWords below are
-//   not checked. The option --words prints their early occurrences, to be judged by reading;
+//   its definition in the same sentence (style-rules-type-first.md, section 2). This needs a SUMMARY.md
+//   beside the file that lists it; otherwise, the program says that it was not checked. Words in
+//   ordinaryWords below are not checked. The option --words prints their early occurrences, to be judged by reading;
 // - in a proof with numbered steps, a cited step exists and comes earlier, a case distinction cites
 //   the last step of each case, and a chain cites no numbered step (style-rules-type-first.md, section 6);
 // - a section with parts opens with a list of them, by their full headings;
@@ -157,24 +158,90 @@ const checkSteps = (steps) => {
   steps.forEach(({ num, text, line }, k) => {
     const plain = text
       .replace(/\$[^$]*\$/g, "")
-      .replace(/(?:Theorem|Lemma|Definition|Corollary)s? \d+\.\d+|§\d+(?:\.\d+)*|parts? \d+/g, "");
+      .replace(/(?:Theorem|Lemma|Definition|Corollary)s? \d+\.\d+|§\d+(?:\.\d+)*|parts? \d+(?:(?:,| and| to|, and) \d+)*/g, "");
     const chain = plain.includes("], so ");
     for (const [bracket] of plain.matchAll(/\[[^\]]*\]/g)) {
       for (const [cited] of bracket.matchAll(/\b\d+(?:\.\d+)*\b/g))
         if (!at.has(cited)) say(line, `step ${num} cites step ${cited}, which does not exist`);
         else if (at.get(cited) >= k) say(line, `step ${num} cites the later step ${cited}`);
-      const numbered = bracket.replace(/suppositions?(?: of)?(?: step)? \d+(?:\.\d+)*/g, "");
+      const numbered = bracket.replace(/(?:suppositions?(?: of)?(?: step)?|the case) \d+(?:\.\d+)*/g, "");
       if (chain && /\b\d+(?:\.\d+)*\b/.test(numbered))
         say(line, `the chain in step ${num} cites a numbered step ${bracket}`);
-      const ends = bracket.match(/cases end with this formula: (.*)\]/);
-      if (ends)
-        for (const [cited] of ends[1].matchAll(/\d+(?:\.\d+)+/g)) {
-          const last = steps.filter((s) => parent(s.num) == parent(cited)).at(-1);
-          if (last && last.num != cited)
-            say(line, `step ${num} cites ${cited}, but the case ends with ${last.num}`);
-        }
     }
   });
+};
+// The rules of proofs (style-rules-type-first.md, section 6): every step has a justification; every supposition,
+// case, choice and announcement is ended by its rule; no step cites a step that depends on something that is
+// no longer in force.
+const checkForce = (steps, say) => {
+  const parent = (num) => num.replace(/\.?\d+$/, "");
+  const at = new Map(steps.map((s) => [s.num, s]));
+  const clean = (t) => t.replace(/\$[^$]*\$/g, "$");
+  const numbers = (t) => t.match(/\b\d+(?:\.\d+)*\b/g) ?? [];
+  const force = new Map(); // step -> what is in force after it
+  const closed = (list, last, line) => {
+    const base = list == "" ? new Set() : force.get(list);
+    const left = [...force.get(last)].filter((x) => !base.has(x));
+    if (left.length) say(line, `the steps ending with ${last} leave in force: ${left.join(", ")}`);
+  };
+  let before = null;
+  for (const s of steps) {
+    const { num, line } = s;
+    const text = clean(s.text);
+    // Lists that have come to an end before this step.
+    if (before)
+      for (let n = before; parent(n) != "" && !(num + ".").startsWith(parent(n) + "."); n = parent(n))
+        closed(parent(n), n, at.get(n).line);
+    const k = Number(num.match(/\d+$/)[0]);
+    const previous = k > 1 ? num.replace(/\d+$/, k - 1) : parent(num);
+    const now = new Set(previous ? force.get(previous) : []);
+    if (k > 1 && /^Case/.test(at.get(previous).text)) now.delete("case " + previous), now.delete("choice " + previous);
+    const end = (what, ns) => {
+      for (const n of ns) if (!now.delete(`${what} ${n}`)) say(line, `step ${num} ends the ${what} ${n}, which is not in force`);
+    };
+    for (const [, ns] of text.matchAll(/ends the suppositions? ([\d., and]+)/g)) end("supposition", numbers(ns));
+    for (const [, ns] of text.matchAll(/ends the choices? in ([\d., and]+)/g)) end("choice", numbers(ns));
+    for (const [, ns] of text.matchAll(/announced in ([\d., and]+)/g)) end("announcement", numbers(ns));
+    const body = text.replace(/\[[^\]]*\]/g, "");
+    const heading = /^(?:\*[^*]+\*|We show)/.test(text);
+    if (/\b[Ss]uppose\b/.test(body)) now.add("supposition " + num);
+    if (/^Case/.test(body)) now.add("case " + num);
+    if (/\bTake such\b/.test(body)) now.add("choice " + num);
+    if (/^Let\b/.test(body)) now.add("announcement " + num);
+    force.set(num, now);
+    const opens = /^(?:Let|Suppose|Case|Now suppose)\b/.test(text) || heading;
+    const rest = body.replace(/Take such [^.]*(?:\.|$)/, "").replace(/\(the induction hypothesis[^)]*\)/, "");
+    if (!opens && !text.includes("[")) say(line, `step ${num} has no justification`);
+    if (!opens && /\. +[A-Z$]/.test(rest.replace(/\.\s*$/, "")) && !/This is|This says/.test(rest)) say(line, `step ${num} states more than one thing`);
+    if (!opens && /\bso\b/i.test(text.replace(/\], so /g, ""))) say(line, `step ${num} contains "so" outside a chain`);
+    for (const [bracket] of text.matchAll(/\[[^\]]*\]/g)) {
+      const refs = bracket
+        .replace(/(?:Lemma|Definition)s? \d+\.\d+(?:(?:,| and|, and) \d+\.\d+)*|§\d+(?:\.\d+)*|parts? \d+(?:(?:,| and| to|, and) \d+)*/g, "")
+        .replace(/the steps [\d.]+ to [\d.]+/g, "")
+        .replace(/ends the (?:suppositions?|choices? in) [\d., and]+|announced in [\d., and]+/g, "");
+      const cases = refs.match(/cases end with this statement: (.*)\]/);
+      const own = cases ? refs.slice(0, cases.index) : refs;
+      if (cases) for (const n of numbers(cases[1])) {
+        if (!at.has(n)) say(line, `step ${num} cites ${n}, which does not exist`);
+        else {
+          const last = steps.filter((x) => parent(x.num) == parent(n)).at(-1);
+          if (last.num != n) say(line, `step ${num} cites ${n}, but the case ends with ${last.num}`);
+          if (!/^Case/.test(at.get(parent(n)).text)) say(line, `step ${num} cites ${n}, which does not end a case`);
+        }
+      }
+      for (const n of numbers(own)) {
+        if (!force.has(n) || n == num) { say(line, `step ${num} cites ${n}, which is not an earlier step`); continue; }
+        // The step is available if everything on which it depends is still in force.
+        const extra = [...force.get(n)].filter((x) => !now.has(x) && !text.includes("ends the") );
+        const really = extra.filter((x) => !x.startsWith("announcement"));
+        if (really.length) say(line, `step ${num} cites ${n}, which depends on ${really.join(", ")}`);
+        const ended = [...force.get(n)].filter((x) => !now.has(x) && x.split(" ")[1] != n && /ends the/.test(text) && !text.includes(x.split(" ")[1]));
+        if (ended.length) say(line, `step ${num} cites ${n}, which depends on ${ended.join(", ")}`);
+      }
+    }
+    before = num;
+  }
+  for (let n = before; n; n = parent(n)) closed(parent(n), n, at.get(n).line);
 };
 let proof = null,
   open = [];
@@ -188,7 +255,7 @@ src.split("\n").forEach((l, k) => {
     else open.push({ indent: m[1].length, n: 1 });
     proof.push({ num: open.map((o) => o.n).join("."), text: m[2], line: k + 1 });
   } else if (proof.length && /^ +\S/.test(l)) proof.at(-1).text += " " + l.trim();
-  if (l.includes("∎")) checkSteps(proof), (proof = null);
+  if (l.includes("∎")) checkSteps(proof), checkForce(proof, say), (proof = null);
 });
 // Terms defined on the other pages of the chapter, which are the files with the same number.
 const file = process.argv[2].slice(dir == "./" ? 0 : dir.length);
@@ -208,11 +275,12 @@ const singular = (w) =>
   w.endsWith("ies") ? w.slice(0, -3) + "y" : w.endsWith("sses") ? w.slice(0, -2) : w.replace(/([^s])s$/, "$1");
 const bare = (w) => w.replace(/s\b/g, "");
 const checkOrder = () => {
-  if (!fs.existsSync(dir + "SUMMARY.md")) return;
+  const skipped = "NOT CHECKED: terms used before their definition. ";
+  if (!fs.existsSync(dir + "SUMMARY.md")) return console.log(skipped + "There is no SUMMARY.md beside the file.");
   const pages = [...fs.readFileSync(dir + "SUMMARY.md", "utf8").matchAll(/\((\d+-[^)]*\.md)\)/g)]
     .map((m) => m[1])
     .filter((f) => f.match(/^\d+/)[0] == chapter);
-  if (!pages.includes(file)) return;
+  if (!pages.includes(file)) return console.log(skipped + "SUMMARY.md does not list the file.");
   // A block begins at a heading, or at a paragraph that begins with a bold label.
   const blocks = [];
   for (const f of pages)

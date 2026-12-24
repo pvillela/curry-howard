@@ -9,8 +9,8 @@ rules are extended as the review goes on (§9).
 
 - *Origin.* Many rules come from style-rules.md, which was written for the earlier book, based on a
   metatheory $\mathbf M,$ and is on the branch `metatheory`. They are repeated here, so that this
-  document can be used alone. The rules that concern only $\mathbf M,$ its marks, stipulations and
-  schemas are left out.
+  document can be used alone. On 2026-12-24, the two documents were compared rule by rule, because
+  several rules that still apply had been left out. §11 says what became of each part.
 - *Other documents.* The rendering rules of [design.md](design.md) §5 apply unchanged, and so do the
   clarity test and the kinds of defect in [review-checklist.md](review-checklist.md). Where they
   conflict with this document on how the text is written, this document wins.
@@ -38,10 +38,13 @@ keep a sentence that says nothing.
 | `#` | chapter | `# Chapter 2. Expressions` |
 | `##` | section | `## 2.4 Unique reading` |
 | `###` | subsection | `### 3.2.1 Contexts and variables` |
-| `####` | sub-subsection, for a block of more than about two paragraphs | |
+| `####` | sub-subsection | `#### 1.1.3.4 Definition by recursion` |
 
-- A bold run-in heading (`**Signs with a number.**`) is used only for an item of a single paragraph.
-  A list, table or display that belongs to the paragraph counts as part of it.
+- Every block on one subject that is longer than about two paragraphs gets a numbered
+  sub-subsection. Then the structure can be seen, and the block can be cited. A labeled block (§1.3)
+  with its proof counts as such a block.
+- A bold run-in heading (`**Signs.**`) is used only for an item of a single paragraph. A list, table
+  or display that belongs to the paragraph counts as part of it.
 - Definitions have one counter per chapter. Theorems, lemmas and corollaries share another one.
 - When something is inserted, everything after it is renumbered, and all references are updated.
 
@@ -56,27 +59,47 @@ keep a sentence that says nothing.
 - Definitions, theorems, lemmas, corollaries, examples and remarks begin with a bold label:
   **Definition 2.1 (expression).**, **Lemma 2.2 (unique reading).**, **Example.**,
   **Remark.** Each example and each remark has its own label.
+- An example that is only part of a paragraph begins with "For example", and has no label.
 - A notion that proofs rely on gets a numbered definition block. A term that one sentence defines
   fully may be defined in that sentence.
-- A term is set in bold italics once, at its definition.
+- **Every technical word has a definition,** also one that seems familiar, such as *entry*,
+  *argument* or *value*. Words of general mathematics that do not belong to the subject, such as
+  "pair", are presupposed.
+- A term is set in bold italics once, at its definition, which must be complete. It is not set in
+  bold italics in a preview or in an example.
 
 ## 2. Order
 
 - **Define before use.** No claim, argument, example or table uses a term, sign, letter or notation
   before the place that introduces it. A reference to a later place does not excuse this.
-- **Mentions.** Only an introduction may name a later term. It sets the term in plain italics, and
-  gives a pointer to its definition in the same sentence.
+- **Mentions.** Only an introduction may name a later term, to say what is coming. An introduction
+  opens a chapter, a section or a subsection, and stands before its first part or labeled block. It
+  sets the term in plain italics, gives a pointer to its definition in the same sentence, and says
+  nothing that depends on what the term means. Everywhere else, the text is arranged so that the
+  definition comes first.
+- **Ordinary words.** A word that is defined as a term later, such as "follows from", is not used
+  before in the technical sense. After its definition, it is used only in this sense.
+- **Results.** A lemma may be cited from a later place, but only to justify a claim, and never to
+  explain what the claim means.
+- **Move material, rather than refer forward.** If an example, a remark or an argument needs
+  something that comes later, it moves to where this is available.
 - **Nothing is mentioned as known.** "The rules follow in chapter 3" is wrong if the reader has not
   been told that there are rules, and what they are for. First say what the thing is, with a small
   example that uses only known words. Then say where it is treated.
-- **Definitions, then examples.** The examples follow directly after the definition.
+- **Definitions, then examples.** The examples follow directly after the definition. Nothing before
+  the definition uses the term, except as a mention.
 - **Notation before the notations that rely on it.**
+- **Letters.** The text says what a letter stands for before it uses the letter. This also holds for
+  sections that say what is taken as given.
+- **The particular case first.** A general form of definition is introduced by a particular example
+  with its values worked out. Then its parts are described one at a time, each with an example.
 
 ## 3. Sentences
 
 ### 3.1 Layout
 
-- One idea per sentence.
+- One idea per sentence. No sentence both introduces a notion and draws a conclusion from it.
+- No run-on paragraphs.
 - Content with several parts is laid out as bullets, numbered steps or a table. A list of more than
   three items is not written as running prose, except for the list of parts that opens a section.
 
@@ -91,6 +114,19 @@ keep a sentence that says nothing.
 - **Standard terms.** If there is a standard term, such as *intuitionistic logic*, *law of excluded
   middle* or *decidable*, the text uses it. It defines the term in a sentence or two, and does not
   paraphrase it instead.
+- **No new names for known things.** What a mathematician calls a function is called a function. If
+  the notion is narrower than usual, the text says in which way, and does not choose another word.
+- **Dots.** Dots are used only for an unending list that is clear, such as
+  $\mathsf v_0, \mathsf v_1, \dots,$ or for a list whose length and entries have been named before.
+- **Fixed choices, not freedom.** Where a choice is arbitrary, the text fixes one. It does not write
+  "in any order".
+- **Concrete contrast.** Where two similar notions must be kept apart, the text gives one example of
+  each, side by side.
+- **No condensed general forms.** A scheme such as
+  $f(k + 1, a) = h(k, a, f(k, e_1(k, a)), \dots, f(k, e_m(k, a)))$ is not used to describe what is
+  allowed. The text says in words or in a table what may stand in each place. A letter does not
+  stand for a list $a_1, \dots, a_n$ of an unspecified number of things, and a word such as "each"
+  is not explained by letters for unnamed functions.
 - **Exact scope.** Say what a sentence is about. "Letters range over the following things" seems to
   speak of all letters. Say: "The letters in the left column of this table range over the things in
   the right column."
@@ -106,6 +142,9 @@ keep a sentence that says nothing.
 
 ### 3.3 Saying only what is needed
 
+- Every remark says why it is there: what the reader can do or understand after it. A remark whose
+  point cannot be stated is deleted.
+- A remark about a lemma stands next to the lemma.
 - A sentence is deleted if the reader understands and can do just as much without it. This holds in
   particular for answers to objections that no reader would have.
 - A definition that says which strings of signs are of a certain kind is not followed by an argument
@@ -140,6 +179,16 @@ The book speaks about things on several levels. The text always shows which one 
 - A theory that is studied in $\mathbf T$ is not thereby accepted. The text does not say that its
   axioms are true.
 
+### 4.3 The means of the description
+
+- What the description itself uses, such as terms, equations, function definitions and statements,
+  is defined as exactly as the expressions and rules of $\mathbf T$: by a table of all forms, with
+  the conditions under which each form is allowed.
+- The definitions stand in the order in which they build on each other: terms, equations, function
+  definitions, statements, rules of logic.
+- A phrase in English that stands for such a form is introduced together with the form.
+- An explanation in words may accompany such a definition, but never replaces it.
+
 ## 5. Examples
 
 - **Examples are concrete.** An example names particular things, such as the numbers 4, 6 and 8.
@@ -155,29 +204,64 @@ The book speaks about things on several levels. The text always shows which one 
 - An example that belongs to a definition with several conditions shows, where possible, that one
   condition can hold and another fail.
 
-## 6. Proofs about strings of signs
+## 6. Proofs
 
-These are the proofs of the description, as in chapters 1 to 3.
+These rules hold for every proof of the description, as in chapters 1 and 2 of the trial. The trial
+explains them to the reader in §1.2. Rigour, precision and clarity come before brevity: a step is
+not left out because it is long or easy.
 
 ### 6.1 Form
 
-- A proof begins with *Proof.* and ends with ∎. It is a numbered list of steps.
-- Each step makes a claim, and gives its reason in brackets. The reason is a definition, a lemma,
-  the number of an earlier step, the induction hypothesis, or something that §1.1 of the trial takes
-  as given. "This can be seen from the strings of signs" is not a reason.
-- The items of §1.1 are cited by name, and not by a number, which could be taken for the number of a
-  step: [Splitting (§1.1), from 1.2.2].
-- A lemma that is used with other letters says which: [Lemma 1.9, part 3, with $t\ u$ for $t$].
-- A formula does not stand directly after `[`. A reason that would begin with one begins with
-  "because" or "by".
-- The proof of a lemma with several parts says which part each step proves: "Part 2. Suppose that
-  …".
+**Delimiting.** Every proof begins with an italic label and ends with ∎. The labels are *Proof.* and
+*Proof of part 3.* Each part of a lemma has its own proof. Between the label and the first step
+stand only abbreviations, such as that $Q$ stands for a certain statement, and the kind of
+induction. A supposition is a step.
+
+**Steps.** A proof is a numbered list of steps. Each step states one statement and gives its
+justification in brackets. A step that only supposes something, opens a case or begins with "let"
+has no justification. Neither has a line "We show that …", which says what the steps below it prove.
+
+**Justifications.** A justification is one of these:
+
+- a rule of logic (§1.1.5.2 of the trial), by its name;
+- an item of §1.1, by its name and not by a number, which could be taken for the number of a step:
+  [Splitting (§1.1), from 1.2.2];
+- a definition or a lemma;
+- an earlier step, a supposition in force or the case, by its number;
+- a routine step, by its name.
+
+Each bracket names the rule of that one step, not of several. There are two exceptions: routine
+steps, and one rule that is applied several times in a row. The bracket then says how often. "This
+can be seen from the strings of signs" is not a justification.
+
+**Terms.** A lemma that is used with other letters says which: [Lemma 1.9, part 3, with $t\ u$ for
+$t$]. The same holds for a definition, a supposition and an earlier step.
+
+**Routine steps.** They are described in §1.2.3 of the trial, and two of them after Lemmas 1.1 and
+1.9: *conjunctions*, *equality*, *sums*, *grouping*, *equivalence*, and the use of a statement of
+the form "for every" or "if". The bracket names the routine step. A condition of a lemma is a
+numbered step, a supposition or a case, and is cited. A new kind of routine step is described in the
+trial before it is used.
+
+**Chains.** Several steps may share one line: $P$ [rule], so $Q$ [rule], so $R$ [rule]. This is
+allowed under these conditions:
+
+- each step, after the first, uses the step just before it;
+- apart from that, a step uses only what is given, definitions, lemmas and the statements in force,
+  and never another numbered step;
+- no step of the chain begins or ends a supposition, a case or a choice.
+
+**Phrases.** The phrases of a proof are those of §1.2.2 of the trial, where it is said for which
+rules of logic they stand. A new phrase is added to that table before it is used.
+
+**Formulas.** A formula does not stand directly after `[`. A justification that would begin with one
+begins with "by".
 
 ### 6.2 Letters
 
-- Every letter in a step is introduced in the statement, in that step, or in a step of which it is a
-  sub-step. A letter that a step introduces for its own case does not keep its meaning after that
-  case.
+- Every letter in a proof is introduced in it, by "let", by "take such a", or as an abbreviation
+  before the first step. This also holds for the free letters of the lemma. A letter that is
+  introduced in a case does not keep its meaning after that case.
 - If several steps use a letter, they are sub-steps of the one that introduces it.
 - What is proved for is named: "Let $c$ be an expression", and not "the whole expression".
 - "There is an $r'$ such that …" is followed by "Take such an $r'$" before $r'$ is used.
@@ -210,18 +294,36 @@ These are the proofs of the description, as in chapters 1 to 3.
   not depend on each other are kept apart.
 - **Nothing between the lines.** If a conclusion takes two thoughts, there are two steps. "For any
   other one, it has more than one sign, and so begins with a parenthesis" hides three.
-- **Cases** are listed, one sub-list for each. The step that opens them says why there are no
-  others: a lemma, or the forms of a definition.
+- **Before the cases,** a step states the alternatives with "or" and says why there are no others: a
+  lemma, or the forms of a definition. Then come the cases, one indented list for each.
 - **Repetition.** "The steps are those of case 4, with $\Pi$ for $\lambda$" is allowed if exchanging
   the named signs and letters really gives the other proof. "In the same way", without saying what
   is exchanged, is not.
 - **One rule, several times.** It may be written in one step, if the step lists the objects to which
-  the rule is applied, in their order, as in step 2.3 of the proof of Lemma 2.1.
-- **Induction.** The proof says on what the induction is, and states the induction hypothesis in
-  full. If two parts are proved together, it says so, and the hypothesis says which parts it
-  contains.
+  the rule is applied, in their order, as in step 3.4 of the proof of part 4 of Lemma 2.1.
+- **Everything that is opened is ended.** The step that ends it names the rule and what it ends. The
+  table at the end of this section shows the wording.
+- **After the end,** no step cites a step that depended on what has been ended.
+- **Cases.** Each case ends with the statement that is to be proved, written out. If a letter was
+  chosen in the case, the choice is ended in the case too, and the step that ends the cases cites
+  this last step.
+- **Free letters.** A lemma with free letters is meant for all objects. So its proof ends with For
+  every introduction for these letters, or with the step that applies the induction.
+- **Induction.** The proof has a part *Base* and a part *Step*, each an indented list, or one part
+  for each form of expressions. The property is stated in full before the first step or in it.
+  *Step* ends with "for every $k,$ if $P(k),$ then $P(k + 1)$". The last step names Induction or the
+  lemma that is used.
 - **Contradiction.** A statement $P$ is proved by a contradiction from not $P$ only if $P$ is
   decidable. The step says why it is.
+
+How a step ends what was opened:
+
+| Opened by | Ended by |
+|---|---|
+| Suppose that $P$ | [by If introduction, which ends the supposition 2.1] |
+| Let $k$ be any number | [by For every introduction, announced in 2.1] |
+| Take such a $k$ | [by For some elimination, which ends the choice in 2.1, from 2.5. The letter $k$ is not free in this statement] |
+| Case: $P$ | [by Or elimination on 2. Both cases end with this statement: 3.6 and 4.2] |
 
 ### 6.5 What needs a proof
 
@@ -229,10 +331,10 @@ These are the proofs of the description, as in chapters 1 to 3.
 - **On faith or proved.** What is taken as given is stated in §1.1, once and completely, and nowhere
   else. Every other claim is defined or proved from it. "As known from school" is not allowed. If a
   proof needs something that is neither given nor proved, it is proved first.
-- **Operations, statements and decidability** have exact meanings (§1.1 and Definition 1.3 of the
-  trial). An operation is not introduced by "an instruction" or "we can find", but by the ways that
-  §1.1 allows, or by Lemmas 1.5, 1.6, 1.8 and 2.3. Induction is used only for a statement in the
-  sense of §1.1.3.
+- **Functions, statements and decidability** have exact meanings (§1.1 and Definition 1.9 of the
+  trial). A function of the description is not introduced by "an instruction" or "we can find", but
+  by equations, in one of the forms of Definition 1.3, or by Lemma 2.3. Induction is used only for a
+  statement in the sense of Definition 1.4.
 - **As little as possible is given.** What follows from the other items is a lemma. A notion that is
   a special case of another one gets no assumptions of its own: strings of signs, contexts,
   judgments and derivations are all lists.
@@ -240,14 +342,58 @@ These are the proofs of the description, as in chapters 1 to 3.
 
 ### 6.6 Model
 
-The proofs of Lemmas 1.8, 2.1 and 2.2 in the trial are the models. A small one:
+The proofs of Lemmas 1.10, 1.12 and 2.1 in the trial are the models. A small one is part 3 of Lemma
+1.9:
 
-> **Lemma.** $|s\ t| = |s| + |t|.$
+> **Lemma.** $|s\ t|$ is $|s| + |t|.$
 >
-> *Proof.* We use induction on $s.$
+> *Proof.*
 >
-> 1. $|\varepsilon\ t|$ is $|t|,$ which is $0 + |t|$ [Definition 1.5].
-> 2. Suppose that $|s\ t|$ is $|s| + |t|.$ Then $|(p :: s)\ t|$ is $|s\ t| + 1$ [Definitions 1.4 and 1.5], which is $(|s| + 1) + |t|$ [induction hypothesis]. This is $|p :: s| + |t|$ [Definition 1.4]. ∎
+> 1. Let $t$ be any list. We use induction on lists, where $P(s)$ is: $|s\ t|$ is $|s| + |t|.$
+> 2. *Base.*
+>    1. $\varepsilon\ t$ is $t$ [Definition 1.13].
+>    2. $|\varepsilon|$ is 0 [Definition 1.12].
+>    3. $0 + |t|$ is $|t|$ [Lemma 1.1, part 2, with $|t|$ for $k$].
+>    4. $|\varepsilon\ t|$ is $|\varepsilon| + |t|$ [equality, from 2.1, 2.2 and 2.3].
+> 3. *Step.*
+>    1. Let $p$ be any object and $s$ any list, and suppose that $|s\ t|$ is $|s| + |t|$ (the induction hypothesis).
+>    2. $(p :: s)\ t$ is $p :: (s\ t)$ [Definition 1.13].
+>    3. $|p :: (s\ t)|$ is $|s\ t| + 1$ [Definition 1.12].
+>    4. $|(p :: s)\ t|$ is $(|s| + |t|) + 1$ [equality, from 3.2, 3.3 and the supposition 3.1].
+>    5. $|(p :: s)\ t|$ is $(|s| + 1) + |t|$ [sums, from 3.4].
+>    6. $|p :: s|$ is $|s| + 1$ [Definition 1.12].
+>    7. $|(p :: s)\ t|$ is $|p :: s| + |t|$ [equality, from 3.5 and 3.6].
+>    8. If $P(s),$ then $P(p :: s)$ [by If introduction, which ends the supposition 3.1].
+>    9. For every $p$ and $s,$ if $P(s),$ then $P(p :: s)$ [by For every introduction, announced in 3.1].
+> 4. $P(s)$ for every $s$ [Lemma 1.8, from 2.4 and 3.9].
+> 5. $|s\ t|$ is $|s| + |t|,$ for every $s$ and $t$ [by For every introduction, announced in 1, from 4]. ∎
+
+### 6.7 General lemmas
+
+A lemma about any property, any function or any equations is presented in this order:
+
+1. what its letters stand for;
+2. one small particular case, written in full;
+3. the general statement;
+4. the proof.
+
+A condition on what the letters stand for, such as "if $F$ does not occur in $Z$", is settled before
+the lemma is used. It is kept apart from a case of the proof, such as "if $j \le k$".
+
+### 6.8 Definitions of functions
+
+The definition of a function of the description has these parts:
+
+1. *Purpose.* One sentence says what the value is, and of which kinds the arguments and the value are, unless this is clear from the equations.
+2. *Equations.* They are written as a display, or as a table with one row for each case. The text
+   says which argument is the case argument or the recursion argument. If the definition has none of
+   the three forms of §1.1.3, the text names the lemma that allows it.
+3. *Example.* A value is calculated.
+
+### 6.9 Inductive definitions
+
+An inductive definition is given by its clauses, as a list or a table. Then come the examples, and
+then what is proved about it.
 
 ## 7. Rules and derivations of $\mathbf T$
 
@@ -267,6 +413,23 @@ The proofs of Lemmas 1.8, 2.1 and 2.2 in the trial are the models. A small one:
 `tools/check.mjs` treats a file as a chapter only if its name begins with a digit. A document with
 another name, such as the trial, is checked by means of a copy, for example `1-trial.md`. Otherwise
 it reports every section and lemma as missing.
+
+A term that is used before its definition is reported only if the folder of the copy contains a
+`SUMMARY.md` that lists the copy. If there is none, the program says so, and the check has to be
+repeated. Each report is either corrected, or found by reading to be harmless.
+
+The program knows only the terms that are set in bold italics. It does not find letters, notations
+or technical words without a definition. So for each section, these are listed by reading, each with
+the place that introduces it.
+
+For each proof, the program reports a step without a justification, a supposition, case, choice or
+announcement that is not ended by its rule, a step that cites something no longer in force, and a
+chain that cites a numbered step. It does not check that a step really follows by the rule that it
+names.
+
+The program finds only faults of form. So a new or rewritten section is also read once from
+beginning to end against §2 and §3 and the clarity test of review-checklist.md, before it is given
+to the author. This holds above all if the content was changed for the sake of rigour.
 
 ## 9. Where the rules come from
 
@@ -296,7 +459,11 @@ and the rule is made general enough to cover similar passages.
 | The logic of the proofs, described without its name | Terms such as *intuitionistic* and *excluded middle* may be used | §3.2 |
 | "But it is not a proof", after the reason for accepting induction | Adds no value, because it is obvious | §3.3 |
 | "Instructions", "statements" and "decidable", not defined exactly | No hand-waving, above all in the first chapters | the reader (introduction), §6.5 |
+| §1.1.2, "Operations", with $a$ for $a_1, \dots, a_n,$ and recursion described with $g,$ $h$ and $e_1, \dots, e_m$ | A magical version of a function under another name; notation not defined; letters not introduced; nobody can understand this | §2, §3.2, §8 |
+| "Entry", "argument" and "follows from", in the rewritten chapter 1 | Used before they are defined, as in the version before | §1.3, §2, §8, §11 |
+| "Equations", used in §1.1.2 without a definition; the forms of function definitions, described only in prose; the logic, named without its rules | Much less formal than the function definitions of the earlier book | §4.3, §6.8 |
 | Strings of signs and lists, introduced separately | Why are strings not lists? | §6.5 |
+| Proofs that did not name the rules of logic, and did not end suppositions, cases and choices | The rules differ from the original ones. Rigour, precision and clarity come before brevity | §6.1, §6.4, §6.6, §8 |
 
 ## 10. Open decisions
 
@@ -308,3 +475,20 @@ These are to be decided when the chapters concerned are written:
    show that something is a context.
 3. *Lean.* Whether the Lean version of a definition or proof stands next to it, or in a separate
    place.
+
+## 11. What became of the rules of the earlier book
+
+The sections in the first column are those of style-rules.md on the branch `metatheory`.
+
+| Earlier rules | Here |
+|---|---|
+| §1.1 Headings, §1.2 Roadmap, §1.3 Labeled blocks | §1. Restored on 2026-12-24: long blocks get a number; every technical word has a definition; a definition is complete. |
+| §2 Order | §2. Restored: what counts as an introduction; ordinary words; results; moving material. |
+| §3.1 Layout, §3.2 Saying why | §3.1, §3.3, §6.1. Restored: no notion and conclusion in one sentence; the purpose of remarks. |
+| §3.3 Precise wording | §3.2. Restored: dots, fixed choices, concrete contrast. The rules on strings inside $\mathbf M$ and on typefaces are left out. |
+| §4 Meaning and proof | §4.1, in another form: what an expression stands for is never used as a reason. |
+| §5 Proofs | §6. Restored in full on 2026-12-24: labels, one rule for each bracket, routine steps, chains, the steps that end suppositions, cases and choices, and *Base* and *Step*. New are §6.3 and §6.5. The exception for proofs of the description, which could give their justifications in words, is not taken over. |
+| §6 Schemas | §6.7, restored in another form. |
+| §7 Function definitions | §6.8, restored in another form. |
+| §8 Inductive definitions | §6.9, restored in another form. |
+| §9 Decisions | §1.1 (counters). The decisions on the pages of chapter 0 are left out. |
