@@ -10,7 +10,7 @@ Logics, λ-calculi and set theory are then objects that $\mathbf T$ speaks about
 chosen as a part of Lean, so that Lean can check the whole book.
 
 **Status.** On 2026-12-24, the author decided that the main branch follows this proposal until
-further notice. The questions in §8 are still open. The other proposal,
+further notice. On the same day, the author accepted the recommendations in §8. The other proposal,
 [proposal-typed-metatheory-20261223.md](https://github.com/pvillela/curry-howard/blob/typed-metatheory/docs/archive/proposal-typed-metatheory-20261223.md),
 keeps the earlier book and changes its base. It is on the branch `typed-metatheory`.
 
@@ -215,6 +215,7 @@ its own rules, which later turn out to be instances of this form.
 
 | Chapter | Content | What can be reused |
 |---|---|---|
+| 0. Theories and metatheory | What a theory is; $\mathbf T,$ its description, and the systems studied in it; where the description begins. Added on 2026-12-24 | The introduction of chapter 0, and §0.A.1 and §0.A.2 |
 | 1. Signs and lists | What is taken as given | §0.1, with few changes |
 | 2. Expressions | Strings of signs as expressions, unique reading, bound variables, substitution | The method of §0.2.3 and §0.2.6 |
 | 3. Judgments and derivations | Contexts, functions, equality by computation, how a derivation is checked | The form of §0.3 |
@@ -275,7 +276,7 @@ I tried such a script on small examples, with this result:
   makes it provable [9].
 
 So either the Lean code uses recursors, which are harder to read, or $\mathbf T$ gets a further rule
-(§8, question 3).
+(§8, decision 3, which chooses recursors).
 
 **What the check does not show.** Lean treats more terms as equal by computation than $\mathbf T$
 may, for example any two elements of a type with a single constructor without arguments. The script
@@ -332,22 +333,21 @@ The typed $\mathbf M$ is the better choice if one of these matters more:
 - that the base theory is as weak as possible, and its consistency is proved in the book;
 - that the work done on chapter 0 is kept.
 
-## 8. Decisions needed
+## 8. Decisions
 
-1. *Strength.* Is it acceptable that $\mathbf T$ is much stronger than arithmetic, as long as it is
-   built from signs? If not, this book is ruled out.
-2. *Order.* Should chapter 6 prove the correspondence for a small logic from the outside, before
-   $\mathbf T$ adopts it as a definition? I propose this. It costs one proof outside $\mathbf T,$
-   and the theorem is proved again in chapter 14.
-3. *Recursors or pattern matching?* I propose recursors in the rules, and equations that are derived
-   from them in the text. The alternative is a further rule for equality, which makes pattern
-   matching available as in Lean.
-4. *Names or de Bruijn indices* for the bound variables of $\mathbf T$? I propose names, as now,
-   with the rule that terms which differ only in the names of bound variables are equal by
-   computation.
-5. *A general form of inductive definitions, or a fixed list of types?* I propose the general form,
-   as in §0.5 and in Lean. A fixed list is shorter to describe, but formulas and derivations would
-   have to be encoded.
+These were open questions. The author accepted the recommendation for each of them on 2026-12-24.
+
+1. *Strength.* It is acceptable that $\mathbf T$ is much stronger than arithmetic, as long as it is
+   built from signs. The description of $\mathbf T$ stays finitary.
+2. *Order.* Chapter 6 proves the correspondence for a small logic from the outside, before
+   $\mathbf T$ adopts it as a definition. This costs one proof outside $\mathbf T,$ and the theorem
+   is proved again in chapter 14.
+3. *Recursors.* The rules contain recursors, and the text derives equations from them. There is no
+   further rule for equality that would make pattern matching available as in Lean.
+4. *Names.* The bound variables of $\mathbf T$ have names, and not de Bruijn indices. Terms that
+   differ only in the names of bound variables are equal by computation.
+5. *A general form of inductive definitions.* $\mathbf T$ has a general form, as in §0.5 and in
+   Lean, and not a fixed list of types.
 
 ## 9. A trial
 

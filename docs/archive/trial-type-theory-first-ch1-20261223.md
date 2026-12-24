@@ -1,7 +1,7 @@
 # Chapter 1. Numbers, signs and lists
 
-This chapter says exactly what is taken as given, and proves from it what the later chapters need.
-It has five sections:
+This chapter says exactly what the description of $\mathbf T$ takes as given (§0.5.3), and proves
+from it what the later chapters need. It has five sections:
 
 - *What is taken as given* (§1.1);
 - *How proofs are written* (§1.2);
@@ -36,8 +36,8 @@ $k_1,$ stands for the same things as the letter itself.
 
 We write 1 for $0 + 1,$ 2 for $1 + 1,$ and so on.
 
-**Signs.** The theory that is described in chapters 2 and 3 is written with signs. Their use is
-explained there. The following is given:
+**Signs.** $\mathbf T$ is written with signs. Their use is explained in chapter 2. The
+following is given:
 
 1. There are nine signs without a number: $\lambda,$ $\Pi,$ the opening and the closing parenthesis, the colon, the dot, $\vdash,$ $\equiv$ and $\mathsf{ctx}.$
 2. For every number $k,$ there are the two signs $\mathsf v_k$ and $\mathsf U_k.$
@@ -395,10 +395,10 @@ A proof may be based on the alternatives $P$ and not $P$ if it has been proved t
 In this case, $P$ may also be proved by supposing not $P$ and proving $0 = 1$ from it: if $P,$ there
 is nothing more to prove, and if not $P,$ then $0 = 1,$ and so $P$ [Contradiction].
 
-**Remark.** The theory that is described here is known as *Heyting arithmetic*, in a form with signs
-and lists. The functions are known as *primitive recursive functions*, and rules like those in the
-table as *natural deduction*. We say this only for readers who know these names. Nothing depends on
-it.
+**Remark.** What is given in this section, together with the rules, is itself a theory in the sense
+of §0.1.1. It is known as *Heyting arithmetic*, in a form with signs and lists. The functions are
+known as *primitive recursive functions*, and rules like those in the table as *natural deduction*.
+We say this only for readers who know these names. Nothing depends on it.
 
 ## 1.2 How proofs are written
 

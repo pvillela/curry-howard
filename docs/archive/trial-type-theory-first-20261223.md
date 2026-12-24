@@ -2,11 +2,14 @@
 
 Written on 2026-12-23. This is part 1 of the trial that
 [proposal-type-theory-first-20261223.md](proposal-type-theory-first-20261223.md), §9, describes:
-chapters 1 to 3 of the proposed book in miniature. It can be compared with §0.1 to §0.3 of the
-earlier chapter 0, which is on the branch `metatheory`. It follows
-[style-rules-type-first.md](style-rules-type-first.md). It has not been reviewed by an independent
-reader.
+chapters 1 to 3 of the proposed book in miniature. Chapter 0 was added on 2026-12-24. It can be
+compared with sections 0.1 to 0.3 of the earlier book, which is on the branch `metatheory`. It
+follows [style-rules-type-first.md](style-rules-type-first.md). It has not been reviewed by an
+independent reader.
 
+- *Chapter 0* is in a file of its own,
+  [trial-type-theory-first-ch0-20261224.md](trial-type-theory-first-ch0-20261224.md). It says what a
+  theory is, and how $\mathbf T,$ its description and the systems studied in it are related.
 - *Chapter 1* is in a file of its own,
   [trial-type-theory-first-ch1-20261223.md](trial-type-theory-first-ch1-20261223.md). It says what
   is taken as given, and proves what the other chapters need about numbers and lists.
@@ -16,19 +19,15 @@ reader.
 
 # Chapter 2. Expressions
 
-Chapters 2 and 3 describe a theory called $\mathbf T.$ It is the only theory that the book builds
-directly from signs. Other theories, such as first-order logic and set theory, are defined later
-inside $\mathbf T.$ Then $\mathbf T$ speaks about their formulas and proofs, and is used to prove
-statements about them.
-
-The description of $\mathbf T$ has two parts:
+Chapters 2 and 3 describe the theory $\mathbf T.$ Like every theory, it has a formal language and
+rules of inference (§0.1.1). The description has two parts:
 
 - *What can be written.* Whatever $\mathbf T$ speaks about is written as a string of signs of a
   certain kind, an *expression* (Definition 2.1). This is the subject of chapter 2.
-- *What can be concluded.* $\mathbf T$ has rules of its own. They are not the rules of logic of
-  §1.1.5.2, with which we prove statements about $\mathbf T.$ Each rule says what may be concluded
-  from what. For example, one rule says: if we have that $a$ is equal to $b,$ we may conclude that
-  $b$ is equal to $a.$ The rules are the subject of chapter 3.
+- *What can be concluded.* The rules of $\mathbf T$ say what may be concluded from what. For
+  example, one rule says: if we have that $a$ is equal to $b,$ we may conclude that $b$ is equal to
+  $a.$ They are not the rules of logic of §1.1.5.2, by which we prove statements about $\mathbf T.$
+  The rules are the subject of chapter 3.
 
 To state the rules, we need two functions on strings of signs: *renaming* (Definition 2.5) and
 *substitution* (Definition 2.6). So they are defined in this chapter. It has seven sections:
@@ -47,8 +46,8 @@ To state the rules, we need two functions on strings of signs: *renaming* (Defin
 This section says what the theory is meant to be about. It helps to understand the definitions and
 rules that follow. But neither they nor any proof uses it.
 
-**Types and elements.** $\mathbf T$ speaks about ***types*** and their ***elements***. Each element
-is an element of a type. In this trial, there are two kinds of types. They are described next.
+**Types and elements.** $\mathbf T$ speaks about types and their elements (§0.1.3). Each element is
+an element of a type. In this trial, there are two kinds of types. They are described next.
 
 **Universes.** Types are themselves elements of types. A type whose elements are types is called a
 ***universe***. There is one universe for each natural number: $\mathsf U_0,$ $\mathsf U_1,$
@@ -103,9 +102,9 @@ The expressions $a$ and $b,$ $A$ and $b,$ and $A$ and $B$ in the last three form
 ***direct parts*** of the whole expression. The spaces are not signs. They only make expressions
 easier to read.
 
-**Schematic letters.** From here on, the letters in the left column of this table range over the
-things in the right column. A letter with a prime or an index, such as $b'$ or $A_1,$ ranges over
-the same things as the letter itself.
+**Schematic letters.** From here on, the letters in the left column of this table are schematic
+letters (§0.4.2). They range over the things in the right column. A letter with a prime or an index,
+such as $b'$ or $A_1,$ ranges over the same things as the letter itself.
 
 | Letters | Range over |
 |---|---|
@@ -1128,6 +1127,24 @@ type and propositions as types would follow in chapters 4 to 6 of the proposed b
 are statements about all derivations, for example that $A$ stands for a type whenever
 $\Gamma \vdash a : A$ is derivable. They would need proofs by induction on derivations.
 
+**What chapter 0 relies on.** It says that the rules of $\mathbf T$ do not change any more after
+they have been introduced, and that logics are introduced by defining types. This is right because
+$\mathbf T$ gets a general form of inductive definitions (decision 5 in §8 of the proposal). This
+form is not part of the trial.
+
+**What became of the introduction of the earlier book.** The table shows where its parts are now:
+
+| Earlier book | Here |
+|---|---|
+| Theories | §0.1. New is the comparison of theories with axioms and theories of types. |
+| Object level and metatheory | §0.2 and §0.3. There are now three levels, because $\mathbf T$ is studied, and is also used to study others. |
+| Extending a theory | §0.3.3. $\mathbf M$ was extended by definitions with stipulations. In $\mathbf T,$ types and names are defined instead. |
+| Marks, symbols and strings | §0.4.1. The expressions of $\mathbf T$ do not speak about strings, so there are no two kinds of strings to keep apart. |
+| Object-level systems as strings | §0.3.3. The formulas of a logic are now elements of a type. |
+| Outside and inside; schematic letters | §0.3.1 and §0.4.2 |
+| Where the description begins; the first three parts of the appendix | §0.5 |
+| The second layer: sets, interpretations, soundness and consistency | Left out. §0.6 says what is therefore not proved. |
+
 **What was checked.** These checks were made by a program written for this trial, which is not part
 of the repository. It reads the steps and tables from this text.
 
@@ -1155,11 +1172,11 @@ Tests on small cases do not replace the proofs.
 
 - *The base is small and exactly described.* The proofs of chapters 1 to 3 rest on what §1.1 takes
   as given, under six names. In strength, this is Heyting arithmetic. Everything else is proved, so
-  chapter 1 has about 2000 lines, and §0.1 has 162.
-- *The size is larger.* Chapters 2 and 3 have about 1100 lines. §0.2 and §0.3, which do the same for
-  $\mathbf M,$ have 662. The comparison is rough: §0.2 and §0.3 explain more, and they contain
-  derived rules, which are missing here. On the other hand, their proofs about formulas are given in
-  words, and the proofs here name each rule.
+  chapter 1 has about 2000 lines, and section 0.1 of the earlier book has 162.
+- *The size is larger.* Chapters 2 and 3 have about 1100 lines. Sections 0.2 and 0.3 of the earlier
+  book, which do the same for $\mathbf M,$ have 662. The comparison is rough: they explain more, and
+  they contain derived rules, which are missing here. On the other hand, their proofs about formulas
+  are given in words, and the proofs here name each rule.
 - *The rules are heavier.* There are 22 rules, and 10 of them are about equality alone. In
   $\mathbf M,$ there are 17 rules, and two are about equality. But $\mathbf M$ also needs axioms and
   defining stipulations, which this trial does not have.

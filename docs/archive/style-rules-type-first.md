@@ -179,6 +179,16 @@ The book speaks about things on several levels. The text always shows which one 
 - A theory that is studied in $\mathbf T$ is not thereby accepted. The text does not say that its
   axioms are true.
 
+- **Chapter 0** explains the levels, and defines the words for them: *theory*, *object language*,
+  *metalanguage*, *metatheory*, *description* and *schematic letter*. Later chapters use these words
+  in this sense, and do not explain them again.
+- Chapter 0 uses words such as *statement*, *function* and *proof* in their ordinary mathematical
+  meaning, and says so at the beginning. A technical term of a later chapter, such as *judgment*, is
+  only mentioned there, in italics and with a pointer. No later definition, rule or proof rests on
+  chapter 0.
+- A word that is used on several levels, such as *function* or *equal*, is in the table of §0.4.3 of
+  the trial.
+
 ### 4.3 The means of the description
 
 - What the description itself uses, such as terms, equations, function definitions and statements,
@@ -464,6 +474,7 @@ and the rule is made general enough to cover similar passages.
 | "Equations", used in §1.1.2 without a definition; the forms of function definitions, described only in prose; the logic, named without its rules | Much less formal than the function definitions of the earlier book | §4.3, §6.8 |
 | Strings of signs and lists, introduced separately | Why are strings not lists? | §6.5 |
 | Proofs that did not name the rules of logic, and did not end suppositions, cases and choices | The rules differ from the original ones. Rigour, precision and clarity come before brevity | §6.1, §6.4, §6.6, §8 |
+| Chapters 1 to 3, without an introduction to theories, languages and metatheory; "the description" used without being explained | Preliminaries of the earlier book were lost. A version that suits $\mathbf T$ is needed | §4.2 |
 
 ## 10. Open decisions
 
