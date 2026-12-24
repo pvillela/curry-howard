@@ -238,6 +238,7 @@ says which level is meant, unless this is clear.
 |---|---|---|
 | function | It is given by equations. Its arguments and values are numbers, signs and lists (§1.1.3). It is not itself a thing about which something can be said for every function. | It is an element of a type (§2.1). It can be the argument or the value of another function. |
 | equal | Two lists of signs are equal if they are the same list. This is written $a = b,$ or: $a$ is $b.$ | That two expressions stand for equal elements is concluded by the rules of $\mathbf T.$ It is written $a \equiv b$ (§3.1). The expressions can be different lists of signs. |
+| and, or, if, for every, for some | In exact statements, they are written $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$ $\bigwedge$ and $\bigvee$ (§1.1.4). | They are types, which are defined in a later chapter. |
 | number | It is taken as given (§1.1.1). | It is an element of a type of numbers, which is defined in a later chapter. |
 | rule | The rules of logic are used to prove statements about lists of signs (§1.1.5.2). | The rules of $\mathbf T$ are used to conclude which expressions stand for elements of which types (§3.2). |
 | proof | It is written in English, and stands for a list in the sense of Definition 1.6. | It is a *derivation* (Definition 3.3). |

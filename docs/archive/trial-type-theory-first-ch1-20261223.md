@@ -45,6 +45,9 @@ following is given:
 4. The nine signs are different from each other, and from all $\mathsf v_k$ and $\mathsf U_k.$ No $\mathsf v_j$ is a $\mathsf U_k.$
 5. If $\mathsf v_j$ is $\mathsf v_k,$ then $j$ is $k.$ If $\mathsf U_j$ is $\mathsf U_k,$ then $j$ is $k.$
 
+The parentheses of $\mathbf T$ look like those of our own notation. Where they could be confused, we
+write $\ulcorner$ for the opening parenthesis of $\mathbf T,$ and $\urcorner$ for the closing one.
+
 **Lists.** The letters $s,$ $t,$ $u$ and $w$ stand for lists. The following is given for each kind
 $K$:
 
@@ -262,64 +265,126 @@ the second equation: if $n$ were its value for $k + 1,$ then $n$ would be $n + 1
 
 ### 1.1.4 Statements
 
+This subsection has three parts: *The forms of statements* (§1.1.4.1), *Omitting parentheses*
+(§1.1.4.2), and *Free letters and properties* (§1.1.4.3).
+
+#### 1.1.4.1 The forms of statements
+
 **Definition 1.4 (statement).** The ***statements*** are given by the table, and there are no
 others. The letters $P$ and $Q$ stand for statements.
 
-| Name | Written | Condition |
+| Name | Written | Read | Condition |
+|---|---|---|---|
+| equation | $X = Y$ | $X$ is $Y$ | as in Definition 1.2 |
+| ***conjunction*** | $(P \curlywedge Q)$ | $P$ and $Q$ | |
+| ***disjunction*** | $(P \curlyvee Q)$ | $P$ or $Q$ | |
+| ***implication*** | $(P \Rightarrow Q)$ | if $P,$ then $Q$ | |
+| ***universal statement*** | $\bigwedge k\ P$ | for every $k,$ $P$ | instead of $k,$ there can be any letter for objects of one kind |
+| ***existential statement*** | $\bigvee k\ P$ | for some $k,$ $P;$ or: there is a $k$ such that $P$ | as for a universal statement |
+
+**Abbreviations.** The following are abbreviations for statements:
+
+| Written | Stands for | Read |
 |---|---|---|
-| equation | $X = Y$ | as in Definition 1.2 |
-| ***conjunction*** | $P$ and $Q$ | |
-| ***disjunction*** | $P$ or $Q$ | |
-| ***implication*** | if $P,$ then $Q$ | |
-| ***universal statement*** | for every $k,$ $P$ | instead of $k,$ there can be any letter for objects of one kind |
-| ***existential statement*** | for some $k,$ $P$ | as for a universal statement |
+| $\sharp$ | $0 = 1$ | ***absurdity*** |
+| $\sim\negthinspace P$ | $(P \Rightarrow \sharp)$ | not $P,$ the ***negation*** of $P$ |
+| $X \ne Y$ | $\sim\negthinspace X = Y$ | $X$ is not $Y$ |
+| $(P \Leftrightarrow Q)$ | $((P \Rightarrow Q) \curlywedge (Q \Rightarrow P))$ | $P$ if and only if $Q$ |
 
-**Other ways to write statements.** The following are abbreviations for statements:
+A definition can introduce a sign or a word as a further abbreviation for a statement. Such a word
+begins with a capital letter, and the names of functions begin with a small one.
 
-| Written | Stands for |
-|---|---|
-| $X$ is $Y$ | $X = Y$ |
-| not $P$ (the ***negation*** of $P$) | if $P,$ then $0 = 1$ |
-| $P$ implies $Q$ | if $P,$ then $Q$ |
-| $P$ if and only if $Q$ | if $P,$ then $Q;$ and if $Q,$ then $P$ |
-| there is a $k$ such that $P$ | for some $k,$ $P$ |
-| for every $k$ such that $Q,$ $P$ | for every $k,$ if $Q,$ then $P$ |
-| for some $k$ such that $Q,$ $P$ | for some $k,$ $Q$ and $P$ |
+**What the signs are for.** The signs $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$ $\bigwedge,$
+$\bigvee,$ $\sharp,$ $\sim$ and $\Leftrightarrow$ belong to our notation. They are not signs of
+$\mathbf T,$ and statements are not objects. Later chapters study logics whose formulas contain
+signs such as $\wedge,$ $\vee,$ $\to,$ $\forall$ and $\exists.$ Those belong to the logics that are
+studied. The two groups of signs have similar readings, but must not be confused.
 
-A definition can introduce a word or a sign as a further abbreviation for a statement.
+The lemmas, and the steps by which we prove them, are written with these signs. In explanations, we also use the
+words in the column *Read*.
+
+#### 1.1.4.2 Omitting parentheses
+
+The parentheses in Definition 1.4 and in the table of abbreviations are omitted in two cases:
+
+- *Nothing is written beside them.* This is so if the statement stands alone.
+- *The order of strength shows where they belong.* The order goes from the strongest to the weakest:
+  1. $=$ and $\ne,$ and signs that a definition introduces, such as $\le$ (Definition 1.8);
+  2. $\bigwedge k,$ $\bigvee k$ and $\sim;$
+  3. $\curlywedge;$
+  4. $\curlyvee;$
+  5. $\Rightarrow$ and $\Leftrightarrow.$ If one of these joins a statement that is itself formed with one of these, the parentheses of that statement are written.
+
+To read a statement, we begin with the strongest: first, all equations are formed, then the
+statements with $\bigwedge k,$ $\bigvee k$ and $\sim,$ and so on. The table shows examples:
+
+| Written | Stands for | Does not stand for |
+|---|---|---|
+| $P \curlywedge Q \Rightarrow R$ | $((P \curlywedge Q) \Rightarrow R)$ | $(P \curlywedge (Q \Rightarrow R))$ |
+| $\bigvee k\ P \curlywedge Q$ | $(\bigvee k\ P \curlywedge Q),$ where only $P$ belongs to $\bigvee k$ | $\bigvee k\ (P \curlywedge Q)$ |
+| $\sim\negthinspace P \curlyvee Q$ | $(\sim\negthinspace P \curlyvee Q),$ where only $P$ belongs to $\sim$ | $\sim\negthinspace (P \curlyvee Q)$ |
+| $P \curlywedge Q \curlyvee R$ | $((P \curlywedge Q) \curlyvee R)$ | $(P \curlywedge (Q \curlyvee R))$ |
+
+The letter $R$ also stands for statements. $P \curlywedge Q \curlywedge R$ stands for
+$(P \curlywedge Q) \curlywedge R,$ and likewise for $\curlyvee.$
+
+*Extra parentheses.* Parentheses may also be written around other statements, as in
+$\sim\negthinspace (P).$ They only show where the statement begins and ends.
+
+#### 1.1.4.3 Free letters and properties
 
 **Free letters.** Every letter in an equation is ***free in*** this equation. A letter is free in a
 conjunction, a disjunction or an implication if it is free in one of the two statements $P$ and $Q$
-of which it is built. The free letters of a universal or an existential statement are those of $P,$
-except the letter after "for every" or "for some".
+of which it is built. The free letters of $\bigwedge k\ P$ and of $\bigvee k\ P$ are those of $P,$
+except $k.$
 
-**Example.** In the statement: for some $j,$ $k = j + 1,$ the letter $k$ is free, and $j$ is not.
-The statement says something about $k,$ but not about $j.$
+**Example.** In the statement $\bigvee j\ k = j + 1,$ the letter $k$ is free, and $j$ is not. The
+statement says something about $k,$ but not about $j.$
 
 **Definition 1.5 (property).** A ***property*** of numbers is a statement in which a letter $k$ for
 numbers can be free. We write $P(k)$ for it. If $X$ is a term of the kind number, then $P(X)$ is
-this statement with $X$ in place of $k.$ If a letter in $X$ also stands after "for every" or "for
-some" in $P(k),$ then another letter is first used there in $P(k).$ Properties of other objects, and
-of several objects, are written in the same way, such as $P(s)$ and $P(j, k).$
+this statement with $X$ in place of $k.$ If a letter in $X$ also stands after $\bigwedge$ or
+$\bigvee$ in $P(k),$ then another letter is first used there in $P(k).$ Properties of other objects,
+and of several objects, are written in the same way, such as $P(s)$ and $P(j, k).$
 
 **Example.** If $P(k)$ is the statement $\mathrm{pred}(k + 1) = k,$ then $P(k + 1)$ is the statement
 $\mathrm{pred}((k + 1) + 1) = k + 1.$
 
-**Example.** Let $P(k)$ be the statement: for some $j,$ $j = k + 1.$ Then $P(j)$ is the statement:
-for some $i,$ $i = j + 1.$ It is not: for some $j,$ $j = j + 1,$ which is false.
+**Example.** Let $P(k)$ be the statement $\bigvee j\ j = k + 1.$ Then $P(j)$ is the statement
+$\bigvee i\ i = j + 1.$ It is not $\bigvee j\ j = j + 1,$ which is false.
 
-**Only one.** That there is only one $k$ with $P(k)$ means: for every $j$ and every $k,$ if $P(j)$
-and $P(k),$ then $j$ is $k.$
+**Only one.** That there is only one $k$ with $P(k)$ means
+$\bigwedge j \bigwedge k\ (P(j) \curlywedge P(k) \Rightarrow j = k).$
 
 ### 1.1.5 Logic and induction
 
-This subsection has four parts: *Induction* (§1.1.5.1), *The rules of logic* (§1.1.5.2), *Equality*
-(§1.1.5.3), and *The law of excluded middle* (§1.1.5.4).
+This subsection has four parts: *The given statements* (§1.1.5.1), *The rules of logic* (§1.1.5.2),
+*Equality* (§1.1.5.3), and *The law of excluded middle* (§1.1.5.4).
 
-#### 1.1.5.1 Induction
+#### 1.1.5.1 The given statements
 
-Under the name *Induction*, the following is given for every property $P(k)$ of numbers: if $P(0),$
-and if $P(k)$ implies $P(k + 1)$ for every $k,$ then $P(k)$ for every $k.$
+The table writes what is given in §1.1.1 and §1.1.3 as statements, and adds Induction. Each of them
+is given for all objects for which its free letters can stand. So the given statement begins with
+$\bigwedge$ for each of these letters. For example, the first one is $\bigwedge k\ k + 1 \ne 0.$
+
+| Name | Statement | For |
+|---|---|---|
+| Numbers | $k + 1 \ne 0$ | |
+| Numbers | $j + 1 = k + 1 \Rightarrow j = k$ | |
+| Signs | $\mathrm{Plain}(p) \curlyvee \bigvee k\ p = \mathsf v_k \curlyvee \bigvee k\ p = \mathsf U_k$ | signs $p$ |
+| Signs | $X \ne Y$ | any two different signs $X$ and $Y$ without a number |
+| Signs | $X \ne \mathsf v_k \curlywedge X \ne \mathsf U_k$ | each sign $X$ without a number |
+| Signs | $\mathsf v_j \ne \mathsf U_k$ | |
+| Signs | $(\mathsf v_j = \mathsf v_k \Rightarrow j = k) \curlywedge (\mathsf U_j = \mathsf U_k \Rightarrow j = k)$ | |
+| Lists | $p :: s \ne \varepsilon$ | |
+| Lists | $s = \varepsilon \curlyvee \bigvee p \bigvee t\ s = p :: t$ | |
+| Lists (Splitting) | $p :: s = q :: t \Rightarrow p = q \curlywedge s = t$ | |
+| Functions | the defining equations | every function definition |
+| Induction | $P(0) \curlywedge \bigwedge k\ (P(k) \Rightarrow P(k + 1)) \Rightarrow \bigwedge k\ P(k)$ | every property $P(k)$ of numbers |
+
+Here, $\mathrm{Plain}(p)$ says that $p$ is one of the nine signs without a number. It stands for:
+
+$$p = \lambda \curlyvee p = \Pi \curlyvee p = \ulcorner \curlyvee p = \urcorner \curlyvee p = {:} \curlyvee p = {.} \curlyvee p = {\vdash} \curlyvee p = {\equiv} \curlyvee p = \mathsf{ctx}$$
 
 #### 1.1.5.2 The rules of logic
 
@@ -335,47 +400,46 @@ of the rules in the table, to the list of those that stand before it. $P$ is ***
 if there is a proof whose last sequent is: $P$ from $S.$ $P$ is ***proved*** if it is proved from
 the empty list.
 
-The letter $R$ also stands for statements. In the rules for "for every" and "for some", $X$ is a
-term of the kind of $k,$ and instead of $k,$ there can be any letter for objects. In the last two
-rules, $X$ and $Y$ are terms of the same kind.
+In the rules for $\bigwedge$ and $\bigvee,$ $X$ is a term of the kind of $k,$ and instead of $k,$
+there can be any letter for objects. In the last two rules, $X$ and $Y$ are terms of the same kind.
 
 | Rule | May be added | if the list contains | Condition |
 |---|---|---|---|
 | Supposition | $P$ from $S$ | | $P$ is in $S$ |
 | Weakening | $P$ from $S'$ | $P$ from $S$ | every statement in $S$ is also in $S'$ |
-| Given | $P$ from $S$ | | $P$ is given under the name *Numbers*, *Signs*, *Lists*, *Functions* or *Induction* |
-| And introduction | ($P$ and $Q$) from $S$ | $P$ from $S,$ and $Q$ from $S$ | |
-| And elimination | $P$ from $S;$ also $Q$ from $S$ | ($P$ and $Q$) from $S$ | |
-| Or introduction | ($P$ or $Q$) from $S$ | $P$ from $S;$ or else $Q$ from $S$ | |
-| Or elimination | $R$ from $S$ | ($P$ or $Q$) from $S,$ and $R$ from $S, P,$ and $R$ from $S, Q$ | |
-| If introduction | (if $P,$ then $Q$) from $S$ | $Q$ from $S, P$ | |
-| If elimination | $Q$ from $S$ | (if $P,$ then $Q$) from $S,$ and $P$ from $S$ | |
-| For every introduction | (for every $k,$ $P(k)$) from $S$ | $P(k)$ from $S$ | $k$ is not free in any statement in $S$ |
-| For every elimination | $P(X)$ from $S$ | (for every $k,$ $P(k)$) from $S$ | |
-| For some introduction | (for some $k,$ $P(k)$) from $S$ | $P(X)$ from $S$ | |
-| For some elimination | $R$ from $S$ | (for some $k,$ $P(k)$) from $S,$ and $R$ from $S, P(k)$ | $k$ is not free in $R,$ and not free in any statement in $S$ |
-| Contradiction | $P$ from $S$ | $0 = 1$ from $S$ | |
+| Given | $P$ from $S$ | | $P$ is one of the given statements (§1.1.5.1) |
+| $\curlywedge$ introduction | $P \curlywedge Q$ from $S$ | $P$ from $S,$ and $Q$ from $S$ | |
+| $\curlywedge$ elimination | $P$ from $S;$ also $Q$ from $S$ | $P \curlywedge Q$ from $S$ | |
+| $\curlyvee$ introduction | $P \curlyvee Q$ from $S$ | $P$ from $S;$ or else $Q$ from $S$ | |
+| $\curlyvee$ elimination | $R$ from $S$ | $P \curlyvee Q$ from $S,$ and $R$ from $S, P,$ and $R$ from $S, Q$ | |
+| $\Rightarrow$ introduction | $P \Rightarrow Q$ from $S$ | $Q$ from $S, P$ | |
+| $\Rightarrow$ elimination | $Q$ from $S$ | $P \Rightarrow Q$ from $S,$ and $P$ from $S$ | |
+| $\bigwedge$ introduction | $\bigwedge k\ P(k)$ from $S$ | $P(k)$ from $S$ | $k$ is not free in any statement in $S$ |
+| $\bigwedge$ elimination | $P(X)$ from $S$ | $\bigwedge k\ P(k)$ from $S$ | |
+| $\bigvee$ introduction | $\bigvee k\ P(k)$ from $S$ | $P(X)$ from $S$ | |
+| $\bigvee$ elimination | $R$ from $S$ | $\bigvee k\ P(k)$ from $S,$ and $R$ from $S, P(k)$ | $k$ is not free in $R,$ and not free in any statement in $S$ |
+| $\sharp$ elimination | $P$ from $S$ | $\sharp$ from $S$ | |
 | Reflexivity | $X = X$ from $S$ | | |
 | Substitutivity | $P(Y)$ from $S$ | $X = Y$ from $S,$ and $P(X)$ from $S$ | |
 
 An abbreviation and the statement for which it stands are the same statement. So there are no rules
-for "not" and "if and only if".
+for $\sim$ and $\Leftrightarrow.$
 
-**Example.** The table shows a proof of the statement: for every $k,$ if $k = 0,$ then $0 = k.$
+**Example.** The table shows a proof of the statement $\bigwedge k\ (k = 0 \Rightarrow 0 = k).$
 
 | Step | Sequent | Rule |
 |---|---|---|
 | 1 | $k = 0$ from $k = 0$ | Supposition |
 | 2 | $k = k$ from $k = 0$ | Reflexivity |
 | 3 | $0 = k$ from $k = 0$ | Substitutivity, from 1 and 2, where $P(j)$ is $j = k$ |
-| 4 | (if $k = 0,$ then $0 = k$) from the empty list | If introduction, from 3 |
-| 5 | (for every $k,$ if $k = 0,$ then $0 = k$) from the empty list | For every introduction, from 4 |
+| 4 | $k = 0 \Rightarrow 0 = k$ from the empty list | $\Rightarrow$ introduction, from 3 |
+| 5 | $\bigwedge k\ (k = 0 \Rightarrow 0 = k)$ from the empty list | $\bigwedge$ introduction, from 4 |
 
-**The conditions on free letters.** The rule For every introduction leads from $P(k)$ to a statement
-about every number. This is only right if nothing is supposed about $k.$ Without the condition, the
-following sequent could be added after step 1 of the example: (for every $k,$ $k = 0$) from $k = 0.$
-So if one number were 0, then all numbers would be 0. In the rule For some elimination, $k$ is some
-object with the property $P,$ and nothing else may be supposed about it.
+**The conditions on free letters.** The rule $\bigwedge$ introduction leads from $P(k)$ to a
+statement about every number. This is only right if nothing is supposed about $k.$ Without the
+condition, the following sequent could be added after step 1 of the example: $\bigwedge k\ k = 0$
+from $k = 0.$ So if one number were 0, then all numbers would be 0. In the rule $\bigvee$
+elimination, $k$ is some object with the property $P,$ and nothing else may be supposed about it.
 
 #### 1.1.5.3 Equality
 
@@ -387,13 +451,14 @@ Equations can be reversed and combined. Let $j$ be a letter that does not occur 
 #### 1.1.5.4 The law of excluded middle
 
 The rules are those of ***intuitionistic logic***. They do not contain the ***law of excluded
-middle***, which says for every statement $P$ that $P$ or not $P.$ With this law, we would have
-***classical logic***. For example, we may not use without a proof that Goldbach's conjecture is
-true or not true.
+middle***, which says $P \curlyvee \sim\negthinspace P$ for every statement $P.$ With this law, we
+would have ***classical logic***. For example, we may not use without a proof that Goldbach's
+conjecture is true or not true.
 
-A proof may be based on the alternatives $P$ and not $P$ if it has been proved that $P$ or not $P.$
-In this case, $P$ may also be proved by supposing not $P$ and proving $0 = 1$ from it: if $P,$ there
-is nothing more to prove, and if not $P,$ then $0 = 1,$ and so $P$ [Contradiction].
+A proof may be based on the alternatives $P$ and $\sim\negthinspace P$ if
+$P \curlyvee \sim\negthinspace P$ has been proved. In this case, $P$ may also be proved by supposing
+$\sim\negthinspace P$ and proving $\sharp$ from it: if $P,$ there is nothing more to prove, and if
+$\sim\negthinspace P,$ then $\sharp,$ and so $P$ [by $\sharp$ elimination].
 
 **Remark.** What is given in this section, together with the rules, is itself a theory in the sense
 of §0.1.1. It is known as *Heyting arithmetic*, in a form with signs and lists. The functions are
@@ -424,17 +489,17 @@ of steps.
   - the numbers of earlier steps, or a supposition or case that is *in force* (§1.2.2);
   - the name of a *routine step* (§1.2.3).
 - A bracket names the one rule of its step. Two things may be added: steps of the kind just named,
-  as in [conjunctions and Or introduction], and how often the rule is applied, if it is applied
-  several times in a row.
+  as in [conjunctions and $\curlyvee$ introduction], and how often the rule is applied, if it is
+  applied several times in a row.
 - If a lemma is used with other terms than its letters, the bracket says which terms.
 - Steps that are indented below a step belong to it. A case opens such a list. So do the two parts
-  of a proof by induction, which are called *Base* and *Step*, and the two directions of an "if and
-  only if".
+  of a proof by induction, which are called *Base* and *Step*, and the two directions of a statement
+  with $\Leftrightarrow.$
 
 **Letters in lemmas.** A lemma that contains free letters is meant for all objects for which these
-letters stand. For example, a lemma with the text "the number before $k + 1$ is $k$" would say: for
-every $k,$ $\mathrm{pred}(k + 1)$ is $k.$ So its proof begins with "Let $k$ be any number", and ends
-with the rule For every introduction.
+letters stand. For example, a lemma with the text $\mathrm{pred}(k + 1) = k$ would say
+$\bigwedge k\ \mathrm{pred}(k + 1) = k.$ So its proof begins with "Let $k$ be any number", and ends
+with the rule $\bigwedge$ introduction.
 
 ### 1.2.2 Phrases and rules
 
@@ -445,32 +510,34 @@ this list:
 
 | Phrase | What is in force from here on | The rule that ends it |
 |---|---|---|
-| Suppose that $P.$ | $P$ | If introduction |
-| Case: $P.$ | $P,$ which is one of the two statements joined by "or" | Or elimination |
-| $P(k)$ for some $k.$ Take such a $k.$ | $P(k).$ This is called a ***choice*** of $k.$ | For some elimination |
-| Let $k$ be any number. | nothing is added | For every introduction, which is announced by these words |
+| Suppose that $P.$ | $P$ | $\Rightarrow$ introduction |
+| Case: $P.$ | $P,$ which is one of the two statements joined by $\curlyvee$ | $\curlyvee$ elimination |
+| $\bigvee k\ P(k)$ […]. Take such a $k.$ | $P(k).$ This is called a ***choice*** of $k.$ | $\bigvee$ elimination |
+| Let $k$ be any number. | nothing is added | $\bigwedge$ introduction, which is announced by these words |
 
-- **If introduction.** The step says which supposition it ends.
-- **Or elimination.** Each case ends with the statement that is to be proved. The step that ends the
-  cases names the statement with "or", and the last step of each case. If there are three or more
-  alternatives, the rule is applied more than once.
-- **For some elimination.** The step says which choice it ends. The letter of the choice must not be
-  free in the statement that is proved, or in the other statements in force.
-- **For every introduction.** The step says where it was announced. The letter must not be free in
-  the statements that are still in force.
+- **$\Rightarrow$ introduction.** The step says which supposition it ends.
+- **$\curlyvee$ elimination.** Each case ends with the statement that is to be proved. The step that
+  ends the cases names the statement with $\curlyvee,$ and the last step of each case. If there are
+  three or more alternatives, the rule is applied more than once.
+- **$\bigvee$ elimination.** The step says which choice it ends. The letter of the choice must not
+  be free in the statement that is proved, or in the other statements in force.
+- **$\bigwedge$ introduction.** The step says where it was announced. The letter must not be free in
+  the statements that are still in force. If several letters were announced, the rule is applied
+  once for each of them.
 - "Let $k$ be any number, and suppose that $P(k)$" makes both announcements in one step.
+- After "Take such a $k$", a later step that cites the choice uses the statement $P(k).$
+- "Case: $\bigvee k\ P(k).$ Take such a $k$" opens a case and makes a choice.
 - "We show that $P$" says what the steps below this line prove. The line has no justification
   itself. The last of these steps states what has been proved, and later steps cite this last step.
-- "The same for every $k$" repeats the statement of the step before it, with "for every $k$" in
-  front. If several letters were announced, the rule is applied once for each of them.
 - [the supposition 2.1] and [the case 2.1] cite the statement that was supposed in step 2.1. A
-  supposition $P$ and $Q$ may be cited for either part.
-- If a supposition is not needed for the proof of $Q,$ the step "if $P,$ then $Q$ [by If
-  introduction]" follows directly from $Q.$
+  supposition $P \curlywedge Q$ may be cited for either part.
+- If a supposition is not needed for the proof of $Q,$ the step $P \Rightarrow Q$ [by $\Rightarrow$
+  introduction] follows directly from $Q.$
 
-**Contradiction.** If $P$ and not $P$ have both been proved, then $0 = 1$ [by If elimination],
-because not $P$ stands for: if $P,$ then $0 = 1.$ From $0 = 1,$ every statement can be proved [by
-Contradiction]. To prove not $P,$ we suppose $P$ and prove $0 = 1.$
+**Contradiction.** If $P$ and $\sim\negthinspace P$ have both been proved, then $\sharp$ [by
+$\Rightarrow$ elimination], because $\sim\negthinspace P$ stands for $P \Rightarrow \sharp.$ From
+$\sharp,$ every statement can be proved [by $\sharp$ elimination]. To prove $\sim\negthinspace P,$
+we suppose $P$ and prove $\sharp.$
 
 **Induction.** A proof by Induction on $k$ (§1.1.5.1) says which property $P(k)$ is used. The part
 *Base* proves $P(0).$ The part *Step* supposes $P(k),$ which is called the ***induction
@@ -485,23 +552,26 @@ five kinds:
 - *Suppositions.* A statement in force may be used without naming the rule Supposition. What has
   been proved may still be used when further statements are in force, by Weakening. These two are
   not named.
-- *Conjunctions* [conjunctions]. This is And introduction and And elimination. A supposition that
-  $P$ and $Q$ also stands for both of its parts. A statement $P$ if and only if $Q$ is proved from
-  its two directions in this way.
-- *Using a statement of the form "for every" or "if".* This may be something that is given, a
+- *Conjunctions* [conjunctions]. This is $\curlywedge$ introduction and $\curlywedge$ elimination. A
+  supposition $P \curlywedge Q$ also stands for both of its parts. The order and the grouping of
+  statements joined by $\curlywedge$ may be changed. A statement $P \Leftrightarrow Q$ is proved
+  from its two directions in this way.
+- *Using a statement with* $\bigwedge$ *or* $\Rightarrow.$ This may be something that is given, a
   definition, a lemma, a supposition or an earlier step. The bracket names it. The step stands for
-  For every elimination, with the terms that the bracket names, and for If elimination, if there are
-  conditions. The bracket names the steps in which the conditions have been proved. The equations of
-  a function definition are used in the same way. If a definition introduces an abbreviation, the
-  step replaces the abbreviation by the statement for which it stands, or the reverse. If this
-  statement begins with "for some", the step also contains For some introduction. The bracket then
-  names the term, as in [Definition 1.8, with $i'$ for $i$], or the step from which it can be seen.
+  $\bigwedge$ elimination, with the terms that the bracket names, and for $\Rightarrow$ elimination,
+  if there are conditions. The bracket names the steps in which the conditions have been proved. The
+  equations of a function definition are used in the same way. If a definition introduces an
+  abbreviation, the step replaces the abbreviation by the statement for which it stands, or the
+  reverse. If this statement begins with $\bigvee,$ the step also contains $\bigvee$ introduction.
+  The bracket then names the term, as in [Definition 1.8, with $i'$ for $i$], or the step from which
+  it can be seen.
 - *Equality* [equality]. This is Reflexivity, Symmetry, Transitivity and Substitutivity (§1.1.5.3).
-- *Equivalence* [equivalence]. Let it be proved that $P$ if and only if $Q.$ Then $P$ may be
-  replaced by $Q$ in a statement that is built from $P$ and other statements with "and", "or", "if"
-  and "not". Also, the grouping may be changed if three or more statements are joined by "or". And
-  if not $Q$ has been proved, the statement $P$ or $Q$ may be replaced by $P.$ In the formal proof,
-  this uses only the rules for "and", "or" and "if", and Contradiction.
+- *Equivalence* [equivalence]. Let $P \Leftrightarrow Q$ be proved. Then $P$ may be replaced by $Q$
+  in a statement that is built from $P$ and other statements with $\curlywedge,$ $\curlyvee,$
+  $\Rightarrow$ and $\sim.$ Also, the grouping may be changed if three or more statements are joined
+  by $\curlyvee.$ And if $\sim\negthinspace Q$ has been proved, the statement $P \curlyvee Q$ may be
+  replaced by $P.$ In the formal proof, this uses only the rules for $\curlywedge,$ $\curlyvee$ and
+  $\Rightarrow,$ and $\sharp$ elimination.
 
 Two more kinds are introduced together with the lemmas on which they rest: one after Lemma 1.1, and
 one after Lemma 1.9.
@@ -519,36 +589,38 @@ allowed under these conditions:
 
 ### 1.2.5 Example
 
-**Example.** $k$ is 0, or $k$ is not 0.
+**Example.** $k = 0 \curlyvee k \ne 0.$
 
-*Proof.* By Induction on $k,$ where $P(k)$ is: $k$ is 0, or $k$ is not 0.
+*Proof.* By Induction on $k,$ where $P(k)$ is $k = 0 \curlyvee k \ne 0.$
 
 1. *Base.*
-   1. 0 is 0 [equality], so $P(0)$ [by Or introduction].
+   1. $0 = 0$ [equality], so $P(0)$ [by $\curlyvee$ introduction].
 2. *Step.*
    1. Let $k$ be any number, and suppose that $P(k)$ (the induction hypothesis, which is not needed).
-   2. $k + 1$ is not 0 [Numbers (§1.1)], so $P(k + 1)$ [by Or introduction].
-   3. If $P(k),$ then $P(k + 1)$ [by If introduction, which ends the supposition 2.1].
-   4. For every $k,$ if $P(k),$ then $P(k + 1)$ [by For every introduction, announced in 2.1].
-3. $P(k)$ for every $k$ [Induction (§1.1), from 1.1 and 2.4]. ∎
+   2. $k + 1 \ne 0$ [Numbers (§1.1)], so $P(k + 1)$ [by $\curlyvee$ introduction].
+   3. $P(k) \Rightarrow P(k + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
+   4. $\bigwedge k\ (P(k) \Rightarrow P(k + 1))$ [by $\bigwedge$ introduction, announced in 2.1].
+3. $\bigwedge k\ P(k)$ [Induction (§1.1), from 1.1 and 2.4]. ∎
 
 The table shows the formal proof for which steps 2.1 to 2.4 stand. $S$ is the list that contains
 only the statement $P(k)$:
 
 | Sequent | Rule | Step |
 |---|---|---|
-| (for every $k,$ not $k + 1 = 0$) from $S$ | Given, for Numbers | 2.2 |
-| (not $k + 1 = 0$) from $S$ | For every elimination | 2.2 |
-| $P(k + 1)$ from $S$ | Or introduction | 2.2 |
-| (if $P(k),$ then $P(k + 1)$) from the empty list | If introduction | 2.3 |
-| (for every $k,$ if $P(k),$ then $P(k + 1)$) from the empty list | For every introduction | 2.4 |
+| $\bigwedge k\ k + 1 \ne 0$ from $S$ | Given, for Numbers | 2.2 |
+| $k + 1 \ne 0$ from $S$ | $\bigwedge$ elimination | 2.2 |
+| $P(k + 1)$ from $S$ | $\curlyvee$ introduction | 2.2 |
+| $P(k) \Rightarrow P(k + 1)$ from the empty list | $\Rightarrow$ introduction | 2.3 |
+| $\bigwedge k\ (P(k) \Rightarrow P(k + 1))$ from the empty list | $\bigwedge$ introduction | 2.4 |
 
 ### 1.2.6 Schemas
 
-Some lemmas are about any property $P$ or any function $F.$ A statement cannot begin with "for every
-property" or "for every function", because these are not objects. Such a lemma is a ***schema***.
+Some lemmas are about any property $P$ or any function $F.$ After $\bigwedge,$ there cannot be a
+letter for properties or functions, because these are not objects. Such a lemma is a ***schema***.
 For each particular property or function, there is one lemma. Its proof is the proof of the schema,
-with this property or function in place of the letter.
+with this property or function in place of the letter. The statement of a step can depend on the
+particular property or function. If it cannot be written with signs for all of them at once, it is
+described in words.
 
 If two proofs or two cases differ only in certain signs and letters, the steps are written for one
 of them. For the other, the text says what is to be exchanged.
@@ -570,275 +642,275 @@ $j + 1$ means the same with this definition as in §1.1.1.
 
 **Lemma 1.1 (sums).**
 
-1. Every number $n$ is 0, or $k + 1$ for some $k.$
-2. $0 + k$ is $k.$
-3. $(j + 1) + k$ is $(j + k) + 1.$
-4. $j + k$ is $k + j.$
-5. $(j + k) + l$ is $j + (k + l).$
-6. If $j + l$ is $k + l,$ then $j$ is $k.$
+1. $n = 0 \curlyvee \bigvee k\ n = k + 1.$
+2. $0 + k = k.$
+3. $(j + 1) + k = (j + k) + 1.$
+4. $j + k = k + j.$
+5. $(j + k) + l = j + (k + l).$
+6. $j + l = k + l \Rightarrow j = k.$
 
-*Proof of part 1.* By Induction on $n,$ where $P(n)$ is: $n$ is 0, or $n$ is $k + 1$ for some $k.$
+*Proof of part 1.* By Induction on $n,$ where $P(n)$ is $n = 0 \curlyvee \bigvee k\ n = k + 1.$
 
 1. *Base.*
-   1. 0 is 0 [equality], so $P(0)$ [by Or introduction].
+   1. $0 = 0$ [equality], so $P(0)$ [by $\curlyvee$ introduction].
 2. *Step.*
    1. Let $n$ be any number, and suppose that $P(n)$ (the induction hypothesis, which is not needed).
-   2. $n + 1$ is $n + 1$ [equality], so $n + 1$ is $k + 1$ for some $k$ [by For some introduction, with $n$ for $k$], so $P(n + 1)$ [by Or introduction].
-   3. If $P(n),$ then $P(n + 1)$ [by If introduction, which ends the supposition 2.1].
-   4. For every $n,$ if $P(n),$ then $P(n + 1)$ [by For every introduction, announced in 2.1].
-3. $P(n)$ for every $n$ [Induction (§1.1), from 1.1 and 2.4]. ∎
+   2. $n + 1 = n + 1$ [equality], so $\bigvee k\ n + 1 = k + 1$ [by $\bigvee$ introduction, with $n$ for $k$], so $P(n + 1)$ [by $\curlyvee$ introduction].
+   3. $P(n) \Rightarrow P(n + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
+   4. $\bigwedge n\ (P(n) \Rightarrow P(n + 1))$ [by $\bigwedge$ introduction, announced in 2.1].
+3. $\bigwedge n\ P(n)$ [Induction (§1.1), from 1.1 and 2.4]. ∎
 
-*Proof of part 2.* By Induction on $k,$ where $P(k)$ is: $0 + k$ is $k.$
+*Proof of part 2.* By Induction on $k,$ where $P(k)$ is $0 + k = k.$
 
 1. *Base.*
-   1. $0 + 0$ is $0$ [Definition 1.7].
+   1. $0 + 0 = 0$ [Definition 1.7].
 2. *Step.*
-   1. Let $k$ be any number, and suppose that $0 + k$ is $k$ (the induction hypothesis).
-   2. $0 + (k + 1)$ is $(0 + k) + 1$ [Definition 1.7].
-   3. $0 + (k + 1)$ is $k + 1$ [equality, from 2.2 and the supposition 2.1].
-   4. If $P(k),$ then $P(k + 1)$ [by If introduction, which ends the supposition 2.1].
-   5. For every $k,$ if $P(k),$ then $P(k + 1)$ [by For every introduction, announced in 2.1].
-3. $P(k)$ for every $k$ [Induction (§1.1), from 1.1 and 2.5]. ∎
+   1. Let $k$ be any number, and suppose that $0 + k = k$ (the induction hypothesis).
+   2. $0 + (k + 1) = (0 + k) + 1$ [Definition 1.7].
+   3. $0 + (k + 1) = k + 1$ [equality, from 2.2 and the supposition 2.1].
+   4. $P(k) \Rightarrow P(k + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
+   5. $\bigwedge k\ (P(k) \Rightarrow P(k + 1))$ [by $\bigwedge$ introduction, announced in 2.1].
+3. $\bigwedge k\ P(k)$ [Induction (§1.1), from 1.1 and 2.5]. ∎
 
 *Proof of part 3.*
 
-1. Let $j$ be any number. We use Induction on $k,$ where $P(k)$ is: $(j + 1) + k$ is $(j + k) + 1.$
+1. Let $j$ be any number. We use Induction on $k,$ where $P(k)$ is $(j + 1) + k = (j + k) + 1.$
 2. *Base.*
-   1. $(j + 1) + 0$ is $j + 1$ [Definition 1.7].
-   2. $j + 0$ is $j$ [Definition 1.7].
-   3. $(j + 1) + 0$ is $(j + 0) + 1$ [equality, from 2.1 and 2.2].
+   1. $(j + 1) + 0 = j + 1$ [Definition 1.7].
+   2. $j + 0 = j$ [Definition 1.7].
+   3. $(j + 1) + 0 = (j + 0) + 1$ [equality, from 2.1 and 2.2].
 3. *Step.*
-   1. Let $k$ be any number, and suppose that $(j + 1) + k$ is $(j + k) + 1$ (the induction hypothesis).
-   2. $(j + 1) + (k + 1)$ is $((j + 1) + k) + 1$ [Definition 1.7].
-   3. $(j + 1) + (k + 1)$ is $((j + k) + 1) + 1$ [equality, from 3.2 and the supposition 3.1].
-   4. $j + (k + 1)$ is $(j + k) + 1$ [Definition 1.7].
-   5. $(j + 1) + (k + 1)$ is $(j + (k + 1)) + 1$ [equality, from 3.3 and 3.4].
-   6. If $P(k),$ then $P(k + 1)$ [by If introduction, which ends the supposition 3.1].
-   7. For every $k,$ if $P(k),$ then $P(k + 1)$ [by For every introduction, announced in 3.1].
-4. $P(k)$ for every $k$ [Induction (§1.1), from 2.3 and 3.7].
-5. $(j + 1) + k$ is $(j + k) + 1,$ for every $j$ and $k$ [by For every introduction, announced in 1, from 4]. ∎
+   1. Let $k$ be any number, and suppose that $(j + 1) + k = (j + k) + 1$ (the induction hypothesis).
+   2. $(j + 1) + (k + 1) = ((j + 1) + k) + 1$ [Definition 1.7].
+   3. $(j + 1) + (k + 1) = ((j + k) + 1) + 1$ [equality, from 3.2 and the supposition 3.1].
+   4. $j + (k + 1) = (j + k) + 1$ [Definition 1.7].
+   5. $(j + 1) + (k + 1) = (j + (k + 1)) + 1$ [equality, from 3.3 and 3.4].
+   6. $P(k) \Rightarrow P(k + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+   7. $\bigwedge k\ (P(k) \Rightarrow P(k + 1))$ [by $\bigwedge$ introduction, announced in 3.1].
+4. $\bigwedge k\ P(k)$ [Induction (§1.1), from 2.3 and 3.7].
+5. $\bigwedge j \bigwedge k\ (j + 1) + k = (j + k) + 1$ [by $\bigwedge$ introduction, announced in 1, from 4]. ∎
 
 *Proof of part 4.*
 
-1. Let $j$ be any number. We use Induction on $k,$ where $P(k)$ is: $j + k$ is $k + j.$
+1. Let $j$ be any number. We use Induction on $k,$ where $P(k)$ is $j + k = k + j.$
 2. *Base.*
-   1. $j + 0$ is $j$ [Definition 1.7].
-   2. $0 + j$ is $j$ [part 2, with $j$ for $k$].
-   3. $j + 0$ is $0 + j$ [equality, from 2.1 and 2.2].
+   1. $j + 0 = j$ [Definition 1.7].
+   2. $0 + j = j$ [part 2, with $j$ for $k$].
+   3. $j + 0 = 0 + j$ [equality, from 2.1 and 2.2].
 3. *Step.*
-   1. Let $k$ be any number, and suppose that $j + k$ is $k + j$ (the induction hypothesis).
-   2. $j + (k + 1)$ is $(j + k) + 1$ [Definition 1.7].
-   3. $(k + 1) + j$ is $(k + j) + 1$ [part 3, with $k$ for $j$ and $j$ for $k$].
-   4. $j + (k + 1)$ is $(k + 1) + j$ [equality, from 3.2, 3.3 and the supposition 3.1].
-   5. If $P(k),$ then $P(k + 1)$ [by If introduction, which ends the supposition 3.1].
-   6. For every $k,$ if $P(k),$ then $P(k + 1)$ [by For every introduction, announced in 3.1].
-4. $P(k)$ for every $k$ [Induction (§1.1), from 2.3 and 3.6].
-5. $j + k$ is $k + j,$ for every $j$ and $k$ [by For every introduction, announced in 1, from 4]. ∎
+   1. Let $k$ be any number, and suppose that $j + k = k + j$ (the induction hypothesis).
+   2. $j + (k + 1) = (j + k) + 1$ [Definition 1.7].
+   3. $(k + 1) + j = (k + j) + 1$ [part 3, with $k$ for $j$ and $j$ for $k$].
+   4. $j + (k + 1) = (k + 1) + j$ [equality, from 3.2, 3.3 and the supposition 3.1].
+   5. $P(k) \Rightarrow P(k + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+   6. $\bigwedge k\ (P(k) \Rightarrow P(k + 1))$ [by $\bigwedge$ introduction, announced in 3.1].
+4. $\bigwedge k\ P(k)$ [Induction (§1.1), from 2.3 and 3.6].
+5. $\bigwedge j \bigwedge k\ j + k = k + j$ [by $\bigwedge$ introduction, announced in 1, from 4]. ∎
 
 *Proof of part 5.*
 
-1. Let $j$ and $k$ be any numbers. We use Induction on $l,$ where $P(l)$ is: $(j + k) + l$ is $j + (k + l).$
+1. Let $j$ and $k$ be any numbers. We use Induction on $l,$ where $P(l)$ is $(j + k) + l = j + (k + l).$
 2. *Base.*
-   1. $(j + k) + 0$ is $j + k$ [Definition 1.7].
-   2. $k + 0$ is $k$ [Definition 1.7].
-   3. $(j + k) + 0$ is $j + (k + 0)$ [equality, from 2.1 and 2.2].
+   1. $(j + k) + 0 = j + k$ [Definition 1.7].
+   2. $k + 0 = k$ [Definition 1.7].
+   3. $(j + k) + 0 = j + (k + 0)$ [equality, from 2.1 and 2.2].
 3. *Step.*
-   1. Let $l$ be any number, and suppose that $(j + k) + l$ is $j + (k + l)$ (the induction hypothesis).
-   2. $(j + k) + (l + 1)$ is $((j + k) + l) + 1$ [Definition 1.7].
-   3. $(j + k) + (l + 1)$ is $(j + (k + l)) + 1$ [equality, from 3.2 and the supposition 3.1].
-   4. $j + ((k + l) + 1)$ is $(j + (k + l)) + 1$ [Definition 1.7].
-   5. $k + (l + 1)$ is $(k + l) + 1$ [Definition 1.7].
-   6. $(j + k) + (l + 1)$ is $j + (k + (l + 1))$ [equality, from 3.3, 3.4 and 3.5].
-   7. If $P(l),$ then $P(l + 1)$ [by If introduction, which ends the supposition 3.1].
-   8. For every $l,$ if $P(l),$ then $P(l + 1)$ [by For every introduction, announced in 3.1].
-4. $P(l)$ for every $l$ [Induction (§1.1), from 2.3 and 3.8].
-5. $(j + k) + l$ is $j + (k + l),$ for every $j,$ $k$ and $l$ [by For every introduction, announced in 1, from 4]. ∎
+   1. Let $l$ be any number, and suppose that $(j + k) + l = j + (k + l)$ (the induction hypothesis).
+   2. $(j + k) + (l + 1) = ((j + k) + l) + 1$ [Definition 1.7].
+   3. $(j + k) + (l + 1) = (j + (k + l)) + 1$ [equality, from 3.2 and the supposition 3.1].
+   4. $j + ((k + l) + 1) = (j + (k + l)) + 1$ [Definition 1.7].
+   5. $k + (l + 1) = (k + l) + 1$ [Definition 1.7].
+   6. $(j + k) + (l + 1) = j + (k + (l + 1))$ [equality, from 3.3, 3.4 and 3.5].
+   7. $P(l) \Rightarrow P(l + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+   8. $\bigwedge l\ (P(l) \Rightarrow P(l + 1))$ [by $\bigwedge$ introduction, announced in 3.1].
+4. $\bigwedge l\ P(l)$ [Induction (§1.1), from 2.3 and 3.8].
+5. $\bigwedge j \bigwedge k \bigwedge l\ (j + k) + l = j + (k + l)$ [by $\bigwedge$ introduction, announced in 1, from 4]. ∎
 
 *Proof of part 6.*
 
-1. Let $j$ and $k$ be any numbers. We use Induction on $l,$ where $P(l)$ is: if $j + l$ is $k + l,$ then $j$ is $k.$
+1. Let $j$ and $k$ be any numbers. We use Induction on $l,$ where $P(l)$ is $j + l = k + l \Rightarrow j = k.$
 2. *Base.*
-   1. Suppose that $j + 0$ is $k + 0.$
-   2. $j + 0$ is $j,$ and $k + 0$ is $k$ [Definition 1.7, twice].
-   3. $j$ is $k$ [equality, from 2.2 and the supposition 2.1].
-   4. $P(0)$ [by If introduction, which ends the supposition 2.1].
+   1. Suppose that $j + 0 = k + 0.$
+   2. $j + 0 = j \curlywedge k + 0 = k$ [Definition 1.7, twice].
+   3. $j = k$ [equality, from 2.2 and the supposition 2.1].
+   4. $P(0)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
 3. *Step.*
    1. Let $l$ be any number, and suppose that $P(l)$ (the induction hypothesis).
-   2. Suppose that $j + (l + 1)$ is $k + (l + 1).$
-   3. $j + (l + 1)$ is $(j + l) + 1,$ and $k + (l + 1)$ is $(k + l) + 1$ [Definition 1.7, twice].
-   4. $(j + l) + 1$ is $(k + l) + 1$ [equality, from 3.3 and the supposition 3.2].
-   5. $j + l$ is $k + l$ [Numbers (§1.1), from 3.4].
-   6. $j$ is $k$ [by If elimination, from the supposition 3.1 and 3.5].
-   7. $P(l + 1)$ [by If introduction, which ends the supposition 3.2].
-   8. If $P(l),$ then $P(l + 1)$ [by If introduction, which ends the supposition 3.1].
-   9. For every $l,$ if $P(l),$ then $P(l + 1)$ [by For every introduction, announced in 3.1].
-4. $P(l)$ for every $l$ [Induction (§1.1), from 2.4 and 3.9].
-5. If $j + l$ is $k + l,$ then $j$ is $k,$ for every $j,$ $k$ and $l$ [by For every introduction, announced in 1, from 4]. ∎
+   2. Suppose that $j + (l + 1) = k + (l + 1).$
+   3. $j + (l + 1) = (j + l) + 1 \curlywedge k + (l + 1) = (k + l) + 1$ [Definition 1.7, twice].
+   4. $(j + l) + 1 = (k + l) + 1$ [equality, from 3.3 and the supposition 3.2].
+   5. $j + l = k + l$ [Numbers (§1.1), from 3.4].
+   6. $j = k$ [by $\Rightarrow$ elimination, from the supposition 3.1 and 3.5].
+   7. $P(l + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 3.2].
+   8. $P(l) \Rightarrow P(l + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+   9. $\bigwedge l\ (P(l) \Rightarrow P(l + 1))$ [by $\bigwedge$ introduction, announced in 3.1].
+4. $\bigwedge l\ P(l)$ [Induction (§1.1), from 2.4 and 3.9].
+5. $\bigwedge j \bigwedge k \bigwedge l\ (j + l = k + l \Rightarrow j = k)$ [by $\bigwedge$ introduction, announced in 1, from 4]. ∎
 
 By parts 4 and 5, the order and the grouping in a sum do not matter. From here on, we write sums
 without parentheses. A change of the order or the grouping in a sum, by parts 2 to 5, is a routine
 step (§1.2.3). Its name in brackets is [sums].
 
-**Definition 1.8 (order).** $j$ is ***at most*** $k,$ written $j \le k,$ if $k$ is $j + i$ for some
-number $i.$ $j$ is ***smaller*** than $k,$ written $j < k,$ if $j + 1 \le k.$
+**Definition 1.8 (order).** $j$ is ***at most*** $k,$ written $j \le k,$ if
+$\bigvee i\ k = j + i.$ $j$ is ***smaller*** than $k,$ written $j < k,$ if $j + 1 \le k.$
 
 **Lemma 1.2 (order).**
 
-1. $0 \le k,$ and $k \le k,$ and $k \le k + 1,$ and $k < k + 1.$
-2. If $j \le k$ and $k \le l,$ then $j \le l.$
-3. $j + 1 \le k + 1$ if and only if $j \le k.$
-4. $j \le k$ or $k < j.$
-5. Not both $j \le k$ and $k < j.$
-6. If $j \le k,$ then $j < k,$ or $j$ is $k.$
-7. Not $k < 0,$ and not $k < k.$
-8. $j < k + 1$ if and only if $j \le k.$
+1. $0 \le k \curlywedge k \le k \curlywedge k \le k + 1 \curlywedge k < k + 1.$
+2. $j \le k \curlywedge k \le l \Rightarrow j \le l.$
+3. $j + 1 \le k + 1 \Leftrightarrow j \le k.$
+4. $j \le k \curlyvee k < j.$
+5. $\sim\negthinspace (j \le k \curlywedge k < j).$
+6. $j \le k \Rightarrow j < k \curlyvee j = k.$
+7. $\sim\negthinspace (k < 0) \curlywedge \sim\negthinspace (k < k).$
+8. $j < k + 1 \Leftrightarrow j \le k.$
 
 *Proof of part 1.*
 
 1. Let $k$ be any number.
-2. $k$ is $0 + k$ [sums], so $0 \le k$ [Definition 1.8, with $k$ for $i$].
-3. $k$ is $k + 0$ [Definition 1.7], so $k \le k$ [Definition 1.8, with $0$ for $i$].
-4. $k + 1$ is $k + 1$ [equality], so $k \le k + 1$ [Definition 1.8, with $1$ for $i$].
-5. $k + 1$ is $(k + 1) + 0$ [Definition 1.7], so $k + 1 \le k + 1$ [Definition 1.8, with $0$ for $i$], so $k < k + 1$ [Definition 1.8].
-6. $0 \le k,$ $k \le k,$ $k \le k + 1$ and $k < k + 1$ [conjunctions, from 2, 3, 4 and 5].
-7. The same for every $k$ [by For every introduction, announced in 1]. ∎
+2. $k = 0 + k$ [sums], so $0 \le k$ [Definition 1.8, with $k$ for $i$].
+3. $k = k + 0$ [Definition 1.7], so $k \le k$ [Definition 1.8, with $0$ for $i$].
+4. $k + 1 = k + 1$ [equality], so $k \le k + 1$ [Definition 1.8, with $1$ for $i$].
+5. $k + 1 = (k + 1) + 0$ [Definition 1.7], so $k + 1 \le k + 1$ [Definition 1.8, with $0$ for $i$], so $k < k + 1$ [Definition 1.8].
+6. $0 \le k \curlywedge k \le k \curlywedge k \le k + 1 \curlywedge k < k + 1$ [conjunctions, from 2, 3, 4 and 5].
+7. $\bigwedge k\ (0 \le k \curlywedge k \le k \curlywedge k \le k + 1 \curlywedge k < k + 1)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 *Proof of part 2.*
 
-1. Let $j,$ $k$ and $l$ be any numbers, and suppose that $j \le k$ and $k \le l.$
-2. $k$ is $j + i$ for some $i$ [Definition 1.8, from the supposition 1]. Take such an $i.$
-3. $l$ is $k + i'$ for some $i'$ [Definition 1.8, from the supposition 1]. Take such an $i'.$
-4. $l$ is $(j + i) + i'$ [equality, from 2 and 3].
-5. $l$ is $j + (i + i')$ [sums, from 4].
+1. Let $j,$ $k$ and $l$ be any numbers, and suppose that $j \le k \curlywedge k \le l.$
+2. $\bigvee i\ k = j + i$ [Definition 1.8, from the supposition 1]. Take such an $i.$
+3. $\bigvee i'\ l = k + i'$ [Definition 1.8, from the supposition 1]. Take such an $i'.$
+4. $l = (j + i) + i'$ [equality, from 2 and 3].
+5. $l = j + (i + i')$ [sums, from 4].
 6. $j \le l$ [Definition 1.8, with $i + i'$ for $i,$ from 5].
-7. $j \le l$ [by For some elimination, which ends the choices in 2 and 3, from 6. The letters $i$ and $i'$ are not free in this statement].
-8. If $j \le k$ and $k \le l,$ then $j \le l$ [by If introduction, which ends the supposition 1].
-9. The same for every $j,$ $k$ and $l$ [by For every introduction, announced in 1]. ∎
+7. $j \le l$ [by $\bigvee$ elimination, which ends the choices in 2 and 3, from 6. The letters $i$ and $i'$ are not free in this statement].
+8. $j \le k \curlywedge k \le l \Rightarrow j \le l$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+9. $\bigwedge j \bigwedge k \bigwedge l\ (j \le k \curlywedge k \le l \Rightarrow j \le l)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 *Proof of part 3.*
 
 1. Let $j$ and $k$ be any numbers.
 2. *From left to right.*
    1. Suppose that $j + 1 \le k + 1.$
-   2. $k + 1$ is $(j + 1) + i$ for some $i$ [Definition 1.8, from the supposition 2.1]. Take such an $i.$
-   3. $k + 1$ is $(j + i) + 1$ [sums, from 2.2].
-   4. $k$ is $j + i$ [Numbers (§1.1), from 2.3].
+   2. $\bigvee i\ k + 1 = (j + 1) + i$ [Definition 1.8, from the supposition 2.1]. Take such an $i.$
+   3. $k + 1 = (j + i) + 1$ [sums, from 2.2].
+   4. $k = j + i$ [Numbers (§1.1), from 2.3].
    5. $j \le k$ [Definition 1.8, from 2.4].
-   6. $j \le k$ [by For some elimination, which ends the choice in 2.2, from 2.5. The letter $i$ is not free in this statement].
-   7. If $j + 1 \le k + 1,$ then $j \le k$ [by If introduction, which ends the supposition 2.1].
+   6. $j \le k$ [by $\bigvee$ elimination, which ends the choice in 2.2, from 2.5. The letter $i$ is not free in this statement].
+   7. $j + 1 \le k + 1 \Rightarrow j \le k$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
 3. *From right to left.*
    1. Suppose that $j \le k.$
-   2. $k$ is $j + i$ for some $i$ [Definition 1.8, from the supposition 3.1]. Take such an $i.$
-   3. $k + 1$ is $(j + i) + 1$ [equality, from 3.2].
-   4. $k + 1$ is $(j + 1) + i$ [sums, from 3.3].
+   2. $\bigvee i\ k = j + i$ [Definition 1.8, from the supposition 3.1]. Take such an $i.$
+   3. $k + 1 = (j + i) + 1$ [equality, from 3.2].
+   4. $k + 1 = (j + 1) + i$ [sums, from 3.3].
    5. $j + 1 \le k + 1$ [Definition 1.8, from 3.4].
-   6. $j + 1 \le k + 1$ [by For some elimination, which ends the choice in 3.2, from 3.5. The letter $i$ is not free in this statement].
-   7. If $j \le k,$ then $j + 1 \le k + 1$ [by If introduction, which ends the supposition 3.1].
-4. $j + 1 \le k + 1$ if and only if $j \le k$ [conjunctions, from 2.7 and 3.7].
-5. The same for every $j$ and $k$ [by For every introduction, announced in 1]. ∎
+   6. $j + 1 \le k + 1$ [by $\bigvee$ elimination, which ends the choice in 3.2, from 3.5. The letter $i$ is not free in this statement].
+   7. $j \le k \Rightarrow j + 1 \le k + 1$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+4. $j + 1 \le k + 1 \Leftrightarrow j \le k$ [conjunctions, from 2.7 and 3.7].
+5. $\bigwedge j \bigwedge k\ (j + 1 \le k + 1 \Leftrightarrow j \le k)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 *Proof of part 4.*
 
-1. Let $k$ be any number. We use Induction on $j,$ where $P(j)$ is: $j \le k$ or $k < j.$
+1. Let $k$ be any number. We use Induction on $j,$ where $P(j)$ is $j \le k \curlyvee k < j.$
 2. *Base.*
-   1. $0 \le k$ [part 1], so $P(0)$ [by Or introduction].
+   1. $0 \le k$ [part 1], so $P(0)$ [by $\curlyvee$ introduction].
 3. *Step.*
    1. Let $j$ be any number, and suppose that $P(j)$ (the induction hypothesis).
    2. Case: $j \le k.$
-      1. $k$ is $j + i$ for some $i$ [Definition 1.8, from the case 3.2]. Take such an $i.$
-      2. $i$ is 0, or $i$ is $i' + 1$ for some $i'$ [Lemma 1.1, part 1, with $i$ for $n$ and $i'$ for $k$].
-      3. Case: $i$ is 0.
-         1. $k$ is $j + 0$ [equality, from 3.2.1 and the case 3.2.3].
-         2. $j + 0$ is $j$ [Definition 1.7].
+      1. $\bigvee i\ k = j + i$ [Definition 1.8, from the case 3.2]. Take such an $i.$
+      2. $i = 0 \curlyvee \bigvee i'\ i = i' + 1$ [Lemma 1.1, part 1, with $i$ for $n$ and $i'$ for $k$].
+      3. Case: $i = 0.$
+         1. $k = j + 0$ [equality, from 3.2.1 and the case 3.2.3].
+         2. $j + 0 = j$ [Definition 1.7].
          3. $j < j + 1$ [part 1, with $j$ for $k$].
          4. $k < j + 1$ [equality, from 3.2.3.1, 3.2.3.2 and 3.2.3.3].
-         5. $P(j + 1)$ [by Or introduction, from 3.2.3.4].
-      4. Case: $i$ is $i' + 1$ for some $i'.$ Take such an $i'.$
-         1. $k$ is $j + (i' + 1)$ [equality, from 3.2.1 and the case 3.2.4].
-         2. $k$ is $(j + 1) + i'$ [sums, from 3.2.4.1].
+         5. $P(j + 1)$ [by $\curlyvee$ introduction, from 3.2.3.4].
+      4. Case: $\bigvee i'\ i = i' + 1.$ Take such an $i'.$
+         1. $k = j + (i' + 1)$ [equality, from 3.2.1 and the case 3.2.4].
+         2. $k = (j + 1) + i'$ [sums, from 3.2.4.1].
          3. $j + 1 \le k$ [Definition 1.8, with $i'$ for $i,$ from 3.2.4.2].
-         4. $P(j + 1)$ [by Or introduction, from 3.2.4.3].
-         5. $P(j + 1)$ [by For some elimination, which ends the choice in 3.2.4, from 3.2.4.4. The letter $i'$ is not free in this statement].
-      5. $P(j + 1)$ [by Or elimination on 3.2.2. Both cases end with this statement: 3.2.3.5 and 3.2.4.5].
-      6. $P(j + 1)$ [by For some elimination, which ends the choice in 3.2.1, from 3.2.5. The letter $i$ is not free in this statement].
+         4. $P(j + 1)$ [by $\curlyvee$ introduction, from 3.2.4.3].
+         5. $P(j + 1)$ [by $\bigvee$ elimination, which ends the choice in 3.2.4, from 3.2.4.4. The letter $i'$ is not free in this statement].
+      5. $P(j + 1)$ [by $\curlyvee$ elimination on 3.2.2. Both cases end with this statement: 3.2.3.5 and 3.2.4.5].
+      6. $P(j + 1)$ [by $\bigvee$ elimination, which ends the choice in 3.2.1, from 3.2.5. The letter $i$ is not free in this statement].
    3. Case: $k < j.$
       1. $k + 1 \le j$ [Definition 1.8, from the case 3.3].
       2. $j \le j + 1$ [part 1, with $j$ for $k$].
       3. $k + 1 \le j + 1$ [part 2, with $k + 1,$ $j$ and $j + 1$ for $j,$ $k$ and $l,$ from 3.3.1 and 3.3.2].
       4. $k < j + 1$ [Definition 1.8, from 3.3.3].
-      5. $P(j + 1)$ [by Or introduction, from 3.3.4].
-   4. $P(j + 1)$ [by Or elimination on the supposition 3.1. Both cases end with this statement: 3.2.6 and 3.3.5].
-   5. If $P(j),$ then $P(j + 1)$ [by If introduction, which ends the supposition 3.1].
-   6. For every $j,$ if $P(j),$ then $P(j + 1)$ [by For every introduction, announced in 3.1].
-4. $P(j)$ for every $j$ [Induction (§1.1), from 2.1 and 3.6].
-5. $j \le k$ or $k < j,$ for every $j$ and $k$ [by For every introduction, announced in 1, from 4]. ∎
+      5. $P(j + 1)$ [by $\curlyvee$ introduction, from 3.3.4].
+   4. $P(j + 1)$ [by $\curlyvee$ elimination on the supposition 3.1. Both cases end with this statement: 3.2.6 and 3.3.5].
+   5. $P(j) \Rightarrow P(j + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+   6. $\bigwedge j\ (P(j) \Rightarrow P(j + 1))$ [by $\bigwedge$ introduction, announced in 3.1].
+4. $\bigwedge j\ P(j)$ [Induction (§1.1), from 2.1 and 3.6].
+5. $\bigwedge k \bigwedge j\ (j \le k \curlyvee k < j)$ [by $\bigwedge$ introduction, announced in 1, from 4]. ∎
 
 *Proof of part 5.*
 
-1. Let $j$ and $k$ be any numbers, and suppose that $j \le k$ and $k < j.$
-2. $k$ is $j + i$ for some $i$ [Definition 1.8, from the supposition 1]. Take such an $i.$
+1. Let $j$ and $k$ be any numbers, and suppose that $j \le k \curlywedge k < j.$
+2. $\bigvee i\ k = j + i$ [Definition 1.8, from the supposition 1]. Take such an $i.$
 3. $k + 1 \le j$ [Definition 1.8, from the supposition 1].
-4. $j$ is $(k + 1) + i'$ for some $i'$ [Definition 1.8, from 3]. Take such an $i'.$
-5. $k$ is $((k + 1) + i') + i$ [equality, from 2 and 4].
-6. $0 + k$ is $((i' + i) + 1) + k$ [sums, from 5].
-7. 0 is $(i' + i) + 1$ [Lemma 1.1, part 6, with $0,$ $(i' + i) + 1$ and $k$ for $j,$ $k$ and $l,$ from 6].
-8. $(i' + i) + 1$ is not 0 [Numbers (§1.1)].
-9. $(i' + i) + 1$ is 0 [equality, from 7].
-10. $0 = 1$ [by If elimination, from 8 and 9].
-11. $0 = 1$ [by For some elimination, which ends the choices in 2 and 4, from 10. The letters $i$ and $i'$ are not free in this statement].
-12. Not both $j \le k$ and $k < j$ [by If introduction, which ends the supposition 1].
-13. The same for every $j$ and $k$ [by For every introduction, announced in 1]. ∎
+4. $\bigvee i'\ j = (k + 1) + i'$ [Definition 1.8, from 3]. Take such an $i'.$
+5. $k = ((k + 1) + i') + i$ [equality, from 2 and 4].
+6. $0 + k = ((i' + i) + 1) + k$ [sums, from 5].
+7. $0 = (i' + i) + 1$ [Lemma 1.1, part 6, with $0,$ $(i' + i) + 1$ and $k$ for $j,$ $k$ and $l,$ from 6].
+8. $(i' + i) + 1 \ne 0$ [Numbers (§1.1)].
+9. $(i' + i) + 1 = 0$ [equality, from 7].
+10. $\sharp$ [by $\Rightarrow$ elimination, from 8 and 9].
+11. $\sharp$ [by $\bigvee$ elimination, which ends the choices in 2 and 4, from 10. The letters $i$ and $i'$ are not free in this statement].
+12. $\sim\negthinspace (j \le k \curlywedge k < j)$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+13. $\bigwedge j \bigwedge k\ \sim\negthinspace (j \le k \curlywedge k < j)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 *Proof of part 6.*
 
 1. Let $j$ and $k$ be any numbers, and suppose that $j \le k.$
-2. $k$ is $j + i$ for some $i$ [Definition 1.8, from the supposition 1]. Take such an $i.$
-3. $i$ is 0, or $i$ is $i' + 1$ for some $i'$ [Lemma 1.1, part 1, with $i$ for $n$ and $i'$ for $k$].
-4. Case: $i$ is 0.
-   1. $k$ is $j + 0$ [equality, from 2 and the case 4].
-   2. $j + 0$ is $j$ [Definition 1.7].
-   3. $j$ is $k$ [equality, from 4.1 and 4.2].
-   4. $j < k,$ or $j$ is $k$ [by Or introduction, from 4.3].
-5. Case: $i$ is $i' + 1$ for some $i'.$ Take such an $i'.$
-   1. $k$ is $j + (i' + 1)$ [equality, from 2 and the case 5].
-   2. $k$ is $(j + 1) + i'$ [sums, from 5.1].
+2. $\bigvee i\ k = j + i$ [Definition 1.8, from the supposition 1]. Take such an $i.$
+3. $i = 0 \curlyvee \bigvee i'\ i = i' + 1$ [Lemma 1.1, part 1, with $i$ for $n$ and $i'$ for $k$].
+4. Case: $i = 0.$
+   1. $k = j + 0$ [equality, from 2 and the case 4].
+   2. $j + 0 = j$ [Definition 1.7].
+   3. $j = k$ [equality, from 4.1 and 4.2].
+   4. $j < k \curlyvee j = k$ [by $\curlyvee$ introduction, from 4.3].
+5. Case: $\bigvee i'\ i = i' + 1.$ Take such an $i'.$
+   1. $k = j + (i' + 1)$ [equality, from 2 and the case 5].
+   2. $k = (j + 1) + i'$ [sums, from 5.1].
    3. $j + 1 \le k$ [Definition 1.8, with $i'$ for $i,$ from 5.2].
    4. $j < k$ [Definition 1.8, from 5.3].
-   5. $j < k,$ or $j$ is $k$ [by Or introduction, from 5.4].
-   6. $j < k,$ or $j$ is $k$ [by For some elimination, which ends the choice in 5, from 5.5. The letter $i'$ is not free in this statement].
-6. $j < k,$ or $j$ is $k$ [by Or elimination on 3. Both cases end with this statement: 4.4 and 5.6].
-7. $j < k,$ or $j$ is $k$ [by For some elimination, which ends the choice in 2, from 6. The letter $i$ is not free in this statement].
-8. If $j \le k,$ then $j < k,$ or $j$ is $k$ [by If introduction, which ends the supposition 1].
-9. The same for every $j$ and $k$ [by For every introduction, announced in 1]. ∎
+   5. $j < k \curlyvee j = k$ [by $\curlyvee$ introduction, from 5.4].
+   6. $j < k \curlyvee j = k$ [by $\bigvee$ elimination, which ends the choice in 5, from 5.5. The letter $i'$ is not free in this statement].
+6. $j < k \curlyvee j = k$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.4 and 5.6].
+7. $j < k \curlyvee j = k$ [by $\bigvee$ elimination, which ends the choice in 2, from 6. The letter $i$ is not free in this statement].
+8. $j \le k \Rightarrow j < k \curlyvee j = k$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+9. $\bigwedge j \bigwedge k\ (j \le k \Rightarrow j < k \curlyvee j = k)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 *Proof of part 7.*
 
 1. Let $k$ be any number.
-2. $0 \le k$ and $k \le k$ [part 1].
-3. We show that not $k < 0.$
+2. $0 \le k \curlywedge k \le k$ [part 1].
+3. We show that $\sim\negthinspace (k < 0).$
    1. Suppose that $k < 0.$
-   2. $0 = 1$ [part 5, with $0$ for $j,$ from 2 and the supposition 3.1].
-   3. Not $k < 0$ [by If introduction, which ends the supposition 3.1].
-4. We show that not $k < k.$
+   2. $\sharp$ [part 5, with $0$ for $j,$ from 2 and the supposition 3.1].
+   3. $\sim\negthinspace (k < 0)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+4. We show that $\sim\negthinspace (k < k).$
    1. Suppose that $k < k.$
-   2. $0 = 1$ [part 5, with $k$ for $j,$ from 2 and the supposition 4.1].
-   3. Not $k < k$ [by If introduction, which ends the supposition 4.1].
-5. Not $k < 0,$ and not $k < k$ [conjunctions, from 3.3 and 4.3].
-6. The same for every $k$ [by For every introduction, announced in 1]. ∎
+   2. $\sharp$ [part 5, with $k$ for $j,$ from 2 and the supposition 4.1].
+   3. $\sim\negthinspace (k < k)$ [by $\Rightarrow$ introduction, which ends the supposition 4.1].
+5. $\sim\negthinspace (k < 0) \curlywedge \sim\negthinspace (k < k)$ [conjunctions, from 3.3 and 4.3].
+6. $\bigwedge k\ (\sim\negthinspace (k < 0) \curlywedge \sim\negthinspace (k < k))$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 *Proof of part 8.*
 
 1. Let $j$ and $k$ be any numbers.
-2. $j + 1 \le k + 1$ if and only if $j \le k$ [part 3].
-3. $j < k + 1$ if and only if $j \le k$ [Definition 1.8, from 2].
-4. The same for every $j$ and $k$ [by For every introduction, announced in 1]. ∎
+2. $j + 1 \le k + 1 \Leftrightarrow j \le k$ [part 3].
+3. $j < k + 1 \Leftrightarrow j \le k$ [Definition 1.8, from 2].
+4. $\bigwedge j \bigwedge k\ (j < k + 1 \Leftrightarrow j \le k)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 ### 1.3.2 Decidable properties
 
 **Definition 1.9 (decidable).** Let $P(r)$ be a property, and let $F$ be a function whose value is a
 number.
 
-1. $F$ is a ***test*** for $P(r)$ if this statement has been proved: for every $r,$ either $F(r) = 1$ and $P(r),$ or $F(r) = 0$ and not $P(r).$
+1. $F$ is a ***test*** for $P(r)$ if this statement has been proved: $\bigwedge r\ (F(r) = 1 \curlywedge P(r) \curlyvee F(r) = 0 \curlywedge \sim\negthinspace P(r)).$
 2. A property is ***decidable*** if there is a test for it.
 
 The same words are used for properties of several objects, such as $P(j, k).$ The test then has the
@@ -857,59 +929,60 @@ $$\mathrm{cond}(0, p, q) = q \qquad\qquad \mathrm{cond}(k + 1, p, q) = p$$
 
 *Statement:*
 
-1. $P(r)$ or not $P(r).$
-2. If $P(r),$ then $F(r)$ is 1, and $\mathrm{cond}(F(r), p, q)$ is $p.$
-3. If not $P(r),$ then $F(r)$ is 0, and $\mathrm{cond}(F(r), p, q)$ is $q.$
+1. $P(r) \curlyvee \sim\negthinspace P(r).$
+2. $P(r) \Rightarrow F(r) = 1 \curlywedge \mathrm{cond}(F(r), p, q) = p.$
+3. $\sim\negthinspace P(r) \Rightarrow F(r) = 0 \curlywedge \mathrm{cond}(F(r), p, q) = q.$
 
 *Proof of part 1.*
 
 1. Let $r$ be any object.
-2. $F(r) = 1$ and $P(r),$ or $F(r) = 0$ and not $P(r)$ [Definition 1.9].
-3. Case: $F(r) = 1$ and $P(r).$
-   1. $P(r)$ or not $P(r)$ [by Or introduction, from the case 3].
-4. Case: $F(r) = 0$ and not $P(r).$
-   1. $P(r)$ or not $P(r)$ [by Or introduction, from the case 4].
-5. $P(r)$ or not $P(r)$ [by Or elimination on 2. Both cases end with this statement: 3.1 and 4.1].
-6. The same for every $r$ [by For every introduction, announced in 1]. ∎
+2. $F(r) = 1 \curlywedge P(r) \curlyvee F(r) = 0 \curlywedge \sim\negthinspace P(r)$ [Definition 1.9].
+3. Case: $F(r) = 1 \curlywedge P(r).$
+   1. $P(r) \curlyvee \sim\negthinspace P(r)$ [by $\curlyvee$ introduction, from the case 3].
+4. Case: $F(r) = 0 \curlywedge \sim\negthinspace P(r).$
+   1. $P(r) \curlyvee \sim\negthinspace P(r)$ [by $\curlyvee$ introduction, from the case 4].
+5. $P(r) \curlyvee \sim\negthinspace P(r)$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.1 and 4.1].
+6. $\bigwedge r\ (P(r) \curlyvee \sim\negthinspace P(r))$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 *Proof of part 2.*
 
 1. Let $r,$ $p$ and $q$ be any objects, and suppose that $P(r).$
-2. $F(r) = 1$ and $P(r),$ or $F(r) = 0$ and not $P(r)$ [Definition 1.9].
-3. Case: $F(r) = 1$ and $P(r).$
+2. $F(r) = 1 \curlywedge P(r) \curlyvee F(r) = 0 \curlywedge \sim\negthinspace P(r)$ [Definition 1.9].
+3. Case: $F(r) = 1 \curlywedge P(r).$
    1. $F(r) = 1$ [conjunctions, from the case 3].
-4. Case: $F(r) = 0$ and not $P(r).$
-   1. $0 = 1$ [by If elimination, from the case 4 and the supposition 1].
-   2. $F(r) = 1$ [by Contradiction, from 4.1].
-5. $F(r) = 1$ [by Or elimination on 2. Both cases end with this statement: 3.1 and 4.2].
-6. $\mathrm{cond}(1, p, q)$ is $p$ [Definition 1.10, with $0$ for $k$].
-7. $\mathrm{cond}(F(r), p, q)$ is $p$ [equality, from 5 and 6].
-8. $F(r)$ is 1, and $\mathrm{cond}(F(r), p, q)$ is $p$ [conjunctions, from 5 and 7].
-9. If $P(r),$ then $F(r)$ is 1, and $\mathrm{cond}(F(r), p, q)$ is $p$ [by If introduction, which ends the supposition 1].
-10. The same for every $r,$ $p$ and $q$ [by For every introduction, announced in 1]. ∎
+4. Case: $F(r) = 0 \curlywedge \sim\negthinspace P(r).$
+   1. $\sharp$ [by $\Rightarrow$ elimination, from the case 4 and the supposition 1].
+   2. $F(r) = 1$ [by $\sharp$ elimination, from 4.1].
+5. $F(r) = 1$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.1 and 4.2].
+6. $\mathrm{cond}(1, p, q) = p$ [Definition 1.10, with $0$ for $k$].
+7. $\mathrm{cond}(F(r), p, q) = p$ [equality, from 5 and 6].
+8. $F(r) = 1 \curlywedge \mathrm{cond}(F(r), p, q) = p$ [conjunctions, from 5 and 7].
+9. $P(r) \Rightarrow F(r) = 1 \curlywedge \mathrm{cond}(F(r), p, q) = p$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+10. $\bigwedge r \bigwedge p \bigwedge q\ (P(r) \Rightarrow F(r) = 1 \curlywedge \mathrm{cond}(F(r), p, q) = p)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 *Proof of part 3.*
 
-1. Let $r,$ $p$ and $q$ be any objects, and suppose that not $P(r).$
-2. $F(r) = 1$ and $P(r),$ or $F(r) = 0$ and not $P(r)$ [Definition 1.9].
-3. Case: $F(r) = 1$ and $P(r).$
-   1. $0 = 1$ [by If elimination, from the supposition 1 and the case 3].
-   2. $F(r) = 0$ [by Contradiction, from 3.1].
-4. Case: $F(r) = 0$ and not $P(r).$
+1. Let $r,$ $p$ and $q$ be any objects, and suppose that $\sim\negthinspace P(r).$
+2. $F(r) = 1 \curlywedge P(r) \curlyvee F(r) = 0 \curlywedge \sim\negthinspace P(r)$ [Definition 1.9].
+3. Case: $F(r) = 1 \curlywedge P(r).$
+   1. $\sharp$ [by $\Rightarrow$ elimination, from the supposition 1 and the case 3].
+   2. $F(r) = 0$ [by $\sharp$ elimination, from 3.1].
+4. Case: $F(r) = 0 \curlywedge \sim\negthinspace P(r).$
    1. $F(r) = 0$ [conjunctions, from the case 4].
-5. $F(r) = 0$ [by Or elimination on 2. Both cases end with this statement: 3.2 and 4.1].
-6. $\mathrm{cond}(0, p, q)$ is $q$ [Definition 1.10].
-7. $\mathrm{cond}(F(r), p, q)$ is $q$ [equality, from 5 and 6].
-8. $F(r)$ is 0, and $\mathrm{cond}(F(r), p, q)$ is $q$ [conjunctions, from 5 and 7].
-9. If not $P(r),$ then $F(r)$ is 0, and $\mathrm{cond}(F(r), p, q)$ is $q$ [by If introduction, which ends the supposition 1].
-10. The same for every $r,$ $p$ and $q$ [by For every introduction, announced in 1]. ∎
+5. $F(r) = 0$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.2 and 4.1].
+6. $\mathrm{cond}(0, p, q) = q$ [Definition 1.10].
+7. $\mathrm{cond}(F(r), p, q) = q$ [equality, from 5 and 6].
+8. $F(r) = 0 \curlywedge \mathrm{cond}(F(r), p, q) = q$ [conjunctions, from 5 and 7].
+9. $\sim\negthinspace P(r) \Rightarrow F(r) = 0 \curlywedge \mathrm{cond}(F(r), p, q) = q$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+10. $\bigwedge r \bigwedge p \bigwedge q\ (\sim\negthinspace P(r) \Rightarrow F(r) = 0 \curlywedge \mathrm{cond}(F(r), p, q) = q)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
-By part 1, a proof may be based on the alternatives $P(r)$ and not $P(r)$ if $P(r)$ is decidable.
+By part 1, a proof may be based on the alternatives $P(r)$ and $\sim\negthinspace P(r)$ if $P(r)$ is
+decidable.
 
 **How alternative values are written.** In a function definition, we write the term
 $\mathrm{cond}(F(r), X, Y)$ as: $X$ if $P(r),$ and $Y$ otherwise. We do the same with any term in
-place of $r.$ By parts 2 and 3, it is $X$ if $P(r),$ and $Y$ if not $P(r).$ A step that uses this
-cites the definition of the function, and Lemma 1.3.
+place of $r.$ By parts 2 and 3, it is $X$ if $P(r),$ and $Y$ if $\sim\negthinspace P(r).$ A step
+that uses this cites the definition of the function, and Lemma 1.3.
 
 **Lemma 1.4 (combined properties).**
 
@@ -919,82 +992,83 @@ cites the definition of the function, and Lemma 1.3.
 
 | Property | Test |
 |---|---|
-| 1. not $P(r)$ | $H_1(r) = \mathrm{cond}(F(r), 0, 1)$ |
-| 2. $P(r)$ and $Q(r)$ | $H_2(r) = \mathrm{cond}(F(r), G(r), 0)$ |
-| 3. $P(r)$ or $Q(r)$ | $H_3(r) = \mathrm{cond}(F(r), 1, G(r))$ |
+| 1. $\sim\negthinspace P(r)$ | $H_1(r) = \mathrm{cond}(F(r), 0, 1)$ |
+| 2. $P(r) \curlywedge Q(r)$ | $H_2(r) = \mathrm{cond}(F(r), G(r), 0)$ |
+| 3. $P(r) \curlyvee Q(r)$ | $H_3(r) = \mathrm{cond}(F(r), 1, G(r))$ |
 
-*Proof of part 1.* $T(r)$ is: $H_1(r) = 1$ and not $P(r),$ or $H_1(r) = 0$ and not not $P(r).$
-
-1. Let $r$ be any object.
-2. $P(r)$ or not $P(r)$ [Lemma 1.3, part 1].
-3. Case: $P(r).$
-   1. $H_1(r)$ is 0 [definition of $H_1$ and Lemma 1.3, part 2, from the case 3].
-   2. Suppose that not $P(r).$
-   3. $0 = 1$ [by If elimination, from the supposition 3.2 and the case 3].
-   4. Not not $P(r)$ [by If introduction, which ends the supposition 3.2].
-   5. $T(r)$ [conjunctions and Or introduction, from 3.1 and 3.4].
-4. Case: not $P(r).$
-   1. $H_1(r)$ is 1 [definition of $H_1$ and Lemma 1.3, part 3, from the case 4].
-   2. $T(r)$ [conjunctions and Or introduction, from 4.1 and the case 4].
-5. $T(r)$ [by Or elimination on 2. Both cases end with this statement: 3.5 and 4.2].
-6. $T(r)$ for every $r$ [by For every introduction, announced in 1]. ∎
-
-*Proof of part 2.* $T(r)$ is: $H_2(r) = 1$ and $P(r)$ and $Q(r),$ or $H_2(r) = 0$ and not both
-$P(r)$ and $Q(r).$
+*Proof of part 1.* $T(r)$ is
+$H_1(r) = 1 \curlywedge \sim\negthinspace P(r) \curlyvee H_1(r) = 0 \curlywedge \sim\negthinspace (\sim\negthinspace P(r)).$
 
 1. Let $r$ be any object.
-2. $P(r)$ or not $P(r)$ [Lemma 1.3, part 1].
+2. $P(r) \curlyvee \sim\negthinspace P(r)$ [Lemma 1.3, part 1].
 3. Case: $P(r).$
-   1. $H_2(r)$ is $G(r)$ [definition of $H_2$ and Lemma 1.3, part 2, from the case 3].
-   2. $G(r) = 1$ and $Q(r),$ or $G(r) = 0$ and not $Q(r)$ [Definition 1.9].
-   3. Case: $G(r) = 1$ and $Q(r).$
-      1. $H_2(r)$ is 1 [equality, from 3.1 and the case 3.3].
-      2. $T(r)$ [conjunctions and Or introduction, from 3.3.1, the case 3 and the case 3.3].
-   4. Case: $G(r) = 0$ and not $Q(r).$
-      1. $H_2(r)$ is 0 [equality, from 3.1 and the case 3.4].
-      2. Suppose that $P(r)$ and $Q(r).$
-      3. $0 = 1$ [by If elimination, from the case 3.4 and the supposition 3.4.2].
-      4. Not both $P(r)$ and $Q(r)$ [by If introduction, which ends the supposition 3.4.2].
-      5. $T(r)$ [conjunctions and Or introduction, from 3.4.1 and 3.4.4].
-   5. $T(r)$ [by Or elimination on 3.2. Both cases end with this statement: 3.3.2 and 3.4.5].
-4. Case: not $P(r).$
-   1. $H_2(r)$ is 0 [definition of $H_2$ and Lemma 1.3, part 3, from the case 4].
-   2. Suppose that $P(r)$ and $Q(r).$
-   3. $0 = 1$ [by If elimination, from the case 4 and the supposition 4.2].
-   4. Not both $P(r)$ and $Q(r)$ [by If introduction, which ends the supposition 4.2].
-   5. $T(r)$ [conjunctions and Or introduction, from 4.1 and 4.4].
-5. $T(r)$ [by Or elimination on 2. Both cases end with this statement: 3.5 and 4.5].
-6. $T(r)$ for every $r$ [by For every introduction, announced in 1]. ∎
+   1. $H_1(r) = 0$ [definition of $H_1$ and Lemma 1.3, part 2, from the case 3].
+   2. Suppose that $\sim\negthinspace P(r).$
+   3. $\sharp$ [by $\Rightarrow$ elimination, from the supposition 3.2 and the case 3].
+   4. $\sim\negthinspace (\sim\negthinspace P(r))$ [by $\Rightarrow$ introduction, which ends the supposition 3.2].
+   5. $T(r)$ [conjunctions and $\curlyvee$ introduction, from 3.1 and 3.4].
+4. Case: $\sim\negthinspace P(r).$
+   1. $H_1(r) = 1$ [definition of $H_1$ and Lemma 1.3, part 3, from the case 4].
+   2. $T(r)$ [conjunctions and $\curlyvee$ introduction, from 4.1 and the case 4].
+5. $T(r)$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.5 and 4.2].
+6. $\bigwedge r\ T(r)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
-*Proof of part 3.* $T(r)$ is: $H_3(r) = 1,$ and $P(r)$ or $Q(r);$ or else $H_3(r) = 0,$ and neither
-$P(r)$ nor $Q(r).$ Here, "neither $P(r)$ nor $Q(r)$" stands for: not ($P(r)$ or $Q(r)$).
+*Proof of part 2.* $T(r)$ is
+$H_2(r) = 1 \curlywedge P(r) \curlywedge Q(r) \curlyvee H_2(r) = 0 \curlywedge \sim\negthinspace (P(r) \curlywedge Q(r)).$
 
 1. Let $r$ be any object.
-2. $P(r)$ or not $P(r)$ [Lemma 1.3, part 1].
+2. $P(r) \curlyvee \sim\negthinspace P(r)$ [Lemma 1.3, part 1].
 3. Case: $P(r).$
-   1. $H_3(r)$ is 1 [definition of $H_3$ and Lemma 1.3, part 2, from the case 3].
-   2. $P(r)$ or $Q(r)$ [by Or introduction, from the case 3].
-   3. $T(r)$ [conjunctions and Or introduction, from 3.1 and 3.2].
-4. Case: not $P(r).$
-   1. $H_3(r)$ is $G(r)$ [definition of $H_3$ and Lemma 1.3, part 3, from the case 4].
-   2. $G(r) = 1$ and $Q(r),$ or $G(r) = 0$ and not $Q(r)$ [Definition 1.9].
-   3. Case: $G(r) = 1$ and $Q(r).$
-      1. $H_3(r)$ is 1 [equality, from 4.1 and the case 4.3].
-      2. $P(r)$ or $Q(r)$ [by Or introduction, from the case 4.3].
-      3. $T(r)$ [conjunctions and Or introduction, from 4.3.1 and 4.3.2].
-   4. Case: $G(r) = 0$ and not $Q(r).$
-      1. $H_3(r)$ is 0 [equality, from 4.1 and the case 4.4].
-      2. Suppose that $P(r)$ or $Q(r).$
+   1. $H_2(r) = G(r)$ [definition of $H_2$ and Lemma 1.3, part 2, from the case 3].
+   2. $G(r) = 1 \curlywedge Q(r) \curlyvee G(r) = 0 \curlywedge \sim\negthinspace Q(r)$ [Definition 1.9].
+   3. Case: $G(r) = 1 \curlywedge Q(r).$
+      1. $H_2(r) = 1$ [equality, from 3.1 and the case 3.3].
+      2. $T(r)$ [conjunctions and $\curlyvee$ introduction, from 3.3.1, the case 3 and the case 3.3].
+   4. Case: $G(r) = 0 \curlywedge \sim\negthinspace Q(r).$
+      1. $H_2(r) = 0$ [equality, from 3.1 and the case 3.4].
+      2. Suppose that $P(r) \curlywedge Q(r).$
+      3. $\sharp$ [by $\Rightarrow$ elimination, from the case 3.4 and the supposition 3.4.2].
+      4. $\sim\negthinspace (P(r) \curlywedge Q(r))$ [by $\Rightarrow$ introduction, which ends the supposition 3.4.2].
+      5. $T(r)$ [conjunctions and $\curlyvee$ introduction, from 3.4.1 and 3.4.4].
+   5. $T(r)$ [by $\curlyvee$ elimination on 3.2. Both cases end with this statement: 3.3.2 and 3.4.5].
+4. Case: $\sim\negthinspace P(r).$
+   1. $H_2(r) = 0$ [definition of $H_2$ and Lemma 1.3, part 3, from the case 4].
+   2. Suppose that $P(r) \curlywedge Q(r).$
+   3. $\sharp$ [by $\Rightarrow$ elimination, from the case 4 and the supposition 4.2].
+   4. $\sim\negthinspace (P(r) \curlywedge Q(r))$ [by $\Rightarrow$ introduction, which ends the supposition 4.2].
+   5. $T(r)$ [conjunctions and $\curlyvee$ introduction, from 4.1 and 4.4].
+5. $T(r)$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.5 and 4.5].
+6. $\bigwedge r\ T(r)$ [by $\bigwedge$ introduction, announced in 1]. ∎
+
+*Proof of part 3.* $T(r)$ is
+$H_3(r) = 1 \curlywedge (P(r) \curlyvee Q(r)) \curlyvee H_3(r) = 0 \curlywedge \sim\negthinspace (P(r) \curlyvee Q(r)).$
+
+1. Let $r$ be any object.
+2. $P(r) \curlyvee \sim\negthinspace P(r)$ [Lemma 1.3, part 1].
+3. Case: $P(r).$
+   1. $H_3(r) = 1$ [definition of $H_3$ and Lemma 1.3, part 2, from the case 3].
+   2. $P(r) \curlyvee Q(r)$ [by $\curlyvee$ introduction, from the case 3].
+   3. $T(r)$ [conjunctions and $\curlyvee$ introduction, from 3.1 and 3.2].
+4. Case: $\sim\negthinspace P(r).$
+   1. $H_3(r) = G(r)$ [definition of $H_3$ and Lemma 1.3, part 3, from the case 4].
+   2. $G(r) = 1 \curlywedge Q(r) \curlyvee G(r) = 0 \curlywedge \sim\negthinspace Q(r)$ [Definition 1.9].
+   3. Case: $G(r) = 1 \curlywedge Q(r).$
+      1. $H_3(r) = 1$ [equality, from 4.1 and the case 4.3].
+      2. $P(r) \curlyvee Q(r)$ [by $\curlyvee$ introduction, from the case 4.3].
+      3. $T(r)$ [conjunctions and $\curlyvee$ introduction, from 4.3.1 and 4.3.2].
+   4. Case: $G(r) = 0 \curlywedge \sim\negthinspace Q(r).$
+      1. $H_3(r) = 0$ [equality, from 4.1 and the case 4.4].
+      2. Suppose that $P(r) \curlyvee Q(r).$
       3. Case: $P(r).$
-         1. $0 = 1$ [by If elimination, from the case 4 and the case 4.4.3].
+         1. $\sharp$ [by $\Rightarrow$ elimination, from the case 4 and the case 4.4.3].
       4. Case: $Q(r).$
-         1. $0 = 1$ [by If elimination, from the case 4.4 and the case 4.4.4].
-      5. $0 = 1$ [by Or elimination on the supposition 4.4.2. Both cases end with this statement: 4.4.3.1 and 4.4.4.1].
-      6. Neither $P(r)$ nor $Q(r)$ [by If introduction, which ends the supposition 4.4.2].
-      7. $T(r)$ [conjunctions and Or introduction, from 4.4.1 and 4.4.6].
-   5. $T(r)$ [by Or elimination on 4.2. Both cases end with this statement: 4.3.3 and 4.4.7].
-5. $T(r)$ [by Or elimination on 2. Both cases end with this statement: 3.3 and 4.5].
-6. $T(r)$ for every $r$ [by For every introduction, announced in 1]. ∎
+         1. $\sharp$ [by $\Rightarrow$ elimination, from the case 4.4 and the case 4.4.4].
+      5. $\sharp$ [by $\curlyvee$ elimination on the supposition 4.4.2. Both cases end with this statement: 4.4.3.1 and 4.4.4.1].
+      6. $\sim\negthinspace (P(r) \curlyvee Q(r))$ [by $\Rightarrow$ introduction, which ends the supposition 4.4.2].
+      7. $T(r)$ [conjunctions and $\curlyvee$ introduction, from 4.4.1 and 4.4.6].
+   5. $T(r)$ [by $\curlyvee$ elimination on 4.2. Both cases end with this statement: 4.3.3 and 4.4.7].
+5. $T(r)$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.3 and 4.5].
+6. $\bigwedge r\ T(r)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 **The functions for comparing numbers.** The value of $\mathrm{le}(j, k)$ is 1 if $j \le k,$ and 0
 otherwise. This is proved in Lemma 1.5. The function is defined by recursion on its first argument:
@@ -1010,7 +1084,7 @@ $\mathrm{le}(0, 1),$ which is 1.
 **The functions for comparing signs.** The function $\mathrm{class}$ is defined by cases. The table
 gives its values, and those of $\mathrm{index}$ (§1.1.3.3):
 
-| $p$ | $\lambda$ | $\Pi$ | $($ | $)$ | $:$ | $.$ | $\vdash$ | $\equiv$ | $\mathsf{ctx}$ | $\mathsf v_k$ | $\mathsf U_k$ |
+| $p$ | $\lambda$ | $\Pi$ | $\ulcorner$ | $\urcorner$ | $:$ | $.$ | $\vdash$ | $\equiv$ | $\mathsf{ctx}$ | $\mathsf v_k$ | $\mathsf U_k$ |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | $\mathrm{class}(p)$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 | $\mathrm{index}(p)$ | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $k$ | $k$ |
@@ -1020,117 +1094,118 @@ gives its values, and those of $\mathrm{index}$ (§1.1.3.3):
 1. $\mathrm{le}$ is a test for $j \le k.$
 2. $\mathrm{lt}$ is a test for $j < k.$
 3. $j = k$ is decidable, for numbers $j$ and $k.$
-4. $p$ is $q$ if and only if $\mathrm{class}(p)$ is $\mathrm{class}(q)$ and $\mathrm{index}(p)$ is $\mathrm{index}(q),$ for signs $p$ and $q.$
+4. $p = q \Leftrightarrow \mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q),$ for signs $p$ and $q.$
 5. $p = q$ is decidable, for signs $p$ and $q.$
 
-*Proof of part 1.* $T(j, k)$ is: $\mathrm{le}(j, k) = 1$ and $j \le k,$ or $\mathrm{le}(j, k) = 0$
-and not $j \le k.$ By Induction on $j,$ where $P(j)$ is: $T(j, k)$ for every $k.$
+*Proof of part 1.* $T(j, k)$ is
+$\mathrm{le}(j, k) = 1 \curlywedge j \le k \curlyvee \mathrm{le}(j, k) = 0 \curlywedge \sim\negthinspace (j \le k).$
+By Induction on $j,$ where $P(j)$ is $\bigwedge k\ T(j, k).$
 
 1. *Base.*
    1. Let $k$ be any number.
-   2. $\mathrm{le}(0, k)$ is 1 [definition of $\mathrm{le}$].
+   2. $\mathrm{le}(0, k) = 1$ [definition of $\mathrm{le}$].
    3. $0 \le k$ [Lemma 1.2, part 1].
-   4. $T(0, k)$ [conjunctions and Or introduction, from 1.2 and 1.3].
-   5. $P(0)$ [by For every introduction, announced in 1.1].
+   4. $T(0, k)$ [conjunctions and $\curlyvee$ introduction, from 1.2 and 1.3].
+   5. $P(0)$ [by $\bigwedge$ introduction, announced in 1.1].
 2. *Step.*
    1. Let $j$ and $k$ be any numbers, and suppose that $P(j)$ (the induction hypothesis).
-   2. $k$ is 0, or $k$ is $k' + 1$ for some $k'$ [Lemma 1.1, part 1, with $k$ for $n$ and $k'$ for $k$].
-   3. Case: $k$ is 0.
-      1. $\mathrm{le}(j + 1, 0)$ is $\mathrm{cond}(0, \mathrm{le}(j, \mathrm{pred}(0)), 0)$ [definition of $\mathrm{le}$].
-      2. $\mathrm{le}(j + 1, 0)$ is 0 [Definition 1.10 and equality, from 2.3.1].
-      3. Not $j < 0$ [Lemma 1.2, part 7, with $j$ for $k$], so not $j + 1 \le 0$ [Definition 1.8].
-      4. $T(j + 1, 0)$ [conjunctions and Or introduction, from 2.3.2 and 2.3.3].
+   2. $k = 0 \curlyvee \bigvee k'\ k = k' + 1$ [Lemma 1.1, part 1, with $k$ for $n$ and $k'$ for $k$].
+   3. Case: $k = 0.$
+      1. $\mathrm{le}(j + 1, 0) = \mathrm{cond}(0, \mathrm{le}(j, \mathrm{pred}(0)), 0)$ [definition of $\mathrm{le}$].
+      2. $\mathrm{le}(j + 1, 0) = 0$ [Definition 1.10 and equality, from 2.3.1].
+      3. $\sim\negthinspace (j < 0)$ [Lemma 1.2, part 7, with $j$ for $k$], so $\sim\negthinspace (j + 1 \le 0)$ [Definition 1.8].
+      4. $T(j + 1, 0)$ [conjunctions and $\curlyvee$ introduction, from 2.3.2 and 2.3.3].
       5. $T(j + 1, k)$ [equality, from 2.3.4 and the case 2.3].
-   4. Case: $k$ is $k' + 1$ for some $k'.$ Take such a $k'.$
-      1. $\mathrm{le}(j + 1, k' + 1)$ is $\mathrm{cond}(k' + 1, \mathrm{le}(j, \mathrm{pred}(k' + 1)), 0)$ [definition of $\mathrm{le}$].
-      2. $\mathrm{le}(j + 1, k' + 1)$ is $\mathrm{le}(j, \mathrm{pred}(k' + 1))$ [Definition 1.10 and equality, from 2.4.1].
-      3. $\mathrm{pred}(k' + 1)$ is $k'$ [definition of $\mathrm{pred}$ (§1.1.3.3)].
-      4. $\mathrm{le}(j + 1, k' + 1)$ is $\mathrm{le}(j, k')$ [equality, from 2.4.2 and 2.4.3].
-      5. $j + 1 \le k' + 1$ if and only if $j \le k'$ [Lemma 1.2, part 3, with $k'$ for $k$].
+   4. Case: $\bigvee k'\ k = k' + 1.$ Take such a $k'.$
+      1. $\mathrm{le}(j + 1, k' + 1) = \mathrm{cond}(k' + 1, \mathrm{le}(j, \mathrm{pred}(k' + 1)), 0)$ [definition of $\mathrm{le}$].
+      2. $\mathrm{le}(j + 1, k' + 1) = \mathrm{le}(j, \mathrm{pred}(k' + 1))$ [Definition 1.10 and equality, from 2.4.1].
+      3. $\mathrm{pred}(k' + 1) = k'$ [definition of $\mathrm{pred}$ (§1.1.3.3)].
+      4. $\mathrm{le}(j + 1, k' + 1) = \mathrm{le}(j, k')$ [equality, from 2.4.2 and 2.4.3].
+      5. $j + 1 \le k' + 1 \Leftrightarrow j \le k'$ [Lemma 1.2, part 3, with $k'$ for $k$].
       6. $T(j, k')$ [the supposition 2.1, with $k'$ for $k$].
-      7. $\mathrm{le}(j + 1, k' + 1) = 1$ and $j \le k',$ or $\mathrm{le}(j + 1, k' + 1) = 0$ and not $j \le k'$ [equality, from 2.4.4 and 2.4.6].
+      7. $\mathrm{le}(j + 1, k' + 1) = 1 \curlywedge j \le k' \curlyvee \mathrm{le}(j + 1, k' + 1) = 0 \curlywedge \sim\negthinspace (j \le k')$ [equality, from 2.4.4 and 2.4.6].
       8. $T(j + 1, k' + 1)$ [equivalence, from 2.4.5 and 2.4.7].
       9. $T(j + 1, k)$ [equality, from 2.4.8 and the case 2.4].
-      10. $T(j + 1, k)$ [by For some elimination, which ends the choice in 2.4, from 2.4.9. The letter $k'$ is not free in this statement].
-   5. $T(j + 1, k)$ [by Or elimination on 2.2. Both cases end with this statement: 2.3.5 and 2.4.10].
-   6. $P(j + 1)$ [by For every introduction, for $k,$ from 2.5. The letter $k$ is not free in the supposition 2.1].
-   7. If $P(j),$ then $P(j + 1)$ [by If introduction, which ends the supposition 2.1].
-   8. For every $j,$ if $P(j),$ then $P(j + 1)$ [by For every introduction, announced in 2.1].
-3. $P(j)$ for every $j$ [Induction (§1.1), from 1.5 and 2.8]. ∎
+      10. $T(j + 1, k)$ [by $\bigvee$ elimination, which ends the choice in 2.4, from 2.4.9. The letter $k'$ is not free in this statement].
+   5. $T(j + 1, k)$ [by $\curlyvee$ elimination on 2.2. Both cases end with this statement: 2.3.5 and 2.4.10].
+   6. $P(j + 1)$ [by $\bigwedge$ introduction, for $k,$ from 2.5. The letter $k$ is not free in the supposition 2.1].
+   7. $P(j) \Rightarrow P(j + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
+   8. $\bigwedge j\ (P(j) \Rightarrow P(j + 1))$ [by $\bigwedge$ introduction, announced in 2.1].
+3. $\bigwedge j\ P(j)$ [Induction (§1.1), from 1.5 and 2.8]. ∎
 
 *Proof of part 2.*
 
 1. Let $j$ and $k$ be any numbers.
-2. $\mathrm{le}(j + 1, k) = 1$ and $j + 1 \le k,$ or $\mathrm{le}(j + 1, k) = 0$ and not $j + 1 \le k$ [part 1, with $j + 1$ for $j$].
-3. $\mathrm{lt}(j, k) = 1$ and $j < k,$ or $\mathrm{lt}(j, k) = 0$ and not $j < k$ [definition of $\mathrm{lt},$ Definition 1.8 and equality, from 2].
-4. The same for every $j$ and $k$ [by For every introduction, announced in 1]. ∎
+2. $\mathrm{le}(j + 1, k) = 1 \curlywedge j + 1 \le k \curlyvee \mathrm{le}(j + 1, k) = 0 \curlywedge \sim\negthinspace (j + 1 \le k)$ [part 1, with $j + 1$ for $j$].
+3. $\mathrm{lt}(j, k) = 1 \curlywedge j < k \curlyvee \mathrm{lt}(j, k) = 0 \curlywedge \sim\negthinspace (j < k)$ [definition of $\mathrm{lt},$ Definition 1.8 and equality, from 2].
+4. $\bigwedge j \bigwedge k\ (\mathrm{lt}(j, k) = 1 \curlywedge j < k \curlyvee \mathrm{lt}(j, k) = 0 \curlywedge \sim\negthinspace (j < k))$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
-*Proof of part 3.* $H$ is the test for ($j \le k,$ and not $j < k$) that Lemma 1.4, parts 1 and 2,
-gives with the tests $\mathrm{le}$ and $\mathrm{lt}.$
+*Proof of part 3.* $H$ is the test for $j \le k \curlywedge \sim\negthinspace (j < k)$ that Lemma
+1.4, parts 1 and 2, gives with the tests $\mathrm{le}$ and $\mathrm{lt}.$
 
 1. Let $j$ and $k$ be any numbers.
 2. *From left to right.*
-   1. Suppose that $j$ is $k.$
-   2. $k \le k,$ and not $k < k$ [Lemma 1.2, parts 1 and 7].
-   3. $j \le k,$ and not $j < k$ [equality, from 2.2 and the supposition 2.1].
-   4. If $j$ is $k,$ then $j \le k,$ and not $j < k$ [by If introduction, which ends the supposition 2.1].
+   1. Suppose that $j = k.$
+   2. $k \le k \curlywedge \sim\negthinspace (k < k)$ [Lemma 1.2, parts 1 and 7].
+   3. $j \le k \curlywedge \sim\negthinspace (j < k)$ [equality, from 2.2 and the supposition 2.1].
+   4. $j = k \Rightarrow j \le k \curlywedge \sim\negthinspace (j < k)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
 3. *From right to left.*
-   1. Suppose that $j \le k,$ and not $j < k.$
-   2. $j < k,$ or $j$ is $k$ [Lemma 1.2, part 6, from the supposition 3.1].
-   3. $j$ is $k$ [equivalence, from 3.2 and the supposition 3.1].
-   4. If $j \le k,$ and not $j < k,$ then $j$ is $k$ [by If introduction, which ends the supposition 3.1].
-4. $j \le k$ and not $j < k,$ if and only if $j$ is $k$ [conjunctions, from 2.4 and 3.4].
-5. $H(j, k) = 1$ and ($j \le k,$ and not $j < k$), or $H(j, k) = 0$ and not ($j \le k,$ and not $j < k$) [Lemma 1.4, parts 1 and 2, with parts 1 and 2 of this lemma].
-6. $H(j, k) = 1$ and $j$ is $k,$ or $H(j, k) = 0$ and $j$ is not $k$ [equivalence, from 4 and 5].
-7. The same for every $j$ and $k$ [by For every introduction, announced in 1]. ∎
+   1. Suppose that $j \le k \curlywedge \sim\negthinspace (j < k).$
+   2. $j < k \curlyvee j = k$ [Lemma 1.2, part 6, from the supposition 3.1].
+   3. $j = k$ [equivalence, from 3.2 and the supposition 3.1].
+   4. $j \le k \curlywedge \sim\negthinspace (j < k) \Rightarrow j = k$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+4. $j \le k \curlywedge \sim\negthinspace (j < k) \Leftrightarrow j = k$ [conjunctions, from 2.4 and 3.4].
+5. $H(j, k) = 1 \curlywedge j \le k \curlywedge \sim\negthinspace (j < k) \curlyvee H(j, k) = 0 \curlywedge \sim\negthinspace (j \le k \curlywedge \sim\negthinspace (j < k))$ [Lemma 1.4, parts 1 and 2, with parts 1 and 2 of this lemma].
+6. $H(j, k) = 1 \curlywedge j = k \curlyvee H(j, k) = 0 \curlywedge j \ne k$ [equivalence, from 4 and 5].
+7. $\bigwedge j \bigwedge k\ (H(j, k) = 1 \curlywedge j = k \curlyvee H(j, k) = 0 \curlywedge j \ne k)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 We call the test $H$ of part 3 $\mathrm{eq}.$
 
 *Proof of part 4.* The function $\mathrm{sgn}$ finds the sign from the two numbers.
-$\mathrm{sgn}(n, k)$ is $\lambda$ if $n$ is 0; otherwise $\Pi$ if $n$ is 1; otherwise the opening
-parenthesis if $n$ is 2; and so on, in the order of the table above. It is $\mathsf v_k$ if $n$ is
+$\mathrm{sgn}(n, k)$ is $\lambda$ if $n$ is 0; otherwise $\Pi$ if $n$ is 1; otherwise $\ulcorner$
+if $n$ is 2; and so on, in the order of the table above. It is $\mathsf v_k$ if $n$ is
 9, and $\mathsf U_k$ otherwise. The conditions are decidable [part 3].
 
-1. We show that for every sign $p,$ $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p))$ is $p.$
+1. We show that $\bigwedge p\ \mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p.$
    1. Let $p$ be any sign.
-   2. $p$ is one of the nine signs without a number, or $p$ is $\mathsf v_k$ for some $k,$ or $p$ is $\mathsf U_k$ for some $k$ [Signs (§1.1)].
-   3. Case: $p$ is one of the nine signs without a number.
-      1. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p))$ is $p$ [definitions of $\mathrm{class}$ and $\mathrm{sgn},$ and Lemma 1.3. There are nine cases, one for each of these signs. In each of them, $\mathrm{class}(p)$ is the number under $p$ in the table, and $\mathrm{sgn}$ gives the sign above this number].
-   4. Case: $p$ is $\mathsf v_k$ for some $k.$ Take such a $k.$
-      1. $\mathrm{class}(p)$ is 9, and $\mathrm{index}(p)$ is $k$ [definitions of $\mathrm{class}$ and $\mathrm{index},$ from the case 1.4].
-      2. $\mathrm{sgn}(9, k)$ is $\mathsf v_k$ [definition of $\mathrm{sgn},$ and Lemma 1.3].
-      3. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p))$ is $p$ [equality, from 1.4.1, 1.4.2 and the case 1.4].
-      4. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p))$ is $p$ [by For some elimination, which ends the choice in 1.4, from 1.4.3. The letter $k$ is not free in this statement].
-   5. Case: $p$ is $\mathsf U_k$ for some $k.$ Take such a $k.$
-      1. $\mathrm{class}(p)$ is 10, and $\mathrm{index}(p)$ is $k$ [definitions of $\mathrm{class}$ and $\mathrm{index},$ from the case 1.5].
-      2. $\mathrm{sgn}(10, k)$ is $\mathsf U_k$ [definition of $\mathrm{sgn},$ and Lemma 1.3].
-      3. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p))$ is $p$ [equality, from 1.5.1, 1.5.2 and the case 1.5].
-      4. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p))$ is $p$ [by For some elimination, which ends the choice in 1.5, from 1.5.3. The letter $k$ is not free in this statement].
-   6. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p))$ is $p$ [by Or elimination on 1.2. All cases end with this statement: 1.3.1, 1.4.4 and 1.5.4].
-   7. The same for every sign $p$ [by For every introduction, announced in 1.1].
+   2. $\mathrm{Plain}(p) \curlyvee \bigvee k\ p = \mathsf v_k \curlyvee \bigvee k\ p = \mathsf U_k$ [Signs (§1.1)].
+   3. Case: $\mathrm{Plain}(p).$
+      1. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [definitions of $\mathrm{class}$ and $\mathrm{sgn},$ and Lemma 1.3. There are nine cases, one for each of these signs. In each of them, $\mathrm{class}(p)$ is the number under $p$ in the table, and $\mathrm{sgn}$ gives the sign above this number].
+   4. Case: $\bigvee k\ p = \mathsf v_k.$ Take such a $k.$
+      1. $\mathrm{class}(p) = 9 \curlywedge \mathrm{index}(p) = k$ [definitions of $\mathrm{class}$ and $\mathrm{index},$ from the case 1.4].
+      2. $\mathrm{sgn}(9, k) = \mathsf v_k$ [definition of $\mathrm{sgn},$ and Lemma 1.3].
+      3. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [equality, from 1.4.1, 1.4.2 and the case 1.4].
+      4. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [by $\bigvee$ elimination, which ends the choice in 1.4, from 1.4.3. The letter $k$ is not free in this statement].
+   5. Case: $\bigvee k\ p = \mathsf U_k.$ Take such a $k.$
+      1. $\mathrm{class}(p) = 10 \curlywedge \mathrm{index}(p) = k$ [definitions of $\mathrm{class}$ and $\mathrm{index},$ from the case 1.5].
+      2. $\mathrm{sgn}(10, k) = \mathsf U_k$ [definition of $\mathrm{sgn},$ and Lemma 1.3].
+      3. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [equality, from 1.5.1, 1.5.2 and the case 1.5].
+      4. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [by $\bigvee$ elimination, which ends the choice in 1.5, from 1.5.3. The letter $k$ is not free in this statement].
+   6. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [by $\curlyvee$ elimination on 1.2. All cases end with this statement: 1.3.1, 1.4.4 and 1.5.4].
+   7. $\bigwedge p\ \mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [by $\bigwedge$ introduction, announced in 1.1].
 2. Let $p$ and $q$ be any signs.
 3. *From left to right.*
-   1. Suppose that $p$ is $q.$
-   2. $\mathrm{class}(p)$ is $\mathrm{class}(q),$ and $\mathrm{index}(p)$ is $\mathrm{index}(q)$ [equality, from the supposition 3.1].
-   3. If $p$ is $q,$ then $\mathrm{class}(p)$ is $\mathrm{class}(q),$ and $\mathrm{index}(p)$ is $\mathrm{index}(q)$ [by If introduction, which ends the supposition 3.1].
+   1. Suppose that $p = q.$
+   2. $\mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q)$ [equality, from the supposition 3.1].
+   3. $p = q \Rightarrow \mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
 4. *From right to left.*
-   1. Suppose that $\mathrm{class}(p)$ is $\mathrm{class}(q),$ and $\mathrm{index}(p)$ is $\mathrm{index}(q).$
-   2. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p))$ is $\mathrm{sgn}(\mathrm{class}(q), \mathrm{index}(q))$ [equality, from the supposition 4.1].
-   3. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p))$ is $p,$ and $\mathrm{sgn}(\mathrm{class}(q), \mathrm{index}(q))$ is $q$ [from 1.7].
-   4. $p$ is $q$ [equality, from 4.2 and 4.3].
-   5. If $\mathrm{class}(p)$ is $\mathrm{class}(q),$ and $\mathrm{index}(p)$ is $\mathrm{index}(q),$ then $p$ is $q$ [by If introduction, which ends the supposition 4.1].
-5. $p$ is $q$ if and only if $\mathrm{class}(p)$ is $\mathrm{class}(q)$ and $\mathrm{index}(p)$ is $\mathrm{index}(q)$ [conjunctions, from 3.3 and 4.5].
-6. The same for all signs $p$ and $q$ [by For every introduction, announced in 2]. ∎
+   1. Suppose that $\mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q).$
+   2. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = \mathrm{sgn}(\mathrm{class}(q), \mathrm{index}(q))$ [equality, from the supposition 4.1].
+   3. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p \curlywedge \mathrm{sgn}(\mathrm{class}(q), \mathrm{index}(q)) = q$ [from 1.7].
+   4. $p = q$ [equality, from 4.2 and 4.3].
+   5. $\mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q) \Rightarrow p = q$ [by $\Rightarrow$ introduction, which ends the supposition 4.1].
+5. $p = q \Leftrightarrow \mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q)$ [conjunctions, from 3.3 and 4.5].
+6. $\bigwedge p \bigwedge q\ (p = q \Leftrightarrow \mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q))$ [by $\bigwedge$ introduction, announced in 2]. ∎
 
-*Proof of part 5.* $H$ is the test for ($\mathrm{class}(p)$ is $\mathrm{class}(q)$ and
-$\mathrm{index}(p)$ is $\mathrm{index}(q)$) that Lemma 1.4, part 2, gives with the tests
-$\mathrm{eq}(\mathrm{class}(p), \mathrm{class}(q))$ and
+*Proof of part 5.* $H$ is the test for
+$\mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q)$ that Lemma
+1.4, part 2, gives with the tests $\mathrm{eq}(\mathrm{class}(p), \mathrm{class}(q))$ and
 $\mathrm{eq}(\mathrm{index}(p), \mathrm{index}(q)).$
 
 1. Let $p$ and $q$ be any signs.
-2. $H(p, q) = 1$ and ($\mathrm{class}(p)$ is $\mathrm{class}(q)$ and $\mathrm{index}(p)$ is $\mathrm{index}(q)$), or $H(p, q) = 0$ and not ($\mathrm{class}(p)$ is $\mathrm{class}(q)$ and $\mathrm{index}(p)$ is $\mathrm{index}(q)$) [Lemma 1.4, part 2, with part 3 of this lemma].
-3. $H(p, q) = 1$ and $p$ is $q,$ or $H(p, q) = 0$ and $p$ is not $q$ [equivalence, from 2 and part 4].
-4. The same for all signs $p$ and $q$ [by For every introduction, announced in 1]. ∎
+2. $H(p, q) = 1 \curlywedge \mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q) \curlyvee H(p, q) = 0 \curlywedge \sim\negthinspace (\mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q))$ [Lemma 1.4, part 2, with part 3 of this lemma].
+3. $H(p, q) = 1 \curlywedge p = q \curlyvee H(p, q) = 0 \curlywedge p \ne q$ [equivalence, from 2 and part 4].
+4. $\bigwedge p \bigwedge q\ (H(p, q) = 1 \curlywedge p = q \curlyvee H(p, q) = 0 \curlywedge p \ne q)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 **Definition 1.11 (larger number).** The ***larger*** of two numbers is given by the function
 $\mathrm{max}$: $\mathrm{max}(j, k)$ is $k$ if $j \le k,$ and $j$ otherwise.
@@ -1138,27 +1213,27 @@ $\mathrm{max}$: $\mathrm{max}(j, k)$ is $k$ if $j \le k,$ and $j$ otherwise.
 **Example.** $\mathrm{max}(3, 5)$ is 5, because $3 \le 5.$ $\mathrm{max}(5, 3)$ is 5, because
 $5 \le 3$ is false.
 
-**Lemma 1.6 (larger number).** $j \le \mathrm{max}(j, k),$ and $k \le \mathrm{max}(j, k).$
+**Lemma 1.6 (larger number).** $j \le \mathrm{max}(j, k) \curlywedge k \le \mathrm{max}(j, k).$
 
 *Proof.*
 
 1. Let $j$ and $k$ be any numbers.
-2. $j \le k$ or not $j \le k$ [Lemma 1.3, part 1, and Lemma 1.5, part 1].
+2. $j \le k \curlyvee \sim\negthinspace (j \le k)$ [Lemma 1.3, part 1, and Lemma 1.5, part 1].
 3. Case: $j \le k.$
-   1. $\mathrm{max}(j, k)$ is $k$ [Definition 1.11 and Lemma 1.3, part 2, from the case 3].
+   1. $\mathrm{max}(j, k) = k$ [Definition 1.11 and Lemma 1.3, part 2, from the case 3].
    2. $k \le k$ [Lemma 1.2, part 1].
-   3. $j \le \mathrm{max}(j, k),$ and $k \le \mathrm{max}(j, k)$ [equality and conjunctions, from 3.1, 3.2 and the case 3].
-4. Case: not $j \le k.$
-   1. $\mathrm{max}(j, k)$ is $j$ [Definition 1.11 and Lemma 1.3, part 3, from the case 4].
-   2. $j \le k$ or $k < j$ [Lemma 1.2, part 4].
+   3. $j \le \mathrm{max}(j, k) \curlywedge k \le \mathrm{max}(j, k)$ [equality and conjunctions, from 3.1, 3.2 and the case 3].
+4. Case: $\sim\negthinspace (j \le k).$
+   1. $\mathrm{max}(j, k) = j$ [Definition 1.11 and Lemma 1.3, part 3, from the case 4].
+   2. $j \le k \curlyvee k < j$ [Lemma 1.2, part 4].
    3. $k < j$ [equivalence, from 4.2 and the case 4].
    4. $k + 1 \le j$ [Definition 1.8, from 4.3].
    5. $k \le k + 1$ [Lemma 1.2, part 1].
    6. $k \le j$ [Lemma 1.2, part 2, with $k,$ $k + 1$ and $j$ for $j,$ $k$ and $l,$ from 4.5 and 4.4].
    7. $j \le j$ [Lemma 1.2, part 1, with $j$ for $k$].
-   8. $j \le \mathrm{max}(j, k),$ and $k \le \mathrm{max}(j, k)$ [equality and conjunctions, from 4.1, 4.6 and 4.7].
-5. $j \le \mathrm{max}(j, k),$ and $k \le \mathrm{max}(j, k)$ [by Or elimination on 2. Both cases end with this statement: 3.3 and 4.8].
-6. The same for every $j$ and $k$ [by For every introduction, announced in 1]. ∎
+   8. $j \le \mathrm{max}(j, k) \curlywedge k \le \mathrm{max}(j, k)$ [equality and conjunctions, from 4.1, 4.6 and 4.7].
+5. $j \le \mathrm{max}(j, k) \curlywedge k \le \mathrm{max}(j, k)$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.3 and 4.8].
+6. $\bigwedge j \bigwedge k\ (j \le \mathrm{max}(j, k) \curlywedge k \le \mathrm{max}(j, k))$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 ## 1.4 Lists
 
@@ -1179,83 +1254,85 @@ $(|\varepsilon| + 1) + 1.$ This is 2.
 
 **Lemma 1.7 (length).**
 
-1. If $|s|$ is 0, then $s$ is $\varepsilon.$
-2. If $|s|$ is $k + 1,$ then $s$ is $p :: t$ for some $p$ and some $t$ such that $|t|$ is $k.$
+1. $|s| = 0 \Rightarrow s = \varepsilon.$
+2. $|s| = k + 1 \Rightarrow \bigvee p \bigvee t\ (s = p :: t \curlywedge |t| = k).$
 
 *Proof of part 1.*
 
-1. Let $s$ be any list, and suppose that $|s|$ is 0.
-2. $s$ is $\varepsilon,$ or $s$ is $p :: t$ for some $p$ and $t$ [Lists (§1.1)].
-3. Case: $s$ is $\varepsilon.$
-   1. $s$ is $\varepsilon$ [the case 3].
-4. Case: $s$ is $p :: t$ for some $p$ and $t.$ Take such $p$ and $t.$
-   1. $|p :: t|$ is $|t| + 1$ [Definition 1.12].
-   2. $|t| + 1$ is 0 [equality, from 4.1, the case 4 and the supposition 1].
-   3. $|t| + 1$ is not 0 [Numbers (§1.1)].
-   4. $0 = 1$ [by If elimination, from 4.3 and 4.2].
-   5. $s$ is $\varepsilon$ [by Contradiction, from 4.4].
-   6. $s$ is $\varepsilon$ [by For some elimination, which ends the choice in 4, from 4.5. The letters $p$ and $t$ are not free in this statement].
-5. $s$ is $\varepsilon$ [by Or elimination on 2. Both cases end with this statement: 3.1 and 4.6].
-6. If $|s|$ is 0, then $s$ is $\varepsilon$ [by If introduction, which ends the supposition 1].
-7. The same for every $s$ [by For every introduction, announced in 1]. ∎
+1. Let $s$ be any list, and suppose that $|s| = 0.$
+2. $s = \varepsilon \curlyvee \bigvee p \bigvee t\ s = p :: t$ [Lists (§1.1)].
+3. Case: $s = \varepsilon.$
+   1. $s = \varepsilon$ [the case 3].
+4. Case: $\bigvee p \bigvee t\ s = p :: t.$ Take such $p$ and $t.$
+   1. $|p :: t| = |t| + 1$ [Definition 1.12].
+   2. $|t| + 1 = 0$ [equality, from 4.1, the case 4 and the supposition 1].
+   3. $|t| + 1 \ne 0$ [Numbers (§1.1)].
+   4. $\sharp$ [by $\Rightarrow$ elimination, from 4.3 and 4.2].
+   5. $s = \varepsilon$ [by $\sharp$ elimination, from 4.4].
+   6. $s = \varepsilon$ [by $\bigvee$ elimination, which ends the choice in 4, from 4.5. The letters $p$ and $t$ are not free in this statement].
+5. $s = \varepsilon$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.1 and 4.6].
+6. $|s| = 0 \Rightarrow s = \varepsilon$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+7. $\bigwedge s\ (|s| = 0 \Rightarrow s = \varepsilon)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
-*Proof of part 2.* $Q$ is: $s$ is $p :: t$ for some $p$ and some $t$ such that $|t|$ is $k.$
+*Proof of part 2.* $Q$ is $\bigvee p \bigvee t\ (s = p :: t \curlywedge |t| = k).$
 
-1. Let $s$ be any list and $k$ any number, and suppose that $|s|$ is $k + 1.$
-2. $s$ is $\varepsilon,$ or $s$ is $p :: t$ for some $p$ and $t$ [Lists (§1.1)].
-3. Case: $s$ is $\varepsilon.$
-   1. $|\varepsilon|$ is 0 [Definition 1.12].
-   2. $k + 1$ is 0 [equality, from 3.1, the case 3 and the supposition 1].
-   3. $k + 1$ is not 0 [Numbers (§1.1)].
-   4. $0 = 1$ [by If elimination, from 3.3 and 3.2].
-   5. $Q$ [by Contradiction, from 3.4].
-4. Case: $s$ is $p :: t$ for some $p$ and $t.$ Take such $p$ and $t.$
-   1. $|p :: t|$ is $|t| + 1$ [Definition 1.12].
-   2. $|t| + 1$ is $k + 1$ [equality, from 4.1, the case 4 and the supposition 1].
-   3. $|t|$ is $k$ [Numbers (§1.1), from 4.2].
-   4. $Q$ [conjunctions and For some introduction, twice, from 4.3 and the case 4].
-   5. $Q$ [by For some elimination, which ends the choice in 4, from 4.4. The letters $p$ and $t$ are not free in this statement].
-5. $Q$ [by Or elimination on 2. Both cases end with this statement: 3.5 and 4.5].
-6. If $|s|$ is $k + 1,$ then $Q$ [by If introduction, which ends the supposition 1].
-7. The same for every $s$ and $k$ [by For every introduction, announced in 1]. ∎
+1. Let $s$ be any list and $k$ any number, and suppose that $|s| = k + 1.$
+2. $s = \varepsilon \curlyvee \bigvee p \bigvee t\ s = p :: t$ [Lists (§1.1)].
+3. Case: $s = \varepsilon.$
+   1. $|\varepsilon| = 0$ [Definition 1.12].
+   2. $k + 1 = 0$ [equality, from 3.1, the case 3 and the supposition 1].
+   3. $k + 1 \ne 0$ [Numbers (§1.1)].
+   4. $\sharp$ [by $\Rightarrow$ elimination, from 3.3 and 3.2].
+   5. $Q$ [by $\sharp$ elimination, from 3.4].
+4. Case: $\bigvee p \bigvee t\ s = p :: t.$ Take such $p$ and $t.$
+   1. $|p :: t| = |t| + 1$ [Definition 1.12].
+   2. $|t| + 1 = k + 1$ [equality, from 4.1, the case 4 and the supposition 1].
+   3. $|t| = k$ [Numbers (§1.1), from 4.2].
+   4. $Q$ [conjunctions and $\bigvee$ introduction, twice, from 4.3 and the case 4].
+   5. $Q$ [by $\bigvee$ elimination, which ends the choice in 4, from 4.4. The letters $p$ and $t$ are not free in this statement].
+5. $Q$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.5 and 4.5].
+6. $|s| = k + 1 \Rightarrow Q$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+7. $\bigwedge s \bigwedge k\ (|s| = k + 1 \Rightarrow Q)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 **Lemma 1.8 (induction on lists).**
 
 *Letters:* $P(s),$ a property of lists.
 
-*Instance:* let $P(s)$ be: $0 \le |s|.$ If $0 \le |\varepsilon|,$ and if $0 \le |s|$ implies
-$0 \le |p :: s|$ for every $p$ and $s,$ then $0 \le |s|$ for every $s.$
+*Instance:* let $P(s)$ be $0 \le |s|.$ Then the statement is:
 
-*Statement:* If $P(\varepsilon),$ and if $P(s)$ implies $P(p :: s)$ for every $p$ and $s,$ then
-$P(s)$ for every $s.$
+$$0 \le |\varepsilon| \curlywedge \bigwedge p \bigwedge s\ (0 \le |s| \Rightarrow 0 \le |p :: s|) \Rightarrow \bigwedge s\ 0 \le |s|$$
 
-*Proof.* $Q(k)$ is: $P(s)$ for every $s$ such that $|s|$ is $k.$
+*Statement:*
 
-1. Suppose that $P(\varepsilon),$ and that $P(s)$ implies $P(p :: s)$ for every $p$ and $s.$ We use Induction on $k$ for the property $Q(k).$
+$$P(\varepsilon) \curlywedge \bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s)) \Rightarrow \bigwedge s\ P(s)$$
+
+*Proof.* $Q(k)$ is $\bigwedge s\ (|s| = k \Rightarrow P(s)).$
+
+1. Suppose that $P(\varepsilon) \curlywedge \bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s)).$ We use Induction on $k$ for the property $Q(k).$
 2. *Base.*
-   1. Let $s$ be any list, and suppose that $|s|$ is 0.
-   2. $s$ is $\varepsilon$ [Lemma 1.7, part 1, from the supposition 2.1].
+   1. Let $s$ be any list, and suppose that $|s| = 0.$
+   2. $s = \varepsilon$ [Lemma 1.7, part 1, from the supposition 2.1].
    3. $P(s)$ [equality, from 2.2 and the supposition 1].
-   4. If $|s|$ is 0, then $P(s)$ [by If introduction, which ends the supposition 2.1].
-   5. $Q(0)$ [by For every introduction, announced in 2.1].
+   4. $|s| = 0 \Rightarrow P(s)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
+   5. $Q(0)$ [by $\bigwedge$ introduction, announced in 2.1].
 3. *Step.*
    1. Let $k$ be any number, and suppose that $Q(k)$ (the induction hypothesis).
-   2. Let $s$ be any list, and suppose that $|s|$ is $k + 1.$
-   3. $s$ is $p :: t$ for some $p$ and some $t$ such that $|t|$ is $k$ [Lemma 1.7, part 2, from the supposition 3.2]. Take such $p$ and $t.$
+   2. Let $s$ be any list, and suppose that $|s| = k + 1.$
+   3. $\bigvee p \bigvee t\ (s = p :: t \curlywedge |t| = k)$ [Lemma 1.7, part 2, from the supposition 3.2]. Take such $p$ and $t.$
    4. $P(t)$ [the supposition 3.1, with $t$ for $s,$ from 3.3].
    5. $P(p :: t)$ [the supposition 1, with $t$ for $s,$ from 3.4].
    6. $P(s)$ [equality, from 3.3 and 3.5].
-   7. $P(s)$ [by For some elimination, which ends the choice in 3.3, from 3.6. The letters $p$ and $t$ are not free in this statement].
-   8. If $|s|$ is $k + 1,$ then $P(s)$ [by If introduction, which ends the supposition 3.2].
-   9. $Q(k + 1)$ [by For every introduction, announced in 3.2].
-   10. If $Q(k),$ then $Q(k + 1)$ [by If introduction, which ends the supposition 3.1].
-   11. For every $k,$ if $Q(k),$ then $Q(k + 1)$ [by For every introduction, announced in 3.1].
-4. $Q(k)$ for every $k$ [Induction (§1.1), from 2.5 and 3.11].
+   7. $P(s)$ [by $\bigvee$ elimination, which ends the choice in 3.3, from 3.6. The letters $p$ and $t$ are not free in this statement].
+   8. $|s| = k + 1 \Rightarrow P(s)$ [by $\Rightarrow$ introduction, which ends the supposition 3.2].
+   9. $Q(k + 1)$ [by $\bigwedge$ introduction, announced in 3.2].
+   10. $Q(k) \Rightarrow Q(k + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+   11. $\bigwedge k\ (Q(k) \Rightarrow Q(k + 1))$ [by $\bigwedge$ introduction, announced in 3.1].
+4. $\bigwedge k\ Q(k)$ [Induction (§1.1), from 2.5 and 3.11].
 5. Let $s$ be any list.
-6. $|s|$ is $|s|$ [equality].
+6. $|s| = |s|$ [equality].
 7. $P(s)$ [from 4, with $|s|$ for $k,$ and from 6].
-8. $P(s)$ for every $s$ [by For every introduction, announced in 5].
-9. If the supposition 1 is true, then $P(s)$ for every $s$ [by If introduction, which ends the supposition 1]. ∎
+8. $\bigwedge s\ P(s)$ [by $\bigwedge$ introduction, announced in 5].
+9. $P(\varepsilon) \curlywedge \bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s)) \Rightarrow \bigwedge s\ P(s)$ [by $\Rightarrow$ introduction, which ends the supposition 1]. ∎
 
 A proof that uses this lemma is called a proof by ***induction on lists***. As in a proof by
 Induction, its part *Base* proves $P(\varepsilon),$ and its part *Step* supposes $P(s),$ the
@@ -1273,81 +1350,81 @@ $1 :: (2 :: (3 :: \varepsilon)).$
 
 **Lemma 1.9 (concatenation).**
 
-1. $s\ \varepsilon$ is $s.$
-2. $(s\ t)\ u$ is $s\ (t\ u).$
-3. $|s\ t|$ is $|s| + |t|.$
-4. If $s\ t$ is $\varepsilon,$ then $s$ is $\varepsilon,$ and $t$ is $\varepsilon.$
+1. $s\ \varepsilon = s.$
+2. $(s\ t)\ u = s\ (t\ u).$
+3. $|s\ t| = |s| + |t|.$
+4. $s\ t = \varepsilon \Rightarrow s = \varepsilon \curlywedge t = \varepsilon.$
 
-*Proof of part 1.* By induction on lists, where $P(s)$ is: $s\ \varepsilon$ is $s.$
+*Proof of part 1.* By induction on lists, where $P(s)$ is $s\ \varepsilon = s.$
 
 1. *Base.*
-   1. $\varepsilon\ \varepsilon$ is $\varepsilon$ [Definition 1.13].
+   1. $\varepsilon\ \varepsilon = \varepsilon$ [Definition 1.13].
 2. *Step.*
-   1. Let $p$ be any object and $s$ any list, and suppose that $s\ \varepsilon$ is $s$ (the induction hypothesis).
-   2. $(p :: s)\ \varepsilon$ is $p :: (s\ \varepsilon)$ [Definition 1.13].
-   3. $(p :: s)\ \varepsilon$ is $p :: s$ [equality, from 2.2 and the supposition 2.1].
-   4. If $P(s),$ then $P(p :: s)$ [by If introduction, which ends the supposition 2.1].
-   5. For every $p$ and $s,$ if $P(s),$ then $P(p :: s)$ [by For every introduction, announced in 2.1].
-3. $P(s)$ for every $s$ [Lemma 1.8, from 1.1 and 2.5]. ∎
+   1. Let $p$ be any object and $s$ any list, and suppose that $s\ \varepsilon = s$ (the induction hypothesis).
+   2. $(p :: s)\ \varepsilon = p :: (s\ \varepsilon)$ [Definition 1.13].
+   3. $(p :: s)\ \varepsilon = p :: s$ [equality, from 2.2 and the supposition 2.1].
+   4. $P(s) \Rightarrow P(p :: s)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
+   5. $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s))$ [by $\bigwedge$ introduction, announced in 2.1].
+3. $\bigwedge s\ P(s)$ [Lemma 1.8, from 1.1 and 2.5]. ∎
 
 *Proof of part 2.*
 
-1. Let $t$ and $u$ be any lists. We use induction on lists, where $P(s)$ is: $(s\ t)\ u$ is $s\ (t\ u).$
+1. Let $t$ and $u$ be any lists. We use induction on lists, where $P(s)$ is $(s\ t)\ u = s\ (t\ u).$
 2. *Base.*
-   1. $\varepsilon\ t$ is $t$ [Definition 1.13].
-   2. $\varepsilon\ (t\ u)$ is $t\ u$ [Definition 1.13].
-   3. $(\varepsilon\ t)\ u$ is $\varepsilon\ (t\ u)$ [equality, from 2.1 and 2.2].
+   1. $\varepsilon\ t = t$ [Definition 1.13].
+   2. $\varepsilon\ (t\ u) = t\ u$ [Definition 1.13].
+   3. $(\varepsilon\ t)\ u = \varepsilon\ (t\ u)$ [equality, from 2.1 and 2.2].
 3. *Step.*
-   1. Let $p$ be any object and $s$ any list, and suppose that $(s\ t)\ u$ is $s\ (t\ u)$ (the induction hypothesis).
-   2. $(p :: s)\ t$ is $p :: (s\ t)$ [Definition 1.13].
-   3. $(p :: (s\ t))\ u$ is $p :: ((s\ t)\ u)$ [Definition 1.13].
-   4. $((p :: s)\ t)\ u$ is $p :: (s\ (t\ u))$ [equality, from 3.2, 3.3 and the supposition 3.1].
-   5. $(p :: s)\ (t\ u)$ is $p :: (s\ (t\ u))$ [Definition 1.13].
-   6. $((p :: s)\ t)\ u$ is $(p :: s)\ (t\ u)$ [equality, from 3.4 and 3.5].
-   7. If $P(s),$ then $P(p :: s)$ [by If introduction, which ends the supposition 3.1].
-   8. For every $p$ and $s,$ if $P(s),$ then $P(p :: s)$ [by For every introduction, announced in 3.1].
-4. $P(s)$ for every $s$ [Lemma 1.8, from 2.3 and 3.8].
-5. $(s\ t)\ u$ is $s\ (t\ u),$ for every $s,$ $t$ and $u$ [by For every introduction, announced in 1, from 4]. ∎
+   1. Let $p$ be any object and $s$ any list, and suppose that $(s\ t)\ u = s\ (t\ u)$ (the induction hypothesis).
+   2. $(p :: s)\ t = p :: (s\ t)$ [Definition 1.13].
+   3. $(p :: (s\ t))\ u = p :: ((s\ t)\ u)$ [Definition 1.13].
+   4. $((p :: s)\ t)\ u = p :: (s\ (t\ u))$ [equality, from 3.2, 3.3 and the supposition 3.1].
+   5. $(p :: s)\ (t\ u) = p :: (s\ (t\ u))$ [Definition 1.13].
+   6. $((p :: s)\ t)\ u = (p :: s)\ (t\ u)$ [equality, from 3.4 and 3.5].
+   7. $P(s) \Rightarrow P(p :: s)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+   8. $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s))$ [by $\bigwedge$ introduction, announced in 3.1].
+4. $\bigwedge s\ P(s)$ [Lemma 1.8, from 2.3 and 3.8].
+5. $\bigwedge t \bigwedge u \bigwedge s\ (s\ t)\ u = s\ (t\ u)$ [by $\bigwedge$ introduction, announced in 1, from 4]. ∎
 
 *Proof of part 3.*
 
-1. Let $t$ be any list. We use induction on lists, where $P(s)$ is: $|s\ t|$ is $|s| + |t|.$
+1. Let $t$ be any list. We use induction on lists, where $P(s)$ is $|s\ t| = |s| + |t|.$
 2. *Base.*
-   1. $\varepsilon\ t$ is $t$ [Definition 1.13].
-   2. $|\varepsilon|$ is 0 [Definition 1.12].
-   3. $0 + |t|$ is $|t|$ [Lemma 1.1, part 2, with $|t|$ for $k$].
-   4. $|\varepsilon\ t|$ is $|\varepsilon| + |t|$ [equality, from 2.1, 2.2 and 2.3].
+   1. $\varepsilon\ t = t$ [Definition 1.13].
+   2. $|\varepsilon| = 0$ [Definition 1.12].
+   3. $0 + |t| = |t|$ [Lemma 1.1, part 2, with $|t|$ for $k$].
+   4. $|\varepsilon\ t| = |\varepsilon| + |t|$ [equality, from 2.1, 2.2 and 2.3].
 3. *Step.*
-   1. Let $p$ be any object and $s$ any list, and suppose that $|s\ t|$ is $|s| + |t|$ (the induction hypothesis).
-   2. $(p :: s)\ t$ is $p :: (s\ t)$ [Definition 1.13].
-   3. $|p :: (s\ t)|$ is $|s\ t| + 1$ [Definition 1.12].
-   4. $|(p :: s)\ t|$ is $(|s| + |t|) + 1$ [equality, from 3.2, 3.3 and the supposition 3.1].
-   5. $|(p :: s)\ t|$ is $(|s| + 1) + |t|$ [sums, from 3.4].
-   6. $|p :: s|$ is $|s| + 1$ [Definition 1.12].
-   7. $|(p :: s)\ t|$ is $|p :: s| + |t|$ [equality, from 3.5 and 3.6].
-   8. If $P(s),$ then $P(p :: s)$ [by If introduction, which ends the supposition 3.1].
-   9. For every $p$ and $s,$ if $P(s),$ then $P(p :: s)$ [by For every introduction, announced in 3.1].
-4. $P(s)$ for every $s$ [Lemma 1.8, from 2.4 and 3.9].
-5. $|s\ t|$ is $|s| + |t|,$ for every $s$ and $t$ [by For every introduction, announced in 1, from 4]. ∎
+   1. Let $p$ be any object and $s$ any list, and suppose that $|s\ t| = |s| + |t|$ (the induction hypothesis).
+   2. $(p :: s)\ t = p :: (s\ t)$ [Definition 1.13].
+   3. $|p :: (s\ t)| = |s\ t| + 1$ [Definition 1.12].
+   4. $|(p :: s)\ t| = (|s| + |t|) + 1$ [equality, from 3.2, 3.3 and the supposition 3.1].
+   5. $|(p :: s)\ t| = (|s| + 1) + |t|$ [sums, from 3.4].
+   6. $|p :: s| = |s| + 1$ [Definition 1.12].
+   7. $|(p :: s)\ t| = |p :: s| + |t|$ [equality, from 3.5 and 3.6].
+   8. $P(s) \Rightarrow P(p :: s)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+   9. $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s))$ [by $\bigwedge$ introduction, announced in 3.1].
+4. $\bigwedge s\ P(s)$ [Lemma 1.8, from 2.4 and 3.9].
+5. $\bigwedge t \bigwedge s\ |s\ t| = |s| + |t|$ [by $\bigwedge$ introduction, announced in 1, from 4]. ∎
 
 *Proof of part 4.*
 
-1. Let $s$ and $t$ be any lists, and suppose that $s\ t$ is $\varepsilon.$
-2. $s$ is $\varepsilon,$ or $s$ is $p :: s'$ for some $p$ and $s'$ [Lists (§1.1)].
-3. Case: $s$ is $\varepsilon.$
-   1. $\varepsilon\ t$ is $t$ [Definition 1.13].
-   2. $t$ is $\varepsilon$ [equality, from 3.1, the case 3 and the supposition 1].
-   3. $s$ is $\varepsilon,$ and $t$ is $\varepsilon$ [conjunctions, from 3.2 and the case 3].
-4. Case: $s$ is $p :: s'$ for some $p$ and $s'.$ Take such $p$ and $s'.$
-   1. $(p :: s')\ t$ is $p :: (s'\ t)$ [Definition 1.13].
-   2. $p :: (s'\ t)$ is $\varepsilon$ [equality, from 4.1, the case 4 and the supposition 1].
-   3. $p :: (s'\ t)$ is not $\varepsilon$ [Lists (§1.1)].
-   4. $0 = 1$ [by If elimination, from 4.3 and 4.2].
-   5. $s$ is $\varepsilon,$ and $t$ is $\varepsilon$ [by Contradiction, from 4.4].
-   6. $s$ is $\varepsilon,$ and $t$ is $\varepsilon$ [by For some elimination, which ends the choice in 4, from 4.5. The letters $p$ and $s'$ are not free in this statement].
-5. $s$ is $\varepsilon,$ and $t$ is $\varepsilon$ [by Or elimination on 2. Both cases end with this statement: 3.3 and 4.6].
-6. If $s\ t$ is $\varepsilon,$ then $s$ is $\varepsilon,$ and $t$ is $\varepsilon$ [by If introduction, which ends the supposition 1].
-7. The same for every $s$ and $t$ [by For every introduction, announced in 1]. ∎
+1. Let $s$ and $t$ be any lists, and suppose that $s\ t = \varepsilon.$
+2. $s = \varepsilon \curlyvee \bigvee p \bigvee s'\ s = p :: s'$ [Lists (§1.1)].
+3. Case: $s = \varepsilon.$
+   1. $\varepsilon\ t = t$ [Definition 1.13].
+   2. $t = \varepsilon$ [equality, from 3.1, the case 3 and the supposition 1].
+   3. $s = \varepsilon \curlywedge t = \varepsilon$ [conjunctions, from 3.2 and the case 3].
+4. Case: $\bigvee p \bigvee s'\ s = p :: s'.$ Take such $p$ and $s'.$
+   1. $(p :: s')\ t = p :: (s'\ t)$ [Definition 1.13].
+   2. $p :: (s'\ t) = \varepsilon$ [equality, from 4.1, the case 4 and the supposition 1].
+   3. $p :: (s'\ t) \ne \varepsilon$ [Lists (§1.1)].
+   4. $\sharp$ [by $\Rightarrow$ elimination, from 4.3 and 4.2].
+   5. $s = \varepsilon \curlywedge t = \varepsilon$ [by $\sharp$ elimination, from 4.4].
+   6. $s = \varepsilon \curlywedge t = \varepsilon$ [by $\bigvee$ elimination, which ends the choice in 4, from 4.5. The letters $p$ and $s'$ are not free in this statement].
+5. $s = \varepsilon \curlywedge t = \varepsilon$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.3 and 4.6].
+6. $s\ t = \varepsilon \Rightarrow s = \varepsilon \curlywedge t = \varepsilon$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+7. $\bigwedge s \bigwedge t\ (s\ t = \varepsilon \Rightarrow s = \varepsilon \curlywedge t = \varepsilon)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 **Without parentheses.** From here on, $s\ t\ u$ stands for $s\ (t\ u).$ The same is done with four
 or more lists. By part 2, the grouping can be changed. This is the routine step [grouping].
@@ -1356,8 +1433,8 @@ or more lists. By part 2, the grouping can be changed. This is the routine step 
 on. So $p\ s$ is $p :: s$ [Definition 1.13]. $s\ p$ is the list $s$ with $p$ ***added at the end***.
 For example, $1\ 2\ 3$ is $1 :: (2 :: (3 :: \varepsilon)).$
 
-**Definition 1.14 (entry).** $q$ is an ***entry*** of $s,$ or $q$ ***occurs in*** $s,$ if $s$ is
-$t\ q\ u$ for some lists $t$ and $u.$
+**Definition 1.14 (entry).** $q$ is an ***entry*** of $s,$ or $q$ ***occurs in*** $s,$ written
+$\mathrm{Occurs}(q, s),$ if $\bigvee t \bigvee u\ s = t\ q\ u.$
 
 **Example.** 2 is an entry of $1\ 2\ 3,$ because this list is $t\ 2\ u,$ where $t$ is the list $1$
 and $u$ is the list $3.$
@@ -1372,139 +1449,141 @@ strings $\mathsf v_0$ and $\mathsf v_1\ \mathsf v_2.$
 
 **Lemma 1.10 (last entry).**
 
-1. If $s$ is not $\varepsilon,$ then $s$ is $t\ p$ for some $t$ and $p.$
-2. If $t\ p$ is $t'\ p',$ then $t$ is $t',$ and $p$ is $p'.$
+1. $s \ne \varepsilon \Rightarrow \bigvee t \bigvee p\ s = t\ p.$
+2. $t\ p = t'\ p' \Rightarrow t = t' \curlywedge p = p'.$
 
 So if $s$ is not $\varepsilon,$ there is only one such $t,$ and only one such $p.$ We call $p$ the
 ***last entry*** of $s.$
 
-*Proof of part 1.* By induction on lists, where $P(s)$ is: if $s$ is not $\varepsilon,$ then $s$ is
-$t\ p$ for some $t$ and $p.$
+*Proof of part 1.* By induction on lists, where $P(s)$ is
+$s \ne \varepsilon \Rightarrow \bigvee t \bigvee p\ s = t\ p.$
 
 1. *Base.*
-   1. Suppose that $\varepsilon$ is not $\varepsilon.$
-   2. $\varepsilon$ is $\varepsilon$ [equality].
-   3. $0 = 1$ [by If elimination, from the supposition 1.1 and 1.2].
-   4. $\varepsilon$ is $t\ p$ for some $t$ and $p$ [by Contradiction, from 1.3].
-   5. $P(\varepsilon)$ [by If introduction, which ends the supposition 1.1].
+   1. Suppose that $\varepsilon \ne \varepsilon.$
+   2. $\varepsilon = \varepsilon$ [equality].
+   3. $\sharp$ [by $\Rightarrow$ elimination, from the supposition 1.1 and 1.2].
+   4. $\bigvee t \bigvee p\ \varepsilon = t\ p$ [by $\sharp$ elimination, from 1.3].
+   5. $P(\varepsilon)$ [by $\Rightarrow$ introduction, which ends the supposition 1.1].
 2. *Step.*
    1. Let $q$ be any object and $s$ any list, and suppose that $P(s)$ (the induction hypothesis).
-   2. $s$ is $\varepsilon,$ or $s$ is $q'\ u$ for some $q'$ and $u$ [Lists (§1.1)].
-   3. Case: $s$ is $\varepsilon.$
-      1. $q\ s$ is $q\ \varepsilon$ [equality, from the case 2.3].
-      2. $q\ \varepsilon$ is $q,$ and $\varepsilon\ q$ is $q$ [part 1 of Lemma 1.9, and Definition 1.13].
-      3. $q\ s$ is $\varepsilon\ q$ [equality, from 2.3.1 and 2.3.2].
-      4. $q\ s$ is $t\ p$ for some $t$ and $p$ [by For some introduction, twice, with $\varepsilon$ for $t$ and $q$ for $p,$ from 2.3.3].
-      5. $P(q\ s)$ [by If introduction, from 2.3.4].
-   4. Case: $s$ is $q'\ u$ for some $q'$ and $u.$ Take such $q'$ and $u.$
-      1. $q'\ u$ is not $\varepsilon$ [Lists (§1.1)].
-      2. $s$ is not $\varepsilon$ [equality, from 2.4.1 and the case 2.4].
-      3. $s$ is $t\ p$ for some $t$ and $p$ [by If elimination, from the supposition 2.1 and 2.4.2]. Take such $t$ and $p.$
-      4. $q\ s$ is $(q\ t)\ p$ [equality and grouping, from 2.4.3].
-      5. $q\ s$ is $t\ p$ for some $t$ and $p$ [by For some introduction, twice, with $q\ t$ for $t,$ from 2.4.4].
-      6. $P(q\ s)$ [by If introduction, from 2.4.5].
-      7. $P(q\ s)$ [by For some elimination, which ends the choices in 2.4 and 2.4.3, from 2.4.6. The letters $q',$ $u,$ $t$ and $p$ are not free in this statement].
-   5. $P(q\ s)$ [by Or elimination on 2.2. Both cases end with this statement: 2.3.5 and 2.4.7].
-   6. If $P(s),$ then $P(q\ s)$ [by If introduction, which ends the supposition 2.1].
-   7. For every $q$ and $s,$ if $P(s),$ then $P(q\ s)$ [by For every introduction, announced in 2.1].
-3. $P(s)$ for every $s$ [Lemma 1.8, from 1.5 and 2.7]. ∎
+   2. $s = \varepsilon \curlyvee \bigvee q' \bigvee u\ s = q'\ u$ [Lists (§1.1)].
+   3. Case: $s = \varepsilon.$
+      1. $q\ s = q\ \varepsilon$ [equality, from the case 2.3].
+      2. $q\ \varepsilon = q \curlywedge \varepsilon\ q = q$ [part 1 of Lemma 1.9, and Definition 1.13].
+      3. $q\ s = \varepsilon\ q$ [equality, from 2.3.1 and 2.3.2].
+      4. $\bigvee t \bigvee p\ q\ s = t\ p$ [by $\bigvee$ introduction, twice, with $\varepsilon$ for $t$ and $q$ for $p,$ from 2.3.3].
+      5. $P(q\ s)$ [by $\Rightarrow$ introduction, from 2.3.4].
+   4. Case: $\bigvee q' \bigvee u\ s = q'\ u.$ Take such $q'$ and $u.$
+      1. $q'\ u \ne \varepsilon$ [Lists (§1.1)].
+      2. $s \ne \varepsilon$ [equality, from 2.4.1 and the case 2.4].
+      3. $\bigvee t \bigvee p\ s = t\ p$ [by $\Rightarrow$ elimination, from the supposition 2.1 and 2.4.2]. Take such $t$ and $p.$
+      4. $q\ s = (q\ t)\ p$ [equality and grouping, from 2.4.3].
+      5. $\bigvee t \bigvee p\ q\ s = t\ p$ [by $\bigvee$ introduction, twice, with $q\ t$ for $t,$ from 2.4.4].
+      6. $P(q\ s)$ [by $\Rightarrow$ introduction, from 2.4.5].
+      7. $P(q\ s)$ [by $\bigvee$ elimination, which ends the choices in 2.4 and 2.4.3, from 2.4.6. The letters $q',$ $u,$ $t$ and $p$ are not free in this statement].
+   5. $P(q\ s)$ [by $\curlyvee$ elimination on 2.2. Both cases end with this statement: 2.3.5 and 2.4.7].
+   6. $P(s) \Rightarrow P(q\ s)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
+   7. $\bigwedge q \bigwedge s\ (P(s) \Rightarrow P(q\ s))$ [by $\bigwedge$ introduction, announced in 2.1].
+3. $\bigwedge s\ P(s)$ [Lemma 1.8, from 1.5 and 2.7]. ∎
 
-*Proof of part 2.* By induction on lists, where $P(t)$ is: for every $t',$ $p$ and $p',$ if $t\ p$
-is $t'\ p',$ then $t$ is $t',$ and $p$ is $p'.$
+*Proof of part 2.* By induction on lists, where $P(t)$ is
+$\bigwedge t' \bigwedge p \bigwedge p'\ (t\ p = t'\ p' \Rightarrow t = t' \curlywedge p = p').$
 
 1. *Base.*
-   1. Let $t'$ be any list, and $p$ and $p'$ any objects, and suppose that $\varepsilon\ p$ is $t'\ p'.$
-   2. $t'$ is $\varepsilon,$ or $t'$ is $q\ u$ for some $q$ and $u$ [Lists (§1.1)].
-   3. Case: $t'$ is $\varepsilon.$
-      1. $\varepsilon\ p$ is $p :: \varepsilon,$ and $\varepsilon\ p'$ is $p' :: \varepsilon$ [Definition 1.13].
-      2. $p :: \varepsilon$ is $p' :: \varepsilon$ [equality, from 1.3.1, the case 1.3 and the supposition 1.1].
-      3. $p$ is $p'$ [Splitting (§1.1), from 1.3.2].
-      4. $\varepsilon$ is $t',$ and $p$ is $p'$ [equality and conjunctions, from the case 1.3 and 1.3.3].
-   4. Case: $t'$ is $q\ u$ for some $q$ and $u.$ Take such $q$ and $u.$
-      1. $\varepsilon\ p$ is $p :: \varepsilon,$ and $(q\ u)\ p'$ is $q :: (u\ p')$ [Definition 1.13].
-      2. $p :: \varepsilon$ is $q :: (u\ p')$ [equality, from 1.4.1, the case 1.4 and the supposition 1.1].
-      3. $u\ p'$ is $\varepsilon$ [Splitting (§1.1) and equality, from 1.4.2].
-      4. $p' :: \varepsilon$ is $\varepsilon$ [Lemma 1.9, part 4, with $u$ and $p'$ for $s$ and $t,$ from 1.4.3].
-      5. $p' :: \varepsilon$ is not $\varepsilon$ [Lists (§1.1)].
-      6. $0 = 1$ [by If elimination, from 1.4.5 and 1.4.4].
-      7. $\varepsilon$ is $t',$ and $p$ is $p'$ [by Contradiction, from 1.4.6].
-      8. $\varepsilon$ is $t',$ and $p$ is $p'$ [by For some elimination, which ends the choice in 1.4, from 1.4.7. The letters $q$ and $u$ are not free in this statement].
-   5. $\varepsilon$ is $t',$ and $p$ is $p'$ [by Or elimination on 1.2. Both cases end with this statement: 1.3.4 and 1.4.8].
-   6. If $\varepsilon\ p$ is $t'\ p',$ then $\varepsilon$ is $t',$ and $p$ is $p'$ [by If introduction, which ends the supposition 1.1].
-   7. $P(\varepsilon)$ [by For every introduction, announced in 1.1].
+   1. Let $t'$ be any list, and $p$ and $p'$ any objects, and suppose that $\varepsilon\ p = t'\ p'.$
+   2. $t' = \varepsilon \curlyvee \bigvee q \bigvee u\ t' = q\ u$ [Lists (§1.1)].
+   3. Case: $t' = \varepsilon.$
+      1. $\varepsilon\ p = p :: \varepsilon \curlywedge \varepsilon\ p' = p' :: \varepsilon$ [Definition 1.13].
+      2. $p :: \varepsilon = p' :: \varepsilon$ [equality, from 1.3.1, the case 1.3 and the supposition 1.1].
+      3. $p = p'$ [Splitting (§1.1), from 1.3.2].
+      4. $\varepsilon = t' \curlywedge p = p'$ [equality and conjunctions, from the case 1.3 and 1.3.3].
+   4. Case: $\bigvee q \bigvee u\ t' = q\ u.$ Take such $q$ and $u.$
+      1. $\varepsilon\ p = p :: \varepsilon \curlywedge (q\ u)\ p' = q :: (u\ p')$ [Definition 1.13].
+      2. $p :: \varepsilon = q :: (u\ p')$ [equality, from 1.4.1, the case 1.4 and the supposition 1.1].
+      3. $u\ p' = \varepsilon$ [Splitting (§1.1) and equality, from 1.4.2].
+      4. $p' :: \varepsilon = \varepsilon$ [Lemma 1.9, part 4, with $u$ and $p'$ for $s$ and $t,$ from 1.4.3].
+      5. $p' :: \varepsilon \ne \varepsilon$ [Lists (§1.1)].
+      6. $\sharp$ [by $\Rightarrow$ elimination, from 1.4.5 and 1.4.4].
+      7. $\varepsilon = t' \curlywedge p = p'$ [by $\sharp$ elimination, from 1.4.6].
+      8. $\varepsilon = t' \curlywedge p = p'$ [by $\bigvee$ elimination, which ends the choice in 1.4, from 1.4.7. The letters $q$ and $u$ are not free in this statement].
+   5. $\varepsilon = t' \curlywedge p = p'$ [by $\curlyvee$ elimination on 1.2. Both cases end with this statement: 1.3.4 and 1.4.8].
+   6. $\varepsilon\ p = t'\ p' \Rightarrow \varepsilon = t' \curlywedge p = p'$ [by $\Rightarrow$ introduction, which ends the supposition 1.1].
+   7. $P(\varepsilon)$ [by $\bigwedge$ introduction, announced in 1.1].
 2. *Step.*
    1. Let $q$ be any object and $t$ any list, and suppose that $P(t)$ (the induction hypothesis).
-   2. Let $t'$ be any list, and $p$ and $p'$ any objects, and suppose that $q\ t\ p$ is $t'\ p'.$
-   3. $t'$ is $\varepsilon,$ or $t'$ is $q'\ u$ for some $q'$ and $u$ [Lists (§1.1)].
-   4. Case: $t'$ is $\varepsilon.$
-      1. $\varepsilon\ p'$ is $p' :: \varepsilon$ [Definition 1.13].
-      2. $q :: (t\ p)$ is $p' :: \varepsilon$ [equality, from 2.4.1, the case 2.4 and the supposition 2.2].
-      3. $t\ p$ is $\varepsilon$ [Splitting (§1.1), from 2.4.2].
-      4. $p :: \varepsilon$ is $\varepsilon$ [Lemma 1.9, part 4, with $t$ and $p$ for $s$ and $t,$ from 2.4.3].
-      5. $p :: \varepsilon$ is not $\varepsilon$ [Lists (§1.1)].
-      6. $0 = 1$ [by If elimination, from 2.4.5 and 2.4.4].
-      7. $q\ t$ is $t',$ and $p$ is $p'$ [by Contradiction, from 2.4.6].
-   5. Case: $t'$ is $q'\ u$ for some $q'$ and $u.$ Take such $q'$ and $u.$
-      1. $q :: (t\ p)$ is $q' :: (u\ p')$ [equality and grouping, from the case 2.5 and the supposition 2.2].
-      2. $q$ is $q',$ and $t\ p$ is $u\ p'$ [Splitting (§1.1), from 2.5.1].
-      3. $t$ is $u,$ and $p$ is $p'$ [the supposition 2.1, with $u$ for $t',$ from 2.5.2].
-      4. $q\ t$ is $t',$ and $p$ is $p'$ [equality and conjunctions, from 2.5.2, 2.5.3 and the case 2.5].
-      5. $q\ t$ is $t',$ and $p$ is $p'$ [by For some elimination, which ends the choice in 2.5, from 2.5.4. The letters $q'$ and $u$ are not free in this statement].
-   6. $q\ t$ is $t',$ and $p$ is $p'$ [by Or elimination on 2.3. Both cases end with this statement: 2.4.7 and 2.5.5].
-   7. If $q\ t\ p$ is $t'\ p',$ then $q\ t$ is $t',$ and $p$ is $p'$ [by If introduction, which ends the supposition 2.2].
-   8. $P(q\ t)$ [by For every introduction, announced in 2.2].
-   9. If $P(t),$ then $P(q\ t)$ [by If introduction, which ends the supposition 2.1].
-   10. For every $q$ and $t,$ if $P(t),$ then $P(q\ t)$ [by For every introduction, announced in 2.1].
-3. $P(t)$ for every $t$ [Lemma 1.8, from 1.7 and 2.10]. ∎
+   2. Let $t'$ be any list, and $p$ and $p'$ any objects, and suppose that $(q\ t)\ p = t'\ p'.$
+   3. $t' = \varepsilon \curlyvee \bigvee q' \bigvee u\ t' = q'\ u$ [Lists (§1.1)].
+   4. Case: $t' = \varepsilon.$
+      1. $\varepsilon\ p' = p' :: \varepsilon$ [Definition 1.13].
+      2. $q :: (t\ p) = p' :: \varepsilon$ [equality and grouping, from 2.4.1, the case 2.4 and the supposition 2.2].
+      3. $t\ p = \varepsilon$ [Splitting (§1.1), from 2.4.2].
+      4. $p :: \varepsilon = \varepsilon$ [Lemma 1.9, part 4, with $t$ and $p$ for $s$ and $t,$ from 2.4.3].
+      5. $p :: \varepsilon \ne \varepsilon$ [Lists (§1.1)].
+      6. $\sharp$ [by $\Rightarrow$ elimination, from 2.4.5 and 2.4.4].
+      7. $q\ t = t' \curlywedge p = p'$ [by $\sharp$ elimination, from 2.4.6].
+   5. Case: $\bigvee q' \bigvee u\ t' = q'\ u.$ Take such $q'$ and $u.$
+      1. $q :: (t\ p) = q' :: (u\ p')$ [equality and grouping, from the case 2.5 and the supposition 2.2].
+      2. $q = q' \curlywedge t\ p = u\ p'$ [Splitting (§1.1), from 2.5.1].
+      3. $t = u \curlywedge p = p'$ [the supposition 2.1, with $u$ for $t',$ from 2.5.2].
+      4. $q\ t = t' \curlywedge p = p'$ [equality and conjunctions, from 2.5.2, 2.5.3 and the case 2.5].
+      5. $q\ t = t' \curlywedge p = p'$ [by $\bigvee$ elimination, which ends the choice in 2.5, from 2.5.4. The letters $q'$ and $u$ are not free in this statement].
+   6. $q\ t = t' \curlywedge p = p'$ [by $\curlyvee$ elimination on 2.3. Both cases end with this statement: 2.4.7 and 2.5.5].
+   7. $(q\ t)\ p = t'\ p' \Rightarrow q\ t = t' \curlywedge p = p'$ [by $\Rightarrow$ introduction, which ends the supposition 2.2].
+   8. $P(q\ t)$ [by $\bigwedge$ introduction, announced in 2.2].
+   9. $P(t) \Rightarrow P(q\ t)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
+   10. $\bigwedge q \bigwedge t\ (P(t) \Rightarrow P(q\ t))$ [by $\bigwedge$ introduction, announced in 2.1].
+3. $\bigwedge t\ P(t)$ [Lemma 1.8, from 1.7 and 2.10]. ∎
 
 **Lemma 1.11 (induction from the end).**
 
 *Letters:* $P(s),$ a property of lists.
 
-*Instance:* let $P(s)$ be: $0 \le |s|.$ If $0 \le |\varepsilon|,$ and if $0 \le |s|$ implies
-$0 \le |s\ p|$ for every $s$ and $p,$ then $0 \le |s|$ for every $s.$
+*Instance:* let $P(s)$ be $0 \le |s|.$ Then the statement is:
 
-*Statement:* If $P(\varepsilon),$ and if $P(s)$ implies $P(s\ p)$ for every $s$ and $p,$ then $P(s)$
-for every $s.$
+$$0 \le |\varepsilon| \curlywedge \bigwedge s \bigwedge p\ (0 \le |s| \Rightarrow 0 \le |s\ p|) \Rightarrow \bigwedge s\ 0 \le |s|$$
 
-*Proof.* $Q(k)$ is: $P(s)$ for every $s$ such that $|s|$ is $k.$
+*Statement:*
 
-1. Suppose that $P(\varepsilon),$ and that $P(s)$ implies $P(s\ p)$ for every $s$ and $p.$ We use Induction on $k$ for the property $Q(k).$
+$$P(\varepsilon) \curlywedge \bigwedge s \bigwedge p\ (P(s) \Rightarrow P(s\ p)) \Rightarrow \bigwedge s\ P(s)$$
+
+*Proof.* $Q(k)$ is $\bigwedge s\ (|s| = k \Rightarrow P(s)).$
+
+1. Suppose that $P(\varepsilon) \curlywedge \bigwedge s \bigwedge p\ (P(s) \Rightarrow P(s\ p)).$ We use Induction on $k$ for the property $Q(k).$
 2. *Base.*
-   1. Let $s$ be any list, and suppose that $|s|$ is 0.
-   2. $s$ is $\varepsilon$ [Lemma 1.7, part 1, from the supposition 2.1].
+   1. Let $s$ be any list, and suppose that $|s| = 0.$
+   2. $s = \varepsilon$ [Lemma 1.7, part 1, from the supposition 2.1].
    3. $P(s)$ [equality, from 2.2 and the supposition 1].
-   4. If $|s|$ is 0, then $P(s)$ [by If introduction, which ends the supposition 2.1].
-   5. $Q(0)$ [by For every introduction, announced in 2.1].
+   4. $|s| = 0 \Rightarrow P(s)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
+   5. $Q(0)$ [by $\bigwedge$ introduction, announced in 2.1].
 3. *Step.*
    1. Let $k$ be any number, and suppose that $Q(k)$ (the induction hypothesis).
-   2. Let $s$ be any list, and suppose that $|s|$ is $k + 1.$
-   3. We show that $s$ is not $\varepsilon.$
-      1. Suppose that $s$ is $\varepsilon.$
-      2. $|\varepsilon|$ is 0 [Definition 1.12].
-      3. $k + 1$ is 0 [equality, from 3.3.2, the supposition 3.3.1 and the supposition 3.2].
-      4. $k + 1$ is not 0 [Numbers (§1.1)].
-      5. $0 = 1$ [by If elimination, from 3.3.4 and 3.3.3].
-      6. $s$ is not $\varepsilon$ [by If introduction, which ends the supposition 3.3.1].
-   4. $s$ is $t\ p$ for some $t$ and $p$ [Lemma 1.10, part 1, from 3.3.6]. Take such $t$ and $p.$
-   5. $|t\ p|$ is $|t| + |p|$ [Lemma 1.9, part 3, with $t$ and $p$ for $s$ and $t$].
-   6. $|p|$ is $0 + 1$ [Definition 1.12, twice, because $p$ is the list $p :: \varepsilon$].
-   7. $|t| + 1$ is $k + 1$ [equality, from 3.4, 3.5, 3.6 and the supposition 3.2].
-   8. $|t|$ is $k$ [Numbers (§1.1), from 3.7].
+   2. Let $s$ be any list, and suppose that $|s| = k + 1.$
+   3. We show that $s \ne \varepsilon.$
+      1. Suppose that $s = \varepsilon.$
+      2. $|\varepsilon| = 0$ [Definition 1.12].
+      3. $k + 1 = 0$ [equality, from 3.3.2, the supposition 3.3.1 and the supposition 3.2].
+      4. $k + 1 \ne 0$ [Numbers (§1.1)].
+      5. $\sharp$ [by $\Rightarrow$ elimination, from 3.3.4 and 3.3.3].
+      6. $s \ne \varepsilon$ [by $\Rightarrow$ introduction, which ends the supposition 3.3.1].
+   4. $\bigvee t \bigvee p\ s = t\ p$ [Lemma 1.10, part 1, from 3.3.6]. Take such $t$ and $p.$
+   5. $|t\ p| = |t| + |p|$ [Lemma 1.9, part 3, with $t$ and $p$ for $s$ and $t$].
+   6. $|p| = 0 + 1$ [Definition 1.12, twice, because $p$ is the list $p :: \varepsilon$].
+   7. $|t| + 1 = k + 1$ [equality, from 3.4, 3.5, 3.6 and the supposition 3.2].
+   8. $|t| = k$ [Numbers (§1.1), from 3.7].
    9. $P(t)$ [the supposition 3.1, with $t$ for $s,$ from 3.8].
    10. $P(t\ p)$ [the supposition 1, with $t$ for $s,$ from 3.9].
    11. $P(s)$ [equality, from 3.4 and 3.10].
-   12. $P(s)$ [by For some elimination, which ends the choice in 3.4, from 3.11. The letters $t$ and $p$ are not free in this statement].
-   13. If $|s|$ is $k + 1,$ then $P(s)$ [by If introduction, which ends the supposition 3.2].
-   14. $Q(k + 1)$ [by For every introduction, announced in 3.2].
-   15. If $Q(k),$ then $Q(k + 1)$ [by If introduction, which ends the supposition 3.1].
-   16. For every $k,$ if $Q(k),$ then $Q(k + 1)$ [by For every introduction, announced in 3.1].
-4. $Q(k)$ for every $k$ [Induction (§1.1), from 2.5 and 3.16].
+   12. $P(s)$ [by $\bigvee$ elimination, which ends the choice in 3.4, from 3.11. The letters $t$ and $p$ are not free in this statement].
+   13. $|s| = k + 1 \Rightarrow P(s)$ [by $\Rightarrow$ introduction, which ends the supposition 3.2].
+   14. $Q(k + 1)$ [by $\bigwedge$ introduction, announced in 3.2].
+   15. $Q(k) \Rightarrow Q(k + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+   16. $\bigwedge k\ (Q(k) \Rightarrow Q(k + 1))$ [by $\bigwedge$ introduction, announced in 3.1].
+4. $\bigwedge k\ Q(k)$ [Induction (§1.1), from 2.5 and 3.16].
 5. Let $s$ be any list.
-6. $|s|$ is $|s|$ [equality].
+6. $|s| = |s|$ [equality].
 7. $P(s)$ [from 4, with $|s|$ for $k,$ and from 6].
-8. $P(s)$ for every $s$ [by For every introduction, announced in 5].
-9. If the supposition 1 is true, then $P(s)$ for every $s$ [by If introduction, which ends the supposition 1]. ∎
+8. $\bigwedge s\ P(s)$ [by $\bigwedge$ introduction, announced in 5].
+9. $P(\varepsilon) \curlywedge \bigwedge s \bigwedge p\ (P(s) \Rightarrow P(s\ p)) \Rightarrow \bigwedge s\ P(s)$ [by $\Rightarrow$ introduction, which ends the supposition 1]. ∎
 
 ### 1.4.3 Entries
 
@@ -1537,67 +1616,68 @@ same. This is 0, because 2 is not 3.
 
 *Statement:* $\mathrm{same}$ is a test for $s = t,$ for lists $s$ and $t$ of $K.$
 
-*Proof.* $T(s, t)$ is: $\mathrm{same}(s, t) = 1$ and $s$ is $t,$ or $\mathrm{same}(s, t) = 0$ and
-$s$ is not $t.$ By induction on lists, where $P(s)$ is: $T(s, t)$ for every $t.$
+*Proof.* $T(s, t)$ is
+$\mathrm{same}(s, t) = 1 \curlywedge s = t \curlyvee \mathrm{same}(s, t) = 0 \curlywedge s \ne t.$
+By induction on lists, where $P(s)$ is $\bigwedge t\ T(s, t).$
 
 1. *Base.*
    1. Let $t$ be any list.
-   2. $t$ is $\varepsilon,$ or $t$ is $q\ t'$ for some $q$ and $t'$ [Lists (§1.1)].
-   3. Case: $t$ is $\varepsilon.$
-      1. $\mathrm{same}(\varepsilon, \varepsilon)$ is $\mathrm{empty}(\varepsilon),$ and $\mathrm{empty}(\varepsilon)$ is 1 [definitions of $\mathrm{same}$ and $\mathrm{empty}$].
-      2. $\mathrm{same}(\varepsilon, t)$ is 1, and $\varepsilon$ is $t$ [equality, from 1.3.1 and the case 1.3].
-      3. $T(\varepsilon, t)$ [by Or introduction, from 1.3.2].
-   4. Case: $t$ is $q\ t'$ for some $q$ and $t'.$ Take such $q$ and $t'.$
-      1. $\mathrm{same}(\varepsilon, q\ t')$ is $\mathrm{empty}(q\ t'),$ and $\mathrm{empty}(q\ t')$ is 0 [definitions of $\mathrm{same}$ and $\mathrm{empty}$].
-      2. $q\ t'$ is not $\varepsilon$ [Lists (§1.1)].
-      3. $\mathrm{same}(\varepsilon, t)$ is 0, and $\varepsilon$ is not $t$ [equality, from 1.4.1, 1.4.2 and the case 1.4].
-      4. $T(\varepsilon, t)$ [by Or introduction, from 1.4.3].
-      5. $T(\varepsilon, t)$ [by For some elimination, which ends the choice in 1.4, from 1.4.4. The letters $q$ and $t'$ are not free in this statement].
-   5. $T(\varepsilon, t)$ [by Or elimination on 1.2. Both cases end with this statement: 1.3.3 and 1.4.5].
-   6. $P(\varepsilon)$ [by For every introduction, announced in 1.1].
+   2. $t = \varepsilon \curlyvee \bigvee q \bigvee t'\ t = q\ t'$ [Lists (§1.1)].
+   3. Case: $t = \varepsilon.$
+      1. $\mathrm{same}(\varepsilon, \varepsilon) = \mathrm{empty}(\varepsilon) \curlywedge \mathrm{empty}(\varepsilon) = 1$ [definitions of $\mathrm{same}$ and $\mathrm{empty}$].
+      2. $\mathrm{same}(\varepsilon, t) = 1 \curlywedge \varepsilon = t$ [equality, from 1.3.1 and the case 1.3].
+      3. $T(\varepsilon, t)$ [by $\curlyvee$ introduction, from 1.3.2].
+   4. Case: $\bigvee q \bigvee t'\ t = q\ t'.$ Take such $q$ and $t'.$
+      1. $\mathrm{same}(\varepsilon, q\ t') = \mathrm{empty}(q\ t') \curlywedge \mathrm{empty}(q\ t') = 0$ [definitions of $\mathrm{same}$ and $\mathrm{empty}$].
+      2. $q\ t' \ne \varepsilon$ [Lists (§1.1)].
+      3. $\mathrm{same}(\varepsilon, t) = 0 \curlywedge \varepsilon \ne t$ [equality, from 1.4.1, 1.4.2 and the case 1.4].
+      4. $T(\varepsilon, t)$ [by $\curlyvee$ introduction, from 1.4.3].
+      5. $T(\varepsilon, t)$ [by $\bigvee$ elimination, which ends the choice in 1.4, from 1.4.4. The letters $q$ and $t'$ are not free in this statement].
+   5. $T(\varepsilon, t)$ [by $\curlyvee$ elimination on 1.2. Both cases end with this statement: 1.3.3 and 1.4.5].
+   6. $P(\varepsilon)$ [by $\bigwedge$ introduction, announced in 1.1].
 2. *Step.*
    1. Let $p$ be any object and $s$ any list, and suppose that $P(s)$ (the induction hypothesis).
    2. Let $t$ be any list.
-   3. $t$ is $\varepsilon,$ or $t$ is $q\ t'$ for some $q$ and $t'$ [Lists (§1.1)].
-   4. Case: $t$ is $\varepsilon.$
-      1. $\mathrm{empty}(\varepsilon)$ is 1 [definition of $\mathrm{empty}$].
-      2. $\mathrm{same}(p\ s, \varepsilon)$ is 0 [definition of $\mathrm{same},$ Definition 1.10 and equality, from 2.4.1].
-      3. $p\ s$ is not $\varepsilon$ [Lists (§1.1)].
-      4. $T(p\ s, \varepsilon)$ [conjunctions and Or introduction, from 2.4.2 and 2.4.3].
+   3. $t = \varepsilon \curlyvee \bigvee q \bigvee t'\ t = q\ t'$ [Lists (§1.1)].
+   4. Case: $t = \varepsilon.$
+      1. $\mathrm{empty}(\varepsilon) = 1$ [definition of $\mathrm{empty}$].
+      2. $\mathrm{same}(p\ s, \varepsilon) = 0$ [definition of $\mathrm{same},$ Definition 1.10 and equality, from 2.4.1].
+      3. $p\ s \ne \varepsilon$ [Lists (§1.1)].
+      4. $T(p\ s, \varepsilon)$ [conjunctions and $\curlyvee$ introduction, from 2.4.2 and 2.4.3].
       5. $T(p\ s, t)$ [equality, from 2.4.4 and the case 2.4].
-   5. Case: $t$ is $q\ t'$ for some $q$ and $t'.$ Take such $q$ and $t'.$
-      1. $\mathrm{empty}(q\ t')$ is 0, $\mathrm{first}(q\ t', p)$ is $q,$ and $\mathrm{tail}(q\ t')$ is $t'$ [definition of $\mathrm{empty},$ and Definition 1.15].
-      2. $\mathrm{same}(p\ s, q\ t')$ is $\mathrm{cond}(E(p, q), \mathrm{same}(s, t'), 0)$ [definition of $\mathrm{same},$ Definition 1.10 and equality, from 2.5.1].
-      3. $E(p, q) = 1$ and $p$ is $q,$ or $E(p, q) = 0$ and $p$ is not $q$ [Definition 1.9].
-      4. Case: $E(p, q) = 1$ and $p$ is $q.$
-         1. $\mathrm{same}(p\ s, q\ t')$ is $\mathrm{same}(s, t')$ [Definition 1.10 and equality, from 2.5.2 and the case 2.5.4].
+   5. Case: $\bigvee q \bigvee t'\ t = q\ t'.$ Take such $q$ and $t'.$
+      1. $\mathrm{empty}(q\ t') = 0 \curlywedge \mathrm{first}(q\ t', p) = q \curlywedge \mathrm{tail}(q\ t') = t'$ [definition of $\mathrm{empty},$ and Definition 1.15].
+      2. $\mathrm{same}(p\ s, q\ t') = \mathrm{cond}(E(p, q), \mathrm{same}(s, t'), 0)$ [definition of $\mathrm{same},$ Definition 1.10 and equality, from 2.5.1].
+      3. $E(p, q) = 1 \curlywedge p = q \curlyvee E(p, q) = 0 \curlywedge p \ne q$ [Definition 1.9].
+      4. Case: $E(p, q) = 1 \curlywedge p = q.$
+         1. $\mathrm{same}(p\ s, q\ t') = \mathrm{same}(s, t')$ [Definition 1.10 and equality, from 2.5.2 and the case 2.5.4].
          2. $T(s, t')$ [the supposition 2.1, with $t'$ for $t$].
-         3. Case: $\mathrm{same}(s, t') = 1$ and $s$ is $t'.$
-            1. $\mathrm{same}(p\ s, q\ t')$ is 1, and $p\ s$ is $q\ t'$ [equality, from 2.5.4.1, the case 2.5.4 and the case 2.5.4.3].
-            2. $T(p\ s, q\ t')$ [by Or introduction, from 2.5.4.3.1].
-         4. Case: $\mathrm{same}(s, t') = 0$ and $s$ is not $t'.$
-            1. $\mathrm{same}(p\ s, q\ t')$ is 0 [equality, from 2.5.4.1 and the case 2.5.4.4].
-            2. Suppose that $p\ s$ is $q\ t'.$
-            3. $s$ is $t'$ [Splitting (§1.1), from the supposition 2.5.4.4.2].
-            4. $0 = 1$ [by If elimination, from the case 2.5.4.4 and 2.5.4.4.3].
-            5. $p\ s$ is not $q\ t'$ [by If introduction, which ends the supposition 2.5.4.4.2].
-            6. $T(p\ s, q\ t')$ [conjunctions and Or introduction, from 2.5.4.4.1 and 2.5.4.4.5].
-         5. $T(p\ s, q\ t')$ [by Or elimination on 2.5.4.2. Both cases end with this statement: 2.5.4.3.2 and 2.5.4.4.6].
-      5. Case: $E(p, q) = 0$ and $p$ is not $q.$
-         1. $\mathrm{same}(p\ s, q\ t')$ is 0 [Definition 1.10 and equality, from 2.5.2 and the case 2.5.5].
-         2. Suppose that $p\ s$ is $q\ t'.$
-         3. $p$ is $q$ [Splitting (§1.1), from the supposition 2.5.5.2].
-         4. $0 = 1$ [by If elimination, from the case 2.5.5 and 2.5.5.3].
-         5. $p\ s$ is not $q\ t'$ [by If introduction, which ends the supposition 2.5.5.2].
-         6. $T(p\ s, q\ t')$ [conjunctions and Or introduction, from 2.5.5.1 and 2.5.5.5].
-      6. $T(p\ s, q\ t')$ [by Or elimination on 2.5.3. Both cases end with this statement: 2.5.4.5 and 2.5.5.6].
+         3. Case: $\mathrm{same}(s, t') = 1 \curlywedge s = t'.$
+            1. $\mathrm{same}(p\ s, q\ t') = 1 \curlywedge p\ s = q\ t'$ [equality, from 2.5.4.1, the case 2.5.4 and the case 2.5.4.3].
+            2. $T(p\ s, q\ t')$ [by $\curlyvee$ introduction, from 2.5.4.3.1].
+         4. Case: $\mathrm{same}(s, t') = 0 \curlywedge s \ne t'.$
+            1. $\mathrm{same}(p\ s, q\ t') = 0$ [equality, from 2.5.4.1 and the case 2.5.4.4].
+            2. Suppose that $p\ s = q\ t'.$
+            3. $s = t'$ [Splitting (§1.1), from the supposition 2.5.4.4.2].
+            4. $\sharp$ [by $\Rightarrow$ elimination, from the case 2.5.4.4 and 2.5.4.4.3].
+            5. $p\ s \ne q\ t'$ [by $\Rightarrow$ introduction, which ends the supposition 2.5.4.4.2].
+            6. $T(p\ s, q\ t')$ [conjunctions and $\curlyvee$ introduction, from 2.5.4.4.1 and 2.5.4.4.5].
+         5. $T(p\ s, q\ t')$ [by $\curlyvee$ elimination on 2.5.4.2. Both cases end with this statement: 2.5.4.3.2 and 2.5.4.4.6].
+      5. Case: $E(p, q) = 0 \curlywedge p \ne q.$
+         1. $\mathrm{same}(p\ s, q\ t') = 0$ [Definition 1.10 and equality, from 2.5.2 and the case 2.5.5].
+         2. Suppose that $p\ s = q\ t'.$
+         3. $p = q$ [Splitting (§1.1), from the supposition 2.5.5.2].
+         4. $\sharp$ [by $\Rightarrow$ elimination, from the case 2.5.5 and 2.5.5.3].
+         5. $p\ s \ne q\ t'$ [by $\Rightarrow$ introduction, which ends the supposition 2.5.5.2].
+         6. $T(p\ s, q\ t')$ [conjunctions and $\curlyvee$ introduction, from 2.5.5.1 and 2.5.5.5].
+      6. $T(p\ s, q\ t')$ [by $\curlyvee$ elimination on 2.5.3. Both cases end with this statement: 2.5.4.5 and 2.5.5.6].
       7. $T(p\ s, t)$ [equality, from 2.5.6 and the case 2.5].
-      8. $T(p\ s, t)$ [by For some elimination, which ends the choice in 2.5, from 2.5.7. The letters $q$ and $t'$ are not free in this statement].
-   6. $T(p\ s, t)$ [by Or elimination on 2.3. Both cases end with this statement: 2.4.5 and 2.5.8].
-   7. $P(p\ s)$ [by For every introduction, announced in 2.2].
-   8. If $P(s),$ then $P(p\ s)$ [by If introduction, which ends the supposition 2.1].
-   9. For every $p$ and $s,$ if $P(s),$ then $P(p\ s)$ [by For every introduction, announced in 2.1].
-3. $P(s)$ for every $s$ [Lemma 1.8, from 1.6 and 2.9]. ∎
+      8. $T(p\ s, t)$ [by $\bigvee$ elimination, which ends the choice in 2.5, from 2.5.7. The letters $q$ and $t'$ are not free in this statement].
+   6. $T(p\ s, t)$ [by $\curlyvee$ elimination on 2.3. Both cases end with this statement: 2.4.5 and 2.5.8].
+   7. $P(p\ s)$ [by $\bigwedge$ introduction, announced in 2.2].
+   8. $P(s) \Rightarrow P(p\ s)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
+   9. $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p\ s))$ [by $\bigwedge$ introduction, announced in 2.1].
+3. $\bigwedge s\ P(s)$ [Lemma 1.8, from 1.6 and 2.9]. ∎
 
 So it is decidable whether two objects of the same kind are the same. For numbers and signs, this is
 Lemma 1.5. From a test for a kind $K,$ Lemma 1.12 gives a test for the kind list of $K.$
@@ -1613,118 +1693,118 @@ $$\mathrm{occ}(q, \varepsilon) = 0 \qquad\qquad \mathrm{occ}(q, p :: s) = \mathr
 
 **Lemma 1.13 (entries).**
 
-1. $q$ does not occur in $\varepsilon.$
-2. $q$ occurs in $p\ s$ if and only if $p$ is $q,$ or $q$ occurs in $s.$
-3. $q$ occurs in $s\ t$ if and only if $q$ occurs in $s,$ or $q$ occurs in $t.$
-4. $q$ occurs in $s\ p$ if and only if $q$ occurs in $s,$ or $p$ is $q.$
-5. If $E$ is a test for $p = q,$ then $\mathrm{occ}$ is a test for the property that $q$ occurs in $s.$
+1. $\sim\negthinspace \mathrm{Occurs}(q, \varepsilon).$
+2. $\mathrm{Occurs}(q, p\ s) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s).$
+3. $\mathrm{Occurs}(q, s\ t) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee \mathrm{Occurs}(q, t).$
+4. $\mathrm{Occurs}(q, s\ p) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee p = q.$
+5. $\mathrm{occ}$ is a test for $\mathrm{Occurs}(q, s),$ if $E$ is a test for $p = q.$
 
 *Proof of part 1.*
 
-1. Let $q$ be any object, and suppose that $q$ occurs in $\varepsilon.$
-2. $\varepsilon$ is $t\ q\ u$ for some $t$ and $u$ [Definition 1.14, from the supposition 1]. Take such $t$ and $u.$
-3. $q\ u$ is $\varepsilon$ [Lemma 1.9, part 4, with $t$ and $q\ u$ for $s$ and $t,$ from 2].
-4. $q\ u$ is not $\varepsilon$ [Lists (§1.1)].
-5. $0 = 1$ [by If elimination, from 4 and 3].
-6. $0 = 1$ [by For some elimination, which ends the choice in 2, from 5. The letters $t$ and $u$ are not free in this statement].
-7. $q$ does not occur in $\varepsilon$ [by If introduction, which ends the supposition 1].
-8. The same for every $q$ [by For every introduction, announced in 1]. ∎
+1. Let $q$ be any object, and suppose that $\mathrm{Occurs}(q, \varepsilon).$
+2. $\bigvee t \bigvee u\ \varepsilon = t\ q\ u$ [Definition 1.14, from the supposition 1]. Take such $t$ and $u.$
+3. $q\ u = \varepsilon$ [Lemma 1.9, part 4, with $t$ and $q\ u$ for $s$ and $t,$ from 2].
+4. $q\ u \ne \varepsilon$ [Lists (§1.1)].
+5. $\sharp$ [by $\Rightarrow$ elimination, from 4 and 3].
+6. $\sharp$ [by $\bigvee$ elimination, which ends the choice in 2, from 5. The letters $t$ and $u$ are not free in this statement].
+7. $\sim\negthinspace \mathrm{Occurs}(q, \varepsilon)$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+8. $\bigwedge q\ \sim\negthinspace \mathrm{Occurs}(q, \varepsilon)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 *Proof of part 2.*
 
 1. Let $p$ and $q$ be any objects, and $s$ any list.
 2. *From left to right.*
-   1. Suppose that $q$ occurs in $p\ s.$
-   2. $p\ s$ is $t\ q\ u$ for some $t$ and $u$ [Definition 1.14, from the supposition 2.1]. Take such $t$ and $u.$
-   3. $t$ is $\varepsilon,$ or $t$ is $p'\ t'$ for some $p'$ and $t'$ [Lists (§1.1)].
-   4. Case: $t$ is $\varepsilon.$
-      1. $\varepsilon\ q\ u$ is $q\ u$ [Definition 1.13].
-      2. $p\ s$ is $q\ u$ [equality, from 2.2, 2.4.1 and the case 2.4].
-      3. $p$ is $q$ [Splitting (§1.1), from 2.4.2].
-      4. $p$ is $q,$ or $q$ occurs in $s$ [by Or introduction, from 2.4.3].
-   5. Case: $t$ is $p'\ t'$ for some $p'$ and $t'.$ Take such $p'$ and $t'.$
-      1. $p\ s$ is $p'\ t'\ q\ u$ [equality and grouping, from 2.2 and the case 2.5].
-      2. $s$ is $t'\ q\ u$ [Splitting (§1.1), from 2.5.1].
-      3. $q$ occurs in $s$ [Definition 1.14, with $t'$ for $t,$ from 2.5.2].
-      4. $p$ is $q,$ or $q$ occurs in $s$ [by Or introduction, from 2.5.3].
-      5. $p$ is $q,$ or $q$ occurs in $s$ [by For some elimination, which ends the choice in 2.5, from 2.5.4. The letters $p'$ and $t'$ are not free in this statement].
-   6. $p$ is $q,$ or $q$ occurs in $s$ [by Or elimination on 2.3. Both cases end with this statement: 2.4.4 and 2.5.5].
-   7. $p$ is $q,$ or $q$ occurs in $s$ [by For some elimination, which ends the choice in 2.2, from 2.6. The letters $t$ and $u$ are not free in this statement].
-   8. If $q$ occurs in $p\ s,$ then $p$ is $q,$ or $q$ occurs in $s$ [by If introduction, which ends the supposition 2.1].
+   1. Suppose that $\mathrm{Occurs}(q, p\ s).$
+   2. $\bigvee t \bigvee u\ p\ s = t\ q\ u$ [Definition 1.14, from the supposition 2.1]. Take such $t$ and $u.$
+   3. $t = \varepsilon \curlyvee \bigvee p' \bigvee t'\ t = p'\ t'$ [Lists (§1.1)].
+   4. Case: $t = \varepsilon.$
+      1. $\varepsilon\ q\ u = q\ u$ [Definition 1.13].
+      2. $p\ s = q\ u$ [equality, from 2.2, 2.4.1 and the case 2.4].
+      3. $p = q$ [Splitting (§1.1), from 2.4.2].
+      4. $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\curlyvee$ introduction, from 2.4.3].
+   5. Case: $\bigvee p' \bigvee t'\ t = p'\ t'.$ Take such $p'$ and $t'.$
+      1. $p\ s = p'\ t'\ q\ u$ [equality and grouping, from 2.2 and the case 2.5].
+      2. $s = t'\ q\ u$ [Splitting (§1.1), from 2.5.1].
+      3. $\mathrm{Occurs}(q, s)$ [Definition 1.14, with $t'$ for $t,$ from 2.5.2].
+      4. $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\curlyvee$ introduction, from 2.5.3].
+      5. $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\bigvee$ elimination, which ends the choice in 2.5, from 2.5.4. The letters $p'$ and $t'$ are not free in this statement].
+   6. $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\curlyvee$ elimination on 2.3. Both cases end with this statement: 2.4.4 and 2.5.5].
+   7. $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\bigvee$ elimination, which ends the choice in 2.2, from 2.6. The letters $t$ and $u$ are not free in this statement].
+   8. $\mathrm{Occurs}(q, p\ s) \Rightarrow p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
 3. *From right to left.*
-   1. Suppose that $p$ is $q,$ or $q$ occurs in $s.$
-   2. Case: $p$ is $q.$
-      1. $\varepsilon\ q\ s$ is $q\ s$ [Definition 1.13].
-      2. $p\ s$ is $\varepsilon\ q\ s$ [equality, from 3.2.1 and the case 3.2].
-      3. $q$ occurs in $p\ s$ [Definition 1.14, with $\varepsilon$ for $t$ and $s$ for $u,$ from 3.2.2].
-   3. Case: $q$ occurs in $s.$
-      1. $s$ is $t\ q\ u$ for some $t$ and $u$ [Definition 1.14, from the case 3.3]. Take such $t$ and $u.$
-      2. $p\ s$ is $(p\ t)\ q\ u$ [equality and grouping, from 3.3.1].
-      3. $q$ occurs in $p\ s$ [Definition 1.14, with $p\ t$ for $t,$ from 3.3.2].
-      4. $q$ occurs in $p\ s$ [by For some elimination, which ends the choice in 3.3.1, from 3.3.3. The letters $t$ and $u$ are not free in this statement].
-   4. $q$ occurs in $p\ s$ [by Or elimination on the supposition 3.1. Both cases end with this statement: 3.2.3 and 3.3.4].
-   5. If $p$ is $q,$ or $q$ occurs in $s,$ then $q$ occurs in $p\ s$ [by If introduction, which ends the supposition 3.1].
-4. $q$ occurs in $p\ s$ if and only if $p$ is $q,$ or $q$ occurs in $s$ [conjunctions, from 2.8 and 3.5].
-5. The same for every $p,$ $q$ and $s$ [by For every introduction, announced in 1]. ∎
+   1. Suppose that $p = q \curlyvee \mathrm{Occurs}(q, s).$
+   2. Case: $p = q.$
+      1. $\varepsilon\ q\ s = q\ s$ [Definition 1.13].
+      2. $p\ s = \varepsilon\ q\ s$ [equality, from 3.2.1 and the case 3.2].
+      3. $\mathrm{Occurs}(q, p\ s)$ [Definition 1.14, with $\varepsilon$ for $t$ and $s$ for $u,$ from 3.2.2].
+   3. Case: $\mathrm{Occurs}(q, s).$
+      1. $\bigvee t \bigvee u\ s = t\ q\ u$ [Definition 1.14, from the case 3.3]. Take such $t$ and $u.$
+      2. $p\ s = (p\ t)\ q\ u$ [equality and grouping, from 3.3.1].
+      3. $\mathrm{Occurs}(q, p\ s)$ [Definition 1.14, with $p\ t$ for $t,$ from 3.3.2].
+      4. $\mathrm{Occurs}(q, p\ s)$ [by $\bigvee$ elimination, which ends the choice in 3.3.1, from 3.3.3. The letters $t$ and $u$ are not free in this statement].
+   4. $\mathrm{Occurs}(q, p\ s)$ [by $\curlyvee$ elimination on the supposition 3.1. Both cases end with this statement: 3.2.3 and 3.3.4].
+   5. $p = q \curlyvee \mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, p\ s)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+4. $\mathrm{Occurs}(q, p\ s) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s)$ [conjunctions, from 2.8 and 3.5].
+5. $\bigwedge p \bigwedge q \bigwedge s\ (\mathrm{Occurs}(q, p\ s) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s))$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 *Proof of part 3.*
 
-1. Let $q$ be any object and $t$ any list. We use induction on lists, where $P(s)$ is: $q$ occurs in $s\ t$ if and only if $q$ occurs in $s,$ or $q$ occurs in $t.$
+1. Let $q$ be any object and $t$ any list. We use induction on lists, where $P(s)$ is $\mathrm{Occurs}(q, s\ t) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee \mathrm{Occurs}(q, t).$
 2. *Base.*
-   1. $\varepsilon\ t$ is $t$ [Definition 1.13].
-   2. $q$ occurs in $\varepsilon\ t$ if and only if $q$ occurs in $t$ [equality, from 2.1].
-   3. $q$ does not occur in $\varepsilon$ [part 1].
+   1. $\varepsilon\ t = t$ [Definition 1.13].
+   2. $\mathrm{Occurs}(q, \varepsilon\ t) \Leftrightarrow \mathrm{Occurs}(q, t)$ [equality, from 2.1].
+   3. $\sim\negthinspace \mathrm{Occurs}(q, \varepsilon)$ [part 1].
    4. $P(\varepsilon)$ [equivalence, from 2.2 and 2.3].
 3. *Step.*
    1. Let $p$ be any object and $s$ any list, and suppose that $P(s)$ (the induction hypothesis).
-   2. $(p\ s)\ t$ is $p\ s\ t$ [grouping].
-   3. $q$ occurs in $p\ s\ t$ if and only if $p$ is $q,$ or $q$ occurs in $s\ t$ [part 2, with $s\ t$ for $s$].
-   4. $q$ occurs in $(p\ s)\ t$ if and only if $p$ is $q,$ or $q$ occurs in $s,$ or $q$ occurs in $t$ [equality and equivalence, from 3.2, 3.3 and the supposition 3.1].
-   5. $q$ occurs in $p\ s$ if and only if $p$ is $q,$ or $q$ occurs in $s$ [part 2].
+   2. $(p\ s)\ t = p\ s\ t$ [grouping].
+   3. $\mathrm{Occurs}(q, p\ s\ t) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s\ t)$ [part 2, with $s\ t$ for $s$].
+   4. $\mathrm{Occurs}(q, (p\ s)\ t) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s) \curlyvee \mathrm{Occurs}(q, t)$ [equality and equivalence, from 3.2, 3.3 and the supposition 3.1].
+   5. $\mathrm{Occurs}(q, p\ s) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s)$ [part 2].
    6. $P(p\ s)$ [equivalence, from 3.4 and 3.5].
-   7. If $P(s),$ then $P(p\ s)$ [by If introduction, which ends the supposition 3.1].
-   8. For every $p$ and $s,$ if $P(s),$ then $P(p\ s)$ [by For every introduction, announced in 3.1].
-4. $P(s)$ for every $s$ [Lemma 1.8, from 2.4 and 3.8].
-5. The same for every $q$ and $t$ [by For every introduction, announced in 1, from 4]. ∎
+   7. $P(s) \Rightarrow P(p\ s)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+   8. $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p\ s))$ [by $\bigwedge$ introduction, announced in 3.1].
+4. $\bigwedge s\ P(s)$ [Lemma 1.8, from 2.4 and 3.8].
+5. $\bigwedge q \bigwedge t \bigwedge s\ P(s)$ [by $\bigwedge$ introduction, announced in 1, from 4]. ∎
 
 *Proof of part 4.*
 
 1. Let $p$ and $q$ be any objects, and $s$ any list.
-2. $q$ occurs in $s\ p$ if and only if $q$ occurs in $s,$ or $q$ occurs in $p$ [part 3, with $p$ for $t$].
-3. $q$ occurs in $p\ \varepsilon$ if and only if $p$ is $q,$ or $q$ occurs in $\varepsilon$ [part 2, with $\varepsilon$ for $s$].
-4. $p\ \varepsilon$ is $p$ [Lemma 1.9, part 1, with $p$ for $s$].
-5. $q$ does not occur in $\varepsilon$ [part 1].
-6. $q$ occurs in $p$ if and only if $p$ is $q$ [equality and equivalence, from 3, 4 and 5].
-7. $q$ occurs in $s\ p$ if and only if $q$ occurs in $s,$ or $p$ is $q$ [equivalence, from 2 and 6].
-8. The same for every $p,$ $q$ and $s$ [by For every introduction, announced in 1]. ∎
+2. $\mathrm{Occurs}(q, s\ p) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee \mathrm{Occurs}(q, p)$ [part 3, with $p$ for $t$].
+3. $\mathrm{Occurs}(q, p\ \varepsilon) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, \varepsilon)$ [part 2, with $\varepsilon$ for $s$].
+4. $p\ \varepsilon = p$ [Lemma 1.9, part 1, with $p$ for $s$].
+5. $\sim\negthinspace \mathrm{Occurs}(q, \varepsilon)$ [part 1].
+6. $\mathrm{Occurs}(q, p) \Leftrightarrow p = q$ [equality and equivalence, from 3, 4 and 5].
+7. $\mathrm{Occurs}(q, s\ p) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee p = q$ [equivalence, from 2 and 6].
+8. $\bigwedge p \bigwedge q \bigwedge s\ (\mathrm{Occurs}(q, s\ p) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee p = q)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
-*Proof of part 5.* $T(s)$ is: $\mathrm{occ}(q, s) = 1$ and $q$ occurs in $s,$ or
-$\mathrm{occ}(q, s) = 0$ and $q$ does not occur in $s.$
+*Proof of part 5.* $T(s)$ is
+$\mathrm{occ}(q, s) = 1 \curlywedge \mathrm{Occurs}(q, s) \curlyvee \mathrm{occ}(q, s) = 0 \curlywedge \sim\negthinspace \mathrm{Occurs}(q, s).$
 
 1. Let $q$ be any object. We use induction on lists, for the property $T(s).$
 2. *Base.*
-   1. $\mathrm{occ}(q, \varepsilon)$ is 0 [definition of $\mathrm{occ}$].
-   2. $q$ does not occur in $\varepsilon$ [part 1].
-   3. $T(\varepsilon)$ [conjunctions and Or introduction, from 2.1 and 2.2].
+   1. $\mathrm{occ}(q, \varepsilon) = 0$ [definition of $\mathrm{occ}$].
+   2. $\sim\negthinspace \mathrm{Occurs}(q, \varepsilon)$ [part 1].
+   3. $T(\varepsilon)$ [conjunctions and $\curlyvee$ introduction, from 2.1 and 2.2].
 3. *Step.*
    1. Let $p$ be any object and $s$ any list, and suppose that $T(s)$ (the induction hypothesis).
-   2. $\mathrm{occ}(q, p\ s)$ is $\mathrm{cond}(E(p, q), 1, \mathrm{occ}(q, s))$ [definition of $\mathrm{occ}$].
-   3. $E(p, q) = 1$ and $p$ is $q,$ or $E(p, q) = 0$ and $p$ is not $q$ [Definition 1.9].
-   4. Case: $E(p, q) = 1$ and $p$ is $q.$
-      1. $\mathrm{occ}(q, p\ s)$ is 1 [Definition 1.10 and equality, from 3.2 and the case 3.4].
-      2. $p$ is $q,$ or $q$ occurs in $s$ [by Or introduction, from the case 3.4].
-      3. $q$ occurs in $p\ s$ [part 2, from 3.4.2].
-      4. $T(p\ s)$ [conjunctions and Or introduction, from 3.4.1 and 3.4.3].
-   5. Case: $E(p, q) = 0$ and $p$ is not $q.$
-      1. $\mathrm{occ}(q, p\ s)$ is $\mathrm{occ}(q, s)$ [Definition 1.10 and equality, from 3.2 and the case 3.5].
-      2. $q$ occurs in $p\ s$ if and only if $p$ is $q,$ or $q$ occurs in $s$ [part 2].
-      3. $q$ occurs in $p\ s$ if and only if $q$ occurs in $s$ [equivalence, from 3.5.2 and the case 3.5].
+   2. $\mathrm{occ}(q, p\ s) = \mathrm{cond}(E(p, q), 1, \mathrm{occ}(q, s))$ [definition of $\mathrm{occ}$].
+   3. $E(p, q) = 1 \curlywedge p = q \curlyvee E(p, q) = 0 \curlywedge p \ne q$ [Definition 1.9].
+   4. Case: $E(p, q) = 1 \curlywedge p = q.$
+      1. $\mathrm{occ}(q, p\ s) = 1$ [Definition 1.10 and equality, from 3.2 and the case 3.4].
+      2. $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\curlyvee$ introduction, from the case 3.4].
+      3. $\mathrm{Occurs}(q, p\ s)$ [part 2, from 3.4.2].
+      4. $T(p\ s)$ [conjunctions and $\curlyvee$ introduction, from 3.4.1 and 3.4.3].
+   5. Case: $E(p, q) = 0 \curlywedge p \ne q.$
+      1. $\mathrm{occ}(q, p\ s) = \mathrm{occ}(q, s)$ [Definition 1.10 and equality, from 3.2 and the case 3.5].
+      2. $\mathrm{Occurs}(q, p\ s) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s)$ [part 2].
+      3. $\mathrm{Occurs}(q, p\ s) \Leftrightarrow \mathrm{Occurs}(q, s)$ [equivalence, from 3.5.2 and the case 3.5].
       4. $T(p\ s)$ [equality and equivalence, from 3.5.1, 3.5.3 and the supposition 3.1].
-   6. $T(p\ s)$ [by Or elimination on 3.3. Both cases end with this statement: 3.4.4 and 3.5.4].
-   7. If $T(s),$ then $T(p\ s)$ [by If introduction, which ends the supposition 3.1].
-   8. For every $p$ and $s,$ if $T(s),$ then $T(p\ s)$ [by For every introduction, announced in 3.1].
-4. $T(s)$ for every $s$ [Lemma 1.8, from 2.3 and 3.8].
-5. $T(s)$ for every $q$ and $s$ [by For every introduction, announced in 1, from 4]. ∎
+   6. $T(p\ s)$ [by $\curlyvee$ elimination on 3.3. Both cases end with this statement: 3.4.4 and 3.5.4].
+   7. $T(s) \Rightarrow T(p\ s)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+   8. $\bigwedge p \bigwedge s\ (T(s) \Rightarrow T(p\ s))$ [by $\bigwedge$ introduction, announced in 3.1].
+4. $\bigwedge s\ T(s)$ [Lemma 1.8, from 2.3 and 3.8].
+5. $\bigwedge q \bigwedge s\ T(s)$ [by $\bigwedge$ introduction, announced in 1, from 4]. ∎
 
 ## 1.5 Inductive definitions
 
@@ -1741,17 +1821,21 @@ allows 2, because 0 stands before it, and 4, because 2 stands before it. We take
 of the definition: a number is even if it is an entry of such a list.
 
 **Definition 1.16 (inductive definition).** An ***inductive definition*** is a property $P(p, s)$ of
-objects $p$ and lists $s$ of such objects. For $P(p, s),$ we say that $p$ ***follows from*** $s.$
-The property has to fulfill this condition: if $p$ follows from $s,$ and every entry of $s$ is an
-entry of $t,$ then $p$ follows from $t.$
+objects $p$ and lists $s$ of such objects. For $P(p, s),$ we say that $p$ ***follows from*** $s,$
+and write $\mathrm{Follows}(p, s).$ The property has to fulfill this condition:
+
+$$\bigwedge p \bigwedge s \bigwedge t\ (\mathrm{Follows}(p, s) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, t)) \Rightarrow \mathrm{Follows}(p, t))$$
+
+In words: if $p$ follows from $s,$ and every entry of $s$ is an entry of $t,$ then $p$ follows from
+$t.$
 
 **Example.** The clauses for the even numbers give this inductive definition. $p$ follows from $s$
 if one of the two cases in the table holds:
 
 | Clause | Case |
 |---|---|
-| 0 is even | $p$ is 0 |
-| if $k$ is even, then $k + 2$ is even | $p$ is $k + 2$ for some entry $k$ of $s$ |
+| 0 is even | $p = 0$ |
+| if $k$ is even, then $k + 2$ is even | $\bigvee k\ (\mathrm{Occurs}(k, s) \curlywedge p = k + 2)$ |
 
 The condition is fulfilled. In the first case, $s$ does not matter. In the second case, $k$ is also
 an entry of $t.$
@@ -1762,11 +1846,11 @@ for the same reason as in the example.
 
 **Definition 1.17 (construction).** Let an inductive definition be given.
 
-1. A ***construction*** is a list $w$ in which each entry follows from the entries before it. That is, if $w$ is $s, p, t$ for some $s,$ $p$ and $t,$ then $p$ follows from $s.$
-2. An object is ***defined inductively*** if it is an entry of a construction.
+1. A ***construction*** is a list $w$ in which each entry follows from the entries before it. This is written $\mathrm{Constr}(w),$ and stands for $\bigwedge s \bigwedge p \bigwedge t\ (w = s\ p\ t \Rightarrow \mathrm{Follows}(p, s)).$
+2. An object $p$ is ***defined inductively*** if it is an entry of a construction. This is written $\mathrm{Ind}(p),$ and stands for $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \mathrm{Occurs}(p, w)).$
 
 **Example.** For the even numbers, $0, 2, 4$ is a construction. The table shows all ways to write it
-as $s, p, t$:
+as $s\ p\ t$:
 
 | $s$ | $p$ | $t$ | $p$ follows from $s,$ because |
 |---|---|---|---|
@@ -1778,151 +1862,151 @@ The list $4, 2, 0$ is not a construction, because 4 does not follow from $\varep
 
 **Lemma 1.14 (constructions).** Let an inductive definition be given.
 
-1. If $w, p$ is a construction, then $w$ is a construction, and $p$ follows from $w.$
-2. If $w$ is a construction, and $p$ follows from $w,$ then $w, p$ is a construction.
-3. If $w$ and $w'$ are constructions, then $w, w'$ is a construction.
-4. If every entry of $s$ is defined inductively, then there is a construction $w$ such that every entry of $s$ is an entry of $w.$
-5. If $w$ is a construction, and $w$ is $s, p, t,$ then $s$ is a construction.
+1. $\mathrm{Constr}(w\ p) \Rightarrow \mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w).$
+2. $\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w) \Rightarrow \mathrm{Constr}(w\ p).$
+3. $\mathrm{Constr}(w) \curlywedge \mathrm{Constr}(w') \Rightarrow \mathrm{Constr}(w\ w').$
+4. $\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)) \Rightarrow \bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, w))).$
+5. $\mathrm{Constr}(w) \curlywedge w = s\ p\ t \Rightarrow \mathrm{Constr}(s).$
 
 *Proof of part 1.*
 
-1. Let $w$ be any list and $p$ any object, and suppose that $w, p$ is a construction.
-2. $w, p$ is $w, p, \varepsilon$ [Lemma 1.9, part 1, and equality].
-3. $p$ follows from $w$ [Definition 1.17, with $w$ for $s$ and $\varepsilon$ for $t,$ from the supposition 1 and 2].
-4. We show that $w$ is a construction.
-   1. Let $s$ and $t$ be any lists and $q$ any object, and suppose that $w$ is $s, q, t.$
-   2. $w, p$ is $s, q, (t, p)$ [equality and grouping, from the supposition 4.1].
-   3. $q$ follows from $s$ [Definition 1.17, with $q$ for $p$ and $t, p$ for $t,$ from the supposition 1 and 4.2].
-   4. If $w$ is $s, q, t,$ then $q$ follows from $s$ [by If introduction, which ends the supposition 4.1].
-   5. The same for every $s,$ $q$ and $t$ [by For every introduction, announced in 4.1].
-   6. $w$ is a construction [Definition 1.17, from 4.5].
-5. $w$ is a construction, and $p$ follows from $w$ [conjunctions, from 3 and 4.6].
-6. If $w, p$ is a construction, then $w$ is a construction, and $p$ follows from $w$ [by If introduction, which ends the supposition 1].
-7. The same for every $w$ and $p$ [by For every introduction, announced in 1]. ∎
+1. Let $w$ be any list and $p$ any object, and suppose that $\mathrm{Constr}(w\ p).$
+2. $w\ p = w\ p\ \varepsilon$ [Lemma 1.9, part 1, and equality].
+3. $\mathrm{Follows}(p, w)$ [Definition 1.17, with $w$ for $s$ and $\varepsilon$ for $t,$ from the supposition 1 and 2].
+4. We show that $\mathrm{Constr}(w).$
+   1. Let $s$ and $t$ be any lists and $q$ any object, and suppose that $w = s\ q\ t.$
+   2. $w\ p = s\ q\ (t\ p)$ [equality and grouping, from the supposition 4.1].
+   3. $\mathrm{Follows}(q, s)$ [Definition 1.17, with $q$ for $p$ and $t\ p$ for $t,$ from the supposition 1 and 4.2].
+   4. $w = s\ q\ t \Rightarrow \mathrm{Follows}(q, s)$ [by $\Rightarrow$ introduction, which ends the supposition 4.1].
+   5. $\bigwedge s \bigwedge q \bigwedge t\ (w = s\ q\ t \Rightarrow \mathrm{Follows}(q, s))$ [by $\bigwedge$ introduction, announced in 4.1].
+   6. $\mathrm{Constr}(w)$ [Definition 1.17, from 4.5].
+5. $\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w)$ [conjunctions, from 3 and 4.6].
+6. $\mathrm{Constr}(w\ p) \Rightarrow \mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w)$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+7. $\bigwedge w \bigwedge p\ (\mathrm{Constr}(w\ p) \Rightarrow \mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w))$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 *Proof of part 2.*
 
-1. Let $w$ be any list and $p$ any object, and suppose that $w$ is a construction, and that $p$ follows from $w.$
-2. Let $s$ and $t$ be any lists and $q$ any object, and suppose that $w, p$ is $s, q, t.$
-3. $t$ is $\varepsilon,$ or $t$ is $p', u$ for some $p'$ and $u$ [Lists (§1.1)].
-4. Case: $t$ is $\varepsilon.$
-   1. $w, p$ is $s, q$ [Lemma 1.9, part 1, and equality, from the supposition 2 and the case 4].
-   2. $w$ is $s,$ and $p$ is $q$ [Lemma 1.10, part 2, with $w,$ $s$ and $q$ for $t,$ $t'$ and $p',$ from 4.1].
-   3. $q$ follows from $s$ [equality, from 4.2 and the supposition 1].
-5. Case: $t$ is $p', u$ for some $p'$ and $u.$ Take such $p'$ and $u.$
-   1. $p', u$ is not $\varepsilon$ [Lists (§1.1)].
-   2. $t$ is not $\varepsilon$ [equality, from 5.1 and the case 5].
-   3. $t$ is $t', q'$ for some $t'$ and $q'$ [Lemma 1.10, part 1, with $t$ for $s,$ from 5.2]. Take such $t'$ and $q'.$
-   4. $w, p$ is $(s, q, t'), q'$ [equality and grouping, from 5.3 and the supposition 2].
-   5. $w$ is $s, q, t'$ [Lemma 1.10, part 2, with $w$ and $s, q, t'$ for $t$ and $t',$ and $q'$ for $p',$ from 5.4].
-   6. $q$ follows from $s$ [Definition 1.17, with $q$ for $p$ and $t'$ for $t,$ from 5.5 and the supposition 1].
-   7. $q$ follows from $s$ [by For some elimination, which ends the choices in 5 and 5.3, from 5.6. The letters $p',$ $u,$ $t'$ and $q'$ are not free in this statement].
-6. $q$ follows from $s$ [by Or elimination on 3. Both cases end with this statement: 4.3 and 5.7].
-7. If $w, p$ is $s, q, t,$ then $q$ follows from $s$ [by If introduction, which ends the supposition 2].
-8. The same for every $s,$ $q$ and $t$ [by For every introduction, announced in 2].
-9. $w, p$ is a construction [Definition 1.17, from 8].
-10. If $w$ is a construction, and $p$ follows from $w,$ then $w, p$ is a construction [by If introduction, which ends the supposition 1].
-11. The same for every $w$ and $p$ [by For every introduction, announced in 1]. ∎
+1. Let $w$ be any list and $p$ any object, and suppose that $\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w).$
+2. Let $s$ and $t$ be any lists and $q$ any object, and suppose that $w\ p = s\ q\ t.$
+3. $t = \varepsilon \curlyvee \bigvee p' \bigvee u\ t = p'\ u$ [Lists (§1.1)].
+4. Case: $t = \varepsilon.$
+   1. $w\ p = s\ q$ [Lemma 1.9, part 1, and equality, from the supposition 2 and the case 4].
+   2. $w = s \curlywedge p = q$ [Lemma 1.10, part 2, with $w,$ $s$ and $q$ for $t,$ $t'$ and $p',$ from 4.1].
+   3. $\mathrm{Follows}(q, s)$ [equality, from 4.2 and the supposition 1].
+5. Case: $\bigvee p' \bigvee u\ t = p'\ u.$ Take such $p'$ and $u.$
+   1. $p'\ u \ne \varepsilon$ [Lists (§1.1)].
+   2. $t \ne \varepsilon$ [equality, from 5.1 and the case 5].
+   3. $\bigvee t' \bigvee q'\ t = t'\ q'$ [Lemma 1.10, part 1, with $t$ for $s,$ from 5.2]. Take such $t'$ and $q'.$
+   4. $w\ p = (s\ q\ t')\ q'$ [equality and grouping, from 5.3 and the supposition 2].
+   5. $w = s\ q\ t'$ [Lemma 1.10, part 2, with $w$ and $s\ q\ t'$ for $t$ and $t',$ and $q'$ for $p',$ from 5.4].
+   6. $\mathrm{Follows}(q, s)$ [Definition 1.17, with $q$ for $p$ and $t'$ for $t,$ from 5.5 and the supposition 1].
+   7. $\mathrm{Follows}(q, s)$ [by $\bigvee$ elimination, which ends the choices in 5 and 5.3, from 5.6. The letters $p',$ $u,$ $t'$ and $q'$ are not free in this statement].
+6. $\mathrm{Follows}(q, s)$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.3 and 5.7].
+7. $w\ p = s\ q\ t \Rightarrow \mathrm{Follows}(q, s)$ [by $\Rightarrow$ introduction, which ends the supposition 2].
+8. $\bigwedge s \bigwedge q \bigwedge t\ (w\ p = s\ q\ t \Rightarrow \mathrm{Follows}(q, s))$ [by $\bigwedge$ introduction, announced in 2].
+9. $\mathrm{Constr}(w\ p)$ [Definition 1.17, from 8].
+10. $\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w) \Rightarrow \mathrm{Constr}(w\ p)$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+11. $\bigwedge w \bigwedge p\ (\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w) \Rightarrow \mathrm{Constr}(w\ p))$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 *Proof of part 3.*
 
-1. Let $w$ be any list, and suppose that $w$ is a construction. We use induction from the end (Lemma 1.11), where $Q(w')$ is: if $w'$ is a construction, then $w, w'$ is a construction.
+1. Let $w$ be any list, and suppose that $\mathrm{Constr}(w).$ We use induction from the end (Lemma 1.11), where $Q(w')$ is $\mathrm{Constr}(w') \Rightarrow \mathrm{Constr}(w\ w').$
 2. *Base.*
-   1. $w, \varepsilon$ is $w$ [Lemma 1.9, part 1].
-   2. $w, \varepsilon$ is a construction [equality, from 2.1 and the supposition 1].
-   3. $Q(\varepsilon)$ [by If introduction, from 2.2].
+   1. $w\ \varepsilon = w$ [Lemma 1.9, part 1].
+   2. $\mathrm{Constr}(w\ \varepsilon)$ [equality, from 2.1 and the supposition 1].
+   3. $Q(\varepsilon)$ [by $\Rightarrow$ introduction, from 2.2].
 3. *Step.*
    1. Let $w'$ be any list and $p$ any object, and suppose that $Q(w')$ (the induction hypothesis).
-   2. Suppose that $w', p$ is a construction.
-   3. $w'$ is a construction, and $p$ follows from $w'$ [part 1, with $w'$ for $w,$ from the supposition 3.2].
-   4. $w, w'$ is a construction [by If elimination, from the supposition 3.1 and 3.3].
-   5. We show that every entry of $w'$ is an entry of $w, w'.$
-      1. Let $q$ be any object, and suppose that $q$ occurs in $w'.$
-      2. $q$ occurs in $w,$ or $q$ occurs in $w'$ [by Or introduction, from the supposition 3.5.1].
-      3. $q$ occurs in $w, w'$ [Lemma 1.13, part 3, with $w$ and $w'$ for $s$ and $t,$ from 3.5.2].
-      4. If $q$ occurs in $w',$ then $q$ occurs in $w, w'$ [by If introduction, which ends the supposition 3.5.1].
-      5. The same for every $q$ [by For every introduction, announced in 3.5.1].
-   6. $p$ follows from $w, w'$ [condition in Definition 1.16, with $w'$ for $s$ and $w, w'$ for $t,$ from 3.3 and 3.5.5].
-   7. $(w, w'), p$ is a construction [part 2, with $w, w'$ for $w,$ from 3.4 and 3.6].
-   8. $w, (w', p)$ is a construction [grouping, from 3.7].
-   9. $Q(w', p)$ [by If introduction, which ends the supposition 3.2].
-   10. If $Q(w'),$ then $Q(w', p)$ [by If introduction, which ends the supposition 3.1].
-   11. For every $w'$ and $p,$ if $Q(w'),$ then $Q(w', p)$ [by For every introduction, announced in 3.1].
-4. $Q(w')$ for every $w'$ [Lemma 1.11, from 2.3 and 3.11].
-5. If $w$ is a construction, then $Q(w')$ for every $w'$ [by If introduction, which ends the supposition 1].
-6. The same for every $w$ [by For every introduction, announced in 1]. ∎
+   2. Suppose that $\mathrm{Constr}(w'\ p).$
+   3. $\mathrm{Constr}(w') \curlywedge \mathrm{Follows}(p, w')$ [part 1, with $w'$ for $w,$ from the supposition 3.2].
+   4. $\mathrm{Constr}(w\ w')$ [by $\Rightarrow$ elimination, from the supposition 3.1 and 3.3].
+   5. We show that $\bigwedge q\ (\mathrm{Occurs}(q, w') \Rightarrow \mathrm{Occurs}(q, w\ w')).$
+      1. Let $q$ be any object, and suppose that $\mathrm{Occurs}(q, w').$
+      2. $\mathrm{Occurs}(q, w) \curlyvee \mathrm{Occurs}(q, w')$ [by $\curlyvee$ introduction, from the supposition 3.5.1].
+      3. $\mathrm{Occurs}(q, w\ w')$ [Lemma 1.13, part 3, with $w$ and $w'$ for $s$ and $t,$ from 3.5.2].
+      4. $\mathrm{Occurs}(q, w') \Rightarrow \mathrm{Occurs}(q, w\ w')$ [by $\Rightarrow$ introduction, which ends the supposition 3.5.1].
+      5. $\bigwedge q\ (\mathrm{Occurs}(q, w') \Rightarrow \mathrm{Occurs}(q, w\ w'))$ [by $\bigwedge$ introduction, announced in 3.5.1].
+   6. $\mathrm{Follows}(p, w\ w')$ [condition in Definition 1.16, with $w'$ for $s$ and $w\ w'$ for $t,$ from 3.3 and 3.5.5].
+   7. $\mathrm{Constr}((w\ w')\ p)$ [part 2, with $w\ w'$ for $w,$ from 3.4 and 3.6].
+   8. $\mathrm{Constr}(w\ (w'\ p))$ [grouping, from 3.7].
+   9. $Q(w'\ p)$ [by $\Rightarrow$ introduction, which ends the supposition 3.2].
+   10. $Q(w') \Rightarrow Q(w'\ p)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+   11. $\bigwedge w' \bigwedge p\ (Q(w') \Rightarrow Q(w'\ p))$ [by $\bigwedge$ introduction, announced in 3.1].
+4. $\bigwedge w'\ Q(w')$ [Lemma 1.11, from 2.3 and 3.11].
+5. $\mathrm{Constr}(w) \Rightarrow \bigwedge w'\ Q(w')$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+6. $\bigwedge w\ (\mathrm{Constr}(w) \Rightarrow \bigwedge w'\ Q(w'))$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
-*Proof of part 4.* By induction on lists, where $R(s)$ is: if every entry of $s$ is defined
-inductively, then there is a construction $w$ such that every entry of $s$ is an entry of $w.$
+*Proof of part 4.* By induction on lists, where $R(s)$ is
+$\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)) \Rightarrow \bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, w))).$
 
 1. *Base.*
-   1. We show that $\varepsilon$ is a construction.
-      1. Let $s$ and $t$ be any lists and $p$ any object, and suppose that $\varepsilon$ is $s, p, t.$
-      2. $p$ occurs in $\varepsilon$ [Definition 1.14, with $p$ for $q,$ from the supposition 1.1.1].
-      3. $p$ does not occur in $\varepsilon$ [Lemma 1.13, part 1, with $p$ for $q$].
-      4. $0 = 1$ [by If elimination, from 1.1.3 and 1.1.2].
-      5. $p$ follows from $s$ [by Contradiction, from 1.1.4].
-      6. If $\varepsilon$ is $s, p, t,$ then $p$ follows from $s$ [by If introduction, which ends the supposition 1.1.1].
-      7. The same for every $s,$ $p$ and $t$ [by For every introduction, announced in 1.1.1].
-      8. $\varepsilon$ is a construction [Definition 1.17, from 1.1.7].
-   2. We show that every entry of $\varepsilon$ is an entry of $\varepsilon.$
-      1. Let $q$ be any object, and suppose that $q$ occurs in $\varepsilon.$
-      2. If $q$ occurs in $\varepsilon,$ then $q$ occurs in $\varepsilon$ [by If introduction, which ends the supposition 1.2.1].
-      3. The same for every $q$ [by For every introduction, announced in 1.2.1].
-   3. There is a construction $w$ such that every entry of $\varepsilon$ is an entry of $w$ [conjunctions and For some introduction, with $\varepsilon$ for $w,$ from 1.1.8 and 1.2.3].
-   4. $R(\varepsilon)$ [by If introduction, from 1.3].
+   1. We show that $\mathrm{Constr}(\varepsilon).$
+      1. Let $s$ and $t$ be any lists and $p$ any object, and suppose that $\varepsilon = s\ p\ t.$
+      2. $\mathrm{Occurs}(p, \varepsilon)$ [Definition 1.14, with $p$ for $q,$ from the supposition 1.1.1].
+      3. $\sim\negthinspace \mathrm{Occurs}(p, \varepsilon)$ [Lemma 1.13, part 1, with $p$ for $q$].
+      4. $\sharp$ [by $\Rightarrow$ elimination, from 1.1.3 and 1.1.2].
+      5. $\mathrm{Follows}(p, s)$ [by $\sharp$ elimination, from 1.1.4].
+      6. $\varepsilon = s\ p\ t \Rightarrow \mathrm{Follows}(p, s)$ [by $\Rightarrow$ introduction, which ends the supposition 1.1.1].
+      7. $\bigwedge s \bigwedge p \bigwedge t\ (\varepsilon = s\ p\ t \Rightarrow \mathrm{Follows}(p, s))$ [by $\bigwedge$ introduction, announced in 1.1.1].
+      8. $\mathrm{Constr}(\varepsilon)$ [Definition 1.17, from 1.1.7].
+   2. We show that $\bigwedge q\ (\mathrm{Occurs}(q, \varepsilon) \Rightarrow \mathrm{Occurs}(q, \varepsilon)).$
+      1. Let $q$ be any object, and suppose that $\mathrm{Occurs}(q, \varepsilon).$
+      2. $\mathrm{Occurs}(q, \varepsilon) \Rightarrow \mathrm{Occurs}(q, \varepsilon)$ [by $\Rightarrow$ introduction, which ends the supposition 1.2.1].
+      3. $\bigwedge q\ (\mathrm{Occurs}(q, \varepsilon) \Rightarrow \mathrm{Occurs}(q, \varepsilon))$ [by $\bigwedge$ introduction, announced in 1.2.1].
+   3. $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, \varepsilon) \Rightarrow \mathrm{Occurs}(q, w)))$ [conjunctions and $\bigvee$ introduction, with $\varepsilon$ for $w,$ from 1.1.8 and 1.2.3].
+   4. $R(\varepsilon)$ [by $\Rightarrow$ introduction, from 1.3].
 2. *Step.*
    1. Let $p$ be any object and $s$ any list, and suppose that $R(s)$ (the induction hypothesis).
-   2. Suppose that every entry of $p, s$ is defined inductively.
-   3. We show that every entry of $s$ is defined inductively.
-      1. Let $q$ be any object, and suppose that $q$ occurs in $s.$
-      2. $p$ is $q,$ or $q$ occurs in $s$ [by Or introduction, from the supposition 2.3.1].
-      3. $q$ occurs in $p, s$ [Lemma 1.13, part 2, from 2.3.2].
-      4. $q$ is defined inductively [the supposition 2.2, from 2.3.3].
-      5. If $q$ occurs in $s,$ then $q$ is defined inductively [by If introduction, which ends the supposition 2.3.1].
-      6. The same for every $q$ [by For every introduction, announced in 2.3.1].
-   4. There is a construction $w$ such that every entry of $s$ is an entry of $w$ [by If elimination, from the supposition 2.1 and 2.3.6]. Take such a $w.$
-   5. $p$ is $p$ [equality], so $p$ is $p,$ or $p$ occurs in $s$ [by Or introduction], so $p$ occurs in $p, s$ [Lemma 1.13, part 2, with $p$ for $q$].
-   6. $p$ is defined inductively [the supposition 2.2, from 2.5].
-   7. There is a construction $w'$ of which $p$ is an entry [Definition 1.17, from 2.6]. Take such a $w'.$
-   8. $w, w'$ is a construction [part 3, from 2.4 and 2.7].
-   9. We show that every entry of $p, s$ is an entry of $w, w'.$
-      1. Let $q$ be any object, and suppose that $q$ occurs in $p, s.$
-      2. $p$ is $q,$ or $q$ occurs in $s$ [Lemma 1.13, part 2, from the supposition 2.9.1].
-      3. Case: $p$ is $q.$
-         1. $q$ occurs in $w'$ [equality, from 2.7 and the case 2.9.3].
-         2. $q$ occurs in $w,$ or $q$ occurs in $w'$ [by Or introduction, from 2.9.3.1].
-      4. Case: $q$ occurs in $s.$
-         1. $q$ occurs in $w$ [from 2.4 and the case 2.9.4].
-         2. $q$ occurs in $w,$ or $q$ occurs in $w'$ [by Or introduction, from 2.9.4.1].
-      5. $q$ occurs in $w,$ or $q$ occurs in $w'$ [by Or elimination on 2.9.2. Both cases end with this statement: 2.9.3.2 and 2.9.4.2].
-      6. $q$ occurs in $w, w'$ [Lemma 1.13, part 3, with $w$ and $w'$ for $s$ and $t,$ from 2.9.5].
-      7. If $q$ occurs in $p, s,$ then $q$ occurs in $w, w'$ [by If introduction, which ends the supposition 2.9.1].
-      8. The same for every $q$ [by For every introduction, announced in 2.9.1].
-   10. There is a construction $w$ such that every entry of $p, s$ is an entry of $w$ [conjunctions and For some introduction, with $w, w'$ for $w,$ from 2.8 and 2.9.8].
-   11. There is a construction $w$ such that every entry of $p, s$ is an entry of $w$ [by For some elimination, which ends the choices in 2.4 and 2.7, from 2.10. The letters $w$ and $w'$ are not free in this statement].
-   12. $R(p, s)$ [by If introduction, which ends the supposition 2.2].
-   13. If $R(s),$ then $R(p, s)$ [by If introduction, which ends the supposition 2.1].
-   14. For every $p$ and $s,$ if $R(s),$ then $R(p, s)$ [by For every introduction, announced in 2.1].
-3. $R(s)$ for every $s$ [Lemma 1.8, from 1.4 and 2.14]. ∎
+   2. Suppose that $\bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Ind}(q)).$
+   3. We show that $\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)).$
+      1. Let $q$ be any object, and suppose that $\mathrm{Occurs}(q, s).$
+      2. $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\curlyvee$ introduction, from the supposition 2.3.1].
+      3. $\mathrm{Occurs}(q, p\ s)$ [Lemma 1.13, part 2, from 2.3.2].
+      4. $\mathrm{Ind}(q)$ [the supposition 2.2, from 2.3.3].
+      5. $\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)$ [by $\Rightarrow$ introduction, which ends the supposition 2.3.1].
+      6. $\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q))$ [by $\bigwedge$ introduction, announced in 2.3.1].
+   4. $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, w)))$ [by $\Rightarrow$ elimination, from the supposition 2.1 and 2.3.6]. Take such a $w.$
+   5. $p = p$ [equality], so $p = p \curlyvee \mathrm{Occurs}(p, s)$ [by $\curlyvee$ introduction], so $\mathrm{Occurs}(p, p\ s)$ [Lemma 1.13, part 2, with $p$ for $q$].
+   6. $\mathrm{Ind}(p)$ [the supposition 2.2, from 2.5].
+   7. $\bigvee w'\ (\mathrm{Constr}(w') \curlywedge \mathrm{Occurs}(p, w'))$ [Definition 1.17, from 2.6]. Take such a $w'.$
+   8. $\mathrm{Constr}(w\ w')$ [part 3, from 2.4 and 2.7].
+   9. We show that $\bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w\ w')).$
+      1. Let $q$ be any object, and suppose that $\mathrm{Occurs}(q, p\ s).$
+      2. $p = q \curlyvee \mathrm{Occurs}(q, s)$ [Lemma 1.13, part 2, from the supposition 2.9.1].
+      3. Case: $p = q.$
+         1. $\mathrm{Occurs}(q, w')$ [equality, from 2.7 and the case 2.9.3].
+         2. $\mathrm{Occurs}(q, w) \curlyvee \mathrm{Occurs}(q, w')$ [by $\curlyvee$ introduction, from 2.9.3.1].
+      4. Case: $\mathrm{Occurs}(q, s).$
+         1. $\mathrm{Occurs}(q, w)$ [from 2.4 and the case 2.9.4].
+         2. $\mathrm{Occurs}(q, w) \curlyvee \mathrm{Occurs}(q, w')$ [by $\curlyvee$ introduction, from 2.9.4.1].
+      5. $\mathrm{Occurs}(q, w) \curlyvee \mathrm{Occurs}(q, w')$ [by $\curlyvee$ elimination on 2.9.2. Both cases end with this statement: 2.9.3.2 and 2.9.4.2].
+      6. $\mathrm{Occurs}(q, w\ w')$ [Lemma 1.13, part 3, with $w$ and $w'$ for $s$ and $t,$ from 2.9.5].
+      7. $\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w\ w')$ [by $\Rightarrow$ introduction, which ends the supposition 2.9.1].
+      8. $\bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w\ w'))$ [by $\bigwedge$ introduction, announced in 2.9.1].
+   10. $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w)))$ [conjunctions and $\bigvee$ introduction, with $w\ w'$ for $w,$ from 2.8 and 2.9.8].
+   11. $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w)))$ [by $\bigvee$ elimination, which ends the choices in 2.4 and 2.7, from 2.10. The letters $w$ and $w'$ are not free in this statement].
+   12. $R(p\ s)$ [by $\Rightarrow$ introduction, which ends the supposition 2.2].
+   13. $R(s) \Rightarrow R(p\ s)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
+   14. $\bigwedge p \bigwedge s\ (R(s) \Rightarrow R(p\ s))$ [by $\bigwedge$ introduction, announced in 2.1].
+3. $\bigwedge s\ R(s)$ [Lemma 1.8, from 1.4 and 2.14]. ∎
 
 *Proof of part 5.*
 
-1. Let $w,$ $s$ and $t$ be any lists and $p$ any object, and suppose that $w$ is a construction, and that $w$ is $s, p, t.$
-2. Let $s'$ and $t'$ be any lists and $q$ any object, and suppose that $s$ is $s', q, t'.$
-3. $w$ is $s', q, (t', p, t)$ [equality and grouping, from the suppositions 1 and 2].
-4. $q$ follows from $s'$ [Definition 1.17, with $s',$ $q$ and $t', p, t$ for $s,$ $p$ and $t,$ from 3 and the supposition 1].
-5. If $s$ is $s', q, t',$ then $q$ follows from $s'$ [by If introduction, which ends the supposition 2].
-6. The same for every $s',$ $q$ and $t'$ [by For every introduction, announced in 2].
-7. $s$ is a construction [Definition 1.17, from 6].
-8. If $w$ is a construction, and $w$ is $s, p, t,$ then $s$ is a construction [by If introduction, which ends the supposition 1].
-9. The same for every $w,$ $s,$ $p$ and $t$ [by For every introduction, announced in 1]. ∎
+1. Let $w,$ $s$ and $t$ be any lists and $p$ any object, and suppose that $\mathrm{Constr}(w) \curlywedge w = s\ p\ t.$
+2. Let $s'$ and $t'$ be any lists and $q$ any object, and suppose that $s = s'\ q\ t'.$
+3. $w = s'\ q\ (t'\ p\ t)$ [equality and grouping, from the suppositions 1 and 2].
+4. $\mathrm{Follows}(q, s')$ [Definition 1.17, with $s',$ $q$ and $t'\ p\ t$ for $s,$ $p$ and $t,$ from 3 and the supposition 1].
+5. $s = s'\ q\ t' \Rightarrow \mathrm{Follows}(q, s')$ [by $\Rightarrow$ introduction, which ends the supposition 2].
+6. $\bigwedge s' \bigwedge q \bigwedge t'\ (s = s'\ q\ t' \Rightarrow \mathrm{Follows}(q, s'))$ [by $\bigwedge$ introduction, announced in 2].
+7. $\mathrm{Constr}(s)$ [Definition 1.17, from 6].
+8. $\mathrm{Constr}(w) \curlywedge w = s\ p\ t \Rightarrow \mathrm{Constr}(s)$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+9. $\bigwedge w \bigwedge s \bigwedge p \bigwedge t\ (\mathrm{Constr}(w) \curlywedge w = s\ p\ t \Rightarrow \mathrm{Constr}(s))$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 **Lemma 1.15 (inductive definitions).** Let an inductive definition be given.
 
-1. *Closure.* If $p$ follows from $s,$ and every entry of $s$ is defined inductively, then $p$ is defined inductively.
-2. *Inversion.* If $p$ is defined inductively, then $p$ follows from some list $s$ whose entries are all defined inductively.
-3. *Induction.* Let $Q(p)$ be a property. Suppose for every $p$ and every $s$: if $p$ follows from $s,$ and every entry of $s$ is defined inductively and has the property $Q,$ then $Q(p).$ Then every object that is defined inductively has the property $Q.$
+1. *Closure.* $\mathrm{Follows}(p, s) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)) \Rightarrow \mathrm{Ind}(p).$
+2. *Inversion.* $\mathrm{Ind}(p) \Rightarrow \bigvee s\ (\mathrm{Follows}(p, s) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q))).$
+3. *Induction.* $C \Rightarrow \bigwedge p\ (\mathrm{Ind}(p) \Rightarrow Q(p)),$ where $Q(p)$ is any property, and $C$ is the statement $\bigwedge p \bigwedge s\ (\mathrm{Follows}(p, s) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q) \curlywedge Q(q)) \Rightarrow Q(p)).$
 
 **Example.** For the even numbers, the three parts say:
 
@@ -1932,77 +2016,77 @@ inductively, then there is a construction $w$ such that every entry of $s$ is an
 
 *Proof of part 1.*
 
-1. Let $p$ be any object and $s$ any list, and suppose that $p$ follows from $s,$ and that every entry of $s$ is defined inductively.
-2. There is a construction $w$ such that every entry of $s$ is an entry of $w$ [Lemma 1.14, part 4, from the supposition 1]. Take such a $w.$
-3. $p$ follows from $w$ [condition in Definition 1.16, with $w$ for $t,$ from 2 and the supposition 1].
-4. $w, p$ is a construction [Lemma 1.14, part 2, from 2 and 3].
-5. $p$ is $p$ [equality], so $p$ occurs in $w,$ or $p$ is $p$ [by Or introduction], so $p$ occurs in $w, p$ [Lemma 1.13, part 4, with $w$ for $s$ and $p$ for $q$].
-6. $p$ is defined inductively [Definition 1.17, with the construction $w, p,$ from 4 and 5].
-7. $p$ is defined inductively [by For some elimination, which ends the choice in 2, from 6. The letter $w$ is not free in this statement].
-8. If $p$ follows from $s,$ and every entry of $s$ is defined inductively, then $p$ is defined inductively [by If introduction, which ends the supposition 1].
-9. The same for every $p$ and $s$ [by For every introduction, announced in 1]. ∎
+1. Let $p$ be any object and $s$ any list, and suppose that $\mathrm{Follows}(p, s) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)).$
+2. $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, w)))$ [Lemma 1.14, part 4, from the supposition 1]. Take such a $w.$
+3. $\mathrm{Follows}(p, w)$ [condition in Definition 1.16, with $w$ for $t,$ from 2 and the supposition 1].
+4. $\mathrm{Constr}(w\ p)$ [Lemma 1.14, part 2, from 2 and 3].
+5. $p = p$ [equality], so $\mathrm{Occurs}(p, w) \curlyvee p = p$ [by $\curlyvee$ introduction], so $\mathrm{Occurs}(p, w\ p)$ [Lemma 1.13, part 4, with $w$ for $s$ and $p$ for $q$].
+6. $\mathrm{Ind}(p)$ [Definition 1.17, with the construction $w\ p,$ from 4 and 5].
+7. $\mathrm{Ind}(p)$ [by $\bigvee$ elimination, which ends the choice in 2, from 6. The letter $w$ is not free in this statement].
+8. $\mathrm{Follows}(p, s) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)) \Rightarrow \mathrm{Ind}(p)$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+9. $\bigwedge p \bigwedge s\ (\mathrm{Follows}(p, s) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)) \Rightarrow \mathrm{Ind}(p))$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
-*Proof of part 2.* $R$ is: there is a list $s$ such that $p$ follows from $s,$ and every entry of
-$s$ is defined inductively.
+*Proof of part 2.* $R$ is
+$\bigvee s\ (\mathrm{Follows}(p, s) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q))).$
 
-1. Let $p$ be any object, and suppose that $p$ is defined inductively.
-2. There is a construction $w$ of which $p$ is an entry [Definition 1.17, from the supposition 1]. Take such a $w.$
-3. $w$ is $s, p, t$ for some $s$ and $t$ [Definition 1.14, from 2]. Take such $s$ and $t.$
-4. $p$ follows from $s$ [Definition 1.17, from 2 and 3].
-5. $s$ is a construction [Lemma 1.14, part 5, from 2 and 3].
-6. We show that every entry of $s$ is defined inductively.
-   1. Let $q$ be any object, and suppose that $q$ occurs in $s.$
-   2. $q$ is defined inductively [Definition 1.17, with the construction $s,$ from 5 and the supposition 6.1].
-   3. If $q$ occurs in $s,$ then $q$ is defined inductively [by If introduction, which ends the supposition 6.1].
-   4. The same for every $q$ [by For every introduction, announced in 6.1].
-7. $R$ [conjunctions and For some introduction, from 4 and 6.4].
-8. $R$ [by For some elimination, which ends the choices in 2 and 3, from 7. The letters $w,$ $s$ and $t$ are not free in this statement].
-9. If $p$ is defined inductively, then $R$ [by If introduction, which ends the supposition 1].
-10. The same for every $p$ [by For every introduction, announced in 1]. ∎
+1. Let $p$ be any object, and suppose that $\mathrm{Ind}(p).$
+2. $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \mathrm{Occurs}(p, w))$ [Definition 1.17, from the supposition 1]. Take such a $w.$
+3. $\bigvee s \bigvee t\ w = s\ p\ t$ [Definition 1.14, from 2]. Take such $s$ and $t.$
+4. $\mathrm{Follows}(p, s)$ [Definition 1.17, from 2 and 3].
+5. $\mathrm{Constr}(s)$ [Lemma 1.14, part 5, from 2 and 3].
+6. We show that $\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)).$
+   1. Let $q$ be any object, and suppose that $\mathrm{Occurs}(q, s).$
+   2. $\mathrm{Ind}(q)$ [Definition 1.17, with the construction $s,$ from 5 and the supposition 6.1].
+   3. $\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)$ [by $\Rightarrow$ introduction, which ends the supposition 6.1].
+   4. $\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q))$ [by $\bigwedge$ introduction, announced in 6.1].
+7. $R$ [conjunctions and $\bigvee$ introduction, from 4 and 6.4].
+8. $R$ [by $\bigvee$ elimination, which ends the choices in 2 and 3, from 7. The letters $w,$ $s$ and $t$ are not free in this statement].
+9. $\mathrm{Ind}(p) \Rightarrow R$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+10. $\bigwedge p\ (\mathrm{Ind}(p) \Rightarrow R)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
-*Proof of part 3.* $R(w)$ is: if $w$ is a construction, then every entry of $w$ has the property
-$Q.$
+*Proof of part 3.* $R(w)$ is
+$\mathrm{Constr}(w) \Rightarrow \bigwedge q\ (\mathrm{Occurs}(q, w) \Rightarrow Q(q)).$
 
-1. Suppose that $Q$ fulfills the condition of part 3. We use induction from the end (Lemma 1.11) for the property $R(w).$
+1. Suppose that $C.$ We use induction from the end (Lemma 1.11) for the property $R(w).$
 2. *Base.*
-   1. Let $q$ be any object, and suppose that $q$ occurs in $\varepsilon.$
-   2. $q$ does not occur in $\varepsilon$ [Lemma 1.13, part 1].
-   3. $0 = 1$ [by If elimination, from 2.2 and the supposition 2.1].
-   4. $Q(q)$ [by Contradiction, from 2.3].
-   5. If $q$ occurs in $\varepsilon,$ then $Q(q)$ [by If introduction, which ends the supposition 2.1].
-   6. Every entry of $\varepsilon$ has the property $Q$ [by For every introduction, announced in 2.1].
-   7. $R(\varepsilon)$ [by If introduction, from 2.6].
+   1. Let $q$ be any object, and suppose that $\mathrm{Occurs}(q, \varepsilon).$
+   2. $\sim\negthinspace \mathrm{Occurs}(q, \varepsilon)$ [Lemma 1.13, part 1].
+   3. $\sharp$ [by $\Rightarrow$ elimination, from 2.2 and the supposition 2.1].
+   4. $Q(q)$ [by $\sharp$ elimination, from 2.3].
+   5. $\mathrm{Occurs}(q, \varepsilon) \Rightarrow Q(q)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
+   6. $\bigwedge q\ (\mathrm{Occurs}(q, \varepsilon) \Rightarrow Q(q))$ [by $\bigwedge$ introduction, announced in 2.1].
+   7. $R(\varepsilon)$ [by $\Rightarrow$ introduction, from 2.6].
 3. *Step.*
    1. Let $w$ be any list and $p$ any object, and suppose that $R(w)$ (the induction hypothesis).
-   2. Suppose that $w, p$ is a construction.
-   3. $w$ is a construction, and $p$ follows from $w$ [Lemma 1.14, part 1, from the supposition 3.2].
-   4. Every entry of $w$ has the property $Q$ [by If elimination, from the supposition 3.1 and 3.3].
-   5. We show that every entry of $w$ is defined inductively.
-      1. Let $q$ be any object, and suppose that $q$ occurs in $w.$
-      2. $q$ is defined inductively [Definition 1.17, with the construction $w,$ from 3.3 and the supposition 3.5.1].
-      3. If $q$ occurs in $w,$ then $q$ is defined inductively [by If introduction, which ends the supposition 3.5.1].
-      4. The same for every $q$ [by For every introduction, announced in 3.5.1].
+   2. Suppose that $\mathrm{Constr}(w\ p).$
+   3. $\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w)$ [Lemma 1.14, part 1, from the supposition 3.2].
+   4. $\bigwedge q\ (\mathrm{Occurs}(q, w) \Rightarrow Q(q))$ [by $\Rightarrow$ elimination, from the supposition 3.1 and 3.3].
+   5. We show that $\bigwedge q\ (\mathrm{Occurs}(q, w) \Rightarrow \mathrm{Ind}(q)).$
+      1. Let $q$ be any object, and suppose that $\mathrm{Occurs}(q, w).$
+      2. $\mathrm{Ind}(q)$ [Definition 1.17, with the construction $w,$ from 3.3 and the supposition 3.5.1].
+      3. $\mathrm{Occurs}(q, w) \Rightarrow \mathrm{Ind}(q)$ [by $\Rightarrow$ introduction, which ends the supposition 3.5.1].
+      4. $\bigwedge q\ (\mathrm{Occurs}(q, w) \Rightarrow \mathrm{Ind}(q))$ [by $\bigwedge$ introduction, announced in 3.5.1].
    6. $Q(p)$ [the supposition 1, with $w$ for $s,$ from 3.3, 3.4 and 3.5.4].
-   7. We show that every entry of $w, p$ has the property $Q.$
-      1. Let $q$ be any object, and suppose that $q$ occurs in $w, p.$
-      2. $q$ occurs in $w,$ or $p$ is $q$ [Lemma 1.13, part 4, with $w$ for $s,$ from the supposition 3.7.1].
-      3. Case: $q$ occurs in $w.$
+   7. We show that $\bigwedge q\ (\mathrm{Occurs}(q, w\ p) \Rightarrow Q(q)).$
+      1. Let $q$ be any object, and suppose that $\mathrm{Occurs}(q, w\ p).$
+      2. $\mathrm{Occurs}(q, w) \curlyvee p = q$ [Lemma 1.13, part 4, with $w$ for $s,$ from the supposition 3.7.1].
+      3. Case: $\mathrm{Occurs}(q, w).$
          1. $Q(q)$ [from 3.4 and the case 3.7.3].
-      4. Case: $p$ is $q.$
+      4. Case: $p = q.$
          1. $Q(q)$ [equality, from 3.6 and the case 3.7.4].
-      5. $Q(q)$ [by Or elimination on 3.7.2. Both cases end with this statement: 3.7.3.1 and 3.7.4.1].
-      6. If $q$ occurs in $w, p,$ then $Q(q)$ [by If introduction, which ends the supposition 3.7.1].
-      7. The same for every $q$ [by For every introduction, announced in 3.7.1].
-   8. $R(w, p)$ [by If introduction, which ends the supposition 3.2].
-   9. If $R(w),$ then $R(w, p)$ [by If introduction, which ends the supposition 3.1].
-   10. For every $w$ and $p,$ if $R(w),$ then $R(w, p)$ [by For every introduction, announced in 3.1].
-4. $R(w)$ for every $w$ [Lemma 1.11, from 2.7 and 3.10].
-5. Let $p$ be any object, and suppose that $p$ is defined inductively.
-6. There is a construction $w$ of which $p$ is an entry [Definition 1.17, from the supposition 5]. Take such a $w.$
-7. Every entry of $w$ has the property $Q$ [from 4 and 6].
+      5. $Q(q)$ [by $\curlyvee$ elimination on 3.7.2. Both cases end with this statement: 3.7.3.1 and 3.7.4.1].
+      6. $\mathrm{Occurs}(q, w\ p) \Rightarrow Q(q)$ [by $\Rightarrow$ introduction, which ends the supposition 3.7.1].
+      7. $\bigwedge q\ (\mathrm{Occurs}(q, w\ p) \Rightarrow Q(q))$ [by $\bigwedge$ introduction, announced in 3.7.1].
+   8. $R(w\ p)$ [by $\Rightarrow$ introduction, which ends the supposition 3.2].
+   9. $R(w) \Rightarrow R(w\ p)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+   10. $\bigwedge w \bigwedge p\ (R(w) \Rightarrow R(w\ p))$ [by $\bigwedge$ introduction, announced in 3.1].
+4. $\bigwedge w\ R(w)$ [Lemma 1.11, from 2.7 and 3.10].
+5. Let $p$ be any object, and suppose that $\mathrm{Ind}(p).$
+6. $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \mathrm{Occurs}(p, w))$ [Definition 1.17, from the supposition 5]. Take such a $w.$
+7. $\bigwedge q\ (\mathrm{Occurs}(q, w) \Rightarrow Q(q))$ [from 4 and 6].
 8. $Q(p)$ [from 7 and 6].
-9. $Q(p)$ [by For some elimination, which ends the choice in 6, from 8. The letter $w$ is not free in this statement].
-10. If $p$ is defined inductively, then $Q(p)$ [by If introduction, which ends the supposition 5].
-11. The same for every $p$ [by For every introduction, announced in 5].
-12. If $Q$ fulfills the condition of part 3, then every object that is defined inductively has the property $Q$ [by If introduction, which ends the supposition 1]. ∎
+9. $Q(p)$ [by $\bigvee$ elimination, which ends the choice in 6, from 8. The letter $w$ is not free in this statement].
+10. $\mathrm{Ind}(p) \Rightarrow Q(p)$ [by $\Rightarrow$ introduction, which ends the supposition 5].
+11. $\bigwedge p\ (\mathrm{Ind}(p) \Rightarrow Q(p))$ [by $\bigwedge$ introduction, announced in 5].
+12. $C \Rightarrow \bigwedge p\ (\mathrm{Ind}(p) \Rightarrow Q(p))$ [by $\Rightarrow$ introduction, which ends the supposition 1]. ∎
 

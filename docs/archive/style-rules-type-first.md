@@ -199,6 +199,29 @@ The book speaks about things on several levels. The text always shows which one 
 - A phrase in English that stands for such a form is introduced together with the form.
 - An explanation in words may accompany such a definition, but never replaces it.
 
+### 4.4 The logical signs of the description
+
+- Statements of the description are written with the signs of Definition 1.4 of the trial:
+  $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$ $\Leftrightarrow,$ $\bigwedge,$ $\bigvee,$ $\sim,$
+  $\sharp,$ $=$ and $\ne.$ This holds for lemmas, for the steps of proofs, and for every condition or
+  property that a proof uses.
+- **Words** are used in explanations, and in the phrases of proofs, such as "Suppose that" and "Take
+  such a $k$" (§1.2.2 of the trial). If a definition or lemma is hard to read in signs, an
+  explanation in words follows it.
+- The signs $\wedge,$ $\vee,$ $\to,$ $\forall,$ $\exists$ and $\neg$ are not used for the
+  description. They belong to the logics that are studied later, and $\to$ also to $\mathbf T.$ In
+  the same way, $\vdash$ and $\equiv$ belong to $\mathbf T.$
+- **One reading.** Parentheses are omitted only as §1.1.4.2 of the trial allows. So every statement
+  can be read in only one way. A phrase such as "for some $k,$ $Q$ and $P$" does not show how far "for
+  some" reaches.
+- **Abbreviations of statements** begin with a capital letter, such as $\mathrm{Occurs}(q, s),$ and
+  are defined by a statement written with signs. Functions begin with a small letter, such as
+  $\mathrm{occ}(q, s).$
+- **Parentheses of** $\mathbf T$ are written $\ulcorner$ and $\urcorner$ where they could be taken for
+  our own.
+- $\bigwedge$ or $\bigvee$ before a letter for variables or expressions is an abbreviation, which §2.3
+  of the trial defines.
+
 ## 5. Examples
 
 - **Examples are concrete.** An example names particular things, such as the numbers 4, 6 and 8.
@@ -248,8 +271,8 @@ can be seen from the strings of signs" is not a justification.
 $t$]. The same holds for a definition, a supposition and an earlier step.
 
 **Routine steps.** They are described in §1.2.3 of the trial, and two of them after Lemmas 1.1 and
-1.9: *conjunctions*, *equality*, *sums*, *grouping*, *equivalence*, and the use of a statement of
-the form "for every" or "if". The bracket names the routine step. A condition of a lemma is a
+1.9: *conjunctions*, *equality*, *sums*, *grouping*, *equivalence*, and the use of a statement with
+$\bigwedge$ or $\Rightarrow.$ The bracket names the routine step. A condition of a lemma is a
 numbered step, a supposition or a case, and is cited. A new kind of routine step is described in the
 trial before it is used.
 
@@ -274,7 +297,7 @@ begins with "by".
   introduced in a case does not keep its meaning after that case.
 - If several steps use a letter, they are sub-steps of the one that introduces it.
 - What is proved for is named: "Let $c$ be an expression", and not "the whole expression".
-- "There is an $r'$ such that …" is followed by "Take such an $r'$" before $r'$ is used.
+- $\bigvee r'\ P(r')$ is followed by "Take such an $r'$" before $r'$ is used.
 
 ### 6.3 Strings of signs
 
@@ -304,36 +327,36 @@ begins with "by".
   not depend on each other are kept apart.
 - **Nothing between the lines.** If a conclusion takes two thoughts, there are two steps. "For any
   other one, it has more than one sign, and so begins with a parenthesis" hides three.
-- **Before the cases,** a step states the alternatives with "or" and says why there are no others: a
+- **Before the cases,** a step states the alternatives with $\curlyvee$ and says why there are no others: a
   lemma, or the forms of a definition. Then come the cases, one indented list for each.
 - **Repetition.** "The steps are those of case 4, with $\Pi$ for $\lambda$" is allowed if exchanging
   the named signs and letters really gives the other proof. "In the same way", without saying what
   is exchanged, is not.
 - **One rule, several times.** It may be written in one step, if the step lists the objects to which
-  the rule is applied, in their order, as in step 3.4 of the proof of part 4 of Lemma 2.1.
+  the rule is applied, in their order, as in step 3.6 of the proof of part 4 of Lemma 2.1.
 - **Everything that is opened is ended.** The step that ends it names the rule and what it ends. The
   table at the end of this section shows the wording.
 - **After the end,** no step cites a step that depended on what has been ended.
 - **Cases.** Each case ends with the statement that is to be proved, written out. If a letter was
   chosen in the case, the choice is ended in the case too, and the step that ends the cases cites
   this last step.
-- **Free letters.** A lemma with free letters is meant for all objects. So its proof ends with For
-  every introduction for these letters, or with the step that applies the induction.
+- **Free letters.** A lemma with free letters is meant for all objects. So its proof ends with
+  $\bigwedge$ introduction for these letters, or with the step that applies the induction.
 - **Induction.** The proof has a part *Base* and a part *Step*, each an indented list, or one part
   for each form of expressions. The property is stated in full before the first step or in it.
-  *Step* ends with "for every $k,$ if $P(k),$ then $P(k + 1)$". The last step names Induction or the
+  *Step* ends with $\bigwedge k\ (P(k) \Rightarrow P(k + 1)).$ The last step names Induction or the
   lemma that is used.
-- **Contradiction.** A statement $P$ is proved by a contradiction from not $P$ only if $P$ is
+- **Contradiction.** A statement $P$ is proved by a contradiction from $\sim\negthinspace P$ only if $P$ is
   decidable. The step says why it is.
 
 How a step ends what was opened:
 
 | Opened by | Ended by |
 |---|---|
-| Suppose that $P$ | [by If introduction, which ends the supposition 2.1] |
-| Let $k$ be any number | [by For every introduction, announced in 2.1] |
-| Take such a $k$ | [by For some elimination, which ends the choice in 2.1, from 2.5. The letter $k$ is not free in this statement] |
-| Case: $P$ | [by Or elimination on 2. Both cases end with this statement: 3.6 and 4.2] |
+| Suppose that $P$ | [by $\Rightarrow$ introduction, which ends the supposition 2.1] |
+| Let $k$ be any number | [by $\bigwedge$ introduction, announced in 2.1] |
+| Take such a $k$ | [by $\bigvee$ elimination, which ends the choice in 2.1, from 2.5. The letter $k$ is not free in this statement] |
+| Case: $P$ | [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.6 and 4.2] |
 
 ### 6.5 What needs a proof
 
@@ -355,28 +378,28 @@ How a step ends what was opened:
 The proofs of Lemmas 1.10, 1.12 and 2.1 in the trial are the models. A small one is part 3 of Lemma
 1.9:
 
-> **Lemma.** $|s\ t|$ is $|s| + |t|.$
+> **Lemma.** $|s\ t| = |s| + |t|.$
 >
 > *Proof.*
 >
-> 1. Let $t$ be any list. We use induction on lists, where $P(s)$ is: $|s\ t|$ is $|s| + |t|.$
+> 1. Let $t$ be any list. We use induction on lists, where $P(s)$ is $|s\ t| = |s| + |t|.$
 > 2. *Base.*
->    1. $\varepsilon\ t$ is $t$ [Definition 1.13].
->    2. $|\varepsilon|$ is 0 [Definition 1.12].
->    3. $0 + |t|$ is $|t|$ [Lemma 1.1, part 2, with $|t|$ for $k$].
->    4. $|\varepsilon\ t|$ is $|\varepsilon| + |t|$ [equality, from 2.1, 2.2 and 2.3].
+>    1. $\varepsilon\ t = t$ [Definition 1.13].
+>    2. $|\varepsilon| = 0$ [Definition 1.12].
+>    3. $0 + |t| = |t|$ [Lemma 1.1, part 2, with $|t|$ for $k$].
+>    4. $|\varepsilon\ t| = |\varepsilon| + |t|$ [equality, from 2.1, 2.2 and 2.3].
 > 3. *Step.*
->    1. Let $p$ be any object and $s$ any list, and suppose that $|s\ t|$ is $|s| + |t|$ (the induction hypothesis).
->    2. $(p :: s)\ t$ is $p :: (s\ t)$ [Definition 1.13].
->    3. $|p :: (s\ t)|$ is $|s\ t| + 1$ [Definition 1.12].
->    4. $|(p :: s)\ t|$ is $(|s| + |t|) + 1$ [equality, from 3.2, 3.3 and the supposition 3.1].
->    5. $|(p :: s)\ t|$ is $(|s| + 1) + |t|$ [sums, from 3.4].
->    6. $|p :: s|$ is $|s| + 1$ [Definition 1.12].
->    7. $|(p :: s)\ t|$ is $|p :: s| + |t|$ [equality, from 3.5 and 3.6].
->    8. If $P(s),$ then $P(p :: s)$ [by If introduction, which ends the supposition 3.1].
->    9. For every $p$ and $s,$ if $P(s),$ then $P(p :: s)$ [by For every introduction, announced in 3.1].
-> 4. $P(s)$ for every $s$ [Lemma 1.8, from 2.4 and 3.9].
-> 5. $|s\ t|$ is $|s| + |t|,$ for every $s$ and $t$ [by For every introduction, announced in 1, from 4]. ∎
+>    1. Let $p$ be any object and $s$ any list, and suppose that $|s\ t| = |s| + |t|$ (the induction hypothesis).
+>    2. $(p :: s)\ t = p :: (s\ t)$ [Definition 1.13].
+>    3. $|p :: (s\ t)| = |s\ t| + 1$ [Definition 1.12].
+>    4. $|(p :: s)\ t| = (|s| + |t|) + 1$ [equality, from 3.2, 3.3 and the supposition 3.1].
+>    5. $|(p :: s)\ t| = (|s| + 1) + |t|$ [sums, from 3.4].
+>    6. $|p :: s| = |s| + 1$ [Definition 1.12].
+>    7. $|(p :: s)\ t| = |p :: s| + |t|$ [equality, from 3.5 and 3.6].
+>    8. $P(s) \Rightarrow P(p :: s)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+>    9. $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s))$ [by $\bigwedge$ introduction, announced in 3.1].
+> 4. $\bigwedge s\ P(s)$ [Lemma 1.8, from 2.4 and 3.9].
+> 5. $\bigwedge t \bigwedge s\ |s\ t| = |s| + |t|$ [by $\bigwedge$ introduction, announced in 1, from 4]. ∎
 
 ### 6.7 General lemmas
 
@@ -388,7 +411,7 @@ A lemma about any property, any function or any equations is presented in this o
 4. the proof.
 
 A condition on what the letters stand for, such as "if $F$ does not occur in $Z$", is settled before
-the lemma is used. It is kept apart from a case of the proof, such as "if $j \le k$".
+the lemma is used. It is kept apart from a case of the proof, such as $j \le k.$
 
 ### 6.8 Definitions of functions
 
@@ -475,6 +498,7 @@ and the rule is made general enough to cover similar passages.
 | Strings of signs and lists, introduced separately | Why are strings not lists? | §6.5 |
 | Proofs that did not name the rules of logic, and did not end suppositions, cases and choices | The rules differ from the original ones. Rigour, precision and clarity come before brevity | §6.1, §6.4, §6.6, §8 |
 | Chapters 1 to 3, without an introduction to theories, languages and metatheory; "the description" used without being explained | Preliminaries of the earlier book were lost. A version that suits $\mathbf T$ is needed | §4.2 |
+| Statements, rules of logic and proofs, written with the words "and", "or", "if", "for every" and "for some" | Why words, and not the logical signs of the earlier book? With words, it was not fixed how statements are grouped. | §4.4 |
 
 ## 10. Decisions for the later chapters
 
@@ -494,7 +518,7 @@ The sections in the first column are those of style-rules.md on the branch `meta
 | §1.1 Headings, §1.2 Roadmap, §1.3 Labeled blocks | §1. Restored on 2026-12-24: long blocks get a number; every technical word has a definition; a definition is complete. |
 | §2 Order | §2. Restored: what counts as an introduction; ordinary words; results; moving material. |
 | §3.1 Layout, §3.2 Saying why | §3.1, §3.3, §6.1. Restored: no notion and conclusion in one sentence; the purpose of remarks. |
-| §3.3 Precise wording | §3.2. Restored: dots, fixed choices, concrete contrast. The rules on strings inside $\mathbf M$ and on typefaces are left out. |
+| §3.3 Precise wording | §3.2. Restored: dots, fixed choices, concrete contrast. The rules on strings inside $\mathbf M$ and on typefaces are left out. The logical signs are restored in §4.4. |
 | §4 Meaning and proof | §4.1, in another form: what an expression stands for is never used as a reason. |
 | §5 Proofs | §6. Restored in full on 2026-12-24: labels, one rule for each bracket, routine steps, chains, the steps that end suppositions, cases and choices, and *Base* and *Step*. New are §6.3 and §6.5. The exception for proofs of the description, which could give their justifications in words, is not taken over. |
 | §6 Schemas | §6.7, restored in another form. |

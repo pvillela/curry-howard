@@ -273,6 +273,10 @@ where they differ. The rendering rules below are constraints that those rules re
 
 - Targets: the site built with mdBook, Typora (LaTeX enabled) and GitHub. Use the MathJax subset that
   all of them render: `$…$`, `$$…$$`, `\dfrac`, `array`.
+- Statements of the description are written with $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$
+  $\Leftrightarrow,$ $\bigwedge,$ $\bigvee,$ $\sim$ and $\sharp,$ as in the earlier book. The signs
+  $\wedge,$ $\vee,$ $\to,$ $\forall$ and $\exists$ belong to the logics that are studied.
+  *(Decided 2026-12-24.)*
 - Rules of $\mathbf T$ and of the description are set out in tables, with a name for each rule. For
   the systems of part II, inference rules may also be written as
   `$$\dfrac{\text{premises}}{\text{conclusion}}\ (\textsf{rule})$$`, and derivation trees as nested
