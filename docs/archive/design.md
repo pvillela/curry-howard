@@ -423,8 +423,10 @@ site is built from `main`.
 form of inductive definitions (§2.3), proofs inside $\mathbf T$ (§4.1), and the place of the Lean
 versions (§6).
 
-**Still to be written out:** the exact general form of inductive definitions. This comes before
-chapters 1 and 2 are final, because new types, constructors and recursors need signs of their own.
+**Waiting for the author's decision:** the exact general form of inductive definitions, which is
+proposed in [proposal-inductive-definitions-20261224.md](proposal-inductive-definitions-20261224.md).
+It has to be settled before chapters 1 and 2 are final, because new types, constructors and
+recursors need signs of their own.
 
 **Out of scope.** *Kept, adapted.* Proofs of normalization and consistency for $\mathbf T;$ theorems
 about Lean's own theory; strong normalization of System F; an exact account of higher-order
