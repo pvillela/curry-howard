@@ -3,177 +3,16 @@
 Written on 2026-12-23. This is part 1 of the trial that
 [proposal-type-theory-first-20261223.md](proposal-type-theory-first-20261223.md), §9, describes:
 chapters 1 to 3 of the proposed book in miniature. It can be compared with §0.1 to §0.3 of the
-present chapter 0. It follows [style-rules-type-first.md](style-rules-type-first.md). It has not been
-reviewed by an independent reader.
+earlier chapter 0, which is on the branch `metatheory`. It follows
+[style-rules-type-first.md](style-rules-type-first.md). It has not been reviewed by an independent
+reader.
 
-- *Chapter 1* is §0.1 of the present book, with few changes.
-- *Chapters 2 and 3* are new.
+- *Chapter 1* is in a file of its own,
+  [trial-type-theory-first-ch1-20261223.md](trial-type-theory-first-ch1-20261223.md). It says what
+  is taken as given, and proves what the other chapters need about numbers and lists.
+- *Chapters 2 and 3* follow here.
 - *Notes on the trial*, at the end, say what is left out, what was checked and how, and what the
   trial has shown. They do not belong to the proposed book.
-
-# Chapter 1. Signs and lists
-
-This chapter says everything that is taken as given: written signs, lists, *natural numbers* (§1.1),
-and instructions that are carried out step by step. All later chapters are built from this. It has
-three sections:
-
-- *Lists, signs and numbers* (§1.1);
-- *Recursion and induction* (§1.2);
-- *The description* (§1.3), on how we speak about strings of signs in general.
-
-## 1.1 Lists, signs and numbers
-
-**Lists.** We can form lists of things that we already have, such as signs, strings of signs or
-numbers. We can go through a list entry by entry, from the first one on. By adding an entry at the
-end of a list, we get another list. Two lists are the same if they have the same entries in the same
-order, with the same repetitions. The ***empty list*** has no entries. When we write a list out, we
-separate its entries by commas. Strings of signs are the exception: their signs are written without
-commas.
-
-**Signs and strings of signs.** We can recognize written signs, and see whether the same sign is
-written in two places. So we can also see whether two strings of signs are the same. The string of
-signs that has no signs is called the ***empty string of signs***. The ***concatenation*** of two
-strings of signs $s$ and $t$ consists of the signs of $s$ and then those of $t.$ We write $s\ t$ for
-it. Three or more strings of signs are concatenated in the same way, one after the other. It does
-not matter which two of them are put together first.
-
-**Natural numbers.** We can count: the ***natural numbers*** $0, 1, 2, \dots$ are given, and each
-number $k$ is followed by the next, $k + 1.$ We use the order and the sums of the numbers as they
-are known from school, and also $k - j$ if $j$ is at most $k.$ We count the entries of a list from
-1, so a list has a first entry, a second entry, and so on. The ***length*** of a list is the number
-of its entries, where repetitions are counted. The empty list has length 0, and adding an entry to a
-list of length $k$ gives a list of length $k + 1.$
-
-**Signs with a number.** A sign can carry a number, as $\mathsf v_0,$ $\mathsf v_1$ and
-$\mathsf v_2$ do. Each of them, with its number, is a single sign. There is one for every natural
-number, and different numbers give different signs. So however many of them have been used, there is
-always another one.
-
-**Single signs.** We do not distinguish a sign from the string of signs that consists of this sign
-alone. For other things, we do: a list whose single entry is a string of signs is not the same as
-this string of signs.
-
-## 1.2 Recursion and induction
-
-This section has three parts: *The two methods* (§1.2.1), *Using all smaller cases* (§1.2.2), and
-*Induction and recursion on the length* (§1.2.3).
-
-### 1.2.1 The two methods
-
-Counting reaches every number step by step, from $k$ to $k + 1.$ Two methods rest on this. Both
-begin with a first case, such as 0 or 1, and concern the numbers from there on.
-
-***Recursion*** defines a notation that depends on a number $k.$ The definition says two things:
-
-- what the notation stands for in the first case;
-- for every $k$ from the first case on, how we get what it stands for with $k + 1.$ For this, we may
-  use $k$ and what the notation stands for with $k.$
-
-So for any given number from the first case on, we find what the notation stands for by carrying out
-finitely many steps.
-
-**Example.** For a string of signs $s,$ we define $s^k,$ with 1 as the first case: $s^1$ stands for
-$s,$ and $s^{k+1}$ stands for the concatenation of $s^k$ and $s.$ To find what $s^3$ stands for, we
-get first $s,$ then $s\ s,$ and then $s\ s\ s.$
-
-***Induction*** proves a statement about every number $k$ from the first case on. We prove two
-things:
-
-- the statement for the first case;
-- for every $k$ from the first case on, the statement for $k + 1,$ where we may suppose that it is
-  true for $k.$ What is supposed is called the ***induction hypothesis***.
-
-So for any given number from the first case on, we get the statement by finitely many steps. For
-example, if the first case is 1, we get it for 3 by getting it for 1, then for 2, and then for 3.
-
-### 1.2.2 Using all smaller cases
-
-**In an induction.** To prove a statement for $k + 1,$ we may suppose that it is true for every
-number from the first case up to $k,$ and not only for $k.$ This is an induction as in §1.2.1 for
-another statement, "it is true for all numbers from the first case up to $k$":
-
-- For the first case, this other statement says the same as the given one.
-- If it is true for $k,$ then we may suppose the given statement for every number up to $k,$ and so
-  prove it for $k + 1.$ Hence the given statement is true for all numbers up to $k + 1.$
-
-**In a recursion.** We may say how to get what a notation stands for with $k + 1$ from what it
-stands for with all the numbers from the first case up to $k,$ and not only from what it stands for
-with $k.$ Let the first case be 1. Such a definition is carried out in two steps:
-
-1. By a recursion as in §1.2.1, we define a list $L_k$ for each $k.$ It has $k$ entries:
-   - The single entry of $L_1$ is what the definition says for 1.
-   - $L_{k+1}$ is $L_k$ with one more entry at the end. We get this entry by doing what the
-     definition says for $k + 1.$ Where it uses what the notation stands for with a number $j$ up to
-     $k,$ we take the $j$-th entry of $L_k.$
-2. What the notation stands for with 1 is the single entry of $L_1,$ and what it stands for with $k + 1$ is the last entry of $L_{k+1}.$
-
-If the first case is another number, the entries are numbered from there.
-
-**Example.** Let $s$ and $t$ be strings of signs. We define a string of signs $s_k$ for each $k$
-from 1 on. For 1, it is $s.$ For $k + 1,$ it is $t$ if $k$ is 1, and otherwise the concatenation of
-$s_k$ and $s_{k-1}.$ The lists are:
-
-| $k$ | How the last entry of $L_k$ is obtained | Entries of $L_k$ |
-|---|---|---|
-| 1 | from the definition for 1 | $s$ |
-| 2 | from the definition for $k + 1,$ where $k$ is 1 | $s$ and $t$ |
-| 3 | from the second and the first entry of $L_2$ | $s,$ $t$ and $t\ s$ |
-| 4 | from the third and the second entry of $L_3$ | $s,$ $t,$ $t\ s$ and $t\ s\ t$ |
-
-So $s_4$ is $t\ s\ t.$
-
-### 1.2.3 Induction and recursion on the length
-
-**Induction on the length** proves a statement about every string of signs. To prove it for a string
-of signs $s,$ we may suppose it for all strings of signs that are shorter than $s.$ This is again
-called the induction hypothesis. For the empty string of signs, it says nothing, because no string
-of signs is shorter. This is an induction as in §1.2.2, with first case 0, for the statement "it
-is true for all strings of signs of length $k$".
-
-**Recursion on the length** defines a notation that depends on a string of signs $s.$ What it stands
-for with $s$ may depend on what it stands for with shorter strings of signs. The definition must say
-which ones are used, and there must be only finitely many of them. To find what the notation stands
-for with a given $s,$ we use a recursion as in §1.2.2:
-
-1. We make a list of all strings of signs that are needed. It begins with $s.$ We go through the list from the first entry on, and this includes the entries that are added on the way. For each entry, we add at the end the shorter strings of signs that the definition uses for it, unless they are in the list already. This comes to an end: finitely many entries are added for $s,$ finitely many for each of these, and so on. Each time, the added entries are shorter than the one for which they are added. So this can be repeated at most as many times as $s$ has signs.
-2. We order the list by length, with the shortest strings of signs first. The order of those that have the same length does not matter. Let $t_1, \dots, t_l$ be the ordered list. Then $t_l$ is $s,$ because all other entries are shorter than $s.$
-3. What the notation stands for with $t_k$ depends only on what it stands for with entries that come before $t_k,$ because the strings of signs that are used for $t_k$ are in the list, and shorter than $t_k.$ So a recursion on $k$ gives what the notation stands for with $t_1,$ then with $t_2,$ and so on up to $t_l.$
-
-**Example.** We define the ***reverse*** of a string of signs. The empty string of signs is its own
-reverse. If $s$ consists of a string of signs $t$ and one more sign at the end, then the reverse of
-$s$ consists of this sign and then the reverse of $t.$ Let $s$ be $\circ\ \square\ \triangle.$ Step
-1 gives the list with the entries $\circ\ \square\ \triangle,$ then $\circ\ \square,$ then $\circ,$
-and then the empty string of signs. Step 2 puts them into the opposite order, and step 3 gives:
-
-| $k$ | $t_k$ | Reverse of $t_k$ |
-|---|---|---|
-| 1 | the empty string of signs | the empty string of signs |
-| 2 | $\circ$ | $\circ$ |
-| 3 | $\circ\ \square$ | $\square\ \circ$ |
-| 4 | $\circ\ \square\ \triangle$ | $\triangle\ \square\ \circ$ |
-
-**Properties.** A property of strings of signs can also be defined by recursion on the length. The
-definition then says whether $s$ has the property, and may use whether certain shorter strings of
-signs have it. Several notations or properties can be defined together by one such recursion. The
-definition of each of them for $s$ may then use all of them for shorter strings of signs.
-
-## 1.3 The description
-
-**Schematic letters.** To speak about signs, strings of signs or numbers in general, we use letters,
-such as $s$ and $k$ above. They are called ***schematic letters***. They belong to this description,
-and not to the strings of signs that it describes. In this chapter, $s$ and $t$ range over strings
-of signs, and $j,$ $k$ and $l$ over natural numbers.
-
-**Proofs.** The proofs in chapters 1 to 3 are about strings of signs. They use only what this
-chapter takes as given. A proof begins with the label *Proof.* and ends with the sign ∎. It is
-written as a list of numbered steps:
-
-- Each step makes a claim, and gives the reason in brackets. The reason is a definition, a lemma,
-  the number of an earlier step, or a fact that can be seen from the strings of signs themselves.
-- "Suppose" and "Case" say what may be used in the steps that are indented below them.
-- Two cases are distinguished only where we can find out which of them holds, for example whether
-  two signs are the same. So if a supposition leads to two claims that contradict each other, it is
-  false, and what remains is true.
 
 # Chapter 2. Expressions
 
@@ -196,7 +35,7 @@ To state the rules, we need two operations on what is written: *renaming* (Defin
 - *What the theory speaks about* (§2.1);
 - *The signs* (§2.2);
 - *The forms of expressions* (§2.3);
-- *Unique reading* (§2.4), on why each of them has only one form;
+- *Unique reading* (§2.4), on why each of them has only one form, and on recursion on expressions;
 - *Abbreviations* (§2.5);
 - *Free and bound variables* (§2.6);
 - *Substitution* (§2.7).
@@ -249,6 +88,7 @@ the same things as the letter itself.
 |---|---|
 | $x, y, z$ | variables |
 | $a, b, c, d, f, g$ and $A, B, C$ | *expressions* (Definition 2.1) |
+| $p, q$ | signs |
 | $r, s, t, u$ | strings of signs |
 | $i, j, k, l$ | natural numbers |
 
@@ -263,9 +103,9 @@ said.
 
 ## 2.3 The forms of expressions
 
-**Definition 2.1 (expression).** A string of signs is an ***expression*** if and only if it has one
-of the five forms in the table. Here $x$ is any variable, $i$ any number, and $a,$ $b,$ $A$ and $B$
-are expressions.
+**Definition 2.1 (expression).** The ***expressions*** are defined inductively (Definition 1.7). A
+string of signs is an expression if it has one of the five forms in the table. Here $x$ is any
+variable, $i$ any number, and $a,$ $b,$ $A$ and $B$ are expressions.
 
 | Form | Name | Stands for |
 |---|---|---|
@@ -325,129 +165,87 @@ an expression, but $\mathsf U_0$ is not a function.
 ## 2.4 Unique reading
 
 This section shows that an expression has only one form, with only one choice of direct parts (Lemma
-2.4). So a notation or a property can be defined by recursion on the length (§1.2.3), with one
-clause for each form. The parentheses show where a direct part ends. To prove this, we compare the
-numbers of opening and closing parentheses.
+2.2). It follows that operations on expressions can be defined by one clause for each form (Lemma
+2.3). For both, we use two operations that read a direct part from a string of signs. They go
+through the string from the front, and count how many parentheses are open.
 
-**Definition 2.2 (beginning).** A string of signs $r$ is a ***beginning*** of a string of signs $s$
-if $s$ is $r\ t$ for some string of signs $t.$
+**Definition 2.2 (part and rest).** For a sign $p$ and a number $k,$ let $\mathrm{open}(p, k)$ be
+$k + 1$ if $p$ is $(,$ $\mathrm{pred}(k)$ if $p$ is $),$ and $k$ otherwise. Here $\mathrm{pred}(0)$
+is 0, and $\mathrm{pred}(k + 1)$ is $k.$ The operations $\mathrm{part}$ and $\mathrm{rest}$ are
+defined by recursion on lists. $\mathrm{part}(\varepsilon, k)$ and $\mathrm{rest}(\varepsilon, k)$
+are $\varepsilon.$ For $p\ s,$ let $k'$ be $\mathrm{open}(p, k)$:
 
-**Example.** The beginnings of $\lambda\ \mathsf v_0\ :$ are the empty string of signs, $\lambda,$
-$\lambda\ \mathsf v_0$ and $\lambda\ \mathsf v_0\ :$ itself.
+| | if $k'$ is 0 | if $k'$ is not 0 |
+|---|---|---|
+| $\mathrm{part}(p\ s, k)$ | $p$ | $p\ \mathrm{part}(s, k')$ |
+| $\mathrm{rest}(p\ s, k)$ | $s$ | $\mathrm{rest}(s, k')$ |
 
-**Lemma 2.1 (beginnings).**
+**Example.** Let $s$ be $(\ \mathsf v_0\ \mathsf v_1\ )\ \mathsf v_2\ ).$ Then
+$\mathrm{part}(s, 0)$ is $(\ \mathsf v_0\ \mathsf v_1\ ),$ and $\mathrm{rest}(s, 0)$ is
+$\mathsf v_2\ ).$ For the first four signs of $s,$ the number $k'$ is 1, 1, 1 and 0.
 
-1. If $r$ and $t$ are beginnings of $s,$ and $r$ is not longer than $t,$ then $r$ is a beginning of $t.$
-2. If $r$ is a beginning of $t\ u,$ then $r$ is a beginning of $t,$ or $r$ is $t\ r'$ for some beginning $r'$ of $u.$
+**Lemma 2.1 (reading a direct part).** Let $a$ be an expression, $t$ a string of signs, and $k$ a
+number.
 
-*Proof.*
-
-1. Part 1. Suppose that $r$ and $t$ are beginnings of $s,$ and that $r$ is not longer than $t.$ Let $k$ be the length of $r.$
-   1. $r$ consists of the first $k$ signs of $s$ [because $r$ is a beginning of $s$].
-   2. The first $k$ signs of $t$ are the first $k$ signs of $s$ [because $t$ is a beginning of $s$ and has at least $k$ signs].
-   3. $r$ is a beginning of $t$ [from 1.1 and 1.2].
-2. Part 2. Suppose that $r$ is a beginning of $t\ u.$
-   1. $t$ is a beginning of $t\ u$ [Definition 2.2].
-   2. Case: $r$ is not longer than $t.$ Then $r$ is a beginning of $t$ [part 1, with $t\ u$ for $s,$ from 2.1].
-   3. Case: $r$ is longer than $t.$
-      1. $t$ is a beginning of $r$ [part 1, with $r$ and $t$ exchanged and $t\ u$ for $s,$ from 2.1].
-      2. $r$ is $t\ r'$ for some $r'$ [Definition 2.2, from 2.3.1]. Take such an $r'.$
-      3. $t\ u$ is $t\ r'\ t'$ for some $t'$ [Definition 2.2, from the supposition and 2.3.2]. Take such a $t'.$
-      4. $u$ is $r'\ t'$ [we remove the signs of $t$ at the beginning of both sides of 2.3.3].
-      5. $r'$ is a beginning of $u$ [Definition 2.2, from 2.3.4]. ∎
-
-**Definition 2.3 (balanced).** A string of signs $t$ is ***balanced*** if it fulfills two
-conditions:
-
-- $t$ contains as many opening as closing parentheses;
-- no beginning of $t$ contains more closing than opening parentheses.
-
-**Example.** $(\ )\ (\ )$ is balanced. $)\ ($ is not balanced: it fulfills the first condition, but
-its beginning $)$ contains more closing than opening parentheses.
-
-**Lemma 2.2 (balanced strings of signs).**
-
-1. A sign that is not a parenthesis is balanced.
-2. If $t$ and $u$ are balanced, then $t\ u$ is balanced.
-3. If $s$ is balanced, and $r$ is a beginning of $(\ s\ )$ that is neither empty nor $(\ s\ )$ itself, then $r$ contains more opening than closing parentheses.
-4. If $s$ is balanced, then $(\ s\ )$ is balanced.
+1. $\mathrm{part}(a\ t, 0)$ is $a,$ and $\mathrm{rest}(a\ t, 0)$ is $t.$
+2. $\mathrm{part}(a\ t, k + 1)$ is $a\ \mathrm{part}(t, k + 1),$ and $\mathrm{rest}(a\ t, k + 1)$ is $\mathrm{rest}(t, k + 1).$
 
 *Proof.*
 
-1. Part 1. Let $t$ be a sign that is not a parenthesis.
-   1. The only beginnings of $t$ are the empty string of signs and $t$ itself [because $t$ is a single sign].
-   2. Neither of them contains a parenthesis [because $t$ is not one].
-   3. $t$ is balanced [Definition 2.3, from 1.1 and 1.2].
-2. Part 2. Suppose that $t$ and $u$ are balanced.
-   1. $t\ u$ contains as many opening as closing parentheses [both $t$ and $u$ do].
-   2. Let $r$ be a beginning of $t\ u.$ We show that $r$ does not contain more closing than opening parentheses. By Lemma 2.1, part 2, there are two cases:
-      1. Case: $r$ is a beginning of $t.$ Then the claim is true [because $t$ is balanced].
-      2. Case: $r$ is $t\ r',$ and $r'$ is a beginning of $u.$ Then $t$ contains as many opening as closing parentheses [because $t$ is balanced], and $r'$ does not contain more closing than opening ones [because $u$ is balanced]. So the claim is true for $t\ r'.$
-   3. $t\ u$ is balanced [Definition 2.3, from 2.1 and 2.2].
-3. Part 3. Suppose that $s$ is balanced, and that $r$ is a beginning of $(\ s\ )$ that is neither empty nor $(\ s\ )$ itself.
-   1. $r$ is $(\ r'$ for some beginning $r'$ of $s\ )$ [because $r$ is not empty, so its first sign is that of $(\ s\ )$].
-   2. $r'$ is a beginning of $s,$ or $r'$ is $s\ s'$ for some beginning $s'$ of $)$ [Lemma 2.1, part 2, with $r',$ $s$ and $)$ for $r,$ $t$ and $u,$ from 3.1].
-   3. In the second case of 3.2, $s'$ is empty [otherwise, $s'$ is $),$ and $r$ is $(\ s\ )$ itself]. So $r'$ is $s.$
-   4. In both cases of 3.2, $r'$ is a beginning of $s$ [from 3.3].
-   5. $r'$ does not contain more closing than opening parentheses [because $s$ is balanced, from 3.4].
-   6. $r$ contains more opening than closing parentheses [from 3.1 and 3.5, because $r$ has one more opening parenthesis than $r',$ and as many closing ones].
-4. Part 4. Suppose that $s$ is balanced.
-   1. $(\ s\ )$ contains as many opening as closing parentheses [because $s$ does, and one of each is added].
-   2. Let $r$ be a beginning of $(\ s\ ).$ We show that $r$ does not contain more closing than opening parentheses. There are three cases:
-      1. Case: $r$ is empty. Then it contains no parentheses.
-      2. Case: $r$ is $(\ s\ )$ itself. Then the claim is true [from 4.1].
-      3. Case: $r$ is neither empty nor $(\ s\ )$ itself. Then the claim is true [part 3].
-   3. $(\ s\ )$ is balanced [Definition 2.3, from 4.1 and 4.2]. ∎
+1. Let $p$ be a sign other than the parentheses. Then the lemma is true with $p$ for $a$ [Definition 2.2, because $\mathrm{open}(p, k)$ is $k$ for every $k$].
+2. We prove the lemma by induction on expressions (Lemma 1.14, part 3), for all $t$ and $k.$ There is one case for each form in Definition 2.1:
+   1. Case: $a$ is a variable or a universe sign. Then the lemma is true for $a$ [from 1].
+   2. Case: $a$ is $(b\ c).$ The induction hypothesis is that the lemma is true for $b$ and $c.$ Let $l$ be any number.
+      1. $\mathrm{part}(a\ t, l)$ is $(\ \mathrm{part}(b\ c\ )\ t, l + 1)$ [Definition 2.2].
+      2. This is $(\ b\ c\ \mathrm{part}(\ )\ t, l + 1)$ [induction hypothesis, part 2, for $b$ and then for $c$].
+      3. $\mathrm{rest}(a\ t, l)$ is $\mathrm{rest}(\ )\ t, l + 1)$ [Definition 2.2, and induction hypothesis, part 2, for $b$ and then for $c$].
+      4. $\mathrm{open}$ gives $l$ for the closing parenthesis and $l + 1$ [Definition 2.2].
+      5. Case: $l$ is 0. Then $\mathrm{part}(a\ t, 0)$ is $(\ b\ c\ ),$ which is $a,$ and $\mathrm{rest}(a\ t, 0)$ is $t$ [Definition 2.2, from 2.2.2, 2.2.3 and 2.2.4]. This is part 1 for $a.$
+      6. Case: $l$ is $k + 1.$ Then $\mathrm{part}(a\ t, k + 1)$ is $(\ b\ c\ )\ \mathrm{part}(t, k + 1),$ and $\mathrm{rest}(a\ t, k + 1)$ is $\mathrm{rest}(t, k + 1)$ [Definition 2.2, from 2.2.2, 2.2.3 and 2.2.4]. This is part 2 for $a.$
+   3. Case: $a$ is $(\lambda x : A.\ b).$ The steps are those of case 2.2, with $\lambda\ x : A.\ b$ for $b\ c.$ In steps 2.2.2 and 2.2.3, part 2 is used for $\lambda,$ $x,$ the colon, $A,$ the dot and $b,$ one after the other [step 1 for the signs, and the induction hypothesis for $A$ and $b$].
+   4. Case: $a$ is $(\Pi x : A.\ B).$ The steps are those of case 2.3, with $\Pi$ for $\lambda$ and $B$ for $b.$ ∎
 
-**Lemma 2.3 (expressions and parentheses).**
+**Lemma 2.2 (unique reading).**
 
-1. Every expression is a variable, a universe sign, or $(\ s\ )$ for some balanced $s.$
-2. Every expression is balanced.
-3. If an expression $a$ is a beginning of an expression $b,$ then $a$ is $b.$
+1. If $a\ t$ is $a'\ t',$ where $a$ and $a'$ are expressions, then $a$ is $a',$ and $t$ is $t'.$
+2. Every expression has only one of the five forms in Definition 2.1. And there is only one choice of the variable $x,$ of the number $i$ and of the direct parts.
 
 *Proof.*
 
-1. Parts 1 and 2. We prove them together, by induction on the length (§1.2.3). Let $c$ be an expression. The induction hypothesis is that all expressions that are shorter than $c$ are balanced. There is one case for each form in Definition 2.1:
-   1. Case: $c$ is a variable or a universe sign. Then part 1 is true for $c,$ and $c$ is balanced [Lemma 2.2, part 1].
-   2. Case: $c$ is $(a\ b).$
-      1. $a$ and $b$ are balanced [induction hypothesis].
-      2. $a\ b$ is balanced [Lemma 2.2, part 2, from 1.2.1]. So part 1 is true for $c,$ with $a\ b$ for $s.$
-      3. $c$ is balanced [Lemma 2.2, part 4, from 1.2.2].
-   3. Case: $c$ is $(\lambda x : A.\ b).$
-      1. $\lambda,$ $x,$ the colon and the dot are balanced [Lemma 2.2, part 1].
-      2. $A$ and $b$ are balanced [induction hypothesis].
-      3. $\lambda x$ is balanced, so $\lambda x :$ is, so $\lambda x : A$ is, so $\lambda x : A\ .$ is, so $\lambda x : A.\ b$ is [each time by Lemma 2.2, part 2, from 1.3.1 and 1.3.2]. So part 1 is true for $c,$ with $\lambda x : A.\ b$ for $s.$
-      4. $c$ is balanced [Lemma 2.2, part 4, from 1.3.3].
-   4. Case: $c$ is $(\Pi x : A.\ B).$ The steps are those of case 1.3, with $\Pi$ for $\lambda$ and $B$ for $b.$
-2. Part 3. Suppose that $a$ is a beginning of $b,$ but not $b$ itself.
-   1. $a$ is not empty [every form in Definition 2.1 has at least one sign].
-   2. $b$ has at least two signs [from 2.1, because $b$ has more signs than $a$].
-   3. $b$ is $(\ s\ )$ for some balanced $s$ [part 1, from 2.2, because a variable and a universe sign are single signs].
-   4. $a$ contains more opening than closing parentheses [Lemma 2.2, part 3, from 2.1, 2.3 and the supposition].
-   5. $a$ contains as many opening as closing parentheses [part 2 and Definition 2.3].
-   6. Steps 2.4 and 2.5 contradict each other. So if $a$ is a beginning of $b,$ then $a$ is $b.$ ∎
+1. Part 1. $a$ is $\mathrm{part}(a\ t, 0),$ and $a'$ is $\mathrm{part}(a'\ t', 0)$ [Lemma 2.1, part 1]. Both are the same [supposition]. With $\mathrm{rest}$ for $\mathrm{part},$ this shows that $t$ is $t'.$
+2. Part 2. Let $c$ be an expression.
+   1. $c$ is a variable, a universe sign, or $(\ t$ for some $t$ [Definition 2.1 and Lemma 1.14, part 2]. Only one of the three is the case, and there is only one choice of $x,$ $i$ or $t$ [Splitting and Signs (§1.1)].
+   2. Case: $c$ is $(\ t.$ If $c$ is an abstraction, then $t$ begins with $\lambda.$ If it is a function type, $t$ begins with $\Pi.$ If it is an application, $t$ begins with a variable, a universe sign or an opening parenthesis [from 2.1, for the first direct part]. So $c$ has only one of these forms [Splitting (§1.1)].
+   3. Case: $c$ is $(a\ b)$ and also $(a'\ b').$
+      1. $a\ b\ )$ is $a'\ b'\ )$ [Splitting (§1.1)].
+      2. $a$ is $a',$ and $b\ )$ is $b'\ )$ [part 1].
+      3. $b$ is $b'$ [part 1, from 2.3.2].
+   4. Case: $c$ is $(\lambda x : A.\ b)$ and also $(\lambda x' : A'.\ b').$
+      1. $x$ is $x',$ and $A.\ b\ )$ is $A'.\ b'\ )$ [Splitting (§1.1), used four times].
+      2. $A$ is $A',$ and $.\ b\ )$ is $.\ b'\ )$ [part 1].
+      3. $b\ )$ is $b'\ )$ [Splitting (§1.1)]. So $b$ is $b'$ [part 1].
+   5. Case: $c$ is a function type. The steps are those of case 2.4, with $\Pi$ for $\lambda,$ $B$ for $b$ and $B'$ for $b'.$ ∎
 
-**Lemma 2.4 (unique reading).** Every expression has only one of the five forms in Definition 2.1.
-And there is only one choice of the variable $x,$ of the number $i$ and of the direct parts.
+**Lemma 2.3 (recursion on expressions).** An operation $F$ on expressions can be defined by one
+clause for each of the five forms. The clause for $c$ gives $F(c, r),$ where $r$ stands for finitely
+many other objects. It may use operations of $r$ and of the variable $x,$ the number $i$ and the
+direct parts of $c.$ It may also use values $F(d, r'),$ if $d$ and $r'$ are given by such
+operations, and $d$ is shorter than $c.$ Then there is an operation $F$ that fulfills the clauses
+for every expression $c.$
 
-*Proof.* Let $c$ be an expression.
+*Proof.* Let $\mathrm{tail}$ be as in the proof of Lemma 1.11, and let $\mathrm{head}$ be an
+operation such that $\mathrm{head}(p\ s)$ is $p.$ On $\varepsilon,$ its value does not matter.
 
-1. The first two signs of $c$ show its form:
-   1. The first sign of an expression is a variable, a universe sign or an opening parenthesis [Definition 2.1].
-   2. If the first sign of $c$ is a variable, then $c$ is a variable. If it is a universe sign, then $c$ is a universe sign [the other three forms begin with a parenthesis].
-   3. If the first sign of $c$ is a parenthesis, then $c$ has one of the last three forms. The second sign is $\lambda$ for an abstraction, and $\Pi$ for a function type. For an application, it is neither of them [it is the first sign of an expression, so this follows from 1.1].
-2. Case: $c$ is a variable or a universe sign. Then there is only one choice of $x$ or $i$ [because $c$ is a single sign, and different numbers give different signs (§1.1)].
-3. Case: $c$ is an application. Suppose that $c$ is $(a\ b)$ and also $(a'\ b').$
-   1. $a$ and $a'$ are both beginnings of what follows the first sign of $c$ [Definition 2.2].
-   2. $a$ is a beginning of $a',$ or $a'$ is a beginning of $a$ [Lemma 2.1, part 1, from 3.1].
-   3. $a$ is $a'$ [Lemma 2.3, part 3, from 3.2].
-   4. $b$ is $b'$ [from 3.3: both are what stands between $a$ and the last sign of $c$].
-4. Case: $c$ is an abstraction. Suppose that $c$ is $(\lambda x : A.\ b)$ and also $(\lambda x' : A'.\ b').$
-   1. $x$ is $x'$ [both are the third sign of $c$].
-   2. $A$ and $A'$ are both beginnings of what follows the first four signs of $c$ [Definition 2.2].
-   3. $A$ is $A'$ [as in 3.2 and 3.3, from 4.2].
-   4. $b$ is $b'$ [from 4.3: both are what stands between the dot after $A$ and the last sign of $c$].
-5. Case: $c$ is a function type. The steps are those of case 4, with $\Pi$ for $\lambda,$ $B$ for $b$ and $B'$ for $b'.$ ∎
+1. The form of $c$ is found by cases on the signs $\mathrm{head}(c)$ and $\mathrm{head}(\mathrm{tail}(c))$ [step 2 of the proof of Lemma 2.2].
+2. The following operations give the direct parts of $c$ [Lemma 2.1, part 1]:
+   1. Case: $c$ is $(a\ b).$ Let $t$ be $\mathrm{tail}(c),$ which is $a\ b\ ).$ Then $a$ is $\mathrm{part}(t, 0),$ and $b$ is $\mathrm{part}(\mathrm{rest}(t, 0), 0).$
+   2. Case: $c$ is $(\lambda x : A.\ b)$ or $(\Pi x : A.\ b).$ With $\mathrm{tail},$ we get $x : A.\ b\ ),$ whose head is $x,$ and then the string $t,$ which is $A.\ b\ ).$ Then $A$ is $\mathrm{part}(t, 0),$ and $b$ is $\mathrm{part}(\mathrm{tail}(\mathrm{rest}(t, 0)), 0).$
+3. So by cases on signs, all clauses together have the form of the second equation in Lemma 1.8, with $F$ for $f$ [from 1 and 2]. Where the clause for $c$ uses fewer values of $F$ than another one, we take $\varepsilon$ for the missing $d.$
+4. The strings of signs $d$ are all shorter than $c$ [supposition, and $\varepsilon$ is shorter than $c$]. So Lemma 1.8 gives the operation $F.$ ∎
+
+The direct parts of $c$ are shorter than $c$ [Lemma 1.9, part 5]. So a clause may use the values of
+$F$ for them. We then say that $F$ is defined by ***recursion on expressions***. A decidable
+property is defined in this way by giving its test.
 
 ## 2.5 Abbreviations
 
@@ -456,7 +254,7 @@ When we speak of an abbreviated expression, we mean the expression that it stand
 
 1. *Outer parentheses.* The parentheses around a whole expression are omitted if it stands alone. They are also omitted around a direct part that stands between a colon and a dot, or after a dot.
 2. *Several arguments.* $a\ b\ c$ stands for $((a\ b)\ c).$
-3. *Arrows.* $(A \to B)$ stands for $(\Pi x : A.\ B),$ where $x$ is the first of the variables $\mathsf v_0, \mathsf v_1, \dots$ that is not one of the signs of $B.$ In $A \to B,$ the parentheses of applications are omitted, and $A \to B \to C$ stands for $(A \to (B \to C)).$
+3. *Arrows.* $(A \to B)$ stands for $(\Pi x : A.\ B),$ where $x$ is the first of the variables $\mathsf v_0, \mathsf v_1, \dots$ that does not occur in $B$ (Lemma 1.13). In $A \to B,$ the parentheses of applications are omitted, and $A \to B \to C$ stands for $(A \to (B \to C)).$
 4. *Names.* We may introduce a name for a particular expression, such as $\mathsf{id}$ in §3.3.
 
 **What comes after a dot.** By the first abbreviation, what comes after a dot reaches as far to the
@@ -476,70 +274,75 @@ $B.$
 
 ## 2.6 Free and bound variables
 
-A sign can stand at several places in an expression, called its ***occurrences***. Each occurrence
-of a variable in an expression is either ***free*** or ***bound***. This is defined by recursion on
-the length of the expression:
+**Definition 2.3 (free).** Whether a variable $x$ is ***free in*** an expression is defined by
+recursion on expressions:
 
-- In the expression $x,$ the only occurrence of $x$ is free.
-- In $(a\ b),$ an occurrence in $a$ or $b$ is free or bound as it is in $a$ or $b$ alone.
-- In $(\lambda x : A.\ b)$ and $(\Pi x : A.\ b)$:
-  - the occurrence of $x$ directly after $\lambda$ or $\Pi$ is bound;
-  - an occurrence in $A$ is free or bound as it is in $A$ alone;
-  - every occurrence of $x$ in $b$ is bound. An occurrence of another variable in $b$ is free or
-    bound as it is in $b$ alone.
+1. $x$ is free in the variable $y$ if and only if $y$ is $x.$
+2. $x$ is not free in $\mathsf U_i.$
+3. $x$ is free in $(a\ b)$ if and only if it is free in $a$ or in $b.$
+4. $x$ is free in $(\lambda y : A.\ b)$ if and only if it is free in $A,$ or $y$ is not $x$ and $x$ is free in $b.$
+5. $x$ is free in $(\Pi y : A.\ B)$ if and only if it is free in $A,$ or $y$ is not $x$ and $x$ is free in $B.$
 
-A variable is ***free in*** an expression if it has a free occurrence there.
+So it is decidable whether $x$ is free in an expression [Lemma 1.5, part 3].
 
-**What this means.** A free variable stands for an element that is given from elsewhere. A bound
-variable only shows where the argument of a function is used. So
-$\lambda \mathsf v_0 : \mathsf U_0.\ \mathsf v_0$ and
+In $(\lambda x : A.\ b)$ and $(\Pi x : A.\ b),$ we call $x$ the ***bound*** variable. It only shows
+where the argument is used in $b.$ So $\lambda \mathsf v_0 : \mathsf U_0.\ \mathsf v_0$ and
 $\lambda \mathsf v_1 : \mathsf U_0.\ \mathsf v_1$ stand for the same function.
 
-**Example.** In $\lambda \mathsf v_0 : \mathsf v_0.\ \mathsf v_0,$ the variable $\mathsf v_0$ occurs
-three times. The first and the last occurrence are bound, and the second is free, because it is in
-$A.$
+**Example.** $\mathsf v_0$ is free in $\lambda \mathsf v_0 : \mathsf v_0.\ \mathsf v_0,$ because it
+is free in $A,$ which is $\mathsf v_0.$ It is not free in
+$\lambda \mathsf v_0 : \mathsf U_0.\ \mathsf v_0.$
 
 ## 2.7 Substitution
 
-**Definition 2.4 (renaming).** Let $z$ be a variable that is not one of the signs of $b.$ Then
-$b\langle z/y \rangle$ is $b$ with $z$ in place of every free occurrence of $y.$ This is called
-***renaming*** $y$ to $z$ in $b.$
+**Definition 2.4 (renaming).** Let $z$ be a variable that does not occur in $b.$ The result
+$b\langle z/y \rangle$ of ***renaming*** $y$ to $z$ in $b$ is defined by recursion on expressions.
+Here, $\langle z/y \rangle$ applies only to the expression directly before it.
 
-**Lemma 2.5 (renaming).** $b\langle z/y \rangle$ is an expression, and has the same length as $b.$
+1. If $b$ is $y,$ then $b\langle z/y \rangle$ is $z.$ If $b$ is another variable or a universe sign, then $b\langle z/y \rangle$ is $b.$
+2. $(d\ f)\langle z/y \rangle$ is $(d\langle z/y \rangle\ f\langle z/y \rangle).$
+3. $(\lambda x : A.\ d)\langle z/y \rangle$ is $(\lambda x : A\langle z/y \rangle.\ d)$ if $x$ is $y,$ and $(\lambda x : A\langle z/y \rangle.\ d\langle z/y \rangle)$ if $x$ is not $y.$
+4. For $(\Pi x : A.\ d),$ clause 3 holds with $\Pi$ in place of $\lambda.$
 
-*Proof.* We use induction on the length of $b.$ The induction hypothesis is that the lemma is true
-for all expressions that are shorter than $b$ and do not contain $z.$ The direct parts of $b$ are
-such expressions.
+**Lemma 2.4 (renaming).** $b\langle z/y \rangle$ is an expression, and has the same length as $b.$
 
-1. $b\langle z/y \rangle$ has the same length as $b$ [each sign that is replaced is replaced by one sign].
-2. $b\langle z/y \rangle$ is an expression. There is one case for each form in Definition 2.1:
-   1. Case: $b$ is a variable. Then $b\langle z/y \rangle$ is $z$ or $b$ [Definition 2.4]. Both are variables.
-   2. Case: $b$ is a universe sign. Then $b\langle z/y \rangle$ is $b$ [Definition 2.4].
-   3. Case: $b$ is $(d\ f).$ Then $b\langle z/y \rangle$ is $(d\langle z/y \rangle\ f\langle z/y \rangle)$ [§2.6]. This is an application [induction hypothesis for $d$ and $f$].
-   4. Case: $b$ is $(\lambda x : A.\ d),$ and $x$ is $y.$ Then $b\langle z/y \rangle$ is $(\lambda x : A\langle z/y \rangle.\ d)$ [every occurrence of $y$ in $d$ is bound (§2.6)]. This is an abstraction [induction hypothesis for $A$].
-   5. Case: $b$ is $(\lambda x : A.\ d),$ and $x$ is not $y.$ Then $b\langle z/y \rangle$ is $(\lambda x : A\langle z/y \rangle.\ d\langle z/y \rangle)$ [§2.6]. This is an abstraction [induction hypothesis for $A$ and $d$].
-   6. Case: $b$ is a function type. The steps are those of cases 2.4 and 2.5, with $\Pi$ for $\lambda.$ ∎
+*Proof.* We use induction on expressions (Lemma 1.14, part 3). If $z$ does not occur in $b,$ then it
+does not occur in the direct parts of $b$ [Lemma 1.12, part 1].
 
-**Definition 2.5 (substitution).** ***Substitution*** replaces the free occurrences of a variable
-$x$ in an expression $a$ by an expression $c.$ The result is written $a[c/x].$ In what follows,
-$[c/x]$ applies only to the expression directly before it.
+1. Case: $b$ is a variable or a universe sign. Then $b\langle z/y \rangle$ is $z$ or $b$ [Definition 2.4]. Both are expressions of length 1.
+2. Case: $b$ is $(d\ f).$
+   1. $d\langle z/y \rangle$ and $f\langle z/y \rangle$ are expressions, and have the same lengths as $d$ and $f$ [induction hypothesis].
+   2. $b\langle z/y \rangle$ is $(d\langle z/y \rangle\ f\langle z/y \rangle)$ [Definition 2.4]. This is an expression [Definition 2.1, from 2.1].
+   3. $b\langle z/y \rangle$ has the same length as $b$ [Lemma 1.9, part 3, from 2.1 and 2.2].
+3. Case: $b$ is $(\lambda x : A.\ d).$
+   1. $A\langle z/y \rangle$ and $d\langle z/y \rangle$ are expressions, and have the same lengths as $A$ and $d$ [induction hypothesis].
+   2. $b\langle z/y \rangle$ is $(\lambda x : A\langle z/y \rangle.\ d)$ or $(\lambda x : A\langle z/y \rangle.\ d\langle z/y \rangle)$ [Definition 2.4]. Both are expressions [Definition 2.1, from 3.1].
+   3. $b\langle z/y \rangle$ has the same length as $b$ [Lemma 1.9, part 3, from 3.1 and 3.2].
+4. Case: $b$ is a function type. The steps are those of case 3, with $\Pi$ for $\lambda.$ ∎
+
+**Definition 2.5 (substitution).** The result $a[c/x]$ of the ***substitution*** of an expression
+$c$ for a variable $x$ in an expression $a$ is defined by the following clauses. Here, $[c/x]$
+applies only to the expression directly before it.
 
 1. If $x$ is not free in $a,$ then $a[c/x]$ is $a.$
 2. $x[c/x]$ is $c.$
 3. If $x$ is free in $(a\ b),$ then $(a\ b)[c/x]$ is $(a[c/x]\ b[c/x]).$
 4. If $x$ is free in $(\lambda y : A.\ b),$ there are three cases:
-   - If $y$ is $x,$ or $x$ is not free in $b,$ then only $A$ is changed: the result is
-     $(\lambda y : A[c/x].\ b).$
+   - If $y$ is $x,$ or $x$ is not free in $b,$ the result is $(\lambda y : A[c/x].\ b).$
    - Otherwise, if $y$ is not free in $c,$ the result is $(\lambda y : A[c/x].\ b[c/x]).$
-   - Otherwise, $y$ is free in $c,$ and this occurrence in $c$ must not become bound. So the bound
-     variable is renamed first: the result is $(\lambda z : A[c/x].\ b'[c/x]).$ Here $z$ is the
-     first of the variables $\mathsf v_0, \mathsf v_1, \dots$ that is neither a sign of $b$ nor a
-     sign of $c,$ and $b'$ is $b\langle z/y \rangle.$
-5. For $(\Pi y : A.\ b),$ the same holds with $\Pi$ in place of $\lambda.$
+   - Otherwise, the result is $(\lambda z : A[c/x].\ b'[c/x]).$ Here $z$ is the first of the
+     variables $\mathsf v_0, \mathsf v_1, \dots$ that occurs neither in $b$ nor in $c,$ and $b'$ is
+     $b\langle z/y \rangle.$
+5. For $(\Pi y : A.\ b),$ clause 4 holds with $\Pi$ in place of $\lambda.$
 
-This is a recursion on the length of $a$ (§1.2.3). It uses $A,$ $b$ and $b'.$ $A$ and $b$ are
-shorter than $a,$ and $b'$ is an expression of the same length as $b$ (Lemma 2.5). There is always a
-variable $z$ as required, because $b$ and $c$ contain only finitely many variables.
+In the third case of clause 4, $y$ is free in $c,$ and would become bound without the renaming.
+
+This is a recursion on expressions [Lemma 2.3]:
+
+- The cases are decidable [Definition 2.3 and Lemma 1.5].
+- $z$ is $\mathsf v_k,$ where $k$ is $\mathrm{new}(b\ c)$ [Lemmas 1.13 and 1.12, part 1].
+- The clauses use $[c/x]$ for direct parts of the expression, and for $b'.$ It has the same length
+  as $b$ [Lemma 2.4], so it is also shorter than the expression.
 
 **Example.** The table shows one substitution for each case that concerns $\lambda$ or $\Pi.$ In the
 last row, $\mathsf v_1$ is free in the expression that is put for $\mathsf v_0.$ Without the
@@ -558,17 +361,20 @@ But $\mathsf v_2 \to \mathsf v_2$ stands for $\Pi \mathsf v_0 : \mathsf v_2.\ \m
 is not the result. The two differ only in the name of the bound variable, and the rule Renaming in
 types (§3.2.4) connects them.
 
-**Lemma 2.6 (substitution).** $a[c/x]$ is an expression.
+**Lemma 2.5 (substitution).** $a[c/x]$ is an expression.
 
-*Proof.* We use induction on the length of $a.$ The induction hypothesis is that $d[c/x]$ is an
-expression if $d$ is an expression that is shorter than $a.$ There is one case for each clause of
-Definition 2.5:
+*Proof.* We use induction on the length of $a$ (Lemma 1.7, part 2). The induction hypothesis is that
+$d[c/x]$ is an expression if $d$ is an expression that is shorter than $a.$ The direct parts of $a$
+are such expressions [Lemma 1.9, part 5]. There is one case for each clause of Definition 2.5:
 
 1. Case: $x$ is not free in $a.$ Then $a[c/x]$ is $a$ [Definition 2.5].
 2. Case: $a$ is $x.$ Then $a[c/x]$ is $c$ [Definition 2.5].
 3. Case: $a$ is an application, and $x$ is free in $a.$ Then $a[c/x]$ is an application [induction hypothesis for its direct parts].
-4. Case: $a$ is $(\lambda y : A.\ b),$ and $x$ is free in $a.$ Then $a[c/x]$ is an abstraction [in each of the three cases of this clause, by the induction hypothesis for the expressions to which $[c/x]$ is applied there. One of them can be $b',$ which is an expression and shorter than $a$ by Lemma 2.5].
-5. Case: $a$ is a function type, and $x$ is free in $a.$ The step is that of case 4, with $\Pi$ for $\lambda.$ ∎
+4. Case: $a$ is $(\lambda y : A.\ b),$ and $x$ is free in $a.$
+   1. $A[c/x]$ and $b[c/x]$ are expressions [induction hypothesis].
+   2. Where the clause uses $b',$ it is an expression, and has the same length as $b$ [Lemma 2.4]. So it is shorter than $a,$ and $b'[c/x]$ is an expression [induction hypothesis].
+   3. $a[c/x]$ is $(\lambda y : A[c/x].\ b),$ $(\lambda y : A[c/x].\ b[c/x])$ or $(\lambda z : A[c/x].\ b'[c/x])$ [Definition 2.5]. Each is an expression [Definition 2.1, from 4.1 and 4.2].
+5. Case: $a$ is a function type, and $x$ is free in $a.$ The steps are those of case 4, with $\Pi$ for $\lambda.$ ∎
 
 # Chapter 3. Judgments and derivations
 
@@ -583,9 +389,9 @@ certain type. It has four sections:
 
 ## 3.1 Contexts and judgments
 
-**Definition 3.1 (context).** A ***declaration*** $x : A$ consists of a variable $x$ and an
-expression $A.$ A ***context*** is a list of declarations with different variables. We say that
-these variables are ***declared*** in the context.
+**Definition 3.1 (context).** A ***declaration*** is a string of signs $x : A,$ where $x$ is a
+variable and $A$ an expression. A ***context*** is a list of declarations with different variables.
+We say that these variables are ***declared*** in the context.
 
 The letters $\Gamma$ and $\Delta$ range over contexts. We write $\cdot$ for the empty context, and
 $\Gamma, x : A$ for $\Gamma$ with the declaration $x : A$ added at the end. This is a context only
@@ -605,9 +411,11 @@ is empty, nothing is written before $\vdash.$
 | $\Gamma \vdash a : A$ | $a$ is an element of the type $A$ |
 | $\Gamma \vdash a \equiv b : A$ | $a$ and $b$ are elements of the type $A,$ and are equal |
 
-So a judgment consists of a context and up to three expressions. The signs $\mathsf{ctx},$ $\vdash$
-and $\equiv$ are used only to write judgments. The comma is used only to separate the declarations
-of a context, as in any list (§1.1). None of these four signs occurs in an expression.
+A judgment is a list of strings of signs: the declarations of $\Gamma,$ and then one more entry.
+This last entry is $\mathsf{ctx},$ $\vdash a : A$ or $\vdash a \equiv b : A.$ We do not write a
+comma before it. The signs $\mathsf{ctx},$ $\vdash$ and $\equiv$ are used only to write judgments.
+The comma is used only to separate the declarations of a context, as in any list (§1.4). None of
+these four signs occurs in an expression.
 
 The last two judgments say this for all elements for which the variables declared in $\Gamma$ can
 stand. What a judgment says helps to understand the rules, but is not used by them.
@@ -628,9 +436,9 @@ not meant to be an element of $\mathsf U_0.$
 This section has four parts: *Contexts and variables* (§3.2.1), *Types* (§3.2.2), *Functions*
 (§3.2.3), and *Equality* (§3.2.4).
 
-**Definition 3.3 (derivation).** A ***derivation*** is a list of judgments, in which each judgment
-follows by one of the rules below from judgments that come before it. A judgment is ***derivable***
-if it is the last one of a derivation.
+**Definition 3.3 (derivation).** The ***derivable*** judgments are defined inductively (Definition
+1.7) by the rules below. A construction for this definition is called a ***derivation***. It is
+written as a list of numbered steps, and each step follows by a rule from earlier ones.
 
 **How to read the rules.** The rules are given in four tables. Each row is one rule. For any choice
 of what its letters stand for, the judgment in the last column follows from the judgments in the
@@ -781,12 +589,12 @@ function, and step 23 computes the value of this function for $\mathsf v_3.$
 To check one step of a derivation, we do the following:
 
 1. We replace all abbreviations by the expressions for which they stand.
-2. We find what each letter of the rule stands for. For this, we compare the premises and the conclusion of the rule with the earlier steps that are named and with the step itself. By Lemma 2.4, there is only one way to split an expression into its direct parts.
-3. We carry out the substitutions and renamings that the rule contains. We see whether the results are the same strings of signs as those in the step.
+2. We find what each letter of the rule stands for. For this, we compare the premises and the conclusion of the rule with the earlier steps that are named and with the step itself. By Lemma 2.2, there is only one way to split an expression into its direct parts. By Lemma 1.10, there is only one way to split a judgment into its context and its last entry, and a context into its last declaration and the rest.
+3. We carry out the substitutions and renamings that the rule contains. We see whether the results are the same strings of signs as those in the step (Lemma 1.11).
 4. We check the other conditions of the rule, for example that a variable is not declared in $\Gamma.$
 
 All of this is done by going through strings of signs and comparing them. It uses the definitions of
-chapters 2 and 3, and nothing is taken as given for it except what chapter 1 describes. What the
+chapters 2 and 3, and nothing is taken as given for it except the six items of §1.1. What the
 expressions stand for is never used.
 
 **Example.** The table shows what the letters stand for in two steps of §3.3:
@@ -808,8 +616,8 @@ expressions stand for is never used.
   variable $\mathsf v_1$ is not free in $\mathsf v_2,$ so nothing is renamed. The conclusion is step
   20.
 
-**Remark.** Checking a derivation is not the same as finding one. This chapter does not say how to
-find out whether a judgment is derivable.
+**Remark.** Checking a derivation is not the same as finding one. This chapter leaves
+open whether it is decidable if a given judgment is derivable.
 
 # Notes on the trial
 
@@ -823,8 +631,11 @@ of the repository. It reads the steps and tables from this text.
 
 - All 26 steps of §3.3 follow by the rules that they name, from the steps that they name.
 - The tables in §2.5, §2.7 and §3.4 are correct.
-- Lemmas 2.1 and 2.2 hold for all strings of up to eight of the signs $\lambda,$ $($ and $).$
-- Lemmas 2.3 and 2.4 hold for 11523 small expressions.
+- Lean accepts proofs of Lemmas 1.2 to 1.4, 1.6 to 1.10, 1.12 and 1.14, of Lemma 2.1, and of part 1
+  of Lemma 2.2. There, numbers, signs and lists are defined anew, so that no other facts about them
+  are used. Lemma 1.8 was checked for one use of $f$ on the right side. Of Lemma 1.5, only the test
+  for $j \le k$ was checked. The other lemmas were not checked in Lean.
+- Lemmas 2.1 and 2.2 hold for 11523 small expressions.
 - Substitution as in Definition 2.5 lets no free variable become bound. This was tested in 46272
   cases.
 - Lean accepts the identity function with the type of step 8, and this type as an element of
@@ -835,9 +646,10 @@ Tests on small cases do not replace the proofs.
 
 **What the trial shows.**
 
-- *The base is the same.* Chapter 1 needed only small changes to §0.1 of the present book. Chapters
-  2 and 3 use nothing else.
-- *The size is moderate.* Chapters 2 and 3 have 636 lines. §0.2 and §0.3, which do the same for
+- *The base is small and exactly described.* The proofs of chapters 1 to 3 rest on the six items of
+  §1.1. In strength, this is Heyting arithmetic. Everything else is proved, so chapter 1 has 472
+  lines, and §0.1 has 162.
+- *The size is similar.* Chapters 2 and 3 have 605 lines. §0.2 and §0.3, which do the same for
   $\mathbf M,$ have 662. The comparison is rough: §0.2 and §0.3 explain more, and they contain
   derived rules, which are missing here.
 - *The rules are heavier.* There are 22 rules, and 10 of them are about equality alone. In
@@ -845,5 +657,5 @@ Tests on small cases do not replace the proofs.
   defining stipulations, which this trial does not have.
 - *Written derivations are long.* It takes 26 steps to define the identity function and to compute
   one value. After chapter 3, the book would need a shorter way of writing them, or Lean.
-- *The hardest place is substitution* (§2.7), because of the renaming. The present chapter 0 has the
+- *The hardest place is substitution* (§2.7), because of the renaming. The earlier chapter 0 has the
   same difficulty with its quantifiers.

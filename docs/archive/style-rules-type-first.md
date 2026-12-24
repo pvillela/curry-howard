@@ -3,17 +3,28 @@
 How the chapters are written in the book of
 [proposal-type-theory-first-20261223.md](proposal-type-theory-first-20261223.md), which builds one
 type theory $\mathbf T$ from signs and works inside it. Started on 2026-12-23, during the author's
-review of [trial-type-theory-first-20261223.md](trial-type-theory-first-20261223.md). The rules are
-extended as the review goes on (§9).
+review of [trial-type-theory-first-20261223.md](trial-type-theory-first-20261223.md), whose chapter
+1 is in [trial-type-theory-first-ch1-20261223.md](trial-type-theory-first-ch1-20261223.md). The
+rules are extended as the review goes on (§9).
 
-- *Origin.* Many rules come from [style-rules.md](style-rules.md), which was written for the book
-  based on $\mathbf M.$ They are repeated here, so that this document can be used alone. The rules
-  that concern only $\mathbf M,$ its marks, stipulations and schemas are left out.
-- *Scope.* For the type-first book, this document takes the place of style-rules.md. The present
-  chapters 0 and 1 still follow style-rules.md.
+- *Origin.* Many rules come from style-rules.md, which was written for the earlier book, based on a
+  metatheory $\mathbf M,$ and is on the branch `metatheory`. They are repeated here, so that this
+  document can be used alone. The rules that concern only $\mathbf M,$ its marks, stipulations and
+  schemas are left out.
 - *Other documents.* The rendering rules of [design.md](design.md) §5 apply unchanged, and so do the
   clarity test and the kinds of defect in [review-checklist.md](review-checklist.md). Where they
   conflict with this document on how the text is written, this document wins.
+
+**The reader** has studied mathematics beyond a first college level, for example abstract algebra or
+topology, but need not be a professional mathematician, and need not know logic or type theory. The
+reader wants a rigorous foundation. Two things follow:
+
+- *Mathematical maturity is assumed.* The text does not explain what a proof, an induction or a
+  definition by recursion is for, and does not comment on what is obvious to such a reader. It uses
+  the standard terms of mathematics.
+- *Knowledge of results is not a substitute for a proof.* Whatever the foundation rests on is stated
+  exactly, and everything else is proved, above all in the first chapters. That the reader already
+  believes a claim is not a reason to skip its proof.
 
 Rigour and clarity are the aims. Length is not a reason to leave out a step, and not a reason to
 keep a sentence that says nothing.
@@ -43,7 +54,7 @@ keep a sentence that says nothing.
 ### 1.3 Labeled blocks
 
 - Definitions, theorems, lemmas, corollaries, examples and remarks begin with a bold label:
-  **Definition 2.1 (expression).**, **Lemma 2.2 (balanced strings of signs).**, **Example.**,
+  **Definition 2.1 (expression).**, **Lemma 2.2 (unique reading).**, **Example.**,
   **Remark.** Each example and each remark has its own label.
 - A notion that proofs rely on gets a numbered definition block. A term that one sentence defines
   fully may be defined in that sentence.
@@ -75,6 +86,11 @@ keep a sentence that says nothing.
   absurd. For example, "the rules do not distinguish capital letters from small ones" can mean that
   $a$ and $A$ are the same letter. Say instead: "The letters $a$ and $A$ are
   different. Each may stand for any expression."
+- **The exact word.** A word is used in its ordinary meaning. "To distinguish" means to tell things
+  apart. A proof that treats two cases is *based on two alternatives*.
+- **Standard terms.** If there is a standard term, such as *intuitionistic logic*, *law of excluded
+  middle* or *decidable*, the text uses it. It defines the term in a sentence or two, and does not
+  paraphrase it instead.
 - **Exact scope.** Say what a sentence is about. "Letters range over the following things" seems to
   speak of all letters. Say: "The letters in the left column of this table range over the things in
   the right column."
@@ -82,6 +98,9 @@ keep a sentence that says nothing.
   missing, the text names them, and says where they are introduced.
 - **Claims about the whole book** ("the only", "never", "no rule") are checked against the plan of
   the book. "The book describes one theory" is wrong if other theories are studied later.
+- **Restrictions are explained.** A sentence that restricts something, such as "only where we can
+  find out which case holds", is followed by an example of what it allows and one of what it
+  excludes.
 - **No unproved claims in passing.** A statement about all derivations, such as "no rule leads to
   this", is a theorem. It is proved, cited, or left out.
 
@@ -91,8 +110,8 @@ keep a sentence that says nothing.
   particular for answers to objections that no reader would have.
 - A definition that says which strings of signs are of a certain kind is not followed by an argument
   that it is well-defined, if this is obvious.
-- Where a notation is defined by recursion for every expression, the text names the method (§1.2.3
-  of the trial). It gives a reason only for what is not obvious, such as the use of an expression
+- Where an operation is defined by recursion on expressions, the text names the method (Lemma 2.3 of
+  the trial). It gives a reason only for what is not obvious, such as the use of an expression
   that is not a part of the given one.
 
 ## 4. What is spoken about
@@ -123,6 +142,8 @@ The book speaks about things on several levels. The text always shows which one 
 
 ## 5. Examples
 
+- **Examples are concrete.** An example names particular things, such as the numbers 4, 6 and 8.
+  "Suppose that something has a certain property" is not an example, but another general statement.
 - **The example shows that the definition applies.** It goes through the definition, and not only
   names the result. For an expression, it builds the expression from its parts, and names the form
   used in each step. If there are more than about three steps, they are given as a table in which
@@ -142,9 +163,11 @@ These are the proofs of the description, as in chapters 1 to 3.
 
 - A proof begins with *Proof.* and ends with ∎. It is a numbered list of steps.
 - Each step makes a claim, and gives its reason in brackets. The reason is a definition, a lemma,
-  the number of an earlier step, the induction hypothesis, or a fact that can be seen from the
-  strings of signs themselves.
-- A lemma that is used with other letters says which: [Lemma 2.1, part 1, with $t\ u$ for $s$].
+  the number of an earlier step, the induction hypothesis, or something that §1.1 of the trial takes
+  as given. "This can be seen from the strings of signs" is not a reason.
+- The items of §1.1 are cited by name, and not by a number, which could be taken for the number of a
+  step: [Splitting (§1.1), from 1.2.2].
+- A lemma that is used with other letters says which: [Lemma 1.9, part 3, with $t\ u$ for $t$].
 - A formula does not stand directly after `[`. A reason that would begin with one begins with
   "because" or "by".
 - The proof of a lemma with several parts says which part each step proves: "Part 2. Suppose that
@@ -165,11 +188,20 @@ These are the proofs of the description, as in chapters 1 to 3.
   direct parts, some signs, and possibly a beginning of one more part" is not a step of a proof.
   Neither is "write $s$ as a list of pieces $p_1, \dots, p_n$", if it is not said what the pieces
   are and why there are such pieces.
-- **Two strings at a time.** Instead, define the property that is needed, and prove that it is kept
-  when two strings of signs are concatenated. Then apply this to each form, written out. The model
-  is Lemma 2.2 of the trial.
-- A statement about where a string of signs ends, or which part of another one it is, is proved from
-  the definition of *beginning*.
+- **Two strings at a time.** A statement about strings of signs is proved for a concatenation of two
+  strings, and then applied to each form, written out. The model is Lemma 2.1 of the trial.
+- **Definitions are used.** If a notion has a definition, a proof about it goes back to this
+  definition or to a lemma about it. It does not use another description of the same notion.
+- **Only defined operations.** A proof uses an operation on strings of signs only if it is given in
+  §1.1 or defined, as concatenation is in §1.4.2. These are neither: taking the first $k$ signs,
+  removing signs, "what follows the first four signs", "what stands between $a$ and the last sign",
+  and replacing a sign at a certain place.
+- **No positions.** Instead of saying where something stands in a string of signs, write the string
+  as a concatenation, and compare two such ways of writing it. The means are Splitting (§1.1) and
+  Lemma 2.2, part 1.
+- **Recursion instead of replacement.** An operation that changes an expression, such as renaming,
+  is defined by recursion on expressions (Lemma 2.3), with one clause for each form. "Replace every
+  free occurrence" may explain the definition, but does not take its place.
 
 ### 6.4 Steps
 
@@ -183,31 +215,39 @@ These are the proofs of the description, as in chapters 1 to 3.
 - **Repetition.** "The steps are those of case 4, with $\Pi$ for $\lambda$" is allowed if exchanging
   the named signs and letters really gives the other proof. "In the same way", without saying what
   is exchanged, is not.
-- **One rule, several times.** It may be written in one step, if all intermediate results are
-  listed, as in step 1.3.3 of the proof of Lemma 2.3.
+- **One rule, several times.** It may be written in one step, if the step lists the objects to which
+  the rule is applied, in their order, as in step 2.3 of the proof of Lemma 2.1.
 - **Induction.** The proof says on what the induction is, and states the induction hypothesis in
   full. If two parts are proved together, it says so, and the hypothesis says which parts it
   contains.
-- **Contradiction.** It is used only where we can find out which of two cases holds.
+- **Contradiction.** A statement $P$ is proved by a contradiction from not $P$ only if $P$ is
+  decidable. The step says why it is.
 
 ### 6.5 What needs a proof
 
 - A definition contains no claims. "The result is again an expression" is a lemma, with a proof.
+- **On faith or proved.** What is taken as given is stated in §1.1, once and completely, and nowhere
+  else. Every other claim is defined or proved from it. "As known from school" is not allowed. If a
+  proof needs something that is neither given nor proved, it is proved first.
+- **Operations, statements and decidability** have exact meanings (§1.1 and Definition 1.3 of the
+  trial). An operation is not introduced by "an instruction" or "we can find", but by the ways that
+  §1.1 allows, or by Lemmas 1.5, 1.6, 1.8 and 2.3. Induction is used only for a statement in the
+  sense of §1.1.3.
+- **As little as possible is given.** What follows from the other items is a lemma. A notion that is
+  a special case of another one gets no assumptions of its own: strings of signs, contexts,
+  judgments and derivations are all lists.
 - A test on examples by a program does not replace a proof.
 
 ### 6.6 Model
 
-The proofs of Lemmas 2.1 to 2.4 in the trial are the models. A small one:
+The proofs of Lemmas 1.8, 2.1 and 2.2 in the trial are the models. A small one:
 
-> **Lemma.** If $t$ and $u$ are balanced, then $t\ u$ is balanced.
+> **Lemma.** $|s\ t| = |s| + |t|.$
 >
-> *Proof.* Suppose that $t$ and $u$ are balanced.
+> *Proof.* We use induction on $s.$
 >
-> 1. $t\ u$ contains as many opening as closing parentheses [both $t$ and $u$ do].
-> 2. Let $r$ be a beginning of $t\ u.$ We show that $r$ does not contain more closing than opening parentheses. By Lemma 2.1, part 2, there are two cases:
->    1. Case: $r$ is a beginning of $t.$ Then the claim is true [because $t$ is balanced].
->    2. Case: $r$ is $t\ r',$ and $r'$ is a beginning of $u.$ Then $t$ contains as many opening as closing parentheses [because $t$ is balanced], and $r'$ does not contain more closing than opening ones [because $u$ is balanced]. So the claim is true for $t\ r'.$
-> 3. $t\ u$ is balanced [Definition 2.3, from 1 and 2]. ∎
+> 1. $|\varepsilon\ t|$ is $|t|,$ which is $0 + |t|$ [Definition 1.5].
+> 2. Suppose that $|s\ t|$ is $|s| + |t|.$ Then $|(p :: s)\ t|$ is $|s\ t| + 1$ [Definitions 1.4 and 1.5], which is $(|s| + 1) + |t|$ [induction hypothesis]. This is $|p :: s| + |t|$ [Definition 1.4]. ∎
 
 ## 7. Rules and derivations of $\mathbf T$
 
@@ -248,6 +288,15 @@ and the rule is made general enough to cover similar passages.
 | A step of a proof that did not use the one before it | Order | §6.4 |
 | "consists of some whole direct parts, … and possibly a beginning of one more" | Very informal | §6.3 |
 | "write $s$ as a list of pieces" (proposed in the discussion) | Hand-waving | §6.3 |
+| "The first $k$ signs of $s$", in the proof of Lemma 2.1 | Does not use the definition of *beginning*, and uses indexing and slicing, which are not defined | §6.1, §6.3, §6.5 |
+| Facts about concatenation that were stated as given | Are they assumptions, or can they be proved? What is taken on faith, and what is proved? | §6.5 |
+| "we distinguish two cases only where we can find out which of them holds" | Not understood | §3.2 |
+| "a proof may distinguish two cases" | Wrong word: the proof is based on two alternatives | §3.2 |
+| "Suppose that we can find out for each single number whether it has a certain property", as an example | Confusing | §5 |
+| The logic of the proofs, described without its name | Terms such as *intuitionistic* and *excluded middle* may be used | §3.2 |
+| "But it is not a proof", after the reason for accepting induction | Adds no value, because it is obvious | §3.3 |
+| "Instructions", "statements" and "decidable", not defined exactly | No hand-waving, above all in the first chapters | the reader (introduction), §6.5 |
+| Strings of signs and lists, introduced separately | Why are strings not lists? | §6.5 |
 
 ## 10. Open decisions
 
