@@ -1,5 +1,11 @@
 # Design: A Rigorous Exposition of the Curry–Howard Correspondence
 
+> **Status (2026-12-24).** This describes the earlier plan, in which the base is a metatheory. Its
+> files are on the branches `metatheory` and `typed-metatheory`. The book now follows
+> [proposal-type-theory-first-20261223.md](proposal-type-theory-first-20261223.md). Of this
+> document, only the rendering rules of §5 are known to apply unchanged. The rest has not been
+> revised yet.
+
 Decisions settled in a design interview on 2026-12-11, refining
 [Prompt-20261211.md](Prompt-20261211.md). The chapters, and any later revision
 of them, are checked against this document.
@@ -42,7 +48,7 @@ Instead the metatheory is made explicit and first-class:
    and about each inductive definition; definition by structural recursion; and
    induction on the natural numbers, from which structural induction and rule
    induction are derived. The exact list is in
-   [metalanguage-spec.md](metalanguage-spec.md), with its sources, and chapter 1
+   [metalanguage-spec.md](https://github.com/pvillela/curry-howard/blob/metatheory/docs/archive/metalanguage-spec.md), with its sources, and chapter 1
    must agree with it. Any classical step is flagged. Strength:
    roughly Heyting arithmetic. Inductive definitions and rule sets are not
    objects, so theorems about all of them are schemas. No statement may contain
@@ -214,8 +220,8 @@ chapter 14, except for its ordinals and surveys, and on chapter 6.
 ## 5. Notation and rendering
 
 How the text is written (structure, order, sentences, proofs) is governed by
-[style-rules.md](style-rules.md), which takes precedence over this section where they differ. The
-rendering rules below are constraints that style-rules.md respects. *(Added 2026-12-21.)*
+[style-rules-type-first.md](style-rules-type-first.md), which takes precedence over this section where they differ. The
+rendering rules below are constraints that those rules respect. *(Added 2026-12-21.)*
 
 - Targets: Typora (LaTeX enabled) and GitHub. Use the MathJax subset both
   render: `$…$`, `$$…$$`, `\dfrac`, `array`.
@@ -254,9 +260,9 @@ rendering rules below are constraints that style-rules.md respects. *(Added 2026
   install command.
 - The index carries a notation table; each symbol is introduced before use.
 - A term is set in bold italics, `***term***`, at the place where it is defined
-  (inside its definition block, style-rules.md §1.3) and nowhere else. Plain
+  (inside its definition block, style-rules-type-first.md §1.3) and nowhere else. Plain
   italics are for emphasis, labels such as *Proof*, and mentions before the
-  definition, which only an overview may make (style-rules.md §2).
+  definition, which only an overview may make (style-rules-type-first.md §2).
 - Metalanguage connectives and quantifiers (*and*, *or*, *if … then*, *not*, *for
   all*, *there exists … such that*, *absurdity*) are in italics wherever the text
   shows a statement: displayed, quoted, or given as the meaning of a name such as

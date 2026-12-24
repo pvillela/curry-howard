@@ -1,16 +1,18 @@
 # Proposal: a book that begins with one type theory
 
-Written on 2026-12-23. This is an alternative to the present book, and not a change of it. Section
-numbers with a 0 in front, such as §0.1, refer to chapter 0 as of commit `778e8df`.
+Written on 2026-12-23. "The present book" means the book as it was planned then, with a metatheory
+as its base. Section numbers with a 0 in front, such as §0.1, refer to its chapter 0 as of commit
+`778e8df`, which is on the branch `metatheory`.
 
 **In short.** The book describes one type theory, $\mathbf T,$ with signs, lists and step-by-step
 instructions as its only basis. All later definitions, theorems and proofs are made in $\mathbf T.$
 Logics, λ-calculi and set theory are then objects that $\mathbf T$ speaks about. $\mathbf T$ is
 chosen as a part of Lean, so that Lean can check the whole book.
 
-**Status.** Nothing has been decided. The other proposal,
-[proposal-typed-metatheory-20261223.md](proposal-typed-metatheory-20261223.md), keeps the present
-book and changes its base. Only one of the two can be carried out.
+**Status.** On 2026-12-24, the author decided that the main branch follows this proposal until
+further notice. The questions in §8 are still open. The other proposal,
+[proposal-typed-metatheory-20261223.md](https://github.com/pvillela/curry-howard/blob/typed-metatheory/docs/archive/proposal-typed-metatheory-20261223.md),
+keeps the earlier book and changes its base. It is on the branch `typed-metatheory`.
 
 ## 1. In which sense the base is finitary
 

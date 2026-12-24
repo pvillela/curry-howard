@@ -1,11 +1,15 @@
 # Review method
 
+> **Status (2026-12-24).** This was written for chapter 0 of the earlier book, which is on the
+> branch `metatheory`. The principles and the kinds of readers can be used for the type-first book.
+> The test texts, step 4 and the log concern the earlier book only.
+
 How a chapter is brought to a state in which the author can read it without having to proofread it.
 Written on 2026-12-23, after five independent readers of chapter 0 had missed most of what the
 author then found in its first pages.
 
 The kinds of defect and the clarity test are in [review-checklist.md](review-checklist.md), and the
-rules for writing in [style-rules.md](style-rules.md). This document says in which order the work is
+rules for writing in [style-rules-type-first.md](style-rules-type-first.md). This document says in which order the work is
 done, and how we know whether a review can be relied on. Where its procedure differs from that of
 review-checklist.md, this document wins.
 
@@ -104,7 +108,7 @@ proofs are not deleted without asking the author.
 The first round, with 19 readers and a record for every sentence, was made on 2026-12-23. It used
 far more of the author's plan than its result needed, and is not repeated. What remains is:
 
-1. The findings in [open-findings-20261223.md](open-findings-20261223.md) are checked against the
+1. The findings in [open-findings-20261223.md](https://github.com/pvillela/curry-howard/blob/metatheory/docs/archive/open-findings-20261223.md) are checked against the
    text and worked in, without new readers.
 2. Step 3 is done for the whole chapter.
 3. Two or three readers check what was rewritten since `fe8e619`. They get only these passages and
@@ -129,7 +133,7 @@ on.
 | 2026-12-23 | Test, round 1: agents started from the session | Void: the readers had been shown the author's remarks on the test passages |
 | 2026-12-23 | Test, round 2: separate processes, one reader for each text | Failed: 2 of 5, 2 of 4 and 1 of 4 findings. The readers left out what they could work out by themselves. The instructions were split in two and made stricter |
 | 2026-12-23 | Test, round 3: one foundations reader and two sentence readers for each text | Passed: 5 of 5, 4 of 4 and 3 of 4 findings. Missed: 3 (b), $k$ where $k + 1$ is needed. All other findings were read, and far fewer than half are wrong. Many of them also apply to the present text and are used in the next steps |
-| 2026-12-23 | Foundations: five readers, one for each portion of the chapter and the appendix | No false theorem and no circular proof. Corrections and deletions: [changes-20261223.md](changes-20261223.md). The new passages are still to be reviewed |
+| 2026-12-23 | Foundations: five readers, one for each portion of the chapter and the appendix | No false theorem and no circular proof. Corrections and deletions: [changes-20261223.md](https://github.com/pvillela/curry-howard/blob/metatheory/docs/archive/changes-20261223.md). The new passages are still to be reviewed |
 | 2026-12-23 | Decision of the author: length is not a primary goal, rigour and clarity are | Principle 3 and step 3 changed |
-| 2026-12-23 | Step 4 begun before step 3: 19 sentence readers for the corrected chapter, without §0.7.2 to §0.7.4 | All 19 reports complete, 9 of them in a second run after a usage limit. Worked in up to §0.5.2.3 (`c9a0328`). The rest is in [open-findings-20261223.md](open-findings-20261223.md) |
+| 2026-12-23 | Step 4 begun before step 3: 19 sentence readers for the corrected chapter, without §0.7.2 to §0.7.4 | All 19 reports complete, 9 of them in a second run after a usage limit. Worked in up to §0.5.2.3 (`c9a0328`). The rest is in [open-findings-20261223.md](https://github.com/pvillela/curry-howard/blob/metatheory/docs/archive/open-findings-20261223.md) |
 | 2026-12-23 | The author finds the usage too high, and agrees to a cheaper plan | Step 4 changed |

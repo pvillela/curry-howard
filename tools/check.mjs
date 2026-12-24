@@ -6,14 +6,12 @@
 // - references to sections, theorems, lemmas and corollaries lead somewhere;
 // - a term in bold italics is defined only once in the pages of a chapter;
 // - before its definition, a term occurs only in an introduction, in italics and with a pointer to
-//   its definition in the same sentence (style-rules.md, section 2). Words in ordinaryWords below are
+//   its definition in the same sentence (style-rules-type-first.md, section 2). Words in ordinaryWords below are
 //   not checked. The option --words prints their early occurrences, to be judged by reading;
 // - in a proof with numbered steps, a cited step exists and comes earlier, a case distinction cites
-//   the last step of each case, and a chain cites no numbered step (style-rules.md, section 5);
+//   the last step of each case, and a chain cites no numbered step (style-rules-type-first.md, section 6);
 // - a section with parts opens with a list of them, by their full headings;
-// - the label of a stipulation is not written in parentheses;
-// - a sentence that names M, but no extension and not the meta-level theories, is about the base
-//   theory only. Such sentences are listed in baseTheoryOnly below.
+// - the label of a stipulation is not written in parentheses.
 //
 // Run from the project root:
 //   npm install --no-save --prefix tools @mathjax/src@4.1.3 commonmark@0.31.2
@@ -125,20 +123,6 @@ src.split("\n").forEach((l, k) => {
   }
 });
 
-// The sentences that are meant to be about the base theory only, each given by a part of it.
-const baseTheoryOnly = [
-  "the ***base theory*** $\\mathbf M,$",
-  "The table shows the marks of $\\mathbf M$:",
-  "That of $\\mathbf M$ is called the ***basic vocabulary***.",
-  "In $\\mathbf M,$ there are no defining stipulations.",
-  "$\\mathsf{cond}$ belongs to $\\mathbf M$ itself.",
-  "$\\mathbf M$ itself never changes.",
-  "(natural numbers), added to $\\mathbf M$:",
-  "that is added to $\\mathbf M$ directly",
-  "The theorems of §0.7.1 are theorems of $\\mathbf M.$",
-  "A theory such as $\\mathbf M$ is described",
-  "as a theory like $\\mathbf M.$",
-];
 const lineOf = (k) => src.slice(0, k).split("\n").length;
 const dir = process.argv[2].replace(/[^/]*$/, "") || "./";
 const all = fs
@@ -300,16 +284,8 @@ const checkOrder = () => {
   }
 };
 checkOrder();
-// A section with parts opens with a list of them, by their full headings (style-rules.md, 1.2).
+// A section with parts opens with a list of them, by their full headings (style-rules-type-first.md, 1.2).
 const headings = [...src.matchAll(/^(#+) (\d+(?:\.(?:\d+|[A-Z]))+) (.*)$/gm)];
-// The introduction of the chapter lists the sections of its parts, with the same headings.
-if (/00-metatheory\.md$/.test(process.argv[2])) {
-  const listed = [...src.matchAll(/^- \*([A-Z][^*]*)\* \(§(0\.\d+)\)/gm)].map((m) => `${m[2]} ${m[1]}`);
-  const real = ["00-1-first-layer.md", "00-2-second-layer.md"].flatMap((f) =>
-    [...fs.readFileSync(process.argv[2].replace(/[^/]*$/, "") + f, "utf8").matchAll(/^## (0\..*)$/gm)].map((m) => m[1]),
-  );
-  if (listed.join() != real.join()) say("list", "the sections of the parts are not listed by their headings");
-}
 const counts = "zero one two three four five six seven eight nine ten".split(" ");
 headings.forEach((h, k) => {
   const parts = [];
@@ -334,18 +310,5 @@ for (const m of src.matchAll(/\*\*\*([^*]+)\*\*\*/g)) {
   if (elsewhere.has(w)) say(lineOf(m.index), `"${w}" is also defined in ${elsewhere.get(w)}`);
   if (defined.has(w)) say(lineOf(m.index), `"${w}" is already defined in line ${defined.get(w)}`);
   else defined.set(w, lineOf(m.index));
-}
-for (const m of src.matchAll(/(?:(?!\n\s*\n|\n\s*(?:-|\d+\.|\|)\s)[^])+/g)) {
-  let at = m.index;
-  for (const part of m[0].split(/(?<=[.:?]\$?)(?=\s+[A-Z*$§"])/)) {
-    const q = part.replace(/\s+/g, " ");
-    if (
-      /\\mathbf M(?!\()/.test(q) &&
-      !/extension|extend|meta-level theor/.test(q) &&
-      !baseTheoryOnly.some((b) => q.includes(b))
-    )
-      say(lineOf(at + part.search(/\S/)), "names only M:" + q);
-    at += part.length;
-  }
 }
 console.log(`${n} formulas, ${bad} problems, GitHub cost ${cost} (file view stops at 2000)`);
