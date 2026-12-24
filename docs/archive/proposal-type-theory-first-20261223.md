@@ -235,7 +235,7 @@ its own rules, which later turn out to be instances of this form.
 | 15. Normalization and consistency | 7 | The short proof of consistency comes first. Tait's method is one proof for all types, and not one for each. |
 | 16. Cartesian closed categories | 6 | Little |
 | 17. System F | 8 | Little. Strong normalization is still cited. |
-| 18. Dependent types as an object | 9 | A smaller theory, λP, is studied inside $\mathbf T.$ The reader already knows dependent types. |
+| 18. Dependent types as an object | 9 | First-order logic and a smaller type theory, λP, are defined inside $\mathbf T$ and compared, as planned. The reader already knows dependent types. Chapter 24 uses this first-order logic for ZFC. |
 | 19, 20. Type inference | 10, 11 | Little. The chapter also explains how $\mathbf T$ itself is checked by a computer. |
 
 ### 4.3 Part III. Beyond the theory
