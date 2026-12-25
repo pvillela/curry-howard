@@ -102,6 +102,13 @@ keep a sentence that says nothing.
 - No run-on paragraphs.
 - Content with several parts is laid out as bullets, numbered steps or a table. A list of more than
   three items is not written as running prose, except for the list of parts that opens a section.
+- Each row of a table can be understood without the other rows. Its first cell says in full what the
+  row is about. It does not refer to the row above ("this statement"), and it is not a fragment that
+  leaves open what is meant ("given by"). In a table that compares things, a question is often the
+  clearest first cell. What does not fit into a cell is explained below the table.
+- A comparison says the same kind of thing about both sides. For example, what one theory can state is
+  compared with what the other can state, and not with what can be proved about the other. What is
+  true of both sides is not presented as a difference.
 
 ### 3.2 Definite wording
 
@@ -109,6 +116,11 @@ keep a sentence that says nothing.
   absurd. For example, "the rules do not distinguish capital letters from small ones" can mean that
   $a$ and $A$ are the same letter. Say instead: "The letters $a$ and $A$ are
   different. Each may stand for any expression."
+- **Clear pronouns.** A word such as "it" or "this" is used only if there is one thing that it can
+  refer to. Otherwise, the noun is repeated.
+- **The same words for the same thing.** If something has been explained as a function between types,
+  its arguments and values are called elements of these types. The text does not change to another
+  way of speaking and leave the connection to the reader.
 - **The exact word.** A word is used in its ordinary meaning. "To distinguish" means to tell things
   apart. A proof that treats two cases is *based on two alternatives*.
 - **Standard terms.** If there is a standard term, such as *intuitionistic logic*, *law of excluded
@@ -499,6 +511,9 @@ and the rule is made general enough to cover similar passages.
 | Proofs that did not name the rules of logic, and did not end suppositions, cases and choices | The rules differ from the original ones. Rigour, precision and clarity come before brevity | §6.1, §6.4, §6.6, §8 |
 | Chapters 1 to 3, without an introduction to theories, languages and metatheory; "the description" used without being explained | Preliminaries of the earlier book were lost. A version that suits $\mathbf T$ is needed | §4.2 |
 | Statements, rules of logic and proofs, written with the words "and", "or", "if", "for every" and "for some" | Why words, and not the logical signs of the earlier book? With words, it was not fixed how statements are grouped. | §4.4 |
+| "This statement" and "Given by", as the first cells of rows in the table of §0.1.3 | Not understood | §3.1 |
+| The formula of set theory that says that $a$ is not an element of $A,$ compared with the fact that a judgment cannot be concluded in $\mathbf T$ | Compares apples and oranges: one is a statement of a theory, the other a statement about a theory | §3.1 |
+| "It takes proofs of statements of certain forms to a proof of a statement of a certain form", about a rule as a function | "It" has two possible references, and "proofs of statements" is not connected with the elements of types, which functions map | §3.2 |
 
 ## 10. Decisions for the later chapters
 

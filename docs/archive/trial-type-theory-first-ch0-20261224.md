@@ -70,20 +70,43 @@ elements of which types is called a ***type theory***.
 
 The table compares it with set theory:
 
-| | Set theory | $\mathbf T$ |
+| Question | Set theory | $\mathbf T$ |
 |---|---|---|
-| Speaks about | sets | types and their elements |
-| Basic statement | $a$ is an element of the set $A$ | $a$ is an element of the type $A$ |
-| This statement | is a formula. It can be negated, and joined with others by "if" and "or". | is not a formula. Inside $\mathbf T,$ it can only be concluded by a rule. |
-| Given by | rules of logic, and axioms about sets | rules for each kind of type |
-| Functions | are certain sets | are elements of certain types, and values are calculated by the rules |
-| Logic | comes first, and is used to speak about sets | is not presupposed |
+| What are the statements of the theory called? | formulas | judgments |
+| What does the theory speak about? | sets | types and their elements |
+| What is its simplest kind of statement? | that $a$ is an element of the set $A$ | that $a$ is an element of the type $A$ |
+| Can the statement that $a$ is an element of $A$ be a part of a longer statement, for example of one that says: if $a$ is an element of $A,$ then $a$ is an element of $B$? | Yes. Longer formulas are built from shorter ones with the signs of logic. | No. $\mathbf T$ has no signs that join judgments or negate them. |
+| What has to be written down to say exactly which theory it is? | its language, the rules of logic, and the axioms about sets | its language and its rules of inference; there are no axioms |
+| What is a function? | a set of a certain kind | an element of a type of functions; its values are calculated by the rules |
+| Is logic part of the theory from the beginning? | Yes. The axioms about sets are written with the signs of logic. | No. |
+
+- *Negation.* Set theory has a formula that says that $a$ is an element of $A,$ and another one that
+  says that $a$ is not an element of $A.$ $\mathbf T$ has a judgment that says that $a$ is an element
+  of $A,$ but none that says that it is not.
+- *Rules.* Set theory has few rules of inference, and what it says about sets is in its axioms. In
+  $\mathbf T,$ the rules do this work. For example, the rules for functions say when there is a type
+  of functions, how its elements are written, how a function is applied, and which value it then
+  has. There are also a few rules that concern all types.
 
 **Where the logic comes from.** If $\mathbf T$ has no formulas, it is not clear how it can express
 and prove, for example, that every number has a certain property. The answer is the main subject of
-this book: propositions can be understood as types, and their proofs as elements of these types.
-This is called the ***Curry–Howard correspondence***. A later chapter introduces it. Until then,
-$\mathbf T$ is a theory about types and elements, and nothing more.
+this book. It is called the ***Curry–Howard correspondence***:
+
+| In logic | In $\mathbf T$ |
+|---|---|
+| a proposition | a type |
+| a proof of the proposition | an element of this type |
+
+**Example.** Let the propositions $p$ and $q$ be understood as the types $A$ and $B.$ Then the
+proposition "if $p,$ then $q$" is understood as the type of the functions from $A$ to $B.$ An element
+of this type is a function that takes each proof of $p$ to a proof of $q.$
+
+**Propositions and judgments.** Under the correspondence, a proposition is a type, and not a judgment.
+The judgment that $a$ is an element of the type $A$ then says that $a$ is a proof of the proposition
+$A.$ So the judgments remain the only statements of $\mathbf T.$
+
+A later chapter introduces the correspondence. Until then, $\mathbf T$ is a theory about types and
+elements, and nothing more.
 
 ## 0.2 Object language and metalanguage
 
@@ -94,15 +117,22 @@ To describe a theory, we need a language in which we speak about it. So two lang
 - The ***metalanguage*** is the language in which we speak about it. Here, this is English with some
   mathematical notation.
 
-**Example.** The object language is that of arithmetic. In the object language, there is the formula
-$1 + 1 = 2.$ It says something about numbers. In the metalanguage, there is this sentence: the
-formula $1 + 1 = 2$ has five signs, and is a theorem of Peano arithmetic. It says something about a
-formula.
+**Example.** Consider a theory of arithmetic. Its formal language has, among others, the signs $1,$
+$2,$ $+$ and $=.$
 
-**Equal and the same.** In the example, $1 + 1$ and $2$ are different lists of signs. One has three
-signs, and the other has one. But arithmetic proves that they are equal, because they stand for the
-same number. So *the same list of signs* and *equal according to the theory* are different things.
-The first is a matter of the metalanguage, and the second of the object language.
+- *A statement in the object language* is the formula $1 + 1 = 2.$ It is about numbers: it says that
+  the sum of 1 and 1 is 2.
+- *Two statements in the metalanguage* are the English sentences "The formula $1 + 1 = 2$ consists of
+  five signs" and "The formula $1 + 1 = 2$ is a theorem of this theory". They are about the formula,
+  and not about numbers.
+
+**Equal and the same.** In the example, $1 + 1$ and $2$ are different lists of signs: one has three
+signs, and the other has one. But they stand for the same number. These two facts are stated in
+different languages:
+
+- That $1 + 1$ and $2$ are *different lists of signs* is said in the metalanguage.
+- That the numbers they stand for are *equal* is said in the object language, by the formula
+  $1 + 1 = 2.$
 
 **Metatheory.** To speak about a theory is one thing, and to prove something about it is another.
 For this, we need to say what we take as given, and how we reason. The metalanguage together with
@@ -123,11 +153,43 @@ and *How a system is introduced* (§0.3.3).
 
 | Level | What it is about | How something is proved there |
 |---|---|---|
-| 1. The ***description*** | signs, and lists of signs, above all the expressions of $\mathbf T$ and the proofs in $\mathbf T$ | in English, by what chapter 1 takes as given |
-| 2. $\mathbf T$ | types and their elements | by the rules of $\mathbf T$ (chapter 3) |
+| 1. The ***description*** | numbers, signs and lists of signs | in English, from what chapter 1 takes as given |
+| 2. $\mathbf T$ | types and their elements | by the rules of $\mathbf T$ |
 | 3. The ***systems studied in*** $\mathbf T$ | whatever the system is meant to speak about | by the rules of the system |
 
 On the third level are, for example, logics, other type systems, and set theory.
+
+**How** $\mathbf T$ **and the systems are described.** $\mathbf T$ is described on the first level,
+in English. The systems are described on the second level, in $\mathbf T.$ The table says what the
+statements, proofs and rules of $\mathbf T$ are in the description, and what the statements, proofs
+and rules of a system are in $\mathbf T$:
+
+| Part of a theory | For $\mathbf T,$ expressed in the description | For a system, expressed in $\mathbf T$ |
+|---|---|---|
+| A statement | is a judgment, which is a list of signs. | is an element of a type, the type of the statements of the system. |
+| A proof of a statement | is a list of judgments. Each of them is concluded by a rule from judgments before it, and the last one is the statement. | is an element of another type, the type of the proofs of this statement. There is one such type for each statement. |
+| A rule | is a statement of the description. It has the form: if judgments of certain forms are theorems of $\mathbf T,$ then a judgment of a certain form is a theorem of $\mathbf T.$ | is a function between types of proofs. Its arguments are proofs of the statements from which the rule concludes. Its value is a proof of the statement that is concluded. |
+
+There is no level above the description. Chapter 1 states in English what the description takes as
+given, and which rules of logic it uses.
+
+**Example (two rules).** The first example is a rule of $\mathbf T,$ and shows how it is stated in the
+description. The second is a rule of a logic, and shows how it is expressed in $\mathbf T.$
+
+- *A rule of* $\mathbf T$ *is a statement in the description.* The rule for applying a function is this
+  statement: for all expressions $f,$ $a,$ $A$ and $B,$ if $f : A \to B$ and $a : A$ are
+  theorems of $\mathbf T,$ then $f\ a : B$ is a theorem of $\mathbf T.$ Here, $a : A$ is the judgment
+  that $a$ is an element of the type $A,$ $A \to B$ is the type of the functions from $A$ to $B,$ and
+  $f\ a$ is the value of $f$ for $a.$
+- *A rule of a logic is a function in* $\mathbf T.$ Take the rule that $q$ may be concluded from
+  $p \to q$ and $p,$ where $p \to q$ is read as: if $p,$ then $q.$ The formulas $p,$ $q$ and $p \to q$
+  are elements of the type of the formulas of the logic. For all formulas $p$ and $q,$ this
+  function has two arguments: an element of the type of the proofs of $p \to q,$ and an element of
+  the type of the proofs of $p.$ Its value is an element of the type of the proofs of $q.$
+
+**Comparison with the correspondence.** In §0.1.3, a proposition is itself understood as a type, and
+the elements of this type are its proofs. For a statement of a system, there are two things: the
+statement, which is an element of a type, and the type of the proofs of the statement.
 
 So $\mathbf T$ has two roles:
 
@@ -138,7 +200,8 @@ So $\mathbf T$ has two roles:
 **Example.** Take a logic with a formula $p \to p,$ which is read as: if $p,$ then $p.$ That this
 formula has a proof in the logic appears on all three levels:
 
-1. In the logic, there is a proof of $p \to p.$ It is a list that follows the rules of the logic.
+1. In the logic, there is a proof of $p \to p.$ This proof is a list of formulas (§0.1.1). Each of them
+   is concluded by a rule of the logic from formulas before it, and the last one is $p \to p.$
 2. In $\mathbf T,$ there is a type whose elements are the proofs of $p \to p$ in the logic. The
    proof on the third level is written as an expression $d$ of $\mathbf T,$ and it is shown by the
    rules of $\mathbf T$ that $d$ is an element of this type.
