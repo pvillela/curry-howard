@@ -9,7 +9,7 @@ independent reader.
 
 - *Chapter 0* is in a file of its own,
   [trial-type-theory-first-ch0-20261224.md](trial-type-theory-first-ch0-20261224.md). It says what a
-  theory is, and how $\mathbf T,$ its description and the systems studied in it are related.
+  theory is, and how the Description, $\mathbf T$ and the systems studied in $\mathbf T$ are related.
 - *Chapter 1* is in a file of its own,
   [trial-type-theory-first-ch1-20261223.md](trial-type-theory-first-ch1-20261223.md). It says what
   is taken as given, and proves what the other chapters need about numbers and lists.
@@ -20,14 +20,14 @@ independent reader.
 # Chapter 2. Expressions
 
 Chapters 2 and 3 describe the theory $\mathbf T.$ Like every theory, it has a formal language and
-rules of inference (§0.1.1). The description has two parts:
+rules of inference (§0.1.1). So two things have to be described:
 
 - *What can be written.* Whatever $\mathbf T$ speaks about is written as a string of signs of a
   certain kind, an *expression* (Definition 2.1). This is the subject of chapter 2.
-- *What can be concluded.* The rules of $\mathbf T$ say what may be concluded from what. For
-  example, one rule says: if we have that $a$ is equal to $b,$ we may conclude that $b$ is equal to
-  $a.$ They are not the rules of logic of §1.1.5.2, by which we prove statements about $\mathbf T.$
-  The rules are the subject of chapter 3.
+- *What can be concluded.* The rules of $\mathbf T$ say what may be concluded from what. For example,
+  one rule says: if we have concluded that $a$ is equal to $b,$ then we may also conclude that $b$
+  is equal to $a.$ The rules of $\mathbf T$ are the subject of chapter 3. They are different from
+  the rules of logic of §1.1.5.2, by which we prove statements about $\mathbf T.$
 
 To state the rules, we need two functions on strings of signs: *renaming* (Definition 2.5) and
 *substitution* (Definition 2.6). So they are defined in this chapter. It has seven sections:
@@ -35,16 +35,16 @@ To state the rules, we need two functions on strings of signs: *renaming* (Defin
 - *What the theory speaks about* (§2.1);
 - *The signs* (§2.2);
 - *The forms of expressions* (§2.3);
-- *Unique reading* (§2.4), on why each of them has only one form, and on how to define functions for
-  all of them;
+- *Unique reading* (§2.4), on why a string of signs can have only one of these forms, and on how to
+  define a function by one equation for each form;
 - *Abbreviations* (§2.5);
 - *Free and bound variables* (§2.6);
 - *Substitution* (§2.7).
 
 ## 2.1 What the theory speaks about
 
-This section says what the theory is meant to be about. It helps to understand the definitions and
-rules that follow. But neither they nor any proof uses it.
+This section says what $\mathbf T$ is meant to be about. It helps the reader to understand the
+definitions and rules that follow. But no definition, rule or proof uses this section.
 
 **Types and elements.** $\mathbf T$ speaks about types and their elements (§0.1.3). Each element is
 an element of a type. In this trial, there are two kinds of types. They are described next.
@@ -55,26 +55,26 @@ $\mathsf U_2$ and so on. Each of them is an element of the next: $\mathsf U_0$ i
 $\mathsf U_1,$ and so on.
 
 **Functions.** $\mathbf T$ also speaks about functions. These are not the functions of §1.1.3, which
-belong to the description of $\mathbf T.$ From here on, a *function of the description* is one in
-the sense of §1.1.3. The word *function* alone means a function that $\mathbf T$ speaks about.
+belong to the Description. From here on, a *function of the Description* is one in the sense of
+§1.1.3. The word *function* alone means a function that $\mathbf T$ speaks about.
 
 Let $A$ and $B$ be types. A function from $A$ to $B$ gives an element of $B$ for each element of
-$A.$ As for the functions of the description, the element of $A$ is called the argument, and what
+$A.$ As for the functions of the Description, the element of $A$ is called the argument, and what
 the function gives for it is called its value for this argument. The functions from $A$ to $B$ are
 the elements of a type, called a ***function type***.
 
 **Dependent functions.** The type of the value may be different for different arguments. For
 example, there is a function that takes each type $A$ in $\mathsf U_0$ to the function from $A$ to
 $A$ whose value is always its argument. Its value for $A$ is a function from $A$ to $A,$ so the type
-of the value depends on $A.$ The functions whose values have such types are also the elements of a
-function type.
+of the value depends on $A.$ A function for which the type of the value depends on the argument is
+called a ***dependent function***. Dependent functions, too, are the elements of function types.
 
 ## 2.2 The signs
 
 The table shows the signs that are used in this chapter. Each of them, with its number if it has
 one, is a single sign (§1.1.1). The three other signs of §1.1.1, $\vdash,$ $\equiv$ and
-$\mathsf{ctx},$ are used only in chapter 3. The comma is not a sign of $\mathbf T.$ It only belongs
-to our way of writing lists (§1.4.2).
+$\mathsf{ctx},$ are used only in chapter 3. The comma is not a sign of $\mathbf T,$ but only a part
+of our way of writing lists (§1.4.2).
 
 | Signs | Name | Used for |
 |---|---|---|
@@ -118,7 +118,7 @@ such as $b'$ or $A_1,$ ranges over the same things as the letter itself.
 | $s, t, u$ | strings of signs |
 | $i, j, k, l, m, n$ | numbers |
 | $r$ | objects of any kind |
-| $F, G$ | functions of the description |
+| $F, G$ | functions of the Description |
 | $X, Y, Z$ | terms, in the sense of §1.1.2 |
 
 A small letter and its capital, such as $a$ and $A,$ are two different letters. We use $A,$ $B$ and
@@ -127,8 +127,8 @@ rules, each letter may stand for anything in its row of the table, so $a$ may al
 and $A$ for something that is not a type. Why there are no separate letters for types is explained
 at the end of this section.
 
-Different letters may stand for the same thing. Where they must stand for different things, this is
-said.
+Different letters may stand for the same thing. Where two letters must stand for different things,
+the text says so.
 
 **Statements about expressions.** $\mathrm{Expr}(s)$ says that $s$ is an expression. It is the
 statement $\mathrm{Ind}(s)$ of Definition 1.17 for the inductive definition above. In that
@@ -163,8 +163,8 @@ $\bigwedge$ introduction. And after "Take such an $a$", $\mathrm{Expr}(a)$ is in
 2. $\mathsf v_0$ is an expression, because it is a variable.
 3. So $(\lambda \mathsf v_0 : \mathsf U_0.\ \mathsf v_0)$ has the form $(\lambda x : A.\ b),$ where $x$ is $\mathsf v_0,$ $A$ is the expression of step 1, and $b$ is the expression of step 2.
 
-It is an abstraction, and consists of eight signs. It stands for the function that gives each type
-in $\mathsf U_0$ itself as its value.
+This expression is an abstraction, and consists of eight signs. It stands for the function that
+gives each type in $\mathsf U_0$ itself as its value.
 
 **Example.** The expression in the last row of this table is built with all five forms. Each row
 uses only expressions from the rows above it:
@@ -189,9 +189,9 @@ only one sign.
 
 **Types are written as expressions.** There is no separate kind of strings of signs for types. Some
 expressions stand for types, such as $\mathsf U_0.$ Others stand for elements that are not types,
-such as the function in the first example. The form of an expression does not always show which of
-the two is the case. For example, a variable can stand for a type or for a function. So the forms of
-expressions do not settle whether $A$ stands for a type. The rules of chapter 3 do.
+such as the function in the first example. The form of an expression does not always show whether
+the expression stands for a type. For example, a variable can stand for a type or for a function.
+Whether an expression stands for a type is concluded by the rules of chapter 3.
 
 When we speak of the type $A,$ we mean the type for which the expression $A$ stands. In the same
 way, the element $a$ is the element for which the expression $a$ stands.
@@ -216,7 +216,9 @@ $\bigwedge a\ P(a)$ is proved for a property $P$ of strings of signs if these st
 A proof of this kind is called a proof by ***induction on expressions***. It has one part for each
 form, in place of the parts *Base* and *Step*.
 
-**The idea.** To find the end of a direct part, we go through the string of signs from its first
+**The idea.** Take the string of signs of an application $(a\ b).$ To find its direct parts, we have
+to find out where $a$ ends and $b$ begins. For abstractions and function types, we have the same
+problem with $A.$ To find the end of a direct part, we go through the string of signs from its first
 sign on, and count how many parentheses are open. The direct part ends as soon as this number is 0.
 For example, take the string
 $\ulcorner\ \mathsf v_0\ \mathsf v_1\ \urcorner\ \mathsf v_2\ \urcorner.$ It begins with the
@@ -226,12 +228,12 @@ expression $(\mathsf v_0\ \mathsf v_1)$:
 |---|---|---|---|---|
 | Parentheses open after it | 1 | 1 | 1 | 0 |
 
-The number 0 is reached after four signs. These are the expression $(\mathsf v_0\ \mathsf v_1).$ The
-rest of the string is $\mathsf v_2\ \urcorner.$
+The number 0 is reached after four signs. These four signs are the expression
+$(\mathsf v_0\ \mathsf v_1).$ The rest of the string is $\mathsf v_2\ \urcorner.$
 
 **Definition 2.2 (part and rest).** Suppose that $k$ parentheses are open before the sign $p.$ The
-number that is open after it is given by the function $\mathrm{open},$ which is defined by cases on
-$p$:
+number of parentheses that are open after $p$ is the value $\mathrm{open}(p, k).$ The function
+$\mathrm{open}$ is defined by cases on $p$:
 
 | $p$ | $\mathrm{open}(p, k)$ |
 |---|---|
@@ -239,8 +241,11 @@ $p$:
 | $\urcorner$ | $\mathrm{pred}(k),$ that is, the number before $k$ (§1.1.3.3) |
 | any other sign | $k$ |
 
-The functions $\mathrm{part}$ and $\mathrm{rest}$ are defined by recursion on their first argument.
-For $\varepsilon,$ both values are $\varepsilon.$ For $p\ s,$ let $m$ be $\mathrm{open}(p, k)$:
+Suppose that $k$ parentheses are open before the string $s.$ The value $\mathrm{part}(s, k)$ is the
+beginning of $s$ up to the first sign after which no parenthesis is open, and $\mathrm{rest}(s, k)$
+is what follows in $s.$ If there is no such sign, the values are $s$ and $\varepsilon.$ The
+functions $\mathrm{part}$ and $\mathrm{rest}$ are defined by recursion on their first argument. For
+$\varepsilon,$ both values are $\varepsilon.$ For $p\ s,$ let $m$ be $\mathrm{open}(p, k)$:
 
 | Value | if $m$ is 0 | otherwise |
 |---|---|---|
@@ -251,8 +256,9 @@ For $\varepsilon,$ both values are $\varepsilon.$ For $p\ s,$ let $m$ be $\mathr
 $\ulcorner\ \mathsf v_0\ \mathsf v_1\ \urcorner,$ and $\mathrm{rest}(s, 0)$ is
 $\mathsf v_2\ \urcorner.$
 
-Two properties of a string $s$ are used below. They say what happens when we read $s\ t$ with no
-parenthesis open, and with $k + 1$ parentheses open:
+Two properties of a string $s$ are used below. $Q_0(s)$ says what $\mathrm{part}$ and
+$\mathrm{rest}$ give for $s\ t$ if no parenthesis is open before $s.$ $Q_1(s)$ says what they give
+if $k + 1$ parentheses are open before $s$:
 
 - $Q_0(s)$ is $\bigwedge t\ (\mathrm{part}(s\ t, 0) = s \curlywedge \mathrm{rest}(s\ t, 0) = t).$
 - $Q_1(s)$ is
@@ -343,11 +349,11 @@ $\ulcorner\ (s\ \urcorner\ t).$
 
 **The first two signs.** For a string of signs $s,$ we write $\mathrm{first}(s)$ for
 $\mathrm{first}(s, \mathsf{ctx}).$ The first two signs of a string $c$ are $\mathrm{first}(c)$ and
-$\mathrm{first}(\mathrm{tail}(c)).$ They show which form an expression has. The table gives a
-property for each form, by the numbers of the function $\mathrm{class}$ (§1.3.2). In the property
-for applications, $K(p)$ is
-$\mathrm{class}(p) = 9 \curlyvee \mathrm{class}(p) = 10 \curlyvee \mathrm{class}(p) = 2.$ So it says
-that $p$ is a variable, a universe sign or $\ulcorner.$
+$\mathrm{first}(\mathrm{tail}(c)).$ These two signs show which form an expression has. The table
+gives a property for each form, by the numbers of the function $\mathrm{class}$ (§1.3.2). In the
+property for applications, $K(p)$ is
+$\mathrm{class}(p) = 9 \curlyvee \mathrm{class}(p) = 10 \curlyvee \mathrm{class}(p) = 2.$ So $K(p)$
+says that $p$ is a variable, a universe sign or $\ulcorner.$
 
 | Form | Property of $c$ | Its meaning |
 |---|---|---|
@@ -368,8 +374,8 @@ that $p$ is a variable, a universe sign or $\ulcorner.$
 
 So every expression has only one form: the property for its form is true [part 2], and none of the
 others is [part 3]. There is also only one choice of the variable $x,$ of the number $i$ and of the
-direct parts [parts 4 to 6]. For the forms $x$ and $\mathsf U_i,$ this is given under the name Signs
-(§1.1).
+direct parts [parts 4 to 6]. For the forms $x$ and $\mathsf U_i,$ that there is only one choice is
+given under the name Signs (§1.1).
 
 *Proof of part 1.*
 
@@ -480,7 +486,7 @@ $b,$ and $B'$ for $b'.$ ∎
 
 **Functions of expressions.** We often want to define a function by one equation for each form of
 expressions. For example, let $\mathrm{lam}(c)$ be the number of abstractions in the expression $c.$
-It is natural to define it as follows:
+It is natural to define $\mathrm{lam}$ as follows:
 
 | Form of $c$ | $\mathrm{lam}(c)$ |
 |---|---|
@@ -493,7 +499,8 @@ For example, let $c$ be $((\lambda \mathsf v_1 : \mathsf U_0.\ \mathsf v_1)\ \ma
 value for the abstraction is $0 + 0 + 1,$ so the value for $c$ is $1 + 0,$ which is 1.
 
 But an expression is a list of signs, and §1.1.3.4 allows recursion only from $p :: s$ to $s,$ and
-not to the direct parts. The next lemma shows that such a definition gives a function nevertheless.
+not to the direct parts. The next lemma shows that a definition by one equation for each form gives
+a function nevertheless.
 
 **Lemma 2.3 (recursion on expressions).**
 
@@ -502,10 +509,10 @@ $E$ is one of these terms:
 
 $$x \qquad \mathsf U_i \qquad (a\ b) \qquad (\lambda x : A.\ b) \qquad (\Pi x : A.\ B)$$
 
-The letter $r$ stands for the other arguments of $F.$ There may be none, or several. The five terms
-$R$ are of the same kind, and each contains no other letters than $E$ and $r.$ They may contain
-earlier function symbols, and also $F$ itself, in the form $F(Z, Y).$ But then the following must be
-the case:
+The letter $r$ stands for the other arguments of $F.$ There may be no other arguments, or several.
+The five terms $R$ are of the same kind. Each letter in $R$ is $r,$ or occurs in the term $E$ of the
+same equation. The terms $R$ may contain earlier function symbols, and also $F$ itself, in the form
+$F(Z, Y).$ For each such term $F(Z, Y),$ two conditions must be fulfilled:
 
 1. $F$ does not occur in the terms $Z$ and $Y.$
 2. $\mathrm{Expr}(Z) \curlywedge |Z| < |E|$ has been proved.
@@ -628,8 +635,9 @@ where the letter $c$ stands for expressions.
 
 ## 2.5 Abbreviations
 
-To make expressions easier to read, we allow four abbreviations. They belong to the description.
-When we speak of an abbreviated expression, we mean the expression that it stands for.
+To make expressions easier to read, we allow four abbreviations. The abbreviations belong to the
+Description, and not to $\mathbf T.$ When we speak of an abbreviated expression, we mean the
+expression that it stands for.
 
 **Outer parentheses.** The parentheses around a whole expression are omitted if it stands alone.
 They are also omitted around a direct part that stands between a colon and a dot, or after a dot.
@@ -640,9 +648,9 @@ They are also omitted around a direct part that stands between a colon and a dot
 expression.
 
 **Arrows.** If $x$ does not occur in $B,$ we want to write $A \to B$ for $\Pi x : A.\ B,$ without
-naming $x.$ But then it has to be clear which variable is meant. We take the variable whose number
-is larger by 1 than the largest number of a variable in $B,$ and $\mathsf v_0$ if there is no
-variable in $B.$
+naming $x.$ So we have to fix which variable $x$ is meant. We take the variable whose number is
+larger by 1 than the largest number of a variable in $B,$ and $\mathsf v_0$ if there is no variable
+in $B.$
 
 **Definition 2.3 (new variable).** The function $\mathrm{next}$ is defined by cases. Its value for
 $\mathsf v_k$ is $k + 1,$ and its value for any other sign is 0. The function $\mathrm{new}$ is
@@ -736,14 +744,15 @@ otherwise:
 | $(\lambda y : A.\ b)$ | $\mathrm{Free}(x, A) \curlyvee y \ne x \curlywedge \mathrm{Free}(x, b)$ |
 | $(\Pi y : A.\ B)$ | $\mathrm{Free}(x, A) \curlyvee y \ne x \curlywedge \mathrm{Free}(x, B)$ |
 
-This is allowed by Lemma 2.3. For example, $\mathrm{Free}(x, a)$ in the third row stands for
-$\mathrm{free}(a, x) = 1,$ and $a$ is a direct part of $(a\ b).$ The statements are decidable
+This definition is allowed by Lemma 2.3. For example, $\mathrm{Free}(x, a)$ in the third row stands
+for $\mathrm{free}(a, x) = 1,$ and $a$ is a direct part of $(a\ b).$ The statements are decidable
 [Lemmas 1.4 and 1.5]. So for each row, $\mathrm{Free}(x, e) \Leftrightarrow P$ [Lemma 1.3], where
 $P$ is the statement in the second column. $\mathrm{Free}(x, e)$ is also decidable, because it is an
 equation between numbers.
 
-In $(\lambda x : A.\ b)$ and $(\Pi x : A.\ B),$ we call $x$ the ***bound*** variable. It only shows
-where the argument is used in $b$ or $B.$ So $\lambda \mathsf v_0 : \mathsf U_0.\ \mathsf v_0$ and
+In $(\lambda x : A.\ b)$ and $(\Pi x : A.\ B),$ we call $x$ the ***bound*** variable. The bound
+variable only shows where the argument is used in $b$ or $B.$ So
+$\lambda \mathsf v_0 : \mathsf U_0.\ \mathsf v_0$ and
 $\lambda \mathsf v_1 : \mathsf U_0.\ \mathsf v_1$ stand for the same function.
 
 **Example.** $\mathsf v_0$ is free in $\lambda \mathsf v_0 : \mathsf v_0.\ \mathsf v_0,$ because it
@@ -851,11 +860,12 @@ sign, and $a[c/x]$ is given by this table:
 | | 3. otherwise | $(\lambda z : A[c/x].\ b\langle z/y \rangle[c/x]),$ where $z$ is the new variable for the string $b\ c$ |
 | $(\Pi y : A.\ b)$ | as for $\lambda$ | as for $\lambda,$ with $\Pi$ in place of $\lambda$ |
 
-This is allowed by Lemma 2.3:
+Definition 2.6 is allowed by Lemma 2.3:
 
 - The conditions are decidable [Definition 2.4, and Lemmas 1.4 and 1.5].
-- $[c/x]$ is applied to direct parts of $a,$ and in condition 3 to $b\langle z/y \rangle.$ This is
-  an expression with the same length as $b$ [Lemma 2.5]. So it is shorter than $a.$
+- $[c/x]$ is applied to direct parts of $a,$ and in condition 3 to $b\langle z/y \rangle.$ The direct
+  parts of $a$ are shorter than $a.$ $b\langle z/y \rangle$ is an expression with the same length as
+  $b$ [Lemma 2.5], so it is shorter than $a$ too.
 
 In condition 3, $z$ occurs neither in $b$ nor in $c$ [Lemma 2.4, and Lemma 1.13, part 3].
 
@@ -959,9 +969,9 @@ $\mathsf v_2.$
 
 # Chapter 3. Judgments and derivations
 
-This chapter gives the rules of $\mathbf T.$ What they allow us to conclude is written as
-*judgments* (Definition 3.2), for example that a certain expression is an element of a certain type.
-It has four sections:
+This chapter gives the rules of $\mathbf T.$ The statements of $\mathbf T$ are called *judgments*
+(Definition 3.2). Many of them say that something is an element of a certain type. The rules say
+which statements of $\mathbf T$ may be concluded from which others. This chapter has four sections:
 
 - *Contexts and judgments* (§3.1);
 - *Derivations and rules* (§3.2), where a *derivation* is defined (Definition 3.3);
@@ -973,15 +983,16 @@ It has four sections:
 **Definition 3.1 (context).** A ***declaration*** is a string of signs $x : A,$ where $x$ is a
 variable and $A$ an expression. A variable $x$ is ***declared*** in a list of declarations if
 $x : A$ is an entry of the list for some $A.$ A ***context*** is a list of declarations in which no
-variable is declared twice. That is, if it is $s, x : A, t,$ then $x$ is declared neither in $s$ nor
-in $t.$
+variable is declared twice. That is, if the context is $s, x : A, t,$ then $x$ is declared neither
+in $s$ nor in $t.$
 
 The letters $\Gamma$ and $\Delta$ range over contexts. We write $\cdot$ for the empty context, and
-$\Gamma, x : A$ for $\Gamma$ with the declaration $x : A$ added at the end. This is a context only
-if $x$ is not declared in $\Gamma.$
+$\Gamma, x : A$ for $\Gamma$ with the declaration $x : A$ added at the end. $\Gamma, x : A$ is a
+context only if $x$ is not declared in $\Gamma.$
 
-A context says which variables may be used, and of which type the element is for which each of them
-stands. A type may contain variables that are declared before it. For example, in the context
+A context says which variables may be used. For each of these variables, the context also names a
+type, and the variable stands for any element of this type. The type in a declaration may contain
+variables that are declared earlier in the context. For example, in the context
 $\mathsf v_0 : \mathsf U_0, \mathsf v_1 : \mathsf v_0,$ the variable $\mathsf v_0$ stands for any
 type in $\mathsf U_0,$ and $\mathsf v_1$ for any element of this type.
 
@@ -998,15 +1009,20 @@ A judgment is a list of strings of signs: the declarations of $\Gamma,$ and then
 This last entry is $\mathsf{ctx},$ $\vdash a : A$ or $\vdash a \equiv b : A.$ We do not write a
 comma before it. The signs $\mathsf{ctx},$ $\vdash$ and $\equiv$ are used only to write judgments.
 
-The last two judgments say this for all elements for which the variables declared in $\Gamma$ can
-stand. What a judgment says helps to understand the rules, but is not used by them.
+Judgments of the last two forms speak about all elements for which the variables declared in
+$\Gamma$ can stand. What a judgment says helps the reader to understand the rules, but the rules do
+not use it.
+
+In a judgment of the last form, $: A$ belongs to both $a$ and $b.$ The judgment does not say that
+$a \equiv b$ is an element of $A.$ There is no expression $a \equiv b$ in $\mathbf T,$ because
+$\equiv$ is used only to write judgments.
 
 **Example.** The following is a judgment:
 
 $$\mathsf v_0 : \mathsf U_0, \mathsf v_1 : \mathsf v_0 \vdash \mathsf v_1 : \mathsf v_0$$
 
-It says: whatever type $\mathsf v_0$ in $\mathsf U_0$ and whatever element $\mathsf v_1$ of it are
-given, $\mathsf v_1$ is an element of $\mathsf v_0.$
+The judgment says: whatever type $\mathsf v_0$ in $\mathsf U_0$ and whatever element $\mathsf v_1$
+of $\mathsf v_0$ are given, $\mathsf v_1$ is an element of $\mathsf v_0.$
 
 **Remark.** Whether something is a judgment depends only on how it is written. What it says need not
 be correct. For example, $\vdash \mathsf U_1 : \mathsf U_0$ is a judgment, although $\mathsf U_1$ is
@@ -1018,11 +1034,12 @@ This section has four parts: *Contexts and variables* (§3.2.1), *Types* (§3.2.
 (§3.2.3), and *Equality* (§3.2.4).
 
 **How to read the rules.** The rules are given in the four tables of §3.2.1 to §3.2.4. Each row is
-one rule. For any choice of what its letters stand for, the judgment in the last column, the
-***conclusion***, follows from the judgments in the second column, the ***premises***, if the other
-conditions there are fulfilled. The letter $J$ stands for $a : A$ or $a \equiv b : A,$ that is, for
-what comes after $\vdash$ in a judgment. $J[c/x]$ is $J$ with the substitution $[c/x]$ carried out
-in each of its expressions.
+one rule. The judgments in the second column are called the ***premises*** of the rule, and the
+judgment in the last column is called its ***conclusion***. The second column can also contain other
+conditions. The rule says, for any choice of what its letters stand for: if the other conditions are
+fulfilled, the conclusion follows from the premises. The letter $J$ stands for $a : A$ or
+$a \equiv b : A,$ that is, for what comes after $\vdash$ in a judgment. $J[c/x]$ is $J$ with the
+substitution $[c/x]$ carried out in each of its expressions.
 
 **Definition 3.3 (derivation).** The ***derivable*** judgments are defined inductively (Definition
 1.16) by these rules. A judgment follows from a list of judgments if it is the conclusion of a rule
@@ -1057,10 +1074,10 @@ before it. It is written as a list of numbered steps.
   rule for $\mathsf U_0 : \mathsf U_0,$ the type $\Pi \mathsf v_0 : \mathsf U_0.\ \mathsf v_0$ would
   have an element: a function that gives an element of every type in $\mathsf U_0.$ This is known as
   Girard's paradox. We do not prove it here.
-- *Function type.* $k$ is the larger of $i$ and $j$ (Definition 1.11). So a function type belongs to
-  a universe that is at least as high as those of its direct parts.
-- *Conversion.* Different expressions can stand for the same type. The rule says that they have the
-  same elements. An example is given in §3.2.3.
+- *Function type.* $k$ is the larger of $i$ and $j$ (Definition 1.11). So a function type belongs to a
+  universe that is at least as high as the universes of $A$ and $B.$
+- *Conversion.* Different expressions $A$ and $B$ can stand for the same type. The rule says that
+  every element of $A$ is then an element of $B.$ An example is given in §3.2.3.
 
 ### 3.2.3 Functions
 
@@ -1105,22 +1122,24 @@ before it. It is written as a list of numbered steps.
 **Remark.** Substitution can turn an arrow into a function type that is not an arrow. For example,
 $\mathsf v_0 \to \mathsf v_0$ stands for $\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0.$ The
 substitution $[\mathsf v_2/\mathsf v_0]$ gives $\Pi \mathsf v_1 : \mathsf v_2.\ \mathsf v_2.$ But
-$\mathsf v_2 \to \mathsf v_2$ stands for $\Pi \mathsf v_3 : \mathsf v_2.\ \mathsf v_2.$ The two
-differ only in the name of the bound variable. The rule *Renaming in types* connects them.
+$\mathsf v_2 \to \mathsf v_2$ stands for $\Pi \mathsf v_3 : \mathsf v_2.\ \mathsf v_2.$ The types
+$\Pi \mathsf v_1 : \mathsf v_2.\ \mathsf v_2$ and $\Pi \mathsf v_3 : \mathsf v_2.\ \mathsf v_2$
+differ only in the name of the bound variable. The rule *Renaming in types* is used to conclude that
+the two types are equal.
 
 ## 3.3 Example: the identity function
 
-This section has three parts: *The function and its type* (§3.3.1), *The type is a type* (§3.3.2),
-and *Computing a value* (§3.3.3).
+This section has three parts: *The function and its type* (§3.3.1), *The universe of the type*
+(§3.3.2), and *Computing a value* (§3.3.3).
 
 The function in the last example of §2.1 is called the ***identity function***. We write
 $\mathsf{id}$ for the expression
 
 $$\lambda \mathsf v_0 : \mathsf U_0.\ \lambda \mathsf v_1 : \mathsf v_0.\ \mathsf v_1$$
 
-It takes a type $\mathsf v_0$ in $\mathsf U_0$ and an element $\mathsf v_1$ of this type, and gives
-$\mathsf v_1.$ The three parts of this section form one derivation. Each step names its rule and the
-earlier steps from which it follows.
+The identity function takes a type $\mathsf v_0$ in $\mathsf U_0$ and an element $\mathsf v_1$ of
+this type, and gives $\mathsf v_1.$ The three parts of this section form one derivation. Each step
+names its rule and the earlier steps from which it follows.
 
 ### 3.3.1 The function and its type
 
@@ -1136,7 +1155,7 @@ earlier steps from which it follows.
 By §2.5, the type in step 8 can also be written
 $\Pi \mathsf v_0 : \mathsf U_0.\ \mathsf v_0 \to \mathsf v_0.$
 
-### 3.3.2 The type is a type
+### 3.3.2 The universe of the type
 
 We show that the type of $\mathsf{id}$ is an element of $\mathsf U_1.$
 
@@ -1151,9 +1170,8 @@ rule Elimination, we would need this type to be an element of $\mathsf U_0.$
 ### 3.3.3 Computing a value
 
 We show that $\mathsf{id}\ \mathsf v_2\ \mathsf v_3$ is equal to $\mathsf v_3$ by computation, if
-$\mathsf v_3$ is an element of a type $\mathsf v_2$ in $\mathsf U_0.$ The context is
-$\mathsf v_2 : \mathsf U_0, \mathsf v_3 : \mathsf v_2.$ In the steps from 14 on, $\Gamma$ stands for
-it.
+$\mathsf v_3$ is an element of a type $\mathsf v_2$ in $\mathsf U_0.$ In the steps from 14 on,
+$\Gamma$ stands for the context $\mathsf v_2 : \mathsf U_0, \mathsf v_3 : \mathsf v_2.$
 
 12. $\mathsf v_2 : \mathsf U_0\ \mathsf{ctx}$ [Declaration, from 2].
 13. $\mathsf v_2 : \mathsf U_0 \vdash \mathsf v_2 : \mathsf U_0$ [Variable, from 12].
@@ -1183,7 +1201,7 @@ To check one step of a derivation, we do the following:
 3. We carry out the substitutions and renamings that the rule contains. We see whether the results are the same strings of signs as those in the step (Lemma 1.12).
 4. We check the other conditions of the rule, for example that a variable is not declared in $\Gamma.$
 
-All of this is done by calculating values of functions of the description and comparing strings of
+All of this is done by calculating values of functions of the Description and comparing strings of
 signs. What the expressions stand for is never used.
 
 **Example.** The table shows what the letters stand for in two steps of §3.3:
@@ -1215,10 +1233,10 @@ type and propositions as types would follow in chapters 4 to 6 of the proposed b
 are statements about all derivations, for example that $A$ stands for a type whenever
 $\Gamma \vdash a : A$ is derivable. They would need proofs by induction on derivations.
 
-**What chapter 0 relies on.** It says that the rules of $\mathbf T$ do not change any more after
-they have been introduced, and that logics are introduced by defining types. This is right because
-$\mathbf T$ gets a general form of inductive definitions (decision 5 in §8 of the proposal). This
-form is not part of the trial.
+**What chapter 0 relies on.** Chapter 0 says that the rules of $\mathbf T$ do not change any more
+after they have been introduced, and that logics are introduced by defining types. Both statements
+are right because $\mathbf T$ gets a general form of inductive definitions (decision 5 in §8 of the
+proposal). This form is not part of the trial.
 
 **What became of the introduction of the earlier book.** The table shows where its parts are now:
 
@@ -1230,7 +1248,7 @@ form is not part of the trial.
 | Marks, symbols and strings | §0.4.1. The expressions of $\mathbf T$ do not speak about strings, so there are no two kinds of strings to keep apart. |
 | Object-level systems as strings | §0.3.3. The formulas of a logic are now elements of a type. |
 | Outside and inside; schematic letters | §0.3.1 and §0.4.2 |
-| Where the description begins; the first three parts of the appendix | §0.5 |
+| Where the Description begins; the first three parts of the appendix | §0.5 |
 | The second layer: sets, interpretations, soundness and consistency | Left out. §0.6 says what is therefore not proved. |
 
 **What was checked.** These checks were made by a program written for this trial, which is not part

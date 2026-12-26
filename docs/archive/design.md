@@ -37,13 +37,13 @@ first college level, need not know logic or type theory, and wants a rigorous fo
 
 | Level | What it is | What may be used there |
 |---|---|---|
-| The description | English, restricted to exact forms of statements | what §1.1 of the book takes as given |
+| The Description | English, restricted to exact forms of statements | what §1.1 of the book takes as given |
 | $\mathbf T$ | the theory in which the book works | the rules of $\mathbf T$ |
 | Systems studied in $\mathbf T$ | logics, λ-calculi, set theory | the rules of the system |
 
 ZFC is not assumed on any level.
 
-### 2.2 The description
+### 2.2 The Description
 
 *Decided.* It is finitary: it speaks only about numbers, signs and lists, and not about sets. What
 is taken as given is stated in §1.1, once and completely:
@@ -85,10 +85,10 @@ that these rules are cases of it.
 
 | Claim | Treatment |
 |---|---|
-| Unique reading, and substitution gives expressions | proved in the description |
+| Unique reading, and substitution gives expressions | proved in the Description |
 | Whether a list of judgments is a derivation can be checked by comparing signs | stated in §0.1.1 of the book, and shown with an example in chapter 3; not proved so far |
 | Consistency, normalization, and decidability of equality by computation | cited, with an exact statement of what was proved for which theory |
-| Why the description cannot be expected to prove consistency | explained in §0.6 of the book, and in chapter 10 |
+| Why the Description cannot be expected to prove consistency | explained in §0.6 of the book, and in chapter 10 |
 
 ### 2.5 Strength notes
 
@@ -211,7 +211,7 @@ with equal values are equal.
 
 ## 4. Rigour
 
-- *Decided.* **Proofs** follow §6 of the style rules. In the description, every step names its rule.
+- *Decided.* **Proofs** follow §6 of the style rules. In the Description, every step names its rule.
   Proofs inside $\mathbf T$ follow §4.1.
 - *Decided.* **No implicit assumptions.** What a proof uses is given in §1.1, is a rule of
   $\mathbf T,$ or has been proved. What is cited is marked as cited, and nothing that is proved
@@ -273,11 +273,11 @@ where they differ. The rendering rules below are constraints that those rules re
 
 - Targets: the site built with mdBook, Typora (LaTeX enabled) and GitHub. Use the MathJax subset that
   all of them render: `$…$`, `$$…$$`, `\dfrac`, `array`.
-- Statements of the description are written with $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$
+- Statements of the Description are written with $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$
   $\Leftrightarrow,$ $\bigwedge,$ $\bigvee,$ $\sim$ and $\sharp,$ as in the earlier book. The signs
   $\wedge,$ $\vee,$ $\to,$ $\forall$ and $\exists$ belong to the logics that are studied.
   *(Decided 2026-12-24.)*
-- Rules of $\mathbf T$ and of the description are set out in tables, with a name for each rule. For
+- Rules of $\mathbf T$ and of the Description are set out in tables, with a name for each rule. For
   the systems of part II, inference rules may also be written as
   `$$\dfrac{\text{premises}}{\text{conclusion}}\ (\textsf{rule})$$`, and derivation trees as nested
   `\dfrac`. No `bussproofs`: GitHub does not load it.
@@ -334,7 +334,7 @@ The chapter plan is that of §4 of the proposal. The file names are *proposed*.
 | File | Content |
 |---|---|
 | `index.md` | Roadmap, dependencies, notation table, historical note, references |
-| `00-theories-and-metatheory.md` | Theories; object language and metalanguage; the three levels; where the description begins |
+| `00-theories-and-metatheory.md` | Theories; object language and metalanguage; the three levels; where the Description begins |
 | `01-numbers-signs-and-lists.md` | What is taken as given; how proofs are written; numbers, lists, inductive definitions |
 | `02-expressions.md` | Signs, expressions, unique reading, free and bound variables, substitution |
 | `03-judgments-and-derivations.md` | Contexts, rules for functions and universes, equality by computation, checking a derivation |
@@ -344,7 +344,7 @@ The chapter plan is that of §4 of the proposal. The file names are *proposed*.
 | `07-proofs-in-english.md` | How a written proof stands for a term, and how it looks in Lean |
 | `08-equality.md` | The type of equalities; 0 is not a successor; deciding equality; what cannot be proved about functions |
 | `09-inductive-definitions.md` | The general form, families, rule induction, inversion |
-| `10-what-the-theory-is.md` | Consistency, strength, normalization, limits of the description; with citations |
+| `10-what-the-theory-is.md` | Consistency, strength, normalization, limits of the Description; with citations |
 
 **Part II. Logics and λ-calculi**
 
@@ -439,7 +439,7 @@ cardinals, constructible sets and forcing.
 |---|---|
 | The base is a metatheory $\mathbf M$ about strings, extended by definitions | One type theory $\mathbf T,$ described from signs (§2) |
 | Theorems about all inductive definitions or all predicates are schemas | Those about all predicates in a universe are single theorems. Those about all inductive definitions stay schemas. |
-| Metatheory of strength Heyting arithmetic, proved consistent with the help of sets | The description has this strength. $\mathbf T$ is much stronger, and its consistency is cited. |
+| Metatheory of strength Heyting arithmetic, proved consistent with the help of sets | The Description has this strength. $\mathbf T$ is much stronger, and its consistency is cited. |
 | Martin-Löf type theory: definitions only, in chapter 9 | It is the theory of the book |
 | Cartesian closed categories before normalization | After it (chapter 16) |
 | Category theory in ZFC | In $\mathbf T$ (chapter 25) |

@@ -1,6 +1,6 @@
 # Chapter 1. Numbers, signs and lists
 
-This chapter says exactly what the description of $\mathbf T$ takes as given (§0.5.3), and proves
+This chapter says exactly what the Description takes as given (§0.5.3), and proves
 from it what the later chapters need. It has five sections:
 
 - *What is taken as given* (§1.1);
@@ -14,9 +14,9 @@ from it what the later chapters need. It has five sections:
 This section has five parts: *Objects* (§1.1.1), *Terms and equations* (§1.1.2), *Function
 definitions* (§1.1.3), *Statements* (§1.1.4), and *Logic and induction* (§1.1.5).
 
-What is taken as given has six names: *Numbers*, *Signs* and *Lists* (§1.1.1), *Functions*
-(Definition 1.3), and *Logic* and *Induction* (§1.1.5). Chapters 1 to 3 use nothing else, and cite
-these names.
+Everything that is taken as given is listed under one of six names: *Numbers*, *Signs* and *Lists*
+(§1.1.1), *Functions* (Definition 1.3), and *Logic* and *Induction* (§1.1.5). Chapters 1 to 3 use
+nothing else, and cite these names.
 
 ### 1.1.1 Objects
 
@@ -64,8 +64,8 @@ $\varepsilon$ by adding first $\mathsf v_1$ and then $\mathsf v_0$ in front.
 This subsection has three parts: *Function symbols* (§1.1.2.1), *Terms* (§1.1.2.2), and *Equations*
 (§1.1.2.3).
 
-What is described here is the notation in which we speak about objects. It does not itself consist
-of objects.
+This subsection describes the notation with which we speak about objects. The notation does not
+itself consist of objects.
 
 #### 1.1.2.1 Function symbols
 
@@ -121,7 +121,7 @@ stand.
 
 **Definition 1.2 (equation, instance).**
 
-1. An ***equation*** is written $X = Y,$ where $X$ and $Y$ are terms of the same kind. $X$ is its ***left side***, and $Y$ its ***right side***. It says that $X$ and $Y$ stand for the same object.
+1. An ***equation*** is written $X = Y,$ where $X$ and $Y$ are terms of the same kind. $X$ is its ***left side***, and $Y$ its ***right side***. The equation says that $X$ and $Y$ stand for the same object.
 2. An ***instance*** of an equation is the result of replacing each letter in it by a term of the same kind. If a letter stands at several places, it is replaced by the same term at each of them.
 
 **Example.** $k + 1 = 0$ is an equation. It is not true for any number $k$ [Numbers (§1.1)].
@@ -139,16 +139,17 @@ function definitions are written* (§1.1.3.5).
 
 #### 1.1.3.1 What a function definition is
 
-Function symbols are introduced one after the other. For each of them, those that have been
-introduced before it are called its ***earlier function symbols***.
+Function symbols are introduced one after the other. For each function symbol, the function symbols
+that have been introduced before it are called its ***earlier function symbols***.
 
 **Definition 1.3 (function definition, function).** A ***function definition*** introduces one new
-function symbol $F,$ with its arguments and the kinds of its arguments and its value. It consists of
-one or more equations, called the ***defining equations*** of $F.$ They have one of the three forms
-that are described in §1.1.3.2, §1.1.3.3 and §1.1.3.4, and each of them fulfills these conditions:
+function symbol $F,$ with its arguments and the kinds of its arguments and its value. The definition
+consists of one or more equations, called the ***defining equations*** of $F.$ The definition has
+one of the three forms that are described in §1.1.3.2, §1.1.3.3 and §1.1.3.4, and each defining
+equation fulfills these conditions:
 
-1. The left side is $F,$ followed by its arguments in parentheses. The letters in it are all different.
-2. The right side is a term of the kind of the value of $F.$ Every letter in it is also in the left side.
+1. The left side is $F,$ followed by its arguments in parentheses. No letter occurs twice in the left side.
+2. The right side is a term of the kind of the value of $F.$ Every letter in the right side is also in the left side.
 3. The right side contains only earlier function symbols. Only the form of §1.1.3.4 allows $F$ itself on the right side, under the conditions stated there.
 
 A ***function*** is a function symbol together with its defining equations. We name it by its
@@ -166,8 +167,8 @@ lists of functions.
 An ***explicit definition*** has one defining equation. On the left side, every argument is a
 letter.
 
-**Example.** The value of $\mathrm{pair}$ is the list of its two arguments. They have the same kind
-$K,$ and the value has the kind list of $K$:
+**Example.** The value of $\mathrm{pair}$ is the list of its two arguments. Both arguments have the
+kind $K,$ and the value has the kind list of $K$:
 
 $$\mathrm{pair}(p, q) = p :: (q :: \varepsilon)$$
 
@@ -291,29 +292,31 @@ others. The letters $P$ and $Q$ stand for statements.
 | $X \ne Y$ | $\sim\negthinspace X = Y$ | $X$ is not $Y$ |
 | $(P \Leftrightarrow Q)$ | $((P \Rightarrow Q) \curlywedge (Q \Rightarrow P))$ | $P$ if and only if $Q$ |
 
-A definition can introduce a sign or a word as a further abbreviation for a statement. Such a word
-begins with a capital letter, and the names of functions begin with a small one.
+A definition can introduce a sign or a word as a further abbreviation for a statement. A word that
+abbreviates a statement begins with a capital letter, and the names of functions begin with a small
+letter.
 
 **What the signs are for.** The signs $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$ $\bigwedge,$
 $\bigvee,$ $\sharp,$ $\sim$ and $\Leftrightarrow$ belong to our notation. They are not signs of
 $\mathbf T,$ and statements are not objects. Later chapters study logics whose formulas contain
-signs such as $\wedge,$ $\vee,$ $\to,$ $\forall$ and $\exists.$ Those belong to the logics that are
-studied. The two groups of signs have similar readings, but must not be confused.
+signs such as $\wedge,$ $\vee,$ $\to,$ $\forall$ and $\exists.$ The signs of these formulas belong
+to the logics that are studied. For example, $\curlywedge$ and $\wedge$ are both read as "and", but
+$\curlywedge$ joins statements of the Description, and $\wedge$ joins formulas of a logic.
 
-The lemmas, and the steps by which we prove them, are written with these signs. In explanations, we also use the
-words in the column *Read*.
+The lemmas, and the steps by which we prove them, are written with the signs $\curlywedge,$
+$\curlyvee$ and so on. In explanations, we also use the words in the column *Read*.
 
 #### 1.1.4.2 Omitting parentheses
 
 The parentheses in Definition 1.4 and in the table of abbreviations are omitted in two cases:
 
-- *Nothing is written beside them.* This is so if the statement stands alone.
-- *The order of strength shows where they belong.* The order goes from the strongest to the weakest:
+- *The statement stands alone.* Then nothing is written beside its outer parentheses, and they are omitted.
+- *The order of strength shows where the parentheses belong.* The order goes from the strongest to the weakest:
   1. $=$ and $\ne,$ and signs that a definition introduces, such as $\le$ (Definition 1.8);
   2. $\bigwedge k,$ $\bigvee k$ and $\sim;$
   3. $\curlywedge;$
   4. $\curlyvee;$
-  5. $\Rightarrow$ and $\Leftrightarrow.$ If one of these joins a statement that is itself formed with one of these, the parentheses of that statement are written.
+  5. $\Rightarrow$ and $\Leftrightarrow.$ If $\Rightarrow$ or $\Leftrightarrow$ joins two statements, and one of the two is itself formed with $\Rightarrow$ or $\Leftrightarrow,$ then the parentheses of this one are written, as in $P \Rightarrow (Q \Rightarrow R).$
 
 To read a statement, we begin with the strongest: first, all equations are formed, then the
 statements with $\bigwedge k,$ $\bigvee k$ and $\sim,$ and so on. The table shows examples:
@@ -329,7 +332,7 @@ The letter $R$ also stands for statements. $P \curlywedge Q \curlywedge R$ stand
 $(P \curlywedge Q) \curlywedge R,$ and likewise for $\curlyvee.$
 
 *Extra parentheses.* Parentheses may also be written around other statements, as in
-$\sim\negthinspace (P).$ They only show where the statement begins and ends.
+$\sim\negthinspace (P).$ Extra parentheses only show where the statement begins and ends.
 
 #### 1.1.4.3 Free letters and properties
 
@@ -343,9 +346,11 @@ statement says something about $k,$ but not about $j.$
 
 **Definition 1.5 (property).** A ***property*** of numbers is a statement in which a letter $k$ for
 numbers can be free. We write $P(k)$ for it. If $X$ is a term of the kind number, then $P(X)$ is
-this statement with $X$ in place of $k.$ If a letter in $X$ also stands after $\bigwedge$ or
-$\bigvee$ in $P(k),$ then another letter is first used there in $P(k).$ Properties of other objects,
-and of several objects, are written in the same way, such as $P(s)$ and $P(j, k).$
+this statement with $X$ in place of $k$ wherever $k$ is free. Before this is done, one change may be
+needed in $P(k).$ If $P(k)$ contains $\bigwedge j$ or $\bigvee j,$ and $j$ is also a letter in $X,$
+then a letter that is used nowhere else is written in place of this $j,$ after $\bigwedge$ or
+$\bigvee$ and in the statement that follows. Properties of other objects, and of several objects,
+are written in the same way, such as $P(s)$ and $P(j, k).$
 
 **Example.** If $P(k)$ is the statement $\mathrm{pred}(k + 1) = k,$ then $P(k + 1)$ is the statement
 $\mathrm{pred}((k + 1) + 1) = k + 1.$
@@ -363,9 +368,10 @@ This subsection has four parts: *The given statements* (§1.1.5.1), *The rules o
 
 #### 1.1.5.1 The given statements
 
-The table writes what is given in §1.1.1 and §1.1.3 as statements, and adds Induction. Each of them
-is given for all objects for which its free letters can stand. So the given statement begins with
-$\bigwedge$ for each of these letters. For example, the first one is $\bigwedge k\ k + 1 \ne 0.$
+The table contains what is given in §1.1.1 and §1.1.3, written as statements, and also Induction.
+Each statement in the table is given for all objects for which its free letters can stand. So,
+written in full, a given statement begins with $\bigwedge$ for each of these letters. For example,
+the first given statement is $\bigwedge k\ k + 1 \ne 0.$
 
 | Name | Statement | For |
 |---|---|---|
@@ -463,15 +469,15 @@ $\sim\negthinspace P,$ then $\sharp,$ and so $P$ [by $\sharp$ elimination].
 **Remark.** What is given in this section, together with the rules, is itself a theory in the sense
 of §0.1.1. It is known as *Heyting arithmetic*, in a form with signs and lists. The functions are
 known as *primitive recursive functions*, and rules like those in the table as *natural deduction*.
-We say this only for readers who know these names. Nothing depends on it.
+These names are mentioned only for readers who know them. Nothing in this book depends on them.
 
 ## 1.2 How proofs are written
 
 This section has six parts: *The layout of a proof* (§1.2.1), *Phrases and rules* (§1.2.2), *Routine
 steps* (§1.2.3), *Chains* (§1.2.4), *Example* (§1.2.5), and *Schemas* (§1.2.6).
 
-From here on, proofs are written in English. Each one stands for a proof in the sense of Definition
-1.6, which is called the ***formal proof***.
+From here on, proofs are written in English. Each proof in English stands for a proof in the sense
+of Definition 1.6, which is called its ***formal proof***.
 
 ### 1.2.1 The layout of a proof
 
@@ -488,13 +494,9 @@ of steps.
   - a definition or a lemma;
   - the numbers of earlier steps, or a supposition or case that is *in force* (§1.2.2);
   - the name of a *routine step* (§1.2.3).
-- A bracket names the one rule of its step. Two things may be added: steps of the kind just named,
-  as in [conjunctions and $\curlyvee$ introduction], and how often the rule is applied, if it is
-  applied several times in a row.
+- A bracket names the one rule of its step. Two things may be added: the names of *routine steps* (§1.2.3), as in [conjunctions and $\curlyvee$ introduction], and how often the rule is applied, if it is applied several times in a row.
 - If a lemma is used with other terms than its letters, the bracket says which terms.
-- Steps that are indented below a step belong to it. A case opens such a list. So do the two parts
-  of a proof by induction, which are called *Base* and *Step*, and the two directions of a statement
-  with $\Leftrightarrow.$
+- Steps that are indented below a step belong to this step. There are such indented steps below a case, below the two parts of a proof by induction, which are called *Base* and *Step*, below the two directions of a statement with $\Leftrightarrow,$ and below the words "We show that" (§1.2.2).
 
 **Letters in lemmas.** A lemma that contains free letters is meant for all objects for which these
 letters stand. For example, a lemma with the text $\mathrm{pred}(k + 1) = k$ would say
@@ -505,8 +507,8 @@ with the rule $\bigwedge$ introduction.
 
 At each point of a proof, certain statements are ***in force***. They are the suppositions that have
 been made, and have not been ended yet. A step with the statement $P$ stands for the sequent: $P$
-from $S,$ where $S$ is the list of the statements in force. The table shows the phrases that change
-this list:
+from $S,$ where $S$ is the list of the statements in force. The table shows the phrases that add a
+statement to this list, or announce that a rule will be used:
 
 | Phrase | What is in force from here on | The rule that ends it |
 |---|---|---|
@@ -515,20 +517,26 @@ this list:
 | $\bigvee k\ P(k)$ […]. Take such a $k.$ | $P(k).$ This is called a ***choice*** of $k.$ | $\bigvee$ elimination |
 | Let $k$ be any number. | nothing is added | $\bigwedge$ introduction, which is announced by these words |
 
+In the next four items, "the step" is the step that uses the rule.
+
 - **$\Rightarrow$ introduction.** The step says which supposition it ends.
 - **$\curlyvee$ elimination.** Each case ends with the statement that is to be proved. The step that
   ends the cases names the statement with $\curlyvee,$ and the last step of each case. If there are
   three or more alternatives, the rule is applied more than once.
-- **$\bigvee$ elimination.** The step says which choice it ends. The letter of the choice must not
-  be free in the statement that is proved, or in the other statements in force.
-- **$\bigwedge$ introduction.** The step says where it was announced. The letter must not be free in
-  the statements that are still in force. If several letters were announced, the rule is applied
-  once for each of them.
-- "Let $k$ be any number, and suppose that $P(k)$" makes both announcements in one step.
+- **$\bigvee$ elimination.** The step says which choice it ends. The letter of the choice must not be
+  free in the statement that is proved, or in the other statements in force.
+- **$\bigwedge$ introduction.** The step says in which earlier step the rule was announced. The letter
+  must not be free in the statements that are still in force. If several letters were announced, the
+  rule is applied once for each of them.
+
+The following phrases and brackets are also used:
+
+- "Let $k$ be any number, and suppose that $P(k)$" announces $\bigwedge$ introduction and makes a
+  supposition in one step.
 - After "Take such a $k$", a later step that cites the choice uses the statement $P(k).$
 - "Case: $\bigvee k\ P(k).$ Take such a $k$" opens a case and makes a choice.
-- "We show that $P$" says what the steps below this line prove. The line has no justification
-  itself. The last of these steps states what has been proved, and later steps cite this last step.
+- "We show that $P$" says what the steps below this line prove. The line has no justification itself.
+  The last of these steps states what has been proved, and later steps cite this last step.
 - [the supposition 2.1] and [the case 2.1] cite the statement that was supposed in step 2.1. A
   supposition $P \curlywedge Q$ may be cited for either part.
 - If a supposition is not needed for the proof of $Q,$ the step $P \Rightarrow Q$ [by $\Rightarrow$
@@ -549,29 +557,30 @@ Some kinds of steps of the formal proof are so common that they are not written 
 own. They are called ***routine steps***. A bracket that contains one names it. These are the first
 five kinds:
 
-- *Suppositions.* A statement in force may be used without naming the rule Supposition. What has
-  been proved may still be used when further statements are in force, by Weakening. These two are
-  not named.
-- *Conjunctions* [conjunctions]. This is $\curlywedge$ introduction and $\curlywedge$ elimination. A
-  supposition $P \curlywedge Q$ also stands for both of its parts. The order and the grouping of
-  statements joined by $\curlywedge$ may be changed. A statement $P \Leftrightarrow Q$ is proved
-  from its two directions in this way.
-- *Using a statement with* $\bigwedge$ *or* $\Rightarrow.$ This may be something that is given, a
-  definition, a lemma, a supposition or an earlier step. The bracket names it. The step stands for
-  $\bigwedge$ elimination, with the terms that the bracket names, and for $\Rightarrow$ elimination,
-  if there are conditions. The bracket names the steps in which the conditions have been proved. The
-  equations of a function definition are used in the same way. If a definition introduces an
-  abbreviation, the step replaces the abbreviation by the statement for which it stands, or the
-  reverse. If this statement begins with $\bigvee,$ the step also contains $\bigvee$ introduction.
-  The bracket then names the term, as in [Definition 1.8, with $i'$ for $i$], or the step from which
-  it can be seen.
-- *Equality* [equality]. This is Reflexivity, Symmetry, Transitivity and Substitutivity (§1.1.5.3).
-- *Equivalence* [equivalence]. Let $P \Leftrightarrow Q$ be proved. Then $P$ may be replaced by $Q$
-  in a statement that is built from $P$ and other statements with $\curlywedge,$ $\curlyvee,$
+- *Suppositions.* A statement in force may be used without naming the rule Supposition. What has been
+  proved may still be used when further statements are in force, by Weakening. Brackets do not name
+  Supposition and Weakening.
+- *Conjunctions* [conjunctions]. The name stands for $\curlywedge$ introduction and $\curlywedge$
+  elimination. A supposition $P \curlywedge Q$ also stands for both of its parts. The order and the
+  grouping of statements joined by $\curlywedge$ may be changed. A statement $P \Leftrightarrow Q$
+  is proved from its two directions in this way.
+- *Using a statement with* $\bigwedge$ *or* $\Rightarrow.$ The statement may be something that is
+  given, a definition, a lemma, a supposition or an earlier step. The bracket names the statement
+  that is used. The step stands for $\bigwedge$ elimination, with the terms that the bracket names,
+  and for $\Rightarrow$ elimination, if there are conditions. The bracket names the steps in which
+  the conditions have been proved. The equations of a function definition are used in the same way.
+  If a definition introduces an abbreviation, the step replaces the abbreviation by the statement
+  for which it stands, or the reverse. If this statement begins with $\bigvee,$ the step also
+  contains $\bigvee$ introduction. The bracket then names the term, as in [Definition 1.8, with $i'$
+  for $i$], or the step from which it can be seen.
+- *Equality* [equality]. The name stands for Reflexivity, Symmetry, Transitivity and Substitutivity
+  (§1.1.5.2 and §1.1.5.3).
+- *Equivalence* [equivalence]. Let $P \Leftrightarrow Q$ be proved. Then $P$ may be replaced by $Q$ in
+  a statement that is built from $P$ and other statements with $\curlywedge,$ $\curlyvee,$
   $\Rightarrow$ and $\sim.$ Also, the grouping may be changed if three or more statements are joined
   by $\curlyvee.$ And if $\sim\negthinspace Q$ has been proved, the statement $P \curlyvee Q$ may be
-  replaced by $P.$ In the formal proof, this uses only the rules for $\curlywedge,$ $\curlyvee$ and
-  $\Rightarrow,$ and $\sharp$ elimination.
+  replaced by $P.$ In the formal proof, such a replacement uses only the rules for $\curlywedge,$
+  $\curlyvee$ and $\Rightarrow,$ and $\sharp$ elimination.
 
 Two more kinds are introduced together with the lemmas on which they rest: one after Lemma 1.1, and
 one after Lemma 1.9.
@@ -619,11 +628,11 @@ Some lemmas are about any property $P$ or any function $F.$ After $\bigwedge,$ t
 letter for properties or functions, because these are not objects. Such a lemma is a ***schema***.
 For each particular property or function, there is one lemma. Its proof is the proof of the schema,
 with this property or function in place of the letter. The statement of a step can depend on the
-particular property or function. If it cannot be written with signs for all of them at once, it is
-described in words.
+particular property or function. If no single statement with signs fits all properties or functions,
+the statement of the step is described in words.
 
-If two proofs or two cases differ only in certain signs and letters, the steps are written for one
-of them. For the other, the text says what is to be exchanged.
+If two proofs or two cases differ only in certain signs and letters, the steps are written only for
+the first one. For the second one, the text says which signs and letters are to be exchanged.
 
 ## 1.3 Numbers
 
@@ -981,8 +990,9 @@ decidable.
 
 **How alternative values are written.** In a function definition, we write the term
 $\mathrm{cond}(F(r), X, Y)$ as: $X$ if $P(r),$ and $Y$ otherwise. We do the same with any term in
-place of $r.$ By parts 2 and 3, it is $X$ if $P(r),$ and $Y$ if $\sim\negthinspace P(r).$ A step
-that uses this cites the definition of the function, and Lemma 1.3.
+place of $r.$ By parts 2 and 3, the value of this term is $X$ if $P(r),$ and $Y$ if
+$\sim\negthinspace P(r).$ A step that uses part 2 or part 3 in this way cites the definition of the
+function, and Lemma 1.3.
 
 **Lemma 1.4 (combined properties).**
 
@@ -1071,7 +1081,8 @@ $H_3(r) = 1 \curlywedge (P(r) \curlyvee Q(r)) \curlyvee H_3(r) = 0 \curlywedge \
 6. $\bigwedge r\ T(r)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 **The functions for comparing numbers.** The value of $\mathrm{le}(j, k)$ is 1 if $j \le k,$ and 0
-otherwise. This is proved in Lemma 1.5. The function is defined by recursion on its first argument:
+otherwise. Lemma 1.5 proves that the function has these values. It is defined by recursion on its
+first argument:
 
 $$\mathrm{le}(0, k) = 1 \qquad\qquad \mathrm{le}(j + 1, k) = \mathrm{cond}(k, \mathrm{le}(j, \mathrm{pred}(k)), 0)$$
 
@@ -1161,10 +1172,11 @@ By Induction on $j,$ where $P(j)$ is $\bigwedge k\ T(j, k).$
 
 We call the test $H$ of part 3 $\mathrm{eq}.$
 
-*Proof of part 4.* The function $\mathrm{sgn}$ finds the sign from the two numbers.
-$\mathrm{sgn}(n, k)$ is $\lambda$ if $n$ is 0; otherwise $\Pi$ if $n$ is 1; otherwise $\ulcorner$
-if $n$ is 2; and so on, in the order of the table above. It is $\mathsf v_k$ if $n$ is
-9, and $\mathsf U_k$ otherwise. The conditions are decidable [part 3].
+*Proof of part 4.* The function $\mathrm{sgn}$ finds a sign $p$ from the two numbers
+$\mathrm{class}(p)$ and $\mathrm{index}(p).$ $\mathrm{sgn}(n, k)$ is $\lambda$ if $n$ is 0;
+otherwise $\Pi$ if $n$ is 1; otherwise $\ulcorner$ if $n$ is 2; and so on, in the order of the table
+above. The value is $\mathsf v_k$ if $n$ is 9, and $\mathsf U_k$ otherwise. The conditions are
+decidable [part 3].
 
 1. We show that $\bigwedge p\ \mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p.$
    1. Let $p$ be any sign.
@@ -1426,8 +1438,9 @@ $1 :: (2 :: (3 :: \varepsilon)).$
 6. $s\ t = \varepsilon \Rightarrow s = \varepsilon \curlywedge t = \varepsilon$ [by $\Rightarrow$ introduction, which ends the supposition 1].
 7. $\bigwedge s \bigwedge t\ (s\ t = \varepsilon \Rightarrow s = \varepsilon \curlywedge t = \varepsilon)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
-**Without parentheses.** From here on, $s\ t\ u$ stands for $s\ (t\ u).$ The same is done with four
-or more lists. By part 2, the grouping can be changed. This is the routine step [grouping].
+**Without parentheses.** From here on, $s\ t\ u$ stands for $s\ (t\ u),$ and $s\ t\ u\ w$ for
+$s\ (t\ (u\ w)),$ and so on. By part 2, the grouping can be changed. Such a change is a routine step
+(§1.2.3). Its name in brackets is [grouping].
 
 **Objects as lists.** Where a list is expected, $p$ stands for the list $p :: \varepsilon$ from here
 on. So $p\ s$ is $p :: s$ [Definition 1.13]. $s\ p$ is the list $s$ with $p$ ***added at the end***.
@@ -1440,7 +1453,8 @@ $\mathrm{Occurs}(q, s),$ if $\bigvee t \bigvee u\ s = t\ q\ u.$
 and $u$ is the list $3.$
 
 **Commas.** We can also write commas between the entries of a list, as in $1, 2, 3,$ and between
-lists that are concatenated, as in $s, p, t.$ We always do so if the entries are themselves lists.
+lists that are concatenated, as in $s, p, t.$ We always write commas if the entries are themselves
+lists.
 
 **Strings of signs.** A list of signs is called a ***string of signs***. It is written without
 commas. For example, $\mathsf v_0\ \mathsf v_1$ is a string of signs. But
@@ -1817,8 +1831,9 @@ The two conditions are called the ***clauses*** of the definition. This section 
 such a definition means, and proves what may be concluded from it.
 
 **The idea.** 4 is even, because there is the list $0, 2, 4.$ Clause 1 allows its entry 0. Clause 2
-allows 2, because 0 stands before it, and 4, because 2 stands before it. We take this as the meaning
-of the definition: a number is even if it is an entry of such a list.
+allows 2, because 0 stands before it, and 4, because 2 stands before it. We take the following as
+the meaning of the definition: a number is even if it is an entry of a list in which every entry is
+allowed by a clause, because of entries that stand before it.
 
 **Definition 1.16 (inductive definition).** An ***inductive definition*** is a property $P(p, s)$ of
 objects $p$ and lists $s$ of such objects. For $P(p, s),$ we say that $p$ ***follows from*** $s,$

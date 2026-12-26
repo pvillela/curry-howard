@@ -118,6 +118,10 @@ keep a sentence that says nothing.
   different. Each may stand for any expression."
 - **Clear pronouns.** A word such as "it" or "this" is used only if there is one thing that it can
   refer to. Otherwise, the noun is repeated.
+- **After a heading or a table.** A paragraph or list item does not begin with "it", "they", "this" or
+  "these" if the word refers to something in a bold heading, a table or an earlier paragraph.
+- **Lists name their entries.** The text says what a list is a list of: "a list of judgments", and not
+  "a list that follows the rules".
 - **The same words for the same thing.** If something has been explained as a function between types,
   its arguments and values are called elements of these types. The text does not change to another
   way of speaking and leave the connection to the reader.
@@ -176,14 +180,14 @@ The book speaks about things on several levels. The text always shows which one 
   expression stands for is explained separately, and is never used in them as a reason.
 - "The type $A$" is short for "the type for which the expression $A$ stands". The text says this
   once.
-- Letters for expressions, such as $a$ and $A,$ belong to the description. The variables of
+- Letters for expressions, such as $a$ and $A,$ belong to the Description. The variables of
   $\mathbf T,$ such as $\mathsf v_0,$ are signs of $\mathbf T.$
 
 ### 4.2 The theory and what is studied in it
 
 | Level | Examples | How it is spoken about |
 |---|---|---|
-| The description | signs, expressions, judgments, derivations | in English, with what chapter 1 takes as given |
+| The Description | signs, expressions, judgments, derivations | in English, with what chapter 1 takes as given |
 | $\mathbf T$ | types, elements, functions | by derivations, and later by proofs that stand for them |
 | Theories studied in $\mathbf T$ | first-order logic, λ-calculi, ZFC | as elements of types of $\mathbf T$ |
 
@@ -192,7 +196,7 @@ The book speaks about things on several levels. The text always shows which one 
   axioms are true.
 
 - **Chapter 0** explains the levels, and defines the words for them: *theory*, *object language*,
-  *metalanguage*, *metatheory*, *description* and *schematic letter*. Later chapters use these words
+  *metalanguage*, *metatheory*, *Description* and *schematic letter*. Later chapters use these words
   in this sense, and do not explain them again.
 - Chapter 0 uses words such as *statement*, *function* and *proof* in their ordinary mathematical
   meaning, and says so at the beginning. A technical term of a later chapter, such as *judgment*, is
@@ -200,10 +204,12 @@ The book speaks about things on several levels. The text always shows which one 
   chapter 0.
 - A word that is used on several levels, such as *function* or *equal*, is in the table of §0.4.3 of
   the trial.
+- The first level is called "the Description", with a capital D. The word "description" with a small
+  letter has its ordinary meaning.
 
-### 4.3 The means of the description
+### 4.3 The means of the Description
 
-- What the description itself uses, such as terms, equations, function definitions and statements,
+- What the Description itself uses, such as terms, equations, function definitions and statements,
   is defined as exactly as the expressions and rules of $\mathbf T$: by a table of all forms, with
   the conditions under which each form is allowed.
 - The definitions stand in the order in which they build on each other: terms, equations, function
@@ -211,9 +217,9 @@ The book speaks about things on several levels. The text always shows which one 
 - A phrase in English that stands for such a form is introduced together with the form.
 - An explanation in words may accompany such a definition, but never replaces it.
 
-### 4.4 The logical signs of the description
+### 4.4 The logical signs of the Description
 
-- Statements of the description are written with the signs of Definition 1.4 of the trial:
+- Statements of the Description are written with the signs of Definition 1.4 of the trial:
   $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$ $\Leftrightarrow,$ $\bigwedge,$ $\bigvee,$ $\sim,$
   $\sharp,$ $=$ and $\ne.$ This holds for lemmas, for the steps of proofs, and for every condition or
   property that a proof uses.
@@ -221,7 +227,7 @@ The book speaks about things on several levels. The text always shows which one 
   such a $k$" (§1.2.2 of the trial). If a definition or lemma is hard to read in signs, an
   explanation in words follows it.
 - The signs $\wedge,$ $\vee,$ $\to,$ $\forall,$ $\exists$ and $\neg$ are not used for the
-  description. They belong to the logics that are studied later, and $\to$ also to $\mathbf T.$ In
+  Description. They belong to the logics that are studied later, and $\to$ also to $\mathbf T.$ In
   the same way, $\vdash$ and $\equiv$ belong to $\mathbf T.$
 - **One reading.** Parentheses are omitted only as §1.1.4.2 of the trial allows. So every statement
   can be read in only one way. A phrase such as "for some $k,$ $Q$ and $P$" does not show how far "for
@@ -251,7 +257,7 @@ The book speaks about things on several levels. The text always shows which one 
 
 ## 6. Proofs
 
-These rules hold for every proof of the description, as in chapters 1 and 2 of the trial. The trial
+These rules hold for every proof of the Description, as in chapters 1 and 2 of the trial. The trial
 explains them to the reader in §1.2. Rigour, precision and clarity come before brevity: a step is
 not left out because it is long or easy.
 
@@ -377,7 +383,7 @@ How a step ends what was opened:
   else. Every other claim is defined or proved from it. "As known from school" is not allowed. If a
   proof needs something that is neither given nor proved, it is proved first.
 - **Functions, statements and decidability** have exact meanings (§1.1 and Definition 1.9 of the
-  trial). A function of the description is not introduced by "an instruction" or "we can find", but
+  trial). A function of the Description is not introduced by "an instruction" or "we can find", but
   by equations, in one of the forms of Definition 1.3, or by Lemma 2.3. Induction is used only for a
   statement in the sense of Definition 1.4.
 - **As little as possible is given.** What follows from the other items is a lemma. A notion that is
@@ -427,7 +433,7 @@ the lemma is used. It is kept apart from a case of the proof, such as $j \le k.$
 
 ### 6.8 Definitions of functions
 
-The definition of a function of the description has these parts:
+The definition of a function of the Description has these parts:
 
 1. *Purpose.* One sentence says what the value is, and of which kinds the arguments and the value are, unless this is clear from the equations.
 2. *Equations.* They are written as a display, or as a table with one row for each case. The text
@@ -514,6 +520,8 @@ and the rule is made general enough to cover similar passages.
 | "This statement" and "Given by", as the first cells of rows in the table of §0.1.3 | Not understood | §3.1 |
 | The formula of set theory that says that $a$ is not an element of $A,$ compared with the fact that a judgment cannot be concluded in $\mathbf T$ | Compares apples and oranges: one is a statement of a theory, the other a statement about a theory | §3.1 |
 | "It takes proofs of statements of certain forms to a proof of a statement of a certain form", about a rule as a function | "It" has two possible references, and "proofs of statements" is not connected with the elements of types, which functions map | §3.2 |
+| "The description", as the name of the first level, written like the ordinary word | Cannot be told apart from the ordinary English word | §4.2 |
+| "It is a list that follows the rules of the logic"; "It is a rule for a type, or is proved with such a rule"; "Some of these words", after a heading | List of what? The other two do not make sense, or have nothing to refer to. The same kinds of defects were then corrected in all of chapters 0 to 3. | §3.2 |
 
 ## 10. Decisions for the later chapters
 
@@ -535,7 +543,7 @@ The sections in the first column are those of style-rules.md on the branch `meta
 | §3.1 Layout, §3.2 Saying why | §3.1, §3.3, §6.1. Restored: no notion and conclusion in one sentence; the purpose of remarks. |
 | §3.3 Precise wording | §3.2. Restored: dots, fixed choices, concrete contrast. The rules on strings inside $\mathbf M$ and on typefaces are left out. The logical signs are restored in §4.4. |
 | §4 Meaning and proof | §4.1, in another form: what an expression stands for is never used as a reason. |
-| §5 Proofs | §6. Restored in full on 2026-12-24: labels, one rule for each bracket, routine steps, chains, the steps that end suppositions, cases and choices, and *Base* and *Step*. New are §6.3 and §6.5. The exception for proofs of the description, which could give their justifications in words, is not taken over. |
+| §5 Proofs | §6. Restored in full on 2026-12-24: labels, one rule for each bracket, routine steps, chains, the steps that end suppositions, cases and choices, and *Base* and *Step*. New are §6.3 and §6.5. The exception for proofs of the Description, which could give their justifications in words, is not taken over. |
 | §6 Schemas | §6.7, restored in another form. |
 | §7 Function definitions | §6.8, restored in another form. |
 | §8 Inductive definitions | §6.9, restored in another form. |
