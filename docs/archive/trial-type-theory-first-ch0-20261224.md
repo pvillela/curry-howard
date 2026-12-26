@@ -207,9 +207,11 @@ systems on the third level:
   proved in $\mathbf T,$ and not in the Description.
 
 **Example (one proof on three levels).** Take a logic with formulas such as $p$ and $p \to p.$ The
-second one is read as: if $p,$ then $p.$ In this logic, a proof can begin with a supposition. So each
-statement of the logic says which formula is proved, and from which suppositions. Such a statement is
-called a *sequent* (§1.1.5.2). The following proof of $p \to p$ appears on all three levels:
+second one is read as: if $p,$ then $p.$ In this logic, a proof can begin with a supposition. So
+each statement of the logic says which formula is proved, and from which suppositions. Such a
+statement is called a *sequent* (§1.1.5.2). A formula is *proved* if there is a proof whose last
+sequent says that the formula follows from the empty list of suppositions. The following proof of
+$p \to p$ appears on all three levels:
 
 1. In the logic, the proof is a list of two sequents:
 
@@ -218,9 +220,9 @@ called a *sequent* (§1.1.5.2). The following proof of $p \to p$ appears on all 
    | 1 | $p$ from $p$ | A formula may be concluded from itself. |
    | 2 | $p \to p$ from the empty list | This follows from step 1. If $q$ is proved from $p,$ then $p \to q$ may be concluded without the supposition $p.$ |
 
-2. In $\mathbf T,$ there is a type whose elements are the proofs of the sequent in step 2. The proof of
-   item 1 is written as an expression $d$ of $\mathbf T.$ A proof in $\mathbf T$ shows that $d$ is an
-   element of this type.
+2. In $\mathbf T,$ there is a type whose elements are the proofs of the formula $p \to p$ from the empty
+   list. The proof of item 1 is written as an expression $d$ of $\mathbf T.$ A proof in $\mathbf T$
+   shows that $d$ is an element of this type.
 3. In the Description, we can check that the proof in $\mathbf T$ of item 2 follows the rules of
    $\mathbf T.$ For this check, $d$ is only a list of signs, and the meaning of $d$ does not matter.
    The appendix to this chapter compares such a check with what Lean does.
@@ -464,7 +466,7 @@ And there are other programs that check the same terms. One of them is
 
 ### Can Lean replace the Description?
 
-There are three ways in which Lean could be used in place of the Description, or together with it:
+There are four ways in which Lean could be used in place of the Description, or together with it:
 
 - *Lean's notation for the expressions of* $\mathbf T.$ We could write `fun x : A => b` for
   $\lambda x : A.\ b.$ This would replace only the notation of chapter 2. The rules of $\mathbf T$ would
@@ -472,14 +474,53 @@ There are three ways in which Lean could be used in place of the Description, or
   often not the complete expression.
 - *The Description, written in Lean.* The expressions and rules of $\mathbf T$ can be defined as types
   in Lean, and the lemmas of chapters 1 and 2 can be proved there. This is a good way to check the
-  Description. But it cannot be the beginning. To say what a definition in Lean means, we already
-  need a description of Lean's theory. This is the same difficulty as with set theory (§0.5.1). Lean's
-  theory is also much stronger than the finitary means of the Description (§0.5.2).
+  Description. But a reader of these definitions must already know what a definition in Lean means.
+  So Lean has to be described first. This is the same difficulty as with set theory (§0.5.1).
+  Lean's theory is also much stronger than the finitary means of the Description (§0.5.2).
 - *A program that checks derivations of* $\mathbf T.$ The functions of chapters 1 and 2, such as
   substitution, can be carried out by a computer. So the Description says exactly what such a program
   has to do. The program can be written in Lean, or in any other programming language.
+- *A description of Lean in place of the description of* $\mathbf T.$ A text in English could describe
+  Lean: how its expressions are written, what they are meant to stand for, and which rules they
+  follow. All later theories could then be defined and studied in Lean, and $\mathbf T$ would not be
+  needed.
 
-So Lean can check the Description, but it cannot replace it.
+**The fourth way** is a real alternative to this book. Every proof in a later chapter would be written
+in Lean, and checked by a computer. The basis would still be finitary in one respect: the kernel is a
+program that calculates with finite expressions. What else is gained or lost depends on how much the
+text says about Lean:
+
+| Question | The text explains only the meaning | The text also gives the exact rules |
+|---|---|---|
+| How long is the text? | It can be short. Most of chapters 1 and 2 would not be needed, because Lean itself reads expressions, renames bound variables and carries out substitutions. | It is longer than the description of $\mathbf T,$ because Lean's theory contains more. |
+| Where are the exact rules? | only in the program of the kernel. The reader has to trust the program from the first page. | in the text. The reader can compare what the kernel does with the rules. |
+| Does the reader learn why the theory has these rules? | hardly. Lean shows that it rejects something, but often not why. | yes, if the text gives the reasons. But there are more rules to explain, and some of them are not needed for the subject of this book. |
+
+By "why the theory has these rules", we mean questions such as these: Why is there a hierarchy of
+universes, and not one type of all types? Why are contexts needed? Why must bound variables sometimes
+be renamed? What does it mean that two expressions are equal by computation? Why are some definitions
+of types not allowed?
+
+In both cases, elaboration has to be explained too, because it does much without saying so. Otherwise,
+it is hard to see what belongs to Lean's theory, and what is done by the program.
+
+With the exact rules, the fourth way is close to the way of this book. The difference is that the
+theory that is described is Lean's whole theory, and not the smaller theory $\mathbf T.$
+
+**The way of this book.** $\mathbf T$ is described exactly, while it is still small enough to be
+understood completely. From chapter 4 on, Lean checks the definitions and proofs. By then, the reader
+knows what is checked, and why the rules are as they are.
+
+**Books that use Lean from the beginning.** These books are published online, and can be read without
+charge. They teach logic, mathematics or the use of Lean directly in Lean:
+
+| Book | Subject |
+|---|---|
+| J. Avigad, L. de Moura, S. Kong and S. Ullrich, [*Theorem Proving in Lean 4*](https://lean-lang.org/theorem_proving_in_lean4/) | Lean's type theory, propositions as types, and proofs in Lean |
+| J. Avigad, J. Hua, R. Y. Lewis and F. van Doorn, [*Logic and Proof*](https://leanprover-community.github.io/logic_and_proof/) | classical logic, with natural deduction, in ordinary notation and in Lean |
+| H. Macbeth, [*The Mechanics of Proof*](https://hrmacbeth.github.io/math2001/) | how to write rigorous mathematical proofs, at the beginning of university studies |
+| D. J. Velleman, [*How To Prove It with Lean*](https://djvelleman.github.io/HTPIwL/) | methods of proof. It accompanies the printed book *How To Prove It*, 3rd edition, Cambridge University Press, 2019, which does not use Lean. |
+| J. Avigad and P. Massot, [*Mathematics in Lean*](https://leanprover-community.github.io/mathematics_in_lean/) | how to write mathematics in Lean, with its library Mathlib |
 
 ### What it means that Lean accepts a proof
 
@@ -500,18 +541,26 @@ The section "In Lean 4" of each chapter names the places where this matters.
 
 ## Sources
 
-- Kurt Gödel, "Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme
-  I", *Monatshefte für Mathematik und Physik* 38 (1931), 173–198. The second incompleteness theorem
-  is Theorem XI there. It is used in §0.6.
-- David Hilbert, "Über das Unendliche", *Mathematische Annalen* 95 (1926), 161–190. It is a source
-  for the finitary point of view of §0.5.2.
-- William W. Tait, "Finitism", *The Journal of Philosophy* 78 (1981), 524–546. It is the source of
-  the remark in §0.5.2. Tait's thesis is disputed.
+- Kurt Gödel, "Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I",
+  *Monatshefte für Mathematik und Physik* 38 (1931), 173–198. The second incompleteness theorem is
+  Theorem XI there. It is used in §0.6.
+- David Hilbert, "Über das Unendliche", *Mathematische Annalen* 95 (1926), 161–190. It is a source for
+  the finitary point of view of §0.5.2.
+- William W. Tait, "Finitism", *The Journal of Philosophy* 78 (1981), 524–546. It is the source of the
+  remark in §0.5.2. Tait's claim, that finitary reasoning in Hilbert's sense goes exactly as far as
+  primitive recursive arithmetic, is widely accepted, but not by everyone. It cannot be proved,
+  because Hilbert did not define "finitary" exactly. Objections are in K.-G. Niebergall and M.
+  Schirn, ["Finitism = PRA? On a thesis of W. W.
+  Tait"](https://rml.tcs.uj.edu.pl/rml-39/schirn.pdf), *Reports on Mathematical Logic* 39 (2005), of
+  which only a summary was read.
 - *The Lean Language Reference*, sections [Elaboration and
-  Compilation](https://lean-lang.org/doc/reference/latest/Elaboration-and-Compilation/) and [The Type
-  System](https://lean-lang.org/doc/reference/latest/The-Type-System/), read on 2026-12-26. It is the
-  source for what the appendix says about elaboration, the kernel and Lean's theory.
-- [*Type Checking in Lean 4*](https://ammkrn.github.io/type_checking_in_lean4/), an online book, read in
-  part on 2026-12-26. It is not an official document. It is the source for how the kernel finds types.
+  Compilation](https://lean-lang.org/doc/reference/latest/Elaboration-and-Compilation/) and [The
+  Type System](https://lean-lang.org/doc/reference/latest/The-Type-System/), read on 2026-12-26. It
+  is the source for what the appendix says about elaboration, the kernel and Lean's theory.
+- [*Type Checking in Lean 4*](https://ammkrn.github.io/type_checking_in_lean4/), an online book, read
+  in part on 2026-12-26. It is not an official document. It is the source for how the kernel finds
+  types.
 - Mario Carneiro, [*Lean4Lean: Verifying a Typechecker for Lean, in
   Lean*](https://arxiv.org/abs/2403.14064). Only the abstract and a summary were read.
+- For the books in the table of the appendix, only the title pages, introductions, tables of contents
+  or summaries were read, on 2026-12-26.
