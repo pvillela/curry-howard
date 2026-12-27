@@ -169,6 +169,26 @@ keep a sentence that says nothing.
   the trial). It gives a reason only for what is not obvious, such as the use of an expression
   that is not a part of the given one.
 
+### 3.4 Wording of definitions
+
+- **The standard notion first.** Before a definition is written, the text of the usual definition in
+  mathematics is looked for. A description of our own, such as "every element is built with the
+  constructors", is not used in its place.
+- **Test before writing.** A definition is tested with examples that should satisfy it and with
+  examples that should not. "Every element is a value of a constructor" fails this test: the even
+  numbers from 0 on, together with all odd integers, satisfy it with the function that adds 2.
+- **The exact statement.** A definition states the equation or the condition itself. It does not say
+  what a calculation "may use". Words that replace a formula are checked against it: "the value of $R$
+  for each value of $h$" is not the function $R \circ h.$
+- **One unit.** A definition is one paragraph, with a list if necessary. The defined term is in its
+  first sentence. Examples and explanations come after it, with their own labels.
+- **What is given comes first.** All things on which the definition depends are introduced before the
+  sentence that uses them, each with its type.
+- **Different kinds, different items.** Elements and functions are not treated in one item of a list.
+- **Whose arguments.** If several functions are spoken about, the text says each time which one the
+  word "argument" or "value" belongs to.
+- **Letters.** $f,$ $g$ and $h$ stand for functions, and not for elements that are not functions.
+
 ## 4. What is spoken about
 
 The book speaks about things on several levels. The text always shows which one is meant.
@@ -522,6 +542,9 @@ and the rule is made general enough to cover similar passages.
 | "It takes proofs of statements of certain forms to a proof of a statement of a certain form", about a rule as a function | "It" has two possible references, and "proofs of statements" is not connected with the elements of types, which functions map | §3.2 |
 | "The description", as the name of the first level, written like the ordinary word | Cannot be told apart from the ordinary English word | §4.2 |
 | "It is a list that follows the rules of the logic"; "It is a rule for a type, or is proved with such a rule"; "Some of these words", after a heading | List of what? The other two do not make sense, or have nothing to refer to. The same kinds of defects were then corrected in all of chapters 0 to 3. | §3.2 |
+| "Elements that are built with different constructors are different", in the proposal on inductive definitions | A type with only one element seems to satisfy this. The sentence was meant to say that no single element is a value of two constructors. | §3.2 (one reading) |
+| "No number gets two values, because the numbers are all different", in the same proposal | Says nothing, because things are always different from each other. What was meant is that no number is reached in two ways. | §3.3 |
+| The definition of inductive types in the same proposal: described with "built with", "closed parts" and "obtained in one way", and then by what a calculation "may use" | Vague and convoluted. The things that were used were not introduced first, elements and functions were mixed in one item, "argument" had two possible readings, and $f$ stood for an element. | §3.4 |
 
 ## 10. Decisions for the later chapters
 

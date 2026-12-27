@@ -1,133 +1,362 @@
 # Proposal: the general form of inductive definitions
 
-$\mathbf T$ is to have a general form of inductive definitions
-([proposal-type-theory-first-20261223.md](proposal-type-theory-first-20261223.md) §8, decision 5).
-Its direction is decided in [design.md](design.md) §2.3: families with parameters and indices, one
-type at a time, each with constructors and one recursor. This document writes the form out. Section
-and lemma numbers such as §2.3 and Lemma 2.3 are those of the
-[trial](trial-type-theory-first-20261223.md), except where a document is named.
+**The purpose.** The theory $\mathbf T$ of the book is to have a general form of inductive
+definitions: one form in which types such as the numbers, lists, formulas and derivations can all be
+defined. This was decided in
+[proposal-type-theory-first-20261223.md](proposal-type-theory-first-20261223.md) §8, decision 5.
+This document proposes the exact form. The author has to make three decisions about it (§10).
+
+**What is already decided.** [design.md](design.md) §2.3 fixes these points:
+
+- A definition may define a single type, or a family of types, such as the lists of $n$ elements for
+  each number $n.$
+- Each definition defines one type or one family. Several definitions that need each other are not
+  allowed.
+- Each type has constructors and one recursor. §1.1 and §1.3 explain these words.
+
+**References.** The *trial* is the draft of the first chapters of the book: [chapter
+0](trial-type-theory-first-ch0-20261224.md), [chapter 1](trial-type-theory-first-ch1-20261223.md),
+and [chapters 2 and 3](trial-type-theory-first-20261223.md). "Trial §2.5" is a section of the trial.
+All its definitions and lemmas, such as Lemma 2.3, are cited by their numbers alone, because this
+document has no numbered definitions and lemmas of its own. A section number alone, such as §2.2, is
+a section of this document. "Chapter 9" is a chapter of the book.
+
+**Contents.**
 
 - *The idea* (§1), with the natural numbers as the example;
 - *New expressions* (§2);
-- *What is allowed* (§3), and why;
+- *Which definitions are allowed* (§3), and why;
 - *The type of the recursor* (§4);
-- *Computation* (§5);
+- *The equations of the recursor* (§5);
 - *The rules* (§6);
 - *What changes in the book* (§7);
 - *Comparison with Lean, and other possibilities* (§8);
 - *What was checked* (§9);
-- *Decisions* (§10).
+- *Decisions* (§10);
+- *Sources* (§11).
+
+**Which parts the decisions need.** Decision 1 needs §1 and §8.2, decision 2 needs §2.2, and
+decision 3 needs §7. The exact definitions in §3 to §6 can be left for later.
 
 ## 1. The idea
 
-**A definition is an expression.** An inductive type is written with a new sign $\mu,$ in the same
-shape as $\lambda$ and $\Pi.$ For example, this is the type of the natural numbers:
+This section explains the idea, mostly with one example, the natural numbers. It has four parts:
+
+- *What an inductive type is* (§1.1);
+- *The notation* (§1.2);
+- *The rule of recursion* (§1.3);
+- *Consequences* (§1.4).
+
+### 1.1 What an inductive type is
+
+This section explains the notion in ordinary mathematical language. §1.3 says how $\mathbf T$
+expresses it.
+
+**Constructors.** An inductive type is described by its ***constructors***. A constructor is an
+element of the type, or a function whose values are elements of the type. The type $N$ of the
+numbers has two constructors: the element $\mathsf{zero},$ and the function $\mathsf{succ},$ which
+takes each number to the next one.
+
+**The idea.** A function $R$ on the numbers can be defined by two equations: one for
+$R\ \mathsf{zero},$ and one that calculates $R\ (\mathsf{succ}\ n)$ from $n$ and $R\ n.$ This works
+for two reasons:
+
+- *The equations determine* $R\ n$ *for every number* $n,$ because every number is reached from
+  $\mathsf{zero}$ by applying $\mathsf{succ}$ some number of times.
+- *The equations never contradict each other,* because no number is reached in two ways:
+  $\mathsf{zero}$ is not a successor, and $\mathsf{succ}\ m$ is equal to $\mathsf{succ}\ n$ only if
+  $m$ is equal to $n.$
+
+This is definition by recursion, as in chapter 1 (trial §1.1.3.4). An inductive type is a type for
+which it works.
+
+**Definition (recursive definition).** Let $M$ be a type with given constructors, and let $P$ be a
+type. A ***recursive definition*** of a function $R$ from $M$ to $P$ consists of the following, for
+each constructor $c$:
+
+- If $c$ has no arguments: an element $b$ of $P,$ and the equation $R\ c = b.$
+- If $c$ has arguments: a function $g$ with values in $P$ and with the arguments listed below,
+  together with the equation that says that the value of $R$ for the element given by $c$ is the
+  value of $g$ for its arguments. The arguments of $g$ are:
+  - each argument of $c;$
+  - $R\ m,$ for each argument $m$ of $c$ that is an element of $M;$
+  - $R \circ h,$ for each argument $h$ of $c$ that is a function with values in $M.$
+
+**Example (an equation).** Let $c$ have three arguments: an element $a$ of another type, an element
+$m$ of $M,$ and a function $h$ with values in $M.$ Then the equation for $c$ is:
+
+$$R\ (c\ a\ m\ h) = g\ a\ m\ h\ (R\ m)\ (R \circ h)$$
+
+**Definition (inductive type).** $M$ is an ***inductive type*** with the given constructors if, for
+every type $P,$ every recursive definition is satisfied by exactly one function $R$ from $M$ to $P.$
+
+**Example (recursive definitions).** The table shows the form of the equations for four types.
+The letters $b$ and $b'$ stand for elements of $P,$ and $g$ stands for a function with values in $P$:
+
+| Type | Constructors | Equations |
+|---|---|---|
+| truth values | $\mathsf{yes}$ and $\mathsf{no}$ | $R\ \mathsf{yes} = b$ and $R\ \mathsf{no} = b'$ |
+| numbers | $\mathsf{zero}$ and $\mathsf{succ}$ | $R\ \mathsf{zero} = b$ and $R\ (\mathsf{succ}\ n) = g\ n\ (R\ n)$ |
+| lists of elements of $A$ | $\mathsf{nil},$ the empty list, and $\mathsf{cons},$ which adds an element $a$ of $A$ to a list $v$ | $R\ \mathsf{nil} = b$ and $R\ (\mathsf{cons}\ a\ v) = g\ a\ v\ (R\ v)$ |
+| trees in which each node has one branch for each number | $\mathsf{leaf},$ the tree without branches, and $\mathsf{node},$ which forms a tree from a function $h$ that gives the branch for each number | $R\ \mathsf{leaf} = b$ and $R\ (\mathsf{node}\ h) = g\ h\ (R \circ h)$ |
+
+**Example (no function satisfies the equations).** Take the type with only one element
+$\mathsf{star}.$ Let $\mathsf{star}$ be in the place of $\mathsf{zero},$ and the identity function
+in the place of $\mathsf{succ}.$ Consider the recursive definition of a function $R$ to the numbers
+in which $R\ n$ counts how often the second constructor was applied:
+
+1. $R\ \mathsf{star} = \mathsf{zero}$ [equation for the first constructor].
+2. $R\ \mathsf{star} = \mathsf{succ}\ (R\ \mathsf{star})$ [equation for the second constructor,
+   because the identity function takes $\mathsf{star}$ to $\mathsf{star}$].
+
+No function satisfies both. The two constructors give the same element, and the equations require
+different values for it. So this is not an inductive type with these constructors.
+
+**Example (two functions satisfy the equations).** Take the type whose elements are the even numbers
+from 0 on, and all odd integers, also the negative ones. Let 0 be in the place of $\mathsf{zero},$
+and the function that adds 2 in the place of $\mathsf{succ}.$ Consider the recursive definition of a
+function $R$ to the truth values with the equations $R\ 0 = \mathsf{yes}$ and $R\ (n + 2) = R\ n.$
+Two functions satisfy it:
+
+- the function whose value is always $\mathsf{yes};$
+- the function whose value is $\mathsf{yes}$ for even numbers, and $\mathsf{no}$ for odd numbers.
+
+The odd numbers cannot be reached from 0 by adding 2, so the equations do not determine their values.
+So this is not an inductive type with these constructors either.
+
+**There is only one such type.** Suppose that $M$ and $K$ are inductive types whose constructors
+correspond to each other. Then $M$ and $K$ are the same, except for the names of their elements: the
+recursive definition that takes each constructor of $M$ to the corresponding one of $K$ gives a
+function from $M$ to $K.$ In the same way, there is a function from $K$ to $M,$ and the two are
+inverse to each other. So we can speak of *the* inductive type with given constructors.
+
+**Not every list of constructors is possible.** For some lists, such a type would lead to a
+contradiction. §3 says which lists are allowed.
+
+### 1.2 The notation
+
+In Lean, the type of the numbers is defined as follows:
+
+```lean
+inductive N : Type where
+  | zero : N
+  | succ : N → N
+```
+
+The definition mentions $N$ itself in the types of the constructors. In $\mathbf T,$ the same type is
+written as an expression, with a new sign $\mu$:
 
 $$(\mu x : \mathsf U_0.\ x \mid x \to x)$$
 
-It is read as follows:
+The variable $x$ stands for the type that is being defined. So $x$ does here what the name $N$ does in
+Lean:
 
-- $x$ stands for the type that is being defined.
-- $\mathsf U_0$ is the universe to which it belongs.
-- After the dot come the types of the constructors, separated by $\mid.$ The first constructor is an
-  element of $x.$ The second is a function from $x$ to $x.$
+| In Lean | In the expression | Read |
+|---|---|---|
+| `inductive N : Type` | $\mu x : \mathsf U_0.$ | the inductive type $x$ in $\mathsf U_0$ with these constructors: |
+| `zero : N` | $x$ | an element of $x$ |
+| | $\mid$ | and |
+| `succ : N → N` | $x \to x$ | a function from $x$ to $x$ |
 
-A *constructor* is an element or function that builds elements of the new type. Let $N$ be a name
-for this expression. Then its constructors are $(\mathsf c_0\ N)$ and $(\mathsf c_1\ N),$ which we
-name $\mathsf{zero}$ and $\mathsf{succ}.$
+**Comparison with** $\lambda$ **and** $\Pi.$ All three signs are followed by a bound variable. With
+$\lambda$ and $\Pi,$ the variable stands for any element of a type. With $\mu,$ the variable stands
+for one thing: the type for which the whole expression stands.
 
-**The recursor.** Functions on $N$ are given by one more expression, the *recursor*
-$(\mathsf r_k\ N).$ Its type is:
+**The constructors have numbers in place of names.** Let $N$ be a name for the expression above. Its
+constructors are written $(\mathsf c_0\ N)$ and $(\mathsf c_1\ N),$ that is, constructor number 0 and
+constructor number 1 of $N.$ We name them $\mathsf{zero}$ and $\mathsf{succ}.$ The type of a
+constructor is found in the expression: the type with the number 1 is $x \to x,$ and with $N$ in place
+of $x,$ this is $N \to N.$
+
+**What the notation does not say.** The expression only lists the types of the constructors. That it
+stands for the inductive type with these constructors is the meaning of the sign $\mu.$ The rule in
+§1.3 gives the sign this meaning. In the same way, the sign $\lambda$ stands for functions only
+because of the rules of chapter 3.
+
+### 1.3 The rule of recursion
+
+In $\mathbf T,$ a rule says that recursive definitions define functions. It differs from the
+definition in §1.1 in three points:
+
+- *The type of the values may vary.* For each number $n,$ $R\ n$ is an element of a type $p\ n,$ and
+  not of one fixed type $P.$ This makes proofs by induction possible, as shown below.
+- *The equations hold by computation.* They are judgments with $\equiv.$
+- *The rule says only that there is a function* $R.$ That there is only one can be proved. This is
+  shown below for the numbers, and in §5.3 for all types of this kind.
+
+**The rule, for the numbers.** Suppose that the following are given:
+
+- for each number $n,$ a type $p\ n;$
+- an element $b$ of $p\ \mathsf{zero};$
+- for each number $n$ and each element $r$ of $p\ n,$ an element $g\ n\ r$ of $p\ (\mathsf{succ}\ n).$
+
+Then there is a function $R$ whose value for each number $n$ is an element of $p\ n,$ and for which
+these two equations hold:
+
+$$R\ \mathsf{zero} \equiv b \qquad\qquad R\ (\mathsf{succ}\ n) \equiv g\ n\ (R\ n)$$
+
+The function $R$ is written $\mathsf r_k\ N\ p\ b\ g.$ The new sign $\mathsf r_k$ is called the
+***recursor***, and $k$ is the number of the universe to which the types $p\ n$ belong.
+
+In §6, this rule appears as two rules. *Recursor* says that there is the function $R,$ and
+*Computation of recursors* gives the equations. For $N,$ the type of the recursor is:
 
 $$\Pi p : N \to \mathsf U_k.\ p\ \mathsf{zero} \to (\Pi n : N.\ p\ n \to p\ (\mathsf{succ}\ n)) \to \Pi n : N.\ p\ n$$
 
-If $p\ n$ is read as a statement about $n,$ this is induction. If $p\ n$ is the same type for every
-$n,$ it is recursion. The universe $\mathsf U_k$ in which the values of $p$ lie can be any universe.
+**What follows from the rule.** All of the following can be proved in $\mathbf T$:
 
-**Three consequences.**
+- *Induction.* Let $p\ n$ be a proposition about $n,$ understood as a type. Its elements are its
+  proofs. So $b$ is a proof for $\mathsf{zero},$ and $g$ gives a proof for $\mathsf{succ}\ n$ from
+  each proof for $n.$ By the rule, $R\ n$ is a proof for each $n.$
+- *There is only one such function.* Suppose that $S$ satisfies the same two equations. We prove by
+  induction that $R\ n$ is equal to $S\ n.$ For $\mathsf{zero},$ both values are $b.$ For
+  $\mathsf{succ}\ n,$ they are $g\ n\ (R\ n)$ and $g\ n\ (S\ n),$ which are equal if $R\ n$ is equal
+  to $S\ n.$
+- *Zero is not a successor.* Choose a function $R$ whose values are types: $R\ \mathsf{zero}$ is a
+  type with an element, and $R\ (\mathsf{succ}\ n)$ is the empty type. If $\mathsf{zero}$ were equal
+  to $\mathsf{succ}\ n,$ then these two types would be equal, and the empty type would have an
+  element.
+- *Different numbers have different successors.* Choose a function $R$ with
+  $R\ (\mathsf{succ}\ n) \equiv n.$ If $\mathsf{succ}\ m$ is equal to $\mathsf{succ}\ n,$ then
+  $R\ (\mathsf{succ}\ m)$ is equal to $R\ (\mathsf{succ}\ n),$ that is, $m$ is equal to $n.$
 
-- *The rules never change.* A new type is a new expression, and no new rule. This is what §0.3.3
-  says about $\mathbf T.$ To define a type is to give a name to an expression.
-- *Parameters need no treatment of their own.* The type of lists of elements of $A$ is
-  $(\mu x : \mathsf U_0.\ x \mid A \to x \to x).$ Here, $A$ is a free variable, and
-  $\lambda A : \mathsf U_0.\ (\mu x : \mathsf U_0.\ x \mid A \to x \to x)$ takes each $A$ to its
-  type of lists.
-- *Types with the same definition are the same type.* If two types are given by the same expression,
-  up to the names of bound variables, they are equal. In Lean, two definitions always give two
+In the Description, induction and the last two statements are taken as given (trial §1.1.1). In
+$\mathbf T,$ they follow from the one rule.
+
+**Other inductive types.** The rule is similar for them, with one given element or function for each
+constructor. §4 gives the types of what must be given, §5 the equations, and §6 the rules.
+
+### 1.4 Consequences
+
+- *A new type needs no new rule.* The general rules of §6 hold for all expressions with $\mu.$ To
+  define a type, we write down such an expression, and usually give it a name (trial §2.5). So after
+  chapter 9, where the general rules are introduced, the rules of $\mathbf T$ do not change any more.
+- *No list of definitions is needed.* In Lean, the type of $\mathsf{succ}$ is found in a list of the
+  definitions that have been made. Here, $\mathsf{succ}$ is only a name for
+  $(\mathsf c_1\ N),$ and this expression contains the whole definition of $N.$
+- *Parameters need no rules of their own.* A *parameter* is something on which a definition depends,
+  such as the type $A$ in "lists of elements of $A$". The type of these lists is
+  $(\mu x : \mathsf U_0.\ x \mid A \to x \to x),$ where $A$ is a free variable. The function
+  $\lambda A : \mathsf U_0.\ (\mu x : \mathsf U_0.\ x \mid A \to x \to x)$ takes each type $A$ in
+  $\mathsf U_0$ to the type of the lists of its elements.
+- *Names do not belong to the type.* Two expressions that differ only in the names of bound
+  variables stand for the same type. For example, a type of truth values and a type of two
+  directions are both $(\mu x : \mathsf U_0.\ x \mid x).$ In Lean, two definitions always give two
   types.
+
+**Families of types.** This section speaks only about a single type. The lists of $n$ elements, for
+each number $n,$ are a family of types. A function on a family is also defined by one equation for
+each constructor, but for all types of the family together: a list with $n + 1$ elements is built
+from a list with $n$ elements, which belongs to another type of the family.
 
 ## 2. New expressions
 
 ### 2.1 Signs and forms
 
-There is one new sign without a number, $\mu,$ and there are two new families, $\mathsf c_j$ and
-$\mathsf r_k,$ for all numbers $j$ and $k.$ Definition 2.1 gets three more rows:
+There is one new sign without a number, $\mu.$ And there are two new families of signs: a sign
+$\mathsf c_j$ for each number $j,$ and a sign $\mathsf r_k$ for each number $k.$ The table in
+Definition 2.1, which gives the forms of expressions, gets three more rows:
 
 | Form | Name | Stands for |
 |---|---|---|
-| $\mathsf c_j$ | constructor sign | nothing by itself; $(\mathsf c_j\ M)$ stands for the constructor with the number $j$ of the inductive type $M$ |
-| $\mathsf r_k$ | recursor sign | nothing by itself; $(\mathsf r_k\ M)$ stands for the recursor of $M$ with values in types of $\mathsf U_k$ |
-| $(\mu x : A.\ B)$ | inductive type | the type, or family of types, whose constructors have the types that are listed in $B$ |
+| $\mathsf c_j$ | constructor sign | nothing by itself. $(\mathsf c_j\ M)$ stands for constructor number $j$ of the inductive type $M.$ |
+| $\mathsf r_k$ | recursor sign | nothing by itself. $(\mathsf r_k\ M)$ stands for the recursor of $M$ for values in types of $\mathsf U_k.$ |
+| $(\mu x : A.\ B)$ | inductive type | the type, or the family of types, whose constructors have the types that are listed in $B$ |
 
-$(\mathsf c_j\ M)$ and $(\mathsf r_k\ M)$ are applications, so they need no form of their own.
+- In $(\mu x : A.\ B),$ $A$ says what is defined. If $A$ is $\mathsf U_0,$ it is a single type in
+  $\mathsf U_0.$ If $A$ is $N \to \mathsf U_0,$ it is a family that has one type for each number.
+- $(\mathsf c_j\ M)$ and $(\mathsf r_k\ M)$ have the form $(a\ b)$ of an application. So they need no
+  row of their own.
 
 ### 2.2 The list of constructor types
 
-$B$ has to list any number of expressions. So that $\mu$ keeps the shape of $\lambda$ and $\Pi,$ the
-list is written as one expression, with arrows between the entries and $\mathsf U_0$ as the mark of
-its end:
+**The problem.** $B$ has to list any number of types, but it is only one expression.
 
-| Written | Stands for |
-|---|---|
-| $(\mu x : A.\ C \mid D)$ | $(\mu x : A.\ C \to (D \to \mathsf U_0))$ |
-| $(\mu x : A.\ C)$ with one constructor type $C$ | $(\mu x : A.\ C \to \mathsf U_0)$ |
-| $(\mu x : A.\ \mathsf U_0)$ | itself: there are no constructors |
+**The solution.** The types are joined by arrows, and $\mathsf U_0$ marks the end of the list. The
+sign $\mid$ belongs only to an abbreviation:
 
-These arrows do not stand for functions. They only separate the entries. In the abbreviation, $\mid$
-reaches further than $\to.$ To avoid two readings, the abbreviation is used only where $\mid$ is
-written, or where the text says that $C$ is the only constructor type.
+| Number of constructors | We write | It stands for |
+|---|---|---|
+| two, with the types $C$ and $D$ | $(\mu x : A.\ C \mid D)$ | $(\mu x : A.\ C \to (D \to \mathsf U_0))$ |
+| one, with the type $C$ | $(\mu x : A.\ C),$ and we say that $C$ is the only constructor type | $(\mu x : A.\ C \to \mathsf U_0)$ |
+| none | $(\mu x : A.\ \mathsf U_0)$ | $(\mu x : A.\ \mathsf U_0)$ |
 
-The functions $\mathrm{number}$ and $\mathrm{con}$ give the number of entries of $B,$ and the entry
-with the number $j,$ counted from 0. They are defined by recursion on expressions (Lemma 2.3):
+Three or more types are written and joined in the same way.
+
+- *Meaning of the arrows.* The arrows that join the types do not stand for functions. They only
+  separate one constructor type from the next.
+- *Strength.* The sign $\mid$ separates more strongly than $\to.$ So $x \mid x \to x$ lists the two
+  types $x$ and $x \to x.$
+- *One constructor.* Without the words "the only constructor type", $(\mu x : A.\ C)$ could also be
+  read as the full expression whose list is $C.$ So the text always adds these words.
+
+**Example.** $(\mu x : \mathsf U_0.\ x \mid x \to x)$ stands for
+$(\mu x : \mathsf U_0.\ x \to ((x \to x) \to \mathsf U_0)).$ The arrow in the middle of $x \to x$
+belongs to the type of the successor function. The other two only separate.
+
+**Reading the list.** An arrow is an abbreviation for $\Pi$ (trial §2.5). So the full form of a list
+with at least one entry is $(\Pi y : C.\ D),$ where $C$ is the first constructor type, and $D$ is the
+list of the others. Two functions read the list. $\mathrm{number}(B)$ is the number of its entries,
+and $\mathrm{con}(B, j)$ is entry number $j,$ where the first entry has the number 0. They are defined
+by recursion on expressions (Lemma 2.3):
 
 | $B$ | $\mathrm{number}(B)$ | $\mathrm{con}(B, 0)$ | $\mathrm{con}(B, j + 1)$ |
 |---|---|---|---|
 | $(\Pi y : C.\ D)$ | $\mathrm{number}(D) + 1$ | $C$ | $\mathrm{con}(D, j)$ |
 | any other form | 0 | $\mathsf U_0$ | $\mathsf U_0$ |
 
-## 3. What is allowed
+If $j$ is not smaller than $\mathrm{number}(B),$ there is no entry with this number. The value
+$\mathsf U_0$ has no meaning then, and is never used.
 
-Not every expression $(\mu x : A.\ B)$ may be a type. This section gives the conditions, examples,
-and the reason for each condition.
+## 3. Which definitions are allowed
+
+Every string of the form $(\mu x : A.\ B)$ is an expression, but not every such expression stands
+for a type. This section gives the conditions (§3.1), examples of what they allow (§3.2), and
+examples of what they exclude, with the reasons (§3.3).
 
 ### 3.1 The conditions
 
-Each condition is a statement that is defined by recursion on expressions, as $\mathrm{Free}$ is in
-Definition 2.4. For the forms that a table does not name, the statement is $\sharp.$
+Let $(\mu x : A.\ B)$ be the expression for which the conditions are stated. There are two conditions:
+$\mathrm{Kind}(A, i)$ must be true for some number $i,$ and $\mathrm{List}(B, x)$ must be true. This
+section defines these two statements, and three others that are used to define $\mathrm{List}(B, x).$
 
-**Kinds.** $\mathrm{Kind}(A, i)$ says that $A$ is $\mathsf U_i,$ or the type of a family of types in
-$\mathsf U_i$:
+In the definitions, $i$ stands for any number, $x$ for any variable, and the other letters for any
+expressions. All five statements are defined by recursion on expressions, as $\mathrm{Free}(x, e)$
+is in Definition 2.4. If a table has no row for some form of expressions, the statement is false for
+this form.
+
+**What is defined.** $\mathrm{Kind}(A, i)$ says that $A$ is $\mathsf U_i,$ or the type of a family of
+types in $\mathsf U_i$:
 
 | $A$ | $\mathrm{Kind}(A, i)$ |
 |---|---|
 | $\mathsf U_j$ | $j = i$ |
 | $(\Pi y : D.\ E)$ | $\mathrm{Kind}(E, i)$ |
 
-**Uses of the new type.** $\mathrm{Goal}(C, x)$ says that $C$ is $x,$ applied to any number of
+For example, $\mathrm{Kind}(N \to \mathsf U_0, 0)$ is true.
+
+**The new type itself.** $\mathrm{Goal}(C, x)$ says that $C$ is $x,$ or is $x$ applied to one or more
 expressions in which $x$ is not free:
 
 | $C$ | $\mathrm{Goal}(C, x)$ |
 |---|---|
 | a variable $y$ | $y = x$ |
-| $(d\ f)$ | $\mathrm{Goal}(d, x) \curlywedge \sim\negthinspace \mathrm{Free}(x, f)$ |
+| $(a\ b)$ | $\mathrm{Goal}(a, x) \curlywedge \sim\negthinspace \mathrm{Free}(x, b)$ |
 
-**Arguments from the new type.** $\mathrm{Rec}(D, x)$ says that $D$ may be the type of an argument
-that uses the new type. $D$ is such a use, or a type of functions whose values are in it:
+For example, $\mathrm{Goal}(x\ \mathsf{zero}, x)$ is true. If $x$ stands for the family of the lists
+of $n$ elements, then $x\ \mathsf{zero}$ stands for the type of the lists without elements.
+
+**Types of recursive arguments.** A constructor may take elements of the new type as arguments, as
+$\mathsf{succ}$ does, and also functions whose values are elements of the new type.
+$\mathrm{Rec}(D, x)$ says that $D$ is the type of such an argument:
 
 | $D$ | $\mathrm{Rec}(D, x)$ |
 |---|---|
 | $(\Pi y : E.\ F)$ | $\sim\negthinspace \mathrm{Free}(x, E) \curlywedge y \ne x \curlywedge \mathrm{Rec}(F, x)$ |
 | any other form | $\mathrm{Goal}(D, x)$ |
+
+For example, $\mathrm{Rec}(x, x)$ and $\mathrm{Rec}(N \to x, x)$ are true, and
+$\mathrm{Rec}(x \to N, x)$ is false.
 
 **Constructor types.** $\mathrm{Con}(C, x)$ says that $C$ may be the type of a constructor:
 
@@ -136,146 +365,223 @@ that uses the new type. $D$ is such a use, or a type of functions whose values a
 | $(\Pi y : D.\ E)$ | $y \ne x \curlywedge \mathrm{Con}(E, x) \curlywedge (\sim\negthinspace \mathrm{Free}(x, D) \curlyvee \mathrm{Rec}(D, x) \curlywedge \sim\negthinspace \mathrm{Free}(y, E))$ |
 | any other form | $\mathrm{Goal}(C, x)$ |
 
-An argument whose type fulfills $\mathrm{Rec}(D, x)$ is called a *recursive argument*. Its type
-contains $x,$ and the types of the other arguments do not. The last condition says that nothing
-after a recursive argument depends on it.
+In the first row, $D$ is the type of the first argument of the constructor, and $E$ describes the
+rest. The row says that a constructor has two kinds of arguments:
 
-**Lists.** $\mathrm{List}(B, x)$ says that $B$ is a list of constructor types:
+- *Ordinary arguments.* $x$ is not free in $D.$ So the type of the argument does not mention the new
+  type.
+- ***Recursive arguments.*** $\mathrm{Rec}(D, x)$ holds. Then $y$ must not be free in $E$: the
+  types of the later arguments, and the type of the value, do not depend on a recursive argument.
+
+The second row says that the value of a constructor is an element of the new type.
+
+**Lists of constructor types.** $\mathrm{List}(B, x)$ says that each entry of the list $B$ may be
+the type of a constructor, and that the list ends with $\mathsf U_0$:
 
 | $B$ | $\mathrm{List}(B, x)$ |
 |---|---|
 | $\mathsf U_i$ | $i = 0$ |
 | $(\Pi y : C.\ D)$ | $\mathrm{Con}(C, x) \curlywedge \sim\negthinspace \mathrm{Free}(y, D) \curlywedge \mathrm{List}(D, x)$ |
 
-In the last table, $y$ may be $x.$ If it is, then $x$ is not free in $D,$ so $D$ has no entries. This
-occurs in the example of §6, because the arrows of §2.2 choose the name $y$ themselves.
+Unlike in the tables for $\mathrm{Rec}$ and $\mathrm{Con},$ $y \ne x$ is not required here. The
+reason is that the arrows of §2.2 choose the variable $y$ themselves (trial §2.5), and may choose
+$x$ if $x$ is not free in $D.$ This does no harm, because each entry of $D$ must contain $x$ free.
+So if $y$ is $x,$ then $D$ has no entries.
 
-All these statements are decidable, by Lemmas 1.4 and 1.5. So a computer can check them, and so can
-a reader who compares signs.
+**Deciding the conditions.** All five statements are decidable, by Lemmas 1.4 and 1.5. So a computer
+can check them, and so can a reader who compares signs.
 
 ### 3.2 Examples
 
-In the table, $A$ is a variable or expression for a type in $\mathsf U_0,$ and $\mathsf{zero}$ and
-$\mathsf{succ}$ are the constructors of $N.$
+In the table, $A$ is a type in $\mathsf U_0,$ $a$ is an element of $A,$ and $F$ is a function from
+$A$ to $\mathsf U_0.$ $\mathsf{zero}$ and $\mathsf{succ}$ are the constructors of $N.$
 
-| Type | Definition | Constructors |
+| Type or family | Definition | Constructors |
 |---|---|---|
-| the empty type | $\mu x : \mathsf U_0.\ \mathsf U_0$ | none |
-| truth values | $\mu x : \mathsf U_0.\ x \mid x$ | two elements |
-| lists of elements of $A$ | $\mu x : \mathsf U_0.\ x \mid A \to x \to x$ | the empty list; adding an element |
-| lists of $n$ elements of $A,$ for each $n$ | $\mu x : N \to \mathsf U_0.\ x\ \mathsf{zero} \mid \Pi n : N.\ A \to x\ n \to x\ (\mathsf{succ}\ n)$ | the same, with the length |
-| equality with $a,$ for each $b$ in $A$ | $\mu x : A \to \mathsf U_0.\ x\ a,$ with the only constructor type $x\ a$ | that $a$ is equal to $a$ |
-| pairs of an $a$ in $A$ and an element of $F\ a,$ where $F : A \to \mathsf U_0$ | $\mu x : \mathsf U_0.\ \Pi a : A.\ F\ a \to x,$ with this only constructor type | the pair |
-| trees with one branch for each number | $\mu x : \mathsf U_0.\ x \mid (N \to x) \to x$ | a leaf; a node with the function that gives its branches |
+| the empty type | $(\mu x : \mathsf U_0.\ \mathsf U_0)$ | none |
+| the type of the two truth values | $(\mu x : \mathsf U_0.\ x \mid x)$ | the two truth values |
+| the type of the lists of elements of $A$ | $(\mu x : \mathsf U_0.\ x \mid A \to x \to x)$ | the empty list; the function that adds an element to a list |
+| the family of the lists of $n$ elements of $A,$ for each number $n$ | $(\mu x : N \to \mathsf U_0.\ x\ \mathsf{zero} \mid \Pi n : N.\ A \to x\ n \to x\ (\mathsf{succ}\ n))$ | the empty list, which has $\mathsf{zero}$ elements; the function that adds an element to a list of $n$ elements, and gives a list of $\mathsf{succ}\ n$ elements |
+| the family of the propositions that $a$ is equal to $b,$ for each $b$ in $A$ | $(\mu x : A \to \mathsf U_0.\ x\ a),$ where $x\ a$ is the only constructor type | the proof that $a$ is equal to $a$ |
+| the type of the pairs of an element $a$ of $A$ and an element of $F\ a$ | $(\mu x : \mathsf U_0.\ \Pi a : A.\ F\ a \to x),$ where $\Pi a : A.\ F\ a \to x$ is the only constructor type | the function that forms a pair |
+| the type of the trees in which each node has one branch for each number | $(\mu x : \mathsf U_0.\ x \mid (N \to x) \to x)$ | the tree without branches; the function that forms a tree from its branches |
 
-- In the fourth and fifth row, $x$ stands for a family of types, one for each $n$ or $b.$ These
-  expressions are called *indices*. They may differ from constructor to constructor. $A$ and $a$ are
-  *parameters*: they are the same in the whole definition.
-- In the last row, the argument $N \to x$ is recursive. It is a function whose values are in the new
-  type.
+- *Families and indices.* For the lists of $n$ elements, $x$ stands for the whole family, and $x\ n$
+  for the type of the lists of $n$ elements. The argument $n$ of $x$ is called an ***index***. The
+  index can be a different one in the type of each constructor: it is $\mathsf{zero}$ for the empty
+  list, and $\mathsf{succ}\ n$ for a list to which an element was added. For the family of
+  equalities, the index is $b.$
+- *Parameters.* In the definition of the lists of $n$ elements, $A$ is a parameter (§1.4). It is the
+  same in the whole definition. For the family of equalities, $A$ and $a$ are parameters.
+- *Functions as recursive arguments.* For the trees, the branches are given by one function from $N$
+  to the type of the trees. This function is a recursive argument, with the type $N \to x.$
 
-**The formulas and derivations of a logic** are defined in the same way. In the example of
+**Formulas and derivations of a logic** can be defined in the same way. In
 [proposal-type-theory-first-20261223.md](proposal-type-theory-first-20261223.md) §2.3, the
-derivations are a family with two indices, the context and the formula. Each rule of the logic is a
-constructor.
+derivations of a small logic are a family with two indices, the context and the formula. Each rule of
+the logic is a constructor.
 
 ### 3.3 What is not allowed, and why
 
-| Expression | What fails |
-|---|---|
-| $\mu x : \mathsf U_0.\ x \mid (x \to A) \to x$ | In $x \to A,$ the new type is the type of an argument of a function. |
-| $\mu x : \mathsf U_0.\ x \mid ((x \to A) \to A) \to x$ | the same, one level deeper |
-| $\mu x : \mathsf U_0.\ x \mid F\ x \to x$ | $x$ is an argument of $F.$ |
-| $\mu x : \mathsf U_0.\ x \mid \Pi z : \mathsf U_0.\ z \to x$ | The conditions of §3.1 are fulfilled. But the second constructor type is in $\mathsf U_1,$ and not in $\mathsf U_0,$ which a rule requires (§6). |
+In the table, $E$ is a type in $\mathsf U_0,$ and $F$ is a function from $\mathsf U_0$ to
+$\mathsf U_0.$
 
-**The first row** would make every type have an element. Let $E$ be any type in $\mathsf U_0,$ and
-let $D$ be the type whose only constructor type is $(x \to E) \to x.$ Its constructor $c$ is a
-function from $D \to E$ to $D.$ Its recursor would give a function $\mathsf{out}$ from $D$ to
-$D \to E$ that takes $c\ f$ to $f.$ Now consider:
+| Name of the example | Expression | Why it is not allowed |
+|---|---|---|
+| Function on the new type | $(\mu x : \mathsf U_0.\ x \mid (x \to E) \to x)$ | An argument of the second constructor is a function *on* the new type. $\mathrm{Rec}(x \to E, x)$ is false. |
+| Function on functions on the new type | $(\mu x : \mathsf U_0.\ x \mid ((x \to E) \to E) \to x)$ | The new type occurs in the type of an argument of a function. $\mathrm{Rec}((x \to E) \to E, x)$ is false. |
+| New type as an argument | $(\mu x : \mathsf U_0.\ x \mid F\ x \to x)$ | $x$ is an argument of $F.$ $\mathrm{Rec}(F\ x, x)$ is false. |
+| Universe too low | $(\mu x : \mathsf U_0.\ x \mid \Pi z : \mathsf U_0.\ z \to x)$ | The conditions of §3.1 are fulfilled. But the second constructor type belongs to $\mathsf U_1,$ and the rule *Inductive type* in §6 requires that it belongs to $\mathsf U_0.$ |
 
-1. $w = \lambda d : D.\ \mathsf{out}\ d\ d.$ This is a function from $D$ to $E.$
+**Function on the new type.** If this were allowed, every type in $\mathsf U_0$ would have an element,
+even the empty type. To see this, let $E$ be any type in $\mathsf U_0,$ and let $D$ be the type whose
+only constructor type is $(x \to E) \to x.$ Its constructor $c$ is a function from $D \to E$ to $D.$
+With a recursor for $D,$ a function $\mathsf{out}$ from $D$ to $D \to E$ could be defined for which
+$\mathsf{out}\ (c\ f) \equiv f.$ Then:
+
+1. Let $w$ be $\lambda d : D.\ \mathsf{out}\ d\ d.$ This is a function from $D$ to $E.$
 2. $c\ w$ is an element of $D.$
 3. $w\ (c\ w)$ is an element of $E.$
 
-So even the empty type would have an element.
+**New type as an argument.** Here, it depends on $F$ whether the definition does harm:
 
-**The second and third row.** Whether such definitions do harm depends on the case. For example, if
-$F\ x$ is the type of lists of elements of $x,$ the third row would be harmless. Lean allows this.
-The form leaves out all of them, because the conditions are then simpler and the recursor has one
-description.
+- If $F\ x$ is the type of the lists of elements of $x,$ it is harmless. Lean allows it.
+- If $F\ x$ is $x \to E,$ it is the first example in another form, and so it is harmful. Lean
+  refuses it.
 
-**The last row** would put a type into $\mathsf U_0$ whose elements contain every type of
-$\mathsf U_0.$ The paradox mentioned in §3.2.2 can then be written down [4]. The definition is
-allowed with $\mathsf U_1$ in place of the first $\mathsf U_0.$
+The proposed form excludes all these definitions, also the harmless ones. The conditions are then
+simpler, and one description of the recursor is enough.
 
-**Two types at the same time.** Two types that need each other, such as terms and lists of terms,
-cannot be defined together. They can be written as one family over a type with two elements: one
-index gives the terms, and the other the lists of terms. Chapter 18 will need this for function
-symbols with several arguments.
+**Function on functions on the new type.** This is excluded for the same reason of simplicity. Such
+definitions lead to a contradiction in some theories, but, as far as I know, not in all [3]. Lean
+refuses them.
+
+**Universe too low.** An element of this type could contain any type of $\mathsf U_0,$ together with
+an element of it. But the new type would itself belong to $\mathsf U_0.$ This leads to Girard's
+paradox, which trial §3.2.2 mentions [4]. The definition is allowed if the new type belongs to
+$\mathsf U_1$: $(\mu x : \mathsf U_1.\ x \mid \Pi z : \mathsf U_0.\ z \to x).$
+
+**Two types that need each other.** An example is a type of terms and a type of lists of terms,
+where a term can contain a list of terms. They cannot be defined by two definitions, because each
+would have to come before the other. But they can be defined as one family, whose index is a truth
+value: the type for one truth value is that of the terms, and the type for the other is that of the
+lists of terms. Chapter 18 needs this for function symbols with several arguments.
 
 ## 4. The type of the recursor
 
-The type of $(\mathsf r_k\ M)$ is calculated from $M$ by functions that are defined by recursion on
-expressions.
+For the numbers, §1.3 gives the type of the recursor:
 
-**New names.** In these functions, a bound variable must not have the name of a variable that is
-already used. So each equation for $(\Pi y : D.\ E)$ begins in the same way: $z$ is the new variable
-(Definition 2.3) for the string that consists of all arguments of the function, and $E'$ is
-$E\langle z/y \rangle.$ By Lemma 2.5, $E'$ has the length of $E,$ so Lemma 2.3 allows the equation.
+$$\Pi p : N \to \mathsf U_k.\ p\ \mathsf{zero} \to (\Pi n : N.\ p\ n \to p\ (\mathsf{succ}\ n)) \to \Pi n : N.\ p\ n$$
 
-**Letters.** $M$ is $(\mu x : A.\ B).$ $p$ is an expression that takes the place of the function to
-be defined. $e$ is an expression that is applied to one more variable at each step. $w$ is a list of
-expressions.
+It has these parts, from left to right:
 
-### 4.1 One constructor
+| Part | For $N$ | Defined in |
+|---|---|---|
+| the type of $p$ | $N \to \mathsf U_k$ | §4.3, by the function $\mathrm{motive}$ |
+| for each constructor, the type of what must be given for it. We call it the ***case*** of the constructor. | $p\ \mathsf{zero},$ and $\Pi n : N.\ p\ n \to p\ (\mathsf{succ}\ n)$ | §4.2, by the function $\mathrm{case}$ |
+| the type of the function that is obtained | $\Pi n : N.\ p\ n$ | §4.3, by the function $\mathrm{final}$ |
 
-**The hypothesis for a recursive argument.** $\mathrm{hyp}(D, x, p, e)$ is the type of the
-induction hypothesis for an argument $e$ of the type $D$:
+This section defines functions that calculate these parts from any expression $M$ of the form
+$(\mu x : A.\ B).$
 
-| $D$ | $\mathrm{hyp}(D, x, p, e)$ |
+### 4.1 Letters and new names
+
+**Letters.** In §4 and §5, the letters are used as follows:
+
+| Letter | Stands for |
+|---|---|
+| $M$ | the expression $(\mu x : A.\ B).$ So $x,$ $A$ and $B$ are the parts of $M.$ |
+| $p$ | the expression that gives the types of the values, as $p$ does in §1.3 |
+| $k$ | the number of the universe to which these types belong |
+| $j$ | the number of a constructor |
+| $C$ | the type of a constructor, as it is listed in $B$ |
+| $D$ | the type of an argument of a constructor, as it is listed in $B;$ in the first table of §4.3, the type of an index |
+| $e$ | an expression. At each step of a calculation, it is applied to one more variable. |
+| $w$ | in §4, a list of the types of induction hypotheses; in §5, a list of arguments of a constructor |
+
+"As it is listed in $B$" means that the type contains $x$ where the new type is meant.
+
+**New names.** The functions replace bound variables by new ones, so that no variable is confused with
+another. An equation for the form $(\Pi y : D.\ E)$ uses these two abbreviations:
+
+- $z$ is the new variable (Definition 2.3) for the following string: all arguments of the
+  function that is being defined, written one after the other. For $\mathrm{hyp}(D, x, p, e),$ these
+  are $D,$ $x,$ $p$ and $e.$ A list of expressions stands for its entries. Arguments that are numbers
+  are left out.
+- $E'$ is $E\langle z/y \rangle.$
+
+By Lemma 2.5, $E'$ is an expression and has the same length as $E.$ So $E'$ is shorter than
+$(\Pi y : D.\ E),$ and Lemma 2.3 allows the function to be applied to $E'$ in its own definition.
+
+**Rows of the tables.** The first cell of a row gives a form of expressions, or a condition. If no row
+applies, the value is $\mathsf U_0.$ This never happens if $\mathrm{Kind}(A, i)$ and
+$\mathrm{List}(B, x)$ hold.
+
+### 4.2 The case of one constructor
+
+**Induction hypotheses.** Let $e$ be a recursive argument whose type is listed as $D.$ Then
+$\mathrm{hyp}(D, x, p, e)$ is the type of the induction hypothesis for $e$:
+
+| Form of $D,$ or condition | $\mathrm{hyp}(D, x, p, e)$ |
 |---|---|
 | $\mathrm{Goal}(D, x)$ | $(D[p/x]\ e)$ |
 | $(\Pi y : D_1.\ E)$ | $(\Pi z : D_1.\ \mathrm{hyp}(E', x, p, (e\ z)))$ |
 
-For example, if $D$ is $x\ n,$ the value is $p\ n\ e.$ If $D$ is $N \to x,$ it is
-$\Pi z : N.\ p\ (e\ z).$
+**Example (three types of recursive arguments).**
 
-**The case of a constructor.** $\mathrm{case}(C, x, M, p, e, w)$ is the type of what has to be given
-for a constructor with the type $C.$ The list $w$ collects the hypotheses. If it is
-$D_1 :: (D_2 :: \varepsilon),$ then $\mathrm{arrows}(w, E)$ is $D_1 \to (D_2 \to E)$:
+- If $D$ is $x,$ the hypothesis has the type $p\ e.$
+- If $D$ is $x\ n,$ it has the type $p\ n\ e.$
+- If $D$ is $N \to x,$ then $e$ is a function. The hypothesis has the type $\Pi z : N.\ p\ (e\ z).$
+  So it is a function whose value for each $z$ in $N$ is an element of $p\ (e\ z).$
+
+**Several hypotheses.** $\mathrm{arrows}(w, E)$ puts the entries of the list $w$ before $E,$ each
+followed by an arrow. It is defined by recursion on $w$:
 
 $$\mathrm{arrows}(\varepsilon, E) = E \qquad\qquad \mathrm{arrows}(D :: w, E) = (D \to \mathrm{arrows}(w, E))$$
 
-| $C$ | $\mathrm{case}(C, x, M, p, e, w)$ |
+For example, $\mathrm{arrows}(D_1 :: (D_2 :: \varepsilon), E)$ is $D_1 \to (D_2 \to E).$
+
+**The case.** The case of the constructor number $j$ is
+$\mathrm{case}(C, x, M, p, (\mathsf c_j\ M), \varepsilon),$ where $C$ is $\mathrm{con}(B, j).$ The
+function $\mathrm{case}$ goes through the arguments of the constructor. Its argument $e$ is the
+constructor, applied to the arguments so far. Its argument $w$ is the list of the types of the
+hypotheses for the recursive arguments so far:
+
+| Form of $C,$ or condition | $\mathrm{case}(C, x, M, p, e, w)$ |
 |---|---|
 | $\mathrm{Goal}(C, x)$ | $\mathrm{arrows}(w, (C[p/x]\ e))$ |
-| $(\Pi y : D.\ E),$ and $x$ is not free in $D$ | $(\Pi z : D.\ \mathrm{case}(E', x, M, p, (e\ z), w))$ |
-| $(\Pi y : D.\ E),$ and $x$ is free in $D$ | $(\Pi z : D[M/x].\ \mathrm{case}(E', x, M, p, (e\ z), w\ \mathrm{hyp}(D, x, p, z)))$ |
+| $(\Pi y : D.\ E),$ where $x$ is not free in $D$ | $(\Pi z : D.\ \mathrm{case}(E', x, M, p, (e\ z), w))$ |
+| $(\Pi y : D.\ E),$ where $x$ is free in $D$ | $(\Pi z : D[M/x].\ \mathrm{case}(E', x, M, p, (e\ z), w\ (\mathrm{hyp}(D, x, p, z) :: \varepsilon)))$ |
 
-So first come all arguments of the constructor, and then one hypothesis for each recursive argument.
-This is the order of Lean.
+So the case first has all arguments of the constructor, and then one hypothesis for each recursive
+argument. Lean uses the same order.
 
-**Example.** For the second constructor of $N,$ $C$ is $x \to x,$ and $e$ is $\mathsf{succ}$:
+**Example.** For the constructor $\mathsf{succ}$ of $N,$ $C$ is $x \to x.$ We begin with
+$e = \mathsf{succ}$ and $w = \varepsilon.$ To make the example easier to read, the new variable is
+called $n$:
 
-| Step | Value | Reason |
+| Step | Equation | Reason |
 |---|---|---|
-| 1 | $\Pi n : N.\ \mathrm{case}(x, x, N, p, \mathsf{succ}\ n, \mathrm{hyp}(x, x, p, n))$ | third row, with $n$ for $z$ |
+| 1 | $\mathrm{case}(x \to x, x, N, p, \mathsf{succ}, \varepsilon) = (\Pi n : N.\ \mathrm{case}(x, x, N, p, \mathsf{succ}\ n, \mathrm{hyp}(x, x, p, n) :: \varepsilon))$ | third row of $\mathrm{case},$ because $x$ is free in $x$ |
 | 2 | $\mathrm{hyp}(x, x, p, n) = p\ n$ | first row of $\mathrm{hyp}$ |
-| 3 | $\Pi n : N.\ p\ n \to p\ (\mathsf{succ}\ n)$ | first row, from 1 and 2 |
+| 3 | $\mathrm{case}(x, x, N, p, \mathsf{succ}\ n, p\ n :: \varepsilon) = (p\ n \to p\ (\mathsf{succ}\ n))$ | first row of $\mathrm{case}$ |
+| 4 | $\mathrm{case}(x \to x, x, N, p, \mathsf{succ}, \varepsilon) = (\Pi n : N.\ p\ n \to p\ (\mathsf{succ}\ n))$ | from 1, 2 and 3 |
 
-### 4.2 The whole type
+### 4.3 The whole type
 
-**The types of** $p$ **and of the result.** They are calculated from $A$:
+**The type of** $p$ **and the type of the result.** Both are calculated from $A.$ At the beginning,
+$e$ is $M.$ If $M$ is a family, $e$ is then applied to one variable for each index:
 
-| $A$ | $\mathrm{motive}(A, e, k)$ | $\mathrm{final}(A, e, p)$ |
+| Form of $A$ | $\mathrm{motive}(A, e, k)$ | $\mathrm{final}(A, e, p)$ |
 |---|---|---|
-| $\mathsf U_i$ | $(e \to \mathsf U_k)$ | $(\Pi z : e.\ (p\ z)),$ where $z$ is the new variable for $e\ p$ |
+| $\mathsf U_i$ | $(e \to \mathsf U_k)$ | $(\Pi z : e.\ (p\ z)),$ where $z$ is the new variable for the string $e\ p$ |
 | $(\Pi y : D.\ E)$ | $(\Pi z : D.\ \mathrm{motive}(E', (e\ z), k))$ | $(\Pi z : D.\ \mathrm{final}(E', (e\ z), (p\ z)))$ |
 
-**All cases.** $\mathrm{cases}(B, j, x, M, p, F)$ puts the case of each entry of $B$ before the
-expression $F.$ The first entry has the number $j$:
+**All cases.** $\mathrm{cases}(B, j, x, M, p, F)$ puts the cases of all constructors before an
+expression $F.$ The number $j$ is the number of the constructor whose type is the first entry of
+$B$:
 
-| $B$ | $\mathrm{cases}(B, j, x, M, p, F)$ |
+| Form of $B$ | $\mathrm{cases}(B, j, x, M, p, F)$ |
 |---|---|
 | $\mathsf U_0$ | $F$ |
 | $(\Pi y : C.\ D)$ | $(\mathrm{case}(C, x, M, p, (\mathsf c_j\ M), \varepsilon) \to \mathrm{cases}(D, j + 1, x, M, p, F))$ |
@@ -285,206 +591,384 @@ for $M.$ Then:
 
 $$\mathrm{rectype}(M, k) = (\Pi z : \mathrm{motive}(A, M, k).\ \mathrm{cases}(B, 0, x, M, z, \mathrm{final}(A, M, z)))$$
 
-**Example.** The table shows the type of the recursor for three definitions of §3.2. The names of
-the bound variables are changed, so that the types are easier to read. $L$
-is the family of the lists of $n$ elements of $A,$ and $T$ is the type of trees in §3.2.
+**Example (types of recursors).** The table shows the type of the recursor for three definitions of
+§3.2. The bound variables have been renamed, so that the types are easier to read. The names stand
+for the following:
 
-| Type | $\mathrm{rectype}(M, k)$ |
+- $L$ is the family of the lists of $n$ elements of $A,$ with the constructors $\mathsf{nil}$ and
+  $\mathsf{cons}.$
+- $T$ is the type of the trees, with the constructors $\mathsf{leaf}$ and $\mathsf{node}.$
+
+| $M$ | $\mathrm{rectype}(M, k)$ |
 |---|---|
 | $N$ | $\Pi p : N \to \mathsf U_k.\ p\ \mathsf{zero} \to (\Pi n : N.\ p\ n \to p\ (\mathsf{succ}\ n)) \to \Pi n : N.\ p\ n$ |
 | $L$ | $\Pi p : (\Pi n : N.\ L\ n \to \mathsf U_k).\ p\ \mathsf{zero}\ \mathsf{nil} \to (\Pi n : N.\ \Pi a : A.\ \Pi v : L\ n.\ p\ n\ v \to p\ (\mathsf{succ}\ n)\ (\mathsf{cons}\ n\ a\ v)) \to \Pi n : N.\ \Pi v : L\ n.\ p\ n\ v$ |
 | $T$ | $\Pi p : T \to \mathsf U_k.\ p\ \mathsf{leaf} \to (\Pi h : N \to T.\ (\Pi n : N.\ p\ (h\ n)) \to p\ (\mathsf{node}\ h)) \to \Pi t : T.\ p\ t$ |
 
-## 5. Computation
+## 5. The equations of the recursor
 
-The recursor of $N$ has these two equations, where $R$ is $\mathsf r_k\ N\ p\ f\ g$:
+For the numbers, §1.3 gives two equations, where $R$ is $\mathsf r_k\ N\ p\ b\ g$:
 
-$$R\ \mathsf{zero} \equiv f \qquad\qquad R\ (\mathsf{succ}\ n) \equiv g\ n\ (R\ n)$$
+$$R\ \mathsf{zero} \equiv b \qquad\qquad R\ (\mathsf{succ}\ n) \equiv g\ n\ (R\ n)$$
 
-In general, there is one equation for each constructor. This section describes it for the
-constructor with the number $j.$ Its arguments are the entries of a list $w.$
+In general, there is one equation for each constructor. Its left side is $R,$ applied to an element
+that is built with this constructor. Its right side is what was given for the constructor, applied
+to two groups of arguments:
+
+1. the arguments of the constructor;
+2. for each recursive argument $e$ of the constructor, a ***recursive call***. If $e$ is an element
+   of the inductive type, the recursive call is the value of $R$ for $e.$ If $e$ is a function, the
+   recursive call is the function $R \circ e$ (§1.1). In the second equation for $N,$ the
+   recursive call is $R\ n.$
+
+This section first defines the functions that calculate these parts (§5.1), and then the general
+equation (§5.2). In §5.1, $R$ stands for any expression. In §5.2, it is the function that is defined
+by recursion.
+
+### 5.1 The parts of an equation
 
 **Applying to a list.** $\mathrm{app}(e, w)$ is $e,$ applied to the entries of $w$ one after the
 other:
 
 $$\mathrm{app}(e, \varepsilon) = e \qquad\qquad \mathrm{app}(e, a :: w) = \mathrm{app}((e\ a), w)$$
 
-**The type after the arguments.** $\mathrm{dom}(C)$ and $\mathrm{inst}(C, a)$ are the type of the
-first argument, and what remains when $a$ is given for it. For $(\Pi y : D.\ E),$ they are $D$ and
-$E[a/y],$ and $\mathsf U_0$ for all other forms. $\mathrm{goal}(C, w)$ is what remains after all
-arguments in $w$:
+**Giving one argument.** Let $C$ be the type of a constructor. $\mathrm{dom}(C)$ is the type of its
+first argument. $\mathrm{inst}(C, a)$ is the type that remains when $a$ is given as the first
+argument:
 
-$$\mathrm{goal}(C, \varepsilon) = C \qquad\qquad \mathrm{goal}(C, a :: w) = \mathrm{goal}(\mathrm{inst}(C, a), w)$$
+| Form of $C$ | $\mathrm{dom}(C)$ | $\mathrm{inst}(C, a)$ |
+|---|---|---|
+| $(\Pi y : D.\ E)$ | $D$ | $E[a/y]$ |
+| any other form | $\mathsf U_0$ | $\mathsf U_0$ |
 
-**The recursive calls.** $\mathrm{call}(D, x, R, e)$ is the value of $R$ for a recursive argument
-$e$ of the type $D.$ If $D$ is a type of functions, it is the function that gives the value of $R$
-for each value of $e$:
+**Giving all arguments.** $\mathrm{result}(C, w)$ is the type that remains when all entries of $w$
+are given as arguments:
 
-| $D$ | $\mathrm{call}(D, x, R, e)$ |
+$$\mathrm{result}(C, \varepsilon) = C \qquad\qquad \mathrm{result}(C, a :: w) = \mathrm{result}(\mathrm{inst}(C, a), w)$$
+
+**One recursive call.** Let $e$ be a recursive argument whose type is listed as $D.$ Then
+$\mathrm{call}(D, x, R, e)$ is the recursive call for $e.$ In the table, the first row is for an
+element $e$ of the inductive type, and the second row for a function $e.$ The table is read as
+described in §4.1:
+
+| Form of $D,$ or condition | $\mathrm{call}(D, x, R, e)$ |
 |---|---|
 | $\mathrm{Goal}(D, x)$ | $(D[R/x]\ e)$ |
 | $(\Pi y : D_1.\ E)$ | $(\lambda z : D_1.\ \mathrm{call}(E', x, R, (e\ z)))$ |
 
-$\mathrm{calls}(C, x, R, w)$ is the list of the recursive calls for all recursive arguments. It is
-defined by recursion on $w.$ $\mathrm{calls}(C, x, R, \varepsilon)$ is $\varepsilon,$ and for
-$a :: w$:
+**All recursive calls.** $\mathrm{calls}(C, x, R, w)$ is the list of the recursive calls for all
+recursive arguments in $w.$ It is defined by recursion on $w$:
 
-| Condition | $\mathrm{calls}(C, x, R, a :: w)$ |
+| Form of the last argument | Condition | Value of $\mathrm{calls}$ |
+|---|---|---|
+| $\varepsilon$ | none | $\varepsilon$ |
+| $a :: w$ | $x$ is not free in $\mathrm{dom}(C)$ | $\mathrm{calls}(\mathrm{inst}(C, a), x, R, w)$ |
+| $a :: w$ | $x$ is free in $\mathrm{dom}(C)$ | $\mathrm{call}(\mathrm{dom}(C), x, R, a) :: \mathrm{calls}(\mathrm{inst}(C, a), x, R, w)$ |
+
+### 5.2 The general equation
+
+**Definition (computes to).** The relation that one expression ***computes to*** another is defined
+with the following letters. The first six stand for anything that the table allows:
+
+| Letter | Stands for |
 |---|---|
-| $x$ is not free in $\mathrm{dom}(C)$ | $\mathrm{calls}(\mathrm{inst}(C, a), x, R, w)$ |
-| otherwise | $\mathrm{call}(\mathrm{dom}(C), x, R, a) :: \mathrm{calls}(\mathrm{inst}(C, a), x, R, w)$ |
+| $M$ | an expression of the form $(\mu x : A.\ B)$ |
+| $k$ | a number |
+| $p$ | an expression |
+| $u$ | a list of $\mathrm{number}(B)$ expressions. Entry number $j$ is what is given for constructor number $j.$ |
+| $j$ | a number that is smaller than $\mathrm{number}(B)$ |
+| $w$ | a list of expressions, the arguments of constructor number $j$ |
 
-**Definition (computation step).** Let $M$ be $(\mu x : A.\ B),$ and let $u$ be a list with
-$\mathrm{number}(B)$ entries, one for each constructor. Let $j$ be smaller than
-$\mathrm{number}(B),$ and $f$ the entry with the number $j$ of $u.$ Let $C$ be $\mathrm{con}(B, j),$
-and $G$ be $\mathrm{goal}(C, w),$ and $R$ be $\mathrm{app}((\mathsf r_k\ M), p :: u).$ There are two
-conditions:
+The other four are determined by them:
 
-1. $\mathrm{Goal}(G, x).$ This fails if $w$ has fewer or more entries than the constructor has arguments.
-2. $x$ does not occur in $p,$ $u$ or $w.$
+| Letter | Stands for |
+|---|---|
+| $g$ | entry number $j$ of $u,$ where the first entry has the number 0. It is a function, or an element if the constructor has no arguments. |
+| $C$ | $\mathrm{con}(B, j)$ |
+| $G$ | $\mathrm{result}(C, w)$ |
+| $R$ | $\mathrm{app}((\mathsf r_k\ M), p :: u)$ |
 
-Then the expression on the left ***computes to*** the one on the right:
+The first of these two expressions computes to the second:
 
-$$(G[R/x]\ \mathrm{app}((\mathsf c_j\ M), w)) \qquad\qquad \mathrm{app}(\mathrm{app}(f, w), \mathrm{calls}(C, x, R, w))$$
+$$(G[R/x]\ \mathrm{app}((\mathsf c_j\ M), w)) \qquad\qquad \mathrm{app}(\mathrm{app}(g, w), \mathrm{calls}(C, x, R, w))$$
 
-- $G$ is $x$ with the indices of the constructed element. So $G[R/x]$ is $R$ with these indices.
-- The right side is $f,$ applied first to the arguments of the constructor, and then to the
-  recursive calls. This is the order of $\mathrm{case}.$
-- Condition 2 can always be fulfilled by renaming $x$ in $M.$ Without it, $R$ would also be put for
-  a free variable of $w$ that has the same name.
+if two conditions are fulfilled:
 
-**Example.** For the lists $L$ and the constructor $\mathsf{cons},$ $w$ consists of $n,$ $a$ and
-$v.$ $C$ is $\Pi n : N.\ A \to x\ n \to x\ (\mathsf{succ}\ n).$
+1. $\mathrm{Goal}(G, x)$ is true. It is false if $w$ has fewer or more entries than the constructor
+   has arguments.
+2. $x$ does not occur in $p,$ and not in any entry of $u$ or $w.$
+
+**Remarks on this definition.**
+
+- *The first expression.* $G$ is $x,$ applied to the indices of the element that is built. So
+  $G[R/x]$ is $R,$ applied to these indices. If $M$ is a single type and not a family, there are no
+  indices, and $G[R/x]$ is $R.$
+- *The second expression.* $g$ is applied first to the arguments of the constructor, and then to the
+  recursive calls. This is the order in which $\mathrm{case}$ lists their types (§4.2).
+- *The second condition.* It can always be fulfilled by renaming $x$ in $M.$ Without it, a free
+  variable $x$ in an entry of $w$ could be mistaken for the variable $x$ of $M,$ and $R$ would be
+  substituted for it.
+
+**Example (lists of** $n$ **elements).** Let $M$ be $L$ (§4.3), and let the constructor be
+$\mathsf{cons},$ with the three arguments $n,$ $a$ and $v.$ Then:
 
 | Part | Value |
 |---|---|
+| $C$ | $\Pi n : N.\ A \to x\ n \to x\ (\mathsf{succ}\ n)$ |
 | $G$ | $x\ (\mathsf{succ}\ n)$ |
-| left side | $R\ (\mathsf{succ}\ n)\ (\mathsf{cons}\ n\ a\ v)$ |
-| recursive calls | only one, for $v,$ whose type is $x\ n$: $R\ n\ v$ |
-| right side | $f\ n\ a\ v\ (R\ n\ v)$ |
+| the first expression | $R\ (\mathsf{succ}\ n)\ (\mathsf{cons}\ n\ a\ v)$ |
+| the only recursive call. It is the one for $v,$ whose type is listed as $x\ n.$ | $R\ n\ v$ |
+| the second expression | $g\ n\ a\ v\ (R\ n\ v)$ |
 
-For the trees $T$ and $\mathsf{node}\ h,$ the recursive call is $\lambda n : N.\ R\ (h\ n).$
+**Example (trees).** Let $M$ be $T$ (§4.3), and let the element be $\mathsf{node}\ h.$ The recursive
+argument $h$ is a function from $N$ to $T.$ So the recursive call is $R \circ h,$ written as
+$\lambda n : N.\ R\ (h\ n).$
+
+### 5.3 Each recursive definition defines exactly one function
+
+**Theorem (recursion).** Let $M$ be a type of the form $(\mu x : \mathsf U_i.\ B)$ that the rules
+allow, and let $P$ be a type in $\mathsf U_k.$ Let a recursive definition of a function from $M$ to
+$P$ be given (§1.1), where the arguments of each given function $g$ are in the order of §4.2.
+
+1. *Existence.* There is a function from $M$ to $P$ that satisfies all equations by computation.
+2. *Uniqueness.* Let $R$ and $S$ be functions from $M$ to $P$ that satisfy all equations. If a
+   constructor has recursive arguments that are functions, suppose that the given function $g$ for
+   this constructor respects equal values: if $k$ and $l$ are functions with $k\ z$ equal to $l\ z$
+   for every $z,$ then the value of $g$ does not change when $k$ is replaced by $l.$ Then $R\ t$ is
+   equal to $S\ t$ for every element $t$ of $M.$
+
+In part 2, "equal" refers to the family of equalities (§3.2).
+
+The theorem speaks about every type $M$ of this form. So it is a statement about $\mathbf T,$ and is
+proved from the outside. For each particular $M$ and each recursive definition, the proof describes a
+proof in $\mathbf T.$
+
+*Proof of part 1.* Let $p$ be $\lambda t : M.\ P.$ Let $u$ be the list of the given elements $b$ and
+functions $g,$ in the order of the constructors. Let $R$ be $\mathrm{app}((\mathsf r_k\ M), p :: u).$
+
+1. $p\ t \equiv P,$ for every element $t$ of $M$ [definition of $p$].
+2. For a constructor without arguments, the case (§4.2) is $P$ [from 1].
+3. For a constructor $c$ with arguments, the case is a type of functions with values in $P.$ Their
+   arguments are those of $c,$ followed by one for each recursive argument of $c$: an element of $P$
+   for an element of $M,$ and a function with values in $P$ for a function with values in $M$ [§4.2,
+   from 1].
+4. Each entry of $u$ has the type that the recursor requires [definition of $u,$ from 2 and 3].
+5. $R$ is a function from $M$ to $P$ [rule *Recursor*, from 1 and 4].
+6. $R$ satisfies the equation for each constructor [rule *Computation of recursors*, from 4 and 5]. ∎
+
+*Proof of part 2.* We use induction, that is, the rule of recursion, where $p\ t$ is the proposition
+that $R\ t$ is equal to $S\ t.$
+
+1. *Constructors without arguments.* $R\ c$ is equal to $S\ c,$ because both are equal to $b$
+   [equation for $c,$ for $R$ and for $S$].
+2. *Constructors with arguments.*
+   1. Let $c$ be such a constructor, and let $t$ be the element that $c$ gives for any arguments.
+      Suppose that $R\ m$ is equal to $S\ m$ for each argument $m$ of $c$ that is an element of $M,$
+      and that $R\ (h\ z)$ is equal to $S\ (h\ z)$ for every $z$ and for each argument $h$ of $c$
+      that is a function with values in $M$ (the induction hypotheses).
+   2. $R\ t$ is equal to the value of $g$ for the arguments of $c,$ the values $R\ m$ and the
+      functions $R \circ h$ [equation for $c$].
+   3. $S\ t$ is equal to the value of $g$ for the arguments of $c,$ the values $S\ m$ and the
+      functions $S \circ h$ [equation for $c$].
+   4. The value of $g$ does not change when each $R\ m$ is replaced by $S\ m$ [equality, from the
+      supposition 2.1].
+   5. The value of $g$ does not change when each $R \circ h$ is replaced by $S \circ h$ [what is
+      supposed about $g$ in the theorem, from the supposition 2.1].
+   6. $R\ t$ is equal to $S\ t$ [equality, from 2.2, 2.3, 2.4 and 2.5].
+   7. If the induction hypotheses hold, then $R\ t$ is equal to $S\ t$ [rule *Introduction*, which
+      ends the supposition 2.1, from 2.6].
+   8. The same for every constructor $c$ with arguments, and for all its arguments [rule
+      *Introduction* for the arguments, announced in 2.1, from 2.7].
+3. $R\ t$ is equal to $S\ t$ for every element $t$ of $M$ [induction, from 1 and 2.8]. ∎
+
+**The supposition on** $g.$ It is needed only if a constructor has a recursive argument that is a
+function, as for the trees. For truth values, numbers, lists and formulas, part 2 holds without it.
+In ordinary mathematics, the supposition is always true, because two functions with equal values are
+equal. This is called *function extensionality*. $\mathbf T$ does not prove it.
+
+**Families.** For a family of types, the theorem and its proof are similar. The function then has the
+indices as further arguments.
 
 ## 6. The rules
 
-In the rules, $M$ is $(\mu x : A.\ B),$ and $M'$ is $(\mu x : A'.\ B').$
+There are eight new rules. In the table, $M$ is $(\mu x : A.\ B),$ and $M'$ is $(\mu x : A'.\ B').$
+The column "Premises" also contains conditions that are not judgments, such as
+$\mathrm{List}(B, x).$ They begin with "where".
 
 | Rule | Premises | Conclusion |
 |---|---|---|
 | Inductive type | $\Gamma \vdash A : \mathsf U_l,$ and $\Gamma, x : A \vdash \mathrm{con}(B, j) : \mathsf U_i$ for each $j < \mathrm{number}(B),$ where $\mathrm{Kind}(A, i)$ and $\mathrm{List}(B, x)$ | $\Gamma \vdash M : A$ |
 | Constructor | $\Gamma \vdash M : A,$ where $j < \mathrm{number}(B)$ | $\Gamma \vdash (\mathsf c_j\ M) : \mathrm{con}(B, j)[M/x]$ |
 | Recursor | $\Gamma \vdash M : A$ | $\Gamma \vdash (\mathsf r_k\ M) : \mathrm{rectype}(M, k)$ |
-| Computation of recursors | $\Gamma \vdash e : D,$ where $e$ computes to $e'$ | $\Gamma \vdash e \equiv e' : D$ |
-| Renaming in inductive types | $\Gamma \vdash M : D,$ and $z$ does not occur in $B$ | $\Gamma \vdash M \equiv (\mu z : A.\ B\langle z/x \rangle) : D$ |
+| Computation of recursors | $\Gamma \vdash e : D,$ where $e$ computes to $e'$ (§5.2) | $\Gamma \vdash e \equiv e' : D$ |
+| Renaming in inductive types | $\Gamma \vdash M : D,$ where $z$ does not occur in $B$ | $\Gamma \vdash M \equiv (\mu z : A.\ B\langle z/x \rangle) : D$ |
 | Equal inductive types | $\Gamma \vdash M : A$ and $\Gamma \vdash M' : A'$ and $\Gamma \vdash A \equiv A' : \mathsf U_l,$ and $\Gamma, x : A \vdash \mathrm{con}(B, j) \equiv \mathrm{con}(B', j) : \mathsf U_i$ for each $j < \mathrm{number}(B),$ where $\mathrm{Kind}(A, i)$ and $\mathrm{number}(B) = \mathrm{number}(B')$ | $\Gamma \vdash M \equiv M' : A$ |
 | Equal constructors | $\Gamma \vdash (\mathsf c_j\ M) : D$ and $\Gamma \vdash M \equiv M' : A$ | $\Gamma \vdash (\mathsf c_j\ M) \equiv (\mathsf c_j\ M') : D$ |
 | Equal recursors | $\Gamma \vdash (\mathsf r_k\ M) : D$ and $\Gamma \vdash M \equiv M' : A$ | $\Gamma \vdash (\mathsf r_k\ M) \equiv (\mathsf r_k\ M') : D$ |
 
-- *Inductive type.* The universe of the constructor types is the one to which the new type belongs.
-  This excludes the last row of the table in §3.3. The universe of an index does not matter.
-- *Recursor.* $k$ can be any number. So types, too, can be defined by recursion, as the meaning of a
-  formula is in [proposal-type-theory-first-20261223.md](proposal-type-theory-first-20261223.md)
-  §2.3.
-- *Uniqueness.* There is no rule that says that every pair is the pair of its parts, or that a
-  function on $N$ with the two equations is the one given by the recursor. Such statements are
-  proved with the type of equalities, as far as they can be proved.
+**Remarks on single rules.**
 
-The trial has 22 rules. With these eight, $\mathbf T$ has 30, and no more are added later.
+- *Inductive type.* Let $\mathsf U_i$ be the universe to which the new type, or each type of the new
+  family, belongs. The rule requires that all constructor types belong to $\mathsf U_i$ too. This
+  excludes the example "Universe too low" in §3.3. The types of the indices may belong to any
+  universe.
+- *Recursor.* $k$ can be any number, also one greater than $i.$ So the values of a function that is
+  defined by recursion can themselves be types, as in the proof that $\mathsf{zero}$ is not a
+  successor (§1.3).
 
-**Example.** The derivation of $N : \mathsf U_0$ and of its constructors has ten steps. Here,
-$\mathsf v_0$ is the bound variable $x$ of $N,$ and $\mathsf v_0 \to \mathsf v_0$ stands for
-$\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0$:
+**What the rules do not say.** The following statements are not rules, although one might expect them:
+
+- Every pair is the pair of its two parts.
+- Two functions on $N$ that satisfy the same two equations of §1.3 are equal.
+
+What is true of such statements in $\mathbf T$ has to be proved, with the family of equalities (§3.2).
+
+**The number of rules.** The trial has 22 rules. With these eight, $\mathbf T$ has 30. No rules are
+added after chapter 9.
+
+**Example.** This is a derivation of the judgments that $N$ is a type in $\mathsf U_0,$ and that its
+two constructors have the expected types. In it, $N$ is
+$(\mu \mathsf v_0 : \mathsf U_0.\ \mathsf v_0 \mid \mathsf v_0 \to \mathsf v_0),$ and
+$\mathsf v_0 \to \mathsf v_0$ stands for $\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0$:
 
 1. $\cdot\ \mathsf{ctx}$ [Empty context].
 2. $\vdash \mathsf U_0 : \mathsf U_1$ [Universe, from 1].
 3. $\mathsf v_0 : \mathsf U_0\ \mathsf{ctx}$ [Declaration, from 2].
 4. $\mathsf v_0 : \mathsf U_0 \vdash \mathsf v_0 : \mathsf U_0$ [Variable, from 3].
 5. $\mathsf v_0 : \mathsf U_0, \mathsf v_1 : \mathsf v_0\ \mathsf{ctx}$ [Declaration, from 4].
-6. $\mathsf v_0 : \mathsf U_0, \mathsf v_1 : \mathsf v_0 \vdash \mathsf v_0 : \mathsf U_0$ [Variable, from 5].
-7. $\mathsf v_0 : \mathsf U_0 \vdash \mathsf v_0 \to \mathsf v_0 : \mathsf U_0$ [Function type, from 4 and 6].
-8. $\vdash N : \mathsf U_0$ [Inductive type, from 2, 4 and 7].
+6. $\mathsf v_0 : \mathsf U_0, \mathsf v_1 : \mathsf v_0 \vdash \mathsf v_0 : \mathsf U_0$
+   [Variable, from 5].
+7. $\mathsf v_0 : \mathsf U_0 \vdash \mathsf v_0 \to \mathsf v_0 : \mathsf U_0$ [Function type, from
+   4 and 6].
+8. $\vdash N : \mathsf U_0$ [Inductive type, from 2, 4 and 7. Steps 4 and 7 are the premises for the
+   two constructor types].
 9. $\vdash (\mathsf c_0\ N) : N$ [Constructor, from 8].
 10. $\vdash (\mathsf c_1\ N) : (\Pi \mathsf v_1 : N.\ N)$ [Constructor, from 8].
 
 ## 7. What changes in the book
 
-| Place | Change |
-|---|---|
-| §1.1.1 | The sign $\mu,$ and the signs $\mathsf c_k$ and $\mathsf r_k.$ There are then ten signs without a number, and four families with one. |
-| §1.1.5.1, §1.3.2 | The given statements about signs, the statement $\mathrm{Plain}(p),$ and the numbers of the function $\mathrm{class}$ are extended. |
-| §2.3 | Definition 2.1 has eight forms in place of five. |
-| §2.4 to §2.7 | Every definition and proof by recursion or induction on expressions gets the new forms. $\mathsf c_j$ and $\mathsf r_k$ are treated like $\mathsf U_i,$ and $\mu$ like $\Pi.$ So the proofs only grow by "the same steps with $\mu$ for $\Pi$". In Lemma 2.2, there are 28 pairs of forms in place of 10. |
-| Chapter 3 | Nothing in the rules. The text says that three forms are used only later. |
-| Chapters 4 to 8 | Each type is introduced with its own rules, as planned: its type, its constructors, its recursor and the equations. The names $N,$ $\mathsf{zero}$ and so on are said to stand for expressions that chapter 9 gives. |
-| Chapter 9 | The content of §2 to §6 above. It shows that the rules of the earlier types are cases of the general rules. |
+The sections in this table are sections of the trial:
 
-The new forms have to be in chapter 2 from the beginning. Otherwise, unique reading and
-substitution would have to be proved a second time in chapter 9.
+| Place in the book | Change |
+|---|---|
+| §1.1.1 | The signs $\mu,$ $\mathsf c_j$ and $\mathsf r_k$ are added. There are then ten signs without a number, and four families of signs with a number. |
+| §1.1.5.1 and §1.3.2 | The new signs are added to the given statements about signs, to the statement $\mathrm{Plain}(p),$ and to the function $\mathrm{class}.$ |
+| §2.3 | Definition 2.1 has eight forms of expressions in place of five. |
+| §2.4 to §2.7 | Every definition and every proof by recursion or induction on expressions gets cases for the three new forms. The cases for $\mathsf c_j$ and $\mathsf r_k$ are like the one for $\mathsf U_i.$ The case for $\mu$ is like the one for $\Pi.$ In the proof of Lemma 2.2, any two different forms are compared. With eight forms, there are 28 such pairs in place of 10. |
+| Chapter 3 | The rules stay as they are. The text says that the three new forms are used only in later chapters. |
+| Chapters 4 to 8 | Each type is introduced with rules of its own, as planned: for the type, its constructors, its recursor and the equations. The text says that $N,$ $\mathsf{zero}$ and the other names are abbreviations for expressions, and that chapter 9 gives these expressions. |
+| Chapter 9 | The chapter contains §2 to §6 of this document, with the theorem of §5.3 that each recursive definition defines exactly one function. It shows that the rules for the types of chapters 4 to 8 are special cases of the eight general rules. So these earlier rules are not needed any more. |
+
+**Why chapter 2 changes.** The new forms could also be introduced only in chapter 9. But then unique
+reading, renaming and substitution would have to be treated a second time there. This is decision 3
+(§10).
 
 ## 8. Comparison with Lean, and other possibilities
 
 ### 8.1 Lean
 
-- *Every definition of this form can be written in Lean* as an `inductive` with the same
-  constructors. Free variables become its parameters. Lean's recursor then has the same type, and
-  the same equations by `rfl`. This was tested for 19 definitions (§9).
-- *Lean allows more*: several types at the same time, the new type as an argument of another
-  inductive type, and parameters that are found automatically. It also has equations that
-  $\mathbf T$ lacks, for example for pairs.
-- *One point goes the other way.* Two definitions with the same signs are one type here, and two
-  types in Lean. A proof that uses this would not pass Lean. The book gives each type one name and
-  one definition, so this case does not come up. If it does, Lean finds it.
+- *From* $\mathbf T$ *to Lean.* A definition of the proposed form can be written in Lean as an
+  `inductive` with the same constructors. Its free variables become the parameters of the `inductive`.
+  Lean's recursor then has the same type, and satisfies the same equations by computation. This was
+  tested for 19 definitions (§9), and is not proved.
+- *What only Lean allows.* Lean allows several types that are defined together, and the new type as an
+  argument of another inductive type, such as the lists of its own elements. It also has equations by
+  computation that $\mathbf T$ lacks. For example, every pair is equal to the pair of its two parts.
+- *What only* $\mathbf T$ *allows.* If two types have the same definition, they are one type in
+  $\mathbf T$ (§1.4), and two types in Lean. So a proof in $\mathbf T$ that uses an element of one
+  as an element of the other is not accepted by Lean. The book does not define the same type under
+  two names. If this happened by mistake, Lean would report it.
 
 ### 8.2 Other possibilities
 
-| Possibility | For it | Against it |
+| Possibility | Advantages | Disadvantages |
 |---|---|---|
-| **The proposed form** | The rules and the judgments stay as they are. A definition is an expression, and a name is an abbreviation. Parameters come for free. | The full expressions are long. Types with the same definition are equal. |
-| **A list of definitions,** as in Lean. Each definition adds new signs for the type, its constructors and its recursor, and every judgment names the list. | It is closer to Lean. Expressions stay short without abbreviations. | A second kind of context, with its own rules. Every rule and derivation carries it. Parameters need their own treatment. §0.3.3 would have to say that definitions add to the theory. |
-| **A fixed list of types** from which the others are built, with trees as the main one. | The rules are few and short. | Decision 5 excludes it. Also, the usual equations for $N,$ if it is built from trees, need a statement about functions that $\mathbf T$ does not prove. |
+| **The proposed form.** A type is written as an expression with $\mu.$ | A new type needs no new rule, and the judgments keep their form. Parameters need no rules of their own. | The expressions are long when they are written in full. Types with the same definition are equal, even if they are meant for different things. |
+| **Declared types,** as in Lean. The declaration of a type adds new signs to $\mathbf T$ for the type, its constructors and its recursor. Every judgment depends on the list of the declarations that have been made. | The book is closer to Lean. Expressions are short even without abbreviations. | The list of declarations is a second kind of context, with rules of its own. It has to be written in every rule and in every judgment of a derivation. Parameters need rules of their own. Trial §0.3.3 would have to say that each declaration extends $\mathbf T.$ |
+| **A fixed list of types,** from which all others are built. The main one is a general type of trees. | The rules are few and short. | It was excluded by the decision for a general form (decision 5 of the earlier proposal). Also, if $N$ is built from trees, the usual equations of its recursor cannot be proved without a further assumption: that two functions are equal if all their values are equal (§5.3). $\mathbf T$ does not prove this. |
 
 The proposed form is not new. An early form of the theory behind Coq, now called Rocq, wrote
-inductive types as expressions in a similar way [2], and the conditions are close to those of
+inductive types as expressions in a similar way [2]. The conditions in §3.1 are close to those for
 Dybjer's inductive families [1].
 
 ## 9. What was checked
 
-A program carries out the functions of §2 to §5 exactly as they are defined here. It is not part of
-the repository.
+I wrote a program that carries out the functions of §2 to §5 exactly as they are defined here, and
+used it for the following checks. The program is not part of the repository.
 
-- *Against Lean.* The program was given 19 definitions, and wrote each of them as an `inductive`,
-  with the recursor types and the equations that it had calculated. The definitions are $N$ and
-  those of §3.2, the type with one element, sums, formulas, contexts and derivations of a small
-  logic, an inductive definition of well-founded relations, a type in $\mathsf U_1,$ and three that
-  test clashing names of bound variables and other combinations. Lean accepted all 104 tests: for
-  each definition and for $k = 0$ and $k = 1,$ the type of the recursor, and the equation of each
-  constructor.
-- *Controls.* Lean refused a wrong recursor type and a wrong equation. It also refused the
-  definitions in the first, second and last row of §3.3, with the reasons given there. The program
-  refuses the first three rows.
-- *Names.* In 114 comparisons, the equations and types stayed correct when expressions with clashing
-  variable names were put for letters.
-- *The element of every type* in §3.3 was written in Lean, with the constructor and the recursor as
-  assumptions.
-- *The derivation in §6.* The program confirms that $N$ fulfills the conditions, and that steps 9
-  and 10 have the right types. The other steps were compared with the rules by reading.
-- *Not checked:* the rules in §6 about renaming and equality. That $\mathbf T$ with these rules is
-  consistent is cited in chapter 10, as decided. The exact source for this form still has to be
-  found.
+- *Comparison with Lean.* The program was given 19 definitions. It wrote each of them as an
+  `inductive` in Lean, and calculated the type of the recursor and the equations. Lean accepted all
+  104 tests. The tests cover, for each definition and for $k = 0$ and $k = 1,$ the type of the
+  recursor and the equation of each constructor.
+- *The 19 definitions.* These are $N,$ the seven examples of §3.2, the type with one element, sums of
+  two types, the formulas, contexts and derivations of a small logic, a definition of well-founded
+  relations, a type in $\mathsf U_1,$ and definitions made to test special cases, such as bound
+  variables with the same name.
+- *Wrong input.* Lean refused a wrong type of a recursor, and a wrong equation. So the tests can fail.
+- *Forbidden definitions.* The program refuses the first three examples of §3.3. Lean refuses all
+  four, where $F$ is a variable in the third.
+- *Names of variables.* In 114 comparisons, expressions were substituted that contain variables with
+  the same names as bound variables. The types and equations stayed correct.
+- *The element of every type* (§3.3). The three steps of the reasoning were written in Lean, where
+  the constructor and the recursor of the forbidden type were assumed.
+- *The theorem of §5.3.* The proof of part 2 was written in Lean for the numbers, for lists and for
+  trees, with recursors only. The supposition on $g$ was needed for the trees. The general theorem
+  was not checked by computer.
+- *The derivation in §6.* The program confirms that $N$ fulfills the conditions, and that the types in
+  steps 9 and 10 are right. I compared the other steps with the rules by reading.
+
+**What was not checked.**
+
+- The three rules for equality and the rule for renaming in §6 were not checked by the program.
+- It is not proved here that $\mathbf T$ with these rules is consistent. Chapter 10 will cite a
+  source for this, as was decided. I have not yet found a source for exactly this form.
 
 ## 10. Decisions
 
-1. *A definition is an expression* (§1). The other possibility is a list of definitions as in Lean
-   (§8.2). I recommend the expression, because the judgments and the rules for functions stay as
-   they are.
-2. *The list of constructor types is written with arrows* (§2.2). The other possibility is a form of
-   its own for lists, with one or two more signs. It would be more natural to read without the
-   abbreviation, but every proof in chapter 2 would get more cases. I recommend the arrows, because
-   the abbreviation $\mid$ hides them.
-3. *The new forms are added to chapters 1 and 2 now* (§7), and explained only in chapter 9. I
-   recommend this, because otherwise the proofs of chapter 2 have to be repeated.
+The author has to decide three questions. For each of them, the possibilities are compared, and one is
+recommended.
 
-If these are accepted, the next step is to change chapters 1 and 2 of the trial accordingly.
+1. *How does a new type, such as the type of the numbers, get into* $\mathbf T$? There are two
+   possibilities:
+
+   | | Proposed: the type is written as an expression (§1.2) | As in Lean: the type is declared (§8.2) |
+   |---|---|---|
+   | What we write | the expression $(\mu x : \mathsf U_0.\ x \mid x \to x)$ | a declaration: there is a new type $\mathsf N,$ with the constructors $\mathsf{zero} : \mathsf N$ and $\mathsf{succ} : \mathsf N \to \mathsf N$ |
+   | What $N$ or $\mathsf N$ is | $N$ is an abbreviation, which we may replace by the expression. | $\mathsf N$ is a new sign of $\mathbf T.$ |
+   | What happens to $\mathbf T$ | nothing. The expression and the rules for it were there before. | $\mathbf T$ is extended by new signs, and by rules for them. |
+   | What a judgment depends on | its context | its context, and the list of all declarations made so far |
+
+   I recommend the first, because $\mathbf T$ then stays the same when a type is defined, and because
+   the form of the judgments does not change. The price is that expressions are long when they are
+   written in full, and that types with the same definition are equal (§8.2).
+2. *How are the types of the constructors listed inside this expression?* After the dot in
+   $(\mu x : A.\ B),$ any number of types must follow, but each form of expressions in chapter 2 has
+   a fixed number of direct parts. There are two possibilities:
+
+   | | Proposed: with the arrow, which $\mathbf T$ already has (§2.2) | With new forms of expressions for lists |
+   |---|---|---|
+   | The numbers, written in full | $(\mu x : \mathsf U_0.\ x \to ((x \to x) \to \mathsf U_0))$ | for example $(\mu x : \mathsf U_0.\ [x, [(x \to x), \mathsf{end}]])$ |
+   | New signs, besides $\mu,$ $\mathsf c_j$ and $\mathsf r_k$ | none | signs for the empty list, and for adding a type to a list |
+   | Advantage | The definitions and proofs of chapter 2 get no further cases. | The list looks like a list. |
+   | Disadvantage | The outer arrows do not stand for functions here. They only separate the types, and $\mathsf U_0$ only marks the end. | Every definition and proof by recursion or induction on expressions gets two more cases. |
+
+   In both cases, we would usually write $(\mu x : \mathsf U_0.\ x \mid x \to x),$ as an
+   abbreviation. So the difference is seen only where an expression is written in full. I recommend
+   the first, because it keeps chapter 2 shorter.
+3. *When does the reader meet the new forms of expressions?* There are two possibilities:
+
+   - *Proposed: from chapter 2 on* (§7). The three new forms are in the list of the forms of
+     expressions from the beginning, and all lemmas of chapter 2 are proved for them. The text says
+     that they are used and explained later, in full in chapter 9.
+   - *Only in chapter 9.* Chapter 2 then has five forms of expressions, as now. But in chapter 9,
+     there are more expressions than before. So unique reading, renaming and substitution have to be
+     defined and proved again for all eight forms.
+
+   I recommend the first, because nothing has to be proved twice. Its price is that the reader of
+   chapter 2 sees three forms whose use is not yet clear.
+
+When these questions are decided, the next step is to change chapters 1 and 2 of the trial
+accordingly.
 
 ## 11. Sources
 
@@ -496,7 +980,8 @@ them has to be checked before a chapter uses it.
 2. C. Paulin-Mohring, [Inductive definitions in the system Coq: rules and
    properties](https://www.doi.org/10.1007/BFB0037116), TLCA 1993. That it writes inductive types as
    expressions is from memory.
-3. T. Coquand and C. Paulin, "Inductively defined types", COLOG-88.
+3. T. Coquand and C. Paulin, "Inductively defined types", COLOG-88. That it treats the second example
+   of §3.3 is from memory.
 4. Y. Huang and J. Yallop, [Defunctionalization with dependent
-   types](https://arxiv.org/pdf/2304.04574), 2023, on the paradoxes that arise without the two
-   conditions of §3.3. 
+   types](https://arxiv.org/pdf/2304.04574), 2023, on the paradoxes that arise without the
+   conditions that exclude the examples of §3.3. 

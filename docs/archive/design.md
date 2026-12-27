@@ -343,7 +343,7 @@ The chapter plan is that of §4 of the proposal. The file names are *proposed*.
 | `06-propositions-as-types.md` | Motivation; the correspondence for a small logic; the logical signs as types; what is not provable |
 | `07-proofs-in-english.md` | How a written proof stands for a term, and how it looks in Lean |
 | `08-equality.md` | The type of equalities; 0 is not a successor; deciding equality; what cannot be proved about functions |
-| `09-inductive-definitions.md` | The general form, families, rule induction, inversion |
+| `09-inductive-definitions.md` | The general form; each recursive definition defines exactly one function (with proof); families, rule induction, inversion |
 | `10-what-the-theory-is.md` | Consistency, strength, normalization, limits of the Description; with citations |
 
 **Part II. Logics and λ-calculi**
