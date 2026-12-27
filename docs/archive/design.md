@@ -21,8 +21,8 @@ Three marks are used:
 theory is constructed and explained, not assumed. The reader learns Lean 4 in parallel.
 
 *Decided 2026-12-24.* The book describes one type theory, $\mathbf T,$ starting from written signs.
-Chapters 1 to 4 describe $\mathbf T,$ and from chapter 5 on, the book works inside it. Logics, λ-calculi and set theory are then studied in
-$\mathbf T.$ $\mathbf T$ is chosen as a part of the theory of Lean, so that Lean can check the later
+Chapters 1 to 4 describe $\mathbf T,$ and from chapter 5 on, the book works inside it. Logics,
+λ-calculi and set theory are then studied in $\mathbf T.$ $\mathbf T$ is chosen as a part of the theory of Lean, so that Lean can check the later
 chapters.
 
 **The reader** is described in the introduction of
@@ -321,7 +321,7 @@ where they differ. The rendering rules below are constraints that those rules re
 - *Kept.* Worked examples in every chapter. In part II, each proof is shown side by side with its
   term, and each normalization step with its reduction step.
 - *Kept.* Exercises at the end of each chapter; solutions in appendix C.
-- *Kept, extended.* From chapter 5 on, each chapter ends with a separate section **"In Lean 4"**, which
+- *Kept, extended.* From chapter 4 on, each chapter ends with a separate section **"In Lean 4"**, which
   quotes its Lean module. The text contains the proofs. Lean checks them, but does not replace them.
   *Decided:* the Lean version of a theorem stands only in this section, and not next to the theorem.
 
@@ -388,14 +388,15 @@ them. What was checked is in
 - *Kept.* A Lake project with `lean/lean-toolchain` (`leanprover/lean4:v4.35.0`) and
   `lean/lakefile.lean`. Core Lean 4 only, no Mathlib. `lake build` checks every module, so nothing
   quoted in a chapter is unchecked.
-- *Decided with the proposal.* From chapter 5 on, each definition and theorem has a counterpart in
+- *Decided with the proposal.* From chapter 4 on, each definition and theorem of $\mathbf T$ has a counterpart in
   `lean/CurryHoward/ChNN.lean`. It is written with recursors, and with types of its own in place of
   those in Lean that belong to `Prop`, above all equality.
-- *Decided with the proposal.* A script checks for each theorem that it uses no axioms, and that
+- *Decided with the proposal.* The script `lean/audit/CheckBook.lean` checks for each theorem that it uses no axioms, and that
   nothing on which it depends belongs to `Prop`. The script does not show that Lean uses only the
   equalities by computation that $\mathbf T$ has (§5 of the proposal). The chapters name this limit.
-- *Proposed.* `lean/audit/` holds Lean proofs of the lemmas of chapters 1 and 2. They define numbers,
-  signs and lists anew. No chapter quotes them, and `lake build` does not cover them.
+- *Proposed.* `lean/audit/` also holds Lean proofs for the Description: `Chapters1And2.lean` for the
+  lemmas of chapters 1 and 2, with numbers, signs and lists defined anew, and `Chapter4.lean` for
+  §4.5, with all 30 rules of $\mathbf T.$ No chapter quotes them, and `lake build` does not cover them.
 
 ### 7.3 Dev container
 
@@ -433,6 +434,19 @@ expressions that it needs are already in chapters 1 and 2.
 [proposal-inductive-definitions-20261224.md](proposal-inductive-definitions-20261224.md) is replaced
 by this chapter.
 
+**Possible later addition.** Free generation in $\mathbf T$ for all inductive types at once, as a
+theorem of the Description. The author may want it later (remark of 2026-12-27). At present, only
+induction is general. That different constructors have different values, and that constructors are
+injective, is proved for the numbers and the formulas. §4.8.2 of the book explains what is missing:
+
+- functions such as $\mathsf F$ and $\mathsf{pred},$ calculated from any constructor list;
+- lemmas about all derivations, for example that $A$ stands for a type whenever
+  $\Gamma \vdash a : A$ is derivable;
+- a form of injectivity for arguments whose types depend on earlier arguments;
+- the same for families. Definition 4.5 and Theorems 4.4 and 4.5 are about single types.
+
+Until then, a chapter that needs one of these facts for another type proves it for this type.
+
 **Out of scope.** *Kept, adapted.* Proofs of normalization and consistency for $\mathbf T;$ theorems
 about Lean's own theory; strong normalization of System F; an exact account of higher-order
 unification; Mathlib; the philosophy of intuitionism beyond what chapter 7 needs; proofs about
@@ -449,6 +463,6 @@ cardinals, constructible sets and forcing.
 | Cartesian closed categories before normalization | After it (chapter 16) |
 | Category theory in ZFC | In $\mathbf T$ (chapter 25) |
 | Appendix C on a classical metatheory | Part of chapter 21. The solutions are now appendix C. |
-| Lean sections are illustrations | From chapter 5 on, Lean checks every definition and theorem |
+| Lean sections are illustrations | From chapter 4 on, Lean checks every definition and theorem of $\mathbf T$ |
 | Chapters written one after the other without stopping | One at a time, with a review after each (*proposed*) |
 | Italics for *and*, *or*, *if … then* wherever a statement is shown | Left out: the chapters do not use them, because its statements are English sentences (*proposed*) |

@@ -12,9 +12,10 @@ The chapter keeps three things apart:
 - *What the Description proves about the rules.* Certain elements of the type, the *built elements*
   (Definition 4.5), are obtained in finitely many steps, and each of them in only one way.
 - *What* $\mathbf T$ *proves about all elements of the type.* This includes elements that are given
-  by a variable, or by a calculation that has not been carried out (§4.7).
+  by a variable, or by a calculation that has not been carried out. It is proved for the numbers and
+  the formulas (§4.7). §4.8.2 says what would be needed for all types at once.
 
-It has eight sections:
+It has nine sections:
 
 - *Two examples* (§4.1);
 - *Types of constructors* (§4.2), where a *constructor* (§4.1.1) is an element or function with
@@ -24,7 +25,8 @@ It has eight sections:
 - *Elements built with the constructors* (§4.5);
 - *Families of types* (§4.6);
 - *All elements of the type* (§4.7);
-- *What is proved, and what is not* (§4.8).
+- *What is proved, and what is not* (§4.8);
+- *In Lean 4* (§4.9).
 
 **Letters.** In this chapter, the letters $D,$ $E,$ $M,$ $P,$ $R$ and $e$ range over expressions
 too, and $u$ and $w$ over lists of expressions. $N$ is not a letter, but the name of the type of the
@@ -1011,8 +1013,12 @@ an element of $N \to A.$
 
 ## 4.8 What is proved, and what is not
 
-**Two forms of one fact.** That $N$ is freely generated has been proved twice, about different
-things:
+This section has four parts: *Two forms of one fact* (§4.8.1), *Free generation for all types at
+once* (§4.8.2), *Canonicity* (§4.8.3), and *What rests on what* (§4.8.4).
+
+### 4.8.1 Two forms of one fact
+
+That $N$ is freely generated has been proved twice, about different things:
 
 | | Built elements (§4.5) | All elements (§4.7) |
 |---|---|---|
@@ -1021,23 +1027,221 @@ things:
 | Why everything is reached | because of what "built" means: there is a construction | because of the recursor |
 | Why nothing is reached in two ways | because expressions can be read in only one way | because of the recursor, applied to $\mathsf F$ and $\mathsf{pred}$ |
 
-**The link between the two.** One would like to know that every element of $N$ that is given without
-variables is a numeral: if $\vdash a : N$ is derivable, then $\vdash a \equiv \mathrm{num}(n) : N$
-is derivable for some $n.$ This property is called ***canonicity***. We do not prove it, and we do
-not use it. The reason is the same as for consistency (§0.6). The empty type has no constructors. So
-for the empty type, the same property says that there is no expression $a$ for which
-$\vdash a : \emptyset$ is derivable. This means that $\mathbf T$ is consistent, and the Description
-cannot be expected to prove it.
+### 4.8.2 Free generation for all types at once
 
-**What rests on what.** The table shows what each kind of statement about inductive types depends
-on:
+For built elements, the result holds for every type $(\mu x : \mathsf U_i.\ B)$ [Definition 4.5 and
+Lemma 4.1]. For all elements, Theorems 4.4 and 4.5 are only about the numbers and the formulas. The
+table shows how far the proofs reach for other types:
+
+| Statement | For one given type in $\mathsf U_0$ | For all inductive types at once |
+|---|---|---|
+| *Induction.* What passes from the arguments to the value of each constructor holds for every element. | proved | proved: for every inductive type, this is the type of the recursor, which the rule *Recursor* gives |
+| *Different constructors have different values.* | can be proved as for $N$ and $\mathsf{Form}$ | not proved here |
+| *Constructors are injective.* | can be proved as for $N$ and $\mathsf{Form}$ if the types of the arguments do not depend on each other | not proved here |
+
+**Why the general version is a different kind of theorem.** A judgment of $\mathbf T$ speaks about
+the elements of types that are written in it. The general version speaks about all constructor
+lists, and these are strings of signs. So it is a theorem of the Description. For example, the
+second statement becomes: for every inductive type $M$ and any two different constructors of $M,$
+there is an expression for which it is derivable that it takes each proof that their values are
+equal to an element of $\emptyset.$
+
+**What a proof would need.** A proof has two tasks:
+
+1. *To find the expressions.* For each constructor list, functions such as $\mathsf F$ and $\mathsf{pred}$ have to be calculated from the list, as $\mathrm{rectype}$ is calculated in §4.3.
+2. *To prove that the judgments about them are derivable.* This has to be done by induction, for constructor lists of any length and constructors with any number of arguments. Such a proof needs lemmas about all derivations, which this book has not proved. An example is that $A$ stands for a type whenever $\Gamma \vdash a : A$ is derivable.
+
+**Arguments whose types depend on each other.** For the third statement, there is a further
+difficulty. Take the pairs of §4.2.2, where the type $f\ a$ of the second argument depends on the
+first argument $a.$ Suppose that the pair of $a$ and $b$ is equal to the pair of $a'$ and $b'.$ Then
+$b$ is an element of $f\ a,$ and $b'$ is an element of $f\ a'.$ These are different expressions, and
+in general, they are not equal by computation. So $\mathrm{Eq}(f\ a, b)\ b'$ does not stand for a
+type. Before injectivity can be proved for such constructors, one has to say what it means for $b$
+and $b'$ to be equal.
+
+**Consequence.** No definition or proof in this chapter uses the general version. If a later chapter
+needs the second or third statement for another type, it proves the statement for this type.
+
+### 4.8.3 Canonicity
+
+One would like to know that every element of $N$ that is given without variables is a numeral: if
+$\vdash a : N$ is derivable, then $\vdash a \equiv \mathrm{num}(n) : N$ is derivable for some $n.$
+This property is called ***canonicity***. It would connect the two columns of the table in §4.8.1.
+We do not prove it, and we do not use it. The reason is the same as for consistency (§0.6). The
+empty type has no constructors. So for the empty type, the same property says that there is no
+expression $a$ for which $\vdash a : \emptyset$ is derivable. This means that $\mathbf T$ is
+consistent, and the Description cannot be expected to prove it.
+
+### 4.8.4 What rests on what
+
+The table shows what each kind of statement about inductive types depends on:
 
 | Statement | What it depends on |
 |---|---|
 | Whether a string of signs is an allowed constructor list; what the type of the recursor and the equations are | the calculation with signs of §4.2 and §4.3 |
-| Theorems 4.2 and 4.3 on numerals | what §1.1 takes as given |
+| Lemma 4.1, and Theorems 4.2 and 4.3 on numerals | what §1.1 takes as given |
 | Theorems 4.4 to 4.6 on all elements | the rules of $\mathbf T$: each of them is a derivable judgment |
-| Canonicity and consistency | not proved here |
+| Free generation for all types at once, canonicity and consistency | not proved here |
 
 So nothing in the description of $\mathbf T$ rests on more than numbers, signs and lists. What is
 assumed when we work in $\mathbf T$ is that its 30 rules are right.
+
+## 4.9 In Lean 4
+
+This section shows how the definitions and proofs of §4.1, §4.6.3 and §4.7 are written in Lean. It
+has three parts: *Types* (§4.9.1), *Functions and proofs* (§4.9.2), and *What is different in Lean*
+(§4.9.3). Lean checks the file `lean/CurryHoward/Ch04.lean`, from which all code in the first two
+parts is taken. §4.5 is not in this file, because it is about strings of signs, and not about
+elements of types.
+
+### 4.9.1 Types
+
+Lean writes `Type` for $\mathsf U_0,$ and `Type 1` for $\mathsf U_1.$ An inductive type is
+introduced by the word `inductive`, with a name for the type and for each constructor:
+
+```lean
+inductive N : Type
+  | zero : N
+  | succ : N → N
+
+inductive Form : Type
+  | atom : N → Form
+  | imp : Form → Form → Form
+```
+
+The names play the part of $x$ in $(\mu x : \mathsf U_0.\ B)$: in the types of the constructors, `N`
+and `Form` stand for the new type. Lean checks that the constructor list is allowed, and that the
+universes are right.
+
+The equalities are a family. `A` and `a` stand before the colon, because they are the same for the
+whole definition. The index stands after it:
+
+```lean
+inductive Equal {A : Type} (a : A) : A → Type
+  | refl : Equal a a
+```
+
+So `Equal a b` is $\mathrm{Eq}(A, a)\ b.$ The braces around `A` say that this argument is not
+written, because Lean finds it from the type of `a`. For the same reason, `refl` stands for
+$\mathrm{refl}(A, a).$
+
+### 4.9.2 Functions and proofs
+
+**The recursor.** For each inductive type, Lean adds a recursor. For the numbers, it is `N.rec`. The
+function $P$ is called the *motive*, and is given by its name. The function that doubles a number
+(§4.1.1) is:
+
+```lean
+noncomputable def double : N → N :=
+  N.rec (motive := fun _ => N) zero (fun _ z => succ (succ z))
+```
+
+The word `noncomputable` says that Lean does not translate the definition into a program that can be
+run. Lean does this only for definitions that are written in another way. It has nothing to do with
+equality by computation: Lean checks the two equations of the function by computation, which is what
+`rfl` asks for.
+
+```lean
+example : double zero = zero := rfl
+example (a : N) : double (succ a) = succ (succ (double a)) := rfl
+```
+
+**The three functions on proofs of equality** (§4.6.3):
+
+```lean
+noncomputable def sym {A : Type} {a b : A} (e : Equal a b) : Equal b a :=
+  Equal.rec (motive := fun y _ => Equal y a) refl e
+
+noncomputable def trans {A : Type} {a b c : A} (d : Equal a b) (e : Equal b c) : Equal a c :=
+  Equal.rec (motive := fun y _ => Equal a y) d e
+
+noncomputable def cong {A B : Type} (f : A → B) {a b : A} (e : Equal a b) : Equal (f a) (f b) :=
+  Equal.rec (motive := fun y _ => Equal (f a) (f y)) refl e
+```
+
+**The numbers** (Theorem 4.4). `Unit` and `Empty` are defined in the file as $\mathbf 1$ and
+$\emptyset$ are in §4.2.2:
+
+```lean
+noncomputable def F : N → Type :=
+  N.rec (motive := fun _ => Type) Unit (fun _ _ => Empty)
+
+noncomputable def pred : N → N :=
+  N.rec (motive := fun _ => N) zero (fun y _ => y)
+
+noncomputable def induction (P : N → Type) (b : P zero) (g : (y : N) → P y → P (succ y)) :
+    (y : N) → P y :=
+  N.rec (motive := P) b g
+
+noncomputable def zero_ne_succ (x : N) (e : Equal zero (succ x)) : Empty :=
+  Equal.rec (a := zero) (motive := fun y _ => F y) Unit.star e
+
+noncomputable def succ_injective (x y : N) (e : Equal (succ x) (succ y)) : Equal x y :=
+  cong pred e
+```
+
+In `zero_ne_succ`, Lean needs to be told that the recursor begins with `zero`. This is the meaning
+of `(a := zero)`.
+
+**The formulas** (Theorem 4.5):
+
+```lean
+noncomputable def G : Form → Type :=
+  Form.rec (motive := fun _ => Type) (fun _ => Unit) (fun _ _ _ _ => Empty)
+
+noncomputable def arg : Form → N :=
+  Form.rec (motive := fun _ => N) (fun y => y) (fun _ _ _ _ => zero)
+
+noncomputable def left : Form → Form :=
+  Form.rec (motive := fun _ => Form) atom (fun x _ _ _ => x)
+
+noncomputable def right : Form → Form :=
+  Form.rec (motive := fun _ => Form) atom (fun _ y _ _ => y)
+
+noncomputable def atom_ne_imp (n : N) (x y : Form) (e : Equal (atom n) (imp x y)) : Empty :=
+  Equal.rec (a := atom n) (motive := fun x' _ => G x') Unit.star e
+
+noncomputable def atom_injective (n n' : N) (e : Equal (atom n) (atom n')) : Equal n n' :=
+  cong arg e
+
+noncomputable def imp_injective_left (x y x' y' : Form) (e : Equal (imp x y) (imp x' y')) :
+    Equal x x' :=
+  cong left e
+
+noncomputable def imp_injective_right (x y x' y' : Form) (e : Equal (imp x y) (imp x' y')) :
+    Equal y y' :=
+  cong right e
+```
+
+**Only one function** (Theorem 4.6). The two arguments of the recursor are $s_0$ and $s_1$:
+
+```lean
+noncomputable def only_one {A : Type} (b : A) (g : N → A → A) (f f' : N → A)
+    (d : Equal (f zero) b) (d' : Equal (f' zero) b)
+    (e : (y : N) → Equal (f (succ y)) (g y (f y)))
+    (e' : (y : N) → Equal (f' (succ y)) (g y (f' y))) :
+    (y : N) → Equal (f y) (f' y) :=
+  N.rec (motive := fun y => Equal (f y) (f' y))
+    (trans d (sym d'))
+    (fun y z => trans (trans (e y) (cong (g y) z)) (sym (e' y)))
+```
+
+### 4.9.3 What is different in Lean
+
+| | In $\mathbf T$ | In Lean |
+|---|---|---|
+| Order of the arguments in a case | The value for a recursive argument comes directly after this argument, as in $\Pi y : \mathsf{Form}.\ P\ y \to \Pi z : \mathsf{Form}.\ P\ z \to P\ (\mathsf{imp}\ y\ z).$ | The values for all recursive arguments come after all arguments. So `left` is given by `fun x _ _ _ => x`, where the second argument is the second formula. |
+| Universe of the values | It is a part of the recursor: $\mathsf r_0\ N$ and $\mathsf r_1\ N$ are different expressions. | Lean finds it from the motive. `F` and `pred` both use `N.rec`. |
+| Types with one constructor, such as $\mathbf 1$ and the pairs | Their elements are equal by computation only if the rules of §4.4 give it. | Any two elements of `Unit` are equal by computation, and each pair is equal by computation to the pair of its parts. |
+| Definition of several types at once | not allowed | allowed |
+
+- *The third row* is a place where Lean has more equations than $\mathbf T$ (see the appendix to
+  chapter 0). The proofs of this chapter do not use them. The only element of `Unit` that occurs in
+  them is `Unit.star`, and pairs do not occur.
+- *Equality.* Lean has an equality of its own, written `a = b`. It belongs to the universe `Prop`,
+  which $\mathbf T$ does not have. So the file defines `Equal`, and uses the equality of Lean only
+  to check equations by computation, in the lines that begin with `example`.
+- *What is not allowed* is refused by Lean too. For the constructor list
+  $(x \to E) \to x \mid \mathsf{end}$ (§4.2.3), it reports a "non positive occurrence" of the new
+  type. For $\Pi y : \mathsf U_0.\ y \to x \mid \mathsf{end}$ in $\mathsf U_0,$ it reports an
+  "invalid universe level".

@@ -26,7 +26,7 @@ $\mathbf T$ for the numbers and the formulas, and not for the general form.
 
 **What was checked before chapter 4 was added.** These checks were made by programs that are not part
 of the repository. At that time, there were five forms of expressions. The lemmas of chapters 1 and 2
-now have more cases, and the checks in Lean have not been repeated for them.
+now have more cases. The checks in Lean were repeated for them (see below).
 
 - All 26 steps of §3.3 follow by the rules that they name, from the steps that they name.
 - The tables in §2.5, §2.7 and §3.4 are correct.
@@ -49,7 +49,23 @@ now have more cases, and the checks in Lean have not been repeated for them.
   $\mathsf U_1.$ It also accepts the equation of step 26. Lean writes `Type` for $\mathsf U_0$ and
   `Type 1` for $\mathsf U_1.$
 
-**What was checked with chapter 4.** These programs are not part of the repository either:
+**What Lean checks.** These files are in the repository, in the folder `lean`:
+
+- `audit/Chapters1And2.lean` has proofs of the lemmas of chapters 1 and 2 for all ten forms of
+  expressions, with the limits for Lemmas 2.3, 2.5 and 2.6 that are named above.
+- `audit/Chapter4.lean` has the 30 rules of $\mathbf T,$ and proofs of Lemma 4.1, of the three parts
+  of Theorem 4.2, and of Theorem 4.3. Expressions are elements of an inductive type there, and not
+  strings of signs. Lemma 2.2 justifies this. It also has a proof that the context of a derivable
+  judgment declares no variable twice.
+- `CurryHoward/Ch04.lean` has the definitions and proofs of §4.9.
+- `audit/CheckBook.lean` checks that the definitions in `CurryHoward/Ch04.lean` use no axiom and
+  nothing from `Prop`.
+
+The two files on the Description do not show that the proofs are intuitionistic: Lean's tactics use
+classical axioms in some places. And they prove the same statements, but not step by step as in the
+text.
+
+**What else was checked with chapter 4.** These programs are not part of the repository:
 
 - `tools/check.mjs` finds no defects in the form of the proofs of chapters 1 and 2 with the new cases.
 - All 172986 expressions that are built in at most two steps from six single signs were written as
@@ -64,5 +80,4 @@ now have more cases, and the checks in Lean have not been repeated for them.
 - The examples in §4.2.2, the cases in §4.3 and the substitutions in the derivation of §4.4 were
   calculated. Theorem 4.3 was tested for the numerals up to 6.
 
-Tests on small cases do not replace the proofs. The proofs of Lemma 4.1 and Theorems 4.2 and 4.3 have
-not been checked by Lean.
+Tests on small cases do not replace the proofs.

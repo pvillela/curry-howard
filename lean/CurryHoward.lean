@@ -1,3 +1,5 @@
+import CurryHoward.Ch04
+
 /-!
-The root module. It imports one module for each chapter, `CurryHoward/ChNN.lean`. There are none yet.
+The root module. It imports one module for each chapter, `CurryHoward/ChNN.lean`.
 -/

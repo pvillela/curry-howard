@@ -508,7 +508,7 @@ With the exact rules, the fourth way is close to the way of this book. The diffe
 theory that is described is Lean's whole theory, and not the smaller theory $\mathbf T.$
 
 **The way of this book.** $\mathbf T$ is described exactly, while it is still small enough to be
-understood completely. From chapter 5 on, Lean checks the definitions and proofs. By then, the reader
+understood completely. From chapter 4 on, Lean checks the definitions and proofs in $\mathbf T.$ By then, the reader
 knows what is checked, and why the rules are as they are.
 
 **Books that use Lean from the beginning.** These books are published online, and can be read without
@@ -524,7 +524,7 @@ charge. They teach logic, mathematics or the use of Lean directly in Lean:
 
 ### What it means that Lean accepts a proof
 
-From chapter 5 on, definitions and proofs in $\mathbf T$ are also written in Lean. That Lean accepts
+From chapter 4 on, definitions and proofs in $\mathbf T$ are also written in Lean. That Lean accepts
 them does not yet show that they are correct in $\mathbf T.$ Lean's theory contains more than
 $\mathbf T$:
 
