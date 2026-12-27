@@ -49,17 +49,29 @@ This section explains the idea, mostly with one example, the natural numbers. It
 
 ### 1.1 What an inductive type is
 
-This section explains the notion in ordinary mathematical language. §1.3 says how $\mathbf T$
-expresses it.
+This section explains what inductive types are meant to be. All types and functions in it are types
+and functions of $\mathbf T.$ The explanation is informal: it speaks about what the expressions of
+$\mathbf T$ stand for, and about all types and all functions. So it is not finitary. No rule and no
+proof of this document rests on it. §5.3 takes over only the form of the equations, and states them
+for expressions of $\mathbf T.$ The finitary definition is at the end of the section.
 
-**Constructors.** An inductive type is described by its ***constructors***. A constructor is an
-element of the type, or a function whose values are elements of the type. The type $N$ of the
-numbers has two constructors: the element $\mathsf{zero},$ and the function $\mathsf{succ},$ which
-takes each number to the next one.
+**Constructors.** The definition of an inductive type introduces a new type together with its
+***constructors***. Each constructor is an element of the new type, or a function whose values are
+elements of the new type. For example, the definition of the type $N$ of the numbers introduces $N$
+and two constructors:
+
+- $\mathsf{zero},$ which is an element of $N;$
+- $\mathsf{succ},$ which is a function from $N$ to $N.$ It takes each number to the next one.
+
+The definition says how many constructors there are, and which type each of them has. It says
+nothing else about them.
+
+Only what the definition of a type introduces is called a constructor of this type. For example, the
+function that adds 2 is also a function from $N$ to $N,$ but it is not a constructor of $N.$
 
 **The idea.** A function $R$ on the numbers can be defined by two equations: one for
-$R\ \mathsf{zero},$ and one that calculates $R\ (\mathsf{succ}\ n)$ from $n$ and $R\ n.$ This works
-for two reasons:
+$R\ \mathsf{zero},$ and one that calculates $R\ (\mathsf{succ}\ n)$ from $n$ and $R\ n.$ Exactly one
+function satisfies both equations, for two reasons:
 
 - *The equations determine* $R\ n$ *for every number* $n,$ because every number is reached from
   $\mathsf{zero}$ by applying $\mathsf{succ}$ some number of times.
@@ -67,12 +79,24 @@ for two reasons:
   $\mathsf{zero}$ is not a successor, and $\mathsf{succ}\ m$ is equal to $\mathsf{succ}\ n$ only if
   $m$ is equal to $n.$
 
-This is definition by recursion, as in chapter 1 (trial §1.1.3.4). An inductive type is a type for
-which it works.
+Defining a function by two such equations is definition by recursion, as in chapter 1 (trial
+§1.1.3.4). An inductive type is meant to be a type on which functions can be defined by recursion,
+with one equation for each constructor. The following definitions make this exact. They are stated
+for any elements and functions, and not only for constructors, so that we can also ask whether other
+equations define a function.
 
-**Definition (recursive definition).** Let $M$ be a type with given constructors, and let $P$ be a
-type. A ***recursive definition*** of a function $R$ from $M$ to $P$ consists of the following, for
-each constructor $c$:
+**What is meant by a list here.** Let $M$ be a type. In the rest of this section, a *list for* $M$
+consists of finitely many expressions in a certain order, each of which stands for an element of $M$
+or for a function with values in $M.$ For example, $\mathsf{zero}, \mathsf{succ}$ is a list for $N.$
+
+- It is a list in the Description (trial §1.1.1). There, all entries of a list must be of the same
+  kind. This condition is fulfilled, because all entries are expressions, that is, strings of signs.
+- It is not a list in $\mathbf T.$ The entries of a list in $\mathbf T$ are elements of one type
+  $A,$ and $\mathsf{zero}$ and $\mathsf{succ}$ have the different types $N$ and $N \to N.$
+
+**Recursive definitions.** Let $M$ and $P$ be types, and let a list for $M$ be given. A ***recursive
+definition*** of a function $R$ from $M$ to $P$ with this list consists of the following, for each
+entry $c$ of the list:
 
 - If $c$ has no arguments: an element $b$ of $P,$ and the equation $R\ c = b.$
 - If $c$ has arguments: a function $g$ with values in $P$ and with the arguments listed below,
@@ -80,58 +104,128 @@ each constructor $c$:
   value of $g$ for its arguments. The arguments of $g$ are:
   - each argument of $c;$
   - $R\ m,$ for each argument $m$ of $c$ that is an element of $M;$
-  - $R \circ h,$ for each argument $h$ of $c$ that is a function with values in $M.$
+  - $R \circ h,$ for each argument $h$ of $c$ that is a function with values in $M$ (in addition to
+    $h$ itself, which is an argument of $g$ by the first item, because the value of $R$ may depend
+    on $h$ and not only on $R \circ h$).
 
 **Example (an equation).** Let $c$ have three arguments: an element $a$ of another type, an element
 $m$ of $M,$ and a function $h$ with values in $M.$ Then the equation for $c$ is:
 
 $$R\ (c\ a\ m\ h) = g\ a\ m\ h\ (R\ m)\ (R \circ h)$$
 
-**Definition (inductive type).** $M$ is an ***inductive type*** with the given constructors if, for
-every type $P,$ every recursive definition is satisfied by exactly one function $R$ from $M$ to $P.$
+**Remark (arguments that are left out).** If the value of $g$ does not depend on some of its
+arguments, these arguments may be left out when the equation is written. For example, the function
+that doubles a number has the equation
+$R\ (\mathsf{succ}\ n) = \mathsf{succ}\ (\mathsf{succ}\ (R\ n)).$ Its right side is $g'\ (R\ n),$
+where $g'$ is the function that adds 2. In full, it is $g\ n\ (R\ n),$ where
+$g$ is the function with $g\ n\ r = g'\ r.$
 
-**Example (recursive definitions).** The table shows the form of the equations for four types.
-The letters $b$ and $b'$ stand for elements of $P,$ and $g$ stands for a function with values in $P$:
+**Inductive with a list.** We say that $M$ is ***inductive with*** a list for $M$ if the following
+holds: for every type $P,$ every recursive definition of a function from $M$ to $P$ with this list
+is satisfied by exactly one function.
+
+**What an inductive type is meant to be.** An inductive type is meant to be inductive with the list
+of its constructors. This has to be proved, as for any other list. The difference is in what has to
+be done:
+
+- *For the constructors,* there is one proof for all inductive types. It is the proof of the theorem
+  in §5.3. That there is a function which satisfies the equations follows directly from the rules of
+  $\mathbf T$ for recursion, which are chosen for this purpose. That there is only one is proved by
+  induction. If an argument of a constructor is a function with values in the new type, as for the
+  trees below, this second part needs a supposition, which is stated there.
+- *For any other list for* $M,$ there is no general theorem. Some lists have the property and others
+  do not, as the examples below show. So each list needs its own proof or counterexample.
+
+**Example (recursive definitions with the constructors).** The table shows the form of the equations
+for four types. The letters $b$ and $b'$ stand for elements of $P,$ and $g$ stands for a function
+with values in $P$:
 
 | Type | Constructors | Equations |
 |---|---|---|
 | truth values | $\mathsf{yes}$ and $\mathsf{no}$ | $R\ \mathsf{yes} = b$ and $R\ \mathsf{no} = b'$ |
 | numbers | $\mathsf{zero}$ and $\mathsf{succ}$ | $R\ \mathsf{zero} = b$ and $R\ (\mathsf{succ}\ n) = g\ n\ (R\ n)$ |
 | lists of elements of $A$ | $\mathsf{nil},$ the empty list, and $\mathsf{cons},$ which adds an element $a$ of $A$ to a list $v$ | $R\ \mathsf{nil} = b$ and $R\ (\mathsf{cons}\ a\ v) = g\ a\ v\ (R\ v)$ |
-| trees in which each node has one branch for each number | $\mathsf{leaf},$ the tree without branches, and $\mathsf{node},$ which forms a tree from a function $h$ that gives the branch for each number | $R\ \mathsf{leaf} = b$ and $R\ (\mathsf{node}\ h) = g\ h\ (R \circ h)$ |
+| trees in which each node, except the leaves, has infinitely many branches, one for each number | $\mathsf{leaf},$ the tree without branches, and $\mathsf{node},$ which forms a tree from a function $h$ from $N$ to the trees. The branches of $\mathsf{node}\ h$ are $h\ 0,$ $h\ 1,$ $h\ 2$ and so on. | $R\ \mathsf{leaf} = b$ and $R\ (\mathsf{node}\ h) = g\ h\ (R \circ h)$ |
+
+**Remarks on the trees.**
+
+- *Why this example is used.* It is the simplest one in which an argument of a constructor is a
+  function with values in the new type. If each node had two branches, $\mathsf{node}$ would have
+  two trees $s$ and $t$ as arguments, and the equation would be
+  $R\ (\mathsf{node}\ s\ t) = g\ s\ t\ (R\ s)\ (R\ t),$ without a composition.
+- *The trees are still given by finite expressions.* The infinitely many branches of
+  $\mathsf{node}\ h$ are not listed. They are the values of the function $h,$ and $h$ is one
+  expression.
+- *Every path ends.* From any tree, one can go to one of its branches, then to a branch of this
+  branch, and so on. Each such path reaches a $\mathsf{leaf}$ after finitely many steps, although
+  there may be no number that limits the length of all paths of a tree.
+
+**Example (other lists for the numbers).** The number 1 is $\mathsf{succ}\ \mathsf{zero},$ and the
+function that adds 2 takes $n$ to $\mathsf{succ}\ (\mathsf{succ}\ n).$ The first row is about the
+constructors of $N.$ The other rows are about other lists for $N$:
+
+| List | Is $N$ inductive with this list? |
+|---|---|
+| $\mathsf{zero}$ and $\mathsf{succ}$ | Yes, by the theorem in §5.3, because these are the constructors of $N.$ |
+| $\mathsf{zero},$ 1, and the function that adds 2 | Yes. Every number is reached in exactly one way: the even numbers from $\mathsf{zero},$ and the odd numbers from 1. |
+| $\mathsf{zero},$ and the function that adds 2 | No. The odd numbers are not reached, so the equations do not determine the values for them. |
+| $\mathsf{zero},$ 1, $\mathsf{succ},$ and the function that adds 2 | No. The number 1 is reached in two ways: as the entry 1, and by applying $\mathsf{succ}$ to $\mathsf{zero}.$ So the equations can require two different values for it. |
+
+The second row needs a proof of its own. The result does not make 1 and the function that adds 2
+constructors of $N.$
 
 **Example (no function satisfies the equations).** Take the type with only one element
-$\mathsf{star}.$ Let $\mathsf{star}$ be in the place of $\mathsf{zero},$ and the identity function
-in the place of $\mathsf{succ}.$ Consider the recursive definition of a function $R$ to the numbers
-in which $R\ n$ counts how often the second constructor was applied:
+$\mathsf{star},$ and the list of $\mathsf{star}$ and the identity function. Consider the recursive
+definition of a function $R$ to the numbers with the equations $R\ \mathsf{star} = \mathsf{zero}$
+and $R\ (\mathsf{id}\ m) = \mathsf{succ}\ (R\ m),$ where $\mathsf{id}$ is the identity function:
 
-1. $R\ \mathsf{star} = \mathsf{zero}$ [equation for the first constructor].
-2. $R\ \mathsf{star} = \mathsf{succ}\ (R\ \mathsf{star})$ [equation for the second constructor,
-   because the identity function takes $\mathsf{star}$ to $\mathsf{star}$].
+1. $R\ \mathsf{star} = \mathsf{zero}$ [first equation].
+2. $R\ \mathsf{star} = \mathsf{succ}\ (R\ \mathsf{star})$ [second equation, because
+   $\mathsf{id}\ \mathsf{star}$ is $\mathsf{star}$].
 
-No function satisfies both. The two constructors give the same element, and the equations require
-different values for it. So this is not an inductive type with these constructors.
+No function satisfies both. The two entries of the list give the same element, and the equations
+require different values for it. So the type is not inductive with this list.
 
 **Example (two functions satisfy the equations).** Take the type whose elements are the even numbers
-from 0 on, and all odd integers, also the negative ones. Let 0 be in the place of $\mathsf{zero},$
-and the function that adds 2 in the place of $\mathsf{succ}.$ Consider the recursive definition of a
-function $R$ to the truth values with the equations $R\ 0 = \mathsf{yes}$ and $R\ (n + 2) = R\ n.$
-Two functions satisfy it:
+from 0 on, and all odd integers, also the negative ones. Take the list of 0 and the function that
+adds 2. Consider the recursive definition of a function $R$ to the truth values with the equations
+$R\ 0 = \mathsf{yes}$ and $R\ (n + 2) = R\ n.$ Two functions satisfy it:
 
 - the function whose value is always $\mathsf{yes};$
 - the function whose value is $\mathsf{yes}$ for even numbers, and $\mathsf{no}$ for odd numbers.
 
 The odd numbers cannot be reached from 0 by adding 2, so the equations do not determine their values.
-So this is not an inductive type with these constructors either.
+So this type is not inductive with this list either.
 
-**There is only one such type.** Suppose that $M$ and $K$ are inductive types whose constructors
-correspond to each other. Then $M$ and $K$ are the same, except for the names of their elements: the
-recursive definition that takes each constructor of $M$ to the corresponding one of $K$ gives a
-function from $M$ to $K.$ In the same way, there is a function from $K$ to $M,$ and the two are
-inverse to each other. So we can speak of *the* inductive type with given constructors.
+**Uniqueness of the type.** Let $M$ and $K$ be two inductive types whose constructors have the same
+types, except that $K$ is in the place of $M.$ Then $M$ and $K$ are the same, except for the names
+of their elements: the recursive definition that takes each constructor of $M$ to the corresponding
+one of $K$ gives a function from $M$ to $K.$ In the same way, there is a function from $K$ to $M,$
+and the two functions are inverse to each other. So we can speak of *the* inductive type for a given
+list of constructor types.
 
-**Not every list of constructors is possible.** For some lists, such a type would lead to a
-contradiction. §3 says which lists are allowed.
+**Not every list of constructor types is possible.** For some lists, an inductive type whose
+constructors have the types in the list would lead to a contradiction. §3 says which lists are
+allowed.
+
+**Definition (inductive type).** An ***inductive type*** of $\mathbf T$ in a context $\Gamma$ is an
+expression $M$ of the form $(\mu x : A.\ B)$ (§1.2) for which $\Gamma \vdash M : A$ can be derived
+by the rule *Inductive type* (§6).
+
+**The constructors belong to the expression.** $B$ is the list of the types of the constructors, and
+the constructors themselves are written $(\mathsf c_0\ M),$ $(\mathsf c_1\ M)$ and so on (§1.2). So
+the expression $M$ determines its constructors. A definition contains only their types. It cannot
+say, for example, that a constructor adds 2.
+
+**Why this definition is finitary.** It speaks only about strings of signs and derivations. What an
+inductive type is meant to be is then expressed in two ways:
+
+- The rules of §6 say how such expressions are used.
+- The theorem of §5.3 shows that these rules do what is meant. For uniqueness, it needs a
+  supposition if an argument of a constructor is a function with values in $M.$ From an expression
+  $M,$ an expression $P$ and the expressions for a recursive definition, its proof constructs an
+  expression for the function $R.$ So the theorem speaks about any given expressions, and not about
+  the totality of all types and functions.
 
 ### 1.2 The notation
 
@@ -176,7 +270,7 @@ because of the rules of chapter 3.
 ### 1.3 The rule of recursion
 
 In $\mathbf T,$ a rule says that recursive definitions define functions. It differs from the
-definition in §1.1 in three points:
+explanation in §1.1 in three points:
 
 - *The type of the values may vary.* For each number $n,$ $R\ n$ is an element of a type $p\ n,$ and
   not of one fixed type $P.$ This makes proofs by induction possible, as shown below.
@@ -404,7 +498,7 @@ $A$ to $\mathsf U_0.$ $\mathsf{zero}$ and $\mathsf{succ}$ are the constructors o
 | the family of the lists of $n$ elements of $A,$ for each number $n$ | $(\mu x : N \to \mathsf U_0.\ x\ \mathsf{zero} \mid \Pi n : N.\ A \to x\ n \to x\ (\mathsf{succ}\ n))$ | the empty list, which has $\mathsf{zero}$ elements; the function that adds an element to a list of $n$ elements, and gives a list of $\mathsf{succ}\ n$ elements |
 | the family of the propositions that $a$ is equal to $b,$ for each $b$ in $A$ | $(\mu x : A \to \mathsf U_0.\ x\ a),$ where $x\ a$ is the only constructor type | the proof that $a$ is equal to $a$ |
 | the type of the pairs of an element $a$ of $A$ and an element of $F\ a$ | $(\mu x : \mathsf U_0.\ \Pi a : A.\ F\ a \to x),$ where $\Pi a : A.\ F\ a \to x$ is the only constructor type | the function that forms a pair |
-| the type of the trees in which each node has one branch for each number | $(\mu x : \mathsf U_0.\ x \mid (N \to x) \to x)$ | the tree without branches; the function that forms a tree from its branches |
+| the type of the trees in which each node, except the leaves, has infinitely many branches, one for each number | $(\mu x : \mathsf U_0.\ x \mid (N \to x) \to x)$ | the tree without branches; the function that forms a tree from its branches |
 
 - *Families and indices.* For the lists of $n$ elements, $x$ stands for the whole family, and $x\ n$
   for the type of the lists of $n$ elements. The argument $n$ of $x$ is called an ***index***. The
@@ -726,35 +820,45 @@ $\lambda n : N.\ R\ (h\ n).$
 
 ### 5.3 Each recursive definition defines exactly one function
 
-**Theorem (recursion).** Let $M$ be a type of the form $(\mu x : \mathsf U_i.\ B)$ that the rules
-allow, and let $P$ be a type in $\mathsf U_k.$ Let a recursive definition of a function from $M$ to
-$P$ be given (§1.1), where the arguments of each given function $g$ are in the order of §4.2.
+**Definition (recursive definition in** $\mathbf T$**).** Let $M$ be an inductive type
+$(\mu x : \mathsf U_i.\ B)$ in a context $\Gamma,$ and let $\Gamma \vdash P : \mathsf U_k.$ Let $p$
+be $\lambda t : M.\ P,$ where $t$ is a variable that does not occur in $\Gamma,$ $M$ or $P.$ A
+recursive definition of a function from $M$ to $P$ is a list $u$ of $\mathrm{number}(B)$
+expressions. For each $j < \mathrm{number}(B),$ entry number $j$ of $u$ has the case of constructor
+number $j$ (§4.2) as its type in $\Gamma.$
 
-1. *Existence.* There is a function from $M$ to $P$ that satisfies all equations by computation.
-2. *Uniqueness.* Let $R$ and $S$ be functions from $M$ to $P$ that satisfy all equations. If a
-   constructor has recursive arguments that are functions, suppose that the given function $g$ for
-   this constructor respects equal values: if $k$ and $l$ are functions with $k\ z$ equal to $l\ z$
-   for every $z,$ then the value of $g$ does not change when $k$ is replaced by $l.$ Then $R\ t$ is
-   equal to $S\ t$ for every element $t$ of $M.$
+The entries of $u$ are the elements $b$ and the functions $g$ of §1.1. That a function ***satisfies
+the equations*** means: for each constructor, the equation of §1.1 can be proved in $\mathbf T,$
+with the family of equalities (§3.2).
 
-In part 2, "equal" refers to the family of equalities (§3.2).
+**Theorem (recursion).** Let $M,$ $P$ and $u$ be as in this definition.
 
-The theorem speaks about every type $M$ of this form. So it is a statement about $\mathbf T,$ and is
-proved from the outside. For each particular $M$ and each recursive definition, the proof describes a
-proof in $\mathbf T.$
+1. *Existence.* There is an expression $R$ with $\Gamma \vdash R : M \to P$ for which the equation for
+   each constructor holds by computation.
+2. *Uniqueness.* Let $R$ and $S$ be expressions for functions from $M$ to $P$ that satisfy the
+   equations. If a constructor has recursive arguments that are functions, suppose that the function
+   $g$ for this constructor respects equal values: if $k$ and $l$ are functions with $k\ z$ equal to
+   $l\ z$ for every $z,$ then the value of $g$ does not change when $k$ is replaced by $l.$ Then
+   $R\ t$ is equal to $S\ t$ for every element $t$ of $M.$
 
-*Proof of part 1.* Let $p$ be $\lambda t : M.\ P.$ Let $u$ be the list of the given elements $b$ and
-functions $g,$ in the order of the constructors. Let $R$ be $\mathrm{app}((\mathsf r_k\ M), p :: u).$
+In part 2, all statements are statements of $\mathbf T,$ and "equal" refers to the family of
+equalities. Proofs in $\mathbf T$ of what is supposed are given, and a proof in $\mathbf T$ of the
+conclusion is constructed.
 
-1. $p\ t \equiv P,$ for every element $t$ of $M$ [definition of $p$].
-2. For a constructor without arguments, the case (§4.2) is $P$ [from 1].
-3. For a constructor $c$ with arguments, the case is a type of functions with values in $P.$ Their
-   arguments are those of $c,$ followed by one for each recursive argument of $c$: an element of $P$
-   for an element of $M,$ and a function with values in $P$ for a function with values in $M$ [§4.2,
-   from 1].
-4. Each entry of $u$ has the type that the recursor requires [definition of $u,$ from 2 and 3].
-5. $R$ is a function from $M$ to $P$ [rule *Recursor*, from 1 and 4].
-6. $R$ satisfies the equation for each constructor [rule *Computation of recursors*, from 4 and 5]. ∎
+**The theorem is finitary.** It is a statement about $\mathbf T,$ and is proved from the outside.
+Its proof says how the expressions and derivations of the conclusion are constructed from those that
+are given.
+
+*Proof of part 1.* Let $R$ be $\mathrm{app}((\mathsf r_k\ M), p :: u).$
+
+1. $\Gamma \vdash (\mathsf r_k\ M) : \mathrm{rectype}(M, k)$ [rule *Recursor*].
+2. $\Gamma \vdash p : M \to \mathsf U_k$ [rules *Weakening* and *Introduction*, from
+   $\Gamma \vdash P : \mathsf U_k$].
+3. $\Gamma \vdash R : (\Pi t : M.\ (p\ t))$ [rule *Elimination*, once for $p$ and once for each
+   entry of $u,$ from 1, 2 and the definition of $u$].
+4. $p\ t \equiv P,$ for the variable $t$ [rule *Computation*].
+5. $\Gamma \vdash R : M \to P$ [rule *Conversion*, from 3 and 4].
+6. The equation for each constructor holds by computation [rule *Computation of recursors*, from 5]. ∎
 
 *Proof of part 2.* We use induction, that is, the rule of recursion, where $p\ t$ is the proposition
 that $R\ t$ is equal to $S\ t.$

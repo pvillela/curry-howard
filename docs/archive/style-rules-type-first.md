@@ -188,6 +188,12 @@ keep a sentence that says nothing.
 - **Whose arguments.** If several functions are spoken about, the text says each time which one the
   word "argument" or "value" belongs to.
 - **Letters.** $f,$ $g$ and $h$ stand for functions, and not for elements that are not functions.
+- **One sense for each term.** A defined term is not also used for things that only play a similar part. A
+  property of a thing together with something else, such as a list, is defined as a relation between the two.
+- **Finitary definitions.** What the Description or a rule of $\mathbf T$ rests on is defined by strings of
+  signs, lists, numbers and derivations. A condition "for every type" or "for every function", read as
+  a statement about a totality of types or functions, is not such a definition. It may be given as an
+  explanation of what is meant, and is then called one.
 
 ## 4. What is spoken about
 
@@ -545,6 +551,8 @@ and the rule is made general enough to cover similar passages.
 | "Elements that are built with different constructors are different", in the proposal on inductive definitions | A type with only one element seems to satisfy this. The sentence was meant to say that no single element is a value of two constructors. | §3.2 (one reading) |
 | "No number gets two values, because the numbers are all different", in the same proposal | Says nothing, because things are always different from each other. What was meant is that no number is reached in two ways. | §3.3 |
 | The definition of inductive types in the same proposal: described with "built with", "closed parts" and "obtained in one way", and then by what a calculation "may use" | Vague and convoluted. The things that were used were not introduced first, elements and functions were mixed in one item, "argument" had two possible readings, and $f$ stood for an element. | §3.4 |
+| The same definition, in its accepted wording: "for every type $P,$ every recursive definition is satisfied by exactly one function" | Not finitary: it speaks about all types and all functions. It became an explanation, and the definition is now given by expressions and derivations. | §3.4 |
+| "Constructor", used both for what the definition of a type introduces, and for any elements and functions in a list, such as the function that adds 2 | A type can be inductive with a list of functions that are not its constructors. Being inductive is a property of a type together with a list. | §3.4 |
 
 ## 10. Decisions for the later chapters
 
