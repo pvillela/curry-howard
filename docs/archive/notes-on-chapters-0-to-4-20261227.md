@@ -24,6 +24,42 @@ $\mathbf T$ for the numbers and the formulas, and not for the general form.
 | Where the Description begins; the first three parts of the appendix | §0.5 |
 | The second layer: sets, interpretations, soundness and consistency | Left out. §0.6 says what is therefore not proved. |
 
+**What became of the first layer of the earlier book.** On 2026-12-27, chapters 1 to 3 were compared
+with `docs/00-1-first-layer.md` on the branch `metatheory`. The first table shows what was restored,
+and what had to be changed in it:
+
+| Earlier text | Here | Changes, and their reasons |
+|---|---|---|
+| §0.1.1 Lists, signs and numbers | §1.1.1.1 | Entries are added in front, as in $p :: s.$ Strings of signs are lists of signs. Sums, order, length and concatenation are defined, and what was "known from school" is proved. The signs are fixed, so no new ones are needed. |
+| §0.2.2 Schematic letters | §1.1.1.2 | The ranges are those of the new book. Letters for variables may stand for the same variable, because the rules and lemmas of chapter 2 treat this case too. |
+| §0.2.3.3 The readings of the logical signs | §1.1.4.1 | "Where both may be true" is restored for the disjunction. |
+| §0.2.3.4 Schemas | §1.1.4.5 | Letters for objects are terms here, and not schematic over formulas. So only the other letters make a text a schema. |
+| §0.2.6 Free variables and substitution | §1.1.4.3 | Substitution is defined by the form of the statement. If a bound letter has to be changed, primes are added to it. |
+| §0.3.1 Comments on the rules | §1.1.5.2 | Restored: introduction and elimination, how the table is read, Weakening, and how a proof is checked. |
+| §0.3.2 Derived rules for equality | §1.1.5.3 | Symmetry for $\ne$ is restored. |
+| §0.4.1.2 The order of the quantifiers, and §0.6.1.5 Regrouping and renaming | §1.1.5.3 and §1.2.3 | Restored as derived rules and as a routine step. Without them, there was a gap: proofs renamed bound letters, and no rule allowed it. |
+| §0.6.1.4 Chains | §1.2.4 | The example that is written out is restored. |
+| §0.6.1.8 What needs a justification | §1.1.5.4 | Restored: what can be proved without the law of excluded middle. |
+| §0.6.1.9 Three negations, and §0.6.2 Schemas and their proofs | §1.2.6 | Restored, without the parts on variables and extensions of $\mathbf M.$ |
+
+The second table shows what was not taken over:
+
+| Earlier text | Here | Reason |
+|---|---|---|
+| §0.1.2 Recursion and induction | §1.1.3.4, §1.1.5.1 and Lemma 2.3 | Induction and definition by recursion are stated exactly. Recursion on the length is not taken as given: Lemma 2.3 proves it for expressions. |
+| §0.1.3 The description | §0.3 and §0.4 | It is already in chapter 0. |
+| §0.2.1 Marks | §1.1.1.3 and §2.2 | The signs are those of $\mathbf T.$ |
+| §0.2.3.1 and §0.2.3.2 Forming and recognizing terms and formulas | §2.3 and §2.4 | $\mathbf T$ has expressions. They are defined inductively, and not with $::=.$ Unique reading is proved without occurrences and depth, because positions in a string are not defined (style rules, §6.3). |
+| §0.2.5 Notations with dots | None | Such notations are not used (style rules, §3.2). |
+| §0.3.3 Three kinds of proof | §1.2 and §3.3 | There are two: proofs of the Description, and derivations in $\mathbf T.$ |
+| §0.4 The axioms | §1.1.5.1 | They are the axioms of $\mathbf M.$ Closures became the sentence that a given statement begins with $\bigwedge$ for each free letter. |
+| §0.5 Definitions and extensions | §1.1.3 and §1.5 | They describe how $\mathbf M$ is extended. |
+| §0.7 and §0.8 Consequences; natural numbers | §1.3 to §1.5 | They are theorems of $\mathbf M.$ Those that are needed are proved for numbers and lists. |
+
+**Letters in chapter 4.** Chapter 4 used some letters of the table in §1.1.1.2 differently. They were
+renamed on 2026-12-27. For example, $V$ and $h$ replace $P$ and $R,$ which stood for expressions. The
+table now contains the letters of the whole book.
+
 **What was checked before chapter 4 was added.** These checks were made by programs that are not part
 of the repository. At that time, there were five forms of expressions. The lemmas of chapters 1 and 2
 now have more cases. The checks in Lean were repeated for them (see below).
@@ -79,5 +115,7 @@ text.
   not proved correct.
 - The examples in §4.2.2, the cases in §4.3 and the substitutions in the derivation of §4.4 were
   calculated. Theorem 4.3 was tested for the numerals up to 6.
+- Every citation in the proofs of chapters 1 to 4 was compared, by reading, with the text of the cited
+  lemma, definition or rule, on 2026-12-27.
 
 Tests on small cases do not replace the proofs.

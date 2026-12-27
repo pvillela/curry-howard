@@ -28,7 +28,7 @@ draft.
    list (Definition 4.5).
 
 A constructor without arguments is included in 3: then there is nothing to require of the arguments.
-Chapter 4 uses the general notion of a *construction* (Definition 1.17) in place of the qualifying
+Chapter 4 uses the general notion of a *construction* (Definition 1.19) in place of the qualifying
 list. A construction has the same entries in the opposite order. Definition 4.5 also contains a
 condition on the variable $x,$ which prevents confusion of variables.
 

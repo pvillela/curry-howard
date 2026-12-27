@@ -7,7 +7,7 @@ define many types, but they add no rule.
 
 The chapter keeps three things apart:
 
-- *The rules.* They say which judgments can be derived about an inductive type. They are calculated
+- *The rules.* They say which judgments can be derived about each of these types. They are calculated
   from a finite string of signs, the expression for the type.
 - *What the Description proves about the rules.* Certain elements of the type, the *built elements*
   (Definition 4.5), are obtained in finitely many steps, and each of them in only one way.
@@ -28,9 +28,9 @@ It has nine sections:
 - *What is proved, and what is not* (§4.8);
 - *In Lean 4* (§4.9).
 
-**Letters.** In this chapter, the letters $D,$ $E,$ $M,$ $P,$ $R$ and $e$ range over expressions
-too, and $u$ and $w$ over lists of expressions. $N$ is not a letter, but the name of the type of the
-numbers.
+**Letters.** The letters are those of the table in §1.1.1.2. $M$ is used for the new types, $V$ for
+functions whose values are types, and $h$ for functions that are described by equations. $s,$ $t,$
+$u$ and $w$ stand for lists of expressions. $\mathsf N$ is the name of the type of the numbers.
 
 ## 4.1 Two examples
 
@@ -43,55 +43,57 @@ rules follow in §4.4.
 
 **The type and its constructors.** A type is introduced together with certain elements of the type
 and functions with values in the type. They are called the ***constructors*** of the type. For the
-numbers, we want a type $N$ in $\mathsf U_0$ with an element $\mathsf{zero}$ and a function
-$\mathsf{succ}$ from $N$ to $N$ as its constructors. $\mathsf{zero}$ stands for the number 0, and
-$\mathsf{succ}\ a$ for the number after $a.$
+numbers, we want a type $\mathsf N$ in $\mathsf U_0$ with an element $\mathsf{zero}$ and a function
+$\mathsf{succ}$ from $\mathsf N$ to $\mathsf N$ as its constructors. $\mathsf{zero}$ stands for the
+number 0, and $\mathsf{succ}\ a$ for the number after $a.$
 
-**Functions on the numbers.** The function $R$ that doubles a number is described by two equations,
+**Functions on the numbers.** The function $h$ that doubles a number is described by two equations,
 one for each constructor:
 
-$$R\ \mathsf{zero} \equiv \mathsf{zero} \qquad\qquad R\ (\mathsf{succ}\ a) \equiv \mathsf{succ}\ (\mathsf{succ}\ (R\ a))$$
+$$h\ \mathsf{zero} \equiv \mathsf{zero} \qquad\qquad h\ (\mathsf{succ}\ a) \equiv \mathsf{succ}\ (\mathsf{succ}\ (h\ a))$$
 
-In general, the values of $R$ may lie in different types. To describe $R,$ three things are given:
+In general, the values of $h$ may lie in different types. To describe $h,$ three things are given:
 
-- a function $P$ from $N$ to $\mathsf U_k,$ where $P\ a$ is the type of the value for $a;$
-- an element $b$ of $P\ \mathsf{zero},$ the value for $\mathsf{zero};$
-- a function $g$ that takes each $a$ in $N$ and each element of $P\ a$ to an element of
-  $P\ (\mathsf{succ}\ a).$
+- a function $V$ from $\mathsf N$ to $\mathsf U_k,$ where $V\ a$ is the type of the value for $a;$
+- an element $b$ of $V\ \mathsf{zero},$ the value for $\mathsf{zero};$
+- a function $g$ that takes each $a$ in $\mathsf N$ and each element of $V\ a$ to an element of
+  $V\ (\mathsf{succ}\ a).$
 
 The equations are then:
 
-$$R\ \mathsf{zero} \equiv b \qquad\qquad R\ (\mathsf{succ}\ a) \equiv g\ a\ (R\ a)$$
+$$h\ \mathsf{zero} \equiv b \qquad\qquad h\ (\mathsf{succ}\ a) \equiv g\ a\ (h\ a)$$
 
-For the function that doubles a number, $P$ is $\lambda y : N.\ N,$ $b$ is $\mathsf{zero},$ and $g$
-is $\lambda y : N.\ \lambda z : N.\ \mathsf{succ}\ (\mathsf{succ}\ z).$
+For the function that doubles a number, $V$ is $\lambda y : \mathsf N.\ \mathsf N,$ $b$ is
+$\mathsf{zero},$ and $g$ is
+$\lambda y : \mathsf N.\ \lambda z : \mathsf N.\ \mathsf{succ}\ (\mathsf{succ}\ z).$
 
-**The recursor.** A new sign $\mathsf r_k$ is used to write $R$ as an expression. $R$ is
-$\mathsf r_k\ N\ P\ b\ g,$ and $\mathsf r_k\ N$ is called a ***recursor*** of $N.$ It is a function
-whose arguments are $P,$ $b,$ $g$ and the number for which the value is wanted. So its type is:
+**The recursor.** A new sign $\mathsf r_k$ is used to write $h$ as an expression. $h$ is
+$\mathsf r_k\ \mathsf N\ V\ b\ g,$ and $\mathsf r_k\ \mathsf N$ is called a ***recursor*** of
+$\mathsf N.$ It is a function whose arguments are $V,$ $b,$ $g$ and the number for which the value
+is wanted. So its type is:
 
-$$\Pi z : N \to \mathsf U_k.\ z\ \mathsf{zero} \to (\Pi y : N.\ z\ y \to z\ (\mathsf{succ}\ y)) \to \Pi y : N.\ z\ y$$
+$$\Pi z : \mathsf N \to \mathsf U_k.\ z\ \mathsf{zero} \to (\Pi y : \mathsf N.\ z\ y \to z\ (\mathsf{succ}\ y)) \to \Pi y : \mathsf N.\ z\ y$$
 
-**Induction is recursion.** If $P\ a$ is a type whose elements are the proofs of a statement about
+**Induction is recursion.** If $V\ a$ is a type whose elements are the proofs of a statement about
 $a,$ then $b$ is a proof for $\mathsf{zero},$ and $g$ gives a proof for $\mathsf{succ}\ a$ from each
-proof for $a.$ The function $R$ gives a proof for every number. So the one recursor serves for
+proof for $a.$ The function $h$ gives a proof for every number. So the one recursor serves for
 definitions and for proofs.
 
 ### 4.1.2 Why the recursor is needed
 
-The rules never say that $N$ has no other elements than those obtained from $\mathsf{zero}$ and
-$\mathsf{succ},$ or that different numbers are different. Both have to follow from the rules. They
-do not follow from the rules for the constructors alone. Two examples show this:
+The rules never say that $\mathsf N$ has no other elements than those obtained from $\mathsf{zero}$
+and $\mathsf{succ},$ or that different numbers are different. Both have to follow from the rules.
+They do not follow from the rules for the constructors alone. Two examples show this:
 
-| What $N$ could be, if there were only the constructors | What is wrong |
+| What $\mathsf N$ could be, if there were only the constructors | What is wrong |
 |---|---|
 | a type with a single element, where $\mathsf{zero}$ is this element, and $\mathsf{succ}$ takes it to itself | $\mathsf{zero}$ is a successor. |
 | the numbers and one more element $\infty,$ where $\mathsf{succ}$ takes $\infty$ to itself | $\infty$ is not obtained from $\mathsf{zero}$ by $\mathsf{succ}.$ |
 
 The recursor excludes both:
 
-- *The first.* By recursion, there is a function $R$ from $N$ to $\mathsf U_0$ for which
-  $R\ \mathsf{zero}$ is a type with an element, and $R\ (\mathsf{succ}\ a)$ is a type without
+- *The first.* By recursion, there is a function $h$ from $\mathsf N$ to $\mathsf U_0$ for which
+  $h\ \mathsf{zero}$ is a type with an element, and $h\ (\mathsf{succ}\ a)$ is a type without
   elements. If $\mathsf{zero}$ were a successor, these two types would be the same.
 - *The second.* What holds for $\mathsf{zero},$ and passes from each $a$ to $\mathsf{succ}\ a,$
   holds for every element. The property of being different from $\infty$ would be such a property.
@@ -107,7 +109,7 @@ the formulas of a logic that has only implication. It has two constructors:
 
 | Constructor | Type | Meaning |
 |---|---|---|
-| $\mathsf{atom}$ | $N \to \mathsf{Form}$ | $\mathsf{atom}\ a$ is the propositional variable with the number $a.$ |
+| $\mathsf{atom}$ | $\mathsf N \to \mathsf{Form}$ | $\mathsf{atom}\ a$ is the propositional variable with the number $a.$ |
 | $\mathsf{imp}$ | $\mathsf{Form} \to \mathsf{Form} \to \mathsf{Form}$ | $\mathsf{imp}\ a\ b$ is the formula "if $a,$ then $b$". |
 
 Two things are new:
@@ -116,22 +118,22 @@ Two things are new:
 - $\mathsf{imp}$ has two arguments that are formulas. So a formula is not reached by a chain of
   steps, as a number is, but has the form of a tree.
 
-**Functions on the formulas.** To describe a function $R$ on $\mathsf{Form},$ a function $P$ from
+**Functions on the formulas.** To describe a function $h$ on $\mathsf{Form},$ a function $V$ from
 $\mathsf{Form}$ to $\mathsf U_k$ is given, and one function for each constructor:
 
-$$R\ (\mathsf{atom}\ a) \equiv f\ a \qquad\qquad R\ (\mathsf{imp}\ a\ b) \equiv g\ a\ (R\ a)\ b\ (R\ b)$$
+$$h\ (\mathsf{atom}\ a) \equiv f\ a \qquad\qquad h\ (\mathsf{imp}\ a\ b) \equiv g\ a\ (h\ a)\ b\ (h\ b)$$
 
-After each argument that is a formula, $g$ has one more argument: the value of $R$ for this formula.
+After each argument that is a formula, $g$ has one more argument: the value of $h$ for this formula.
 The types of $f$ and $g$ are:
 
-$$\Pi y : N.\ P\ (\mathsf{atom}\ y) \qquad\qquad \Pi y : \mathsf{Form}.\ P\ y \to \Pi z : \mathsf{Form}.\ P\ z \to P\ (\mathsf{imp}\ y\ z)$$
+$$\Pi y : \mathsf N.\ V\ (\mathsf{atom}\ y) \qquad\qquad \Pi y : \mathsf{Form}.\ V\ y \to \Pi z : \mathsf{Form}.\ V\ z \to V\ (\mathsf{imp}\ y\ z)$$
 
 **Example.** The function that adds 1 to the number of each variable has these equations:
 
-$$R\ (\mathsf{atom}\ a) \equiv \mathsf{atom}\ (\mathsf{succ}\ a) \qquad\qquad R\ (\mathsf{imp}\ a\ b) \equiv \mathsf{imp}\ (R\ a)\ (R\ b)$$
+$$h\ (\mathsf{atom}\ a) \equiv \mathsf{atom}\ (\mathsf{succ}\ a) \qquad\qquad h\ (\mathsf{imp}\ a\ b) \equiv \mathsf{imp}\ (h\ a)\ (h\ b)$$
 
-So $f$ is $\lambda y : N.\ \mathsf{atom}\ (\mathsf{succ}\ y).$ And $g$ takes four arguments, and its
-value depends only on the second and the fourth.
+So $f$ is $\lambda y : \mathsf N.\ \mathsf{atom}\ (\mathsf{succ}\ y).$ And $g$ takes four arguments,
+and its value depends only on the second and the fourth.
 
 ### 4.1.4 What the examples have in common
 
@@ -143,13 +145,13 @@ type together with the list of its constructors.
 
 | Type | Types of its constructors, with $x$ for the new type | Written as an expression |
 |---|---|---|
-| $N$ | $x,$ and $x \to x$ | $\mu x : \mathsf U_0.\ x \mid x \to x \mid \mathsf{end}$ |
-| $\mathsf{Form}$ | $N \to x,$ and $x \to x \to x$ | $\mu x : \mathsf U_0.\ N \to x \mid x \to x \to x \mid \mathsf{end}$ |
+| $\mathsf N$ | $x,$ and $x \to x$ | $\mu x : \mathsf U_0.\ x \mid x \to x \mid \mathsf{end}$ |
+| $\mathsf{Form}$ | $\mathsf N \to x,$ and $x \to x \to x$ | $\mu x : \mathsf U_0.\ \mathsf N \to x \mid x \to x \to x \mid \mathsf{end}$ |
 
-The expression for $N$ is read: the type $x$ in $\mathsf U_0$ that has an element of $x$ and a
-function from $x$ to $x$ as its constructors. The sign $\mu$ binds the variable $x,$ as $\lambda$
+The expression for $\mathsf N$ is read: the type $x$ in $\mathsf U_0$ that has an element of $x$ and
+a function from $x$ to $x$ as its constructors. The sign $\mu$ binds the variable $x,$ as $\lambda$
 and $\Pi$ do. The constructors are numbered, beginning with 0: $\mathsf{zero}$ is written
-$\mathsf c_0\ N,$ and $\mathsf{succ}$ is written $\mathsf c_1\ N.$
+$\mathsf c_0\ \mathsf N,$ and $\mathsf{succ}$ is written $\mathsf c_1\ \mathsf N.$
 
 **The forms of expressions.** Definition 2.1 has five forms that have not been used so far. The
 table says what they are for:
@@ -181,7 +183,7 @@ defined by recursion on expressions (Lemma 2.3):
 | $(C \mid D)$ | $\mathrm{number}(D) + 1$ | $C$ | $\mathrm{con}(D, j)$ |
 | any other form | 0 | $\mathsf U_0$ | $\mathsf U_0$ |
 
-For example, let $B$ be the constructor list $x \mid x \to x \mid \mathsf{end}$ of $N.$ Then
+For example, let $B$ be the constructor list $x \mid x \to x \mid \mathsf{end}$ of $\mathsf N.$ Then
 $\mathrm{number}(B)$ is 2, $\mathrm{con}(B, 0)$ is $x,$ and $\mathrm{con}(B, 1)$ is $x \to x.$ If
 $j$ is not smaller than $\mathrm{number}(B),$ the value $\mathsf U_0$ has no meaning, and is never
 used.
@@ -192,8 +194,10 @@ each number $k,$ $(\mathsf r_k\ M)$ is a recursor of $M.$
 
 ## 4.2 Types of constructors
 
-Not every constructor list may be used. This section has three parts: *The conditions* (§4.2.1),
-*Examples* (§4.2.2), and *What the conditions exclude* (§4.2.3).
+This section has three parts: *The conditions* (§4.2.1), *Examples* (§4.2.2), and *What the
+conditions exclude* (§4.2.3).
+
+Not every constructor list may be used. The conditions say which ones are allowed.
 
 ### 4.2.1 The conditions
 
@@ -228,8 +232,8 @@ In words:
   element of $x.$ The types of later arguments may depend on an ordinary argument, but not on a
   recursive one.
 
-All three statements are decidable, by Lemmas 1.4 and 1.5. So it can be found out by comparing signs
-whether a constructor list is allowed.
+All three statements are decidable, by Lemmas 1.4, 1.5 and 1.12. So it can be found out by comparing
+signs whether a constructor list is allowed.
 
 ### 4.2.2 Examples
 
@@ -243,11 +247,11 @@ all rows, the constructor list is allowed:
 | the truth values | $\mu x : \mathsf U_0.\ x \mid x \mid \mathsf{end}$ | the two truth values |
 | the lists of elements of $A$ | $\mu x : \mathsf U_0.\ x \mid A \to x \to x \mid \mathsf{end}$ | the empty list; the function that puts an element in front of a list |
 | the pairs of an element $a$ of $A$ and an element of $f\ a$ | $\mu x : \mathsf U_0.\ \Pi y : A.\ f\ y \to x \mid \mathsf{end}$ | the function that forms a pair |
-| the trees in which each node, except the leaves, has one branch for each number | $\mu x : \mathsf U_0.\ x \mid (N \to x) \to x \mid \mathsf{end}$ | the leaf; the function that forms a tree from its branches |
+| the trees in which each node, except the leaves, has one branch for each number | $\mu x : \mathsf U_0.\ x \mid (\mathsf N \to x) \to x \mid \mathsf{end}$ | the leaf; the function that forms a tree from its branches |
 
 - *Pairs.* The first argument is ordinary, and the type $f\ y$ of the second argument depends on it.
-- *Trees.* The argument of the second constructor is a function from $N$ to the new type. It is a
-  recursive argument, because $\mathrm{Rec}(N \to x, x)$ is true.
+- *Trees.* The argument of the second constructor is a function from $\mathsf N$ to the new type. It
+  is a recursive argument, because $\mathrm{Rec}(\mathsf N \to x, x)$ is true.
 - *Parameters.* $A$ and $f$ are free variables of the expressions. So no rules for parameters are
   needed. For example,
   $\lambda \mathsf v_0 : \mathsf U_0.\ \mu x : \mathsf U_0.\ x \mid \mathsf v_0 \to x \to x \mid \mathsf{end}$
@@ -296,38 +300,38 @@ not happen.
 ### 4.3.1 The type of the recursor
 
 For each constructor, something has to be given: for $\mathsf{zero},$ an element of
-$P\ \mathsf{zero},$ and for $\mathsf{succ},$ a function of the type
-$\Pi y : N.\ P\ y \to P\ (\mathsf{succ}\ y).$ The type of what is given is called the ***case*** of
-the constructor. It is calculated by going through the arguments. After each recursive argument, the
-type of the value for this argument is inserted.
+$V\ \mathsf{zero},$ and for $\mathsf{succ},$ a function of the type
+$\Pi y : \mathsf N.\ V\ y \to V\ (\mathsf{succ}\ y).$ The type of what is given is called the
+***case*** of the constructor. It is calculated by going through the arguments. After each recursive
+argument, the type of the value for this argument is inserted.
 
 **Definition 4.2 (case, type of the recursor).** The functions $\mathrm{hyp}$ and $\mathrm{case}$
 are defined by recursion on their first argument.
 
-$\mathrm{hyp}(D, x, P, e)$ is the type of the value for the recursive argument $e,$ whose type is
+$\mathrm{hyp}(D, x, V, e)$ is the type of the value for the recursive argument $e,$ whose type is
 listed as $D$:
 
-| Form of $D$ | $\mathrm{hyp}(D, x, P, e)$ |
+| Form of $D$ | $\mathrm{hyp}(D, x, V, e)$ |
 |---|---|
-| $x$ | $(P\ e)$ |
-| $(\Pi y : A.\ E)$ | $(\Pi z : A.\ \mathrm{hyp}(E', x, P, (e\ z)))$ |
+| $x$ | $(V\ e)$ |
+| $(\Pi y : A.\ E)$ | $(\Pi z : A.\ \mathrm{hyp}(E', x, V, (e\ z)))$ |
 
-$\mathrm{case}(C, x, M, P, e)$ is the case of a constructor whose type is listed as $C.$ At the
+$\mathrm{case}(C, x, M, V, e)$ is the case of a constructor whose type is listed as $C.$ At the
 beginning, $e$ is the constructor. At each step, $e$ is applied to one more argument:
 
-| Form of $C,$ and condition | $\mathrm{case}(C, x, M, P, e)$ |
+| Form of $C,$ and condition | $\mathrm{case}(C, x, M, V, e)$ |
 |---|---|
-| $x$ | $(P\ e)$ |
-| $(\Pi y : D.\ E),$ where $\sim\negthinspace \mathrm{Free}(x, D)$ | $(\Pi z : D.\ \mathrm{case}(E', x, M, P, (e\ z)))$ |
-| $(\Pi y : D.\ E),$ where $\mathrm{Free}(x, D)$ | $(\Pi z : D[M/x].\ (\mathrm{hyp}(D, x, P, z) \to \mathrm{case}(E', x, M, P, (e\ z))))$ |
+| $x$ | $(V\ e)$ |
+| $(\Pi y : D.\ E),$ where $\sim\negthinspace \mathrm{Free}(x, D)$ | $(\Pi z : D.\ \mathrm{case}(E', x, M, V, (e\ z)))$ |
+| $(\Pi y : D.\ E),$ where $\mathrm{Free}(x, D)$ | $(\Pi z : D[M/x].\ (\mathrm{hyp}(D, x, V, z) \to \mathrm{case}(E', x, M, V, (e\ z))))$ |
 
-$\mathrm{cases}(B, j, x, M, P, A)$ puts the cases of all constructors before the type $A.$ The first
+$\mathrm{cases}(B, j, x, M, V, A)$ puts the cases of all constructors before the type $A.$ The first
 entry of $B$ is the type of constructor number $j$:
 
-| Form of $B$ | $\mathrm{cases}(B, j, x, M, P, A)$ |
+| Form of $B$ | $\mathrm{cases}(B, j, x, M, V, A)$ |
 |---|---|
 | $\mathsf{end}$ | $A$ |
-| $(C \mid D)$ | $(\mathrm{case}(C, x, M, P, (\mathsf c_j\ M)) \to \mathrm{cases}(D, j + 1, x, M, P, A))$ |
+| $(C \mid D)$ | $(\mathrm{case}(C, x, M, V, (\mathsf c_j\ M)) \to \mathrm{cases}(D, j + 1, x, M, V, A))$ |
 
 Let $M$ be $(\mu x : \mathsf U_i.\ B),$ $z$ the new variable for $M,$ and $z'$ the new variable for
 $M\ z.$ The type of the recursor is:
@@ -337,24 +341,32 @@ $$\mathrm{rectype}(M, k) = (\Pi z : (M \to \mathsf U_k).\ \mathrm{cases}(B, 0, x
 **Example (the successor).** $C$ is $x \to x,$ and $e$ is $\mathsf{succ}.$ The new variable is
 written $y$:
 
-1. $\mathrm{case}(x \to x, x, N, P, \mathsf{succ}) = (\Pi y : N.\ (\mathrm{hyp}(x, x, P, y) \to \mathrm{case}(x, x, N, P, \mathsf{succ}\ y)))$ [third row of $\mathrm{case},$ because $x$ is free in $x$].
-2. $\mathrm{hyp}(x, x, P, y) = P\ y$ [first row of $\mathrm{hyp}$].
-3. $\mathrm{case}(x, x, N, P, \mathsf{succ}\ y) = P\ (\mathsf{succ}\ y)$ [first row of $\mathrm{case}$].
-4. $\mathrm{case}(x \to x, x, N, P, \mathsf{succ}) = \Pi y : N.\ P\ y \to P\ (\mathsf{succ}\ y)$ [from 1, 2 and 3].
+1. $\mathrm{case}(x \to x, x, \mathsf N, V, \mathsf{succ}) = (\Pi y : \mathsf N.\ (\mathrm{hyp}(x, x, V, y) \to \mathrm{case}(x, x, \mathsf N, V, \mathsf{succ}\ y)))$ [third row of $\mathrm{case},$ because $x$ is free in $x$].
+2. $\mathrm{hyp}(x, x, V, y) = V\ y$ [first row of $\mathrm{hyp}$].
+3. $\mathrm{case}(x, x, \mathsf N, V, \mathsf{succ}\ y) = V\ (\mathsf{succ}\ y)$ [first row of $\mathrm{case}$].
+4. $\mathrm{case}(x \to x, x, \mathsf N, V, \mathsf{succ}) = \Pi y : \mathsf N.\ V\ y \to V\ (\mathsf{succ}\ y)$ [from 1, 2 and 3].
 
 **Example (cases).** The table shows the cases of the constructors of §4.1 and of the trees
-(§4.2.2). $T$ is the type of the trees, and $\mathsf{node}$ is its second constructor. The bound
-variables are renamed, to make the types easier to read:
+(§4.2.2). $\mathsf{Tree}$ is the type of the trees, and $\mathsf{node}$ is its second constructor.
+The bound variables are renamed, to make the types easier to read:
 
 | Constructor | Type, as it is listed | Case |
 |---|---|---|
-| $\mathsf{zero}$ | $x$ | $P\ \mathsf{zero}$ |
-| $\mathsf{succ}$ | $x \to x$ | $\Pi y : N.\ P\ y \to P\ (\mathsf{succ}\ y)$ |
-| $\mathsf{atom}$ | $N \to x$ | $\Pi y : N.\ P\ (\mathsf{atom}\ y)$ |
-| $\mathsf{imp}$ | $x \to x \to x$ | $\Pi y : \mathsf{Form}.\ P\ y \to \Pi z : \mathsf{Form}.\ P\ z \to P\ (\mathsf{imp}\ y\ z)$ |
-| $\mathsf{node}$ | $(N \to x) \to x$ | $\Pi y : N \to T.\ (\Pi z : N.\ P\ (y\ z)) \to P\ (\mathsf{node}\ y)$ |
+| $\mathsf{zero}$ | $x$ | $V\ \mathsf{zero}$ |
+| $\mathsf{succ}$ | $x \to x$ | $\Pi y : \mathsf N.\ V\ y \to V\ (\mathsf{succ}\ y)$ |
+| $\mathsf{atom}$ | $\mathsf N \to x$ | $\Pi y : \mathsf N.\ V\ (\mathsf{atom}\ y)$ |
+| $\mathsf{imp}$ | $x \to x \to x$ | $\Pi y : \mathsf{Form}.\ V\ y \to \Pi z : \mathsf{Form}.\ V\ z \to V\ (\mathsf{imp}\ y\ z)$ |
+| $\mathsf{node}$ | $(\mathsf N \to x) \to x$ | $\Pi y : \mathsf N \to \mathsf{Tree}.\ (\Pi z : \mathsf N.\ V\ (y\ z)) \to V\ (\mathsf{node}\ y)$ |
 
 ### 4.3.2 The equations
+
+**Lists of expressions.** A list $w$ of strings of signs is a list of expressions if
+$\bigwedge r\ (\mathrm{Occurs}(r, w) \Rightarrow \mathrm{Expr}(r)).$ In this chapter, $\bigwedge w$
+and $\bigvee w$ are abbreviations, as $\bigwedge a$ and $\bigvee a$ are in §2.3: they speak only
+about lists of expressions. By Lemma 1.13, $\varepsilon$ is such a list. $a :: w$ and $w\ a$ are such
+lists if and only if $a$ is an expression and $w$ is such a list. So Lemmas 1.8, 1.10 and 1.11 can be
+used with this meaning. For the two lemmas on induction, the property is then: if $w$ is a list of
+expressions, then $P(w).$
 
 **Applying to a list.** $\mathrm{app}(e, w)$ is $e,$ applied to the entries of $w$ one after the
 other. It is defined by recursion on $w$:
@@ -370,25 +382,25 @@ The number of arguments of a constructor, $\mathrm{arity}(C),$ is defined by rec
 expressions. It is $\mathrm{arity}(E) + 1$ if $C$ is $(\Pi y : D.\ E),$ and 0 if $C$ has any other
 form.
 
-**Definition 4.3 (result).** Let $R$ be the function that is to be described.
-$\mathrm{call}(D, x, R, e)$ is its value for the recursive argument $e,$ whose type is listed as
-$D.$ If $e$ is a function, this value is the function that gives the value of $R$ for each value of
+**Definition 4.3 (result).** Let $h$ be the function that is to be described.
+$\mathrm{call}(D, x, h, e)$ is its value for the recursive argument $e,$ whose type is listed as
+$D.$ If $e$ is a function, this value is the function that gives the value of $h$ for each value of
 $e.$ $\mathrm{call}$ is defined by recursion on $D$:
 
-| Form of $D$ | $\mathrm{call}(D, x, R, e)$ |
+| Form of $D$ | $\mathrm{call}(D, x, h, e)$ |
 |---|---|
-| $x$ | $(R\ e)$ |
-| $(\Pi y : A.\ E)$ | $(\lambda z : A.\ \mathrm{call}(E', x, R, (e\ z)))$ |
+| $x$ | $(h\ e)$ |
+| $(\Pi y : A.\ E)$ | $(\lambda z : A.\ \mathrm{call}(E', x, h, (e\ z)))$ |
 
-$\mathrm{result}(C, x, R, g, w)$ is the value of $R$ for the element that a constructor gives for
+$\mathrm{result}(C, x, h, g, w)$ is the value of $h$ for the element that a constructor gives for
 the arguments $w.$ $C$ is the type of the constructor, as it is listed, and $g$ is what is given for
 the constructor. $\mathrm{result}$ is defined by recursion on $w$:
 
-| $w$ | Form of $C,$ and condition | $\mathrm{result}(C, x, R, g, w)$ |
+| $w$ | Form of $C,$ and condition | $\mathrm{result}(C, x, h, g, w)$ |
 |---|---|---|
 | $\varepsilon$ | any form | $g$ |
-| $a :: w'$ | $(\Pi y : D.\ E),$ where $\sim\negthinspace \mathrm{Free}(x, D)$ | $\mathrm{result}(E[a/y], x, R, (g\ a), w')$ |
-| $a :: w'$ | $(\Pi y : D.\ E),$ where $\mathrm{Free}(x, D)$ | $\mathrm{result}(E, x, R, ((g\ a)\ \mathrm{call}(D, x, R, a)), w')$ |
+| $a :: w'$ | $(\Pi y : D.\ E),$ where $\sim\negthinspace \mathrm{Free}(x, D)$ | $\mathrm{result}(E[a/y], x, h, (g\ a), w')$ |
+| $a :: w'$ | $(\Pi y : D.\ E),$ where $\mathrm{Free}(x, D)$ | $\mathrm{result}(E, x, h, ((g\ a)\ \mathrm{call}(D, x, h, a)), w')$ |
 
 **Example.** The table shows the values of $\mathrm{result}$ for four constructors. $g$ is what is
 given for the constructor:
@@ -396,30 +408,31 @@ given for the constructor:
 | Element | $w$ | $\mathrm{result}$ |
 |---|---|---|
 | $\mathsf{zero}$ | $\varepsilon$ | $g$ |
-| $\mathsf{succ}\ a$ | $a :: \varepsilon$ | $g\ a\ (R\ a)$ |
-| $\mathsf{imp}\ a\ b$ | $a :: (b :: \varepsilon)$ | $g\ a\ (R\ a)\ b\ (R\ b)$ |
-| $\mathsf{node}\ a$ | $a :: \varepsilon$ | $g\ a\ (\lambda z : N.\ R\ (a\ z))$ |
+| $\mathsf{succ}\ a$ | $a :: \varepsilon$ | $g\ a\ (h\ a)$ |
+| $\mathsf{imp}\ a\ b$ | $a :: (b :: \varepsilon)$ | $g\ a\ (h\ a)\ b\ (h\ b)$ |
+| $\mathsf{node}\ a$ | $a :: \varepsilon$ | $g\ a\ (\lambda z : \mathsf N.\ h\ (a\ z))$ |
 
 These are the right sides of the equations in §4.1.
 
 ## 4.4 The rules
 
-There are eight new rules. In the table, $M$ is $(\mu x : \mathsf U_i.\ B),$ and $M'$ is
-$(\mu x : \mathsf U_i.\ B').$ The conditions on strings of signs and numbers come last in the second
-column, after "where":
+There are eight new rules. The names of three of them contain the words *inductive type*, which are
+defined after the table (Definition 4.4). In the table, $M$ is $(\mu x : \mathsf U_i.\ B),$ and $M'$
+is $(\mu x : \mathsf U_i.\ B').$ The conditions on strings of signs and numbers come last in the
+second column, after "where":
 
 | Rule | Premises | Conclusion |
 |---|---|---|
 | Inductive type | $\Gamma\ \mathsf{ctx},$ and $\Gamma, x : \mathsf U_i \vdash \mathrm{con}(B, j) : \mathsf U_i$ for each $j < \mathrm{number}(B),$ where $\mathrm{List}(B, x)$ | $\Gamma \vdash M : \mathsf U_i$ |
 | Constructor | $\Gamma \vdash M : \mathsf U_i,$ where $j < \mathrm{number}(B)$ | $\Gamma \vdash (\mathsf c_j\ M) : \mathrm{con}(B, j)[M/x]$ |
 | Recursor | $\Gamma \vdash M : \mathsf U_i$ | $\Gamma \vdash (\mathsf r_k\ M) : \mathrm{rectype}(M, k)$ |
-| Computation of recursors | $\Gamma \vdash (R\ \mathrm{app}((\mathsf c_j\ M), w)) : A,$ where the four conditions below are fulfilled | $\Gamma \vdash (R\ \mathrm{app}((\mathsf c_j\ M), w)) \equiv \mathrm{result}(\mathrm{con}(B, j), x, R, \mathrm{item}(u, j), w) : A$ |
+| Computation of recursors | $\Gamma \vdash (h\ \mathrm{app}((\mathsf c_j\ M), w)) : A,$ where the four conditions below are fulfilled | $\Gamma \vdash (h\ \mathrm{app}((\mathsf c_j\ M), w)) \equiv \mathrm{result}(\mathrm{con}(B, j), x, h, \mathrm{item}(u, j), w) : A$ |
 | Renaming in inductive types | $\Gamma \vdash M : A,$ where $z$ does not occur in $B$ | $\Gamma \vdash M \equiv (\mu z : \mathsf U_i.\ B\langle z/x \rangle) : A$ |
 | Equal inductive types | $\Gamma \vdash M : \mathsf U_i$ and $\Gamma \vdash M' : \mathsf U_i,$ and $\Gamma, x : \mathsf U_i \vdash \mathrm{con}(B, j) \equiv \mathrm{con}(B', j) : \mathsf U_i$ for each $j < \mathrm{number}(B),$ where $\mathrm{number}(B) = \mathrm{number}(B')$ | $\Gamma \vdash M \equiv M' : \mathsf U_i$ |
 | Equal constructors | $\Gamma \vdash (\mathsf c_j\ M) : A$ and $\Gamma \vdash M \equiv M' : \mathsf U_i$ | $\Gamma \vdash (\mathsf c_j\ M) \equiv (\mathsf c_j\ M') : A$ |
 | Equal recursors | $\Gamma \vdash (\mathsf r_k\ M) : A$ and $\Gamma \vdash M \equiv M' : \mathsf U_i$ | $\Gamma \vdash (\mathsf r_k\ M) \equiv (\mathsf r_k\ M') : A$ |
 
-In *Computation of recursors*, $R$ is $\mathrm{app}((\mathsf r_k\ M), P :: u).$ The four conditions
+In *Computation of recursors*, $h$ is $\mathrm{app}((\mathsf r_k\ M), V :: u).$ The four conditions
 are:
 
 1. $u$ has $\mathrm{number}(B)$ entries. Entry number $j$ is what is given for constructor number $j.$
@@ -439,8 +452,8 @@ is not a part of the definition. It is proved in §4.5 and §4.7.
 **The number of rules.** Chapter 3 has 22 rules. With these eight, $\mathbf T$ has 30. §4.6 extends
 the eight rules to families of types.
 
-**Example (the numbers).** This is a derivation of the judgments that $N$ is a type, and that its
-constructors have the expected types. In it, $N$ is
+**Example (the numbers).** This is a derivation of the judgments that $\mathsf N$ is a type, and
+that its constructors have the expected types. In it, $\mathsf N$ is
 $(\mu \mathsf v_0 : \mathsf U_0.\ \mathsf v_0 \mid \mathsf v_0 \to \mathsf v_0 \mid \mathsf{end}),$
 and $\mathsf v_0 \to \mathsf v_0$ stands for $\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0$:
 
@@ -451,19 +464,20 @@ and $\mathsf v_0 \to \mathsf v_0$ stands for $\Pi \mathsf v_1 : \mathsf v_0.\ \m
 5. $\mathsf v_0 : \mathsf U_0, \mathsf v_1 : \mathsf v_0\ \mathsf{ctx}$ [Declaration, from 4].
 6. $\mathsf v_0 : \mathsf U_0, \mathsf v_1 : \mathsf v_0 \vdash \mathsf v_0 : \mathsf U_0$ [Variable, from 5].
 7. $\mathsf v_0 : \mathsf U_0 \vdash (\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0) : \mathsf U_0$ [Function type, from 4 and 6].
-8. $\vdash N : \mathsf U_0$ [Inductive type, from 1, 4 and 7].
-9. $\vdash \mathsf{zero} : N$ [Constructor, from 8].
-10. $\vdash \mathsf{succ} : (\Pi \mathsf v_1 : N.\ N)$ [Constructor, from 8].
-11. $\vdash (\mathsf{succ}\ \mathsf{zero}) : N$ [Elimination, from 10 and 9].
+8. $\vdash \mathsf N : \mathsf U_0$ [Inductive type, from 1, 4 and 7].
+9. $\vdash \mathsf{zero} : \mathsf N$ [Constructor, from 8].
+10. $\vdash \mathsf{succ} : (\Pi \mathsf v_1 : \mathsf N.\ \mathsf N)$ [Constructor, from 8].
+11. $\vdash (\mathsf{succ}\ \mathsf{zero}) : \mathsf N$ [Elimination, from 10 and 9].
 
 In step 8, the premises for the two entries of the constructor list are steps 4 and 7.
 
 ## 4.5 Elements built with the constructors
 
-This section speaks about the elements of an inductive type that are written with its constructors,
-such as $\mathsf{succ}\ \mathsf{zero}.$ It has three parts: *Built elements* (§4.5.1), *Each built
-element is built in only one way* (§4.5.2), and *The numerals* (§4.5.3). All proofs are proofs of
-the Description.
+This section has three parts: *Built elements* (§4.5.1), *Each built element is built in only one
+way* (§4.5.2), and *The numerals* (§4.5.3).
+
+It speaks about the elements of an inductive type that are written with its constructors, such as
+$\mathsf{succ}\ \mathsf{zero}.$ All proofs are proofs of the Description.
 
 **Derivable.** $\mathrm{Der}(r)$ says that the judgment $r$ is derivable. It is the statement
 $\mathrm{Ind}(r)$ for Definition 3.3.
@@ -473,7 +487,7 @@ $\mathrm{Ind}(r)$ for Definition 3.3.
 **The idea.** The formula
 $\mathsf{imp}\ (\mathsf{atom}\ \mathsf{zero})\ (\mathsf{atom}\ \mathsf{zero})$ is built from
 $\mathsf{atom}\ \mathsf{zero},$ which has to be built first. This is an inductive definition in the
-sense of Definition 1.16. What has to be built first are the arguments that are elements of the new
+sense of Definition 1.18. What has to be built first are the arguments that are elements of the new
 type. For all other arguments, a judgment has to be derivable that says that they have the right
 type.
 
@@ -492,7 +506,7 @@ the values are:
 If $C$ has any other form, both values are $\varepsilon.$
 
 **Definition 4.5 (built element).** Let $M$ be $(\mu x : \mathsf U_i.\ B),$ and let $\Gamma$ be a
-context. The ***built elements*** of $M$ in $\Gamma$ are defined inductively (Definition 1.16). An
+context. The ***built elements*** of $M$ in $\Gamma$ are defined inductively (Definition 1.18). An
 expression $e$ follows from a list $s$ of expressions if there are a number $j$ and a list $w$ for
 which these six statements are true, where $C$ is $\mathrm{con}(B, j)$:
 
@@ -503,10 +517,11 @@ which these six statements are true, where $C$ is $\mathrm{con}(B, j)$:
 5. $\bigwedge a\ (\mathrm{Occurs}(a, \mathrm{inner}(C, x, M, w)) \Rightarrow \mathrm{Occurs}(a, s)).$
 6. $\bigwedge a \bigwedge A\ (\mathrm{Occurs}((a : A), \mathrm{outer}(C, x, M, w)) \Rightarrow \mathrm{Der}(\Gamma \vdash a : A)).$
 
-The list $s$ occurs only in statement 5. So the condition in Definition 1.16 is fulfilled: if every
-entry of $s$ is an entry of $t,$ then $e$ also follows from $t.$
+The list $s$ occurs only in statement 5. So the condition in Definition 1.18 is fulfilled: if every
+entry of $s$ is an entry of $t,$ then $e$ also follows from $t.$ By statement 3, everything that
+follows from a list is an expression. So every built element is an expression.
 
-**Constructions.** By Definition 1.17, $e$ is a built element if it is an entry of a construction: a
+**Constructions.** By Definition 1.19, $e$ is a built element if it is an entry of a construction: a
 finite list of expressions in which each entry is the value of a constructor, for arguments that
 stand before it or are not elements of the new type.
 
@@ -514,12 +529,13 @@ stand before it or are not elements of the new type.
 
 | Type | Construction | Constructors used, in this order |
 |---|---|---|
-| $N$ | $\mathsf{zero},$ $\mathsf{succ}\ \mathsf{zero},$ $\mathsf{succ}\ (\mathsf{succ}\ \mathsf{zero})$ | $\mathsf{zero},$ $\mathsf{succ},$ $\mathsf{succ}$ |
+| $\mathsf N$ | $\mathsf{zero},$ $\mathsf{succ}\ \mathsf{zero},$ $\mathsf{succ}\ (\mathsf{succ}\ \mathsf{zero})$ | $\mathsf{zero},$ $\mathsf{succ},$ $\mathsf{succ}$ |
 | $\mathsf{Form}$ | $\mathsf{atom}\ \mathsf{zero},$ $\mathsf{atom}\ (\mathsf{succ}\ \mathsf{zero}),$ $\mathsf{imp}\ (\mathsf{atom}\ \mathsf{zero})\ (\mathsf{atom}\ (\mathsf{succ}\ \mathsf{zero}))$ | $\mathsf{atom},$ $\mathsf{atom},$ $\mathsf{imp}$ |
 
 In the second row, $\mathsf{zero}$ and $\mathsf{succ}\ \mathsf{zero}$ are not entries. They are
 ordinary arguments of $\mathsf{atom}.$ For them, statement 6 requires that
-$\vdash \mathsf{zero} : N$ and $\vdash \mathsf{succ}\ \mathsf{zero} : N$ are derivable.
+$\vdash \mathsf{zero} : \mathsf N$ and $\vdash \mathsf{succ}\ \mathsf{zero} : \mathsf N$ are
+derivable.
 
 **Functions as arguments.** For the trees of §4.2.2, the argument of $\mathsf{node}$ is a function,
 and not an element of the new type. So statement 6 applies to it, and nothing is said about its
@@ -542,14 +558,14 @@ $\bigwedge e \bigwedge a\ \mathrm{app}(e, w\ a) = (\mathrm{app}(e, w)\ a).$
 
 1. *Base.*
    1. Let $e$ and $a$ be any expressions.
-   2. $\mathrm{app}(e, \varepsilon\ a) = \mathrm{app}((e\ a), \varepsilon)$ [Definition 1.13, definition of $\mathrm{app},$ and equality].
+   2. $\mathrm{app}(e, \varepsilon\ a) = \mathrm{app}((e\ a), \varepsilon)$ [Definition 1.15, definition of $\mathrm{app},$ and equality].
    3. $\mathrm{app}((e\ a), \varepsilon) = (e\ a) \curlywedge \mathrm{app}(e, \varepsilon) = e$ [definition of $\mathrm{app},$ twice].
    4. $\mathrm{app}(e, \varepsilon\ a) = (\mathrm{app}(e, \varepsilon)\ a)$ [equality, from 1.2 and 1.3].
    5. $Q(\varepsilon)$ [by $\bigwedge$ introduction, announced in 1.1].
 2. *Step.*
    1. Let $b$ be any expression and $w$ any list of expressions, and suppose that $Q(w)$ (the induction hypothesis).
    2. Let $e$ and $a$ be any expressions.
-   3. $\mathrm{app}(e, (b :: w)\ a) = \mathrm{app}((e\ b), w\ a)$ [Definition 1.13, definition of $\mathrm{app},$ and equality].
+   3. $\mathrm{app}(e, (b :: w)\ a) = \mathrm{app}((e\ b), w\ a)$ [Definition 1.15, definition of $\mathrm{app},$ and equality].
    4. $\mathrm{app}((e\ b), w\ a) = (\mathrm{app}((e\ b), w)\ a)$ [the supposition 2.1, with $(e\ b)$ for $e$].
    5. $\mathrm{app}(e, b :: w) = \mathrm{app}((e\ b), w)$ [definition of $\mathrm{app}$].
    6. $\mathrm{app}(e, (b :: w)\ a) = (\mathrm{app}(e, b :: w)\ a)$ [equality, from 2.3, 2.4 and 2.5].
@@ -558,25 +574,25 @@ $\bigwedge e \bigwedge a\ \mathrm{app}(e, w\ a) = (\mathrm{app}(e, w)\ a).$
    9. $\bigwedge b \bigwedge w\ (Q(w) \Rightarrow Q(b :: w))$ [by $\bigwedge$ introduction, announced in 2.1].
 3. $\bigwedge w\ Q(w)$ [Lemma 1.8, from 1.5 and 2.9]. ∎
 
-*Proof of part 2.* $H$ stands for the expression $(\mathsf c_j\ M),$ and $H'$ for
+*Proof of part 2.* $e$ stands for the expression $(\mathsf c_j\ M),$ and $e'$ for
 $(\mathsf c_l\ M').$ $Q(w)$ is
-$\bigwedge w'\ (\mathrm{app}(H, w) = \mathrm{app}(H', w') \Rightarrow j = l \curlywedge M = M' \curlywedge w = w').$
+$\bigwedge w'\ (\mathrm{app}(e, w) = \mathrm{app}(e', w') \Rightarrow j = l \curlywedge M = M' \curlywedge w = w').$
 
 1. Let $j$ and $l$ be any numbers, and $M$ and $M'$ any expressions. We use induction from the end (Lemma 1.11) for the property $Q(w).$
 2. *A constructor sign is not an application.*
    1. $\bigwedge a \bigwedge b\ (\mathsf c_j \ne (a\ b) \curlywedge \mathsf c_l \ne (a\ b))$ [Lemma 2.2, parts 2 and 3].
 3. *Base.*
-   1. Let $w'$ be any list of expressions, and suppose that $\mathrm{app}(H, \varepsilon) = \mathrm{app}(H', w').$
-   2. $H = \mathrm{app}(H', w')$ [definition of $\mathrm{app}$ and equality, from the supposition 3.1].
+   1. Let $w'$ be any list of expressions, and suppose that $\mathrm{app}(e, \varepsilon) = \mathrm{app}(e', w').$
+   2. $e = \mathrm{app}(e', w')$ [definition of $\mathrm{app}$ and equality, from the supposition 3.1].
    3. $w' = \varepsilon \curlyvee \bigvee t \bigvee a\ w' = t\ a$ [Lists (§1.1) and Lemma 1.10, part 1].
    4. Case: $w' = \varepsilon.$
-      1. $H = H'$ [definition of $\mathrm{app}$ and equality, from 3.2 and the case 3.4].
+      1. $e = e'$ [definition of $\mathrm{app}$ and equality, from 3.2 and the case 3.4].
       2. $\mathsf c_j = \mathsf c_l \curlywedge M = M'$ [Lemma 2.2, part 4, from 3.4.1].
       3. $j = l \curlywedge M = M' \curlywedge \varepsilon = w'$ [Signs (§1.1), equality and conjunctions, from 3.4.2 and the case 3.4].
    5. Case: $\bigvee t \bigvee a\ w' = t\ a.$ Take such $t$ and $a.$
-      1. $H = (\mathrm{app}(H', t)\ a)$ [part 1 and equality, from 3.2 and the case 3.5].
-      2. $\mathsf c_j = \mathrm{app}(H', t)$ [Lemma 2.2, part 4, from 3.5.1].
-      3. $\bigvee b \bigvee d\ \mathrm{app}(H', t) = (b\ d)$ [definition of $\mathrm{app}$ if $t$ is $\varepsilon,$ and Lemma 1.10, part 1, and part 1 of this lemma otherwise].
+      1. $e = (\mathrm{app}(e', t)\ a)$ [part 1 and equality, from 3.2 and the case 3.5].
+      2. $\mathsf c_j = \mathrm{app}(e', t)$ [Lemma 2.2, part 4, from 3.5.1].
+      3. $\bigvee b \bigvee d\ \mathrm{app}(e', t) = (b\ d)$ [definition of $\mathrm{app}$ if $t$ is $\varepsilon,$ and Lemma 1.10, part 1, and part 1 of this lemma otherwise].
       4. $\sharp$ [by $\Rightarrow$ elimination, from 2.1, 3.5.2 and 3.5.3].
       5. $j = l \curlywedge M = M' \curlywedge \varepsilon = w'$ [by $\sharp$ elimination, from 3.5.4].
       6. $j = l \curlywedge M = M' \curlywedge \varepsilon = w'$ [by $\bigvee$ elimination, which ends the choice in 3.5, from 3.5.5. The letters $t$ and $a$ are not free in this statement].
@@ -584,18 +600,18 @@ $\bigwedge w'\ (\mathrm{app}(H, w) = \mathrm{app}(H', w') \Rightarrow j = l \cur
    7. $Q(\varepsilon)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1, and $\bigwedge$ introduction, announced in 3.1].
 4. *Step.*
    1. Let $w$ be any list of expressions and $a$ any expression, and suppose that $Q(w)$ (the induction hypothesis).
-   2. Let $w'$ be any list of expressions, and suppose that $\mathrm{app}(H, w\ a) = \mathrm{app}(H', w').$
-   3. $(\mathrm{app}(H, w)\ a) = \mathrm{app}(H', w')$ [part 1 and equality, from the supposition 4.2].
+   2. Let $w'$ be any list of expressions, and suppose that $\mathrm{app}(e, w\ a) = \mathrm{app}(e', w').$
+   3. $(\mathrm{app}(e, w)\ a) = \mathrm{app}(e', w')$ [part 1 and equality, from the supposition 4.2].
    4. $w' = \varepsilon \curlyvee \bigvee t \bigvee b\ w' = t\ b$ [Lists (§1.1) and Lemma 1.10, part 1].
    5. Case: $w' = \varepsilon.$
-      1. $(\mathrm{app}(H, w)\ a) = H'$ [definition of $\mathrm{app}$ and equality, from 4.3 and the case 4.5].
-      2. $\mathrm{app}(H, w) = \mathsf c_l$ [Lemma 2.2, part 4, from 4.5.1].
-      3. $\bigvee b \bigvee d\ \mathrm{app}(H, w) = (b\ d)$ [definition of $\mathrm{app}$ if $w$ is $\varepsilon,$ and Lemma 1.10, part 1, and part 1 of this lemma otherwise].
+      1. $(\mathrm{app}(e, w)\ a) = e'$ [definition of $\mathrm{app}$ and equality, from 4.3 and the case 4.5].
+      2. $\mathrm{app}(e, w) = \mathsf c_l$ [Lemma 2.2, part 4, from 4.5.1].
+      3. $\bigvee b \bigvee d\ \mathrm{app}(e, w) = (b\ d)$ [definition of $\mathrm{app}$ if $w$ is $\varepsilon,$ and Lemma 1.10, part 1, and part 1 of this lemma otherwise].
       4. $\sharp$ [by $\Rightarrow$ elimination, from 2.1, 4.5.2 and 4.5.3].
       5. $j = l \curlywedge M = M' \curlywedge w\ a = w'$ [by $\sharp$ elimination, from 4.5.4].
    6. Case: $\bigvee t \bigvee b\ w' = t\ b.$ Take such $t$ and $b.$
-      1. $(\mathrm{app}(H, w)\ a) = (\mathrm{app}(H', t)\ b)$ [part 1 and equality, from 4.3 and the case 4.6].
-      2. $\mathrm{app}(H, w) = \mathrm{app}(H', t) \curlywedge a = b$ [Lemma 2.2, part 4, from 4.6.1].
+      1. $(\mathrm{app}(e, w)\ a) = (\mathrm{app}(e', t)\ b)$ [part 1 and equality, from 4.3 and the case 4.6].
+      2. $\mathrm{app}(e, w) = \mathrm{app}(e', t) \curlywedge a = b$ [Lemma 2.2, part 4, from 4.6.1].
       3. $j = l \curlywedge M = M' \curlywedge w = t$ [the supposition 4.1, with $t$ for $w',$ from 4.6.2].
       4. $j = l \curlywedge M = M' \curlywedge w\ a = w'$ [equality and conjunctions, from 4.6.2, 4.6.3 and the case 4.6].
       5. $j = l \curlywedge M = M' \curlywedge w\ a = w'$ [by $\bigvee$ elimination, which ends the choice in 4.6, from 4.6.4. The letters $t$ and $b$ are not free in this statement].
@@ -608,8 +624,8 @@ $\bigwedge w'\ (\mathrm{app}(H, w) = \mathrm{app}(H', w') \Rightarrow j = l \cur
 
 So the built elements of every inductive type are freely generated, in this sense:
 
-- *Every built element is reached.* It is an entry of a construction [Definition 4.5]. So a
-  statement about all built elements can be proved by induction [Lemma 1.15, part 3].
+- *Every built element is reached.* It is an entry of a construction [Definitions 1.19 and
+  4.5]. So a statement about all built elements can be proved by induction [Lemma 1.15, part 3].
 - *It is reached in only one way.* Its last constructor and the arguments are determined [Lemma 4.1,
   part 2].
 
@@ -618,7 +634,7 @@ arguments are allowed.
 
 ### 4.5.3 The numerals
 
-For $N,$ there are no other arguments. So the built elements can be listed.
+For $\mathsf N,$ there are no other arguments. So the built elements can be listed.
 
 **Definition 4.6 (numeral).** The ***numeral*** $\mathrm{num}(n)$ is an expression. It is defined by
 recursion on $n$:
@@ -628,54 +644,62 @@ $$\mathrm{num}(0) = \mathsf{zero} \qquad\qquad \mathrm{num}(n + 1) = (\mathsf{su
 For example, $\mathrm{num}(2)$ is $\mathsf{succ}\ (\mathsf{succ}\ \mathsf{zero}).$
 
 **Theorem 4.2 (numerals).** Let $\Gamma$ be a context, and let $\mathrm{Built}(e)$ say that $e$ is a
-built element of $N$ in $\Gamma.$
+built element of $\mathsf N$ in $\Gamma.$
 
-1. $\mathrm{Der}(\Gamma\ \mathsf{ctx}) \Rightarrow \mathrm{Der}(\Gamma \vdash \mathrm{num}(n) : N).$
+1. $\mathrm{Der}(\Gamma\ \mathsf{ctx}) \Rightarrow \mathrm{Der}(\Gamma \vdash \mathrm{num}(n) : \mathsf N).$
 2. $\mathrm{Built}(e) \Leftrightarrow \bigvee n\ e = \mathrm{num}(n).$
 3. $\mathrm{num}(j) = \mathrm{num}(k) \Rightarrow j = k.$
 
-So the built elements of $N$ correspond to the numbers of the Description, one to one.
+So the built elements of $\mathsf N$ correspond to the numbers of the Description, one to one.
 
-*Proof of part 1.* $Q(n)$ is $\mathrm{Der}(\Gamma \vdash \mathrm{num}(n) : N).$
+*Proof of part 1.* $Q(n)$ is $\mathrm{Der}(\Gamma \vdash \mathrm{num}(n) : \mathsf N).$
 
 1. Suppose that $\mathrm{Der}(\Gamma\ \mathsf{ctx}).$
-2. $\mathrm{Der}(\Gamma \vdash \mathsf{zero} : N) \curlywedge \mathrm{Der}(\Gamma \vdash \mathsf{succ} : (\Pi \mathsf v_1 : N.\ N))$ [rule *Weakening*, twice, from the steps 9 and 10 of the derivation in §4.4 and the supposition 1].
+2. $\mathrm{Der}(\Gamma \vdash \mathsf{zero} : \mathsf N) \curlywedge \mathrm{Der}(\Gamma \vdash \mathsf{succ} : (\Pi \mathsf v_1 : \mathsf N.\ \mathsf N))$ [rule *Weakening*, twice, from the supposition 1 and the derivation in §4.4, in which these two judgments are derived for the empty context].
 3. $Q(0)$ [Definition 4.6 and equality, from 2].
 4. *Step.*
    1. Let $n$ be any number, and suppose that $Q(n)$ (the induction hypothesis).
-   2. $\mathrm{Der}(\Gamma \vdash (\mathsf{succ}\ \mathrm{num}(n)) : N[\mathrm{num}(n)/\mathsf v_1])$ [rule *Elimination*, from 2 and the supposition 4.1].
-   3. $N[\mathrm{num}(n)/\mathsf v_1] = N$ [Definition 2.6, because $\mathsf v_1$ is not free in $N$ (Definition 2.4)].
+   2. $\mathrm{Der}(\Gamma \vdash (\mathsf{succ}\ \mathrm{num}(n)) : \mathsf N[\mathrm{num}(n)/\mathsf v_1])$ [rule *Elimination*, from 2 and the supposition 4.1].
+   3. $\mathsf N[\mathrm{num}(n)/\mathsf v_1] = \mathsf N$ [Definition 2.6, because $\mathsf v_1$ is not free in $\mathsf N$ (Definition 2.4)].
    4. $Q(n + 1)$ [Definition 4.6 and equality, from 4.2 and 4.3].
    5. $Q(n) \Rightarrow Q(n + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 4.1].
    6. $\bigwedge n\ (Q(n) \Rightarrow Q(n + 1))$ [by $\bigwedge$ introduction, announced in 4.1].
 5. $\bigwedge n\ Q(n)$ [Induction (§1.1), from 3 and 4.6].
 6. $\mathrm{Der}(\Gamma\ \mathsf{ctx}) \Rightarrow \bigwedge n\ Q(n)$ [by $\Rightarrow$ introduction, which ends the supposition 1]. ∎
 
-*Proof of part 2.* $\mathrm{Num}(e)$ is $\bigvee n\ e = \mathrm{num}(n).$ In $N,$ the bound variable
-of the $\mu$-expression is $\mathsf v_0.$ So $\mathrm{con}(B, 0)$ is $\mathsf v_0,$ and
+*Proof of part 2.* $\mathrm{Num}(e)$ is $\bigvee n\ e = \mathrm{num}(n).$ $P(e, s)$ is
+$e = \mathsf{zero} \curlyvee \bigvee a\ (\mathrm{Occurs}(a, s) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, a) \curlywedge e = (\mathsf{succ}\ a)).$
+$\mathrm{Follows}(e, s)$ is the property of Definition 4.5 for $\mathsf N.$ In $\mathsf N,$ the bound
+variable of the $\mu$-expression is $\mathsf v_0.$ So $\mathrm{con}(B, 0)$ is $\mathsf v_0,$ and
 $\mathrm{con}(B, 1)$ is $(\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0).$
 
-1. *What the six statements of Definition 4.5 say for* $N.$ Let $e$ be any expression and $s$ any list of expressions. $e$ follows from $s$ if and only if one of these two statements is true:
-   1. $e = \mathsf{zero}$ [this is the case $j = 0.$ The arity is 0, so $w$ is $\varepsilon,$ and the statements 4 to 6 are true because $\varepsilon$ has no entries].
-   2. $\bigvee a\ (\mathrm{Occurs}(a, s) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, a) \curlywedge e = (\mathsf{succ}\ a))$ [this is the case $j = 1.$ The arity is 1, so $w$ is $a :: \varepsilon$ for some $a.$ $\mathrm{inner}$ gives $a :: \varepsilon,$ and $\mathrm{outer}$ gives $\varepsilon$].
+1. We show that $\bigwedge e \bigwedge s\ (\mathrm{Follows}(e, s) \Leftrightarrow P(e, s)).$ "The six statements" are those of Definition 4.5.
+   1. Let $e$ be any expression and $s$ any list of expressions.
+   2. $\mathrm{number}(B) = 2 \curlywedge \mathrm{arity}(\mathrm{con}(B, 0)) = 0 \curlywedge \mathrm{arity}(\mathrm{con}(B, 1)) = 1$ [definitions of $\mathrm{number}$ and $\mathrm{arity}$].
+   3. $\bigwedge j\ (j < 2 \Leftrightarrow j = 0 \curlyvee j = 1)$ [Lemma 1.2, parts 1, 6, 7 and 8].
+   4. If $j$ is 0, there is a list $w$ for which the six statements are true if and only if $e = \mathsf{zero}$ [from 1.2. By the second statement, $w$ has no entries, and is $\varepsilon$ (Definition 1.14). Then the third statement is $e = \mathsf{zero}.$ The first one is true, and the last three are true because $\varepsilon$ has no entries (Lemma 1.13, part 1)].
+   5. If $j$ is 1, there is a list $w$ for which the six statements are true if and only if $\bigvee a\ (\mathrm{Occurs}(a, s) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, a) \curlywedge e = (\mathsf{succ}\ a))$ [from 1.2. By the second statement, $w$ is $a :: \varepsilon$ for some expression $a$ (Definition 1.14). Its only entry is $a$ (Lemma 1.13, parts 1 and 2). Then the third statement is $e = (\mathsf{succ}\ a),$ and the fourth one is $\sim\negthinspace \mathrm{Free}(\mathsf v_0, a).$ $\mathrm{inner}$ gives $a :: \varepsilon,$ and the fifth statement is $\mathrm{Occurs}(a, s).$ $\mathrm{outer}$ gives $\varepsilon,$ and the sixth statement is true. The first one is true too].
+   6. $\mathrm{Follows}(e, s) \Leftrightarrow P(e, s)$ [Definition 4.5 and equivalence, from 1.2, 1.3, 1.4 and 1.5].
+   7. $\bigwedge e \bigwedge s\ (\mathrm{Follows}(e, s) \Leftrightarrow P(e, s))$ [by $\bigwedge$ introduction, announced in 1.1].
 2. *From left to right.* We use Lemma 1.15, part 3, where the property is $\mathrm{Num}(e).$
-   1. Let $e$ be any expression and $s$ any list of expressions, and suppose that $e$ follows from $s,$ and that $\bigwedge a\ (\mathrm{Occurs}(a, s) \Rightarrow \mathrm{Built}(a) \curlywedge \mathrm{Num}(a)).$
-   2. Case: $e = \mathsf{zero}.$
-      1. $\mathrm{Num}(e)$ [by $\bigvee$ introduction, with $0$ for $n,$ from Definition 4.6 and the case 2.2].
-   3. Case: $\bigvee a\ (\mathrm{Occurs}(a, s) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, a) \curlywedge e = (\mathsf{succ}\ a)).$ Take such an $a.$
-      1. $\bigvee n\ a = \mathrm{num}(n)$ [the supposition 2.1, from the case 2.3]. Take such an $n.$
-      2. $e = \mathrm{num}(n + 1)$ [Definition 4.6 and equality, from 2.3.1 and the case 2.3].
-      3. $\mathrm{Num}(e)$ [by $\bigvee$ introduction, with $n + 1$ for $n,$ from 2.3.2].
-      4. $\mathrm{Num}(e)$ [by $\bigvee$ elimination, which ends the choices in 2.3 and 2.3.1, from 2.3.3. The letters $a$ and $n$ are not free in this statement].
-   4. $\mathrm{Num}(e)$ [by $\curlyvee$ elimination on 1. Both cases end with this statement: 2.2.1 and 2.3.4].
-   5. $\bigwedge e\ (\mathrm{Built}(e) \Rightarrow \mathrm{Num}(e))$ [Lemma 1.15, part 3, from 2.4, by $\Rightarrow$ introduction, which ends the supposition 2.1, and $\bigwedge$ introduction, announced in 2.1].
+   1. Let $e$ be any expression and $s$ any list of expressions, and suppose that $\mathrm{Follows}(e, s) \curlywedge \bigwedge a\ (\mathrm{Occurs}(a, s) \Rightarrow \mathrm{Built}(a) \curlywedge \mathrm{Num}(a)).$
+   2. $P(e, s)$ [equivalence, from 1.7 and the supposition 2.1].
+   3. Case: $e = \mathsf{zero}.$
+      1. $\mathrm{Num}(e)$ [by $\bigvee$ introduction, with $0$ for $n,$ from Definition 4.6 and the case 2.3].
+   4. Case: $\bigvee a\ (\mathrm{Occurs}(a, s) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, a) \curlywedge e = (\mathsf{succ}\ a)).$ Take such an $a.$
+      1. $\bigvee n\ a = \mathrm{num}(n)$ [the supposition 2.1, from the case 2.4]. Take such an $n.$
+      2. $e = \mathrm{num}(n + 1)$ [Definition 4.6 and equality, from 2.4.1 and the case 2.4].
+      3. $\mathrm{Num}(e)$ [by $\bigvee$ introduction, with $n + 1$ for $n,$ from 2.4.2].
+      4. $\mathrm{Num}(e)$ [by $\bigvee$ elimination, which ends the choices in 2.4 and 2.4.1, from 2.4.3. The letters $a$ and $n$ are not free in this statement].
+   5. $\mathrm{Num}(e)$ [by $\curlyvee$ elimination on 2.2. Both cases end with this statement: 2.3.1 and 2.4.4].
+   6. $\bigwedge e\ (\mathrm{Built}(e) \Rightarrow \mathrm{Num}(e))$ [Lemma 1.15, part 3, from 2.5, by $\Rightarrow$ introduction, which ends the supposition 2.1, and $\bigwedge$ introduction, announced in 2.1].
 3. *From right to left.* We use Induction on $n$ for the property $\mathrm{Built}(\mathrm{num}(n)) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, \mathrm{num}(n)).$
-   1. $\mathrm{Built}(\mathsf{zero}) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, \mathsf{zero})$ [Lemma 1.15, part 1, with $\varepsilon$ for $s,$ from 1.1, and Definition 2.4].
+   1. $\mathrm{Built}(\mathsf{zero}) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, \mathsf{zero})$ [Lemma 1.15, part 1, with $\varepsilon$ for $s,$ from 1.7 and Lemma 1.13, part 1; and Definition 2.4].
    2. Let $n$ be any number, and suppose that $\mathrm{Built}(\mathrm{num}(n)) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, \mathrm{num}(n))$ (the induction hypothesis).
-   3. $\mathrm{Built}(\mathrm{num}(n + 1))$ [Lemma 1.15, part 1, with $\mathrm{num}(n) :: \varepsilon$ for $s,$ from 1.2, Definition 4.6 and the supposition 3.2].
+   3. $\mathrm{Built}(\mathrm{num}(n + 1))$ [Lemma 1.15, part 1, with $\mathrm{num}(n) :: \varepsilon$ for $s,$ from 1.7, Definition 4.6, Lemma 1.13, parts 1 and 2, and the supposition 3.2].
    4. $\sim\negthinspace \mathrm{Free}(\mathsf v_0, \mathrm{num}(n + 1))$ [Definition 2.4 and Definition 4.6, from the supposition 3.2].
-   5. $\bigwedge n\ \mathrm{Built}(\mathrm{num}(n))$ [Induction (§1.1), from 3.1, 3.3 and 3.4, by $\Rightarrow$ introduction, which ends the supposition 3.2, and $\bigwedge$ introduction, announced in 3.2].
-4. $\bigwedge e\ (\mathrm{Built}(e) \Leftrightarrow \mathrm{Num}(e))$ [equivalence and equality, from 2.5 and 3.5]. ∎
+   5. $\bigwedge n\ \mathrm{Built}(\mathrm{num}(n))$ [Induction (§1.1), from Definition 4.6, 3.1, 3.3 and 3.4, by $\Rightarrow$ introduction, which ends the supposition 3.2, and $\bigwedge$ introduction, announced in 3.2].
+4. $\bigwedge e\ (\mathrm{Built}(e) \Leftrightarrow \mathrm{Num}(e))$ [equivalence and equality, from 2.6 and 3.5]. ∎
 
 *Proof of part 3.* By Induction on $j,$ where $Q(j)$ is
 $\bigwedge k\ (\mathrm{num}(j) = \mathrm{num}(k) \Rightarrow j = k).$
@@ -685,10 +709,10 @@ $\bigwedge k\ (\mathrm{num}(j) = \mathrm{num}(k) \Rightarrow j = k).$
    2. $0 = 1$ [Lemma 4.1, part 2, with $\varepsilon$ and $\mathrm{num}(n) :: \varepsilon$ for $w$ and $w',$ from the supposition 1.1].
    3. $\sharp$ [by $\Rightarrow$ elimination, from Numbers (§1.1) and 1.2].
    4. $\bigwedge n\ \mathsf{zero} \ne (\mathsf{succ}\ \mathrm{num}(n))$ [by $\Rightarrow$ introduction, which ends the supposition 1.1, and $\bigwedge$ introduction, announced in 1.1].
-2. *Base.* We use cases on $k$ [Lemma 1.2 and Numbers (§1.1): $k$ is 0, or $n + 1$ for some $n$].
+2. *Base.* We use that $k$ is 0, or $n + 1$ for some $n$ (Lemma 1.1, part 1).
    1. $\mathrm{num}(0) = \mathrm{num}(0) \Rightarrow 0 = 0$ [equality and $\Rightarrow$ introduction].
    2. $\bigwedge n\ (\mathrm{num}(0) = \mathrm{num}(n + 1) \Rightarrow 0 = n + 1)$ [by $\sharp$ elimination and $\Rightarrow$ introduction, from Definition 4.6 and 1.4].
-   3. $Q(0)$ [from 2.1 and 2.2].
+   3. $Q(0)$ [Lemma 1.1, part 1, from 2.1 and 2.2].
 3. *Step.*
    1. Let $j$ be any number, and suppose that $Q(j)$ (the induction hypothesis).
    2. $\mathrm{num}(j + 1) = \mathrm{num}(0) \Rightarrow j + 1 = 0$ [by $\sharp$ elimination and $\Rightarrow$ introduction, from Definition 4.6 and 1.4].
@@ -696,7 +720,7 @@ $\bigwedge k\ (\mathrm{num}(j) = \mathrm{num}(k) \Rightarrow j = k).$
    4. $\mathrm{num}(j) = \mathrm{num}(n)$ [Definition 4.6 and Lemma 2.2, part 4, from the supposition 3.3].
    5. $j + 1 = n + 1$ [the supposition 3.1, with $n$ for $k,$ from 3.4, and equality].
    6. $\bigwedge n\ (\mathrm{num}(j + 1) = \mathrm{num}(n + 1) \Rightarrow j + 1 = n + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 3.3, and $\bigwedge$ introduction, announced in 3.3].
-   7. $Q(j + 1)$ [cases on $k,$ as in 2, from 3.2 and 3.6].
+   7. $Q(j + 1)$ [Lemma 1.1, part 1, from 3.2 and 3.6].
    8. $\bigwedge j\ (Q(j) \Rightarrow Q(j + 1))$ [by $\Rightarrow$ introduction, which ends the supposition 3.1, and $\bigwedge$ introduction, announced in 3.1].
 4. $\bigwedge j\ Q(j)$ [Induction (§1.1), from 2.3 and 3.8]. ∎
 
@@ -708,54 +732,60 @@ $$\mathrm{val}(0) = b \qquad\qquad \mathrm{val}(n + 1) = ((g\ \mathrm{num}(n))\ 
 
 For example, $\mathrm{val}(2)$ is $g\ (\mathsf{succ}\ \mathsf{zero})\ (g\ \mathsf{zero}\ b).$
 
-**Theorem 4.3 (recursion on numerals).** Let $R$ be $\mathsf r_k\ N\ P\ b\ g.$ Let $\mathsf v_n$ be
-a variable that does not occur in $P,$ and let $G$ be the type
-$(\Pi \mathsf v_n : N.\ ((P\ \mathsf v_n) \to (P\ (\mathsf{succ}\ \mathsf v_n)))).$ Suppose that
-these four judgments are derivable:
+**Theorem 4.3 (recursion on numerals).** Let $h$ be $\mathsf r_k\ \mathsf N\ V\ b\ g.$ Let
+$\mathsf v_n$ be a variable that does not occur in $V,$ and let $D$ be the type
+$(\Pi \mathsf v_n : \mathsf N.\ ((V\ \mathsf v_n) \to (V\ (\mathsf{succ}\ \mathsf v_n)))).$ Suppose
+that these four judgments are derivable:
 
 1. $\Gamma\ \mathsf{ctx}$
-2. $\Gamma \vdash b : (P\ \mathsf{zero})$
-3. $\Gamma \vdash g : G$
-4. $\Gamma \vdash R : (\Pi \mathsf v_n : N.\ (P\ \mathsf v_n))$
+2. $\Gamma \vdash b : (V\ \mathsf{zero})$
+3. $\Gamma \vdash g : D$
+4. $\Gamma \vdash h : (\Pi \mathsf v_n : \mathsf N.\ (V\ \mathsf v_n))$
 
 Then, for every number $m,$ this judgment is derivable:
 
-$$\Gamma \vdash (R\ \mathrm{num}(m)) \equiv \mathrm{val}(m) : (P\ \mathrm{num}(m))$$
+$$\Gamma \vdash (h\ \mathrm{num}(m)) \equiv \mathrm{val}(m) : (V\ \mathrm{num}(m))$$
 
-*Proof.* $\nu$ stands for $\mathrm{num}(m).$ $Q(m)$ says that these two judgments are derivable:
-$\Gamma \vdash (R\ \nu) \equiv \mathrm{val}(m) : (P\ \nu),$ and
-$\Gamma \vdash \mathrm{val}(m) : (P\ \nu).$ No variable is free in $N$ or $\nu$ [Definitions 2.4 and
-4.6]. So a substitution for $\mathsf v_n$ does not change $P,$ $N,$ $\nu$ or $\mathsf{succ}$
-[Definition 2.6], and no bound variable is renamed when $\nu$ is substituted.
+*Proof.* $a$ stands for $\mathrm{num}(m).$ $Q(m)$ says that these two judgments are derivable:
+$\Gamma \vdash (h\ a) \equiv \mathrm{val}(m) : (V\ a),$ and
+$\Gamma \vdash \mathrm{val}(m) : (V\ a).$ The arrow in $D$ stands for
+$(\Pi \mathsf v_l : (V\ \mathsf v_n).\ (V\ (\mathsf{succ}\ \mathsf v_n))),$ where $\mathsf v_l$ is
+the new variable for $(V\ (\mathsf{succ}\ \mathsf v_n))$ (§2.5).
 
-1. $\Gamma \vdash \nu : N$ is derivable, for every $m$ [Theorem 4.2, part 1, from supposition 1].
-2. $\Gamma \vdash (R\ \nu) : (P\ \nu)$ is derivable, for every $m$ [rule *Elimination*, from supposition 4 and 1].
-3. *Base.*
-   1. $\Gamma \vdash (R\ \mathsf{zero}) \equiv b : (P\ \mathsf{zero})$ [rule *Computation of recursors*, from 2. $\mathrm{result}$ is $b,$ because $w$ is $\varepsilon$].
-   2. $Q(0)$ [from 3.1 and supposition 2].
-4. *Step.*
+1. *Variables.*
+   1. $\bigwedge x \bigwedge e\ (\mathrm{Free}(x, e) \Rightarrow \mathrm{Occurs}(x, e))$ [induction on expressions, from Definition 2.4 and Lemma 1.13, parts 2 and 3. If $x$ is free in a single sign, this sign is $x.$ If $x$ is free in an expression of another form, it is free in a direct part, and all signs of the direct part occur in the expression].
+   2. $\bigwedge x\ (\sim\negthinspace \mathrm{Free}(x, \mathsf N) \curlywedge \sim\negthinspace \mathrm{Free}(x, a)),$ for every $m$ [Definition 2.4 for $\mathsf N,$ and Induction (§1.1) on $m$ for $a,$ from Definition 2.4 and Definition 4.6].
+   3. $\sim\negthinspace \mathrm{Occurs}(\mathsf v_l, V) \curlywedge \mathsf v_l \ne \mathsf v_n$ [Lemma 2.4, part 2, and Lemma 1.13, parts 2 and 3].
+   4. The substitution $[a/\mathsf v_n]$ does not change $V,$ $\mathsf N$ and $\mathsf{succ},$ and no substitution for $\mathsf v_l$ changes $(V\ (\mathsf{succ}\ a))$ [Definition 2.6, from 1.1, 1.2 and 1.3, because $\mathsf v_n$ does not occur in $V$].
+2. $\Gamma \vdash a : \mathsf N$ is derivable, for every $m$ [Theorem 4.2, part 1, from the first supposition of the theorem].
+3. $\Gamma \vdash (h\ a) : (V\ a)$ is derivable, for every $m$ [rule *Elimination*, from the fourth supposition of the theorem, 2 and 1.4].
+4. *Base.*
+   1. $\Gamma \vdash (h\ \mathsf{zero}) \equiv b : (V\ \mathsf{zero})$ [rule *Computation of recursors*, from 3 for $m = 0$ and Definition 4.6. $\mathrm{result}$ is $b,$ because $w$ is $\varepsilon$ (Definition 4.3)].
+   2. $Q(0)$ [Definition 4.6 and definition of $\mathrm{val},$ from 4.1 and the second supposition of the theorem].
+5. *Step.*
    1. Let $m$ be any number, and suppose that $Q(m)$ (the induction hypothesis).
-   2. $\Gamma \vdash (R\ (\mathsf{succ}\ \nu)) \equiv ((g\ \nu)\ (R\ \nu)) : (P\ (\mathsf{succ}\ \nu))$ [rule *Computation of recursors*, from 2 for $m + 1.$ The right side is $\mathrm{result}$ for $w = \nu :: \varepsilon$ (Definition 4.3)].
-   3. $\Gamma \vdash (g\ \nu) : ((P\ \nu) \to (P\ (\mathsf{succ}\ \nu)))$ [rule *Elimination*, from supposition 3 and 1. If the bound variable of the arrow is another one after the substitution, also the rules *Renaming in types* and *Conversion*].
-   4. $\Gamma \vdash (g\ \nu) \equiv (g\ \nu) : ((P\ \nu) \to (P\ (\mathsf{succ}\ \nu)))$ [rule *Reflexivity*, from 4.3].
-   5. $\Gamma \vdash ((g\ \nu)\ (R\ \nu)) \equiv ((g\ \nu)\ \mathrm{val}(m)) : (P\ (\mathsf{succ}\ \nu))$ [rule *Equal applications*, from 4.4 and the supposition 4.1].
-   6. $\Gamma \vdash (R\ (\mathsf{succ}\ \nu)) \equiv \mathrm{val}(m + 1) : (P\ (\mathsf{succ}\ \nu))$ [rule *Transitivity*, from 4.2 and 4.5].
-   7. $\Gamma \vdash \mathrm{val}(m + 1) : (P\ (\mathsf{succ}\ \nu))$ [rule *Right side*, from 4.6].
-   8. $Q(m + 1)$ [Definition 4.6 and definition of $\mathrm{val},$ from 4.6 and 4.7].
-   9. $\bigwedge m\ (Q(m) \Rightarrow Q(m + 1))$ [by $\Rightarrow$ introduction, which ends the supposition 4.1, and $\bigwedge$ introduction, announced in 4.1].
-5. $\bigwedge m\ Q(m)$ [Induction (§1.1), from 3.2 and 4.9]. ∎
+   2. $\Gamma \vdash (h\ (\mathsf{succ}\ a)) \equiv ((g\ a)\ (h\ a)) : (V\ (\mathsf{succ}\ a))$ [rule *Computation of recursors*, from 3 for $m + 1$ and Definition 4.6. The right side is $\mathrm{result}$ for $w = a :: \varepsilon$ (Definition 4.3). Condition 4 of the rule is fulfilled by 1.2].
+   3. $\Gamma \vdash (g\ a) : (\Pi \mathsf v_l : (V\ a).\ (V\ (\mathsf{succ}\ a)))$ [rule *Elimination*, from the third supposition of the theorem and 2. By 1.2, 1.3 and 1.4, this is the type that the substitution $[a/\mathsf v_n]$ gives, and $\mathsf v_l$ is not renamed (Definition 2.6)].
+   4. $\Gamma \vdash (g\ a) \equiv (g\ a) : (\Pi \mathsf v_l : (V\ a).\ (V\ (\mathsf{succ}\ a)))$ [rule *Reflexivity*, from 5.3].
+   5. $\Gamma \vdash ((g\ a)\ (h\ a)) \equiv ((g\ a)\ \mathrm{val}(m)) : (V\ (\mathsf{succ}\ a))$ [rule *Equal applications*, from 5.4, the supposition 5.1 and 1.4].
+   6. $\Gamma \vdash (h\ (\mathsf{succ}\ a)) \equiv \mathrm{val}(m + 1) : (V\ (\mathsf{succ}\ a))$ [rule *Transitivity* and definition of $\mathrm{val},$ from 5.2 and 5.5].
+   7. $\Gamma \vdash \mathrm{val}(m + 1) : (V\ (\mathsf{succ}\ a))$ [rule *Right side*, from 5.6].
+   8. $Q(m + 1)$ [Definition 4.6, from 5.6 and 5.7].
+   9. $\bigwedge m\ (Q(m) \Rightarrow Q(m + 1))$ [by $\Rightarrow$ introduction, which ends the supposition 5.1, and $\bigwedge$ introduction, announced in 5.1].
+6. $\bigwedge m\ Q(m)$ [Induction (§1.1), from 4.2 and 5.9]. ∎
 
 **Example (doubling 2).** For the function that doubles a number (§4.1.1), $\mathrm{val}(2)$ is
 $g\ (\mathsf{succ}\ \mathsf{zero})\ (g\ \mathsf{zero}\ \mathsf{zero}),$ where $g$ is
-$\lambda y : N.\ \lambda z : N.\ \mathsf{succ}\ (\mathsf{succ}\ z).$ By the rule *Computation*,
-$g\ \mathsf{zero}\ \mathsf{zero}$ is equal to $\mathrm{num}(2),$ and $\mathrm{val}(2)$ is equal to
-$\mathrm{num}(4).$
+$\lambda y : \mathsf N.\ \lambda z : \mathsf N.\ \mathsf{succ}\ (\mathsf{succ}\ z).$ By the rule
+*Computation* and the rules for equality (§3.2.4), $g\ \mathsf{zero}\ \mathsf{zero}$ is equal to
+$\mathrm{num}(2),$ and $\mathrm{val}(2)$ is equal to $\mathrm{num}(4).$
 
 ## 4.6 Families of types
 
-A definition can also introduce a type for each element of another type. This section has three
-parts: *Two examples* (§4.6.1), *The definitions and rules for families* (§4.6.2), and *Equality*
-(§4.6.3).
+This section has three parts: *Two examples* (§4.6.1), *The definitions and rules for families*
+(§4.6.2), and *Equality* (§4.6.3).
+
+A definition can also introduce a type for each element of another type.
 
 ### 4.6.1 Two examples
 
@@ -764,7 +794,7 @@ of the lists of elements of $A$ that have this length. All of these types are de
 the following expression, $x$ stands for a function that gives the type of the lists for each
 length:
 
-$$\mu x : N \to \mathsf U_0.\ x\ \mathsf{zero} \mid \Pi y : N.\ A \to x\ y \to x\ (\mathsf{succ}\ y) \mid \mathsf{end}$$
+$$\mu x : \mathsf N \to \mathsf U_0.\ x\ \mathsf{zero} \mid \Pi y : \mathsf N.\ A \to x\ y \to x\ (\mathsf{succ}\ y) \mid \mathsf{end}$$
 
 The first constructor is the list of length 0. The second one takes a number $y,$ an element of $A$
 and a list of length $y,$ and gives a list of length $\mathsf{succ}\ y.$
@@ -804,16 +834,16 @@ $\mathsf U_i,$ they give the same values as before.
 
    | Function | Value |
    |---|---|
-   | $\mathrm{hyp}(D, x, P, e)$ | $(D[P/x]\ e)$ |
-   | $\mathrm{case}(C, x, M, P, e)$ | $(C[P/x]\ e)$ |
-   | $\mathrm{call}(D, x, R, e)$ | $(D[R/x]\ e)$ |
+   | $\mathrm{hyp}(D, x, V, e)$ | $(D[V/x]\ e)$ |
+   | $\mathrm{case}(C, x, M, V, e)$ | $(C[V/x]\ e)$ |
+   | $\mathrm{call}(D, x, h, e)$ | $(D[h/x]\ e)$ |
 
-4. The type of $P,$ and the type of the function that is obtained, are calculated from $A.$ Both functions are defined by recursion on $A.$ At the beginning, $e$ is $M$:
+4. The type of $V,$ and the type of the function that is obtained, are calculated from $A.$ Both functions are defined by recursion on $A.$ At the beginning, $e$ is $M$:
 
-   | Form of $A$ | $\mathrm{motive}(A, e, k)$ | $\mathrm{final}(A, e, P)$ |
+   | Form of $A$ | $\mathrm{motive}(A, e, k)$ | $\mathrm{final}(A, e, V)$ |
    |---|---|---|
-   | $\mathsf U_i$ | $(e \to \mathsf U_k)$ | $(\Pi z : e.\ (P\ z)),$ where $z$ is the new variable for $e\ P$ |
-   | $(\Pi y : D.\ E)$ | $(\Pi z : D.\ \mathrm{motive}(E', (e\ z), k))$ | $(\Pi z : D.\ \mathrm{final}(E', (e\ z), (P\ z)))$ |
+   | $\mathsf U_i$ | $(e \to \mathsf U_k)$ | $(\Pi z : e.\ (V\ z)),$ where $z$ is the new variable for $e\ V$ |
+   | $(\Pi y : D.\ E)$ | $(\Pi z : D.\ \mathrm{motive}(E', (e\ z), k))$ | $(\Pi z : D.\ \mathrm{final}(E', (e\ z), (V\ z)))$ |
 
 5. The type of the recursor is $\mathrm{rectype}(M, k) = (\Pi z : \mathrm{motive}(A, M, k).\ \mathrm{cases}(B, 0, x, M, z, \mathrm{final}(A, M, z))),$ where $z$ is the new variable for $M.$
 6. $\mathrm{goal}(C, w)$ is the type of the value of a constructor for the arguments $w.$ It is defined by recursion on $w$: $\mathrm{goal}(C, \varepsilon)$ is $C,$ and $\mathrm{goal}((\Pi y : D.\ E), a :: w)$ is $\mathrm{goal}(E[a/y], w).$
@@ -825,8 +855,8 @@ $\mathsf U_i,$ they give the same values as before.
   $\Gamma, x : A \vdash \mathrm{con}(B, j) : \mathsf U_i$ for each $j < \mathrm{number}(B),$ where
   $\mathrm{Kind}(A, i)$ and $\mathrm{List}(B, x).$ The conclusion is $\Gamma \vdash M : A.$
 - *Constructor* and *Recursor* have the premise $\Gamma \vdash M : A.$
-- In *Computation of recursors*, the left side is $(G[R/x]\ \mathrm{app}((\mathsf c_j\ M), w)),$
-  where $G$ is $\mathrm{goal}(\mathrm{con}(B, j), w).$ So $R$ is first applied to the indices, and
+- In *Computation of recursors*, the left side is $(D[h/x]\ \mathrm{app}((\mathsf c_j\ M), w)),$
+  where $D$ is $\mathrm{goal}(\mathrm{con}(B, j), w).$ So $h$ is first applied to the indices, and
   then to the element.
 - In *Renaming in inductive types*, the right side is $(\mu z : A.\ B\langle z/x \rangle).$
 - *Equal inductive types* has the premises $\Gamma \vdash M : A,$ $\Gamma \vdash M' : A',$
@@ -858,7 +888,8 @@ is an element of $\mathrm{Eq}(A, a)\ a.$
 
 This equality is a type, and it can be used in statements of $\mathbf T.$ The sign $\equiv$ is used
 only to write judgments. If $\Gamma \vdash a \equiv b : A$ is derivable, then $\mathrm{refl}(A, a)$
-is also an element of $\mathrm{Eq}(A, a)\ b$ [rule *Conversion*].
+is also an element of $\mathrm{Eq}(A, a)\ b$ [rules *Reflexivity*, *Equal applications* and
+*Conversion*].
 
 **The recursor.** The type of $(\mathsf r_k\ \mathrm{Eq}(A, a))$ is, after renaming of the bound
 variables:
@@ -883,10 +914,12 @@ proof of equality.
 
 ## 4.7 All elements of the type
 
-§4.5 speaks about strings of signs from the outside. This section proves in $\mathbf T$ that $N$ is
-freely generated by its constructors. The proofs hold for all elements of $N,$ also for a variable
-or for a value that has not been calculated. The section has three parts: *The numbers* (§4.7.1),
-*The formulas* (§4.7.2), and *Functions defined by recursion* (§4.7.3).
+This section has three parts: *The numbers* (§4.7.1), *The formulas* (§4.7.2), and *Functions
+defined by recursion* (§4.7.3).
+
+§4.5 speaks about strings of signs from the outside. This section proves in $\mathbf T$ that
+$\mathsf N$ and $\mathsf{Form}$ are freely generated by their constructors. The proofs hold for all
+elements of these types, also for a variable or for a value that has not been calculated.
 
 **How the proofs are written.** A statement is an expression that stands for a type, and its proof
 is an expression that stands for an element of this type (§0.1.3). Each table gives both. That the
@@ -895,15 +928,15 @@ judgment is derivable is explained below the table by the steps that matter.
 ### 4.7.1 The numbers
 
 Two functions are defined by recursion. $\mathsf F$ has types as its values, so it uses the recursor
-$\mathsf r_1\ N$:
+$\mathsf r_1\ \mathsf N$:
 
 | Name | Expression | Type |
 |---|---|---|
-| $\mathsf F$ | $\mathsf r_1\ N\ (\lambda y : N.\ \mathsf U_0)\ \mathbf 1\ (\lambda y : N.\ \lambda z : \mathsf U_0.\ \emptyset)$ | $N \to \mathsf U_0$ |
-| $\mathsf{pred}$ | $\mathsf r_0\ N\ (\lambda y : N.\ N)\ \mathsf{zero}\ (\lambda y : N.\ \lambda z : N.\ y)$ | $N \to N$ |
+| $\mathsf F$ | $\mathsf r_1\ \mathsf N\ (\lambda y : \mathsf N.\ \mathsf U_0)\ \mathbf 1\ (\lambda y : \mathsf N.\ \lambda z : \mathsf U_0.\ \emptyset)$ | $\mathsf N \to \mathsf U_0$ |
+| $\mathsf{pred}$ | $\mathsf r_0\ \mathsf N\ (\lambda y : \mathsf N.\ \mathsf N)\ \mathsf{zero}\ (\lambda y : \mathsf N.\ \lambda z : \mathsf N.\ y)$ | $\mathsf N \to \mathsf N$ |
 
-By the rules *Computation of recursors* and *Computation*, the following equations are derivable for
-every expression $a$ of type $N$:
+By the rules *Computation of recursors* and *Computation*, and the rules for equality (§3.2.4), the
+following equations are derivable for every expression $a$ of type $\mathsf N$:
 
 $$\mathsf F\ \mathsf{zero} \equiv \mathbf 1 \qquad \mathsf F\ (\mathsf{succ}\ a) \equiv \emptyset \qquad \mathsf{pred}\ \mathsf{zero} \equiv \mathsf{zero} \qquad \mathsf{pred}\ (\mathsf{succ}\ a) \equiv a$$
 
@@ -912,9 +945,9 @@ has the type in the third column:
 
 | Statement | Proof | Type |
 |---|---|---|
-| What holds for $\mathsf{zero},$ and passes from each number to its successor, holds for every number. | $\mathsf r_0\ N$ | $\Pi z : N \to \mathsf U_0.\ z\ \mathsf{zero} \to (\Pi y : N.\ z\ y \to z\ (\mathsf{succ}\ y)) \to \Pi y : N.\ z\ y$ |
-| $\mathsf{zero}$ is not equal to a successor. | $\lambda x : N.\ \lambda e : \mathrm{Eq}(N, \mathsf{zero})\ (\mathsf{succ}\ x).\ \mathsf r_0\ \mathrm{Eq}(N, \mathsf{zero})\ (\lambda y : N.\ \lambda z : \mathrm{Eq}(N, \mathsf{zero})\ y.\ \mathsf F\ y)\ \mathsf{star}\ (\mathsf{succ}\ x)\ e$ | $\Pi x : N.\ \mathrm{Eq}(N, \mathsf{zero})\ (\mathsf{succ}\ x) \to \emptyset$ |
-| Numbers with equal successors are equal. | $\lambda x : N.\ \lambda y : N.\ \lambda e : \mathrm{Eq}(N, \mathsf{succ}\ x)\ (\mathsf{succ}\ y).\ \mathrm{cong}(N, N, \mathsf{pred}, \mathsf{succ}\ x, \mathsf{succ}\ y, e)$ | $\Pi x : N.\ \Pi y : N.\ \mathrm{Eq}(N, \mathsf{succ}\ x)\ (\mathsf{succ}\ y) \to \mathrm{Eq}(N, x)\ y$ |
+| What holds for $\mathsf{zero},$ and passes from each number to its successor, holds for every number. | $\mathsf r_0\ \mathsf N$ | $\Pi z : \mathsf N \to \mathsf U_0.\ z\ \mathsf{zero} \to (\Pi y : \mathsf N.\ z\ y \to z\ (\mathsf{succ}\ y)) \to \Pi y : \mathsf N.\ z\ y$ |
+| $\mathsf{zero}$ is not equal to a successor. | $\lambda x : \mathsf N.\ \lambda e : \mathrm{Eq}(\mathsf N, \mathsf{zero})\ (\mathsf{succ}\ x).\ \mathsf r_0\ \mathrm{Eq}(\mathsf N, \mathsf{zero})\ (\lambda y : \mathsf N.\ \lambda z : \mathrm{Eq}(\mathsf N, \mathsf{zero})\ y.\ \mathsf F\ y)\ \mathsf{star}\ (\mathsf{succ}\ x)\ e$ | $\Pi x : \mathsf N.\ \mathrm{Eq}(\mathsf N, \mathsf{zero})\ (\mathsf{succ}\ x) \to \emptyset$ |
+| Numbers with equal successors are equal. | $\lambda x : \mathsf N.\ \lambda y : \mathsf N.\ \lambda e : \mathrm{Eq}(\mathsf N, \mathsf{succ}\ x)\ (\mathsf{succ}\ y).\ \mathrm{cong}(\mathsf N, \mathsf N, \mathsf{pred}, \mathsf{succ}\ x, \mathsf{succ}\ y, e)$ | $\Pi x : \mathsf N.\ \Pi y : \mathsf N.\ \mathrm{Eq}(\mathsf N, \mathsf{succ}\ x)\ (\mathsf{succ}\ y) \to \mathrm{Eq}(\mathsf N, x)\ y$ |
 
 In the table, $e$ is a variable.
 
@@ -926,8 +959,8 @@ In the table, $e$ is a variable.
    2. The recursor gives an element of $\mathsf F\ (\mathsf{succ}\ x)$ [type of the recursor in §4.6.3, from 2.1].
    3. This is an element of $\emptyset$ [rule *Conversion*, because $\mathsf F\ (\mathsf{succ}\ x) \equiv \emptyset$].
 3. *Third row.*
-   1. $\mathrm{cong}$ gives an element of $\mathrm{Eq}(N, \mathsf{pred}\ (\mathsf{succ}\ x))\ (\mathsf{pred}\ (\mathsf{succ}\ y))$ [§4.6.3].
-   2. This is an element of $\mathrm{Eq}(N, x)\ y$ [rule *Conversion*, because $\mathsf{pred}\ (\mathsf{succ}\ x) \equiv x$ and $\mathsf{pred}\ (\mathsf{succ}\ y) \equiv y$]. ∎
+   1. $\mathrm{cong}$ gives an element of $\mathrm{Eq}(\mathsf N, \mathsf{pred}\ (\mathsf{succ}\ x))\ (\mathsf{pred}\ (\mathsf{succ}\ y))$ [§4.6.3].
+   2. This is an element of $\mathrm{Eq}(\mathsf N, x)\ y$ [rule *Conversion*, because $\mathsf{pred}\ (\mathsf{succ}\ x) \equiv x$ and $\mathsf{pred}\ (\mathsf{succ}\ y) \equiv y$]. ∎
 
 The three rows say what "freely generated" means (§4.1.2). The first row says that every number is
 reached: if $z\ y$ is any property that all numbers reached by the constructors have, then every
@@ -942,13 +975,13 @@ others, four functions are defined by recursion:
 
 | Name | Expression | Type |
 |---|---|---|
-| $\mathsf G$ | $\mathsf r_1\ \mathsf{Form}\ (\lambda y : \mathsf{Form}.\ \mathsf U_0)\ (\lambda y : N.\ \mathbf 1)\ (\lambda x : \mathsf{Form}.\ \lambda x' : \mathsf U_0.\ \lambda y : \mathsf{Form}.\ \lambda y' : \mathsf U_0.\ \emptyset)$ | $\mathsf{Form} \to \mathsf U_0$ |
-| $\mathsf{arg}$ | $\mathsf r_0\ \mathsf{Form}\ (\lambda y : \mathsf{Form}.\ N)\ (\lambda y : N.\ y)\ (\lambda x : \mathsf{Form}.\ \lambda x' : N.\ \lambda y : \mathsf{Form}.\ \lambda y' : N.\ \mathsf{zero})$ | $\mathsf{Form} \to N$ |
+| $\mathsf G$ | $\mathsf r_1\ \mathsf{Form}\ (\lambda y : \mathsf{Form}.\ \mathsf U_0)\ (\lambda y : \mathsf N.\ \mathbf 1)\ (\lambda x : \mathsf{Form}.\ \lambda x' : \mathsf U_0.\ \lambda y : \mathsf{Form}.\ \lambda y' : \mathsf U_0.\ \emptyset)$ | $\mathsf{Form} \to \mathsf U_0$ |
+| $\mathsf{arg}$ | $\mathsf r_0\ \mathsf{Form}\ (\lambda y : \mathsf{Form}.\ \mathsf N)\ (\lambda y : \mathsf N.\ y)\ (\lambda x : \mathsf{Form}.\ \lambda x' : \mathsf N.\ \lambda y : \mathsf{Form}.\ \lambda y' : \mathsf N.\ \mathsf{zero})$ | $\mathsf{Form} \to \mathsf N$ |
 | $\mathsf{left}$ | $\mathsf r_0\ \mathsf{Form}\ (\lambda y : \mathsf{Form}.\ \mathsf{Form})\ \mathsf{atom}\ (\lambda x : \mathsf{Form}.\ \lambda x' : \mathsf{Form}.\ \lambda y : \mathsf{Form}.\ \lambda y' : \mathsf{Form}.\ x)$ | $\mathsf{Form} \to \mathsf{Form}$ |
 | $\mathsf{right}$ | $\mathsf r_0\ \mathsf{Form}\ (\lambda y : \mathsf{Form}.\ \mathsf{Form})\ \mathsf{atom}\ (\lambda x : \mathsf{Form}.\ \lambda x' : \mathsf{Form}.\ \lambda y : \mathsf{Form}.\ \lambda y' : \mathsf{Form}.\ y)$ | $\mathsf{Form} \to \mathsf{Form}$ |
 
 By the rules for computation, these equations are derivable for all expressions $a$ and $b$ of type
-$\mathsf{Form}$ and $c$ of type $N$:
+$\mathsf{Form}$ and $c$ of type $\mathsf N$:
 
 | | for $\mathsf{atom}\ c$ | for $\mathsf{imp}\ a\ b$ |
 |---|---|---|
@@ -958,14 +991,14 @@ $\mathsf{Form}$ and $c$ of type $N$:
 | value of $\mathsf{right}$ | $\mathsf{atom}\ c$ | $b$ |
 
 **Theorem 4.5 (the formulas are freely generated).** In the table, $x,$ $x',$ $y$ and $y'$ are
-variables of the type $\mathsf{Form},$ and $n$ and $n'$ are variables of the type $N.$ $e$ is a
-variable whose type is given in the first column. In each row, the expression in the second column
-has the type in the third column:
+variables of the type $\mathsf{Form},$ and $z$ and $z'$ are variables of the type $\mathsf N.$ $e$
+is a variable whose type is given in the first column. In each row, the expression in the second
+column has the type in the third column:
 
 | Type of $e$ | Proof | Type |
 |---|---|---|
-| $\mathrm{Eq}(\mathsf{Form}, \mathsf{atom}\ n)\ (\mathsf{imp}\ x\ y)$ | $\mathsf r_0\ \mathrm{Eq}(\mathsf{Form}, \mathsf{atom}\ n)\ (\lambda x' : \mathsf{Form}.\ \lambda z : \mathrm{Eq}(\mathsf{Form}, \mathsf{atom}\ n)\ x'.\ \mathsf G\ x')\ \mathsf{star}\ (\mathsf{imp}\ x\ y)\ e$ | $\emptyset$ |
-| $\mathrm{Eq}(\mathsf{Form}, \mathsf{atom}\ n)\ (\mathsf{atom}\ n')$ | $\mathrm{cong}(\mathsf{Form}, N, \mathsf{arg}, \mathsf{atom}\ n, \mathsf{atom}\ n', e)$ | $\mathrm{Eq}(N, n)\ n'$ |
+| $\mathrm{Eq}(\mathsf{Form}, \mathsf{atom}\ z)\ (\mathsf{imp}\ x\ y)$ | $\mathsf r_0\ \mathrm{Eq}(\mathsf{Form}, \mathsf{atom}\ z)\ (\lambda x' : \mathsf{Form}.\ \lambda z'' : \mathrm{Eq}(\mathsf{Form}, \mathsf{atom}\ z)\ x'.\ \mathsf G\ x')\ \mathsf{star}\ (\mathsf{imp}\ x\ y)\ e$ | $\emptyset$ |
+| $\mathrm{Eq}(\mathsf{Form}, \mathsf{atom}\ z)\ (\mathsf{atom}\ z')$ | $\mathrm{cong}(\mathsf{Form}, \mathsf N, \mathsf{arg}, \mathsf{atom}\ z, \mathsf{atom}\ z', e)$ | $\mathrm{Eq}(\mathsf N, z)\ z'$ |
 | $\mathrm{Eq}(\mathsf{Form}, \mathsf{imp}\ x\ y)\ (\mathsf{imp}\ x'\ y')$ | $\mathrm{cong}(\mathsf{Form}, \mathsf{Form}, \mathsf{left}, \mathsf{imp}\ x\ y, \mathsf{imp}\ x'\ y', e)$ | $\mathrm{Eq}(\mathsf{Form}, x)\ x'$ |
 | $\mathrm{Eq}(\mathsf{Form}, \mathsf{imp}\ x\ y)\ (\mathsf{imp}\ x'\ y')$ | $\mathrm{cong}(\mathsf{Form}, \mathsf{Form}, \mathsf{right}, \mathsf{imp}\ x\ y, \mathsf{imp}\ x'\ y', e)$ | $\mathrm{Eq}(\mathsf{Form}, y)\ y'$ |
 
@@ -975,7 +1008,7 @@ $\mathsf{right}$ for $\mathsf{pred}.$ The equations are those in the table above
 
 ### 4.7.3 Functions defined by recursion
 
-The rules say that there is a function $R$ for which the two equations of §4.1.1 hold. They do not
+The rules say that there is a function $h$ for which the two equations of §4.1.1 hold. They do not
 say that there is only one. This can be proved.
 
 **Theorem 4.6 (only one function).** Let the following variables be declared, where $A$ is a type in
@@ -984,32 +1017,32 @@ $\mathsf U_0$:
 | Variable | Its type | Meaning |
 |---|---|---|
 | $b$ | $A$ | what is given for $\mathsf{zero}$ |
-| $g$ | $N \to A \to A$ | what is given for $\mathsf{succ}$ |
-| $f$ and $f'$ | $N \to A$ | two functions |
+| $g$ | $\mathsf N \to A \to A$ | what is given for $\mathsf{succ}$ |
+| $f$ and $f'$ | $\mathsf N \to A$ | two functions |
 | $d$ and $d'$ | $\mathrm{Eq}(A, f\ \mathsf{zero})\ b$ and $\mathrm{Eq}(A, f'\ \mathsf{zero})\ b$ | the first equation, for $f$ and for $f'$ |
-| $e$ | $\Pi y : N.\ \mathrm{Eq}(A, f\ (\mathsf{succ}\ y))\ (g\ y\ (f\ y))$ | the second equation, for $f$ |
-| $e'$ | $\Pi y : N.\ \mathrm{Eq}(A, f'\ (\mathsf{succ}\ y))\ (g\ y\ (f'\ y))$ | the second equation, for $f'$ |
+| $e$ | $\Pi y : \mathsf N.\ \mathrm{Eq}(A, f\ (\mathsf{succ}\ y))\ (g\ y\ (f\ y))$ | the second equation, for $f$ |
+| $e'$ | $\Pi y : \mathsf N.\ \mathrm{Eq}(A, f'\ (\mathsf{succ}\ y))\ (g\ y\ (f'\ y))$ | the second equation, for $f'$ |
 
-Then the type $\Pi y : N.\ \mathrm{Eq}(A, f\ y)\ (f'\ y)$ has an element.
+Then the type $\Pi y : \mathsf N.\ \mathrm{Eq}(A, f\ y)\ (f'\ y)$ has an element.
 
-*Proof.* The element is $\mathsf r_0\ N\ P\ s_0\ s_1,$ where $P,$ $s_0$ and $s_1$ are the
-expressions in the table. $u,$ $v$ and $w$ are abbreviations for expressions too, and $z$ is the
-induction hypothesis:
+*Proof.* The element is $\mathsf r_0\ \mathsf N\ V\ a_1\ a_5,$ where $V,$ $a_1$ and $a_5$ are the
+expressions in the table. $a_2,$ $a_3$ and $a_4$ are abbreviations for expressions too, and $z$ is
+the induction hypothesis:
 
 | Expression | is | Its type |
 |---|---|---|
-| $P$ | $\lambda y : N.\ \mathrm{Eq}(A, f\ y)\ (f'\ y)$ | $N \to \mathsf U_0$ |
-| $s_0$ | $\mathrm{trans}(A, f\ \mathsf{zero}, b, f'\ \mathsf{zero}, d, \mathrm{sym}(A, f'\ \mathsf{zero}, b, d'))$ | $\mathrm{Eq}(A, f\ \mathsf{zero})\ (f'\ \mathsf{zero})$ |
-| $u$ | $\mathrm{cong}(A, A, g\ y, f\ y, f'\ y, z)$ | $\mathrm{Eq}(A, g\ y\ (f\ y))\ (g\ y\ (f'\ y))$ |
-| $v$ | $\mathrm{trans}(A, f\ (\mathsf{succ}\ y), g\ y\ (f\ y), g\ y\ (f'\ y), e\ y, u)$ | $\mathrm{Eq}(A, f\ (\mathsf{succ}\ y))\ (g\ y\ (f'\ y))$ |
-| $w$ | $\mathrm{trans}(A, f\ (\mathsf{succ}\ y), g\ y\ (f'\ y), f'\ (\mathsf{succ}\ y), v, \mathrm{sym}(A, f'\ (\mathsf{succ}\ y), g\ y\ (f'\ y), e'\ y))$ | $\mathrm{Eq}(A, f\ (\mathsf{succ}\ y))\ (f'\ (\mathsf{succ}\ y))$ |
-| $s_1$ | $\lambda y : N.\ \lambda z : \mathrm{Eq}(A, f\ y)\ (f'\ y).\ w$ | $\Pi y : N.\ \mathrm{Eq}(A, f\ y)\ (f'\ y) \to \mathrm{Eq}(A, f\ (\mathsf{succ}\ y))\ (f'\ (\mathsf{succ}\ y))$ |
+| $V$ | $\lambda y : \mathsf N.\ \mathrm{Eq}(A, f\ y)\ (f'\ y)$ | $\mathsf N \to \mathsf U_0$ |
+| $a_1$ | $\mathrm{trans}(A, f\ \mathsf{zero}, b, f'\ \mathsf{zero}, d, \mathrm{sym}(A, f'\ \mathsf{zero}, b, d'))$ | $\mathrm{Eq}(A, f\ \mathsf{zero})\ (f'\ \mathsf{zero})$ |
+| $a_2$ | $\mathrm{cong}(A, A, g\ y, f\ y, f'\ y, z)$ | $\mathrm{Eq}(A, g\ y\ (f\ y))\ (g\ y\ (f'\ y))$ |
+| $a_3$ | $\mathrm{trans}(A, f\ (\mathsf{succ}\ y), g\ y\ (f\ y), g\ y\ (f'\ y), e\ y, a_2)$ | $\mathrm{Eq}(A, f\ (\mathsf{succ}\ y))\ (g\ y\ (f'\ y))$ |
+| $a_4$ | $\mathrm{trans}(A, f\ (\mathsf{succ}\ y), g\ y\ (f'\ y), f'\ (\mathsf{succ}\ y), a_3, \mathrm{sym}(A, f'\ (\mathsf{succ}\ y), g\ y\ (f'\ y), e'\ y))$ | $\mathrm{Eq}(A, f\ (\mathsf{succ}\ y))\ (f'\ (\mathsf{succ}\ y))$ |
+| $a_5$ | $\lambda y : \mathsf N.\ \lambda z : \mathrm{Eq}(A, f\ y)\ (f'\ y).\ a_4$ | $\Pi y : \mathsf N.\ \mathrm{Eq}(A, f\ y)\ (f'\ y) \to \mathrm{Eq}(A, f\ (\mathsf{succ}\ y))\ (f'\ (\mathsf{succ}\ y))$ |
 
 In words: for $\mathsf{zero},$ both values are equal to $b.$ For $\mathsf{succ}\ y,$ they are equal
 to $g\ y\ (f\ y)$ and $g\ y\ (f'\ y),$ which are equal by the induction hypothesis. ∎
 
 The theorem says that $f$ and $f'$ have equal values. It does not say that $f$ is equal to $f'$ as
-an element of $N \to A.$
+an element of $\mathsf N \to A.$
 
 ## 4.8 What is proved, and what is not
 
@@ -1018,11 +1051,11 @@ once* (§4.8.2), *Canonicity* (§4.8.3), and *What rests on what* (§4.8.4).
 
 ### 4.8.1 Two forms of one fact
 
-That $N$ is freely generated has been proved twice, about different things:
+That $\mathsf N$ is freely generated has been proved twice, about different things:
 
 | | Built elements (§4.5) | All elements (§4.7) |
 |---|---|---|
-| What is spoken about | strings of signs, such as $\mathsf{succ}\ \mathsf{zero}$ | elements of $N,$ also a variable of the type $N$ |
+| What is spoken about | strings of signs, such as $\mathsf{succ}\ \mathsf{zero}$ | elements of $\mathsf N,$ also a variable of the type $\mathsf N$ |
 | Where it is proved | in the Description | in $\mathbf T$ |
 | Why everything is reached | because of what "built" means: there is a construction | because of the recursor |
 | Why nothing is reached in two ways | because expressions can be read in only one way | because of the recursor, applied to $\mathsf F$ and $\mathsf{pred}$ |
@@ -1036,8 +1069,8 @@ table shows how far the proofs reach for other types:
 | Statement | For one given type in $\mathsf U_0$ | For all inductive types at once |
 |---|---|---|
 | *Induction.* What passes from the arguments to the value of each constructor holds for every element. | proved | proved: for every inductive type, this is the type of the recursor, which the rule *Recursor* gives |
-| *Different constructors have different values.* | can be proved as for $N$ and $\mathsf{Form}$ | not proved here |
-| *Constructors are injective.* | can be proved as for $N$ and $\mathsf{Form}$ if the types of the arguments do not depend on each other | not proved here |
+| *Different constructors have different values.* | can be proved as for $\mathsf N$ and $\mathsf{Form}$ | not proved here |
+| *Constructors are injective.* | can be proved as for $\mathsf N$ and $\mathsf{Form}$ if the types of the arguments do not depend on each other | not proved here |
 
 **Why the general version is a different kind of theorem.** A judgment of $\mathbf T$ speaks about
 the elements of types that are written in it. The general version speaks about all constructor
@@ -1064,13 +1097,13 @@ needs the second or third statement for another type, it proves the statement fo
 
 ### 4.8.3 Canonicity
 
-One would like to know that every element of $N$ that is given without variables is a numeral: if
-$\vdash a : N$ is derivable, then $\vdash a \equiv \mathrm{num}(n) : N$ is derivable for some $n.$
-This property is called ***canonicity***. It would connect the two columns of the table in §4.8.1.
-We do not prove it, and we do not use it. The reason is the same as for consistency (§0.6). The
-empty type has no constructors. So for the empty type, the same property says that there is no
-expression $a$ for which $\vdash a : \emptyset$ is derivable. This means that $\mathbf T$ is
-consistent, and the Description cannot be expected to prove it.
+One would like to know that every element of $\mathsf N$ that is given without variables is a
+numeral: if $\vdash a : \mathsf N$ is derivable, then $\vdash a \equiv \mathrm{num}(n) : \mathsf N$
+is derivable for some $n.$ This property is called ***canonicity***. It would connect the two
+columns of the table in §4.8.1. We do not prove it, and we do not use it. The reason is the same as
+for consistency (§0.6). The empty type has no constructors. So for the empty type, the same property
+says that there is no expression $a$ for which $\vdash a : \emptyset$ is derivable. This means that
+$\mathbf T$ is consistent, and the Description cannot be expected to prove it.
 
 ### 4.8.4 What rests on what
 
@@ -1088,11 +1121,12 @@ assumed when we work in $\mathbf T$ is that its 30 rules are right.
 
 ## 4.9 In Lean 4
 
-This section shows how the definitions and proofs of §4.1, §4.6.3 and §4.7 are written in Lean. It
-has three parts: *Types* (§4.9.1), *Functions and proofs* (§4.9.2), and *What is different in Lean*
-(§4.9.3). Lean checks the file `lean/CurryHoward/Ch04.lean`, from which all code in the first two
-parts is taken. §4.5 is not in this file, because it is about strings of signs, and not about
-elements of types.
+This section has three parts: *Types* (§4.9.1), *Functions and proofs* (§4.9.2), and *What is
+different in Lean* (§4.9.3).
+
+It shows how the definitions and proofs of §4.1, §4.6.3 and §4.7 are written in Lean. Lean checks
+the file `lean/CurryHoward/Ch04.lean`, from which all code in the first two parts is taken. §4.5 is
+not in this file, because it is about strings of signs, and not about elements of types.
 
 ### 4.9.1 Types
 
@@ -1128,7 +1162,7 @@ $\mathrm{refl}(A, a).$
 ### 4.9.2 Functions and proofs
 
 **The recursor.** For each inductive type, Lean adds a recursor. For the numbers, it is `N.rec`. The
-function $P$ is called the *motive*, and is given by its name. The function that doubles a number
+function $V$ is called the *motive*, and is given by its name. The function that doubles a number
 (§4.1.1) is:
 
 ```lean
@@ -1169,9 +1203,9 @@ noncomputable def F : N → Type :=
 noncomputable def pred : N → N :=
   N.rec (motive := fun _ => N) zero (fun y _ => y)
 
-noncomputable def induction (P : N → Type) (b : P zero) (g : (y : N) → P y → P (succ y)) :
-    (y : N) → P y :=
-  N.rec (motive := P) b g
+noncomputable def induction (V : N → Type) (b : V zero) (g : (y : N) → V y → V (succ y)) :
+    (y : N) → V y :=
+  N.rec (motive := V) b g
 
 noncomputable def zero_ne_succ (x : N) (e : Equal zero (succ x)) : Empty :=
   Equal.rec (a := zero) (motive := fun y _ => F y) Unit.star e
@@ -1198,10 +1232,10 @@ noncomputable def left : Form → Form :=
 noncomputable def right : Form → Form :=
   Form.rec (motive := fun _ => Form) atom (fun _ y _ _ => y)
 
-noncomputable def atom_ne_imp (n : N) (x y : Form) (e : Equal (atom n) (imp x y)) : Empty :=
-  Equal.rec (a := atom n) (motive := fun x' _ => G x') Unit.star e
+noncomputable def atom_ne_imp (z : N) (x y : Form) (e : Equal (atom z) (imp x y)) : Empty :=
+  Equal.rec (a := atom z) (motive := fun x' _ => G x') Unit.star e
 
-noncomputable def atom_injective (n n' : N) (e : Equal (atom n) (atom n')) : Equal n n' :=
+noncomputable def atom_injective (z z' : N) (e : Equal (atom z) (atom z')) : Equal z z' :=
   cong arg e
 
 noncomputable def imp_injective_left (x y x' y' : Form) (e : Equal (imp x y) (imp x' y')) :
@@ -1213,7 +1247,7 @@ noncomputable def imp_injective_right (x y x' y' : Form) (e : Equal (imp x y) (i
   cong right e
 ```
 
-**Only one function** (Theorem 4.6). The two arguments of the recursor are $s_0$ and $s_1$:
+**Only one function** (Theorem 4.6). The last two arguments of the recursor are $a_1$ and $a_5$:
 
 ```lean
 noncomputable def only_one {A : Type} (b : A) (g : N → A → A) (f f' : N → A)
@@ -1230,8 +1264,8 @@ noncomputable def only_one {A : Type} (b : A) (g : N → A → A) (f f' : N → 
 
 | | In $\mathbf T$ | In Lean |
 |---|---|---|
-| Order of the arguments in a case | The value for a recursive argument comes directly after this argument, as in $\Pi y : \mathsf{Form}.\ P\ y \to \Pi z : \mathsf{Form}.\ P\ z \to P\ (\mathsf{imp}\ y\ z).$ | The values for all recursive arguments come after all arguments. So `left` is given by `fun x _ _ _ => x`, where the second argument is the second formula. |
-| Universe of the values | It is a part of the recursor: $\mathsf r_0\ N$ and $\mathsf r_1\ N$ are different expressions. | Lean finds it from the motive. `F` and `pred` both use `N.rec`. |
+| Order of the arguments in a case | The value for a recursive argument comes directly after this argument, as in $\Pi y : \mathsf{Form}.\ V\ y \to \Pi z : \mathsf{Form}.\ V\ z \to V\ (\mathsf{imp}\ y\ z).$ | The values for all recursive arguments come after all arguments. So `left` is given by `fun x _ _ _ => x`, where the second argument is the second formula. |
+| Universe of the values | It is a part of the recursor: $\mathsf r_0\ \mathsf N$ and $\mathsf r_1\ \mathsf N$ are different expressions. | Lean finds it from the motive. `F` and `pred` both use `N.rec`. |
 | Types with one constructor, such as $\mathbf 1$ and the pairs | Their elements are equal by computation only if the rules of §4.4 give it. | Any two elements of `Unit` are equal by computation, and each pair is equal by computation to the pair of its parts. |
 | Definition of several types at once | not allowed | allowed |
 

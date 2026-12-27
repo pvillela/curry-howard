@@ -75,7 +75,7 @@ $a \equiv b : A,$ that is, for what comes after $\vdash$ in a judgment. $J[c/x]$
 substitution $[c/x]$ carried out in each of its expressions.
 
 **Definition 3.3 (derivation).** The ***derivable*** judgments are defined inductively (Definition
-1.16) by these rules. A judgment follows from a list of judgments if it is the conclusion of a rule
+1.18) by these rules. A judgment follows from a list of judgments if it is the conclusion of a rule
 whose premises are entries of the list, and whose other conditions are fulfilled. A ***derivation***
 is a construction for this definition: a list of judgments in which each one follows from those
 before it. It is written as a list of numbered steps.
@@ -107,7 +107,7 @@ before it. It is written as a list of numbered steps.
   rule for $\mathsf U_0 : \mathsf U_0,$ the type $\Pi \mathsf v_0 : \mathsf U_0.\ \mathsf v_0$ would
   have an element: a function that gives an element of every type in $\mathsf U_0.$ This is known as
   Girard's paradox. We do not prove it here.
-- *Function type.* $k$ is the larger of $i$ and $j$ (Definition 1.11). So a function type belongs to
+- *Function type.* $k$ is the larger of $i$ and $j$ (Definition 1.13). So a function type belongs to
   a universe that is at least as high as the universes of $A$ and $B.$
 - *Conversion.* Different expressions $A$ and $B$ can stand for the same type. The rule says that
   every element of $A$ is then an element of $B.$ An example is given in §3.2.3.

@@ -65,9 +65,9 @@ noncomputable def F : N → Type :=
 noncomputable def pred : N → N :=
   N.rec (motive := fun _ => N) zero (fun y _ => y)
 
-noncomputable def induction (P : N → Type) (b : P zero) (g : (y : N) → P y → P (succ y)) :
-    (y : N) → P y :=
-  N.rec (motive := P) b g
+noncomputable def induction (V : N → Type) (b : V zero) (g : (y : N) → V y → V (succ y)) :
+    (y : N) → V y :=
+  N.rec (motive := V) b g
 
 noncomputable def zero_ne_succ (x : N) (e : Equal zero (succ x)) : Empty :=
   Equal.rec (a := zero) (motive := fun y _ => F y) Unit.star e
@@ -89,10 +89,10 @@ noncomputable def left : Form → Form :=
 noncomputable def right : Form → Form :=
   Form.rec (motive := fun _ => Form) atom (fun _ y _ _ => y)
 
-noncomputable def atom_ne_imp (n : N) (x y : Form) (e : Equal (atom n) (imp x y)) : Empty :=
-  Equal.rec (a := atom n) (motive := fun x' _ => G x') Unit.star e
+noncomputable def atom_ne_imp (z : N) (x y : Form) (e : Equal (atom z) (imp x y)) : Empty :=
+  Equal.rec (a := atom z) (motive := fun x' _ => G x') Unit.star e
 
-noncomputable def atom_injective (n n' : N) (e : Equal (atom n) (atom n')) : Equal n n' :=
+noncomputable def atom_injective (z z' : N) (e : Equal (atom z) (atom z')) : Equal z z' :=
   cong arg e
 
 noncomputable def imp_injective_left (x y x' y' : Form) (e : Equal (imp x y) (imp x' y')) :

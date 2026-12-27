@@ -68,6 +68,17 @@ keep a sentence that says nothing.
 - A term is set in bold italics once, at its definition, which must be complete. It is not set in
   bold italics in a preview or in an example.
 
+### 1.4 Text of the earlier book
+
+- **Existing text is reused.** Before a passage is written, the chapter `docs/00-1-first-layer.md`
+  and the introduction on the branch `metatheory` are searched for a text on the same subject. If
+  there is one, it is taken over, and changed only where $\mathbf T$ or a later remark of the author
+  requires it.
+- **A replacement is justified first.** If such a text is to be replaced or left out, the author is
+  told the reason before this is done. "Written anew" is not a reason.
+- **The differences are recorded** in
+  [notes-on-chapters-0-to-4-20261227.md](notes-on-chapters-0-to-4-20261227.md), with their reasons.
+
 ## 2. Order
 
 - **Define before use.** No claim, argument, example or table uses a term, sign, letter or notation
@@ -75,8 +86,8 @@ keep a sentence that says nothing.
 - **Mentions.** Only an introduction may name a later term, to say what is coming. An introduction
   opens a chapter, a section or a subsection, and stands before its first part or labeled block. It
   sets the term in plain italics, gives a pointer to its definition in the same sentence, and says
-  nothing that depends on what the term means. Everywhere else, the text is arranged so that the
-  definition comes first.
+  nothing that depends on what the term means. The name of a rule, such as *Inductive type*, is not
+  a mention of the term. Everywhere else, the text is arranged so that the definition comes first.
 - **Ordinary words.** A word that is defined as a term later, such as "follows from", is not used
   before in the technical sense. After its definition, it is used only in this sense.
 - **Results.** A lemma may be cited from a later place, but only to justify a claim, and never to
@@ -91,6 +102,11 @@ keep a sentence that says nothing.
 - **Notation before the notations that rely on it.**
 - **Letters.** The text says what a letter stands for before it uses the letter. This also holds for
   sections that say what is taken as given.
+- **One standard for letters.** The table in §1.1.1.2 of the book contains the schematic letters of
+  the whole book, also of chapter 0. A chapter uses only these letters, and only for the things in
+  their rows. If a chapter needs another letter, or uses a letter only for some of the things in its
+  row, this is first added in §1.1.1.2. If a better letter is found, it is changed in the whole
+  book. $T$ is not used, because it looks like the name $\mathbf T$ of the theory.
 - **The particular case first.** A general form of definition is introduced by a particular example
   with its values worked out. Then its parts are described one at a time, each with an example.
 - **Build-up.** A section that leads to a definition begins with the examples, shows with them what is
@@ -394,6 +410,9 @@ begins with "by".
 - **Cases.** Each case ends with the statement that is to be proved, written out. If a letter was
   chosen in the case, the choice is ended in the case too, and the step that ends the cases cites
   this last step.
+- **Conditions of the theorem.** If the conditions of a theorem are numbered, a proof cites them in
+  words, such as "the second supposition of the theorem". Numbers in a bracket are the numbers of
+  steps.
 - **Free letters.** A lemma with free letters is meant for all objects. So its proof ends with
   $\bigwedge$ introduction for these letters, or with the step that applies the induction.
 - **Induction.** The proof has a part *Base* and a part *Step*, each an indented list, or one part
@@ -418,7 +437,7 @@ How a step ends what was opened:
 - **On faith or proved.** What is taken as given is stated in §1.1, once and completely, and nowhere
   else. Every other claim is defined or proved from it. "As known from school" is not allowed. If a
   proof needs something that is neither given nor proved, it is proved first.
-- **Functions, statements and decidability** have exact meanings (§1.1 and Definition 1.9 of the
+- **Functions, statements and decidability** have exact meanings (§1.1 and Definition 1.11 of the
   book). A function of the Description is not introduced by "an instruction" or "we can find", but
   by equations, in one of the forms of Definition 1.3, or by Lemma 2.3. Induction is used only for a
   statement in the sense of Definition 1.4.
@@ -438,17 +457,17 @@ The proofs of Lemmas 1.10, 1.12 and 2.1 of the book are the models. A small one 
 >
 > 1. Let $t$ be any list. We use induction on lists, where $P(s)$ is $|s\ t| = |s| + |t|.$
 > 2. *Base.*
->    1. $\varepsilon\ t = t$ [Definition 1.13].
->    2. $|\varepsilon| = 0$ [Definition 1.12].
+>    1. $\varepsilon\ t = t$ [Definition 1.15].
+>    2. $|\varepsilon| = 0$ [Definition 1.14].
 >    3. $0 + |t| = |t|$ [Lemma 1.1, part 2, with $|t|$ for $k$].
 >    4. $|\varepsilon\ t| = |\varepsilon| + |t|$ [equality, from 2.1, 2.2 and 2.3].
 > 3. *Step.*
 >    1. Let $p$ be any object and $s$ any list, and suppose that $|s\ t| = |s| + |t|$ (the induction hypothesis).
->    2. $(p :: s)\ t = p :: (s\ t)$ [Definition 1.13].
->    3. $|p :: (s\ t)| = |s\ t| + 1$ [Definition 1.12].
+>    2. $(p :: s)\ t = p :: (s\ t)$ [Definition 1.15].
+>    3. $|p :: (s\ t)| = |s\ t| + 1$ [Definition 1.14].
 >    4. $|(p :: s)\ t| = (|s| + |t|) + 1$ [equality, from 3.2, 3.3 and the supposition 3.1].
 >    5. $|(p :: s)\ t| = (|s| + 1) + |t|$ [sums, from 3.4].
->    6. $|p :: s| = |s| + 1$ [Definition 1.12].
+>    6. $|p :: s| = |s| + 1$ [Definition 1.14].
 >    7. $|(p :: s)\ t| = |p :: s| + |t|$ [equality, from 3.5 and 3.6].
 >    8. $P(s) \Rightarrow P(p :: s)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
 >    9. $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s))$ [by $\bigwedge$ introduction, announced in 3.1].
@@ -457,11 +476,12 @@ The proofs of Lemmas 1.10, 1.12 and 2.1 of the book are the models. A small one 
 
 ### 6.7 General lemmas
 
-A lemma about any property, any function or any equations is presented in this order:
+A lemma about any property, any function or any equations is a *schema* (Definition 1.7 of the book).
+It is presented in this order (§1.2.6 of the book):
 
-1. what its letters stand for;
-2. one small particular case, written in full;
-3. the general statement;
+1. *Letters:* what its letters stand for;
+2. *Instance:* one small instance, unless an example before the lemma already shows one;
+3. *Statement:* the general statement;
 4. the proof.
 
 A condition on what the letters stand for, such as "if $F$ does not occur in $Z$", is settled before
@@ -521,6 +541,10 @@ announcement that is not ended by its rule, a step that cites something no longe
 chain that cites a numbered step. It does not check that a step really follows by the rule that it
 names.
 
+So for a new or changed proof, every citation is compared with the text of the cited lemma,
+definition or rule. Every premise and condition of a rule of $\mathbf T$ must be an earlier step or a
+supposition of the theorem.
+
 The program finds only faults of form. So a new or rewritten section is also read once from
 beginning to end against §2 and §3 and the clarity test of review-checklist.md, before it is given
 to the author. This holds above all if the content was changed for the sake of rigour.
@@ -578,6 +602,10 @@ and the rule is made general enough to cover similar passages.
 | Inductive types only in chapter 9 | They are bread and butter, and cannot be left for a late chapter. | §2 |
 | The definition of an inductive type by free generation, in the proposal | The rules of a type do not say that it is freely generated. This has to be proved. | §6.9 |
 | New chapters in `docs/archive/`, with "trial" in their names | Chapters stand directly in `docs/`, and are not called a trial. | §8 |
+| Chapter 1 as a whole, whose conventions on lists, signs, numbers and schematic letters were written anew | The wheel was reinvented, and good text was replaced by inferior text. | §1.4, §2 (letters), §6.7 |
+| Chapter 4, in which $P$ and $R$ stood for expressions, and not for statements | The letters are renamed, unless there is a compelling reason to deviate. The choice of the letters is free, but one standard is established at the beginning and followed throughout. | §2 (one standard for letters) |
+| "From supposition 4 and 1", in the proof of Theorem 4.3, where 4 is a judgment in the theorem and 1 a step | Found by the program. The conditions of a theorem and the steps of its proof have the same numbers. | §6.4 (conditions of the theorem) |
+| Step 4.3 of the proof of Theorem 4.3, which used the rules *Renaming in types* and *Conversion* | Found when all citations of chapter 4 were compared with their sources. The premise that the type is an element of a universe was not among the suppositions. | §8 (comparing citations) |
 
 ## 10. Decisions for the later chapters
 
@@ -600,7 +628,7 @@ The sections in the first column are those of style-rules.md on the branch `meta
 | §3.3 Precise wording | §3.2. Restored: dots, fixed choices, concrete contrast. The rules on strings inside $\mathbf M$ and on typefaces are left out. The logical signs are restored in §4.4. |
 | §4 Meaning and proof | §4.1, in another form: what an expression stands for is never used as a reason. |
 | §5 Proofs | §6. Restored in full on 2026-12-24: labels, one rule for each bracket, routine steps, chains, the steps that end suppositions, cases and choices, and *Base* and *Step*. New are §6.3 and §6.5. The exception for proofs of the Description, which could give their justifications in words, is not taken over. |
-| §6 Schemas | §6.7, restored in another form. |
+| §6 Schemas | §6.7. The definition of a schema and the text on schema proofs were restored in the book on 2026-12-27 (§1.1.4.5 and §1.2.6 of the book). |
 | §7 Function definitions | §6.8, restored in another form. |
 | §8 Inductive definitions | §6.9, restored in another form. |
 | §9 Decisions | §1.1 (counters). The decisions on the pages of chapter 0 are left out. |

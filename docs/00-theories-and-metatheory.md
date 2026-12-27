@@ -100,9 +100,9 @@ correspondence***, which is the main subject of this book:
 | a proposition | a type |
 | a proof of the proposition | an element of this type |
 
-**Example.** Let the propositions $p$ and $q$ be understood as the types $A$ and $B.$ Then the
-proposition "if $p,$ then $q$" is understood as the type of the functions from $A$ to $B.$ An element
-of this type is a function that takes each proof of $p$ to a proof of $q.$
+**Example.** Let the propositions $P$ and $Q$ be understood as the types $A$ and $B.$ Then the
+proposition "if $P,$ then $Q$" is understood as the type of the functions from $A$ to $B.$ An element
+of this type is a function that takes each proof of $P$ to a proof of $Q.$
 
 **Propositions and judgments.** Under the correspondence, a proposition is a type, and not a
 judgment. If a proposition is understood as the type $A,$ then the judgment that $a$ is an element
@@ -189,11 +189,11 @@ Description. The second is a rule of a logic, and shows how it is expressed in $
   theorems of $\mathbf T,$ then $f\ a : B$ is a theorem of $\mathbf T.$ Here, $a : A$ is the judgment
   that $a$ is an element of the type $A,$ $A \to B$ is the type of the functions from $A$ to $B,$ and
   $f\ a$ is the value of $f$ for $a.$
-- *A rule of a logic is a function in* $\mathbf T.$ Take the rule that $q$ may be concluded from
-  $p \to q$ and $p,$ where $p \to q$ is read as: if $p,$ then $q.$ The formulas $p,$ $q$ and $p \to q$
-  are elements of the type of the formulas of the logic. For all formulas $p$ and $q,$ this
-  function has two arguments: an element of the type of the proofs of $p \to q,$ and an element of
-  the type of the proofs of $p.$ Its value is an element of the type of the proofs of $q.$
+- *A rule of a logic is a function in* $\mathbf T.$ Take the rule that $b$ may be concluded from
+  $a \to b$ and $a,$ where $a \to b$ is read as: if $a,$ then $b.$ The formulas $a,$ $b$ and $a \to b$
+  are elements of the type of the formulas of the logic. For all formulas $a$ and $b,$ this
+  function has two arguments: an element of the type of the proofs of $a \to b,$ and an element of
+  the type of the proofs of $a.$ Its value is an element of the type of the proofs of $b.$
 
 **Comparison with the correspondence.** In §0.1.3, a proposition is itself understood as a type, and
 the elements of this type are its proofs. For a statement of a system, there are two things: the
@@ -206,21 +206,21 @@ systems on the third level:
 - For the systems on the third level, $\mathbf T$ is the metatheory. Facts about these systems are
   proved in $\mathbf T,$ and not in the Description.
 
-**Example (one proof on three levels).** Take a logic with formulas such as $p$ and $p \to p.$ The
-second one is read as: if $p,$ then $p.$ In this logic, a proof can begin with a supposition. So
-each statement of the logic says which formula is proved, and from which suppositions. Such a
-statement is called a *sequent* (§1.1.5.2). A formula is *proved* if there is a proof whose last
-sequent says that the formula follows from the empty list of suppositions. The following proof of
-$p \to p$ appears on all three levels:
+**Example (one proof on three levels).** Take a logic, and let $a$ be one of its formulas. $a \to a$
+is a formula too, and is read as: if $a,$ then $a.$ In this logic, a proof can begin with a
+supposition. So each statement of the logic says which formula is proved, and from which
+suppositions. Such a statement is called a *sequent* (§1.1.5.2). A formula is *proved* if there is a
+proof whose last sequent says that the formula follows from the empty list of suppositions. The
+following proof of $a \to a$ appears on all three levels:
 
 1. In the logic, the proof is a list of two sequents:
 
    | Step | Sequent | Reason |
    |---|---|---|
-   | 1 | $p$ from $p$ | A formula may be concluded from itself. |
-   | 2 | $p \to p$ from the empty list | This follows from step 1. If $q$ is proved from $p,$ then $p \to q$ may be concluded without the supposition $p.$ |
+   | 1 | $a$ from $a$ | A formula may be concluded from itself. |
+   | 2 | $a \to a$ from the empty list | This follows from step 1. If $b$ is proved from $a,$ then $a \to b$ may be concluded without the supposition $a.$ |
 
-2. In $\mathbf T,$ there is a type whose elements are the proofs of the formula $p \to p$ from the empty
+2. In $\mathbf T,$ there is a type whose elements are the proofs of the formula $a \to a$ from the empty
    list. The proof of item 1 is written as an expression $d$ of $\mathbf T.$ A proof in $\mathbf T$
    shows that $d$ is an element of this type.
 3. In the Description, we can check that the proof in $\mathbf T$ of item 2 follows the rules of
@@ -299,17 +299,19 @@ Two kinds of letters look alike, but belong to different levels:
 
 - A ***schematic letter***, such as $a$ or $k,$ belongs to the Description. It stands for any
   number, any expression, or any other thing of a kind that the text names. It is not a sign of
-  $\mathbf T.$ Schematic letters are also known as *metavariables*.
+  $\mathbf T.$ Schematic letters are also known as *metavariables*. The table in §1.1.1.2 lists them.
 - A *variable* of $\mathbf T$ (§2.2) is one of the signs of $\mathbf T.$ It occurs in expressions,
   and stands for any element of a type.
 
 A rule or a form that is written with schematic letters is a pattern. For each choice of what the
 letters stand for, there is one particular case of it.
 
-**Example.** For a logic, we may say: if $A$ and $B$ are formulas, then $(A \to B)$ is a formula.
-Here, $A$ and $B$ are schematic letters, and the arrow and the parentheses are signs of the logic.
-If $A$ stands for the formula $p,$ and $B$ for the formula $(q \to p),$ then the particular case is:
-$(p \to (q \to p))$ is a formula.
+**Example.** For a logic, we may say: if $a$ and $b$ are formulas, then $(a \to b)$ is a formula.
+Here, $a$ and $b$ are schematic letters, and the arrow and the parentheses are signs of the logic.
+Let $\mathsf p$ and $\mathsf q$ be two more signs of the logic, each of which is a formula by
+itself. If $a$ stands for the formula $\mathsf p,$ and $b$ for the formula
+$(\mathsf q \to \mathsf p),$ then the particular case is:
+$(\mathsf p \to (\mathsf q \to \mathsf p))$ is a formula.
 
 ### 0.4.3 Words that are used on several levels
 
@@ -319,11 +321,11 @@ says which level is meant, unless this is clear.
 | Word | In the Description | In $\mathbf T$ |
 |---|---|---|
 | function | It consists of a function symbol and the equations that define it (§1.1.3). Its arguments and values are numbers, signs and lists. A function is none of these. So it cannot be the argument or the value of a function, and no statement says something for every function. | It is an element of a type (§2.1). It can be the argument or the value of another function. |
-| equal | Two objects, that is, numbers, signs or lists, are equal if they are the same object. The statement that $a$ and $b$ are equal is written $a = b,$ and read: $a$ is $b$ (§1.1.2.3). | The judgment that $a$ and $b$ stand for equal elements of the type $A$ is written $a \equiv b : A$ (§3.1). Here, $: A$ belongs to both $a$ and $b.$ The judgment does not say that $a \equiv b$ is an element of $A.$ The expressions $a$ and $b$ can be different lists of signs. |
+| equal | Two objects, that is, numbers, signs or lists, are equal if they are the same object. The statement that $p$ and $q$ are equal is written $p = q,$ and read: $p$ is $q$ (§1.1.2.3). | The judgment that $a$ and $b$ stand for equal elements of the type $A$ is written $a \equiv b : A$ (§3.1). Here, $: A$ belongs to both $a$ and $b.$ The judgment does not say that $a \equiv b$ is an element of $A.$ The expressions $a$ and $b$ can be different lists of signs. |
 | and, or, if … then, for every, for some | In exact statements, they are written $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$ $\bigwedge$ and $\bigvee$ (§1.1.4). They form statements from statements. | They are ways to form types. Since propositions are understood as types (§0.1.3), a proposition that is formed with one of these words is a type that is formed from other types. For example, "if … then" forms the type of the functions from $A$ to $B$ from the types $A$ and $B.$ The types for the other words are explained in a later chapter. |
 | number | It is taken as given (§1.1.1). | It is an element of a type of numbers, which is defined in chapter 4. |
 | rule | The rules of logic are used to prove statements about lists of signs (§1.1.5.2). | The rules of $\mathbf T$ are used to conclude which expressions stand for elements of which types (§3.2). |
-| proof | It is a list of *sequents* (§1.1.5.2). A sequent consists of a statement and a list of statements from which it follows, the suppositions. Each sequent is added to the list by a rule of logic (Definition 1.6). The text writes such a list in English (§1.2). | It is a list of judgments, called a *derivation*. Each judgment is concluded by a rule of $\mathbf T$ from judgments before it (Definition 3.3). |
+| proof | It is a list of *sequents* (§1.1.5.2). A sequent consists of a statement and a list of statements from which it follows, the suppositions. Each sequent is added to the list by a rule of logic (Definition 1.8). The text writes such a list in English (§1.2). | It is a list of judgments, called a *derivation*. Each judgment is concluded by a rule of $\mathbf T$ from judgments before it (Definition 3.3). |
 | induction | It is taken as given for numbers (§1.1.5.1), and proved for lists. | The type of the numbers has a rule of induction, which is one of the rules of $\mathbf T.$ The rule is used to prove that every number has a certain property. Other types, such as types of lists, have rules of induction of their own. These rules are introduced in later chapters, together with the types. |
 
 **Systems on the third level.** Some of the words in the table have one more meaning in a system
@@ -333,7 +335,7 @@ that is studied in $\mathbf T.$ For example, a logic has its own rules and its o
 different levels. For example, the arrow is used in $\mathbf T$ and in many logics:
 
 - In $\mathbf T,$ $A \to B$ is the type of the functions from $A$ to $B.$
-- In a logic, $p \to q$ is a formula, which is read as: if $p,$ then $q.$
+- In a logic, $a \to b$ is a formula, which is read as: if $a,$ then $b.$
 
 The two arrows look the same, but they are different signs with different meanings. The text says
 which one is meant, unless this is clear.

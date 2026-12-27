@@ -214,9 +214,10 @@ const checkForce = (steps, say) => {
     if (!opens && !text.includes("[")) say(line, `step ${num} has no justification`);
     if (!opens && /\. +[A-Z$]/.test(rest.replace(/\.\s*$/, "")) && !/This is|This says/.test(rest)) say(line, `step ${num} states more than one thing`);
     if (!opens && /\bso\b/i.test(text.replace(/\], so /g, ""))) say(line, `step ${num} contains "so" outside a chain`);
+    if (!opens && /\], and /.test(text)) say(line, `step ${num} joins two statements with "and"`);
     for (const [bracket] of text.matchAll(/\[[^\]]*\]/g)) {
       const refs = bracket
-        .replace(/(?:Lemma|Definition)s? \d+\.\d+(?:(?:,| and|, and) \d+\.\d+)*|§\d+(?:\.\d+)*|parts? \d+(?:(?:,| and| to|, and) \d+)*/g, "")
+        .replace(/(?:Theorem|Lemma|Definition)s? \d+\.\d+(?:(?:,| and|, and) \d+\.\d+)*|§\d+(?:\.\d+)*|parts? \d+(?:(?:,| and| to|, and) \d+)*/g, "")
         .replace(/the steps [\d.]+ to [\d.]+/g, "")
         .replace(/ends the (?:suppositions?|choices? in) [\d., and]+|announced in [\d., and]+/g, "");
       const cases = refs.match(/cases end with this statement: (.*)\]/);
@@ -315,6 +316,18 @@ const checkOrder = () => {
       if (!terms.has(w)) terms.set(w, { at: k, pos: m.index, section, label });
     }
   });
+  // The name of a rule, such as "Inductive type", is not a mention of the terms that it contains. The names
+  // are the first cells of the tables with the heading "Rule". They are recognized in these cells and in italics.
+  const ruleNames = [...src.matchAll(/^\| Rule \|.*\n\|[-|]+\n((?:\|.*\n)+)/gm)].flatMap((m) =>
+    [...m[1].matchAll(/^\| ([^|]+) \|/gm)].map((x) => x[1]),
+  );
+  const inRuleName = (text, at) =>
+    ruleNames.some((r) =>
+      [`| ${r} |`, `*${r}*`].some((x) => {
+        const from = text.lastIndexOf(x, at);
+        return from >= 0 && at < from + x.length;
+      }),
+    );
   // With --words, all early occurrences of the ordinary words are printed, to be judged by reading.
   const words = process.argv.includes("--words");
   for (const [w, { at, pos, section, label }] of terms) {
@@ -330,6 +343,7 @@ const checkOrder = () => {
         // A part of a longer term, such as "assignment" in "truth assignment", is not checked here.
         const near = b.text.slice(Math.max(0, m.index - 30), m.index + 40).replace(/\s+/g, " ").toLowerCase();
         if (longer.some((x) => bare(near).includes(bare(x)))) continue;
+        if (inRuleName(b.text, m.index)) continue;
         // A string of marks or of signs is not a string by itself, which is a string of symbols.
         if (w == "string" && /^strings?\s+of\b/i.test(b.text.slice(m.index))) continue;
         // "Set theory" is the name of another theory, and "to set out" has nothing to do with sets.

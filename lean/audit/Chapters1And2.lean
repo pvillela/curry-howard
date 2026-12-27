@@ -16,7 +16,7 @@ namespace T
 inductive N | z | s (k : N)
 inductive L (α : Type) | e | c (p : α) (s : L α)
 open N L
--- Lemma 1.1, Definition 1.1
+-- Lemma 1.1, Definition 1.9
 def add (j : N) : N → N | z => j | s k => s (add j k)
 infixl:65 " ⊹ " => add
 theorem s1 (k : N) : k = z ∨ ∃ l, k = s l := by cases k with | z => exact .inl rfl | s l => exact .inr ⟨l, rfl⟩
@@ -27,7 +27,7 @@ theorem s4 (j k : N) : j ⊹ k = k ⊹ j := by
 theorem s5 (j k l : N) : (j ⊹ k) ⊹ l = j ⊹ (k ⊹ l) := by induction l with | z => rfl | s l ih => exact congrArg s ih
 theorem s6 (j k l : N) (h : j ⊹ l = k ⊹ l) : j = k := by
   induction l with | z => exact h | s l ih => exact ih (N.s.inj h)
--- Definition 1.2
+-- Definition 1.10
 def le (j k : N) := ∃ i, k = j ⊹ i
 def lt (j k : N) := le (s j) k
 theorem o1a (k : N) : le z k := ⟨k, (s2 k).symm⟩
@@ -65,7 +65,7 @@ theorem o3' (j k : N) : le (s j) (s k) ↔ le j k := by
   constructor
   · rintro ⟨i, h⟩; rw [s3] at h; exact ⟨i, N.s.inj h⟩
   · rintro ⟨i, h⟩; exact ⟨i, by rw [s3, h]⟩
--- Lemma 1.4
+-- Lemma 1.5, parts 1 and 3
 def pred : N → N | z => z | s k => k
 def cond {β : Type} : N → β → β → β | z, _, q => q | s _, p, _ => p
 def leF : N → N → N | z, _ => s z | s j, k => cond k (leF j (pred k)) z
@@ -79,7 +79,7 @@ theorem leTest : ∀ j k, (leF j k = s z ∧ le j k) ∨ (leF j k = z ∧ ¬ le 
                 · exact .inr ⟨a, fun h => b ((o3' _ _).1 h)⟩
 theorem eqOrder (j k : N) : j = k ↔ le j k ∧ ¬ lt j k :=
   ⟨by rintro rfl; exact ⟨o1b _, o4b (o1b _)⟩, fun ⟨a, b⟩ => (o5 a).resolve_left b⟩
--- Lemma 1.5
+-- Definition 1.13, Lemma 1.6
 def max (j k : N) : N := cond (leF j k) k j
 theorem maxL (j k : N) : le j (max j k) ∧ le k (max j k) := by
   unfold max
@@ -121,7 +121,7 @@ theorem c7 [DecidableEq α] (q : α) (r t u : L α) (h : cnt q t ≠ z) : cnt q 
   rcases s1 (cnt q t) with h0 | ⟨i, hi⟩
   · exact (h h0).elim
   · rw [c4, c4, hi]; intro h'; rw [add, s3] at h'; cases h'
--- Lemma 1.9
+-- Lemma 1.10
 theorem last (r : L α) (h : r ≠ e) : ∃ t p, r = t ++' c p e := by
   induction r with
   | e => exact (h rfl).elim
@@ -139,7 +139,7 @@ theorem lastUniq : ∀ (t t' : L α) (p p' : α), t ++' c p e = t' ++' c p' e �
     | e => exact absurd (c5 (L.c.inj h).2).2 (by intro h; cases h)
     | c q' t2 => obtain ⟨a, b⟩ := L.c.inj h; obtain ⟨a', b'⟩ := ih _ _ _ b; exact ⟨by rw [a, a'], b'⟩
 
--- Lemma 1.9
+-- Lemma 1.11
 theorem endInd (P : L α → Prop) (h0 : P e) (h1 : ∀ r p, P r → P (r ++' c p e)) (r : L α) : P r := by
   have : ∀ k, ∀ r : L α, len r = k → P r := by
     intro k; induction k with
@@ -148,7 +148,7 @@ theorem endInd (P : L α → Prop) (h0 : P e) (h1 : ∀ r p, P r → P (r ++' c 
                 obtain ⟨t, p, rfl⟩ := last r (by rintro rfl; cases hr)
                 exact h1 t p (ih t (by rw [c3] at hr; exact N.s.inj hr))
   exact this _ r rfl
--- Lemma 1.10
+-- Lemma 1.12
 def emp : L α → N | e => s z | c _ _ => z
 def tail : L α → L α | e => e | c _ r => r
 def first : L α → α → α | e, q => q | c p _, _ => p
@@ -181,7 +181,7 @@ theorem occSplit (q : α) (r : L α) : Occ q r ↔ ∃ t u, r = t ++' c q u := b
     | e => intro h; exact h.elim
     | c p r ih => rintro (rfl | h); exact ⟨e, r, rfl⟩; obtain ⟨t, u, rfl⟩ := ih h; exact ⟨c p t, u, rfl⟩
   · rintro ⟨t, u, rfl⟩; exact (occCat _ _ _).2 (.inr (.inl rfl))
--- Lemma 1.11, part 4
+-- Lemma 1.13, part 5
 def occF (eq : α → α → N) (q : α) : L α → N | e => z | c p r => cond (eq p q) (s z) (occF eq q r)
 theorem occTest (eq : α → α → N) (H : ∀ p q, (eq p q = s z ∧ p = q) ∨ (eq p q = z ∧ p ≠ q)) (q : α) (r : L α) :
     (occF eq q r = s z ∧ Occ q r) ∨ (occF eq q r = z ∧ ¬ Occ q r) := by
@@ -399,7 +399,7 @@ theorem signEq (p q : Sg) : p = q ↔ cls p = cls q ∧ idx p = idx q :=
 theorem l1 (r : L α) (h : len r = z) : r = e := by cases r with | e => rfl | c p t => cases h
 theorem l2 (r : L α) (k : N) (h : len r = s k) : ∃ p t, r = c p t ∧ len t = k := by
   cases r with | e => cases h | c p t => exact ⟨p, t, rfl, N.s.inj h⟩
--- Lemma 1.13, parts 4 and 5; Lemma 1.14, parts 4 and 5
+-- Lemma 1.13, part 4; Lemma 1.14, parts 4 and 5
 theorem occEnd (q p : α) (r : L α) : Occ q (r ++' c p e) ↔ Occ q r ∨ p = q := by
   rw [occCat]; exact or_congr Iff.rfl ⟨fun h => h.elim id False.elim, .inl⟩
 section
@@ -602,7 +602,7 @@ theorem disj (r : Str) (f g : Form) (h : f ≠ g) : ¬ (D f r ∧ D g r) := by
     | (simp only [D, KK]
        generalize cls (f1 r) = x; generalize cls (f1 (tail r)) = y
        rintro ⟨h, g⟩; simp_all [num])
--- Definition 2.1: the disjunction of the table fulfils the condition of Definition 1.16, and gives exactly the expressions
+-- Definition 2.1: the disjunction of the table fulfils the condition of Definition 1.18, and gives exactly the expressions
 def Fo (r : Str) (w : L Str) : Prop :=
   (∃ k, r = o (v k)) ∨ (∃ i, r = o (U i)) ∨ (∃ j, r = o (cc j)) ∨ (∃ j, r = o (rr j)) ∨ r = o Sg.fin
   ∨ (∃ a b, (Occ a w ∧ Occ b w) ∧ r = App a b) ∨ (∃ a b, (Occ a w ∧ Occ b w) ∧ r = Bar a b)
