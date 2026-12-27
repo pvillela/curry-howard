@@ -893,6 +893,98 @@ equal. This is called *function extensionality*. $\mathbf T$ does not prove it.
 **Families.** For a family of types, the theorem and its proof are similar. The function then has the
 indices as further arguments.
 
+### 5.4 Comparison with free algebras
+
+This section compares inductive types with a notion of algebra. It is informal, as §1.1 is, and no
+proof uses it. It uses the language of $\mathbf T,$ with types in place of sets. We consider only
+inductive types for which no argument of a constructor is a function with values in the new type. So
+the trees are left out until the end of the section.
+
+**Algebras.** Let $M$ be a type, and let a list for $M$ be given (§1.1). An ***algebra*** of this
+kind is a type $P$ together with one element or function for each entry $c$ of the list. We write it
+$c_P$:
+
+- If $c$ has no arguments, $c_P$ is an element of $P.$
+- If $c$ has arguments, $c_P$ is a function with values in $P.$ It has the same arguments as $c,$
+  but with an element of $P$ in place of each element of $M.$
+
+For example, let $M$ be $N,$ with its constructors. Then an algebra is a type $P$ with an element
+$b$ of $P$ and a function $h$ from $P$ to $P.$ The type $M$ with the entries of the list is itself
+an algebra.
+
+**Homomorphisms.** A ***homomorphism*** from $M$ to $P$ is a function $R$ from $M$ to $P$ that takes
+each $c$ to $c_P$:
+
+- If $c$ has no arguments: $R\ c = c_P.$
+- If $c$ has arguments: the value of $R$ for the element given by $c$ is the value of $c_P$ for the
+  same arguments, but with $R\ m$ in place of each argument $m$ that is an element of $M.$
+
+For $N,$ the equations are $R\ \mathsf{zero} = b$ and $R\ (\mathsf{succ}\ n) = h\ (R\ n).$
+
+**Initial algebras.** The type $M$ with the list is an ***initial algebra*** if there is exactly one
+homomorphism from $M$ to every algebra $P$ of the same kind. This is almost the statement that $M$
+is inductive with the list. The only difference is that in a recursive definition, the function $g$
+also has the elements $m$ as arguments, and $c_P$ has only the values $R\ m.$ In ordinary
+mathematics, the two statements are equivalent. The following argument shows this for a list with
+one element $z$ of $M$ and one function $s$ from $M$ to $M$:
+
+- *If* $M$ *is inductive with the list, it is an initial algebra.* Let $b$ and $h$ be given. The
+  equations of a homomorphism are the recursive definition with $b$ and the function $g$ for which
+  $g\ m\ r = h\ r.$
+- *If* $M$ *is an initial algebra, it is inductive with the list.* Let $b$ and $g$ be given. The
+  pairs of an element of $M$ and an element of $P$ are an algebra with the element $(z, b)$ and the
+  function that takes $(m, r)$ to $(s\ m, g\ m\ r).$ So there is exactly one homomorphism $Q$ from
+  $M$ to the pairs. The first part of $Q\ m$ gives a homomorphism from $M$ to $M.$ The identity
+  function is one too, so the first part of $Q\ m$ is $m.$ Hence the second part satisfies the
+  recursive definition. If $S$ also satisfies it, then the function that takes $m$ to $(m, S\ m)$ is
+  a homomorphism to the pairs. So it is equal to $Q,$ and $S\ m$ is the second part of $Q\ m.$
+
+**Free algebras.** In algebra, one considers algebras with given operations that satisfy given laws.
+For example, groups have the unit, the product and the inverse, and satisfy the group laws. Let $F$
+be such an algebra, and let a type $S$ be given whose elements are also elements of $F.$ They are
+called generators. $F$ is ***free*** on $S$ if every function from $S$ to such an algebra $G$ can be
+extended to exactly one homomorphism from $F$ to $G.$ If there are no laws, $F$ is called a ***term
+algebra***. Its elements are the terms that are built from the generators with the operations, and
+different terms are different elements. The inductive types considered here correspond to the term
+algebras:
+
+| Term algebra | Inductive type |
+|---|---|
+| an operation | a constructor |
+| an operation without arguments, that is, a constant | a constructor without arguments |
+| the generators | one more constructor, whose argument is an element of $S$ |
+| exactly one homomorphism to each algebra that extends a given function on the generators | exactly one function for each recursive definition |
+
+So the constructors correspond to the operations, and not to the generators. $N$ is the term algebra
+with one constant and one operation with one argument, on no generators. The formulas of a small
+logic are the term algebra with the logical signs as operations. The variables are the generators,
+and there is a constructor that takes the number of a variable to a formula.
+
+**The two examples of §1.1.** Both are algebras of the same kind as $N,$ but not initial algebras.
+They fail for the two reasons for which an algebra can fail to be free:
+
+| Example | What fails | In the language of algebra |
+|---|---|---|
+| the type with only one element $\mathsf{star},$ with the identity function | For some recursive definitions, there is no function. | An equation holds that no law requires: $\mathsf{id}\ \mathsf{star} = \mathsf{star}.$ |
+| the even numbers from 0 on and all odd integers, with 0 and the function that adds 2 | For some recursive definitions, there is more than one function. | The algebra is not generated by its operations: no term has the value 1. |
+
+**Free groups.** A free group is free with laws. For example, the terms $x\ x^{-1}$ and $y\ y^{-1}$
+are different, but they have the same value, the unit. So the free group is not a term algebra. An
+inductive definition cannot require that two different terms give equal elements. So a free group is
+not directly an inductive type with the unit, the product, the inverse and the generators as
+constructors. In $\mathbf T,$ which has no quotients, it can be described by reduced words, that is,
+words in which no generator stands next to its inverse.
+
+**What goes beyond term algebras.** Inductive types are more general in three ways:
+
+- *Arguments of other types.* The constructor $\mathsf{cons}$ has an element $a$ of $A$ as an
+  argument. In a term algebra, there would be one operation for each $a.$
+- *Functions as recursive arguments.* For the trees, $\mathsf{node}$ corresponds to an operation
+  with infinitely many arguments, one for each number. The operations of algebra usually have
+  finitely many.
+- *Families.* One definition can give many types together, such as the lists of $n$ elements for all
+  $n.$
+
 ## 6. The rules
 
 There are eight new rules. In the table, $M$ is $(\mu x : A.\ B),$ and $M'$ is $(\mu x : A'.\ B').$
@@ -960,8 +1052,9 @@ The sections in this table are sections of the trial:
 | §2.3 | Definition 2.1 has eight forms of expressions in place of five. |
 | §2.4 to §2.7 | Every definition and every proof by recursion or induction on expressions gets cases for the three new forms. The cases for $\mathsf c_j$ and $\mathsf r_k$ are like the one for $\mathsf U_i.$ The case for $\mu$ is like the one for $\Pi.$ In the proof of Lemma 2.2, any two different forms are compared. With eight forms, there are 28 such pairs in place of 10. |
 | Chapter 3 | The rules stay as they are. The text says that the three new forms are used only in later chapters. |
-| Chapters 4 to 8 | Each type is introduced with rules of its own, as planned: for the type, its constructors, its recursor and the equations. The text says that $N,$ $\mathsf{zero}$ and the other names are abbreviations for expressions, and that chapter 9 gives these expressions. |
-| Chapter 9 | The chapter contains §2 to §6 of this document, with the theorem of §5.3 that each recursive definition defines exactly one function. It shows that the rules for the types of chapters 4 to 8 are special cases of the eight general rules. So these earlier rules are not needed any more. |
+| Chapters 4 to 8 | Each type is introduced with rules of its own, as planned: for the type, its constructors, its recursor and the equations. The text says that $N,$ $\mathsf{zero}$ and the other names are abbreviations for expressions, and that chapter 9 gives these expressions. In chapter 4, a remark uses the two examples of §1.1, in which no function or two functions satisfy the equations, to show why the rule of recursion describes exactly the numbers. |
+| Chapter 9 | The chapter begins with §1.1 of this document, which explains what an inductive type is. It then contains §2 to §6, with the theorem of §5.3 that each recursive definition defines exactly one function, and the comparison with free algebras (§5.4). It shows that the rules for the types of chapters 4 to 8 are special cases of the eight general rules. So these earlier rules are not needed any more. |
+| Chapter 25 | After functors have been defined, the comparison of §5.4 is made exact: an inductive type is an initial algebra of a functor. |
 
 **Why chapter 2 changes.** The new forms could also be introduced only in chapter 9. But then unique
 reading, renaming and substitution would have to be treated a second time there. This is decision 3
@@ -1018,6 +1111,10 @@ used it for the following checks. The program is not part of the repository.
 - *The theorem of §5.3.* The proof of part 2 was written in Lean for the numbers, for lists and for
   trees, with recursors only. The supposition on $g$ was needed for the trees. The general theorem
   was not checked by computer.
+- *The comparison in §5.4.* For a list with one element and one function, both directions of the
+  equivalence were proved in Lean. It was also proved for the formulas with one operation that they
+  are free on their variables, and that the type with one element is not an initial algebra. The
+  general equivalence was not checked.
 - *The derivation in §6.* The program confirms that $N$ fulfills the conditions, and that the types in
   steps 9 and 10 are right. I compared the other steps with the rules by reading.
 
@@ -1088,4 +1185,11 @@ them has to be checked before a chapter uses it.
    of §3.3 is from memory.
 4. Y. Huang and J. Yallop, [Defunctionalization with dependent
    types](https://arxiv.org/pdf/2304.04574), 2023, on the paradoxes that arise without the
-   conditions that exclude the examples of §3.3. 
+   conditions that exclude the examples of §3.3.
+5. S. Burris and H. P. Sankappanavar, [A Course in Universal
+   Algebra](https://math.uwaterloo.ca/~snburris/htdocs/ualg.html), 1981, chapter II, §10, on term
+   algebras and free algebras.
+6. S. Awodey, N. Gambino and K. Sojakova, [Inductive types in homotopy type
+   theory](https://arxiv.org/abs/1201.3898), 2012, on inductive types as initial algebras. The
+   authors replaced it by [Homotopy-initial algebras in type
+   theory](https://arxiv.org/abs/1504.05531).

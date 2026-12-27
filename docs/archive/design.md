@@ -338,12 +338,12 @@ The chapter plan is that of §4 of the proposal. The file names are *proposed*.
 | `01-numbers-signs-and-lists.md` | What is taken as given; how proofs are written; numbers, lists, inductive definitions |
 | `02-expressions.md` | Signs, expressions, unique reading, free and bound variables, substitution |
 | `03-judgments-and-derivations.md` | Contexts, rules for functions and universes, equality by computation, checking a derivation |
-| `04-data-and-recursion.md` | Truth values, natural numbers, pairs, sums, lists, the empty type |
+| `04-data-and-recursion.md` | Truth values, natural numbers, pairs, sums, lists, the empty type; why recursion describes exactly the numbers, with two counterexamples |
 | `05-dependent-types.md` | Families of types, dependent pairs, induction as recursion with dependent types |
 | `06-propositions-as-types.md` | Motivation; the correspondence for a small logic; the logical signs as types; what is not provable |
 | `07-proofs-in-english.md` | How a written proof stands for a term, and how it looks in Lean |
 | `08-equality.md` | The type of equalities; 0 is not a successor; deciding equality; what cannot be proved about functions |
-| `09-inductive-definitions.md` | The general form; each recursive definition defines exactly one function (with proof); families, rule induction, inversion |
+| `09-inductive-definitions.md` | What an inductive type is; the general form; each recursive definition defines exactly one function (with proof); comparison with free algebras; families, rule induction, inversion |
 | `10-what-the-theory-is.md` | Consistency, strength, normalization, limits of the Description; with citations |
 
 **Part II. Logics and λ-calculi**
@@ -369,7 +369,7 @@ The chapter plan is that of §4 of the proposal. The file names are *proposed*.
 | `22-hilbert-systems-and-combinators.md` | Hilbert systems ↔ S/K; bracket abstraction (survey) |
 | `23-from-the-theory-to-lean.md` | `Prop`, proof irrelevance, quotients, choice, and what each of them adds (survey) |
 | `24-set-theory.md` | §3.5 above |
-| `25-category-theory.md` | §3.6 above |
+| `25-category-theory.md` | §3.6 above; inductive types as initial algebras of functors |
 | `appendix-a-sequent-calculus.md` | LJ and cut elimination |
 | `appendix-b-de-bruijn-indices.md` | The alternative to named variables |
 | `appendix-c-solutions.md` | Exercise solutions |
