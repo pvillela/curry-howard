@@ -1,33 +1,14 @@
-# Trial: a type theory built from signs
-
-Written on 2026-12-23. This is part 1 of the trial that
-[proposal-type-theory-first-20261223.md](proposal-type-theory-first-20261223.md), §9, describes:
-chapters 1 to 3 of the proposed book in miniature. Chapter 0 was added on 2026-12-24. It can be
-compared with sections 0.1 to 0.3 of the earlier book, which is on the branch `metatheory`. It
-follows [style-rules-type-first.md](style-rules-type-first.md). It has not been reviewed by an
-independent reader.
-
-- *Chapter 0* is in a file of its own,
-  [trial-type-theory-first-ch0-20261224.md](trial-type-theory-first-ch0-20261224.md). It says what a
-  theory is, and how the Description, $\mathbf T$ and the systems studied in $\mathbf T$ are related.
-- *Chapter 1* is in a file of its own,
-  [trial-type-theory-first-ch1-20261223.md](trial-type-theory-first-ch1-20261223.md). It says what
-  is taken as given, and proves what the other chapters need about numbers and lists.
-- *Chapters 2 and 3* follow here.
-- *Notes on the trial*, at the end, say what is left out, what was checked and how, and what the
-  trial has shown. They do not belong to the proposed book.
-
 # Chapter 2. Expressions
 
-Chapters 2 and 3 describe the theory $\mathbf T.$ Like every theory, it has a formal language and
+Chapters 2 to 4 describe the theory $\mathbf T.$ Like every theory, it has a formal language and
 rules of inference (§0.1.1). So two things have to be described:
 
 - *What can be written.* Whatever $\mathbf T$ speaks about is written as a string of signs of a
   certain kind, an *expression* (Definition 2.1). This is the subject of chapter 2.
-- *What can be concluded.* The rules of $\mathbf T$ say what may be concluded from what. For example,
-  one rule says: if we have concluded that $a$ is equal to $b,$ then we may also conclude that $b$
-  is equal to $a.$ The rules of $\mathbf T$ are the subject of chapter 3. They are different from
-  the rules of logic of §1.1.5.2, by which we prove statements about $\mathbf T.$
+- *What can be concluded.* The rules of $\mathbf T$ say what may be concluded from what. For
+  example, one rule says: if we have concluded that $a$ is equal to $b,$ then we may also conclude
+  that $b$ is equal to $a.$ The rules of $\mathbf T$ are the subject of chapters 3 and 4. They are
+  different from the rules of logic of §1.1.5.2, by which we prove statements about $\mathbf T.$
 
 To state the rules, we need two functions on strings of signs: *renaming* (Definition 2.5) and
 *substitution* (Definition 2.6). So they are defined in this chapter. It has seven sections:
@@ -47,7 +28,8 @@ This section says what $\mathbf T$ is meant to be about. It helps the reader to 
 definitions and rules that follow. But no definition, rule or proof uses this section.
 
 **Types and elements.** $\mathbf T$ speaks about types and their elements (§0.1.3). Each element is
-an element of a type. In this trial, there are two kinds of types. They are described next.
+an element of a type. Two kinds of types are described next. A third kind, *inductive types* (§4.4),
+is the subject of chapter 4.
 
 **Universes.** Types are themselves elements of types. A type whose elements are types is called a
 ***universe***. There is one universe for each natural number: $\mathsf U_0,$ $\mathsf U_1,$
@@ -82,29 +64,44 @@ of our way of writing lists (§1.4.2).
 | $\mathsf U_0, \mathsf U_1, \mathsf U_2, \dots$ | ***universe signs*** | They stand for the universes. |
 | $\lambda$ | lambda | It is used to write functions. |
 | $\Pi$ | pi | It is used to write function types. |
+| $\mu,$ $\mid$ and $\mathsf{end}$ | mu, bar and end | They are used from chapter 4 on, to write types such as the type of the numbers. |
+| $\mathsf c_0, \mathsf c_1, \mathsf c_2, \dots$ | ***constructor signs*** | They are used from chapter 4 on, to write elements of these types. |
+| $\mathsf r_0, \mathsf r_1, \mathsf r_2, \dots$ | ***recursor signs*** | They are used from chapter 4 on, to write functions on these types. |
 | $\ulcorner$ and $\urcorner,$ the colon, and the dot | ***punctuation*** | They show what belongs together. |
 
 ## 2.3 The forms of expressions
 
 **Definition 2.1 (expression).** The ***expressions*** are defined inductively (Definition 1.16). A
-string of signs is an expression if it has one of the five forms in the table. Here $x$ is any
-variable, $i$ any number, and $a,$ $b,$ $A$ and $B$ are expressions.
+string of signs is an expression if it has one of the ten forms in the table. Here $x$ is any
+variable, $i$ and $j$ are any numbers, and $a,$ $b,$ $A,$ $B$ and $C$ are expressions.
 
 | Form | Name | Stands for |
 |---|---|---|
 | $x$ | variable | any element of a type |
 | $\mathsf U_i$ | universe sign | the universe with the number $i$ |
+| $\mathsf c_j$ | constructor sign | see §4.1.4 |
+| $\mathsf r_j$ | recursor sign | see §4.1.4 |
+| $\mathsf{end}$ | end sign | see §4.1.4 |
 | $(a\ b)$ | ***application*** | the value of the function $a$ for the argument $b$ |
+| $(C \mid B)$ | bar form | see §4.1.4 |
 | $(\lambda x : A.\ b)$ | ***abstraction*** | the function whose value for each element $x$ of $A$ is $b$ |
 | $(\Pi x : A.\ B)$ | function type | the type of the functions whose value for each element $x$ of $A$ is an element of $B$ |
+| $(\mu x : A.\ B)$ | $\mu$-***expression*** | see §4.1.4 |
 
-**Parentheses.** The parentheses in the last three forms are signs of $\mathbf T.$ So $(a\ b)$ is
+The first five forms are single signs. The forms that refer to §4.1.4 are not used before chapter 4.
+They belong to this definition, so that the lemmas of this chapter are proved for all expressions.
+
+**Parentheses.** The parentheses in the last five forms are signs of $\mathbf T.$ So $(a\ b)$ is
 the string $\ulcorner\ a\ b\ \urcorner$ (§1.1.1). Around other terms, parentheses only show the
 grouping, as in $(s\ t)\ u.$
 
-The expressions $a$ and $b,$ $A$ and $b,$ and $A$ and $B$ in the last three forms are called the
-***direct parts*** of the whole expression. The spaces are not signs. They only make expressions
-easier to read.
+**The bar.** $(C \mid B)$ is the string $\ulcorner\ {\mid}\ C\ B\ \urcorner.$ In this string, the
+bar stands in front of $C,$ so that the first two signs of an expression always show which form it
+has (§2.4). We write it between $C$ and $B,$ because this is easier to read.
+
+The expressions $a$ and $b,$ $C$ and $B,$ $A$ and $b,$ and $A$ and $B$ in the last five forms are
+called the ***direct parts*** of the whole expression. The spaces are not signs. They only make
+expressions easier to read.
 
 **Schematic letters.** From here on, the letters in the left column of this table are schematic
 letters (§0.4.2). They range over the things in the right column. A letter with a prime or an index,
@@ -132,16 +129,21 @@ the text says so.
 
 **Statements about expressions.** $\mathrm{Expr}(s)$ says that $s$ is an expression. It is the
 statement $\mathrm{Ind}(s)$ of Definition 1.17 for the inductive definition above. In that
-definition, $\mathrm{Follows}(c, w)$ is the disjunction of the five statements in this table, where
+definition, $\mathrm{Follows}(c, w)$ is the disjunction of the ten statements in this table, where
 $c,$ $s$ and $t$ are any strings of signs, and $w$ is a list of such strings:
 
 | Form | Statement |
 |---|---|
 | variable | $\bigvee k\ c = \mathsf v_k$ |
 | universe sign | $\bigvee i\ c = \mathsf U_i$ |
+| constructor sign | $\bigvee j\ c = \mathsf c_j$ |
+| recursor sign | $\bigvee j\ c = \mathsf r_j$ |
+| end sign | $c = \mathsf{end}$ |
 | application | $\bigvee s \bigvee t\ (\mathrm{Occurs}(s, w) \curlywedge \mathrm{Occurs}(t, w) \curlywedge c = \ulcorner\ s\ t\ \urcorner)$ |
+| bar form | $\bigvee s \bigvee t\ (\mathrm{Occurs}(s, w) \curlywedge \mathrm{Occurs}(t, w) \curlywedge c = \ulcorner\ {\mid}\ s\ t\ \urcorner)$ |
 | abstraction | $\bigvee k \bigvee s \bigvee t\ (\mathrm{Occurs}(s, w) \curlywedge \mathrm{Occurs}(t, w) \curlywedge c = \ulcorner\ \lambda\ \mathsf v_k\ {:}\ s\ {.}\ t\ \urcorner)$ |
 | function type | $\bigvee k \bigvee s \bigvee t\ (\mathrm{Occurs}(s, w) \curlywedge \mathrm{Occurs}(t, w) \curlywedge c = \ulcorner\ \Pi\ \mathsf v_k\ {:}\ s\ {.}\ t\ \urcorner)$ |
+| $\mu$-expression | $\bigvee k \bigvee s \bigvee t\ (\mathrm{Occurs}(s, w) \curlywedge \mathrm{Occurs}(t, w) \curlywedge c = \ulcorner\ \mu\ \mathsf v_k\ {:}\ s\ {.}\ t\ \urcorner)$ |
 
 If $\bigwedge$ or $\bigvee$ stands before a letter for variables or for expressions, the statement
 is an abbreviation:
@@ -166,8 +168,8 @@ $\bigwedge$ introduction. And after "Take such an $a$", $\mathrm{Expr}(a)$ is in
 This expression is an abstraction, and consists of eight signs. It stands for the function that
 gives each type in $\mathsf U_0$ itself as its value.
 
-**Example.** The expression in the last row of this table is built with all five forms. Each row
-uses only expressions from the rows above it:
+**Example.** The expression in the last row of this table is built with the five forms that chapter
+3 uses. Each row uses only expressions from the rows above it:
 
 | Row | Expression | Form | Direct parts |
 |---|---|---|---|
@@ -178,14 +180,26 @@ uses only expressions from the rows above it:
 | 5 | $((\lambda \mathsf v_1 : \mathsf U_0.\ \mathsf v_1)\ \mathsf v_0)$ | $(a\ b)$ | rows 4 and 2 |
 | 6 | $(\Pi \mathsf v_0 : \mathsf U_0.\ ((\lambda \mathsf v_1 : \mathsf U_0.\ \mathsf v_1)\ \mathsf v_0))$ | $(\Pi x : A.\ B),$ where $x$ is $\mathsf v_0$ | rows 1 and 5 |
 
-**Example.** $\mathsf v_0\ \mathsf v_1$ is not an expression. It has two signs, but a variable and a
-universe sign are single signs. And it does not begin with a parenthesis, as the other three forms
-do.
+**Example.** The expression in the last row of this table uses the other forms, except the recursor
+signs. What such an expression stands for is explained in §4.1.4:
+
+| Row | Expression | Form | Direct parts |
+|---|---|---|---|
+| 1 | $\mathsf U_0$ | $\mathsf U_i,$ where $i$ is 0 | none |
+| 2 | $\mathsf v_0$ | $x$ | none |
+| 3 | $\mathsf{end}$ | $\mathsf{end}$ | none |
+| 4 | $(\mathsf v_0 \mid \mathsf{end})$ | $(C \mid B)$ | rows 2 and 3 |
+| 5 | $(\mu \mathsf v_0 : \mathsf U_0.\ (\mathsf v_0 \mid \mathsf{end}))$ | $(\mu x : A.\ B),$ where $x$ is $\mathsf v_0$ | rows 1 and 4 |
+| 6 | $\mathsf c_0$ | $\mathsf c_j,$ where $j$ is 0 | none |
+| 7 | $(\mathsf c_0\ (\mu \mathsf v_0 : \mathsf U_0.\ (\mathsf v_0 \mid \mathsf{end})))$ | $(a\ b)$ | rows 6 and 5 |
+
+**Example.** $\mathsf v_0\ \mathsf v_1$ is not an expression. It has two signs, but the first five
+forms are single signs. And it does not begin with a parenthesis, as the other five forms do.
 
 **Example.** $(\mathsf v_0)$ is not an expression either. It begins with a parenthesis, so only the
-last three forms are possible. The second sign is neither $\lambda$ nor $\Pi,$ so it would have to
-be an application. But an application has two expressions between its parentheses, and here there is
-only one sign.
+last five forms are possible. The second sign is none of the signs $\mid,$ $\lambda,$ $\Pi$ and
+$\mu,$ so it would have to be an application. But an application has two expressions between its
+parentheses, and here there is only one sign.
 
 **Types are written as expressions.** There is no separate kind of strings of signs for types. Some
 expressions stand for types, such as $\mathsf U_0.$ Others stand for elements that are not types,
@@ -208,19 +222,21 @@ This section shows two things. An expression has only one form, and only one cho
 **Induction on expressions.** Expressions are defined inductively. So by part 3 of Lemma 1.15,
 $\bigwedge a\ P(a)$ is proved for a property $P$ of strings of signs if these statements are proved:
 
-1. $\bigwedge x\ P(x) \curlywedge \bigwedge i\ P(\mathsf U_i)$
+1. $\bigwedge x\ P(x) \curlywedge \bigwedge i\ P(\mathsf U_i) \curlywedge \bigwedge j\ (P(\mathsf c_j) \curlywedge P(\mathsf r_j)) \curlywedge P(\mathsf{end})$
 2. $\bigwedge a \bigwedge b\ (P(a) \curlywedge P(b) \Rightarrow P((a\ b)))$
-3. $\bigwedge x \bigwedge A \bigwedge b\ (P(A) \curlywedge P(b) \Rightarrow P((\lambda x : A.\ b)))$
-4. $\bigwedge x \bigwedge A \bigwedge B\ (P(A) \curlywedge P(B) \Rightarrow P((\Pi x : A.\ B)))$
+3. $\bigwedge C \bigwedge B\ (P(C) \curlywedge P(B) \Rightarrow P((C \mid B)))$
+4. $\bigwedge x \bigwedge A \bigwedge b\ (P(A) \curlywedge P(b) \Rightarrow P((\lambda x : A.\ b)))$
+5. $\bigwedge x \bigwedge A \bigwedge B\ (P(A) \curlywedge P(B) \Rightarrow P((\Pi x : A.\ B)))$
+6. $\bigwedge x \bigwedge A \bigwedge B\ (P(A) \curlywedge P(B) \Rightarrow P((\mu x : A.\ B)))$
 
-A proof of this kind is called a proof by ***induction on expressions***. It has one part for each
-form, in place of the parts *Base* and *Step*.
+A proof of this kind is called a proof by ***induction on expressions***. It has one part for the
+single signs and one for each other form, in place of the parts *Base* and *Step*.
 
 **The idea.** Take the string of signs of an application $(a\ b).$ To find its direct parts, we have
-to find out where $a$ ends and $b$ begins. For abstractions and function types, we have the same
-problem with $A.$ To find the end of a direct part, we go through the string of signs from its first
-sign on, and count how many parentheses are open. The direct part ends as soon as this number is 0.
-For example, take the string
+to find out where $a$ ends and $b$ begins. For $(C \mid B),$ we have the same problem with $C,$ and
+for the last three forms with $A.$ To find the end of a direct part, we go through the string of
+signs from its first sign on, and count how many parentheses are open. The direct part ends as soon
+as this number is 0. For example, take the string
 $\ulcorner\ \mathsf v_0\ \mathsf v_1\ \urcorner\ \mathsf v_2\ \urcorner.$ It begins with the
 expression $(\mathsf v_0\ \mathsf v_1)$:
 
@@ -322,60 +338,82 @@ $\ulcorner\ (s\ \urcorner\ t).$
 
 *Proof of part 4.* By induction on expressions, where $P(a)$ is $Q_0(a) \curlywedge Q_1(a).$
 
-1. *Variables and universe signs.*
-   1. Let $x$ be any variable and $i$ any number.
+1. *Single signs.*
+   1. Let $x$ be any variable, and $i$ and $j$ any numbers.
    2. $x \ne \ulcorner \curlywedge x \ne \urcorner$ [Signs (§1.1)], so $P(x)$ [part 1, with $x$ for $p$].
    3. $\mathsf U_i \ne \ulcorner \curlywedge \mathsf U_i \ne \urcorner$ [Signs (§1.1)], so $P(\mathsf U_i)$ [part 1, with $\mathsf U_i$ for $p$].
-   4. $\bigwedge x\ P(x) \curlywedge \bigwedge i\ P(\mathsf U_i)$ [by $\bigwedge$ introduction, announced in 1.1, and conjunctions, from 1.2 and 1.3].
+   4. $\mathsf c_j \ne \ulcorner \curlywedge \mathsf c_j \ne \urcorner$ [Signs (§1.1)], so $P(\mathsf c_j)$ [part 1, with $\mathsf c_j$ for $p$].
+   5. $\mathsf r_j \ne \ulcorner \curlywedge \mathsf r_j \ne \urcorner$ [Signs (§1.1)], so $P(\mathsf r_j)$ [part 1, with $\mathsf r_j$ for $p$].
+   6. $\mathsf{end} \ne \ulcorner \curlywedge \mathsf{end} \ne \urcorner$ [Signs (§1.1)], so $P(\mathsf{end})$ [part 1, with $\mathsf{end}$ for $p$].
+   7. $\bigwedge x\ P(x) \curlywedge \bigwedge i\ P(\mathsf U_i) \curlywedge \bigwedge j\ (P(\mathsf c_j) \curlywedge P(\mathsf r_j)) \curlywedge P(\mathsf{end})$ [by $\bigwedge$ introduction, announced in 1.1, and conjunctions, from 1.2 to 1.6].
 2. *Applications.*
    1. Let $a$ and $b$ be any expressions, and suppose that $P(a) \curlywedge P(b)$ (the induction hypothesis).
    2. $Q_1(a\ b)$ [part 2, with $a$ and $b$ for $s$ and $s',$ from the supposition 2.1].
    3. $P((a\ b))$ [part 3, with $a\ b$ for $s,$ from 2.2].
    4. $P(a) \curlywedge P(b) \Rightarrow P((a\ b))$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
    5. $\bigwedge a \bigwedge b\ (P(a) \curlywedge P(b) \Rightarrow P((a\ b)))$ [by $\bigwedge$ introduction, announced in 2.1].
-3. *Abstractions.*
+3. *Bar forms.*
+   1. Let $C$ and $B$ be any expressions, and suppose that $P(C) \curlywedge P(B)$ (the induction hypothesis).
+   2. ${\mid} \ne \ulcorner \curlywedge {\mid} \ne \urcorner$ [Signs (§1.1)], so $Q_1({\mid})$ [part 1, with ${\mid}$ for $p$].
+   3. $Q_1({\mid}\ C\ B)$ [part 2, twice, for the strings ${\mid},$ $C$ and $B$ in this order, from 3.2 and the supposition 3.1].
+   4. $P((C \mid B))$ [part 3, with ${\mid}\ C\ B$ for $s,$ from 3.3].
+   5. $P(C) \curlywedge P(B) \Rightarrow P((C \mid B))$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+   6. $\bigwedge C \bigwedge B\ (P(C) \curlywedge P(B) \Rightarrow P((C \mid B)))$ [by $\bigwedge$ introduction, announced in 3.1].
+4. *Abstractions.*
    1. Let $x$ be any variable, and $A$ and $b$ any expressions, and suppose that $P(A) \curlywedge P(b)$ (the induction hypothesis).
    2. $\lambda \ne \ulcorner \curlywedge \lambda \ne \urcorner$ [Signs (§1.1)], so $Q_1(\lambda)$ [part 1, with $\lambda$ for $p$].
    3. $x \ne \ulcorner \curlywedge x \ne \urcorner$ [Signs (§1.1)], so $Q_1(x)$ [part 1, with $x$ for $p$].
    4. ${:} \ne \ulcorner \curlywedge {:} \ne \urcorner$ [Signs (§1.1)], so $Q_1({:})$ [part 1, with ${:}$ for $p$].
    5. ${.} \ne \ulcorner \curlywedge {.} \ne \urcorner$ [Signs (§1.1)], so $Q_1({.})$ [part 1, with ${.}$ for $p$].
-   6. $Q_1(\lambda x : A.\ b)$ [part 2, five times, for the strings $\lambda,$ $x,$ ${:},$ $A,$ ${.}$ and $b$ in this order, from 3.2, 3.3, 3.4, 3.5 and the supposition 3.1].
-   7. $P((\lambda x : A.\ b))$ [part 3, with $\lambda x : A.\ b$ for $s,$ from 3.6].
-   8. $P(A) \curlywedge P(b) \Rightarrow P((\lambda x : A.\ b))$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
-   9. $\bigwedge x \bigwedge A \bigwedge b\ (P(A) \curlywedge P(b) \Rightarrow P((\lambda x : A.\ b)))$ [by $\bigwedge$ introduction, announced in 3.1].
-4. *Function types.* The steps are those of 3, with $\Pi$ for $\lambda$ and $B$ for $b.$ They end with:
-   1. $\bigwedge x \bigwedge A \bigwedge B\ (P(A) \curlywedge P(B) \Rightarrow P((\Pi x : A.\ B)))$ [the steps 3.1 to 3.9, with $\Pi$ for $\lambda$ and $B$ for $b$].
-5. $\bigwedge a\ P(a)$ [induction on expressions, from 1.4, 2.5, 3.9 and 4.1]. ∎
+   6. $Q_1(\lambda x : A.\ b)$ [part 2, five times, for the strings $\lambda,$ $x,$ ${:},$ $A,$ ${.}$ and $b$ in this order, from 4.2, 4.3, 4.4, 4.5 and the supposition 4.1].
+   7. $P((\lambda x : A.\ b))$ [part 3, with $\lambda x : A.\ b$ for $s,$ from 4.6].
+   8. $P(A) \curlywedge P(b) \Rightarrow P((\lambda x : A.\ b))$ [by $\Rightarrow$ introduction, which ends the supposition 4.1].
+   9. $\bigwedge x \bigwedge A \bigwedge b\ (P(A) \curlywedge P(b) \Rightarrow P((\lambda x : A.\ b)))$ [by $\bigwedge$ introduction, announced in 4.1].
+5. *Function types.* The steps are those of 4, with $\Pi$ for $\lambda$ and $B$ for $b.$ They end with:
+   1. $\bigwedge x \bigwedge A \bigwedge B\ (P(A) \curlywedge P(B) \Rightarrow P((\Pi x : A.\ B)))$ [the steps 4.1 to 4.9, with $\Pi$ for $\lambda$ and $B$ for $b$].
+6. *Expressions with* $\mu.$ The steps are those of 4, with $\mu$ for $\lambda$ and $B$ for $b.$ They end with:
+   1. $\bigwedge x \bigwedge A \bigwedge B\ (P(A) \curlywedge P(B) \Rightarrow P((\mu x : A.\ B)))$ [the steps 4.1 to 4.9, with $\mu$ for $\lambda$ and $B$ for $b$].
+7. $\bigwedge a\ P(a)$ [induction on expressions, from 1.7, 2.5, 3.6, 4.9, 5.1 and 6.1]. ∎
 
 **The first two signs.** For a string of signs $s,$ we write $\mathrm{first}(s)$ for
 $\mathrm{first}(s, \mathsf{ctx}).$ The first two signs of a string $c$ are $\mathrm{first}(c)$ and
 $\mathrm{first}(\mathrm{tail}(c)).$ These two signs show which form an expression has. The table
 gives a property for each form, by the numbers of the function $\mathrm{class}$ (§1.3.2). In the
-property for applications, $K(p)$ is
-$\mathrm{class}(p) = 9 \curlyvee \mathrm{class}(p) = 10 \curlyvee \mathrm{class}(p) = 2.$ So $K(p)$
-says that $p$ is a variable, a universe sign or $\ulcorner.$
+property for applications, $K(p)$ is the following statement:
+
+$$\mathrm{class}(p) = 9 \curlyvee \mathrm{class}(p) = 10 \curlyvee \mathrm{class}(p) = 14 \curlyvee \mathrm{class}(p) = 15 \curlyvee \mathrm{class}(p) = 13 \curlyvee \mathrm{class}(p) = 2$$
+
+So $K(p)$ says that $p$ is a variable, a universe sign, a constructor sign, a recursor sign,
+$\mathsf{end}$ or $\ulcorner.$ These are the signs with which an expression can begin.
 
 | Form | Property of $c$ | Its meaning |
 |---|---|---|
 | $x$ | $D_1(c)$ | $\mathrm{class}(\mathrm{first}(c)) = 9$ |
 | $\mathsf U_i$ | $D_2(c)$ | $\mathrm{class}(\mathrm{first}(c)) = 10$ |
-| $(a\ b)$ | $D_3(c)$ | $\mathrm{class}(\mathrm{first}(c)) = 2 \curlywedge K(\mathrm{first}(\mathrm{tail}(c)))$ |
-| $(\lambda x : A.\ b)$ | $D_4(c)$ | $\mathrm{class}(\mathrm{first}(c)) = 2 \curlywedge \mathrm{class}(\mathrm{first}(\mathrm{tail}(c))) = 0$ |
-| $(\Pi x : A.\ B)$ | $D_5(c)$ | $\mathrm{class}(\mathrm{first}(c)) = 2 \curlywedge \mathrm{class}(\mathrm{first}(\mathrm{tail}(c))) = 1$ |
+| $\mathsf c_j$ | $D_3(c)$ | $\mathrm{class}(\mathrm{first}(c)) = 14$ |
+| $\mathsf r_j$ | $D_4(c)$ | $\mathrm{class}(\mathrm{first}(c)) = 15$ |
+| $\mathsf{end}$ | $D_5(c)$ | $\mathrm{class}(\mathrm{first}(c)) = 13$ |
+| $(a\ b)$ | $D_6(c)$ | $\mathrm{class}(\mathrm{first}(c)) = 2 \curlywedge K(\mathrm{first}(\mathrm{tail}(c)))$ |
+| $(C \mid B)$ | $D_7(c)$ | $\mathrm{class}(\mathrm{first}(c)) = 2 \curlywedge \mathrm{class}(\mathrm{first}(\mathrm{tail}(c))) = 12$ |
+| $(\lambda x : A.\ b)$ | $D_8(c)$ | $\mathrm{class}(\mathrm{first}(c)) = 2 \curlywedge \mathrm{class}(\mathrm{first}(\mathrm{tail}(c))) = 0$ |
+| $(\Pi x : A.\ B)$ | $D_9(c)$ | $\mathrm{class}(\mathrm{first}(c)) = 2 \curlywedge \mathrm{class}(\mathrm{first}(\mathrm{tail}(c))) = 1$ |
+| $(\mu x : A.\ B)$ | $D_{10}(c)$ | $\mathrm{class}(\mathrm{first}(c)) = 2 \curlywedge \mathrm{class}(\mathrm{first}(\mathrm{tail}(c))) = 11$ |
 
 **Lemma 2.2 (unique reading).** The letters $t$ and $t'$ stand for strings of signs.
 
 1. $a\ t = a'\ t' \Rightarrow a = a' \curlywedge t = t'.$
-2. $D_1(x) \curlywedge D_2(\mathsf U_i) \curlywedge D_3((a\ b)) \curlywedge D_4((\lambda x : A.\ b)) \curlywedge D_5((\Pi x : A.\ B)).$
-3. $\sim\negthinspace (D(c) \curlywedge D'(c)),$ for every string of signs $c,$ if $D$ and $D'$ are two different ones of the five properties in the table.
+2. $D_1(x) \curlywedge D_2(\mathsf U_i) \curlywedge D_3(\mathsf c_j) \curlywedge D_4(\mathsf r_j) \curlywedge D_5(\mathsf{end}) \curlywedge D_6((a\ b)) \curlywedge D_7((C \mid B)) \curlywedge D_8((\lambda x : A.\ b)) \curlywedge D_9((\Pi x : A.\ B)) \curlywedge D_{10}((\mu x : A.\ B)).$
+3. $\sim\negthinspace (D(c) \curlywedge D'(c)),$ for every string of signs $c,$ if $D$ and $D'$ are two different ones of the ten properties in the table.
 4. $(a\ b) = (a'\ b') \Rightarrow a = a' \curlywedge b = b'.$
 5. $(\lambda x : A.\ b) = (\lambda x' : A'.\ b') \Rightarrow x = x' \curlywedge A = A' \curlywedge b = b'.$
 6. $(\Pi x : A.\ B) = (\Pi x' : A'.\ B') \Rightarrow x = x' \curlywedge A = A' \curlywedge B = B'.$
+7. $(C \mid B) = (C' \mid B') \Rightarrow C = C' \curlywedge B = B'.$
+8. $(\mu x : A.\ B) = (\mu x' : A'.\ B') \Rightarrow x = x' \curlywedge A = A' \curlywedge B = B'.$
 
 So every expression has only one form: the property for its form is true [part 2], and none of the
-others is [part 3]. There is also only one choice of the variable $x,$ of the number $i$ and of the
-direct parts [parts 4 to 6]. For the forms $x$ and $\mathsf U_i,$ that there is only one choice is
-given under the name Signs (§1.1).
+others is [part 3]. There is also only one choice of the variable $x$ and of the direct parts [parts
+4 to 8]. For the forms that are single signs, that there is only one choice of the variable or
+number is given under the name Signs (§1.1).
 
 *Proof of part 1.*
 
@@ -390,7 +428,7 @@ given under the name Signs (§1.1).
 
 1. We show that $\bigwedge a \bigwedge t\ K(\mathrm{first}(a\ t)).$
    1. Let $a$ be any expression and $t$ any string of signs.
-   2. $\bigvee x\ a = x \curlyvee \bigvee i\ a = \mathsf U_i \curlyvee \bigvee s\ a = \ulcorner\ s$ [Lemma 1.15, part 2, and Definition 2.1].
+   2. $\bigvee x\ a = x \curlyvee \bigvee i\ a = \mathsf U_i \curlyvee \bigvee j\ a = \mathsf c_j \curlyvee \bigvee j\ a = \mathsf r_j \curlyvee a = \mathsf{end} \curlyvee \bigvee s\ a = \ulcorner\ s$ [Lemma 1.15, part 2, and Definition 2.1].
    3. Case: $\bigvee x\ a = x.$ Take such an $x.$
       1. $\mathrm{first}(a\ t) = x$ [Definition 1.15 and equality, from the case 1.3].
       2. $\mathrm{class}(x) = 9$ [definition of $\mathrm{class}$].
@@ -401,55 +439,46 @@ given under the name Signs (§1.1).
       2. $\mathrm{class}(\mathsf U_i) = 10$ [definition of $\mathrm{class}$].
       3. $K(\mathrm{first}(a\ t))$ [equality and $\curlyvee$ introduction, from 1.4.1 and 1.4.2].
       4. $K(\mathrm{first}(a\ t))$ [by $\bigvee$ elimination, which ends the choice in 1.4, from 1.4.3. The letter $i$ is not free in this statement].
-   5. Case: $\bigvee s\ a = \ulcorner\ s.$ Take such an $s.$
-      1. $\mathrm{first}(a\ t) = \ulcorner$ [Definition 1.15, equality and grouping, from the case 1.5].
-      2. $\mathrm{class}(\ulcorner) = 2$ [definition of $\mathrm{class}$].
+   5. Case: $\bigvee j\ a = \mathsf c_j.$ Take such a $j.$
+      1. $\mathrm{first}(a\ t) = \mathsf c_j$ [Definition 1.15 and equality, from the case 1.5].
+      2. $\mathrm{class}(\mathsf c_j) = 14$ [definition of $\mathrm{class}$].
       3. $K(\mathrm{first}(a\ t))$ [equality and $\curlyvee$ introduction, from 1.5.1 and 1.5.2].
-      4. $K(\mathrm{first}(a\ t))$ [by $\bigvee$ elimination, which ends the choice in 1.5, from 1.5.3. The letter $s$ is not free in this statement].
-   6. $K(\mathrm{first}(a\ t))$ [by $\curlyvee$ elimination on 1.2. All cases end with this statement: 1.3.4, 1.4.4 and 1.5.4].
-   7. $\bigwedge a \bigwedge t\ K(\mathrm{first}(a\ t))$ [by $\bigwedge$ introduction, announced in 1.1].
-2. Let $x$ be any variable, $i$ any number, and $a,$ $b,$ $A$ and $B$ any expressions.
-3. $D_1(x)$ [Definition 1.15 and definition of $\mathrm{class}$].
-4. $D_2(\mathsf U_i)$ [Definition 1.15 and definition of $\mathrm{class}$].
-5. $\mathrm{class}(\mathrm{first}((a\ b))) = 2$ [Definition 1.15 and definition of $\mathrm{class}$].
-6. $\mathrm{tail}((a\ b)) = a\ b\ \urcorner$ [Definition 1.15].
-7. $K(\mathrm{first}(a\ b\ \urcorner))$ [from 1.7, with $b\ \urcorner$ for $t$].
-8. $D_3((a\ b))$ [equality and conjunctions, from 5, 6 and 7].
-9. $D_4((\lambda x : A.\ b))$ [Definition 1.15 and definition of $\mathrm{class},$ twice, and conjunctions].
-10. $D_5((\Pi x : A.\ B))$ [Definition 1.15 and definition of $\mathrm{class},$ twice, and conjunctions].
-11. $D_1(x) \curlywedge D_2(\mathsf U_i) \curlywedge D_3((a\ b)) \curlywedge D_4((\lambda x : A.\ b)) \curlywedge D_5((\Pi x : A.\ B))$ [conjunctions, from 3, 4, 8, 9 and 10].
-12. $\bigwedge x \bigwedge i \bigwedge a \bigwedge b \bigwedge A \bigwedge B\ (D_1(x) \curlywedge D_2(\mathsf U_i) \curlywedge D_3((a\ b)) \curlywedge D_4((\lambda x : A.\ b)) \curlywedge D_5((\Pi x : A.\ B)))$ [by $\bigwedge$ introduction, announced in 2]. ∎
+      4. $K(\mathrm{first}(a\ t))$ [by $\bigvee$ elimination, which ends the choice in 1.5, from 1.5.3. The letter $j$ is not free in this statement].
+   6. Case: $\bigvee j\ a = \mathsf r_j.$ Take such a $j.$
+      1. $\mathrm{first}(a\ t) = \mathsf r_j$ [Definition 1.15 and equality, from the case 1.6].
+      2. $\mathrm{class}(\mathsf r_j) = 15$ [definition of $\mathrm{class}$].
+      3. $K(\mathrm{first}(a\ t))$ [equality and $\curlyvee$ introduction, from 1.6.1 and 1.6.2].
+      4. $K(\mathrm{first}(a\ t))$ [by $\bigvee$ elimination, which ends the choice in 1.6, from 1.6.3. The letter $j$ is not free in this statement].
+   7. Case: $a = \mathsf{end}.$
+      1. $\mathrm{first}(a\ t) = \mathsf{end}$ [Definition 1.15 and equality, from the case 1.7].
+      2. $\mathrm{class}(\mathsf{end}) = 13$ [definition of $\mathrm{class}$].
+      3. $K(\mathrm{first}(a\ t))$ [equality and $\curlyvee$ introduction, from 1.7.1 and 1.7.2].
+   8. Case: $\bigvee s\ a = \ulcorner\ s.$ Take such an $s.$
+      1. $\mathrm{first}(a\ t) = \ulcorner$ [Definition 1.15, equality and grouping, from the case 1.8].
+      2. $\mathrm{class}(\ulcorner) = 2$ [definition of $\mathrm{class}$].
+      3. $K(\mathrm{first}(a\ t))$ [equality and $\curlyvee$ introduction, from 1.8.1 and 1.8.2].
+      4. $K(\mathrm{first}(a\ t))$ [by $\bigvee$ elimination, which ends the choice in 1.8, from 1.8.3. The letter $s$ is not free in this statement].
+   9. $K(\mathrm{first}(a\ t))$ [by $\curlyvee$ elimination on 1.2. All cases end with this statement: 1.3.4, 1.4.4, 1.5.4, 1.6.4, 1.7.3 and 1.8.4].
+   10. $\bigwedge a \bigwedge t\ K(\mathrm{first}(a\ t))$ [by $\bigwedge$ introduction, announced in 1.1].
+2. Let $x$ be any variable, $i$ and $j$ any numbers, and $a,$ $b,$ $A,$ $B$ and $C$ any expressions.
+3. $D_1(x) \curlywedge D_2(\mathsf U_i) \curlywedge D_3(\mathsf c_j) \curlywedge D_4(\mathsf r_j) \curlywedge D_5(\mathsf{end})$ [Definition 1.15 and definition of $\mathrm{class},$ for each of the five signs, and conjunctions].
+4. $\mathrm{class}(\mathrm{first}((a\ b))) = 2$ [Definition 1.15 and definition of $\mathrm{class}$].
+5. $\mathrm{tail}((a\ b)) = a\ b\ \urcorner$ [Definition 1.15].
+6. $K(\mathrm{first}(a\ b\ \urcorner))$ [from 1.10, with $b\ \urcorner$ for $t$].
+7. $D_6((a\ b))$ [equality and conjunctions, from 4, 5 and 6].
+8. $D_7((C \mid B)) \curlywedge D_8((\lambda x : A.\ b)) \curlywedge D_9((\Pi x : A.\ B)) \curlywedge D_{10}((\mu x : A.\ B))$ [Definition 1.15 and definition of $\mathrm{class},$ for the first two signs of each of the four strings, and conjunctions].
+9. $D_1(x) \curlywedge D_2(\mathsf U_i) \curlywedge D_3(\mathsf c_j) \curlywedge D_4(\mathsf r_j) \curlywedge D_5(\mathsf{end}) \curlywedge D_6((a\ b)) \curlywedge D_7((C \mid B)) \curlywedge D_8((\lambda x : A.\ b)) \curlywedge D_9((\Pi x : A.\ B)) \curlywedge D_{10}((\mu x : A.\ B))$ [conjunctions, from 3, 7 and 8].
+10. $\bigwedge x \bigwedge i \bigwedge j \bigwedge a \bigwedge b \bigwedge A \bigwedge B \bigwedge C\ (D_1(x) \curlywedge D_2(\mathsf U_i) \curlywedge D_3(\mathsf c_j) \curlywedge D_4(\mathsf r_j) \curlywedge D_5(\mathsf{end}) \curlywedge D_6((a\ b)) \curlywedge D_7((C \mid B)) \curlywedge D_8((\lambda x : A.\ b)) \curlywedge D_9((\Pi x : A.\ B)) \curlywedge D_{10}((\mu x : A.\ B)))$ [by $\bigwedge$ introduction, announced in 2]. ∎
 
-*Proof of part 3.* There are ten pairs of properties. For $D_3$ and $D_4,$ the proof is as follows,
-where $q$ is $\mathrm{first}(\mathrm{tail}(c))$:
+*Proof of part 3.* First, let neither $D$ nor $D'$ be $D_6,$ or let one of them be one of $D_1$ to
+$D_5.$ Then the following table gives a term $X$ and two numbers $m$ and $n,$ where $D(c)$ contains
+$X = m,$ and $D'(c)$ contains $X = n.$ In each row, $m$ and $n$ are different:
 
-1. Let $c$ be any string of signs, and suppose that $D_3(c) \curlywedge D_4(c).$
-2. $\mathrm{class}(q) = 0$ [conjunctions, from the supposition 1].
-3. $\mathrm{class}(q) = 9 \curlyvee \mathrm{class}(q) = 10 \curlyvee \mathrm{class}(q) = 2$ [conjunctions, from the supposition 1].
-4. Case: $\mathrm{class}(q) = 9.$
-   1. $9 = 0$ [equality, from 2 and the case 4], and $9 \ne 0$ [Numbers (§1.1)].
-   2. $\sharp$ [by $\Rightarrow$ elimination, from 4.1].
-5. Case: $\mathrm{class}(q) = 10.$
-   1. $10 = 0$ [equality, from 2 and the case 5], and $10 \ne 0$ [Numbers (§1.1)].
-   2. $\sharp$ [by $\Rightarrow$ elimination, from 5.1].
-6. Case: $\mathrm{class}(q) = 2.$
-   1. $2 = 0$ [equality, from 2 and the case 6], and $2 \ne 0$ [Numbers (§1.1)].
-   2. $\sharp$ [by $\Rightarrow$ elimination, from 6.1].
-7. $\sharp$ [by $\curlyvee$ elimination on 3. All cases end with this statement: 4.2, 5.2 and 6.2].
-8. $\sim\negthinspace (D_3(c) \curlywedge D_4(c))$ [by $\Rightarrow$ introduction, which ends the supposition 1].
-9. $\bigwedge c\ \sim\negthinspace (D_3(c) \curlywedge D_4(c))$ [by $\bigwedge$ introduction, announced in 1]. ∎
-
-For $D_3$ and $D_5,$ the steps are the same, with $D_5$ for $D_4$ and $1$ for $0.$ For the other
-eight pairs, the table gives a term $X$ and two different numbers $m$ and $n$:
-
-| $D$ | $D'$ | $X$ | $m$ | $n$ |
-|---|---|---|---|---|
-| $D_1$ | $D_2$ | $\mathrm{class}(\mathrm{first}(c))$ | 9 | 10 |
-| $D_1$ | $D_3,$ $D_4$ or $D_5$ | $\mathrm{class}(\mathrm{first}(c))$ | 9 | 2 |
-| $D_2$ | $D_3,$ $D_4$ or $D_5$ | $\mathrm{class}(\mathrm{first}(c))$ | 10 | 2 |
-| $D_4$ | $D_5$ | $\mathrm{class}(\mathrm{first}(\mathrm{tail}(c)))$ | 0 | 1 |
-
-*Proof for these pairs.*
+| $D$ | $D'$ | $X$ | $m$ and $n$ |
+|---|---|---|---|
+| one of $D_1$ to $D_5$ | another one of $D_1$ to $D_5$ | $\mathrm{class}(\mathrm{first}(c))$ | two different ones of the numbers 9, 10, 14, 15 and 13 |
+| one of $D_1$ to $D_5$ | one of $D_6$ to $D_{10}$ | $\mathrm{class}(\mathrm{first}(c))$ | one of the numbers 9, 10, 14, 15 and 13; and 2 |
+| one of $D_7$ to $D_{10}$ | another one of $D_7$ to $D_{10}$ | $\mathrm{class}(\mathrm{first}(\mathrm{tail}(c)))$ | two different ones of the numbers 12, 0, 1 and 11 |
 
 1. Let $c$ be any string of signs, and suppose that $D(c) \curlywedge D'(c).$
 2. $X = m \curlywedge X = n$ [conjunctions, from the supposition 1].
@@ -457,6 +486,21 @@ eight pairs, the table gives a term $X$ and two different numbers $m$ and $n$:
 4. $\sharp$ [by $\Rightarrow$ elimination, from 3].
 5. $\sim\negthinspace (D(c) \curlywedge D'(c))$ [by $\Rightarrow$ introduction, which ends the supposition 1].
 6. $\bigwedge c\ \sim\negthinspace (D(c) \curlywedge D'(c))$ [by $\bigwedge$ introduction, announced in 1]. ∎
+
+The remaining pairs are $D_6$ with one of $D_7$ to $D_{10}.$ Let $D'$ be one of these four, $m$ its
+number 12, 0, 1 or 11, and $q$ the sign $\mathrm{first}(\mathrm{tail}(c)).$
+
+*Proof for the remaining pairs.*
+
+1. Let $c$ be any string of signs, and suppose that $D_6(c) \curlywedge D'(c).$
+2. $\mathrm{class}(q) = m$ [conjunctions, from the supposition 1].
+3. $K(q)$ [conjunctions, from the supposition 1]. This is a disjunction of six statements $\mathrm{class}(q) = n,$ where $n$ is 9, 10, 14, 15, 13 or 2.
+4. Case: $\mathrm{class}(q) = n,$ for one of these six numbers. The steps are the same in all six cases.
+   1. $m = n$ [equality, from 2 and the case 4], and $m \ne n$ [Numbers (§1.1)].
+   2. $\sharp$ [by $\Rightarrow$ elimination, from 4.1].
+5. $\sharp$ [by $\curlyvee$ elimination on 3. All six cases end with this statement: 4.2].
+6. $\sim\negthinspace (D_6(c) \curlywedge D'(c))$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+7. $\bigwedge c\ \sim\negthinspace (D_6(c) \curlywedge D'(c))$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 *Proof of part 4.*
 
@@ -484,16 +528,31 @@ eight pairs, the table gives a term $X$ and two different numbers $m$ and $n$:
 *Proof of part 6.* The steps are those of the proof of part 5, with $\Pi$ for $\lambda,$ $B$ for
 $b,$ and $B'$ for $b'.$ ∎
 
+*Proof of part 7.*
+
+1. Let $C,$ $B,$ $C'$ and $B'$ be any expressions, and suppose that $(C \mid B) = (C' \mid B').$
+2. $C\ B\ \urcorner = C'\ B'\ \urcorner$ [Splitting (§1.1), twice, from the supposition 1].
+3. $C = C' \curlywedge B\ \urcorner = B'\ \urcorner$ [part 1, with $C,$ $C',$ $B\ \urcorner$ and $B'\ \urcorner$ for $a,$ $a',$ $t$ and $t',$ from 2].
+4. $B = B'$ [part 1, with $B$ and $B'$ for $a$ and $a',$ and $\urcorner$ for $t$ and $t',$ from 3].
+5. $C = C' \curlywedge B = B'$ [conjunctions, from 3 and 4].
+6. $(C \mid B) = (C' \mid B') \Rightarrow C = C' \curlywedge B = B'$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+7. $\bigwedge C \bigwedge B \bigwedge C' \bigwedge B'\ ((C \mid B) = (C' \mid B') \Rightarrow C = C' \curlywedge B = B')$ [by $\bigwedge$ introduction, announced in 1]. ∎
+
+*Proof of part 8.* The steps are those of the proof of part 5, with $\mu$ for $\lambda,$ $B$ for
+$b,$ and $B'$ for $b'.$ ∎
+
 **Functions of expressions.** We often want to define a function by one equation for each form of
 expressions. For example, let $\mathrm{lam}(c)$ be the number of abstractions in the expression $c.$
 It is natural to define $\mathrm{lam}$ as follows:
 
 | Form of $c$ | $\mathrm{lam}(c)$ |
 |---|---|
-| $x$ or $\mathsf U_i$ | 0 |
+| a single sign | 0 |
 | $(a\ b)$ | $\mathrm{lam}(a) + \mathrm{lam}(b)$ |
+| $(C \mid B)$ | $\mathrm{lam}(C) + \mathrm{lam}(B)$ |
 | $(\lambda x : A.\ b)$ | $\mathrm{lam}(A) + \mathrm{lam}(b) + 1$ |
 | $(\Pi x : A.\ B)$ | $\mathrm{lam}(A) + \mathrm{lam}(B)$ |
+| $(\mu x : A.\ B)$ | $\mathrm{lam}(A) + \mathrm{lam}(B)$ |
 
 For example, let $c$ be $((\lambda \mathsf v_1 : \mathsf U_0.\ \mathsf v_1)\ \mathsf v_0).$ The
 value for the abstraction is $0 + 0 + 1,$ so the value for $c$ is $1 + 0,$ which is 1.
@@ -504,24 +563,24 @@ a function nevertheless.
 
 **Lemma 2.3 (recursion on expressions).**
 
-*Letters:* five equations, one for each form of expressions. Each of them is written $F(E, r) = R.$
+*Letters:* ten equations, one for each form of expressions. Each of them is written $F(E, r) = R.$
 $E$ is one of these terms:
 
-$$x \qquad \mathsf U_i \qquad (a\ b) \qquad (\lambda x : A.\ b) \qquad (\Pi x : A.\ B)$$
+$$x \qquad \mathsf U_i \qquad \mathsf c_j \qquad \mathsf r_j \qquad \mathsf{end} \qquad (a\ b) \qquad (C \mid B) \qquad (\lambda x : A.\ b) \qquad (\Pi x : A.\ B) \qquad (\mu x : A.\ B)$$
 
 The letter $r$ stands for the other arguments of $F.$ There may be no other arguments, or several.
-The five terms $R$ are of the same kind. Each letter in $R$ is $r,$ or occurs in the term $E$ of the
+The ten terms $R$ are of the same kind. Each letter in $R$ is $r,$ or occurs in the term $E$ of the
 same equation. The terms $R$ may contain earlier function symbols, and also $F$ itself, in the form
 $F(Z, Y).$ For each such term $F(Z, Y),$ two conditions must be fulfilled:
 
 1. $F$ does not occur in the terms $Z$ and $Y.$
 2. $\mathrm{Expr}(Z) \curlywedge |Z| < |E|$ has been proved.
 
-*Instance:* let the five equations be those for $\mathrm{lam}.$ There are no other arguments $r.$
-The third equation is $\mathrm{lam}((a\ b)) = \mathrm{lam}(a) + \mathrm{lam}(b).$ In it, $E$ is
-$(a\ b),$ and $Z$ is $a$ in $\mathrm{lam}(a),$ and $b$ in $\mathrm{lam}(b).$
+*Instance:* let the ten equations be those for $\mathrm{lam}.$ There are no other arguments $r.$ The
+equation for applications is $\mathrm{lam}((a\ b)) = \mathrm{lam}(a) + \mathrm{lam}(b).$ In it, $E$
+is $(a\ b),$ and $Z$ is $a$ in $\mathrm{lam}(a),$ and $b$ in $\mathrm{lam}(b).$
 
-*Statement:* There is a function $F$ for which each of the five equations is proved, for all objects
+*Statement:* There is a function $F$ for which each of the ten equations is proved, for all objects
 for which its letters can stand.
 
 We say that $F$ is defined by ***recursion on expressions***. The direct parts of an expression are
@@ -530,9 +589,9 @@ of $\mathrm{lam}.$
 
 *Proof.* We define a function $G$ by recursion on a number $k,$ which limits how often the equations
 are used. Then we show that this number does not matter, if it is large enough. The proof is written
-for any choice of the five equations. For a particular choice, a step about "each $F(Z, Y)$" stands
-for one step for each term of this form in the five terms $R,$ and a step about "each of the five
-equations" stands for five steps.
+for any choice of the ten equations. For a particular choice, a step about "each $F(Z, Y)$" stands
+for one step for each term of this form in the ten terms $R,$ and a step about "each of the ten
+equations" stands for ten steps.
 
 *The letters.* Let $c$ be a string of signs, and let $t$ be $\mathrm{tail}(c)$ and $u$ be
 $\mathrm{tail}(\mathrm{tail}(\mathrm{tail}(t))).$ The table gives a term for each letter in $E.$
@@ -541,16 +600,19 @@ $\mathrm{tail}(\mathrm{tail}(\mathrm{tail}(t))).$ The table gives a term for eac
 |---|---|
 | $x$ | $x$ is $\mathrm{first}(c)$ |
 | $\mathsf U_i$ | $i$ is $\mathrm{index}(\mathrm{first}(c))$ |
+| $\mathsf c_j$ or $\mathsf r_j$ | $j$ is $\mathrm{index}(\mathrm{first}(c))$ |
+| $\mathsf{end}$ | none |
 | $(\lambda x : A.\ b)$ | $x$ is $\mathrm{first}(\mathrm{tail}(t)),$ $A$ is $\mathrm{part}(u, 0),$ and $b$ is $\mathrm{part}(\mathrm{tail}(\mathrm{rest}(u, 0)), 0)$ |
-| $(\Pi x : A.\ B)$ | as for $\lambda,$ with $B$ for $b$ |
+| $(\Pi x : A.\ B)$ or $(\mu x : A.\ B)$ | as for $\lambda,$ with $B$ for $b$ |
 | $(a\ b)$ | $a$ is $\mathrm{part}(t, 0),$ and $b$ is $\mathrm{part}(\mathrm{rest}(t, 0), 0)$ |
+| $(C \mid B)$ | $C$ is $\mathrm{part}(\mathrm{tail}(t), 0),$ and $B$ is $\mathrm{part}(\mathrm{rest}(\mathrm{tail}(t), 0), 0)$ |
 
-*The function* $G.$ For each of the five equations, $R_k$ is the term $R$ with $G(k, Z, Y)$ in place
+*The function* $G.$ For each of the ten equations, $R_k$ is the term $R$ with $G(k, Z, Y)$ in place
 of each $F(Z, Y).$ The function $G$ is defined by recursion on its first argument:
 
 - $G(0, c, r)$ is 0 if the values are numbers, $\lambda$ if they are signs, and $\varepsilon$ if
   they are lists. Which object is taken does not matter.
-- $G(k + 1, c, r)$ is defined by cases. The conditions are $D_1(c),$ $D_2(c),$ $D_4(c)$ and $D_5(c)$
+- $G(k + 1, c, r)$ is defined by cases. The conditions are $D_1(c)$ to $D_{10}(c)$ without $D_6(c),$
   in this order (§2.4), and they are decidable [Lemmas 1.4 and 1.5]. If one of them is true, the
   value is $R_k$ for the equation of this form. Otherwise, it is $R_k$ for the form $(a\ b).$ In
   each case, the terms of the table are put for the letters in $E.$
@@ -562,9 +624,9 @@ $\bigwedge c \bigwedge k \bigwedge l \bigwedge r\ (|c| \le n \curlywedge |c| \le
 where the letter $c$ stands for expressions.
 
 1. We show that the terms in the table are correct if $c$ is $E.$
-   1. Let $x$ be any variable, $i$ any number, and $a,$ $b,$ $A$ and $B$ any expressions.
+   1. Let $x$ be any variable, $i$ and $j$ any numbers, and $a,$ $b,$ $A,$ $B$ and $C$ any expressions.
    2. $\mathrm{first}(x) = x$ [Definition 1.15].
-   3. $\mathrm{index}(\mathrm{first}(\mathsf U_i)) = i$ [Definition 1.15 and definition of $\mathrm{index}$].
+   3. $\mathrm{index}(\mathrm{first}(\mathsf U_i)) = i \curlywedge \mathrm{index}(\mathrm{first}(\mathsf c_j)) = j \curlywedge \mathrm{index}(\mathrm{first}(\mathsf r_j)) = j$ [Definition 1.15 and definition of $\mathrm{index}$].
    4. $\mathrm{tail}((a\ b)) = a\ b\ \urcorner$ [Definition 1.15].
    5. $\mathrm{part}(a\ b\ \urcorner, 0) = a \curlywedge \mathrm{rest}(a\ b\ \urcorner, 0) = b\ \urcorner$ [Lemma 2.1, part 4, with $b\ \urcorner$ for $t$].
    6. $\mathrm{part}(b\ \urcorner, 0) = b$ [Lemma 2.1, part 4, with $b$ for $a$ and $\urcorner$ for $t$].
@@ -573,10 +635,12 @@ where the letter $c$ stands for expressions.
    9. $\mathrm{tail}(\mathrm{tail}(\mathrm{tail}(\lambda\ x\ {:}\ A\ {.}\ b\ \urcorner))) = A\ {.}\ b\ \urcorner$ [Definition 1.15, three times].
    10. $\mathrm{part}(A\ {.}\ b\ \urcorner, 0) = A \curlywedge \mathrm{rest}(A\ {.}\ b\ \urcorner, 0) = {.}\ b\ \urcorner$ [Lemma 2.1, part 4, with $A$ for $a$ and ${.}\ b\ \urcorner$ for $t$].
    11. $\mathrm{tail}({.}\ b\ \urcorner) = b\ \urcorner$ [Definition 1.15].
-   12. For $(\Pi x : A.\ B),$ the same equations are true [the steps 1.7 to 1.11 and 1.6, with $\Pi$ for $\lambda$ and $B$ for $b$].
-   13. For each letter in $E,$ the term in the table is equal to the letter if $c$ is $E$ [equality, from 1.2 to 1.12].
-   14. The same for every $x,$ $i,$ $a,$ $b,$ $A$ and $B$ [by $\bigwedge$ introduction, announced in 1.1, from 1.13].
-2. For each of the five equations, $G(k + 1, E, r) = R_k,$ for every $k$ and $r$ and for all letters in $E$ [definition of $G$ and Lemma 1.3, from 1.14 and Lemma 2.2, parts 2 and 3].
+   12. For $(\Pi x : A.\ B)$ and $(\mu x : A.\ B),$ the same equations are true [the steps 1.7 to 1.11 and 1.6, with $\Pi$ or $\mu$ for $\lambda$ and $B$ for $b$].
+   13. $\mathrm{tail}(\mathrm{tail}((C \mid B))) = C\ B\ \urcorner$ [Definition 1.15, twice].
+   14. For $(C \mid B),$ the equations of 1.5 and 1.6 are true with $C$ for $a$ and $B$ for $b$ [Lemma 2.1, part 4, twice].
+   15. For each letter in $E,$ the term in the table is equal to the letter if $c$ is $E$ [equality, from 1.2 to 1.14].
+   16. The same for every $x,$ $i,$ $j,$ $a,$ $b,$ $A,$ $B$ and $C$ [by $\bigwedge$ introduction, announced in 1.1, from 1.15].
+2. For each of the ten equations, $G(k + 1, E, r) = R_k,$ for every $k$ and $r$ and for all letters in $E$ [definition of $G$ and Lemma 1.3, from 1.16 and Lemma 2.2, parts 2 and 3].
 3. We show that $\bigwedge c \bigvee m\ |c| = m + 1,$ where $c$ stands for expressions.
    1. Let $c$ be any expression.
    2. $\bigvee p \bigvee s\ c = p\ s$ [Lemma 1.15, part 2, and Definition 2.1]. Take such $p$ and $s.$
@@ -598,8 +662,8 @@ where the letter $c$ stands for expressions.
 5. *Step.*
    1. Let $n$ be any number, and suppose that $N(n)$ (the induction hypothesis).
    2. Let $c$ be any expression, $k$ and $l$ any numbers and $r$ any object, and suppose that $|c| \le n + 1 \curlywedge |c| \le k \curlywedge |c| \le l.$
-   3. $\bigvee x\ c = x \curlyvee \bigvee i\ c = \mathsf U_i \curlyvee \bigvee a \bigvee b\ c = (a\ b) \curlyvee \bigvee x \bigvee A \bigvee b\ c = (\lambda x : A.\ b) \curlyvee \bigvee x \bigvee A \bigvee B\ c = (\Pi x : A.\ B)$ [Lemma 1.15, part 2, and Definition 2.1].
-   4. Case: $c = E,$ for one of the five equations, and for some objects for which the letters in $E$ stand. The steps are the same in all five cases. Take such objects.
+   3. $\bigvee x\ c = x \curlyvee \bigvee i\ c = \mathsf U_i \curlyvee \bigvee j\ c = \mathsf c_j \curlyvee \bigvee j\ c = \mathsf r_j \curlyvee c = \mathsf{end} \curlyvee \bigvee a \bigvee b\ c = (a\ b) \curlyvee \bigvee C \bigvee B\ c = (C \mid B) \curlyvee \bigvee x \bigvee A \bigvee b\ c = (\lambda x : A.\ b) \curlyvee \bigvee x \bigvee A \bigvee B\ c = (\Pi x : A.\ B) \curlyvee \bigvee x \bigvee A \bigvee B\ c = (\mu x : A.\ B)$ [Lemma 1.15, part 2, and Definition 2.1].
+   4. Case: $c = E,$ for one of the ten equations, and for some objects for which the letters in $E$ stand. The steps are the same in all ten cases. Take such objects.
       1. $\bigvee m\ |c| = m + 1$ [from 3.6]. Take such an $m.$
       2. $\bigvee j\ k = (m + 1) + j \curlywedge \bigvee j'\ l = (m + 1) + j'$ [Definition 1.8 and equality, from 5.4.1 and the supposition 5.2]. Take such $j$ and $j'.$
       3. $k = (m + j) + 1 \curlywedge l = (m + j') + 1$ [sums, from 5.4.2].
@@ -612,13 +676,13 @@ where the letter $c$ stands for expressions.
       10. $R_{m + j} = R_{m + j'}$ [equality, from 5.4.8].
       11. $G(k, c, r) = G(l, c, r)$ [equality, from 5.4.3, 5.4.9 and 5.4.10].
       12. $G(k, c, r) = G(l, c, r)$ [by $\bigvee$ elimination, which ends the choices in 5.4, 5.4.1 and 5.4.2, from 5.4.11. The letters in $E$ and the letters $m,$ $j$ and $j'$ are not free in this statement].
-   5. $G(k, c, r) = G(l, c, r)$ [by $\curlyvee$ elimination on 5.3. All five cases end with this statement: 5.4.12].
+   5. $G(k, c, r) = G(l, c, r)$ [by $\curlyvee$ elimination on 5.3. All ten cases end with this statement: 5.4.12].
    6. $|c| \le n + 1 \curlywedge |c| \le k \curlywedge |c| \le l \Rightarrow G(k, c, r) = G(l, c, r)$ [by $\Rightarrow$ introduction, which ends the supposition 5.2].
    7. $N(n + 1)$ [by $\bigwedge$ introduction, announced in 5.2].
    8. $N(n) \Rightarrow N(n + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 5.1].
    9. $\bigwedge n\ (N(n) \Rightarrow N(n + 1))$ [by $\bigwedge$ introduction, announced in 5.1].
 6. $\bigwedge n\ N(n)$ [Induction (§1.1), from 4.10 and 5.9].
-7. We show that each of the five equations $F(E, r) = R$ is true.
+7. We show that each of the ten equations $F(E, r) = R$ is true.
    1. Let the letters in $E$ and $r$ stand for any objects of their kinds.
    2. $\bigvee m\ |E| = m + 1$ [from 3.6, with $E$ for $c$]. Take such an $m.$
    3. $F(E, r) = G(m + 1, E, r)$ [definition of $F$ and equality, from 7.2].
@@ -739,10 +803,12 @@ otherwise:
 | $e$ | Statement |
 |---|---|
 | a variable $y$ | $y = x$ |
-| $\mathsf U_i$ | $\sharp$ |
+| any other single sign | $\sharp$ |
 | $(a\ b)$ | $\mathrm{Free}(x, a) \curlyvee \mathrm{Free}(x, b)$ |
+| $(C \mid B)$ | $\mathrm{Free}(x, C) \curlyvee \mathrm{Free}(x, B)$ |
 | $(\lambda y : A.\ b)$ | $\mathrm{Free}(x, A) \curlyvee y \ne x \curlywedge \mathrm{Free}(x, b)$ |
 | $(\Pi y : A.\ B)$ | $\mathrm{Free}(x, A) \curlyvee y \ne x \curlywedge \mathrm{Free}(x, B)$ |
+| $(\mu y : A.\ B)$ | $\mathrm{Free}(x, A) \curlyvee y \ne x \curlywedge \mathrm{Free}(x, B)$ |
 
 This definition is allowed by Lemma 2.3. For example, $\mathrm{Free}(x, a)$ in the third row stands
 for $\mathrm{free}(a, x) = 1,$ and $a$ is a direct part of $(a\ b).$ The statements are decidable
@@ -750,9 +816,9 @@ for $\mathrm{free}(a, x) = 1,$ and $a$ is a direct part of $(a\ b).$ The stateme
 $P$ is the statement in the second column. $\mathrm{Free}(x, e)$ is also decidable, because it is an
 equation between numbers.
 
-In $(\lambda x : A.\ b)$ and $(\Pi x : A.\ B),$ we call $x$ the ***bound*** variable. The bound
-variable only shows where the argument is used in $b$ or $B.$ So
-$\lambda \mathsf v_0 : \mathsf U_0.\ \mathsf v_0$ and
+In $(\lambda x : A.\ b),$ $(\Pi x : A.\ B)$ and $(\mu x : A.\ B),$ we call $x$ the ***bound***
+variable. In the first two forms, the bound variable only shows where the argument is used in $b$ or
+$B.$ So $\lambda \mathsf v_0 : \mathsf U_0.\ \mathsf v_0$ and
 $\lambda \mathsf v_1 : \mathsf U_0.\ \mathsf v_1$ stand for the same function.
 
 **Example.** $\mathsf v_0$ is free in $\lambda \mathsf v_0 : \mathsf v_0.\ \mathsf v_0,$ because it
@@ -768,10 +834,12 @@ applies only to the expression directly before it.
 | $b$ | $b\langle z/y \rangle$ |
 |---|---|
 | a variable $x$ | $z$ if $x = y,$ and $x$ otherwise |
-| $\mathsf U_i$ | $\mathsf U_i$ |
+| any other single sign | the same sign |
 | $(d\ f)$ | $(d\langle z/y \rangle\ f\langle z/y \rangle)$ |
+| $(C \mid B)$ | $(C\langle z/y \rangle \mid B\langle z/y \rangle)$ |
 | $(\lambda x : A.\ d)$ | $(\lambda x : A\langle z/y \rangle.\ d)$ if $x = y,$ and $(\lambda x : A\langle z/y \rangle.\ d\langle z/y \rangle)$ otherwise |
 | $(\Pi x : A.\ d)$ | as for $\lambda,$ with $\Pi$ in place of $\lambda$ |
+| $(\mu x : A.\ d)$ | as for $\lambda,$ with $\mu$ in place of $\lambda$ |
 
 We use $b\langle z/y \rangle$ only if $z$ does not occur in $b.$
 
@@ -800,12 +868,12 @@ $\mathrm{Expr}(b\langle z/y\rangle) \curlywedge |b\langle z/y\rangle | = |b|,$ f
       3. $P(x)$ [equality and conjunctions, from 2.4.1 and 2.4.2].
    5. $P(x)$ [by $\curlyvee$ elimination on 2.2. Both cases end with this statement: 2.3.4 and 2.4.3].
    6. $\bigwedge x\ P(x)$ [by $\bigwedge$ introduction, announced in 2.1].
-3. *Universe signs.*
-   1. Let $i$ be any number.
-   2. $\mathsf U_i\langle z/y\rangle = \mathsf U_i$ [Definition 2.5].
-   3. $\mathrm{Expr}(\mathsf U_i)$ [Definition 2.1].
-   4. $P(\mathsf U_i)$ [equality and conjunctions, from 3.2 and 3.3].
-   5. $\bigwedge i\ P(\mathsf U_i)$ [by $\bigwedge$ introduction, announced in 3.1].
+3. *Other single signs.*
+   1. Let $i$ be any number, and let $q$ be any of the signs $\mathsf U_i,$ $\mathsf c_i,$ $\mathsf r_i$ and $\mathsf{end}.$
+   2. $q\langle z/y\rangle = q$ [Definition 2.5].
+   3. $\mathrm{Expr}(q)$ [Definition 2.1].
+   4. $P(q)$ [equality and conjunctions, from 3.2 and 3.3].
+   5. $\bigwedge i\ (P(\mathsf U_i) \curlywedge P(\mathsf c_i) \curlywedge P(\mathsf r_i)) \curlywedge P(\mathsf{end})$ [by $\bigwedge$ introduction, announced in 3.1, and conjunctions, from 3.4 for each of the four signs].
 4. *Applications.*
    1. Let $d$ and $f$ be any expressions, and suppose that $P(d) \curlywedge P(f)$ (the induction hypothesis).
    2. $(d\ f)\langle z/y\rangle = (d\langle z/y\rangle\ f\langle z/y\rangle)$ [Definition 2.5].
@@ -833,8 +901,18 @@ $\mathrm{Expr}(b\langle z/y\rangle) \curlywedge |b\langle z/y\rangle | = |b|,$ f
    8. $\bigwedge x \bigwedge A \bigwedge d\ (P(A) \curlywedge P(d) \Rightarrow P((\lambda x : A.\ d)))$ [by $\bigwedge$ introduction, announced in 5.1].
 6. *Function types.* The steps are those of 5, with $\Pi$ for $\lambda.$ They end with:
    1. $\bigwedge x \bigwedge A \bigwedge d\ (P(A) \curlywedge P(d) \Rightarrow P((\Pi x : A.\ d)))$ [the steps 5.1 to 5.8, with $\Pi$ for $\lambda$].
-7. $\bigwedge b\ P(b)$ [induction on expressions, from 2.6, 3.5, 4.7, 5.8 and 6.1].
-8. $\bigwedge y \bigwedge z \bigwedge b\ P(b)$ [by $\bigwedge$ introduction, announced in 1, from 7]. ∎
+7. *Expressions with* $\mu.$ The steps are those of 5, with $\mu$ for $\lambda.$ They end with:
+   1. $\bigwedge x \bigwedge A \bigwedge d\ (P(A) \curlywedge P(d) \Rightarrow P((\mu x : A.\ d)))$ [the steps 5.1 to 5.8, with $\mu$ for $\lambda$].
+8. *Bar forms.*
+   1. Let $C$ and $B$ be any expressions, and suppose that $P(C) \curlywedge P(B)$ (the induction hypothesis).
+   2. $(C \mid B)\langle z/y\rangle = (C\langle z/y\rangle \mid B\langle z/y\rangle)$ [Definition 2.5].
+   3. $\mathrm{Expr}((C\langle z/y\rangle \mid B\langle z/y\rangle))$ [Definition 2.1, from the supposition 8.1].
+   4. $|(C\langle z/y\rangle \mid B\langle z/y\rangle)| = 2 + |C\langle z/y\rangle | + |B\langle z/y\rangle | + 1 \curlywedge |(C \mid B)| = 2 + |C| + |B| + 1$ [Lemma 1.9, part 3, and Definition 1.12].
+   5. $P((C \mid B))$ [equality and conjunctions, from 8.2, 8.3, 8.4 and the supposition 8.1].
+   6. $P(C) \curlywedge P(B) \Rightarrow P((C \mid B))$ [by $\Rightarrow$ introduction, which ends the supposition 8.1].
+   7. $\bigwedge C \bigwedge B\ (P(C) \curlywedge P(B) \Rightarrow P((C \mid B)))$ [by $\bigwedge$ introduction, announced in 8.1].
+9. $\bigwedge b\ P(b)$ [induction on expressions, from 2.6, 3.5, 4.7, 5.8, 6.1, 7.1 and 8.7].
+10. $\bigwedge y \bigwedge z \bigwedge b\ P(b)$ [by $\bigwedge$ introduction, announced in 1, from 9]. ∎
 
 **The problem that substitution has to solve.** To substitute $c$ for $x$ in $a$ means to put $c$ in
 place of $x$ wherever $x$ is free in $a.$ But if we do only this, a variable that is free in $c$ can
@@ -848,24 +926,26 @@ variable has to be renamed first.
 $c$ for a variable $x$ in an expression $a$ is defined by recursion on expressions. Here, $[c/x]$
 applies only to the expression directly before it.
 
-If $x$ is not free in $a,$ then $a[c/x]$ is $a.$ If $x$ is free in $a,$ then $a$ is not a universe
-sign, and $a[c/x]$ is given by this table:
+If $x$ is not free in $a,$ then $a[c/x]$ is $a.$ If $x$ is free in $a,$ then $a$ is $x$ or one of
+the last five forms of Definition 2.1, and $a[c/x]$ is given by this table:
 
 | $a$ | Condition | $a[c/x]$ |
 |---|---|---|
 | $x$ | | $c$ |
 | $(d\ f)$ | | $(d[c/x]\ f[c/x])$ |
+| $(C \mid B)$ | | $(C[c/x] \mid B[c/x])$ |
 | $(\lambda y : A.\ b)$ | 1. $y = x \curlyvee \sim\negthinspace \mathrm{Free}(x, b)$ | $(\lambda y : A[c/x].\ b)$ |
 | | 2. otherwise, if $\sim\negthinspace \mathrm{Free}(y, c)$ | $(\lambda y : A[c/x].\ b[c/x])$ |
 | | 3. otherwise | $(\lambda z : A[c/x].\ b\langle z/y \rangle[c/x]),$ where $z$ is the new variable for the string $b\ c$ |
 | $(\Pi y : A.\ b)$ | as for $\lambda$ | as for $\lambda,$ with $\Pi$ in place of $\lambda$ |
+| $(\mu y : A.\ b)$ | as for $\lambda$ | as for $\lambda,$ with $\mu$ in place of $\lambda$ |
 
 Definition 2.6 is allowed by Lemma 2.3:
 
 - The conditions are decidable [Definition 2.4, and Lemmas 1.4 and 1.5].
-- $[c/x]$ is applied to direct parts of $a,$ and in condition 3 to $b\langle z/y \rangle.$ The direct
-  parts of $a$ are shorter than $a.$ $b\langle z/y \rangle$ is an expression with the same length as
-  $b$ [Lemma 2.5], so it is shorter than $a$ too.
+- $[c/x]$ is applied to direct parts of $a,$ and in condition 3 to $b\langle z/y \rangle.$ The
+  direct parts of $a$ are shorter than $a.$ $b\langle z/y \rangle$ is an expression with the same
+  length as $b$ [Lemma 2.5], so it is shorter than $a$ too.
 
 In condition 3, $z$ occurs neither in $b$ nor in $c$ [Lemma 2.4, and Lemma 1.13, part 3].
 
@@ -909,7 +989,7 @@ $\mathsf v_2.$
       7. $\bigwedge e\ (|e| < |a| \Rightarrow \mathrm{Expr}(e[c/x]))$ [by $\bigwedge$ introduction, announced in 3.3.1].
    4. $\mathrm{Free}(x, a) \curlyvee \sim\negthinspace \mathrm{Free}(x, a)$ [Lemma 1.3, part 1, because this is decidable (§2.6)].
    5. Case: $\mathrm{Free}(x, a).$
-      1. $\bigvee y\ a = y \curlyvee \bigvee i\ a = \mathsf U_i \curlyvee \bigvee d \bigvee f\ a = (d\ f) \curlyvee \bigvee y \bigvee A \bigvee b\ a = (\lambda y : A.\ b) \curlyvee \bigvee y \bigvee A \bigvee b\ a = (\Pi y : A.\ b)$ [Lemma 1.15, part 2, and Definition 2.1].
+      1. $\bigvee y\ a = y \curlyvee \bigvee i\ a = \mathsf U_i \curlyvee \bigvee d \bigvee f\ a = (d\ f) \curlyvee \bigvee y \bigvee A \bigvee b\ a = (\lambda y : A.\ b) \curlyvee \bigvee y \bigvee A \bigvee b\ a = (\Pi y : A.\ b) \curlyvee \bigvee j\ a = \mathsf c_j \curlyvee \bigvee j\ a = \mathsf r_j \curlyvee a = \mathsf{end} \curlyvee \bigvee C \bigvee B\ a = (C \mid B) \curlyvee \bigvee y \bigvee A \bigvee b\ a = (\mu y : A.\ b)$ [Lemma 1.15, part 2, and Definition 2.1].
       2. Case: $\bigvee y\ a = y.$ Take such a $y.$
          1. $y = x$ [Definition 2.4, from the case 3.5 and the case 3.5.2].
          2. $a[c/x] = c$ [Definition 2.6 and equality, from 3.5.2.1, the case 3.5 and the case 3.5.2].
@@ -951,11 +1031,21 @@ $\mathsf v_2.$
          7. $\mathrm{Expr}(a[c/x])$ [by $\bigvee$ elimination, which ends the choice in 3.5.5, from 3.5.5.6. The letters $y,$ $A$ and $b$ are not free in this statement].
       6. Case: $\bigvee y \bigvee A \bigvee b\ a = (\Pi y : A.\ b).$
          1. $\mathrm{Expr}(a[c/x])$ [the steps 3.5.5.1 to 3.5.5.7, with $\Pi$ for $\lambda$].
-      7. $\mathrm{Expr}(a[c/x])$ [by $\curlyvee$ elimination on 3.5.1. All cases end with this statement: 3.5.2.4, 3.5.3.4, 3.5.4.5, 3.5.5.7 and 3.5.6.1].
+      7. Case: $\bigvee j\ a = \mathsf c_j.$
+         1. $\mathrm{Expr}(a[c/x])$ [the steps 3.5.3.1 to 3.5.3.4, with $\mathsf c_j$ for $\mathsf U_i$].
+      8. Case: $\bigvee j\ a = \mathsf r_j.$
+         1. $\mathrm{Expr}(a[c/x])$ [the steps 3.5.3.1 to 3.5.3.4, with $\mathsf r_j$ for $\mathsf U_i$].
+      9. Case: $a = \mathsf{end}.$
+         1. $\mathrm{Expr}(a[c/x])$ [the steps 3.5.3.1 to 3.5.3.3, with $\mathsf{end}$ for $\mathsf U_i$].
+      10. Case: $\bigvee C \bigvee B\ a = (C \mid B).$
+          1. $\mathrm{Expr}(a[c/x])$ [the steps 3.5.4.1 to 3.5.4.5, with $C$ and $B$ for $d$ and $f,$ and $(C \mid B)$ for $(d\ f)$].
+      11. Case: $\bigvee y \bigvee A \bigvee b\ a = (\mu y : A.\ b).$
+          1. $\mathrm{Expr}(a[c/x])$ [the steps 3.5.5.1 to 3.5.5.7, with $\mu$ for $\lambda$].
+      12. $\mathrm{Expr}(a[c/x])$ [by $\curlyvee$ elimination on 3.5.1. All cases end with this statement: 3.5.2.4, 3.5.3.4, 3.5.4.5, 3.5.5.7, 3.5.6.1, 3.5.7.1, 3.5.8.1, 3.5.9.1, 3.5.10.1 and 3.5.11.1].
    6. Case: $\sim\negthinspace \mathrm{Free}(x, a).$
       1. $a[c/x] = a$ [Definition 2.6, from the case 3.6].
       2. $\mathrm{Expr}(a[c/x])$ [equality, from 3.6.1 and 3.2].
-   7. $\mathrm{Expr}(a[c/x])$ [by $\curlyvee$ elimination on 3.4. Both cases end with this statement: 3.5.7 and 3.6.2].
+   7. $\mathrm{Expr}(a[c/x])$ [by $\curlyvee$ elimination on 3.4. Both cases end with this statement: 3.5.12 and 3.6.2].
    8. $|a| \le n + 1 \Rightarrow \mathrm{Expr}(a[c/x])$ [by $\Rightarrow$ introduction, which ends the supposition 3.2].
    9. $N(n + 1)$ [by $\bigwedge$ introduction, announced in 3.2].
    10. $N(n) \Rightarrow N(n + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
@@ -966,330 +1056,3 @@ $\mathsf v_2.$
 7. $\mathrm{Expr}(a[c/x])$ [from 4, with $|a|$ for $n,$ and from 5 and 6].
 8. $\bigwedge a\ \mathrm{Expr}(a[c/x])$ [by $\bigwedge$ introduction, announced in 5].
 9. $\bigwedge x \bigwedge c \bigwedge a\ \mathrm{Expr}(a[c/x])$ [by $\bigwedge$ introduction, announced in 1]. ∎
-
-# Chapter 3. Judgments and derivations
-
-This chapter gives the rules of $\mathbf T.$ The statements of $\mathbf T$ are called *judgments*
-(Definition 3.2). Many of them say that something is an element of a certain type. The rules say
-which statements of $\mathbf T$ may be concluded from which others. This chapter has four sections:
-
-- *Contexts and judgments* (§3.1);
-- *Derivations and rules* (§3.2), where a *derivation* is defined (Definition 3.3);
-- *Example: the identity function* (§3.3);
-- *Checking a derivation* (§3.4).
-
-## 3.1 Contexts and judgments
-
-**Definition 3.1 (context).** A ***declaration*** is a string of signs $x : A,$ where $x$ is a
-variable and $A$ an expression. A variable $x$ is ***declared*** in a list of declarations if
-$x : A$ is an entry of the list for some $A.$ A ***context*** is a list of declarations in which no
-variable is declared twice. That is, if the context is $s, x : A, t,$ then $x$ is declared neither
-in $s$ nor in $t.$
-
-The letters $\Gamma$ and $\Delta$ range over contexts. We write $\cdot$ for the empty context, and
-$\Gamma, x : A$ for $\Gamma$ with the declaration $x : A$ added at the end. $\Gamma, x : A$ is a
-context only if $x$ is not declared in $\Gamma.$
-
-A context says which variables may be used. For each of these variables, the context also names a
-type, and the variable stands for any element of this type. The type in a declaration may contain
-variables that are declared earlier in the context. For example, in the context
-$\mathsf v_0 : \mathsf U_0, \mathsf v_1 : \mathsf v_0,$ the variable $\mathsf v_0$ stands for any
-type in $\mathsf U_0,$ and $\mathsf v_1$ for any element of this type.
-
-**Definition 3.2 (judgment).** A ***judgment*** has one of the three forms in the table. If $\Gamma$
-is empty, nothing is written before $\vdash.$
-
-| Judgment | Says that |
-|---|---|
-| $\Gamma\ \mathsf{ctx}$ | every expression after a colon in $\Gamma$ stands for a type |
-| $\Gamma \vdash a : A$ | $a$ is an element of the type $A$ |
-| $\Gamma \vdash a \equiv b : A$ | $a$ and $b$ are elements of the type $A,$ and are equal |
-
-A judgment is a list of strings of signs: the declarations of $\Gamma,$ and then one more entry.
-This last entry is $\mathsf{ctx},$ $\vdash a : A$ or $\vdash a \equiv b : A.$ We do not write a
-comma before it. The signs $\mathsf{ctx},$ $\vdash$ and $\equiv$ are used only to write judgments.
-
-Judgments of the last two forms speak about all elements for which the variables declared in
-$\Gamma$ can stand. What a judgment says helps the reader to understand the rules, but the rules do
-not use it.
-
-In a judgment of the last form, $: A$ belongs to both $a$ and $b.$ The judgment does not say that
-$a \equiv b$ is an element of $A.$ There is no expression $a \equiv b$ in $\mathbf T,$ because
-$\equiv$ is used only to write judgments.
-
-**Example.** The following is a judgment:
-
-$$\mathsf v_0 : \mathsf U_0, \mathsf v_1 : \mathsf v_0 \vdash \mathsf v_1 : \mathsf v_0$$
-
-The judgment says: whatever type $\mathsf v_0$ in $\mathsf U_0$ and whatever element $\mathsf v_1$
-of $\mathsf v_0$ are given, $\mathsf v_1$ is an element of $\mathsf v_0.$
-
-**Remark.** Whether something is a judgment depends only on how it is written. What it says need not
-be correct. For example, $\vdash \mathsf U_1 : \mathsf U_0$ is a judgment, although $\mathsf U_1$ is
-not meant to be an element of $\mathsf U_0.$
-
-## 3.2 Derivations and rules
-
-This section has four parts: *Contexts and variables* (§3.2.1), *Types* (§3.2.2), *Functions*
-(§3.2.3), and *Equality* (§3.2.4).
-
-**How to read the rules.** The rules are given in the four tables of §3.2.1 to §3.2.4. Each row is
-one rule. The judgments in the second column are called the ***premises*** of the rule, and the
-judgment in the last column is called its ***conclusion***. The second column can also contain other
-conditions. The rule says, for any choice of what its letters stand for: if the other conditions are
-fulfilled, the conclusion follows from the premises. The letter $J$ stands for $a : A$ or
-$a \equiv b : A,$ that is, for what comes after $\vdash$ in a judgment. $J[c/x]$ is $J$ with the
-substitution $[c/x]$ carried out in each of its expressions.
-
-**Definition 3.3 (derivation).** The ***derivable*** judgments are defined inductively (Definition
-1.16) by these rules. A judgment follows from a list of judgments if it is the conclusion of a rule
-whose premises are entries of the list, and whose other conditions are fulfilled. A ***derivation***
-is a construction for this definition: a list of judgments in which each one follows from those
-before it. It is written as a list of numbered steps.
-
-### 3.2.1 Contexts and variables
-
-| Rule | Premises | Conclusion |
-|---|---|---|
-| Empty context | none | $\cdot\ \mathsf{ctx}$ |
-| Declaration | $\Gamma \vdash A : \mathsf U_i,$ and $x$ is not declared in $\Gamma$ | $\Gamma, x : A\ \mathsf{ctx}$ |
-| Variable | $\Gamma\ \mathsf{ctx},$ and $x : A$ is in $\Gamma$ | $\Gamma \vdash x : A$ |
-| Weakening | $\Gamma \vdash J$ and $\Delta\ \mathsf{ctx},$ and every declaration of $\Gamma$ is in $\Delta$ | $\Delta \vdash J$ |
-| Substitution | $\Gamma, x : A \vdash J$ and $\Gamma \vdash c : A$ | $\Gamma \vdash J[c/x]$ |
-
-- *Declaration* extends a context. The expression after the new colon has been shown to be an
-  element of a universe, and so to stand for a type.
-- *Weakening* says that what has been derived stays correct if more variables are declared.
-- *Substitution* says that what has been derived for any element $x$ of $A$ is correct for $c.$
-
-### 3.2.2 Types
-
-| Rule | Premises | Conclusion |
-|---|---|---|
-| Universe | $\Gamma\ \mathsf{ctx}$ | $\Gamma \vdash \mathsf U_i : \mathsf U_{i+1}$ |
-| Function type | $\Gamma \vdash A : \mathsf U_i$ and $\Gamma, x : A \vdash B : \mathsf U_j,$ where $k$ is $\mathrm{max}(i, j)$ | $\Gamma \vdash (\Pi x : A.\ B) : \mathsf U_k$ |
-| Conversion | $\Gamma \vdash a : A$ and $\Gamma \vdash A \equiv B : \mathsf U_i$ | $\Gamma \vdash a : B$ |
-
-- *Universe.* Each universe is an element of the next one, and not of itself. If there were also a
-  rule for $\mathsf U_0 : \mathsf U_0,$ the type $\Pi \mathsf v_0 : \mathsf U_0.\ \mathsf v_0$ would
-  have an element: a function that gives an element of every type in $\mathsf U_0.$ This is known as
-  Girard's paradox. We do not prove it here.
-- *Function type.* $k$ is the larger of $i$ and $j$ (Definition 1.11). So a function type belongs to a
-  universe that is at least as high as the universes of $A$ and $B.$
-- *Conversion.* Different expressions $A$ and $B$ can stand for the same type. The rule says that
-  every element of $A$ is then an element of $B.$ An example is given in §3.2.3.
-
-### 3.2.3 Functions
-
-| Rule | Premises | Conclusion |
-|---|---|---|
-| Introduction | $\Gamma, x : A \vdash b : B$ | $\Gamma \vdash (\lambda x : A.\ b) : (\Pi x : A.\ B)$ |
-| Elimination | $\Gamma \vdash f : (\Pi x : A.\ B)$ and $\Gamma \vdash a : A$ | $\Gamma \vdash (f\ a) : B[a/x]$ |
-| Computation | $\Gamma, x : A \vdash b : B$ and $\Gamma \vdash a : A$ | $\Gamma \vdash ((\lambda x : A.\ b)\ a) \equiv b[a/x] : B[a/x]$ |
-| Uniqueness | $\Gamma \vdash f : (\Pi x : A.\ B),$ and $x$ is not free in $f$ | $\Gamma \vdash f \equiv (\lambda x : A.\ (f\ x)) : (\Pi x : A.\ B)$ |
-
-- *Introduction.* To define a function on $A,$ we give its value $b$ for any element $x$ of $A.$
-- *Elimination.* A function can be applied to any element $a$ of $A.$ The type of the value is $B$
-  with $a$ in place of $x.$ This is where the type of a value can depend on the argument.
-- *Computation.* The value of the function $\lambda x : A.\ b$ for $a$ is $b$ with $a$ in place of
-  $x.$ For example, let $A$ be $(\lambda \mathsf v_0 : \mathsf U_1.\ \mathsf v_0)\ \mathsf U_0.$ The
-  rule gives $\vdash A \equiv \mathsf U_0 : \mathsf U_1.$ By the rule *Conversion*, every element of
-  $A$ is then an element of $\mathsf U_0.$
-- *Uniqueness.* A function is determined by its values: $f$ is equal to the function whose value for
-  each $x$ is $f\ x.$
-
-### 3.2.4 Equality
-
-| Rule | Premises | Conclusion |
-|---|---|---|
-| Reflexivity | $\Gamma \vdash a : A$ | $\Gamma \vdash a \equiv a : A$ |
-| Symmetry | $\Gamma \vdash a \equiv b : A$ | $\Gamma \vdash b \equiv a : A$ |
-| Transitivity | $\Gamma \vdash a \equiv b : A$ and $\Gamma \vdash b \equiv c : A$ | $\Gamma \vdash a \equiv c : A$ |
-| Right side | $\Gamma \vdash a \equiv b : A$ | $\Gamma \vdash b : A$ |
-| Conversion of equations | $\Gamma \vdash a \equiv b : A$ and $\Gamma \vdash A \equiv B : \mathsf U_i$ | $\Gamma \vdash a \equiv b : B$ |
-| Renaming in functions | $\Gamma \vdash (\lambda x : A.\ b) : C,$ and $z$ does not occur in $b$ | $\Gamma \vdash (\lambda x : A.\ b) \equiv (\lambda z : A.\ b\langle z/x \rangle) : C$ |
-| Renaming in types | $\Gamma \vdash (\Pi x : A.\ B) : C,$ and $z$ does not occur in $B$ | $\Gamma \vdash (\Pi x : A.\ B) \equiv (\Pi z : A.\ B\langle z/x \rangle) : C$ |
-| Equal applications | $\Gamma \vdash f \equiv g : (\Pi x : A.\ B)$ and $\Gamma \vdash a \equiv b : A$ | $\Gamma \vdash (f\ a) \equiv (g\ b) : B[a/x]$ |
-| Equal functions | $\Gamma \vdash A \equiv A' : \mathsf U_i$ and $\Gamma, x : A \vdash b \equiv b' : B$ | $\Gamma \vdash (\lambda x : A.\ b) \equiv (\lambda x : A'.\ b') : (\Pi x : A.\ B)$ |
-| Equal function types | $\Gamma \vdash A \equiv A' : \mathsf U_i$ and $\Gamma, x : A \vdash B \equiv B' : \mathsf U_j,$ with $k$ as in the rule Function type | $\Gamma \vdash (\Pi x : A.\ B) \equiv (\Pi x : A'.\ B') : \mathsf U_k$ |
-
-- *Right side.* The left side of an equation is an element of $A$ too: use Symmetry, and then Right
-  side.
-- *Renaming in functions* and *Renaming in types* say that the name of a bound variable does not
-  matter.
-- *The last three rules* allow us to compute in the direct parts of an expression.
-
-**Remark.** Substitution can turn an arrow into a function type that is not an arrow. For example,
-$\mathsf v_0 \to \mathsf v_0$ stands for $\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0.$ The
-substitution $[\mathsf v_2/\mathsf v_0]$ gives $\Pi \mathsf v_1 : \mathsf v_2.\ \mathsf v_2.$ But
-$\mathsf v_2 \to \mathsf v_2$ stands for $\Pi \mathsf v_3 : \mathsf v_2.\ \mathsf v_2.$ The types
-$\Pi \mathsf v_1 : \mathsf v_2.\ \mathsf v_2$ and $\Pi \mathsf v_3 : \mathsf v_2.\ \mathsf v_2$
-differ only in the name of the bound variable. The rule *Renaming in types* is used to conclude that
-the two types are equal.
-
-## 3.3 Example: the identity function
-
-This section has three parts: *The function and its type* (§3.3.1), *The universe of the type*
-(§3.3.2), and *Computing a value* (§3.3.3).
-
-The function in the last example of §2.1 is called the ***identity function***. We write
-$\mathsf{id}$ for the expression
-
-$$\lambda \mathsf v_0 : \mathsf U_0.\ \lambda \mathsf v_1 : \mathsf v_0.\ \mathsf v_1$$
-
-The identity function takes a type $\mathsf v_0$ in $\mathsf U_0$ and an element $\mathsf v_1$ of
-this type, and gives $\mathsf v_1.$ The three parts of this section form one derivation. Each step
-names its rule and the earlier steps from which it follows.
-
-### 3.3.1 The function and its type
-
-1. $\cdot\ \mathsf{ctx}$ [Empty context].
-2. $\vdash \mathsf U_0 : \mathsf U_1$ [Universe, from 1].
-3. $\mathsf v_0 : \mathsf U_0\ \mathsf{ctx}$ [Declaration, from 2].
-4. $\mathsf v_0 : \mathsf U_0 \vdash \mathsf v_0 : \mathsf U_0$ [Variable, from 3].
-5. $\mathsf v_0 : \mathsf U_0, \mathsf v_1 : \mathsf v_0\ \mathsf{ctx}$ [Declaration, from 4].
-6. $\mathsf v_0 : \mathsf U_0, \mathsf v_1 : \mathsf v_0 \vdash \mathsf v_1 : \mathsf v_0$ [Variable, from 5].
-7. $\mathsf v_0 : \mathsf U_0 \vdash (\lambda \mathsf v_1 : \mathsf v_0.\ \mathsf v_1) : (\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0)$ [Introduction, from 6].
-8. $\vdash \mathsf{id} : (\Pi \mathsf v_0 : \mathsf U_0.\ \Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0)$ [Introduction, from 7].
-
-By §2.5, the type in step 8 can also be written
-$\Pi \mathsf v_0 : \mathsf U_0.\ \mathsf v_0 \to \mathsf v_0.$
-
-### 3.3.2 The universe of the type
-
-We show that the type of $\mathsf{id}$ is an element of $\mathsf U_1.$
-
-9. $\mathsf v_0 : \mathsf U_0, \mathsf v_1 : \mathsf v_0 \vdash \mathsf v_0 : \mathsf U_0$ [Variable, from 5].
-10. $\mathsf v_0 : \mathsf U_0 \vdash (\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0) : \mathsf U_0$ [Function type, from 4 and 9].
-11. $\vdash (\Pi \mathsf v_0 : \mathsf U_0.\ \Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0) : \mathsf U_1$ [Function type, from 2 and 10].
-
-**Remark.** In step 11, the rule Function type gives $\mathsf U_1,$ and not $\mathsf U_0,$ because
-$\mathsf U_0$ is an element of $\mathsf U_1$ (step 2). To apply $\mathsf{id}$ to its own type by the
-rule Elimination, we would need this type to be an element of $\mathsf U_0.$
-
-### 3.3.3 Computing a value
-
-We show that $\mathsf{id}\ \mathsf v_2\ \mathsf v_3$ is equal to $\mathsf v_3$ by computation, if
-$\mathsf v_3$ is an element of a type $\mathsf v_2$ in $\mathsf U_0.$ In the steps from 14 on,
-$\Gamma$ stands for the context $\mathsf v_2 : \mathsf U_0, \mathsf v_3 : \mathsf v_2.$
-
-12. $\mathsf v_2 : \mathsf U_0\ \mathsf{ctx}$ [Declaration, from 2].
-13. $\mathsf v_2 : \mathsf U_0 \vdash \mathsf v_2 : \mathsf U_0$ [Variable, from 12].
-14. $\Gamma\ \mathsf{ctx}$ [Declaration, from 13].
-15. $\Gamma \vdash \mathsf v_2 : \mathsf U_0$ [Variable, from 14].
-16. $\Gamma \vdash \mathsf v_3 : \mathsf v_2$ [Variable, from 14].
-17. $\Gamma \vdash \mathsf U_0 : \mathsf U_1$ [Universe, from 14].
-18. $\Gamma, \mathsf v_0 : \mathsf U_0\ \mathsf{ctx}$ [Declaration, from 17].
-19. $\Gamma, \mathsf v_0 : \mathsf U_0 \vdash (\lambda \mathsf v_1 : \mathsf v_0.\ \mathsf v_1) : (\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0)$ [Weakening, from 7 and 18].
-20. $\Gamma \vdash \mathsf{id}\ \mathsf v_2 \equiv (\lambda \mathsf v_1 : \mathsf v_2.\ \mathsf v_1) : (\Pi \mathsf v_1 : \mathsf v_2.\ \mathsf v_2)$ [Computation, from 19 and 15].
-21. $\Gamma, \mathsf v_1 : \mathsf v_2\ \mathsf{ctx}$ [Declaration, from 15].
-22. $\Gamma, \mathsf v_1 : \mathsf v_2 \vdash \mathsf v_1 : \mathsf v_2$ [Variable, from 21].
-23. $\Gamma \vdash (\lambda \mathsf v_1 : \mathsf v_2.\ \mathsf v_1)\ \mathsf v_3 \equiv \mathsf v_3 : \mathsf v_2$ [Computation, from 22 and 16].
-24. $\Gamma \vdash \mathsf v_3 \equiv \mathsf v_3 : \mathsf v_2$ [Reflexivity, from 16].
-25. $\Gamma \vdash \mathsf{id}\ \mathsf v_2\ \mathsf v_3 \equiv (\lambda \mathsf v_1 : \mathsf v_2.\ \mathsf v_1)\ \mathsf v_3 : \mathsf v_2$ [Equal applications, from 20 and 24].
-26. $\Gamma \vdash \mathsf{id}\ \mathsf v_2\ \mathsf v_3 \equiv \mathsf v_3 : \mathsf v_2$ [Transitivity, from 25 and 23].
-
-In words: step 20 computes the value of $\mathsf{id}$ for the type $\mathsf v_2,$ which is a
-function, and step 23 computes the value of this function for $\mathsf v_3.$
-
-## 3.4 Checking a derivation
-
-To check one step of a derivation, we do the following:
-
-1. We replace all abbreviations by the expressions for which they stand.
-2. We find what each letter of the rule stands for. For this, we compare the premises and the conclusion of the rule with the earlier steps that are named and with the step itself. By Lemma 2.2, there is only one way to split an expression into its direct parts. By Lemma 1.10, there is only one way to split a judgment into its context and its last entry, and a context into its last declaration and the rest.
-3. We carry out the substitutions and renamings that the rule contains. We see whether the results are the same strings of signs as those in the step (Lemma 1.12).
-4. We check the other conditions of the rule, for example that a variable is not declared in $\Gamma.$
-
-All of this is done by calculating values of functions of the Description and comparing strings of
-signs. What the expressions stand for is never used.
-
-**Example.** The table shows what the letters stand for in two steps of §3.3:
-
-| | Step 8, by Introduction | Step 20, by Computation |
-|---|---|---|
-| $\Gamma$ | $\cdot$ | $\mathsf v_2 : \mathsf U_0, \mathsf v_3 : \mathsf v_2$ |
-| $x$ | $\mathsf v_0$ | $\mathsf v_0$ |
-| $A$ | $\mathsf U_0$ | $\mathsf U_0$ |
-| $b$ | $\lambda \mathsf v_1 : \mathsf v_0.\ \mathsf v_1$ | $\lambda \mathsf v_1 : \mathsf v_0.\ \mathsf v_1$ |
-| $B$ | $\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0$ | $\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0$ |
-| $a$ | | $\mathsf v_2$ |
-| $b[a/x]$ | | $\lambda \mathsf v_1 : \mathsf v_2.\ \mathsf v_1$ |
-| $B[a/x]$ | | $\Pi \mathsf v_1 : \mathsf v_2.\ \mathsf v_2$ |
-
-- *Step 8.* The premise of Introduction, with these letters, is step 7. The conclusion is step 8,
-  since $\mathsf{id}$ stands for $\lambda x : A.\ b.$
-- *Step 20.* The premises of Computation are steps 19 and 15. In both substitutions, the bound
-  variable $\mathsf v_1$ is not free in $\mathsf v_2,$ so nothing is renamed. The conclusion is step
-  20.
-
-**Remark.** Checking a derivation is not the same as finding one. This chapter leaves
-open whether it is decidable if a given judgment is derivable.
-
-# Notes on the trial
-
-**What is left out.** The trial has only universes and function types. Data types, equality as a
-type and propositions as types would follow in chapters 4 to 6 of the proposed book. Also left out
-are statements about all derivations, for example that $A$ stands for a type whenever
-$\Gamma \vdash a : A$ is derivable. They would need proofs by induction on derivations.
-
-**What chapter 0 relies on.** Chapter 0 says that the rules of $\mathbf T$ do not change any more
-after they have been introduced, and that logics are introduced by defining types. Both statements
-are right because $\mathbf T$ gets a general form of inductive definitions (decision 5 in §8 of the
-proposal). This form is not part of the trial.
-
-**What became of the introduction of the earlier book.** The table shows where its parts are now:
-
-| Earlier book | Here |
-|---|---|
-| Theories | §0.1. New is the comparison of theories with axioms and theories of types. |
-| Object level and metatheory | §0.2 and §0.3. There are now three levels, because $\mathbf T$ is studied, and is also used to study others. |
-| Extending a theory | §0.3.3. $\mathbf M$ was extended by definitions with stipulations. In $\mathbf T,$ types and names are defined instead. |
-| Marks, symbols and strings | §0.4.1. The expressions of $\mathbf T$ do not speak about strings, so there are no two kinds of strings to keep apart. |
-| Object-level systems as strings | §0.3.3. The formulas of a logic are now elements of a type. |
-| Outside and inside; schematic letters | §0.3.1 and §0.4.2 |
-| Where the Description begins; the first three parts of the appendix | §0.5 |
-| The second layer: sets, interpretations, soundness and consistency | Left out. §0.6 says what is therefore not proved. |
-
-**What was checked.** These checks were made by a program written for this trial, which is not part
-of the repository. It reads the steps and tables from this text.
-
-- All 26 steps of §3.3 follow by the rules that they name, from the steps that they name.
-- The tables in §2.5, §2.7 and §3.4 are correct.
-- Lean accepts proofs of all lemmas of chapters 1 and 2. There, numbers, signs and lists are defined
-  anew, so that no other facts about them are used. For Lemma 2.3, only the case in which $F$ occurs
-  once on the right side was checked. For Lemmas 2.5 and 2.6, the equations of Definitions 2.4 to
-  2.6 are taken as given.
-- Another program checked the form of all proofs in chapters 1 and 2. Every step has a
-  justification. Every supposition, case, choice and announcement is ended by its rule. And no step
-  cites a step that depends on something that is no longer in force.
-- A third program read the statements of these proofs. Each of them can be read in only one way by
-  the order of strength (§1.1.4.2). For most of the steps that name a rule of logic, the program
-  compared the statement with the form that the rule requires. It does not check the steps that use
-  equality, definitions or lemmas, or the parts of the proof of Lemma 2.3 that are written in words.
-- The functions of chapter 1 were calculated for small arguments. Lemmas 2.1 and 2.4, and the table
-  in the proof of Lemma 2.3, were tested for about 11500 small expressions.
-- Substitution as in Definition 2.6 lets no free variable become bound. This was tested in 46272
-  cases.
-- Lean accepts the identity function with the type of step 8, and this type as an element of
-  $\mathsf U_1.$ It also accepts the equation of step 26. Lean writes `Type` for $\mathsf U_0$ and
-  `Type 1` for $\mathsf U_1.$
-
-Tests on small cases do not replace the proofs.
-
-**What the trial shows.**
-
-- *The base is small and exactly described.* The proofs of chapters 1 to 3 rest on what §1.1 takes
-  as given, under six names. In strength, this is Heyting arithmetic. Everything else is proved, so
-  chapter 1 has about 2100 lines, and section 0.1 of the earlier book has 162.
-- *The size is larger.* Chapters 2 and 3 have about 1200 lines. Sections 0.2 and 0.3 of the earlier
-  book, which do the same for $\mathbf M,$ have 662. The comparison is rough: they explain more, and
-  they contain derived rules, which are missing here. On the other hand, their proofs about formulas
-  are given in words, and the proofs here name each rule.
-- *The rules are heavier.* There are 22 rules, and 10 of them are about equality alone. In
-  $\mathbf M,$ there are 17 rules, and two are about equality. But $\mathbf M$ also needs axioms and
-  defining stipulations, which this trial does not have.
-- *Written derivations are long.* It takes 26 steps to define the identity function and to compute
-  one value. After chapter 3, the book would need a shorter way of writing them, or Lean.
-- *The hardest place is substitution* (§2.7), because of the renaming. The earlier chapter 0 has the
-  same difficulty with its quantifiers.

@@ -15,7 +15,7 @@ This section has five parts: *Objects* (§1.1.1), *Terms and equations* (§1.1.2
 definitions* (§1.1.3), *Statements* (§1.1.4), and *Logic and induction* (§1.1.5).
 
 Everything that is taken as given is listed under one of six names: *Numbers*, *Signs* and *Lists*
-(§1.1.1), *Functions* (Definition 1.3), and *Logic* and *Induction* (§1.1.5). Chapters 1 to 3 use
+(§1.1.1), *Functions* (Definition 1.3), and *Logic* and *Induction* (§1.1.5). Chapters 1 to 4 use
 nothing else, and cite these names.
 
 ### 1.1.1 Objects
@@ -39,11 +39,11 @@ We write 1 for $0 + 1,$ 2 for $1 + 1,$ and so on.
 **Signs.** $\mathbf T$ is written with signs. Their use is explained in chapter 2. The
 following is given:
 
-1. There are nine signs without a number: $\lambda,$ $\Pi,$ the opening and the closing parenthesis, the colon, the dot, $\vdash,$ $\equiv$ and $\mathsf{ctx}.$
-2. For every number $k,$ there are the two signs $\mathsf v_k$ and $\mathsf U_k.$
+1. There are twelve signs without a number: $\lambda,$ $\Pi,$ the opening and the closing parenthesis, the colon, the dot, $\vdash,$ $\equiv,$ $\mathsf{ctx},$ $\mu,$ the bar $\mid,$ and $\mathsf{end}.$
+2. For every number $k,$ there are the four signs $\mathsf v_k,$ $\mathsf U_k,$ $\mathsf c_k$ and $\mathsf r_k.$
 3. There are no other signs.
-4. The nine signs are different from each other, and from all $\mathsf v_k$ and $\mathsf U_k.$ No $\mathsf v_j$ is a $\mathsf U_k.$
-5. If $\mathsf v_j$ is $\mathsf v_k,$ then $j$ is $k.$ If $\mathsf U_j$ is $\mathsf U_k,$ then $j$ is $k.$
+4. The twelve signs are different from each other, and from all $\mathsf v_k,$ $\mathsf U_k,$ $\mathsf c_k$ and $\mathsf r_k.$ Two of these four signs that have different letters are different, whatever their numbers are. For example, no $\mathsf v_j$ is a $\mathsf U_k.$
+5. If $\mathsf v_j$ is $\mathsf v_k,$ then $j$ is $k.$ The same holds for $\mathsf U_j$ and $\mathsf U_k,$ for $\mathsf c_j$ and $\mathsf c_k,$ and for $\mathsf r_j$ and $\mathsf r_k.$
 
 The parentheses of $\mathbf T$ look like those of our own notation. Where they could be confused, we
 write $\ulcorner$ for the opening parenthesis of $\mathbf T,$ and $\urcorner$ for the closing one.
@@ -87,8 +87,8 @@ term has a kind. The letters $X,$ $Y$ and $Z$ stand for terms.
 | a letter for objects, such as $k,$ $p$ or $s$ | the kind of the objects for which it stands | |
 | $0$ | number | |
 | $X + 1$ | number | $X$ is a term of the kind number |
-| one of the nine signs without a number | sign | |
-| $\mathsf v_X$ and $\mathsf U_X$ | sign | $X$ is a term of the kind number |
+| one of the twelve signs without a number | sign | |
+| $\mathsf v_X,$ $\mathsf U_X,$ $\mathsf c_X$ and $\mathsf r_X$ | sign | $X$ is a term of the kind number |
 | $\varepsilon$ | list of $K$ | $K$ is any kind |
 | $X :: Y$ | list of $K$ | $X$ is a term of the kind $K,$ and $Y$ is a term of the kind list of $K$ |
 | $F,$ followed by one term for each argument of $F,$ in parentheses and separated by commas | the kind of the value of $F$ | each of these terms has the kind of the argument for which it stands |
@@ -183,7 +183,7 @@ defining equation for each form in the row of its kind:
 | Kind of the case argument | Forms of the case argument on the left side |
 |---|---|
 | number | $0,$ and $k + 1$ |
-| sign | each of the nine signs without a number, $\mathsf v_k,$ and $\mathsf U_k$ |
+| sign | each of the twelve signs without a number, $\mathsf v_k,$ $\mathsf U_k,$ $\mathsf c_k,$ and $\mathsf r_k$ |
 | list of $K$ | $\varepsilon,$ and $p :: s$ |
 
 On the left side, every other argument is a letter.
@@ -197,13 +197,15 @@ For example, $\mathrm{pred}(2)$ is 1. This is the second equation with 1 for $k,
 $1 + 1.$
 
 **Example.** The value of $\mathrm{index}$ is the number of a sign, and 0 if the sign has no number.
-The argument is a sign, and the value is a number. The table gives the eleven defining equations.
-The last row stands for nine of them, one for each sign without a number:
+The argument is a sign, and the value is a number. The table gives the 16 defining equations.
+The last row stands for twelve of them, one for each sign without a number:
 
 | Left side | Right side |
 |---|---|
 | $\mathrm{index}(\mathsf v_k)$ | $k$ |
 | $\mathrm{index}(\mathsf U_k)$ | $k$ |
+| $\mathrm{index}(\mathsf c_k)$ | $k$ |
+| $\mathrm{index}(\mathsf r_k)$ | $k$ |
 | $\mathrm{index}(p),$ for each sign $p$ without a number | 0 |
 
 For example, $\mathrm{index}(\mathsf v_3)$ is 3, and $\mathrm{index}(\lambda)$ is 0.
@@ -377,20 +379,22 @@ the first given statement is $\bigwedge k\ k + 1 \ne 0.$
 |---|---|---|
 | Numbers | $k + 1 \ne 0$ | |
 | Numbers | $j + 1 = k + 1 \Rightarrow j = k$ | |
-| Signs | $\mathrm{Plain}(p) \curlyvee \bigvee k\ p = \mathsf v_k \curlyvee \bigvee k\ p = \mathsf U_k$ | signs $p$ |
+| Signs | $\mathrm{Plain}(p) \curlyvee \bigvee k\ p = \mathsf v_k \curlyvee \bigvee k\ p = \mathsf U_k \curlyvee \bigvee k\ p = \mathsf c_k \curlyvee \bigvee k\ p = \mathsf r_k$ | signs $p$ |
 | Signs | $X \ne Y$ | any two different signs $X$ and $Y$ without a number |
-| Signs | $X \ne \mathsf v_k \curlywedge X \ne \mathsf U_k$ | each sign $X$ without a number |
-| Signs | $\mathsf v_j \ne \mathsf U_k$ | |
+| Signs | $X \ne \mathsf v_k \curlywedge X \ne \mathsf U_k \curlywedge X \ne \mathsf c_k \curlywedge X \ne \mathsf r_k$ | each sign $X$ without a number |
+| Signs | $\mathsf v_j \ne \mathsf U_k \curlywedge \mathsf v_j \ne \mathsf c_k \curlywedge \mathsf v_j \ne \mathsf r_k$ | |
+| Signs | $\mathsf U_j \ne \mathsf c_k \curlywedge \mathsf U_j \ne \mathsf r_k \curlywedge \mathsf c_j \ne \mathsf r_k$ | |
 | Signs | $(\mathsf v_j = \mathsf v_k \Rightarrow j = k) \curlywedge (\mathsf U_j = \mathsf U_k \Rightarrow j = k)$ | |
+| Signs | $(\mathsf c_j = \mathsf c_k \Rightarrow j = k) \curlywedge (\mathsf r_j = \mathsf r_k \Rightarrow j = k)$ | |
 | Lists | $p :: s \ne \varepsilon$ | |
 | Lists | $s = \varepsilon \curlyvee \bigvee p \bigvee t\ s = p :: t$ | |
 | Lists (Splitting) | $p :: s = q :: t \Rightarrow p = q \curlywedge s = t$ | |
 | Functions | the defining equations | every function definition |
 | Induction | $P(0) \curlywedge \bigwedge k\ (P(k) \Rightarrow P(k + 1)) \Rightarrow \bigwedge k\ P(k)$ | every property $P(k)$ of numbers |
 
-Here, $\mathrm{Plain}(p)$ says that $p$ is one of the nine signs without a number. It stands for:
+Here, $\mathrm{Plain}(p)$ says that $p$ is one of the twelve signs without a number. It stands for:
 
-$$p = \lambda \curlyvee p = \Pi \curlyvee p = \ulcorner \curlyvee p = \urcorner \curlyvee p = {:} \curlyvee p = {.} \curlyvee p = {\vdash} \curlyvee p = {\equiv} \curlyvee p = \mathsf{ctx}$$
+$$p = \lambda \curlyvee p = \Pi \curlyvee p = \ulcorner \curlyvee p = \urcorner \curlyvee p = {:} \curlyvee p = {.} \curlyvee p = {\vdash} \curlyvee p = {\equiv} \curlyvee p = \mathsf{ctx} \curlyvee p = \mu \curlyvee p = {\mid} \curlyvee p = \mathsf{end}$$
 
 #### 1.1.5.2 The rules of logic
 
@@ -1095,10 +1099,10 @@ $\mathrm{le}(0, 1),$ which is 1.
 **The functions for comparing signs.** The function $\mathrm{class}$ is defined by cases. The table
 gives its values, and those of $\mathrm{index}$ (§1.1.3.3):
 
-| $p$ | $\lambda$ | $\Pi$ | $\ulcorner$ | $\urcorner$ | $:$ | $.$ | $\vdash$ | $\equiv$ | $\mathsf{ctx}$ | $\mathsf v_k$ | $\mathsf U_k$ |
-|---|---|---|---|---|---|---|---|---|---|---|---|
-| $\mathrm{class}(p)$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
-| $\mathrm{index}(p)$ | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $k$ | $k$ |
+| $p$ | $\lambda$ | $\Pi$ | $\ulcorner$ | $\urcorner$ | $:$ | $.$ | $\vdash$ | $\equiv$ | $\mathsf{ctx}$ | $\mathsf v_k$ | $\mathsf U_k$ | $\mu$ | $\mid$ | $\mathsf{end}$ | $\mathsf c_k$ | $\mathsf r_k$ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| $\mathrm{class}(p)$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+| $\mathrm{index}(p)$ | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $k$ | $k$ | 0 | 0 | 0 | $k$ | $k$ |
 
 **Lemma 1.5 (comparing numbers and signs).**
 
@@ -1175,14 +1179,14 @@ We call the test $H$ of part 3 $\mathrm{eq}.$
 *Proof of part 4.* The function $\mathrm{sgn}$ finds a sign $p$ from the two numbers
 $\mathrm{class}(p)$ and $\mathrm{index}(p).$ $\mathrm{sgn}(n, k)$ is $\lambda$ if $n$ is 0;
 otherwise $\Pi$ if $n$ is 1; otherwise $\ulcorner$ if $n$ is 2; and so on, in the order of the table
-above. The value is $\mathsf v_k$ if $n$ is 9, and $\mathsf U_k$ otherwise. The conditions are
-decidable [part 3].
+above. For example, the value is $\mathsf v_k$ if $n$ is 9, and $\mathsf U_k$ if $n$ is 10. It is
+$\mathsf r_k$ if $n$ is none of the numbers from 0 to 14. The conditions are decidable [part 3].
 
 1. We show that $\bigwedge p\ \mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p.$
    1. Let $p$ be any sign.
-   2. $\mathrm{Plain}(p) \curlyvee \bigvee k\ p = \mathsf v_k \curlyvee \bigvee k\ p = \mathsf U_k$ [Signs (§1.1)].
+   2. $\mathrm{Plain}(p) \curlyvee \bigvee k\ p = \mathsf v_k \curlyvee \bigvee k\ p = \mathsf U_k \curlyvee \bigvee k\ p = \mathsf c_k \curlyvee \bigvee k\ p = \mathsf r_k$ [Signs (§1.1)].
    3. Case: $\mathrm{Plain}(p).$
-      1. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [definitions of $\mathrm{class}$ and $\mathrm{sgn},$ and Lemma 1.3. There are nine cases, one for each of these signs. In each of them, $\mathrm{class}(p)$ is the number under $p$ in the table, and $\mathrm{sgn}$ gives the sign above this number].
+      1. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [definitions of $\mathrm{class}$ and $\mathrm{sgn},$ and Lemma 1.3. There are twelve cases, one for each of these signs. In each of them, $\mathrm{class}(p)$ is the number under $p$ in the table, and $\mathrm{sgn}$ gives the sign above this number].
    4. Case: $\bigvee k\ p = \mathsf v_k.$ Take such a $k.$
       1. $\mathrm{class}(p) = 9 \curlywedge \mathrm{index}(p) = k$ [definitions of $\mathrm{class}$ and $\mathrm{index},$ from the case 1.4].
       2. $\mathrm{sgn}(9, k) = \mathsf v_k$ [definition of $\mathrm{sgn},$ and Lemma 1.3].
@@ -1193,8 +1197,18 @@ decidable [part 3].
       2. $\mathrm{sgn}(10, k) = \mathsf U_k$ [definition of $\mathrm{sgn},$ and Lemma 1.3].
       3. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [equality, from 1.5.1, 1.5.2 and the case 1.5].
       4. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [by $\bigvee$ elimination, which ends the choice in 1.5, from 1.5.3. The letter $k$ is not free in this statement].
-   6. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [by $\curlyvee$ elimination on 1.2. All cases end with this statement: 1.3.1, 1.4.4 and 1.5.4].
-   7. $\bigwedge p\ \mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [by $\bigwedge$ introduction, announced in 1.1].
+   6. Case: $\bigvee k\ p = \mathsf c_k.$ Take such a $k.$
+      1. $\mathrm{class}(p) = 14 \curlywedge \mathrm{index}(p) = k$ [definitions of $\mathrm{class}$ and $\mathrm{index},$ from the case 1.6].
+      2. $\mathrm{sgn}(14, k) = \mathsf c_k$ [definition of $\mathrm{sgn},$ and Lemma 1.3].
+      3. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [equality, from 1.6.1, 1.6.2 and the case 1.6].
+      4. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [by $\bigvee$ elimination, which ends the choice in 1.6, from 1.6.3. The letter $k$ is not free in this statement].
+   7. Case: $\bigvee k\ p = \mathsf r_k.$ Take such a $k.$
+      1. $\mathrm{class}(p) = 15 \curlywedge \mathrm{index}(p) = k$ [definitions of $\mathrm{class}$ and $\mathrm{index},$ from the case 1.7].
+      2. $\mathrm{sgn}(15, k) = \mathsf r_k$ [definition of $\mathrm{sgn},$ and Lemma 1.3].
+      3. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [equality, from 1.7.1, 1.7.2 and the case 1.7].
+      4. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [by $\bigvee$ elimination, which ends the choice in 1.7, from 1.7.3. The letter $k$ is not free in this statement].
+   8. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [by $\curlyvee$ elimination on 1.2. All cases end with this statement: 1.3.1, 1.4.4, 1.5.4, 1.6.4 and 1.7.4].
+   9. $\bigwedge p\ \mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ [by $\bigwedge$ introduction, announced in 1.1].
 2. Let $p$ and $q$ be any signs.
 3. *From left to right.*
    1. Suppose that $p = q.$
@@ -1203,7 +1217,7 @@ decidable [part 3].
 4. *From right to left.*
    1. Suppose that $\mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q).$
    2. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = \mathrm{sgn}(\mathrm{class}(q), \mathrm{index}(q))$ [equality, from the supposition 4.1].
-   3. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p \curlywedge \mathrm{sgn}(\mathrm{class}(q), \mathrm{index}(q)) = q$ [from 1.7].
+   3. $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p \curlywedge \mathrm{sgn}(\mathrm{class}(q), \mathrm{index}(q)) = q$ [from 1.9].
    4. $p = q$ [equality, from 4.2 and 4.3].
    5. $\mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q) \Rightarrow p = q$ [by $\Rightarrow$ introduction, which ends the supposition 4.1].
 5. $p = q \Leftrightarrow \mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q)$ [conjunctions, from 3.3 and 4.5].

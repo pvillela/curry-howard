@@ -16,7 +16,7 @@ chapter has six sections and an appendix:
 This chapter prepares the reader. No definition, rule or proof of a later chapter rests on this
 chapter. The chapter uses words such as *number*, *statement*, *function* and *proof* in their
 ordinary mathematical meaning. Chapter 1 gives these words an exact meaning for the text that
-describes $\mathbf T.$ Chapters 2 and 3 say exactly what is written in $\mathbf T,$ and what is
+describes $\mathbf T.$ Chapters 2 to 4 say exactly what is written in $\mathbf T,$ and what is
 proved there.
 
 ## 0.1 Theories
@@ -260,7 +260,7 @@ The word *definition* means different things on the first two levels:
 |---|---|---|
 | a definition in the Description | a word, a notation, a function on numbers, signs and lists, or a property of numbers, signs and lists | §1.1.3, §1.1.4 and §1.5 |
 | the definition of a name in $\mathbf T$ | a short name for a longer expression. The name can always be replaced by the expression. | §2.5 |
-| the definition of a type in $\mathbf T$ | a type, by saying how its elements are formed | in the chapters after chapter 3 |
+| the definition of a type in $\mathbf T$ | a type, by saying how its elements are formed | in chapter 4 |
 
 A system on the third level is introduced by definitions of the last two kinds. One definition
 introduces the type whose elements are the statements of the system. Another definition introduces
@@ -268,7 +268,7 @@ the types of the proofs, one for each statement. The rules of the system say how
 types of proofs are formed (§0.3.1).
 
 **The system's axioms are not axioms of** $\mathbf T.$ The rules of $\mathbf T$ are introduced in
-stages, over several chapters. After the last stage, the rules do not change. If a system has
+two stages, in chapters 3 and 4. After chapter 4, the rules do not change. If a system has
 axioms, these axioms are part of the definition of the system. To define the system is not to assume
 that its axioms are true. For example, when set theory is studied in $\mathbf T,$ then $\mathbf T$
 can prove that a certain formula follows from the axioms of set theory. It does not follow that
@@ -321,7 +321,7 @@ says which level is meant, unless this is clear.
 | function | It consists of a function symbol and the equations that define it (§1.1.3). Its arguments and values are numbers, signs and lists. A function is none of these. So it cannot be the argument or the value of a function, and no statement says something for every function. | It is an element of a type (§2.1). It can be the argument or the value of another function. |
 | equal | Two objects, that is, numbers, signs or lists, are equal if they are the same object. The statement that $a$ and $b$ are equal is written $a = b,$ and read: $a$ is $b$ (§1.1.2.3). | The judgment that $a$ and $b$ stand for equal elements of the type $A$ is written $a \equiv b : A$ (§3.1). Here, $: A$ belongs to both $a$ and $b.$ The judgment does not say that $a \equiv b$ is an element of $A.$ The expressions $a$ and $b$ can be different lists of signs. |
 | and, or, if … then, for every, for some | In exact statements, they are written $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$ $\bigwedge$ and $\bigvee$ (§1.1.4). They form statements from statements. | They are ways to form types. Since propositions are understood as types (§0.1.3), a proposition that is formed with one of these words is a type that is formed from other types. For example, "if … then" forms the type of the functions from $A$ to $B$ from the types $A$ and $B.$ The types for the other words are explained in a later chapter. |
-| number | It is taken as given (§1.1.1). | It is an element of a type of numbers, which is defined in a later chapter. |
+| number | It is taken as given (§1.1.1). | It is an element of a type of numbers, which is defined in chapter 4. |
 | rule | The rules of logic are used to prove statements about lists of signs (§1.1.5.2). | The rules of $\mathbf T$ are used to conclude which expressions stand for elements of which types (§3.2). |
 | proof | It is a list of *sequents* (§1.1.5.2). A sequent consists of a statement and a list of statements from which it follows, the suppositions. Each sequent is added to the list by a rule of logic (Definition 1.6). The text writes such a list in English (§1.2). | It is a list of judgments, called a *derivation*. Each judgment is concluded by a rule of $\mathbf T$ from judgments before it (Definition 3.3). |
 | induction | It is taken as given for numbers (§1.1.5.1), and proved for lists. | The type of the numbers has a rule of induction, which is one of the rules of $\mathbf T.$ The rule is used to prove that every number has a certain property. Other types, such as types of lists, have rules of induction of their own. These rules are introduced in later chapters, together with the types. |
@@ -412,7 +412,7 @@ a rule that looks harmless, but would destroy consistency.
 We do not prove that $\mathbf T$ is consistent, and there is a reason to expect that the Description
 cannot prove it:
 
-1. With the types of later chapters, among them a type of numbers, $\mathbf T$ is meant to contain
+1. With the types of chapter 4, among them a type of numbers, $\mathbf T$ is meant to contain
    everything that the Description uses. So it can be expected that whatever is proved in the
    Description can also be proved in $\mathbf T,$ after a translation.
 2. If the Description proved that $\mathbf T$ is consistent, then $\mathbf T$ would prove its own
@@ -508,7 +508,7 @@ With the exact rules, the fourth way is close to the way of this book. The diffe
 theory that is described is Lean's whole theory, and not the smaller theory $\mathbf T.$
 
 **The way of this book.** $\mathbf T$ is described exactly, while it is still small enough to be
-understood completely. From chapter 4 on, Lean checks the definitions and proofs. By then, the reader
+understood completely. From chapter 5 on, Lean checks the definitions and proofs. By then, the reader
 knows what is checked, and why the rules are as they are.
 
 **Books that use Lean from the beginning.** These books are published online, and can be read without
@@ -524,7 +524,7 @@ charge. They teach logic, mathematics or the use of Lean directly in Lean:
 
 ### What it means that Lean accepts a proof
 
-From chapter 4 on, definitions and proofs in $\mathbf T$ are also written in Lean. That Lean accepts
+From chapter 5 on, definitions and proofs in $\mathbf T$ are also written in Lean. That Lean accepts
 them does not yet show that they are correct in $\mathbf T.$ Lean's theory contains more than
 $\mathbf T$:
 
@@ -537,7 +537,7 @@ $\mathbf T$:
 So if Lean accepts a proof, this shows something about $\mathbf T$ only if the proof uses nothing that
 $\mathbf T$ does not have. Whether axioms or `Prop` are used can be checked by a program. Whether one
 of the additional equations is used is harder to see, because the kernel uses them without saying so.
-The section "In Lean 4" of each chapter names the places where this matters.
+The section "In Lean 4" of each of these chapters names the places where this matters.
 
 ## Sources
 

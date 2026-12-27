@@ -1,5 +1,7 @@
 # Summary
 
-- [Trial: chapter 0](archive/trial-type-theory-first-ch0-20261224.md)
-- [Trial: chapter 1](archive/trial-type-theory-first-ch1-20261223.md)
-- [Trial: chapters 2 and 3](archive/trial-type-theory-first-20261223.md)
+- [Chapter 0. Theories and metatheory](00-theories-and-metatheory.md)
+- [Chapter 1. Numbers, signs and lists](01-numbers-signs-and-lists.md)
+- [Chapter 2. Expressions](02-expressions.md)
+- [Chapter 3. Judgments and derivations](03-judgments-and-derivations.md)
+- [Chapter 4. Inductive types](04-inductive-types.md)

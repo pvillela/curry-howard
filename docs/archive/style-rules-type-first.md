@@ -3,9 +3,9 @@
 How the chapters are written in the book of
 [proposal-type-theory-first-20261223.md](proposal-type-theory-first-20261223.md), which builds one
 type theory $\mathbf T$ from signs and works inside it. Started on 2026-12-23, during the author's
-review of [trial-type-theory-first-20261223.md](trial-type-theory-first-20261223.md), whose chapter
-1 is in [trial-type-theory-first-ch1-20261223.md](trial-type-theory-first-ch1-20261223.md). The
-rules are extended as the review goes on (§9).
+review of the first chapters, which are in `docs/` since 2026-12-27. The rules are extended as the
+review goes on (§9). A number such as §1.1.4 or Lemma 2.1 that is followed by "of the book" belongs
+to a chapter. §9 calls the first drafts of the chapters "the trial".
 
 - *Origin.* Many rules come from style-rules.md, which was written for the earlier book, based on a
   metatheory $\mathbf M,$ and is on the branch `metatheory`. They are repeated here, so that this
@@ -93,6 +93,9 @@ keep a sentence that says nothing.
   sections that say what is taken as given.
 - **The particular case first.** A general form of definition is introduced by a particular example
   with its values worked out. Then its parts are described one at a time, each with an example.
+- **Build-up.** A section that leads to a definition begins with the examples, shows with them what is
+  needed, and then states the definition. Remarks that this does not need come after the definition.
+- **Results after what they use.** A proof that cites the rules of $\mathbf T$ stands after these rules.
 
 ## 3. Sentences
 
@@ -166,7 +169,7 @@ keep a sentence that says nothing.
 - A definition that says which strings of signs are of a certain kind is not followed by an argument
   that it is well-defined, if this is obvious.
 - Where an operation is defined by recursion on expressions, the text names the method (Lemma 2.3 of
-  the trial). It gives a reason only for what is not obvious, such as the use of an expression
+  the book). It gives a reason only for what is not obvious, such as the use of an expression
   that is not a part of the given one.
 
 ### 3.4 Wording of definitions
@@ -194,6 +197,10 @@ keep a sentence that says nothing.
   signs, lists, numbers and derivations. A condition "for every type" or "for every function", read as
   a statement about a totality of types or functions, is not such a definition. It may be given as an
   explanation of what is meant, and is then called one.
+- **An explanation does not replace the definition.** If the usual condition is not finitary, a finitary
+  one is stated in its place, and it is proved how the two are connected. A definition that only names
+  the rule by which something is written, such as "an expression that this rule allows", does not say
+  what the thing is.
 
 ## 4. What is spoken about
 
@@ -229,7 +236,7 @@ The book speaks about things on several levels. The text always shows which one 
   only mentioned there, in italics and with a pointer. No later definition, rule or proof rests on
   chapter 0.
 - A word that is used on several levels, such as *function* or *equal*, is in the table of §0.4.3 of
-  the trial.
+  the book.
 - The first level is called "the Description", with a capital D. The word "description" with a small
   letter has its ordinary meaning.
 
@@ -245,17 +252,17 @@ The book speaks about things on several levels. The text always shows which one 
 
 ### 4.4 The logical signs of the Description
 
-- Statements of the Description are written with the signs of Definition 1.4 of the trial:
+- Statements of the Description are written with the signs of Definition 1.4 of the book:
   $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$ $\Leftrightarrow,$ $\bigwedge,$ $\bigvee,$ $\sim,$
   $\sharp,$ $=$ and $\ne.$ This holds for lemmas, for the steps of proofs, and for every condition or
   property that a proof uses.
 - **Words** are used in explanations, and in the phrases of proofs, such as "Suppose that" and "Take
-  such a $k$" (§1.2.2 of the trial). If a definition or lemma is hard to read in signs, an
+  such a $k$" (§1.2.2 of the book). If a definition or lemma is hard to read in signs, an
   explanation in words follows it.
 - The signs $\wedge,$ $\vee,$ $\to,$ $\forall,$ $\exists$ and $\neg$ are not used for the
   Description. They belong to the logics that are studied later, and $\to$ also to $\mathbf T.$ In
   the same way, $\vdash$ and $\equiv$ belong to $\mathbf T.$
-- **One reading.** Parentheses are omitted only as §1.1.4.2 of the trial allows. So every statement
+- **One reading.** Parentheses are omitted only as §1.1.4.2 of the book allows. So every statement
   can be read in only one way. A phrase such as "for some $k,$ $Q$ and $P$" does not show how far "for
   some" reaches.
 - **Abbreviations of statements** begin with a capital letter, such as $\mathrm{Occurs}(q, s),$ and
@@ -264,7 +271,7 @@ The book speaks about things on several levels. The text always shows which one 
 - **Parentheses of** $\mathbf T$ are written $\ulcorner$ and $\urcorner$ where they could be taken for
   our own.
 - $\bigwedge$ or $\bigvee$ before a letter for variables or expressions is an abbreviation, which §2.3
-  of the trial defines.
+  of the book defines.
 
 ## 5. Examples
 
@@ -276,6 +283,9 @@ The book speaks about things on several levels. The text always shows which one 
   each row uses only the rows above it.
 - **All cases.** If a definition has several forms, the examples together use all of them,
   preferably in one example.
+- **From simple to general.** If the simplest example does not show all that a definition covers, further
+  examples add one feature at a time. For inductive types, these are the numbers, the formulas (an
+  ordinary argument and two recursive ones) and the trees (a function as a recursive argument).
 - **Counterexamples.** An example of something that does not fall under the definition says why each
   form or condition fails.
 - An example that belongs to a definition with several conditions shows, where possible, that one
@@ -283,7 +293,7 @@ The book speaks about things on several levels. The text always shows which one 
 
 ## 6. Proofs
 
-These rules hold for every proof of the Description, as in chapters 1 and 2 of the trial. The trial
+These rules hold for every proof of the Description, as in chapters 1 and 2. The book
 explains them to the reader in §1.2. Rigour, precision and clarity come before brevity: a step is
 not left out because it is long or easy.
 
@@ -300,7 +310,7 @@ has no justification. Neither has a line "We show that …", which says what the
 
 **Justifications.** A justification is one of these:
 
-- a rule of logic (§1.1.5.2 of the trial), by its name;
+- a rule of logic (§1.1.5.2 of the book), by its name;
 - an item of §1.1, by its name and not by a number, which could be taken for the number of a step:
   [Splitting (§1.1), from 1.2.2];
 - a definition or a lemma;
@@ -314,11 +324,11 @@ can be seen from the strings of signs" is not a justification.
 **Terms.** A lemma that is used with other letters says which: [Lemma 1.9, part 3, with $t\ u$ for
 $t$]. The same holds for a definition, a supposition and an earlier step.
 
-**Routine steps.** They are described in §1.2.3 of the trial, and two of them after Lemmas 1.1 and
+**Routine steps.** They are described in §1.2.3 of the book, and two of them after Lemmas 1.1 and
 1.9: *conjunctions*, *equality*, *sums*, *grouping*, *equivalence*, and the use of a statement with
 $\bigwedge$ or $\Rightarrow.$ The bracket names the routine step. A condition of a lemma is a
 numbered step, a supposition or a case, and is cited. A new kind of routine step is described in the
-trial before it is used.
+book before it is used.
 
 **Chains.** Several steps may share one line: $P$ [rule], so $Q$ [rule], so $R$ [rule]. This is
 allowed under these conditions:
@@ -328,7 +338,7 @@ allowed under these conditions:
   and never another numbered step;
 - no step of the chain begins or ends a supposition, a case or a choice.
 
-**Phrases.** The phrases of a proof are those of §1.2.2 of the trial, where it is said for which
+**Phrases.** The phrases of a proof are those of §1.2.2 of the book, where it is said for which
 rules of logic they stand. A new phrase is added to that table before it is used.
 
 **Formulas.** A formula does not stand directly after `[`. A justification that would begin with one
@@ -350,7 +360,7 @@ begins with "by".
   Neither is "write $s$ as a list of pieces $p_1, \dots, p_n$", if it is not said what the pieces
   are and why there are such pieces.
 - **Two strings at a time.** A statement about strings of signs is proved for a concatenation of two
-  strings, and then applied to each form, written out. The model is Lemma 2.1 of the trial.
+  strings, and then applied to each form, written out. The model is Lemma 2.1 of the book.
 - **Definitions are used.** If a notion has a definition, a proof about it goes back to this
   definition or to a lemma about it. It does not use another description of the same notion.
 - **Only defined operations.** A proof uses an operation on strings of signs only if it is given in
@@ -409,7 +419,7 @@ How a step ends what was opened:
   else. Every other claim is defined or proved from it. "As known from school" is not allowed. If a
   proof needs something that is neither given nor proved, it is proved first.
 - **Functions, statements and decidability** have exact meanings (§1.1 and Definition 1.9 of the
-  trial). A function of the Description is not introduced by "an instruction" or "we can find", but
+  book). A function of the Description is not introduced by "an instruction" or "we can find", but
   by equations, in one of the forms of Definition 1.3, or by Lemma 2.3. Induction is used only for a
   statement in the sense of Definition 1.4.
 - **As little as possible is given.** What follows from the other items is a lemma. A notion that is
@@ -419,7 +429,7 @@ How a step ends what was opened:
 
 ### 6.6 Model
 
-The proofs of Lemmas 1.10, 1.12 and 2.1 in the trial are the models. A small one is part 3 of Lemma
+The proofs of Lemmas 1.10, 1.12 and 2.1 of the book are the models. A small one is part 3 of Lemma
 1.9:
 
 > **Lemma.** $|s\ t| = |s| + |t|.$
@@ -472,6 +482,11 @@ The definition of a function of the Description has these parts:
 An inductive definition is given by its clauses, as a list or a table. Then come the examples, and
 then what is proved about it.
 
+**Inductive types of** $\mathbf T.$ An inductive type is defined as an expression with a derivation.
+That its elements are freely generated is proved, and is not part of the definition. The text says
+whether such a proof is about elements written with constructors (in the Description), or about all
+elements (in $\mathbf T$).
+
 ## 7. Rules and derivations of $\mathbf T$
 
 - The rules are given in tables with the columns Rule, Premises and Conclusion. Every rule has a
@@ -487,8 +502,10 @@ then what is proved about it.
 
 ## 8. Rendering
 
+The chapters stand directly in `docs/`, and `docs/archive/` holds working documents only.
+
 `tools/check.mjs` treats a file as a chapter only if its name begins with a digit. A document with
-another name, such as the trial, is checked by means of a copy, for example `1-trial.md`. Otherwise
+another name is checked by means of a copy, for example `1-trial.md`. Otherwise
 it reports every section and lemma as missing.
 
 A term that is used before its definition is reported only if the folder of the copy contains a
@@ -553,6 +570,14 @@ and the rule is made general enough to cover similar passages.
 | The definition of inductive types in the same proposal: described with "built with", "closed parts" and "obtained in one way", and then by what a calculation "may use" | Vague and convoluted. The things that were used were not introduced first, elements and functions were mixed in one item, "argument" had two possible readings, and $f$ stood for an element. | §3.4 |
 | The same definition, in its accepted wording: "for every type $P,$ every recursive definition is satisfied by exactly one function" | Not finitary: it speaks about all types and all functions. It became an explanation, and the definition is now given by expressions and derivations. | §3.4 |
 | "Constructor", used both for what the definition of a type introduces, and for any elements and functions in a list, such as the function that adds 2 | A type can be inductive with a list of functions that are not its constructors. Being inductive is a property of a type together with a list. | §3.4 |
+| "An inductive type of $\mathbf T$ is an expression that can be derived by the rule *Inductive type*", after an explanation that was marked as not finitary | The document says what an inductive type is meant to be, but contains no finitary definition of it. The author's draft defined it by finite lists in which each element is a value of a constructor for earlier elements. The definition is now stated by three statements that are proved in $\mathbf T.$ | §3.4 |
+| §1 of the same proposal, which put the definition, the lists and the examples before the notation, with the numbers as the main example | Detracts from the build-up. The numbers do not show some of the ideas. | §2, §5 |
+| "A list for $M$ consists of finitely many entries in a certain order", in the same proposal | *List* is a primitive word of the book, and got a second meaning. | §1.3, §3.2 |
+| "Judgment", used in the same proposal before its definition | Used before it is defined. | §2 |
+| The same proposal as a whole, a design note that was also written like a chapter | Nobody could see why it exists. New theory now goes into a chapter, at the place where the build-up needs it. | §2 |
+| Inductive types only in chapter 9 | They are bread and butter, and cannot be left for a late chapter. | §2 |
+| The definition of an inductive type by free generation, in the proposal | The rules of a type do not say that it is freely generated. This has to be proved. | §6.9 |
+| New chapters in `docs/archive/`, with "trial" in their names | Chapters stand directly in `docs/`, and are not called a trial. | §8 |
 
 ## 10. Decisions for the later chapters
 

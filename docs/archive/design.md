@@ -21,7 +21,7 @@ Three marks are used:
 theory is constructed and explained, not assumed. The reader learns Lean 4 in parallel.
 
 *Decided 2026-12-24.* The book describes one type theory, $\mathbf T,$ starting from written signs.
-From chapter 4 on, it works inside $\mathbf T.$ Logics, λ-calculi and set theory are then studied in
+Chapters 1 to 4 describe $\mathbf T,$ and from chapter 5 on, the book works inside it. Logics, λ-calculi and set theory are then studied in
 $\mathbf T.$ $\mathbf T$ is chosen as a part of the theory of Lean, so that Lean can check the later
 chapters.
 
@@ -65,8 +65,7 @@ Everything else is defined or proved from this. The strength is that of Heyting 
   Each comes with its constructors and one recursor, which serves for recursion and induction. The
   form allows families with parameters and indices, one type at a time. In the arguments of a
   constructor, the new type occurs only as the type of the argument, or as the type of the values of
-  a function. This is a part of what Lean allows. The exact form, with its universes, still has to
-  be written out.
+  a function. This is a part of what Lean allows. The exact form is in chapter 4 of the book.
 - *Equality by computation* is a judgment. It is derived step by step, by rules that a proof names.
 - *Bound variables* have names. Expressions that differ only in these names are equal by
   computation.
@@ -75,11 +74,14 @@ Everything else is defined or proved from this. The strength is that of Heyting 
   that would make pattern matching available as in Lean. Chapter 23 discusses them.
 - *Strength.* $\mathbf T$ may be much stronger than arithmetic, as long as it is built from signs.
 
-The rules are introduced in stages, over chapters 3 to 9. After chapter 9, they do not change.
-Chapter 3 gives the rules for functions and universes in full, and does not begin with functions
-without dependence. So they are stated once, and chapter 5 is about how they are used. Each
-type of chapters 4 to 8 is introduced with its own rules. Chapter 9 gives the general form, and shows
-that these rules are cases of it.
+*Decided 2026-12-27.* The rules are introduced in two stages. Chapter 3 gives the rules for functions
+and universes in full, and does not begin with functions without dependence. Chapter 4 gives the
+rules for inductive types, first for two examples and then in the general form. After chapter 4, the
+rules do not change: a later chapter that needs a type writes down an expression.
+
+That the elements of an inductive type are freely generated is not its definition. It is proved in
+chapter 4, from the outside for the elements that are written with constructors, and in $\mathbf T$
+for all elements of the numbers and of the formulas.
 
 ### 2.4 What is proved about $\mathbf T,$ and what is cited
 
@@ -101,7 +103,7 @@ proved or cited.
 | Subject | Treatment | Chapter |
 |---|---|---|
 | The type theory $\mathbf T$ | Full description; theorems about it as in §2.4 | 1–10 |
-| A small logic ↔ part of $\mathbf T,$ proved from the outside | Full | 6 |
+| A small logic ↔ part of $\mathbf T,$ proved from the outside | Full | 7 |
 | Intuitionistic propositional logic with →, ∧, ∨, ⊤, ⊥ ↔ λ→ with ×, +, 1, 0, proved in $\mathbf T$ | Full | 11–14 |
 | Intuitionistic logic (→, ∧, ⊤) ↔ free cartesian closed category (Lambek) | Full (§3.4) | 16 |
 | Second-order propositional logic ↔ System F | Definitions and correspondence theorem; strong normalization stated and cited | 17 |
@@ -229,10 +231,10 @@ with equal values are equal.
   may be given by exchanging named signs in another one, if this really gives the proof. Later
   systems may list only the new cases.
 - *Kept.* **Motivation.** The interpretation of Brouwer, Heyting and Kolmogorov is required
-  motivation, now in chapter 6. The index has a historical note of one page, with primary
+  motivation, now in chapter 7. The index has a historical note of one page, with primary
   references. No philosophy beyond that.
 
-**The correspondence before it is a theorem in** $\mathbf T.$ *Decided.* Chapter 6 first describes a
+**The correspondence before it is a theorem in** $\mathbf T.$ *Decided.* Chapter 7 first describes a
 small logic from signs, and proves from the outside that its derivations correspond to elements of
 types of $\mathbf T.$ Then it adopts the definition: a proposition is a type, and a proof is an
 element of it. Chapter 14 proves the correspondence inside $\mathbf T.$
@@ -240,7 +242,7 @@ element of it. Chapter 14 proves the correspondence inside $\mathbf T.$
 ### 4.1 Proofs inside $\mathbf T$
 
 *Decided 2026-12-24.* A theorem of $\mathbf T$ is a type, and a proof of it is a term with a
-derivation. From chapter 4 on, the text gives such a proof in English, in numbered steps:
+derivation. From chapter 5 on, the text gives such a proof in English, in numbered steps:
 
 - **Phrases.** A fixed table in the book says which English phrase stands for which part of a term.
   For example, "Suppose $A,$ and call the proof $x$" stands for $\lambda x : A.$ A new phrase is
@@ -319,7 +321,7 @@ where they differ. The rendering rules below are constraints that those rules re
 - *Kept.* Worked examples in every chapter. In part II, each proof is shown side by side with its
   term, and each normalization step with its reduction step.
 - *Kept.* Exercises at the end of each chapter; solutions in appendix C.
-- *Kept, extended.* From chapter 4 on, each chapter ends with a separate section **"In Lean 4"**, which
+- *Kept, extended.* From chapter 5 on, each chapter ends with a separate section **"In Lean 4"**, which
   quotes its Lean module. The text contains the proofs. Lean checks them, but does not replace them.
   *Decided:* the Lean version of a theorem stands only in this section, and not next to the theorem.
 
@@ -327,7 +329,8 @@ where they differ. The rendering rules below are constraints that those rules re
 
 ### 7.1 Documents (`docs/`)
 
-The chapter plan is that of §4 of the proposal. The file names are *proposed*.
+The chapter plan is that of §4 of the proposal, except that inductive types come directly after
+functions (decided on 2026-12-27). The names of the files that do not exist yet are *proposed*.
 
 **Part I. The type theory**
 
@@ -338,12 +341,12 @@ The chapter plan is that of §4 of the proposal. The file names are *proposed*.
 | `01-numbers-signs-and-lists.md` | What is taken as given; how proofs are written; numbers, lists, inductive definitions |
 | `02-expressions.md` | Signs, expressions, unique reading, free and bound variables, substitution |
 | `03-judgments-and-derivations.md` | Contexts, rules for functions and universes, equality by computation, checking a derivation |
-| `04-data-and-recursion.md` | Truth values, natural numbers, pairs, sums, lists, the empty type; why recursion describes exactly the numbers, with two counterexamples |
-| `05-dependent-types.md` | Families of types, dependent pairs, induction as recursion with dependent types |
-| `06-propositions-as-types.md` | Motivation; the correspondence for a small logic; the logical signs as types; what is not provable |
-| `07-proofs-in-english.md` | How a written proof stands for a term, and how it looks in Lean |
-| `08-equality.md` | The type of equalities; 0 is not a successor; deciding equality; what cannot be proved about functions |
-| `09-inductive-definitions.md` | What an inductive type is; the general form; each recursive definition defines exactly one function (with proof); comparison with free algebras; families, rule induction, inversion |
+| `04-inductive-types.md` | The numbers and the formulas; the general form; the rules; elements built with constructors; families and equality; free generation, proved from the outside and in $\mathbf T$ |
+| `05-data-and-recursion.md` | Truth values, pairs, sums, lists, functions on numbers; how recursion is used |
+| `06-dependent-types.md` | Families of types, dependent pairs, induction as recursion with dependent types |
+| `07-propositions-as-types.md` | Motivation; the correspondence for a small logic; the logical signs as types; what is not provable |
+| `08-proofs-in-english.md` | How a written proof stands for a term, and how it looks in Lean |
+| `09-equality.md` | How proofs of equality are used; deciding equality; what cannot be proved about functions |
 | `10-what-the-theory-is.md` | Consistency, strength, normalization, limits of the Description; with citations |
 
 **Part II. Logics and λ-calculi**
@@ -376,16 +379,16 @@ The chapter plan is that of §4 of the proposal. The file names are *proposed*.
 
 Each chapter depends only on earlier ones.
 
-**The trial.** Chapters 0 to 3 exist as a trial in `docs/archive/`, and the site shows them. When the
-author has accepted them, each becomes a file of its own under the name above, without the notes on
-the trial.
+**State.** Chapters 0 to 4 are written, and the site shows them. The author has not yet accepted
+them. What was checked is in
+[notes-on-chapters-0-to-4-20261227.md](notes-on-chapters-0-to-4-20261227.md).
 
 ### 7.2 Lean (`lean/`)
 
 - *Kept.* A Lake project with `lean/lean-toolchain` (`leanprover/lean4:v4.35.0`) and
   `lean/lakefile.lean`. Core Lean 4 only, no Mathlib. `lake build` checks every module, so nothing
   quoted in a chapter is unchecked.
-- *Decided with the proposal.* From chapter 4 on, each definition and theorem has a counterpart in
+- *Decided with the proposal.* From chapter 5 on, each definition and theorem has a counterpart in
   `lean/CurryHoward/ChNN.lean`. It is written with recursors, and with types of its own in place of
   those in Lean that belong to `Prop`, above all equality.
 - *Decided with the proposal.* A script checks for each theorem that it uses no axioms, and that
@@ -402,16 +405,14 @@ the trial.
 
 ## 8. Process
 
-*Proposed*, following how the trial has been done:
+*Proposed*, following how the first chapters have been written:
 
-1. The author reviews chapters 0 to 3. Each remark leads to a correction there and in similar
+1. The author reviews chapters 0 to 4. Each remark leads to a correction there and in similar
    passages, to a rule in the style rules if it is general, and to a new run of the checks.
-2. Before chapter 4, the general form of inductive definitions is written out, and the author has
-   accepted it.
-3. The other chapters are written one at a time, in order. Each one is checked by the programs, and
+2. The other chapters are written one at a time, in order. Each one is checked by the programs, and
    by reading it against the style rules and [review-checklist.md](review-checklist.md). Then the
    work stops until the author has reviewed it.
-4. Independent readers, as in [review-method.md](review-method.md), are used only after the author
+3. Independent readers, as in [review-method.md](review-method.md), are used only after the author
    has agreed to their number and cost.
 
 Commits go on the branch `aicode`, when the author asks for them. The author merges and pushes. The
@@ -423,14 +424,18 @@ site is built from `main`.
 form of inductive definitions (§2.3), proofs inside $\mathbf T$ (§4.1), and the place of the Lean
 versions (§6).
 
-**Waiting for the author's decision:** the exact general form of inductive definitions, which is
-proposed in [proposal-inductive-definitions-20261224.md](proposal-inductive-definitions-20261224.md).
-It has to be settled before chapters 1 and 2 are final, because new types, constructors and
-recursors need signs of their own.
+**Decided on 2026-12-27:** inductive types come in chapter 4, directly after functions, and the rules
+of $\mathbf T$ are complete after it. Free generation is a theorem, and not the definition of an
+inductive type. The chapters stand directly in `docs/`.
+
+**Waiting for the author's review:** the exact general form, in chapter 4. The signs and forms of
+expressions that it needs are already in chapters 1 and 2.
+[proposal-inductive-definitions-20261224.md](proposal-inductive-definitions-20261224.md) is replaced
+by this chapter.
 
 **Out of scope.** *Kept, adapted.* Proofs of normalization and consistency for $\mathbf T;$ theorems
 about Lean's own theory; strong normalization of System F; an exact account of higher-order
-unification; Mathlib; the philosophy of intuitionism beyond what chapter 6 needs; proofs about
+unification; Mathlib; the philosophy of intuitionism beyond what chapter 7 needs; proofs about
 cardinals, constructible sets and forcing.
 
 ## 10. What changed from the design of the earlier book
@@ -444,6 +449,6 @@ cardinals, constructible sets and forcing.
 | Cartesian closed categories before normalization | After it (chapter 16) |
 | Category theory in ZFC | In $\mathbf T$ (chapter 25) |
 | Appendix C on a classical metatheory | Part of chapter 21. The solutions are now appendix C. |
-| Lean sections are illustrations | From chapter 4 on, Lean checks every definition and theorem |
+| Lean sections are illustrations | From chapter 5 on, Lean checks every definition and theorem |
 | Chapters written one after the other without stopping | One at a time, with a review after each (*proposed*) |
-| Italics for *and*, *or*, *if … then* wherever a statement is shown | Left out: the trial does not use them, because its statements are English sentences (*proposed*) |
+| Italics for *and*, *or*, *if … then* wherever a statement is shown | Left out: the chapters do not use them, because its statements are English sentences (*proposed*) |
