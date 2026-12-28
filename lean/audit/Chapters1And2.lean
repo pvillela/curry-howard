@@ -16,7 +16,10 @@ namespace T
 inductive N | z | s (k : N)
 inductive L (α : Type) | e | c (p : α) (s : L α)
 open N L
--- Lemma 1.1, Definition 1.9
+-- Lemma 1.1; `succInj` is part 2, proved with `pred` as in the book
+def pred : N → N | z => z | s k => k
+theorem succInj {j k : N} (h : s j = s k) : j = k := congrArg pred h
+-- Definition 1.9, Lemma 1.2; `s1` is part 1 of Lemma 1.1
 def add (j : N) : N → N | z => j | s k => s (add j k)
 infixl:65 " ⊹ " => add
 theorem s1 (k : N) : k = z ∨ ∃ l, k = s l := by cases k with | z => exact .inl rfl | s l => exact .inr ⟨l, rfl⟩
@@ -26,8 +29,8 @@ theorem s4 (j k : N) : j ⊹ k = k ⊹ j := by
   induction k with | z => exact (s2 j).symm | s k ih => rw [s3]; exact congrArg s ih
 theorem s5 (j k l : N) : (j ⊹ k) ⊹ l = j ⊹ (k ⊹ l) := by induction l with | z => rfl | s l ih => exact congrArg s ih
 theorem s6 (j k l : N) (h : j ⊹ l = k ⊹ l) : j = k := by
-  induction l with | z => exact h | s l ih => exact ih (N.s.inj h)
--- Definition 1.10
+  induction l with | z => exact h | s l ih => exact ih (succInj h)
+-- Definition 1.10, Lemma 1.3
 def le (j k : N) := ∃ i, k = j ⊹ i
 def lt (j k : N) := le (s j) k
 theorem o1a (k : N) : le z k := ⟨k, (s2 k).symm⟩
@@ -59,14 +62,13 @@ theorem o5 {j k : N} : le j k → lt j k ∨ j = k := by
   · exact .inl ⟨i', by rw [h, s3]; rfl⟩
 theorem o6a (j : N) : ¬ lt j z := fun h => o4b (o1a j) h
 theorem o6b {j k : N} : lt j (s k) → le j k := by
-  rintro ⟨i, h⟩; rw [s3] at h; exact ⟨i, N.s.inj h⟩
--- Lemma 1.2, part 3
+  rintro ⟨i, h⟩; rw [s3] at h; exact ⟨i, succInj h⟩
+-- Lemma 1.3, part 3
 theorem o3' (j k : N) : le (s j) (s k) ↔ le j k := by
   constructor
-  · rintro ⟨i, h⟩; rw [s3] at h; exact ⟨i, N.s.inj h⟩
+  · rintro ⟨i, h⟩; rw [s3] at h; exact ⟨i, succInj h⟩
   · rintro ⟨i, h⟩; exact ⟨i, by rw [s3, h]⟩
--- Lemma 1.5, parts 1 and 3
-def pred : N → N | z => z | s k => k
+-- Lemma 1.6, parts 1 and 3
 def cond {β : Type} : N → β → β → β | z, _, q => q | s _, p, _ => p
 def leF : N → N → N | z, _ => s z | s j, k => cond k (leF j (pred k)) z
 theorem leTest : ∀ j k, (leF j k = s z ∧ le j k) ∨ (leF j k = z ∧ ¬ le j k) := by
@@ -79,7 +81,7 @@ theorem leTest : ∀ j k, (leF j k = s z ∧ le j k) ∨ (leF j k = z ∧ ¬ le 
                 · exact .inr ⟨a, fun h => b ((o3' _ _).1 h)⟩
 theorem eqOrder (j k : N) : j = k ↔ le j k ∧ ¬ lt j k :=
   ⟨by rintro rfl; exact ⟨o1b _, o4b (o1b _)⟩, fun ⟨a, b⟩ => (o5 a).resolve_left b⟩
--- Definition 1.13, Lemma 1.6
+-- Definition 1.13, Lemma 1.7
 def max (j k : N) : N := cond (leF j k) k j
 theorem maxL (j k : N) : le j (max j k) ∧ le k (max j k) := by
   unfold max
@@ -91,13 +93,18 @@ variable {α : Type}
 def len : L α → N | e => z | c _ s' => s (len s')
 def cat : L α → L α → L α | e, t => t | c p s', t => c p (cat s' t)
 infixl:65 " ++' " => cat
--- Lemma 1.8
+-- Induction on lists (§1.1)
 theorem listInd (P : L α → Prop) (h0 : P e) (h1 : ∀ p r, P r → P (c p r)) (r : L α) : P r := by
-  have : ∀ k, ∀ r : L α, len r = k → P r := by
-    intro k; induction k with
-    | z => intro r hr; cases r with | e => exact h0 | c p r => cases hr
-    | s k ih => intro r hr; cases r with | e => cases hr | c p r => exact h1 p r (ih r (N.s.inj hr))
-  exact this _ r rfl
+  induction r with | e => exact h0 | c p r ih => exact h1 p r ih
+-- Definition 1.15, Lemma 1.8, proved as in the book
+def fst : L α → α → α | e, q => q | c p _, _ => p
+def tl : L α → L α | e => e | c _ r => r
+theorem lForms (r : L α) : r = e ∨ ∃ p t, r = c p t :=
+  listInd (fun r => r = e ∨ ∃ p t, r = c p t) (.inl rfl) (fun p r _ => .inr ⟨p, r, rfl⟩) r
+theorem lDiff (h0 : ∀ k : N, s k ≠ z) (p : α) (r : L α) : c p r ≠ e := fun h => h0 (len r) (congrArg len h)
+theorem lSplit {p q : α} {r t : L α} (h : c p r = c q t) : p = q ∧ r = t :=
+  ⟨congrArg (fst · p) h, congrArg tl h⟩
+-- Lemma 1.9
 theorem c1 (s : L α) : s ++' e = s := by induction s with | e => rfl | c p s ih => exact congrArg (c p) ih
 theorem c2 (r t u : L α) : (r ++' t) ++' u = r ++' (t ++' u) := by
   induction r with | e => rfl | c p s ih => exact congrArg (c p) ih
@@ -140,14 +147,9 @@ theorem lastUniq : ∀ (t t' : L α) (p p' : α), t ++' c p e = t' ++' c p' e �
     | c q' t2 => obtain ⟨a, b⟩ := L.c.inj h; obtain ⟨a', b'⟩ := ih _ _ _ b; exact ⟨by rw [a, a'], b'⟩
 
 -- Lemma 1.11
-theorem endInd (P : L α → Prop) (h0 : P e) (h1 : ∀ r p, P r → P (r ++' c p e)) (r : L α) : P r := by
-  have : ∀ k, ∀ r : L α, len r = k → P r := by
-    intro k; induction k with
-    | z => intro r hr; cases r with | e => exact h0 | c p r => cases hr
-    | s k ih => intro r hr
-                obtain ⟨t, p, rfl⟩ := last r (by rintro rfl; cases hr)
-                exact h1 t p (ih t (by rw [c3] at hr; exact N.s.inj hr))
-  exact this _ r rfl
+theorem endInd (P : L α → Prop) (h0 : P e) (h1 : ∀ r p, P r → P (r ++' c p e)) (r : L α) : P r :=
+  listInd (fun t => ∀ u, P u → P (u ++' t)) (fun u h => (c1 u).symm ▸ h)
+    (fun p t ih u h => by have := ih _ (h1 u p h); rw [c2] at this; exact this) r e h0
 -- Lemma 1.12
 def emp : L α → N | e => s z | c _ _ => z
 def tail : L α → L α | e => e | c _ r => r
@@ -339,7 +341,7 @@ theorem newL (k : N) (t : Str) : Occ (v k) t → le (s k) (new t) := by
     · exact o2 (ih h) (maxL _ _).2
 theorem newL' (t : Str) : ¬ Occ (v (new t)) t := fun h => o4b (o1b _) (newL _ t h)
 
--- New: tests (Lemmas 1.3 to 1.5)
+-- New: tests (Lemmas 1.4 to 1.6)
 def Test {ρ : Type} (F : ρ → N) (P : ρ → Prop) := ∀ r, (F r = s z ∧ P r) ∨ (F r = z ∧ ¬ P r)
 theorem t1 {ρ : Type} {F : ρ → N} {P : ρ → Prop} (h : Test F P) (r : ρ) : P r ∨ ¬ P r := (h r).imp (·.2) (·.2)
 theorem t2 {ρ β : Type} {F : ρ → N} {P : ρ → Prop} (h : Test F P) (r : ρ) (p q : β) : P r → F r = s z ∧ cond (F r) p q = p := by
@@ -369,7 +371,7 @@ theorem ltTest (j k : N) : (leF (s j) k = s z ∧ lt j k) ∨ (leF (s j) k = z �
 theorem o7 (k : N) : ¬ lt k k := o4b (o1b k)
 theorem o8 (j k : N) : lt j (s k) ↔ le j k := o3' j k
 theorem o6max {j k : N} : le j k → ¬ lt j k → j = k := fun a b => (o5 a).elim (fun x => (b x).elim) id
--- Lemma 1.5, part 4, for all signs
+-- Lemma 1.6, part 4, for all signs
 def num : Nat → N | 0 => z | n+1 => s (num n)
 def cls : Sg → N
   | .lam => num 0 | .pi => num 1 | .lp => num 2 | .rp => num 3 | .col => num 4 | .dot => num 5 | .tur => num 6
@@ -395,10 +397,6 @@ def sgn (n k : N) : Sg := match n with
 theorem sgnBack (p : Sg) : sgn (cls p) (idx p) = p := by cases p <;> rfl
 theorem signEq (p q : Sg) : p = q ↔ cls p = cls q ∧ idx p = idx q :=
   ⟨fun h => h ▸ ⟨rfl, rfl⟩, fun h => by rw [← sgnBack p, ← sgnBack q, h.1, h.2]⟩
--- Lemma 1.7
-theorem l1 (r : L α) (h : len r = z) : r = e := by cases r with | e => rfl | c p t => cases h
-theorem l2 (r : L α) (k : N) (h : len r = s k) : ∃ p t, r = c p t ∧ len t = k := by
-  cases r with | e => cases h | c p t => exact ⟨p, t, rfl, N.s.inj h⟩
 -- Lemma 1.13, part 4; Lemma 1.14, parts 4 and 5
 theorem occEnd (q p : α) (r : L α) : Occ q (r ++' c p e) ↔ Occ q r ∨ p = q := by
   rw [occCat]; exact or_congr Iff.rfl ⟨fun h => h.elim id False.elim, .inl⟩
@@ -655,6 +653,11 @@ theorem exFo (r : Str) (h : Ex r) : Gen (fun w r => Fo r w) r := by
   | mu _ _ ia ib => exact cl _ _ (two _ _ ia ib) (.inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr (.inr ⟨_, _, _, oc _ _, rfl⟩)))))))))
 end LU
 
+#print axioms succInj
+#print axioms lForms
+#print axioms lDiff
+#print axioms lSplit
+#print axioms endInd
 #print axioms leTest
 #print axioms sameTest
 #print axioms occTest

@@ -326,7 +326,7 @@ says which level is meant, unless this is clear.
 | number | It is taken as given (§1.1.1). | It is an element of a type of numbers, which is defined in chapter 4. |
 | rule | The rules of logic are used to prove statements about lists of signs (§1.1.5.2). | The rules of $\mathbf T$ are used to conclude which expressions stand for elements of which types (§3.2). |
 | proof | It is a list of *sequents* (§1.1.5.2). A sequent consists of a statement and a list of statements from which it follows, the suppositions. Each sequent is added to the list by a rule of logic (Definition 1.8). The text writes such a list in English (§1.2). | It is a list of judgments, called a *derivation*. Each judgment is concluded by a rule of $\mathbf T$ from judgments before it (Definition 3.3). |
-| induction | It is taken as given for numbers (§1.1.5.1), and proved for lists. | The type of the numbers has a rule of induction, which is one of the rules of $\mathbf T.$ The rule is used to prove that every number has a certain property. Other types, such as types of lists, have rules of induction of their own. These rules are introduced in later chapters, together with the types. |
+| induction | It is taken as given for numbers and for lists (§1.1.5.1). | The type of the numbers has a rule of induction, which is one of the rules of $\mathbf T.$ The rule is used to prove that every number has a certain property. Other types, such as types of lists, have rules of induction of their own. These rules are introduced in later chapters, together with the types. |
 
 **Systems on the third level.** Some of the words in the table have one more meaning in a system
 that is studied in $\mathbf T.$ For example, a logic has its own rules and its own proofs (§0.3.1).

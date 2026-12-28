@@ -56,6 +56,19 @@ The second table shows what was not taken over:
 | §0.5 Definitions and extensions | §1.1.3 and §1.5 | They describe how $\mathbf M$ is extended. |
 | §0.7 and §0.8 Consequences; natural numbers | §1.3 to §1.5 | They are theorems of $\mathbf M.$ Those that are needed are proved for numbers and lists. |
 
+**What is given about numbers and lists.** This was changed on 2026-12-28. Before, §1.1 also gave
+$j + 1 = k + 1 \Rightarrow j = k,$ and three facts about lists: that $p :: s \ne \varepsilon,$ that
+every list is $\varepsilon$ or $p :: s,$ and Splitting. Induction on lists was proved from Induction
+on numbers, by the length. Now seven things are given: how numbers and lists are formed,
+$k + 1 \ne 0,$ and induction and recursion for both. The other facts are proved in Lemmas 1.1 and
+1.8. This assumes nothing stronger than before. None of the seven can be proved from the other six.
+If the signs are added, $k + 1 \ne 0$ can be proved from the statements about them (§1.1.5.5).
+
+The numbers of some lemmas and definitions changed: the old Lemma 1.1 is now part 1 of Lemma 1.1,
+and Lemma 1.2. Lemmas 1.2 to 1.6 are now 1.3 to 1.7. The old Lemma 1.7 (length) is no longer needed,
+and the old Lemma 1.8 is now given. Definitions 1.15 and 1.16 are now 1.16 and 1.17, and the old
+Definition 1.17 is now 1.15.
+
 **Letters in chapter 4.** Chapter 4 used some letters of the table in §1.1.1.2 differently. They were
 renamed on 2026-12-27. For example, $V$ and $h$ replace $P$ and $R,$ which stood for expressions. The
 table now contains the letters of the whole book.

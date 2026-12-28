@@ -232,7 +232,7 @@ In words:
   element of $x.$ The types of later arguments may depend on an ordinary argument, but not on a
   recursive one.
 
-All three statements are decidable, by Lemmas 1.4, 1.5 and 1.12. So it can be found out by comparing
+All three statements are decidable, by Lemmas 1.5, 1.6 and 1.12. So it can be found out by comparing
 signs whether a constructor list is allowed.
 
 ### 4.2.2 Examples
@@ -364,9 +364,9 @@ The bound variables are renamed, to make the types easier to read:
 $\bigwedge r\ (\mathrm{Occurs}(r, w) \Rightarrow \mathrm{Expr}(r)).$ In this chapter, $\bigwedge w$
 and $\bigvee w$ are abbreviations, as $\bigwedge a$ and $\bigvee a$ are in §2.3: they speak only
 about lists of expressions. By Lemma 1.13, $\varepsilon$ is such a list. $a :: w$ and $w\ a$ are such
-lists if and only if $a$ is an expression and $w$ is such a list. So Lemmas 1.8, 1.10 and 1.11 can be
-used with this meaning. For the two lemmas on induction, the property is then: if $w$ is a list of
-expressions, then $P(w).$
+lists if and only if $a$ is an expression and $w$ is such a list. So Induction on lists and Lemmas
+1.8, 1.10 and 1.11 can be used with this meaning. For Induction on lists and for induction from the
+end (Lemma 1.11), the property is then: if $w$ is a list of expressions, then $P(w).$
 
 **Applying to a list.** $\mathrm{app}(e, w)$ is $e,$ applied to the entries of $w$ one after the
 other. It is defined by recursion on $w$:
@@ -553,26 +553,26 @@ In part 1, $w\ a$ on the left side is the list $w$ with $a$ added at the end (§
 side is an application. Part 2 says: different constructors have different values, and a value of a
 constructor determines the arguments.
 
-*Proof of part 1.* By induction on lists, where $Q(w)$ is
+*Proof of part 1.* By Induction on lists, where $Q(w)$ is
 $\bigwedge e \bigwedge a\ \mathrm{app}(e, w\ a) = (\mathrm{app}(e, w)\ a).$
 
 1. *Base.*
    1. Let $e$ and $a$ be any expressions.
-   2. $\mathrm{app}(e, \varepsilon\ a) = \mathrm{app}((e\ a), \varepsilon)$ [Definition 1.15, definition of $\mathrm{app},$ and equality].
+   2. $\mathrm{app}(e, \varepsilon\ a) = \mathrm{app}((e\ a), \varepsilon)$ [Definition 1.16, definition of $\mathrm{app},$ and equality].
    3. $\mathrm{app}((e\ a), \varepsilon) = (e\ a) \curlywedge \mathrm{app}(e, \varepsilon) = e$ [definition of $\mathrm{app},$ twice].
    4. $\mathrm{app}(e, \varepsilon\ a) = (\mathrm{app}(e, \varepsilon)\ a)$ [equality, from 1.2 and 1.3].
    5. $Q(\varepsilon)$ [by $\bigwedge$ introduction, announced in 1.1].
 2. *Step.*
    1. Let $b$ be any expression and $w$ any list of expressions, and suppose that $Q(w)$ (the induction hypothesis).
    2. Let $e$ and $a$ be any expressions.
-   3. $\mathrm{app}(e, (b :: w)\ a) = \mathrm{app}((e\ b), w\ a)$ [Definition 1.15, definition of $\mathrm{app},$ and equality].
+   3. $\mathrm{app}(e, (b :: w)\ a) = \mathrm{app}((e\ b), w\ a)$ [Definition 1.16, definition of $\mathrm{app},$ and equality].
    4. $\mathrm{app}((e\ b), w\ a) = (\mathrm{app}((e\ b), w)\ a)$ [the supposition 2.1, with $(e\ b)$ for $e$].
    5. $\mathrm{app}(e, b :: w) = \mathrm{app}((e\ b), w)$ [definition of $\mathrm{app}$].
    6. $\mathrm{app}(e, (b :: w)\ a) = (\mathrm{app}(e, b :: w)\ a)$ [equality, from 2.3, 2.4 and 2.5].
    7. $Q(b :: w)$ [by $\bigwedge$ introduction, announced in 2.2].
    8. $Q(w) \Rightarrow Q(b :: w)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
    9. $\bigwedge b \bigwedge w\ (Q(w) \Rightarrow Q(b :: w))$ [by $\bigwedge$ introduction, announced in 2.1].
-3. $\bigwedge w\ Q(w)$ [Lemma 1.8, from 1.5 and 2.9]. ∎
+3. $\bigwedge w\ Q(w)$ [Induction on lists (§1.1), from 1.5 and 2.9]. ∎
 
 *Proof of part 2.* $e$ stands for the expression $(\mathsf c_j\ M),$ and $e'$ for
 $(\mathsf c_l\ M').$ $Q(w)$ is
@@ -584,7 +584,7 @@ $\bigwedge w'\ (\mathrm{app}(e, w) = \mathrm{app}(e', w') \Rightarrow j = l \cur
 3. *Base.*
    1. Let $w'$ be any list of expressions, and suppose that $\mathrm{app}(e, \varepsilon) = \mathrm{app}(e', w').$
    2. $e = \mathrm{app}(e', w')$ [definition of $\mathrm{app}$ and equality, from the supposition 3.1].
-   3. $w' = \varepsilon \curlyvee \bigvee t \bigvee a\ w' = t\ a$ [Lists (§1.1) and Lemma 1.10, part 1].
+   3. $w' = \varepsilon \curlyvee \bigvee t \bigvee a\ w' = t\ a$ [Lemma 1.8, part 1, and Lemma 1.10, part 1].
    4. Case: $w' = \varepsilon.$
       1. $e = e'$ [definition of $\mathrm{app}$ and equality, from 3.2 and the case 3.4].
       2. $\mathsf c_j = \mathsf c_l \curlywedge M = M'$ [Lemma 2.2, part 4, from 3.4.1].
@@ -602,7 +602,7 @@ $\bigwedge w'\ (\mathrm{app}(e, w) = \mathrm{app}(e', w') \Rightarrow j = l \cur
    1. Let $w$ be any list of expressions and $a$ any expression, and suppose that $Q(w)$ (the induction hypothesis).
    2. Let $w'$ be any list of expressions, and suppose that $\mathrm{app}(e, w\ a) = \mathrm{app}(e', w').$
    3. $(\mathrm{app}(e, w)\ a) = \mathrm{app}(e', w')$ [part 1 and equality, from the supposition 4.2].
-   4. $w' = \varepsilon \curlyvee \bigvee t \bigvee b\ w' = t\ b$ [Lists (§1.1) and Lemma 1.10, part 1].
+   4. $w' = \varepsilon \curlyvee \bigvee t \bigvee b\ w' = t\ b$ [Lemma 1.8, part 1, and Lemma 1.10, part 1].
    5. Case: $w' = \varepsilon.$
       1. $(\mathrm{app}(e, w)\ a) = e'$ [definition of $\mathrm{app}$ and equality, from 4.3 and the case 4.5].
       2. $\mathrm{app}(e, w) = \mathsf c_l$ [Lemma 2.2, part 4, from 4.5.1].
@@ -664,7 +664,7 @@ So the built elements of $\mathsf N$ correspond to the numbers of the Descriptio
    4. $Q(n + 1)$ [Definition 4.6 and equality, from 4.2 and 4.3].
    5. $Q(n) \Rightarrow Q(n + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 4.1].
    6. $\bigwedge n\ (Q(n) \Rightarrow Q(n + 1))$ [by $\bigwedge$ introduction, announced in 4.1].
-5. $\bigwedge n\ Q(n)$ [Induction (§1.1), from 3 and 4.6].
+5. $\bigwedge n\ Q(n)$ [Induction on numbers (§1.1), from 3 and 4.6].
 6. $\mathrm{Der}(\Gamma\ \mathsf{ctx}) \Rightarrow \bigwedge n\ Q(n)$ [by $\Rightarrow$ introduction, which ends the supposition 1]. ∎
 
 *Proof of part 2.* $\mathrm{Num}(e)$ is $\bigvee n\ e = \mathrm{num}(n).$ $P(e, s)$ is
@@ -676,7 +676,7 @@ $\mathrm{con}(B, 1)$ is $(\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0).$
 1. We show that $\bigwedge e \bigwedge s\ (\mathrm{Follows}(e, s) \Leftrightarrow P(e, s)).$ "The six statements" are those of Definition 4.5.
    1. Let $e$ be any expression and $s$ any list of expressions.
    2. $\mathrm{number}(B) = 2 \curlywedge \mathrm{arity}(\mathrm{con}(B, 0)) = 0 \curlywedge \mathrm{arity}(\mathrm{con}(B, 1)) = 1$ [definitions of $\mathrm{number}$ and $\mathrm{arity}$].
-   3. $\bigwedge j\ (j < 2 \Leftrightarrow j = 0 \curlyvee j = 1)$ [Lemma 1.2, parts 1, 6, 7 and 8].
+   3. $\bigwedge j\ (j < 2 \Leftrightarrow j = 0 \curlyvee j = 1)$ [Lemma 1.3, parts 1, 6, 7 and 8].
    4. If $j$ is 0, there is a list $w$ for which the six statements are true if and only if $e = \mathsf{zero}$ [from 1.2. By the second statement, $w$ has no entries, and is $\varepsilon$ (Definition 1.14). Then the third statement is $e = \mathsf{zero}.$ The first one is true, and the last three are true because $\varepsilon$ has no entries (Lemma 1.13, part 1)].
    5. If $j$ is 1, there is a list $w$ for which the six statements are true if and only if $\bigvee a\ (\mathrm{Occurs}(a, s) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, a) \curlywedge e = (\mathsf{succ}\ a))$ [from 1.2. By the second statement, $w$ is $a :: \varepsilon$ for some expression $a$ (Definition 1.14). Its only entry is $a$ (Lemma 1.13, parts 1 and 2). Then the third statement is $e = (\mathsf{succ}\ a),$ and the fourth one is $\sim\negthinspace \mathrm{Free}(\mathsf v_0, a).$ $\mathrm{inner}$ gives $a :: \varepsilon,$ and the fifth statement is $\mathrm{Occurs}(a, s).$ $\mathrm{outer}$ gives $\varepsilon,$ and the sixth statement is true. The first one is true too].
    6. $\mathrm{Follows}(e, s) \Leftrightarrow P(e, s)$ [Definition 4.5 and equivalence, from 1.2, 1.3, 1.4 and 1.5].
@@ -698,7 +698,7 @@ $\mathrm{con}(B, 1)$ is $(\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0).$
    2. Let $n$ be any number, and suppose that $\mathrm{Built}(\mathrm{num}(n)) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, \mathrm{num}(n))$ (the induction hypothesis).
    3. $\mathrm{Built}(\mathrm{num}(n + 1))$ [Lemma 1.15, part 1, with $\mathrm{num}(n) :: \varepsilon$ for $s,$ from 1.7, Definition 4.6, Lemma 1.13, parts 1 and 2, and the supposition 3.2].
    4. $\sim\negthinspace \mathrm{Free}(\mathsf v_0, \mathrm{num}(n + 1))$ [Definition 2.4 and Definition 4.6, from the supposition 3.2].
-   5. $\bigwedge n\ \mathrm{Built}(\mathrm{num}(n))$ [Induction (§1.1), from Definition 4.6, 3.1, 3.3 and 3.4, by $\Rightarrow$ introduction, which ends the supposition 3.2, and $\bigwedge$ introduction, announced in 3.2].
+   5. $\bigwedge n\ \mathrm{Built}(\mathrm{num}(n))$ [Induction on numbers (§1.1), from Definition 4.6, 3.1, 3.3 and 3.4, by $\Rightarrow$ introduction, which ends the supposition 3.2, and $\bigwedge$ introduction, announced in 3.2].
 4. $\bigwedge e\ (\mathrm{Built}(e) \Leftrightarrow \mathrm{Num}(e))$ [equivalence and equality, from 2.6 and 3.5]. ∎
 
 *Proof of part 3.* By Induction on $j,$ where $Q(j)$ is
@@ -722,7 +722,7 @@ $\bigwedge k\ (\mathrm{num}(j) = \mathrm{num}(k) \Rightarrow j = k).$
    6. $\bigwedge n\ (\mathrm{num}(j + 1) = \mathrm{num}(n + 1) \Rightarrow j + 1 = n + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 3.3, and $\bigwedge$ introduction, announced in 3.3].
    7. $Q(j + 1)$ [Lemma 1.1, part 1, from 3.2 and 3.6].
    8. $\bigwedge j\ (Q(j) \Rightarrow Q(j + 1))$ [by $\Rightarrow$ introduction, which ends the supposition 3.1, and $\bigwedge$ introduction, announced in 3.1].
-4. $\bigwedge j\ Q(j)$ [Induction (§1.1), from 2.3 and 3.8]. ∎
+4. $\bigwedge j\ Q(j)$ [Induction on numbers (§1.1), from 2.3 and 3.8]. ∎
 
 **Calculating values.** Let $b$ and $g$ be what is given for $\mathsf{zero}$ and $\mathsf{succ}.$
 $\mathrm{val}(n)$ is an expression in which the recursor is no longer applied to a numeral. It is
@@ -772,7 +772,7 @@ the new variable for $(V\ (\mathsf{succ}\ \mathsf v_n))$ (§2.5).
    7. $\Gamma \vdash \mathrm{val}(m + 1) : (V\ (\mathsf{succ}\ a))$ [rule *Right side*, from 5.6].
    8. $Q(m + 1)$ [Definition 4.6, from 5.6 and 5.7].
    9. $\bigwedge m\ (Q(m) \Rightarrow Q(m + 1))$ [by $\Rightarrow$ introduction, which ends the supposition 5.1, and $\bigwedge$ introduction, announced in 5.1].
-6. $\bigwedge m\ Q(m)$ [Induction (§1.1), from 4.2 and 5.9]. ∎
+6. $\bigwedge m\ Q(m)$ [Induction on numbers (§1.1), from 4.2 and 5.9]. ∎
 
 **Example (doubling 2).** For the function that doubles a number (§4.1.1), $\mathrm{val}(2)$ is
 $g\ (\mathsf{succ}\ \mathsf{zero})\ (g\ \mathsf{zero}\ \mathsf{zero}),$ where $g$ is

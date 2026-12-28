@@ -107,6 +107,10 @@ keep a sentence that says nothing.
   their rows. If a chapter needs another letter, or uses a letter only for some of the things in its
   row, this is first added in §1.1.1.2. If a better letter is found, it is changed in the whole
   book. $T$ is not used, because it looks like the name $\mathbf T$ of the theory.
+- **What is given.** Everything that the Description takes as given stands in §1.1 of the book, and
+  §1.1.5.5 shows it together for numbers and lists. Before something is added there, check whether
+  it can be proved from the rest. If something is given although it could be proved, the text says
+  so, and why.
 - **The particular case first.** A general form of definition is introduced by a particular example
   with its values worked out. Then its parts are described one at a time, each with an example.
 - **Build-up.** A section that leads to a definition begins with the examples, shows with them what is
@@ -328,7 +332,7 @@ has no justification. Neither has a line "We show that …", which says what the
 
 - a rule of logic (§1.1.5.2 of the book), by its name;
 - an item of §1.1, by its name and not by a number, which could be taken for the number of a step:
-  [Splitting (§1.1), from 1.2.2];
+  [Induction on lists (§1.1), from 1.1 and 2.5];
 - a definition or a lemma;
 - an earlier step, a supposition in force or the case, by its number;
 - a routine step, by its name.
@@ -340,7 +344,7 @@ can be seen from the strings of signs" is not a justification.
 **Terms.** A lemma that is used with other letters says which: [Lemma 1.9, part 3, with $t\ u$ for
 $t$]. The same holds for a definition, a supposition and an earlier step.
 
-**Routine steps.** They are described in §1.2.3 of the book, and two of them after Lemmas 1.1 and
+**Routine steps.** They are described in §1.2.3 of the book, and two of them after Lemmas 1.2 and
 1.9: *conjunctions*, *equality*, *sums*, *grouping*, *equivalence*, and the use of a statement with
 $\bigwedge$ or $\Rightarrow.$ The bracket names the routine step. A condition of a lemma is a
 numbered step, a supposition or a case, and is cited. A new kind of routine step is described in the
@@ -384,8 +388,8 @@ begins with "by".
   removing signs, "what follows the first four signs", "what stands between $a$ and the last sign",
   and replacing a sign at a certain place.
 - **No positions.** Instead of saying where something stands in a string of signs, write the string
-  as a concatenation, and compare two such ways of writing it. The means are Splitting (§1.1) and
-  Lemma 2.2, part 1.
+  as a concatenation, and compare two such ways of writing it. The means are part 3 of Lemma 1.8
+  and part 1 of Lemma 2.2.
 - **Recursion instead of replacement.** An operation that changes an expression, such as renaming,
   is defined by recursion on expressions (Lemma 2.3), with one clause for each form. "Replace every
   free occurrence" may explain the definition, but does not take its place.
@@ -455,15 +459,15 @@ The proofs of Lemmas 1.10, 1.12 and 2.1 of the book are the models. A small one 
 >
 > *Proof.*
 >
-> 1. Let $t$ be any list. We use induction on lists, where $P(s)$ is $|s\ t| = |s| + |t|.$
+> 1. Let $t$ be any list. We use Induction on lists, where $P(s)$ is $|s\ t| = |s| + |t|.$
 > 2. *Base.*
->    1. $\varepsilon\ t = t$ [Definition 1.15].
+>    1. $\varepsilon\ t = t$ [Definition 1.16].
 >    2. $|\varepsilon| = 0$ [Definition 1.14].
->    3. $0 + |t| = |t|$ [Lemma 1.1, part 2, with $|t|$ for $k$].
+>    3. $0 + |t| = |t|$ [Lemma 1.2, part 1, with $|t|$ for $k$].
 >    4. $|\varepsilon\ t| = |\varepsilon| + |t|$ [equality, from 2.1, 2.2 and 2.3].
 > 3. *Step.*
 >    1. Let $p$ be any object and $s$ any list, and suppose that $|s\ t| = |s| + |t|$ (the induction hypothesis).
->    2. $(p :: s)\ t = p :: (s\ t)$ [Definition 1.15].
+>    2. $(p :: s)\ t = p :: (s\ t)$ [Definition 1.16].
 >    3. $|p :: (s\ t)| = |s\ t| + 1$ [Definition 1.14].
 >    4. $|(p :: s)\ t| = (|s| + |t|) + 1$ [equality, from 3.2, 3.3 and the supposition 3.1].
 >    5. $|(p :: s)\ t| = (|s| + 1) + |t|$ [sums, from 3.4].
@@ -471,7 +475,7 @@ The proofs of Lemmas 1.10, 1.12 and 2.1 of the book are the models. A small one 
 >    7. $|(p :: s)\ t| = |p :: s| + |t|$ [equality, from 3.5 and 3.6].
 >    8. $P(s) \Rightarrow P(p :: s)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
 >    9. $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s))$ [by $\bigwedge$ introduction, announced in 3.1].
-> 4. $\bigwedge s\ P(s)$ [Lemma 1.8, from 2.4 and 3.9].
+> 4. $\bigwedge s\ P(s)$ [Induction on lists (§1.1), from 2.4 and 3.9].
 > 5. $\bigwedge t \bigwedge s\ |s\ t| = |s| + |t|$ [by $\bigwedge$ introduction, announced in 1, from 4]. ∎
 
 ### 6.7 General lemmas
@@ -606,6 +610,7 @@ and the rule is made general enough to cover similar passages.
 | Chapter 4, in which $P$ and $R$ stood for expressions, and not for statements | The letters are renamed, unless there is a compelling reason to deviate. The choice of the letters is free, but one standard is established at the beginning and followed throughout. | §2 (one standard for letters) |
 | "From supposition 4 and 1", in the proof of Theorem 4.3, where 4 is a judgment in the theorem and 1 a step | Found by the program. The conditions of a theorem and the steps of its proof have the same numbers. | §6.4 (conditions of the theorem) |
 | Step 4.3 of the proof of Theorem 4.3, which used the rules *Renaming in types* and *Conversion* | Found when all citations of chapter 4 were compared with their sources. The premise that the type is an element of a universe was not among the suppositions. | §8 (comparing citations) |
+| The facts about lists that §1.1 took as given | Lists are a primitive concept and need a rigorous treatment: axioms that are taken as given, and theorems that are proved from them. What can be proved is not given. | §2 (what is given) |
 
 ## 10. Decisions for the later chapters
 
