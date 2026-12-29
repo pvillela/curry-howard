@@ -104,6 +104,8 @@ theorem lForms (r : L α) : r = e ∨ ∃ p t, r = c p t :=
 theorem lDiff (h0 : ∀ k : N, s k ≠ z) (p : α) (r : L α) : c p r ≠ e := fun h => h0 (len r) (congrArg len h)
 theorem lSplit {p q : α} {r t : L α} (h : c p r = c q t) : p = q ∧ r = t :=
   ⟨congrArg (fst · p) h, congrArg tl h⟩
+theorem lSame (p q : α) (r t : L α) : c p r = c q t ↔ p = q ∧ r = t :=
+  ⟨lSplit, by rintro ⟨rfl, rfl⟩; rfl⟩
 -- Lemma 1.9
 theorem c1 (s : L α) : s ++' e = s := by induction s with | e => rfl | c p s ih => exact congrArg (c p) ih
 theorem c2 (r t u : L α) : (r ++' t) ++' u = r ++' (t ++' u) := by
@@ -657,6 +659,7 @@ end LU
 #print axioms lForms
 #print axioms lDiff
 #print axioms lSplit
+#print axioms lSame
 #print axioms endInd
 #print axioms leTest
 #print axioms sameTest

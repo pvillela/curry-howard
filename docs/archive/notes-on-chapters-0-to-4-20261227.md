@@ -64,10 +64,25 @@ $k + 1 \ne 0,$ and induction and recursion for both. The other facts are proved 
 1.8. This assumes nothing stronger than before. None of the seven can be proved from the other six.
 If the signs are added, $k + 1 \ne 0$ can be proved from the statements about them (§1.1.5.5).
 
+**Equality of lists.** It is not defined, but is a part of the logic, as for all objects. A definition
+by recursion on lists would give an equivalent relation, but Substitutivity would then have to be
+proved for every function and every property. Instead, part 3 of Lemma 1.8 is an equivalence since
+2026-12-28. Together with part 2, it says exactly when two lists are the same.
+
 The numbers of some lemmas and definitions changed: the old Lemma 1.1 is now part 1 of Lemma 1.1,
 and Lemma 1.2. Lemmas 1.2 to 1.6 are now 1.3 to 1.7. The old Lemma 1.7 (length) is no longer needed,
 and the old Lemma 1.8 is now given. Definitions 1.15 and 1.16 are now 1.16 and 1.17, and the old
 Definition 1.17 is now 1.15.
+
+**The next number.** The earlier book took sums as given, and wrote $k + 1.$ Here, sums are defined.
+So since 2026-12-28, the number after $k$ is written $k\texttt{+1}$ up to Definition 1.9. After it,
+the text shows that this is the sum of $k$ and 1, and writes $k + 1.$ The name *succ* is not used,
+because $\mathsf{succ}$ is a constructor of $\mathbf T$ in chapter 4.
+
+**Arguments of functions.** Since 2026-12-28, the arguments of a function form a tuple (Definition
+1.1), whose components can have different kinds. Tuples are only notation, and not objects. So nothing
+about them is given, and there are no lists of tuples. The letter $r$ for several objects stands for a
+tuple of letters (§1.1.4.4).
 
 **Letters in chapter 4.** Chapter 4 used some letters of the table in §1.1.1.2 differently. They were
 renamed on 2026-12-27. For example, $V$ and $h$ replace $P$ and $R,$ which stood for expressions. The

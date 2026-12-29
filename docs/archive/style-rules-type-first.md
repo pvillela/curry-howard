@@ -65,6 +65,9 @@ keep a sentence that says nothing.
 - **Every technical word has a definition,** also one that seems familiar, such as *entry*,
   *argument* or *value*. Words of general mathematics that do not belong to the subject, such as
   "pair", are presupposed.
+- A definition says what the thing consists of. "It is a name" is not a definition, because it leaves
+  open what the name belongs to. The word "name" is used only together with what is named, such as the
+  name of a rule.
 - A term is set in bold italics once, at its definition, which must be complete. It is not set in
   bold italics in a preview or in an example.
 
@@ -107,10 +110,20 @@ keep a sentence that says nothing.
   their rows. If a chapter needs another letter, or uses a letter only for some of the things in its
   row, this is first added in §1.1.1.2. If a better letter is found, it is changed in the whole
   book. $T$ is not used, because it looks like the name $\mathbf T$ of the theory.
+- **Given and defined.** A notation for something given does not look like a notation that is defined
+  later. For example, the number after $k$ is written $k\texttt{+1}$ until sums are defined, and it is
+  shown that the sum $k + 1$ is the same number. Only then is $k + 1$ written for both.
+- **Numbers are formulas.** A number that the text speaks about is set as a formula, also in running
+  text and in tables: "$0$ is a number", "with $1$ for $k$". Otherwise, the same number looks
+  different beside a formula. Plain digits are used for the numbers of chapters, lemmas, parts, steps
+  and clauses, and for counting things in ordinary text, such as "the 16 defining equations".
+- **One notation for several kinds.** If the same notation is used for things of several kinds, such
+  as $\varepsilon$ for the empty lists of all kinds, the text says so where it introduces it.
 - **What is given.** Everything that the Description takes as given stands in §1.1 of the book, and
   §1.1.5.5 shows it together for numbers and lists. Before something is added there, check whether
   it can be proved from the rest. If something is given although it could be proved, the text says
-  so, and why.
+  so, and why. If things are built up step by step, the text says with what every such construction
+  begins, and an example shows what is not allowed.
 - **The particular case first.** A general form of definition is introduced by a particular example
   with its values worked out. Then its parts are described one at a time, each with an example.
 - **Build-up.** A section that leads to a definition begins with the examples, shows with them what is
@@ -155,8 +168,10 @@ keep a sentence that says nothing.
   paraphrase it instead.
 - **No new names for known things.** What a mathematician calls a function is called a function. If
   the notion is narrower than usual, the text says in which way, and does not choose another word.
-- **Dots.** Dots are used only for an unending list that is clear, such as
-  $\mathsf v_0, \mathsf v_1, \dots,$ or for a list whose length and entries have been named before.
+- **Dots.** A definition, a rule or a proof uses dots only if the text has defined precisely what they
+  stand for. A few examples of what is written are not such a definition. Without one, dots only
+  illustrate something that is stated exactly elsewhere, such as the unending list
+  $\mathsf v_0, \mathsf v_1, \dots.$
 - **Fixed choices, not freedom.** Where a choice is arbitrary, the text fixes one. It does not write
   "in any order".
 - **Concrete contrast.** Where two similar notions must be kept apart, the text gives one example of
@@ -265,10 +280,15 @@ The book speaks about things on several levels. The text always shows which one 
 - What the Description itself uses, such as terms, equations, function definitions and statements,
   is defined as exactly as the expressions and rules of $\mathbf T$: by a table of all forms, with
   the conditions under which each form is allowed.
+- Each form in such a table is written out, such as $F(L),$ and not described in words. If the number
+  of its parts is not fixed, these parts are built up one at a time by a definition of their own. For
+  example, the arguments of a function form a tuple (Definition 1.1 of the book).
 - The definitions stand in the order in which they build on each other: terms, equations, function
   definitions, statements, rules of logic.
 - A phrase in English that stands for such a form is introduced together with the form.
 - An explanation in words may accompany such a definition, but never replaces it.
+- If §1.1.1.1 of the book explains something in words, and a lemma gives it an exact form, the text
+  after the lemma says so. An example is part 3 of Lemma 1.8, on when two lists are the same.
 
 ### 4.4 The logical signs of the Description
 
@@ -331,7 +351,8 @@ has no justification. Neither has a line "We show that …", which says what the
 **Justifications.** A justification is one of these:
 
 - a rule of logic (§1.1.5.2 of the book), by its name;
-- an item of §1.1, by its name and not by a number, which could be taken for the number of a step:
+- a given statement, as the first column of the table in §1.1.5.1 of the book says, and not by a
+  number, which could be taken for the number of a step:
   [Induction on lists (§1.1), from 1.1 and 2.5];
 - a definition or a lemma;
 - an earlier step, a supposition in force or the case, by its number;
@@ -488,6 +509,9 @@ It is presented in this order (§1.2.6 of the book):
 3. *Statement:* the general statement;
 4. the proof.
 
+The first three are omitted if the lemma is a schema only because its objects and lists can be of any
+kind $K,$ such as Lemma 1.8 of the book.
+
 A condition on what the letters stand for, such as "if $F$ does not occur in $Z$", is settled before
 the lemma is used. It is kept apart from a case of the proof, such as $j \le k.$
 
@@ -611,6 +635,15 @@ and the rule is made general enough to cover similar passages.
 | "From supposition 4 and 1", in the proof of Theorem 4.3, where 4 is a judgment in the theorem and 1 a step | Found by the program. The conditions of a theorem and the steps of its proof have the same numbers. | §6.4 (conditions of the theorem) |
 | Step 4.3 of the proof of Theorem 4.3, which used the rules *Renaming in types* and *Conversion* | Found when all citations of chapter 4 were compared with their sources. The premise that the type is an element of a universe was not among the suppositions. | §8 (comparing citations) |
 | The facts about lists that §1.1 took as given | Lists are a primitive concept and need a rigorous treatment: axioms that are taken as given, and theorems that are proved from them. What can be proved is not given. | §2 (what is given) |
+| "Two lists are the same if they have the same entries in the same order, with the same repetitions", in §1.1.1.1 | True, but a more formal version should follow from what is given. Equality stays a part of the logic, and the exact form is proved as a lemma. | §4.3 |
+| "$k + 1$ is a number", in §1.1.1.3, before sums are defined | Why $+ 1,$ and not something like *succ*? A postfix notation in another font, which matches addition when it is defined, avoids the confusion. | §2 (given and defined) |
+| "There is the empty list. We write $\varepsilon$ for it", for each kind $K$ | It was not said that $\varepsilon$ is used for the empty lists of all kinds. | §2 (one notation for several kinds) |
+| "We write 1 for $0\texttt{+1},$ 2 for $1\texttt{+1}$", with the first 1 as plain text | The first 1 looks different from the second one. | §2 (numbers are formulas) |
+| "There are no other lists of such objects", in §1.1.1.3 | It is not said that every list is built up from $\varepsilon.$ One could think that a list can begin with $2$ alone, and that $4$ is then added in front. | §2 (what is given) |
+| "$F,$ followed by one term for each argument of $F,$ in parentheses and separated by commas", in Definition 1.1 | Imprecise, while numbers and lists are treated with precision. It was not said which term stands for which argument, and the term was not written out. | §4.3 |
+| $F(X_1, \dots, X_n),$ in the first correction of this passage | $\dots$ is undefined, so this is not much better. A fixed number of arguments is not acceptable either. What is missing are tuples, whose components can have different kinds. Dots are acceptable in principle, if they are defined precisely. | §3.2 (dots), §4.3 |
+| "A function symbol $F$ is a name", and "listed under one of six names", in §1.1 | It is not clear what a "name" is meant to be. It is used as a special notion from early on. | §1.3 (definitions) |
+| "Signature", in a proposal, for the kinds of the arguments only | The signature of a function includes the kind of its value. | §3.2 (standard terms) |
 
 ## 10. Decisions for the later chapters
 

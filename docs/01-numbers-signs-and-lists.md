@@ -14,9 +14,8 @@ from it what the later chapters need. It has five sections:
 This section has five parts: *Objects* (§1.1.1), *Terms and equations* (§1.1.2), *Function
 definitions* (§1.1.3), *Statements* (§1.1.4), and *Logic and induction* (§1.1.5).
 
-Everything that is taken as given is listed under one of six names: *Numbers*, *Signs* and *Lists*
-(§1.1.1), *Functions* (Definition 1.3), and *Logic* and *Induction* (§1.1.5). Chapters 1 to 4 use
-nothing else, and cite these names.
+What is taken as given concerns six things: numbers, signs and lists (§1.1.1.3), *functions*
+(Definition 1.3), induction (§1.1.5.1), and logic (§1.1.5.2). Chapters 1 to 4 use nothing else.
 
 ### 1.1.1 Objects
 
@@ -28,9 +27,10 @@ This subsection has three parts: *Lists, signs and numbers* (§1.1.1.1), *Schema
 **Lists.** We can form lists of things that we already have, such as signs, numbers or other lists.
 The things of which a list consists are called its ***entries***. We can go through a list entry by
 entry, from the first one on. By adding an entry in front of a list, we get another list. Two lists
-are the same if they have the same entries in the same order, with the same repetitions. The
-***empty list*** has no entries. When we write a list out, we separate its entries by commas. For
-example, $2, 0, 2$ is a list of numbers with three entries.
+are the same if and only if they have the same entries in the same order. The ***empty list*** has
+no entries. Every list is built up from the empty list by adding entries in front. When we write a
+list out, we separate its entries by commas. For example, $2, 0, 2$ is a list of numbers with three
+entries.
 
 **Signs and strings of signs.** We can recognize written signs, and see whether the same sign is
 written in two places. A list of signs is called a ***string of signs***. Strings of signs are
@@ -64,6 +64,8 @@ explained there. Until then, they are used only in examples and explanations in 
 | $K$ | kinds (§1.1.1.1) |
 | $F, G, H$ | *function symbols* (§1.1.2.1), and *functions* (Definition 1.3) |
 | $W, X, Y, Z$ | terms (§1.1.2.2) |
+| $\Theta$ | *products* (§1.1.2.1) |
+| $L$ | *tuples* (Definition 1.1) |
 | $P, Q, R$ | *statements* (Definition 1.4), and *properties* (Definition 1.6) |
 | $S$ | lists of *suppositions* (§1.1.5.2) |
 | $x, y, z$ | variables of $\mathbf T$ (§2.2) |
@@ -79,33 +81,39 @@ things as the letter itself.
 - In chapters 2 and 3, $s,$ $t$ and $u$ stand for strings of signs, and $p$ and $q$ for signs, if nothing else is said.
 - In chapter 4, $s,$ $t,$ $u$ and $w$ stand for lists of expressions.
 
-**Several objects.** Where this is said, $r$ stands for several objects, or for none.
+**Several objects.** Where this is said, $r$ stands for several objects. The exact meaning is
+explained in §1.1.4.4.
 
 **One kind at a time.** Within one definition, lemma or example, each of the letters $p,$ $q$ and
 $r$ stands for objects of one kind only, and each of the letters $s,$ $t,$ $u$ and $w$ for lists of
-one kind only.
+one kind only. If $r$ stands for several objects, each of them can have its own kind.
 
 **Same or different.** Different letters may stand for the same thing. For example, $j$ and $k$ may
 be the same number. Where two letters must stand for different things, this is said.
 
-**Telling letters from signs and names.** The way in which something is printed shows what it is:
+**Telling letters, signs and words apart.** The way in which something is printed shows what it is:
 
-- *Schematic letters* are printed in italic, such as $k,$ $s$ and $P,$ or are the Greek letters $\Gamma$ and $\Delta.$
+- *Schematic letters* are printed in italic, such as $k,$ $s$ and $P,$ or are the Greek letters $\Gamma,$ $\Delta$ and $\Theta.$
 - *Signs of* $\mathbf T$ that are made of letters are printed in sans-serif type, such as $\mathsf v_0$ and $\mathsf{ctx}.$ For example, the $\mathsf c$ of $\mathsf c_0$ is part of a sign, while $c$ is a schematic letter. Later, names of particular expressions are printed in this way too (§2.5). The Greek letters $\lambda,$ $\Pi$ and $\mu$ are signs of $\mathbf T.$
 - $\mathbf T,$ in bold type, is the name of the theory. The letter $T$ is not used as a schematic letter.
-- *Words that the Description introduces as names or abbreviations* are printed in upright type, such as $\mathrm{pred}$ (§1.1.3.3) and $\mathrm{Occurs}$ (Definition 1.17).
+- *Typewriter type* is used only for the notation $\texttt{+1}$ (§1.1.1.3).
+- *Words that the Description introduces* are printed in upright type, such as $\mathrm{pred}$ (§1.1.3.3) and $\mathrm{Occurs}$ (Definition 1.17).
 
 #### 1.1.1.3 What is given about objects
 
 **Numbers.** The following is given:
 
-1. 0 is a number. For every number $k,$ $k + 1$ is a number.
-2. $k + 1$ is never 0.
-3. There are no other numbers. The exact form of this is called *Induction on numbers* (§1.1.5.1).
+1. $0$ is a number. For every number $k,$ there is the number after $k.$ We write $k\texttt{+1}$ for it.
+2. $k\texttt{+1}$ is never $0.$
+3. Every number is reached from $0$ by going on to the next number, step by step. There are no other numbers. The exact form of this is called *Induction on numbers* (§1.1.5.1).
 
-That $j + 1$ is $k + 1$ only if $j$ is $k,$ does not have to be given (Lemma 1.1).
+Here, $\texttt{+1}$ is a single notation, which is written after a number. It does not say that
+something is added. How $\texttt{+1}$ is connected with *sums* (Definition 1.9) is shown after their
+definition.
 
-We write 1 for $0 + 1,$ 2 for $1 + 1,$ and so on.
+That $j\texttt{+1}$ is $k\texttt{+1}$ only if $j$ is $k,$ does not have to be given (Lemma 1.1).
+
+We write $1$ for $0\texttt{+1},$ $2$ for $1\texttt{+1},$ and so on.
 
 **Signs.** $\mathbf T$ is written with signs. Their use is explained in chapter 2. The
 following is given:
@@ -123,14 +131,24 @@ write $\ulcorner$ for the opening parenthesis of $\mathbf T,$ and $\urcorner$ fo
 
 1. There is the empty list. We write $\varepsilon$ for it.
 2. If $p$ is an object of the kind $K,$ and $s$ is a list of such objects, then $p :: s$ is a list of such objects. It is the list $s$ with the entry $p$ added in front.
-3. There are no other lists of such objects. The exact form of this is called *Induction on lists* (§1.1.5.1).
+3. Every list of such objects is built up from $\varepsilon$ by adding entries in front, one after the other. There are no other lists of such objects. The exact form of this is called *Induction on lists* (§1.1.5.1).
 
-That $p :: s$ is never $\varepsilon,$ and that $p :: s$ is $q :: t$ only if $p$ is $q$ and $s$ is
-$t,$ does not have to be given (Lemma 1.8).
+We write $\varepsilon$ for the empty lists of all kinds, and not something different for each kind
+$K.$ What stands beside $\varepsilon$ shows which kind is meant. For example, in $2 :: \varepsilon,$
+it is the empty list of numbers, and in $\mathsf v_0 :: \varepsilon,$ the empty list of signs. If
+nothing shows the kind, then what is said holds for every kind.
+
+That $p :: s$ is never $\varepsilon,$ and that $p :: s$ is $q :: t$ if and only if $p$ is $q$ and
+$s$ is $t,$ does not have to be given (Lemma 1.8). These two facts say exactly when two lists are
+the same.
 
 **Example.** The list $2, 0, 2$ is $2 :: (0 :: (2 :: \varepsilon)).$ It is built from $\varepsilon$
-by adding first 2, then 0, and then 2 again in front. In the same way, the string of signs
+by adding first $2,$ then $0,$ and then $2$ again in front. In the same way, the string of signs
 $\mathsf v_0\ \mathsf v_1$ is $\mathsf v_0 :: (\mathsf v_1 :: \varepsilon).$
+
+**Example.** The list with the single entry $2$ is $2 :: \varepsilon,$ and not $2.$ If we add $4$ in
+front of it, we get $4 :: (2 :: \varepsilon),$ which is the list $4, 2.$ There is no list $4 :: 2,$
+because an entry can only be added in front of a list, and $2$ is a number.
 
 ### 1.1.2 Terms and equations
 
@@ -138,57 +156,96 @@ This subsection has three parts: *Function symbols* (§1.1.2.1), *Terms* (§1.1.
 (§1.1.2.3).
 
 This subsection describes the notation with which we speak about objects. The notation does not
-itself consist of objects.
+itself consist of objects. A *function symbol* (§1.1.2.1) can have any number of *arguments*
+(§1.1.2.2), and each of them can have its own kind. This is described by *products* (§1.1.2.1).
 
 #### 1.1.2.1 Function symbols
 
-A ***function symbol*** is a name. For each function symbol, the following is fixed:
+**Products.** The ***products*** are formed as follows, and there are no others:
 
-1. how many ***arguments*** it has, at least one, and in which order;
-2. the kind of each argument;
-3. the kind of its ***value***.
+1. Every kind $K$ is a product.
+2. If $K$ is a kind, and $\Theta$ is a product, then $K \times \Theta$ is a product.
 
-How function symbols are introduced is said in §1.1.3.
+For example, sign is a product, and so number $\times$ sign is a product. Then number $\times$
+number $\times$ sign is a product too. It is formed from the kind number and the product number
+$\times$ sign.
+
+**Function symbols.** A ***function symbol*** consists of two things:
+
+1. a word or a mark that we write, such as $\mathrm{pred}$ (§1.1.3.3) or $+$ (Definition 1.9);
+2. its ***signature***, which consists of a product, called the ***domain*** of the function symbol, and a kind, called the kind of its ***value***.
+
+Two function symbols are the same if and only if they agree in both. The letters $F,$ $G$ and $H$
+stand for function symbols. A function symbol has no meaning by itself. Its definition says what the
+terms that are formed with it stand for (§1.1.3).
 
 #### 1.1.2.2 Terms
 
-**Definition 1.1 (term).** The ***terms*** are given by the table, and there are no others. Each
-term has a kind.
+**Definition 1.1 (term, tuple).** The ***terms*** and the ***tuples*** are given by the two tables
+together, and there are no others. Each term has a kind, and each tuple has a product.
 
 | Term | Its kind | Condition |
 |---|---|---|
 | a letter for objects, such as $k,$ $p$ or $s$ | the kind of the objects for which it stands | |
 | $0$ | number | |
-| $X + 1$ | number | $X$ is a term of the kind number |
+| $X\texttt{+1}$ | number | $X$ is a term of the kind number |
 | one of the twelve signs without a number | sign | |
 | $\mathsf v_X,$ $\mathsf U_X,$ $\mathsf c_X$ and $\mathsf r_X$ | sign | $X$ is a term of the kind number |
-| $\varepsilon$ | list of $K$ | $K$ is any kind |
+| $\varepsilon$ | list of $K$ | $K$ is any kind. What stands beside $\varepsilon$ shows which one is meant (§1.1.1.3) |
 | $X :: Y$ | list of $K$ | $X$ is a term of the kind $K,$ and $Y$ is a term of the kind list of $K$ |
-| $F,$ followed by one term for each argument of $F,$ in parentheses and separated by commas | the kind of the value of $F$ | each of these terms has the kind of the argument for which it stands |
+| $F(L)$ | the kind of the value of $F$ | $F$ is a function symbol, and $L$ is a tuple whose product is the domain of $F$ |
 
-Parentheses are added where they are needed to show how a term is built, as in $(k + 1) + 1.$
+| Tuple | Its product | Condition |
+|---|---|---|
+| $X$ | $K$ | $X$ is a term of the kind $K$ |
+| $X, L$ | $K \times \Theta$ | $X$ is a term of the kind $K,$ and $L$ is a tuple with the product $\Theta$ |
 
-**Example.** Let $s$ stand for lists of signs. Then $\mathsf v_{k + 1} :: s$ is a term of the kind
-list of signs:
+**Components and arguments.** A tuple is built up like a list, by adding a term in front. But each
+of its ***components*** can have its own kind:
+
+- The tuple $X$ has only one component, which is $X.$
+- The first component of $X, L$ is $X.$ After it come the components of $L,$ in their order.
+
+The components of $L$ are also called the ***arguments*** in $F(L).$ So there is always at least one
+argument.
+
+**Tuples are not objects.** They are written only as parts of terms. For example, $2, 0$ is a list
+of numbers, but the $2, 0$ in $F(2, 0)$ is a tuple.
+
+**Parentheses** are added where they are needed to show how a term is built, as in
+$2 :: (0 :: \varepsilon).$ The notation $\texttt{+1}$ belongs only to the term directly before it.
+So $k\texttt{+1}\texttt{+1}$ is the number after $k\texttt{+1},$ and $F(k)\texttt{+1}$ is the number
+after $F(k).$
+
+**Example.** Let $s$ stand for lists of signs. Then $\mathsf v_{k\texttt{+1}} :: s$ is a term of the
+kind list of signs:
 
 | Step | Term | Kind | Reason |
 |---|---|---|---|
 | 1 | $k$ | number | it is a letter for numbers |
-| 2 | $k + 1$ | number | from 1 |
-| 3 | $\mathsf v_{k + 1}$ | sign | from 2 |
+| 2 | $k\texttt{+1}$ | number | from 1 |
+| 3 | $\mathsf v_{k\texttt{+1}}$ | sign | from 2 |
 | 4 | $s$ | list of signs | it is a letter for lists of signs |
-| 5 | $\mathsf v_{k + 1} :: s$ | list of signs | from 3 and 4 |
+| 5 | $\mathsf v_{k\texttt{+1}} :: s$ | list of signs | from 3 and 4 |
 
 But $k :: s$ is not a term, because $k$ has the kind number, and not the kind sign.
 
-**Example.** Let $F$ have two arguments, first a number and then a sign, and let its value be a
-sign. Then $F(k + 1, \mathsf v_k)$ is a term of the kind sign. $F(\mathsf v_k, k + 1)$ and
-$F(k + 1)$ are not terms.
+**Example.** Let $F$ have the domain number $\times$ sign, and let the kind of its value be sign.
+The table shows which of the following are terms:
+
+| Written | Product of the tuple | Is it a term? |
+|---|---|---|
+| $F(k\texttt{+1}, \mathsf v_k)$ | number $\times$ sign | yes, of the kind sign |
+| $F(\mathsf v_k, k\texttt{+1})$ | sign $\times$ number | no |
+| $F(k\texttt{+1})$ | number | no |
+
+The first tuple is formed in two steps. $\mathsf v_k$ is a term of the kind sign, and so a tuple
+with the product sign. $k\texttt{+1}$ is a term of the kind number. So $k\texttt{+1}, \mathsf v_k$
+is a tuple with the product number $\times$ sign.
 
 **What a term stands for.** Suppose that an object of the right kind has been chosen for each letter
-in a term. Then the term stands for an object of its kind. If it begins with a function symbol $F,$
-this object is called the value of $F$ for the arguments for which the terms in the parentheses
-stand.
+in a term. Then the term stands for an object of its kind. If the term is $F(L),$ this object is
+called the value of $F$ for the objects for which the components of $L$ stand.
 
 #### 1.1.2.3 Equations
 
@@ -197,12 +254,12 @@ stand.
 1. An ***equation*** is written $X = Y,$ where $X$ and $Y$ are terms of the same kind. $X$ is its ***left side***, and $Y$ its ***right side***. The equation says that $X$ and $Y$ stand for the same object.
 2. An ***instance*** of an equation is the result of replacing each letter in it by a term of the same kind. If a letter stands at several places, it is replaced by the same term at each of them.
 
-**Example.** $k + 1 = 0$ is an equation. It is not true for any number $k$ [Numbers (§1.1)].
+**Example.** $k\texttt{+1} = 0$ is an equation. It is not true for any number $k$ [Numbers (§1.1)].
 $\mathsf v_k = k$ is not an equation, because its sides have different kinds.
 
 **Example.** Let $F$ have one argument, a number, and let its value be a number. Then
-$F(k + 1) = F(k) + 1$ is an equation. If we replace $k$ by $j + 1,$ we get the instance
-$F((j + 1) + 1) = F(j + 1) + 1.$
+$F(k\texttt{+1}) = F(k)\texttt{+1}$ is an equation. If we replace $k$ by $j\texttt{+1},$ we get the
+instance $F(j\texttt{+1}\texttt{+1}) = F(j\texttt{+1})\texttt{+1}.$
 
 ### 1.1.3 Function definitions
 
@@ -216,21 +273,20 @@ Function symbols are introduced one after the other. For each function symbol, t
 that have been introduced before it are called its ***earlier function symbols***.
 
 **Definition 1.3 (function definition, function).** A ***function definition*** introduces one new
-function symbol $F,$ with its arguments and the kinds of its arguments and its value. The definition
-consists of one or more equations, called the ***defining equations*** of $F.$ The definition has
-one of the three forms that are described in §1.1.3.2, §1.1.3.3 and §1.1.3.4, and each defining
-equation fulfills these conditions:
+function symbol $F$ (§1.1.2.1). The definition consists of one or more equations, called the
+***defining equations*** of $F.$ The definition has one of the three forms that are described in
+§1.1.3.2, §1.1.3.3 and §1.1.3.4, and each defining equation fulfills these conditions:
 
-1. The left side is $F,$ followed by its arguments in parentheses. No letter occurs twice in the left side.
+1. The left side is a term $F(L)$ (Definition 1.1). Which arguments are allowed in it is said for each of the three forms. No letter occurs twice in the left side.
 2. The right side is a term of the kind of the value of $F.$ Every letter in the right side is also in the left side.
 3. The right side contains only earlier function symbols. Only the form of §1.1.3.4 allows $F$ itself on the right side, under the conditions stated there.
 
-A ***function*** is a function symbol together with its defining equations. We name it by its
-symbol, and speak of the function $F.$
+A ***function*** is a function symbol together with its defining equations. We write the function in
+the same way as its function symbol, and speak of the function $F.$
 
-**What is given.** Under the name *Functions*, the following is given: the defining equations of
-every function definition are true for all objects of the right kinds for which their letters can
-stand. So every instance of a defining equation is true.
+**What is given.** The following is given about functions: the defining equations of every function
+definition are true for all objects of the right kinds for which their letters can stand. So every
+instance of a defining equation is true.
 
 A function is not an object. In particular, it cannot be an argument of a function, and there are no
 lists of functions.
@@ -245,8 +301,8 @@ kind $K,$ and the value has the kind list of $K$:
 
 $$\mathrm{pair}(p, q) = p :: (q :: \varepsilon)$$
 
-For example, $\mathrm{pair}(1, 2) = 1 :: (2 :: \varepsilon)$ is an instance of this equation, with 1
-for $p$ and 2 for $q.$
+For example, $\mathrm{pair}(1, 2) = 1 :: (2 :: \varepsilon)$ is an instance of this equation, with
+$1$ for $p$ and $2$ for $q.$
 
 #### 1.1.3.3 Definition by cases
 
@@ -255,23 +311,23 @@ defining equation for each form in the row of its kind:
 
 | Kind of the case argument | Forms of the case argument on the left side |
 |---|---|
-| number | $0,$ and $k + 1$ |
+| number | $0,$ and $k\texttt{+1}$ |
 | sign | each of the twelve signs without a number, $\mathsf v_k,$ $\mathsf U_k,$ $\mathsf c_k,$ and $\mathsf r_k$ |
 | list of $K$ | $\varepsilon,$ and $p :: s$ |
 
 On the left side, every other argument is a letter.
 
-**Example.** The value of $\mathrm{pred}$ is the number before its argument, and 0 for 0. The
+**Example.** The value of $\mathrm{pred}$ is the number before its argument, and $0$ for $0.$ The
 argument and the value are numbers:
 
-$$\mathrm{pred}(0) = 0 \qquad\qquad \mathrm{pred}(k + 1) = k$$
+$$\mathrm{pred}(0) = 0 \qquad\qquad \mathrm{pred}(k\texttt{+1}) = k$$
 
-For example, $\mathrm{pred}(2)$ is 1. This is the second equation with 1 for $k,$ because 2 is
-$1 + 1.$
+For example, $\mathrm{pred}(2)$ is $1.$ This is the second equation with $1$ for $k,$ because $2$ is
+$1\texttt{+1}.$
 
-**Example.** The value of $\mathrm{index}$ is the number of a sign, and 0 if the sign has no number.
-The argument is a sign, and the value is a number. The table gives the 16 defining equations.
-The last row stands for twelve of them, one for each sign without a number:
+**Example.** The value of $\mathrm{index}$ is the number of a sign, and $0$ if the sign has no
+number. The argument is a sign, and the value is a number. The table gives the 16 defining
+equations. The last row stands for twelve of them, one for each sign without a number:
 
 | Left side | Right side |
 |---|---|
@@ -279,26 +335,26 @@ The last row stands for twelve of them, one for each sign without a number:
 | $\mathrm{index}(\mathsf U_k)$ | $k$ |
 | $\mathrm{index}(\mathsf c_k)$ | $k$ |
 | $\mathrm{index}(\mathsf r_k)$ | $k$ |
-| $\mathrm{index}(p),$ for each sign $p$ without a number | 0 |
+| $\mathrm{index}(p),$ for each sign $p$ without a number | $0$ |
 
-For example, $\mathrm{index}(\mathsf v_3)$ is 3, and $\mathrm{index}(\lambda)$ is 0.
+For example, $\mathrm{index}(\mathsf v_3)$ is $3,$ and $\mathrm{index}(\lambda)$ is $0.$
 
 #### 1.1.3.4 Definition by recursion
 
 A definition by ***recursion*** has the same left sides as a definition by cases. The case argument
 is called the ***recursion argument***. It is a number or a list. A term that begins with the new
-function symbol $F$ is called a ***recursive call***. The right side of the equation for $k + 1$ or
-for $p :: s$ can contain recursive calls, under these conditions:
+function symbol $F$ is called a ***recursive call***. The right side of the equation for
+$k\texttt{+1}$ or for $p :: s$ can contain recursive calls, under these conditions:
 
-1. In each recursive call, the recursion argument is the letter $k$ in the equation for $k + 1,$ and the letter $s$ in the equation for $p :: s.$
+1. In each recursive call, the recursion argument is the letter $k$ in the equation for $k\texttt{+1},$ and the letter $s$ in the equation for $p :: s.$
 2. The other arguments of a recursive call do not contain $F.$
 
-The right side of the equation for 0 or for $\varepsilon$ contains no recursive calls.
+The right side of the equation for $0$ or for $\varepsilon$ contains no recursive calls.
 
 **Example.** The value of $\mathrm{double}$ is twice its argument. The argument and the value are
 numbers, and the argument is the recursion argument:
 
-$$\mathrm{double}(0) = 0 \qquad\qquad \mathrm{double}(k + 1) = (\mathrm{double}(k) + 1) + 1$$
+$$\mathrm{double}(0) = 0 \qquad\qquad \mathrm{double}(k\texttt{+1}) = \mathrm{double}(k)\texttt{+1}\texttt{+1}$$
 
 The right side of the second equation contains one recursive call, $\mathrm{double}(k).$ Its
 argument is the letter $k,$ as condition 1 requires. The table shows how $\mathrm{double}(2)$ is
@@ -307,8 +363,8 @@ calculated:
 | Step | Result | Reason |
 |---|---|---|
 | 1 | $\mathrm{double}(0) = 0$ | first equation |
-| 2 | $\mathrm{double}(1) = (0 + 1) + 1 = 2$ | second equation with 0 for $k,$ and step 1 |
-| 3 | $\mathrm{double}(2) = (2 + 1) + 1 = 4$ | second equation with 1 for $k,$ and step 2 |
+| 2 | $\mathrm{double}(1) = 0\texttt{+1}\texttt{+1} = 2$ | second equation with $0$ for $k,$ and step 1 |
+| 3 | $\mathrm{double}(2) = 2\texttt{+1}\texttt{+1} = 4$ | second equation with $1$ for $k,$ and step 2 |
 
 **Example.** The value of $\mathrm{rev}$ for a list $s$ and $\varepsilon$ is $s$ in reverse order.
 Both arguments and the value have the same kind, list of $K.$ The first argument is the recursion
@@ -321,21 +377,23 @@ the term $p :: t,$ which does not contain $\mathrm{rev}.$ The table shows how a 
 
 | Step | Result | Reason |
 |---|---|---|
-| 1 | $\mathrm{rev}(1 :: (2 :: \varepsilon), \varepsilon) = \mathrm{rev}(2 :: \varepsilon, 1 :: \varepsilon)$ | second equation with 1 for $p,$ $2 :: \varepsilon$ for $s,$ and $\varepsilon$ for $t$ |
-| 2 | $\mathrm{rev}(2 :: \varepsilon, 1 :: \varepsilon) = \mathrm{rev}(\varepsilon, 2 :: (1 :: \varepsilon))$ | second equation with 2 for $p,$ $\varepsilon$ for $s,$ and $1 :: \varepsilon$ for $t$ |
+| 1 | $\mathrm{rev}(1 :: (2 :: \varepsilon), \varepsilon) = \mathrm{rev}(2 :: \varepsilon, 1 :: \varepsilon)$ | second equation with $1$ for $p,$ $2 :: \varepsilon$ for $s,$ and $\varepsilon$ for $t$ |
+| 2 | $\mathrm{rev}(2 :: \varepsilon, 1 :: \varepsilon) = \mathrm{rev}(\varepsilon, 2 :: (1 :: \varepsilon))$ | second equation with $2$ for $p,$ $\varepsilon$ for $s,$ and $1 :: \varepsilon$ for $t$ |
 | 3 | $\mathrm{rev}(\varepsilon, 2 :: (1 :: \varepsilon)) = 2 :: (1 :: \varepsilon)$ | first equation with $2 :: (1 :: \varepsilon)$ for $t$ |
 
-**What is not allowed.** $F(0) = 0$ and $F(k + 1) = F(k + 1) + 1$ are not a function definition,
-because the recursion argument in the recursive call is $k + 1,$ and not $k.$ No function fulfills
-the second equation: if $n$ were its value for $k + 1,$ then $n$ would be $n + 1.$
+**What is not allowed.** $F(0) = 0$ and $F(k\texttt{+1}) = F(k\texttt{+1})\texttt{+1}$ are not a
+function definition, because the recursion argument in the recursive call is $k\texttt{+1},$ and not
+$k.$ No function fulfills the second equation: if $n$ were its value for $k\texttt{+1},$ then $n$
+would be $n\texttt{+1}.$
 
 #### 1.1.3.5 How function definitions are written
 
-- The kinds of the arguments and of the value are not always stated in words. They can be seen from
-  the terms on both sides of the equations.
+- The signature is not always stated in words. It can be seen from the terms on both sides of the
+  equations.
 - If the kinds are not fixed by the equations, there is one definition for each possible kind. For
-  example, there is one function $\mathrm{pair}$ for each kind $K.$ We use the same symbol for all
-  of them.
+  example, there is one function symbol $\mathrm{pair}$ for each kind $K.$ All of them are written
+  with the same word, and the arguments show which one is meant. If nothing shows the kind, then
+  what is said holds for every kind, as for $\varepsilon$ (§1.1.1.3).
 - A definition can introduce another way to write a function symbol with its arguments, for example
   with a sign between two arguments.
 
@@ -369,8 +427,8 @@ others.
 | $(P \Leftrightarrow Q)$ | $((P \Rightarrow Q) \curlywedge (Q \Rightarrow P))$ | $P$ if and only if $Q$ |
 
 A definition can introduce a sign or a word as a further abbreviation for a statement. A word that
-abbreviates a statement begins with a capital letter, and the names of functions begin with a small
-letter.
+abbreviates a statement begins with a capital letter, and a word in a function symbol begins with a
+small letter.
 
 **What the signs are for.** The signs $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$ $\bigwedge,$
 $\bigvee,$ $\sharp,$ $\sim$ and $\Leftrightarrow$ belong to our notation. They are not signs of
@@ -421,8 +479,8 @@ to the form of the statement:
 - The free letters of $\bigwedge k\ P$ and of $\bigvee k\ P$ are those of $P,$ except $k.$ We say
   that $\bigwedge$ and $\bigvee$ bind the letter $k$ in $P.$
 
-**Example.** In the statement $\bigvee j\ k = j + 1,$ the letter $k$ is free, and $j$ is bound. The
-statement says something about $k,$ but not about $j.$
+**Example.** In the statement $\bigvee j\ k = j\texttt{+1},$ the letter $k$ is free, and $j$ is
+bound. The statement says something about $k,$ but not about $j.$
 
 **Definition 1.5 (substitution).** Let $k$ be a letter for objects, and let $X$ be a term of the
 same kind. $P[X/k]$ is the result of the ***substitution*** of $X$ for $k$ in the statement $P.$ If
@@ -444,8 +502,8 @@ $\bigwedge j\ (Q[X/k]).$ If several substitutions follow each other, they are ca
 to right. If $P$ is written with an abbreviation, the substitution is carried out in the statement
 for which it stands.
 
-**Example.** Let $P$ be the statement $\bigvee j\ j = k + 1.$ Then $P[j/k]$ is the statement
-$\bigvee j'\ j' = j + 1.$ It is not $\bigvee j\ j = j + 1,$ which is false.
+**Example.** Let $P$ be the statement $\bigvee j\ j = k\texttt{+1}.$ Then $P[j/k]$ is the statement
+$\bigvee j'\ j' = j\texttt{+1}.$ It is not $\bigvee j\ j = j\texttt{+1},$ which is false.
 
 #### 1.1.4.4 Properties
 
@@ -457,11 +515,20 @@ putting $X$ for $j$ and $Y$ for $k$ at the same time. That is, $P(X, Y)$ is
 $P(j, k)[i/j][Y/k][X/i],$ where $i$ is a letter of the kind of $j$ that stands in none of
 $P(j, k),$ $X$ and $Y.$ The same holds for properties of more than two objects.
 
-**Example.** If $P(k)$ is the statement $\mathrm{pred}(k + 1) = k,$ then $P(k + 1)$ is the statement
-$\mathrm{pred}((k + 1) + 1) = k + 1.$
+**Several objects.** Where this is said, $r$ stands for a tuple whose components are different
+letters for objects. Each of these letters can be of its own kind. For example, let $r$ stand for
+the tuple $j, p.$ Then:
 
-**Example.** If $P(j, k)$ is the statement $j = k + 1,$ then $P(k, j)$ is the statement $k = j + 1.$
-If we first put $k$ for $j,$ and then $j$ for $k,$ we get $j = j + 1$ instead.
+- $F(r)$ is the term $F(j, p),$ and $F(k, r)$ is the term $F(k, j, p).$
+- $P(r)$ is a property $P(j, p)$ of two objects.
+- $\bigwedge r\ P(r)$ is $\bigwedge j \bigwedge p\ P(j, p).$
+
+**Example.** If $P(k)$ is the statement $\mathrm{pred}(k\texttt{+1}) = k,$ then $P(k\texttt{+1})$ is
+the statement $\mathrm{pred}(k\texttt{+1}\texttt{+1}) = k\texttt{+1}.$
+
+**Example.** If $P(j, k)$ is the statement $j = k\texttt{+1},$ then $P(k, j)$ is the statement
+$k = j\texttt{+1}.$ If we first put $k$ for $j,$ and then $j$ for $k,$ we get $j = j\texttt{+1}$
+instead.
 
 **Only one.** That there is only one $k$ with $P(k)$ means
 $\bigwedge j \bigwedge k\ (P(j) \curlywedge P(k) \Rightarrow j = k).$
@@ -479,8 +546,8 @@ $\sharp,$ we get the instance $k = 0 \Rightarrow (\sharp \Rightarrow k = 0).$ Th
 itself is not a statement in the sense of Definition 1.4, because $P$ and $Q$ are not statements,
 but letters for statements.
 
-**Letters for objects.** $k + 1 \ne 0$ is not a schema, but one statement. The letter $k$ is a term
-(Definition 1.1), and a part of the statement itself.
+**Letters for objects.** $k\texttt{+1} \ne 0$ is not a schema, but one statement. The letter $k$ is
+a term (Definition 1.1), and a part of the statement itself.
 
 ### 1.1.5 Logic and induction
 
@@ -496,11 +563,11 @@ stated in the table, because Definition 1.1 already contains it.
 
 Each statement in the table is given for all objects for which its free letters can stand. So,
 written in full, a given statement begins with $\bigwedge$ for each of these letters. For example,
-the first given statement is $\bigwedge k\ k + 1 \ne 0.$
+the first given statement is $\bigwedge k\ k\texttt{+1} \ne 0.$
 
-| Name | Statement | For |
+| Cited as | Statement | For |
 |---|---|---|
-| Numbers | $k + 1 \ne 0$ | |
+| Numbers | $k\texttt{+1} \ne 0$ | |
 | Signs | $\mathrm{Plain}(p) \curlyvee \bigvee k\ p = \mathsf v_k \curlyvee \bigvee k\ p = \mathsf U_k \curlyvee \bigvee k\ p = \mathsf c_k \curlyvee \bigvee k\ p = \mathsf r_k$ | signs $p$ |
 | Signs | $X \ne Y$ | any two different signs $X$ and $Y$ without a number |
 | Signs | $X \ne \mathsf v_k \curlywedge X \ne \mathsf U_k \curlywedge X \ne \mathsf c_k \curlywedge X \ne \mathsf r_k$ | each sign $X$ without a number |
@@ -508,8 +575,8 @@ the first given statement is $\bigwedge k\ k + 1 \ne 0.$
 | Signs | $\mathsf U_j \ne \mathsf c_k \curlywedge \mathsf U_j \ne \mathsf r_k \curlywedge \mathsf c_j \ne \mathsf r_k$ | |
 | Signs | $(\mathsf v_j = \mathsf v_k \Rightarrow j = k) \curlywedge (\mathsf U_j = \mathsf U_k \Rightarrow j = k)$ | |
 | Signs | $(\mathsf c_j = \mathsf c_k \Rightarrow j = k) \curlywedge (\mathsf r_j = \mathsf r_k \Rightarrow j = k)$ | |
-| Functions | the defining equations | every function definition |
-| Induction on numbers | $P(0) \curlywedge \bigwedge k\ (P(k) \Rightarrow P(k + 1)) \Rightarrow \bigwedge k\ P(k)$ | every property $P(k)$ of numbers |
+| the definition of the function | the defining equations | every function definition |
+| Induction on numbers | $P(0) \curlywedge \bigwedge k\ (P(k) \Rightarrow P(k\texttt{+1})) \Rightarrow \bigwedge k\ P(k)$ | every property $P(k)$ of numbers |
 | Induction on lists | $P(\varepsilon) \curlywedge \bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s)) \Rightarrow \bigwedge s\ P(s)$ | every kind $K,$ and every property $P(s)$ of lists of $K$ |
 
 Here, $\mathrm{Plain}(p)$ says that $p$ is one of the twelve signs without a number. It stands for:
@@ -588,7 +655,7 @@ is the statement of another earlier sequent.
 **The conditions on free letters.** The rule $\bigwedge$ introduction leads from $P(k)$ to a
 statement about every number. This is only right if nothing is supposed about $k.$ Without the
 condition, the following sequent could be added after step 1 of the example: $\bigwedge k\ k = 0$
-from $k = 0.$ So if one number were 0, then all numbers would be 0. In the rule $\bigvee$
+from $k = 0.$ So if one number were $0,$ then all numbers would be $0.$ In the rule $\bigvee$
 elimination, $k$ is some object with the property $P,$ and nothing else may be supposed about it.
 
 #### 1.1.5.3 Derived rules
@@ -645,30 +712,42 @@ form, except that one row is given only for numbers:
 
 | | Numbers | Lists of $K$ | Where |
 |---|---|---|---|
-| How they are formed | $0,$ and $k + 1$ | $\varepsilon,$ and $p :: s$ | §1.1.1.3 |
-| The two forms are different | $k + 1 \ne 0$ | not given, but proved in Lemma 1.8 | §1.1.5.1 |
+| How they are formed | $0,$ and $k\texttt{+1}$ | $\varepsilon,$ and $p :: s$ | §1.1.1.3 |
+| The two forms are different | $k\texttt{+1} \ne 0$ | not given, but proved in Lemma 1.8 | §1.1.5.1 |
 | Induction | Induction on numbers | Induction on lists | §1.1.5.1 |
 | Recursion | definitions by recursion on a number | definitions by recursion on a list | §1.1.3.4 |
 
 A definition by cases (§1.1.3.3) counts as a definition by recursion without recursive calls.
 
+An explicit definition (§1.1.3.2) is not in the table, because it gives nothing that a definition by
+cases does not give. For example, instead of the explicit definition
+$F(k) = k\texttt{+1}\texttt{+1},$ we can take this definition by cases:
+
+$$F(0) = 0\texttt{+1}\texttt{+1} \qquad\qquad F(k\texttt{+1}) = k\texttt{+1}\texttt{+1}\texttt{+1}$$
+
+Every number is $0$ or $k\texttt{+1}$ for some $k$ (Lemma 1.1). So $F(k) = k\texttt{+1}\texttt{+1}$
+can be proved from these two equations. If the first argument is a list, the same is possible with
+Lemma 1.8. If it is a sign, it is possible with the first statement about signs in the table of
+§1.1.5.1.
+
 **What is proved from this.** The following facts could be expected among the given statements. They
 are not given, because they can be proved:
 
-- Every number is $0$ or $k + 1$ for some $k,$ and $j + 1 = k + 1$ only if $j = k$ (Lemma 1.1).
-- Every list is $\varepsilon$ or $p :: s$ for some $p$ and $s.$ No $p :: s$ is $\varepsilon.$ And $p :: s = q :: t$ only if $p = q$ and $s = t$ (Lemma 1.8).
+- Every number is $0$ or $k\texttt{+1}$ for some $k,$ and $j\texttt{+1} = k\texttt{+1}$ only if
+  $j = k$ (Lemma 1.1).
+- Every list is $\varepsilon$ or $p :: s$ for some $p$ and $s.$ No $p :: s$ is $\varepsilon.$ And $p :: s = q :: t$ if and only if $p = q$ and $s = t$ (Lemma 1.8).
 
-The statement $k + 1 \ne 0$ could be proved too, with a function that has the value $\lambda$ for 0
-and $\Pi$ for $k + 1.$ It is given, so that the facts about numbers do not depend on signs. The
-statements about signs could also be reduced to fewer. They are given in full, so that the table in
-§1.1.5.1 shows which signs are different.
+The statement $k\texttt{+1} \ne 0$ could be proved too, with a function that has the value $\lambda$
+for $0$ and $\Pi$ for $k\texttt{+1}.$ It is given, so that the facts about numbers do not depend on
+signs. The statements about signs could also be reduced to fewer. They are given in full, so that
+the table in §1.1.5.1 shows which signs are different.
 
 **What the definitions rely on.** Some proofs of these facts use functions that are defined by cases
 or by recursion, such as $\mathrm{pred}.$ These proofs are not circular, since they use only the
 defining equations, and the equations are given. But why do we accept that there is a function with
-the equation $\mathrm{pred}(k + 1) = k$? Because we have in mind that each number is formed in only
-one way, so that the equations fix one value for each number. In this sense, the facts are already
-behind what is given under the name *Functions*. The same holds for lists.
+the equation $\mathrm{pred}(k\texttt{+1}) = k$? Because we have in mind that each number is formed
+in only one way, so that the equations fix one value for each number. In this sense, the facts are
+already behind what is given about functions. The same holds for lists.
 
 ## 1.2 How proofs are written
 
@@ -689,7 +768,7 @@ of steps.
   something, opens a case, or begins with "let" has no justification.
 - A justification is one of the following:
   - a rule of logic (§1.1.5.2);
-  - something that is taken as given, such as [Numbers (§1.1)];
+  - a given statement, such as [Numbers (§1.1)];
   - a definition or a lemma;
   - the numbers of earlier steps, or a supposition or case that is *in force* (§1.2.2);
   - the name of a *routine step* (§1.2.3).
@@ -697,10 +776,15 @@ of steps.
 - If a lemma is used with other terms than its letters, the bracket says which terms. The only exception is Lemma 1.8 (§1.4.1).
 - Steps that are indented below a step belong to this step. There are such indented steps below a case, below the two parts of a proof by induction, which are called *Base* and *Step*, below the two directions of a statement with $\Leftrightarrow,$ and below the words "We show that" (§1.2.2).
 
+**Given statements.** They are cited as the first column of the table in §1.1.5.1 says. For example,
+[Numbers (§1.1)] means that the step uses the statement in the row Numbers. There are several rows
+with the first cell Signs. [Signs (§1.1)] means that the step uses one or more of them. The defining
+equations of a function are cited by the definition of the function.
+
 **Letters in lemmas.** A lemma that contains free letters is meant for all objects for which these
-letters stand. For example, a lemma with the text $\mathrm{pred}(k + 1) = k$ would say
-$\bigwedge k\ \mathrm{pred}(k + 1) = k.$ So its proof begins with "Let $k$ be any number", and ends
-with the rule $\bigwedge$ introduction.
+letters stand. For example, a lemma with the text $\mathrm{pred}(k\texttt{+1}) = k$ would say
+$\bigwedge k\ \mathrm{pred}(k\texttt{+1}) = k.$ So its proof begins with "Let $k$ be any number",
+and ends with the rule $\bigwedge$ introduction.
 
 ### 1.2.2 Phrases and rules
 
@@ -728,6 +812,11 @@ In the next four items, "the step" is the step that uses the rule.
   must not be free in the statements that are still in force. If several letters were announced, the
   rule is applied once for each of them.
 
+If $r$ stands for several objects (§1.1.4.4), a step about $r$ stands for one step for each of the
+letters. For example, let $r$ stand for $j, p.$ Then "Let $r$ be any object" stands for "Let $j$ be
+any number, and $p$ any object". $\bigwedge$ introduction for $r$ stands for $\bigwedge$
+introduction for $p,$ and then for $j.$
+
 The following phrases and brackets are also used:
 
 - "Let $k$ be any number, and suppose that $P(k)$" announces $\bigwedge$ introduction and makes a
@@ -748,10 +837,10 @@ we suppose $P$ and prove $\sharp.$
 
 **Induction.** A proof by Induction on $k,$ where $k$ is a letter for numbers, uses Induction on
 numbers (§1.1.5.1). It says which property $P(k)$ is used. The part *Base* proves $P(0).$ The part
-*Step* supposes $P(k),$ which is called the ***induction hypothesis***, and proves $P(k + 1).$ The
-last step names Induction on numbers. A proof by Induction on lists says which property $P(s)$ is
-used. Its part *Base* proves $P(\varepsilon),$ and its part *Step* supposes $P(s),$ the induction
-hypothesis, and proves $P(p :: s).$
+*Step* supposes $P(k),$ which is called the ***induction hypothesis***, and proves
+$P(k\texttt{+1}).$ The last step names Induction on numbers. A proof by Induction on lists says
+which property $P(s)$ is used. Its part *Base* proves $P(\varepsilon),$ and its part *Step* supposes
+$P(s),$ the induction hypothesis, and proves $P(p :: s).$
 
 ### 1.2.3 Routine steps
 
@@ -780,8 +869,8 @@ six kinds:
 - *Renaming* [renaming]. The name stands for the derived rules 4 to 6 of §1.1.5.3, by which bound
   letters are renamed, and the order of several $\bigwedge$ is changed. It is not written if the
   bracket names a lemma with another letter for one of its bound letters. For example,
-  $k = 0 \curlyvee \bigvee k'\ k = k' + 1$ [Lemma 1.1, part 1, with $k$ for $n$ and $k'$ for $k$]
-  contains a renaming of the bound letter $k$ to $k'.$ The same holds for what is given.
+  $k = 0 \curlyvee \bigvee k'\ k = k'\texttt{+1}$ [Lemma 1.1, part 1, with $k$ for $n$ and $k'$ for
+  $k$] contains a renaming of the bound letter $k$ to $k'.$ The same holds for what is given.
 - *Equivalence* [equivalence]. Let $P \Leftrightarrow Q$ be proved. Then $P$ may be replaced by $Q$ in
   a statement that is built from $P$ and other statements with $\curlywedge,$ $\curlyvee,$
   $\Rightarrow$ and $\sim.$ Also, the order and the grouping of statements joined by $\curlyvee$ may
@@ -824,9 +913,9 @@ stands for these two steps:
    1. $0 = 0$ [equality], so $P(0)$ [by $\curlyvee$ introduction].
 2. *Step.*
    1. Let $k$ be any number, and suppose that $P(k)$ (the induction hypothesis, which is not needed).
-   2. $k + 1 \ne 0$ [Numbers (§1.1)], so $P(k + 1)$ [by $\curlyvee$ introduction].
-   3. $P(k) \Rightarrow P(k + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
-   4. $\bigwedge k\ (P(k) \Rightarrow P(k + 1))$ [by $\bigwedge$ introduction, announced in 2.1].
+   2. $k\texttt{+1} \ne 0$ [Numbers (§1.1)], so $P(k\texttt{+1})$ [by $\curlyvee$ introduction].
+   3. $P(k) \Rightarrow P(k\texttt{+1})$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
+   4. $\bigwedge k\ (P(k) \Rightarrow P(k\texttt{+1}))$ [by $\bigwedge$ introduction, announced in 2.1].
 3. $\bigwedge k\ P(k)$ [Induction on numbers (§1.1), from 1.1 and 2.4]. ∎
 
 The table shows the formal proof for which steps 2.1 to 2.4 stand. $S$ is the list that contains
@@ -834,18 +923,18 @@ only the statement $P(k)$:
 
 | Sequent | Rule | Step |
 |---|---|---|
-| $\bigwedge k\ k + 1 \ne 0$ from $S$ | Given, for Numbers | 2.2 |
-| $k + 1 \ne 0$ from $S$ | $\bigwedge$ elimination | 2.2 |
-| $P(k + 1)$ from $S$ | $\curlyvee$ introduction | 2.2 |
-| $P(k) \Rightarrow P(k + 1)$ from the empty list | $\Rightarrow$ introduction | 2.3 |
-| $\bigwedge k\ (P(k) \Rightarrow P(k + 1))$ from the empty list | $\bigwedge$ introduction | 2.4 |
+| $\bigwedge k\ k\texttt{+1} \ne 0$ from $S$ | Given, for Numbers | 2.2 |
+| $k\texttt{+1} \ne 0$ from $S$ | $\bigwedge$ elimination | 2.2 |
+| $P(k\texttt{+1})$ from $S$ | $\curlyvee$ introduction | 2.2 |
+| $P(k) \Rightarrow P(k\texttt{+1})$ from the empty list | $\Rightarrow$ introduction | 2.3 |
+| $\bigwedge k\ (P(k) \Rightarrow P(k\texttt{+1}))$ from the empty list | $\bigwedge$ introduction | 2.4 |
 
 ### 1.2.6 Schemas
 
 What is stated as a lemma is often a schema (Definition 1.7). After $\bigwedge,$ there cannot be a
-letter for properties, statements or functions, because these are not objects. So a lemma about any
-property $P$ or any function $F$ is not a single statement. For each particular property or
-function, there is one lemma, which is an instance of the schema.
+letter for properties, statements, functions or kinds, because these are not objects. So a lemma
+about any property $P,$ any function $F$ or any kind $K$ is not a single statement. For each
+particular property, function or kind, there is one lemma, which is an instance of the schema.
 
 **Presentation.** A lemma that is a schema is presented in this order:
 
@@ -853,6 +942,13 @@ function, there is one lemma, which is an instance of the schema.
 2. a line *Instance* with one small instance, unless an example before the lemma already shows one;
 3. a line *Statement* with the general statement;
 4. the proof.
+
+**Lemmas about any kind.** In many lemmas about lists, $p$ and $q$ stand for objects of any kind
+$K,$ and $s$ and $t$ for lists of $K.$ Such a lemma is a schema with the letter $K,$ even if $K$ is
+not written in it. For example, $p :: s \ne \varepsilon$ is one statement if $p$ stands for numbers,
+and another one if $p$ stands for signs. The functions in such a lemma are those for the kind $K$
+(§1.1.3.5). If a lemma is a schema only in this way, the lines *Letters*, *Instance* and *Statement*
+are omitted.
 
 **The proof of a schema.** The proof is written with the same letters. Whatever they stand for, it
 becomes the proof of the instance if the letters are filled in. So a schema is proved once, and not
@@ -905,44 +1001,60 @@ This section has three parts: *The forms of numbers* (§1.3.1), *Sums and order*
 
 **Lemma 1.1 (the forms of numbers).**
 
-1. $n = 0 \curlyvee \bigvee k\ n = k + 1.$
-2. $j + 1 = k + 1 \Rightarrow j = k.$
+1. $n = 0 \curlyvee \bigvee k\ n = k\texttt{+1}.$
+2. $j\texttt{+1} = k\texttt{+1} \Rightarrow j = k.$
 
-*Proof of part 1.* By Induction on $n,$ where $P(n)$ is $n = 0 \curlyvee \bigvee k\ n = k + 1.$
+*Proof of part 1.* By Induction on $n,$ where $P(n)$ is
+$n = 0 \curlyvee \bigvee k\ n = k\texttt{+1}.$
 
 1. *Base.*
    1. $0 = 0$ [equality], so $P(0)$ [by $\curlyvee$ introduction].
 2. *Step.*
    1. Let $n$ be any number, and suppose that $P(n)$ (the induction hypothesis, which is not needed).
-   2. $n + 1 = n + 1$ [equality], so $\bigvee k\ n + 1 = k + 1$ [by $\bigvee$ introduction, with $n$ for $k$], so $P(n + 1)$ [by $\curlyvee$ introduction].
-   3. $P(n) \Rightarrow P(n + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
-   4. $\bigwedge n\ (P(n) \Rightarrow P(n + 1))$ [by $\bigwedge$ introduction, announced in 2.1].
+   2. $n\texttt{+1} = n\texttt{+1}$ [equality], so $\bigvee k\ n\texttt{+1} = k\texttt{+1}$ [by $\bigvee$ introduction, with $n$ for $k$], so $P(n\texttt{+1})$ [by $\curlyvee$ introduction].
+   3. $P(n) \Rightarrow P(n\texttt{+1})$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
+   4. $\bigwedge n\ (P(n) \Rightarrow P(n\texttt{+1}))$ [by $\bigwedge$ introduction, announced in 2.1].
 3. $\bigwedge n\ P(n)$ [Induction on numbers (§1.1), from 1.1 and 2.4]. ∎
 
 *Proof of part 2.*
 
-1. Let $j$ and $k$ be any numbers, and suppose that $j + 1 = k + 1.$
-2. $\mathrm{pred}(j + 1) = \mathrm{pred}(k + 1)$ [equality, from the supposition 1].
-3. $\mathrm{pred}(j + 1) = j \curlywedge \mathrm{pred}(k + 1) = k$ [definition of $\mathrm{pred}$ (§1.1.3.3), twice].
+1. Let $j$ and $k$ be any numbers, and suppose that $j\texttt{+1} = k\texttt{+1}.$
+2. $\mathrm{pred}(j\texttt{+1}) = \mathrm{pred}(k\texttt{+1})$ [equality, from the supposition 1].
+3. $\mathrm{pred}(j\texttt{+1}) = j \curlywedge \mathrm{pred}(k\texttt{+1}) = k$ [definition of $\mathrm{pred}$ (§1.1.3.3), twice].
 4. $j = k$ [equality, from 2 and 3].
-5. $j + 1 = k + 1 \Rightarrow j = k$ [by $\Rightarrow$ introduction, which ends the supposition 1].
-6. $\bigwedge j \bigwedge k\ (j + 1 = k + 1 \Rightarrow j = k)$ [by $\bigwedge$ introduction, announced in 1]. ∎
+5. $j\texttt{+1} = k\texttt{+1} \Rightarrow j = k$ [by $\Rightarrow$ introduction, which ends the supposition 1].
+6. $\bigwedge j \bigwedge k\ (j\texttt{+1} = k\texttt{+1} \Rightarrow j = k)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
-**Different numbers.** It can now be proved that two different ones of the numbers 0, 1, 2 and so on
-are different. For example, suppose that $3 = 1.$ This is $2 + 1 = 0 + 1.$ So $2 = 0$ [part 2]. But
-2 is $1 + 1,$ and $1 + 1 \ne 0$ [Numbers (§1.1)]. So $3 \ne 1.$ For any other two of these numbers,
-part 2 is used until one of the two numbers is 0.
+**Different numbers.** It can now be proved that two different ones of the numbers $0,$ $1,$ $2$ and
+so on are different. For example, suppose that $3 = 1.$ This is $2\texttt{+1} = 0\texttt{+1}.$ So
+$2 = 0$ [part 2]. But $2$ is $1\texttt{+1},$ and $1\texttt{+1} \ne 0$ [Numbers (§1.1)]. So
+$3 \ne 1.$ For any other two of these numbers, part 2 is used until one of the two numbers is $0.$
 
 ### 1.3.2 Sums and order
 
 **Definition 1.9 (sum).** The ***sum*** $j + k$ is defined by recursion on $k$:
 
-$$j + 0 = j \qquad\qquad j + (k + 1) = (j + k) + 1$$
+$$j + 0 = j \qquad\qquad j + k\texttt{+1} = (j + k)\texttt{+1}$$
 
-**Example.** $2 + 2$ is $2 + (1 + 1),$ which is $(2 + 1) + 1.$ This is $3 + 1,$ which is 4.
+On the left side of the second equation, $\texttt{+1}$ belongs only to $k$ (§1.1.2.2).
 
-The sum of $j$ and 1 is $j + (0 + 1),$ which is $(j + 0) + 1.$ This is the number after $j.$ So
-$j + 1$ means the same with this definition as in §1.1.1.
+**Example.** The table shows how $2 + 2$ is calculated:
+
+| Step | Result | Reason |
+|---|---|---|
+| 1 | $2 + 0 = 2$ | first equation |
+| 2 | $2 + 1 = 2\texttt{+1} = 3$ | second equation with $0$ for $k,$ and step 1 |
+| 3 | $2 + 2 = 3\texttt{+1} = 4$ | second equation with $1$ for $k,$ and step 2 |
+
+**The sum of a number and $1.$** For every number $j,$ $j + 1 = j\texttt{+1}.$ The reason is that
+$1$ stands for $0\texttt{+1}.$ So $j + 1$ is $(j + 0)\texttt{+1}$ [second equation, with $0$ for
+$k$], and $j + 0$ is $j$ [first equation].
+
+**How the next number is written.** From here on, we write $k + 1$ for $k\texttt{+1},$ also with any
+other term of the kind number in place of $k.$ So $k + 1$ is still the form that is used in
+definitions by cases and by recursion (§1.1.3.3), and in Induction on numbers. What was stated with
+$\texttt{+1}$ is cited in the new form too. For example, the second equation of Definition 1.9 is
+now written $j + (k + 1) = (j + k) + 1.$
 
 **Lemma 1.2 (sums).**
 
@@ -1041,7 +1153,8 @@ $j + 1$ means the same with this definition as in §1.1.1.
 
 By parts 3 and 4, the order and the grouping in a sum do not matter. From here on, we write sums
 without parentheses. A change of the order or the grouping in a sum, by parts 1 to 4, is a routine
-step (§1.2.3). Its name in brackets is [sums].
+step (§1.2.3). Its name in brackets is [sums]. In such a step, $k + 1$ may also be read as the sum
+of $k$ and $1,$ because this is the same number.
 
 **Definition 1.10 (order).** $j$ is ***at most*** $k,$ written $j \le k,$ if
 $\bigvee i\ k = j + i.$ $j$ is ***smaller*** than $k,$ written $j < k,$ if $j + 1 \le k.$
@@ -1205,15 +1318,18 @@ number.
 1. $F$ is a ***test*** for $P(r)$ if this statement has been proved: $\bigwedge r\ (F(r) = 1 \curlywedge P(r) \curlyvee F(r) = 0 \curlywedge \sim\negthinspace P(r)).$
 2. A property is ***decidable*** if there is a test for it.
 
-The same words are used for properties of several objects, such as $P(j, k).$ The test then has the
-same arguments.
+In this definition and in Lemmas 1.4 and 1.5, $r$ can stand for several objects (§1.1.4.4). For
+example, a test for a property $P(j, k)$ is a function $F$ with two arguments, for which
+$\bigwedge j \bigwedge k\ (F(j, k) = 1 \curlywedge P(j, k) \curlyvee F(j, k) = 0 \curlywedge \sim\negthinspace P(j, k))$
+has been proved.
 
 **Definition 1.12 (alternative values).** The value of $\mathrm{cond}$ is one of its last two
 arguments, which have the same kind. It is defined by cases for its first argument, a number:
 
 $$\mathrm{cond}(0, p, q) = q \qquad\qquad \mathrm{cond}(k + 1, p, q) = p$$
 
-**Example.** $\mathrm{cond}(1, 5, 7)$ is 5, because 1 is $0 + 1.$ $\mathrm{cond}(0, 5, 7)$ is 7.
+**Example.** $\mathrm{cond}(1, 5, 7)$ is $5,$ because $1$ is $0 + 1.$ $\mathrm{cond}(0, 5, 7)$ is
+$7.$
 
 **Lemma 1.4 (tests).**
 
@@ -1276,7 +1392,7 @@ By part 1, a proof may be based on the alternatives $P(r)$ and $\sim\negthinspac
 decidable.
 
 **How alternative values are written.** In a function definition, we write the term
-$\mathrm{cond}(F(r), X, Y)$ as: $X$ if $P(r),$ and $Y$ otherwise. We do the same with any term in
+$\mathrm{cond}(F(r), X, Y)$ as: $X$ if $P(r),$ and $Y$ otherwise. We do the same with any tuple in
 place of $r.$ By parts 2 and 3, the value of this term is $X$ if $P(r),$ and $Y$ if
 $\sim\negthinspace P(r).$ A step that uses part 2 or part 3 in this way cites the definition of the
 function, and Lemma 1.4.
@@ -1370,9 +1486,9 @@ $H_3(r) = 1 \curlywedge (P(r) \curlyvee Q(r)) \curlyvee H_3(r) = 0 \curlywedge \
 5. $R(r)$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.3 and 4.5].
 6. $\bigwedge r\ R(r)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
-**The functions for comparing numbers.** The value of $\mathrm{le}(j, k)$ is 1 if $j \le k,$ and 0
-otherwise. Lemma 1.6 proves that the function has these values. It is defined by recursion on its
-first argument:
+**The functions for comparing numbers.** The value of $\mathrm{le}(j, k)$ is $1$ if $j \le k,$ and
+$0$ otherwise. Lemma 1.6 proves that the function has these values. It is defined by recursion on
+its first argument:
 
 $$\mathrm{le}(0, k) = 1 \qquad\qquad \mathrm{le}(j + 1, k) = \mathrm{cond}(k, \mathrm{le}(j, \mathrm{pred}(k)), 0)$$
 
@@ -1380,15 +1496,15 @@ The function $\mathrm{lt}$ is given by the explicit definition
 $\mathrm{lt}(j, k) = \mathrm{le}(j + 1, k).$
 
 **Example.** $\mathrm{le}(1, 2)$ is $\mathrm{cond}(2, \mathrm{le}(0, \mathrm{pred}(2)), 0).$ This is
-$\mathrm{le}(0, 1),$ which is 1.
+$\mathrm{le}(0, 1),$ which is $1.$
 
 **The functions for comparing signs.** The function $\mathrm{class}$ is defined by cases. The table
 gives its values, and those of $\mathrm{index}$ (§1.1.3.3):
 
 | $p$ | $\lambda$ | $\Pi$ | $\ulcorner$ | $\urcorner$ | $:$ | $.$ | $\vdash$ | $\equiv$ | $\mathsf{ctx}$ | $\mathsf v_k$ | $\mathsf U_k$ | $\mu$ | $\mid$ | $\mathsf{end}$ | $\mathsf c_k$ | $\mathsf r_k$ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| $\mathrm{class}(p)$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
-| $\mathrm{index}(p)$ | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | $k$ | $k$ | 0 | 0 | 0 | $k$ | $k$ |
+| $\mathrm{class}(p)$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ | $13$ | $14$ | $15$ |
+| $\mathrm{index}(p)$ | $0$ | $0$ | $0$ | $0$ | $0$ | $0$ | $0$ | $0$ | $0$ | $k$ | $k$ | $0$ | $0$ | $0$ | $k$ | $k$ |
 
 **Lemma 1.6 (comparing numbers and signs).**
 
@@ -1463,10 +1579,11 @@ By Induction on $j,$ where $P(j)$ is $\bigwedge k\ R(j, k).$
 We call the test $H$ of part 3 $\mathrm{eq}.$
 
 *Proof of part 4.* The function $\mathrm{sgn}$ finds a sign $p$ from the two numbers
-$\mathrm{class}(p)$ and $\mathrm{index}(p).$ $\mathrm{sgn}(n, k)$ is $\lambda$ if $n$ is 0;
-otherwise $\Pi$ if $n$ is 1; otherwise $\ulcorner$ if $n$ is 2; and so on, in the order of the table
-above. For example, the value is $\mathsf v_k$ if $n$ is 9, and $\mathsf U_k$ if $n$ is 10. It is
-$\mathsf r_k$ if $n$ is none of the numbers from 0 to 14. The conditions are decidable [part 3].
+$\mathrm{class}(p)$ and $\mathrm{index}(p).$ $\mathrm{sgn}(n, k)$ is $\lambda$ if $n$ is $0;$
+otherwise $\Pi$ if $n$ is $1;$ otherwise $\ulcorner$ if $n$ is $2;$ and so on, in the order of the
+table above. For example, the value is $\mathsf v_k$ if $n$ is $9,$ and $\mathsf U_k$ if $n$ is
+$10.$ It is $\mathsf r_k$ if $n$ is none of the numbers from $0$ to $14.$ The conditions are
+decidable [part 3].
 
 1. We show that $\bigwedge p\ \mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p.$
    1. Let $p$ be any sign.
@@ -1522,7 +1639,7 @@ $\mathrm{eq}(\mathrm{index}(p), \mathrm{index}(q)).$
 **Definition 1.13 (larger number).** The ***larger*** of two numbers is given by the function
 $\mathrm{max}$: $\mathrm{max}(j, k)$ is $k$ if $j \le k,$ and $j$ otherwise.
 
-**Example.** $\mathrm{max}(3, 5)$ is 5, because $3 \le 5.$ $\mathrm{max}(5, 3)$ is 5, because
+**Example.** $\mathrm{max}(3, 5)$ is $5,$ because $3 \le 5.$ $\mathrm{max}(5, 3)$ is $5,$ because
 $5 \le 3$ is false.
 
 **Lemma 1.7 (larger number).** $j \le \mathrm{max}(j, k) \curlywedge k \le \mathrm{max}(j, k).$
@@ -1566,7 +1683,7 @@ $$|\varepsilon| = 0 \qquad\qquad |p :: s| = |s| + 1$$
 We say that $s$ is ***shorter*** than $t$ if $|s| < |t|.$
 
 **Example.** $|1 :: (2 :: \varepsilon)|$ is $|2 :: \varepsilon| + 1,$ which is
-$(|\varepsilon| + 1) + 1.$ This is 2.
+$(|\varepsilon| + 1) + 1.$ This is $2.$
 
 **Definition 1.15 (first entry and tail).** If $s$ is $p :: t,$ then $\mathrm{first}(s, q)$ is $p,$
 and $\mathrm{tail}(s)$ is $t.$ If $s$ is empty, the values are $q$ and $\varepsilon.$ The two
@@ -1576,14 +1693,14 @@ $$\mathrm{first}(\varepsilon, q) = q \qquad\qquad \mathrm{first}(p :: s, q) = p$
 
 $$\mathrm{tail}(\varepsilon) = \varepsilon \qquad\qquad \mathrm{tail}(p :: s) = s$$
 
-**Example.** $\mathrm{first}(1 :: (2 :: \varepsilon), 0)$ is 1, and
+**Example.** $\mathrm{first}(1 :: (2 :: \varepsilon), 0)$ is $1,$ and
 $\mathrm{tail}(1 :: (2 :: \varepsilon))$ is $2 :: \varepsilon.$
 
 **Lemma 1.8 (the forms of lists).**
 
 1. $s = \varepsilon \curlyvee \bigvee p \bigvee t\ s = p :: t.$
 2. $p :: s \ne \varepsilon.$
-3. $p :: s = q :: t \Rightarrow p = q \curlywedge s = t.$
+3. $p :: s = q :: t \Leftrightarrow p = q \curlywedge s = t.$
 
 *Proof of part 1.* By Induction on lists, where $P(s)$ is
 $s = \varepsilon \curlyvee \bigvee p \bigvee t\ s = p :: t.$
@@ -1610,16 +1727,41 @@ $s = \varepsilon \curlyvee \bigvee p \bigvee t\ s = p :: t.$
 
 *Proof of part 3.*
 
-1. Let $p$ and $q$ be any objects, and $s$ and $t$ any lists, and suppose that $p :: s = q :: t.$
-2. $\mathrm{first}(p :: s, p) = \mathrm{first}(q :: t, p) \curlywedge \mathrm{tail}(p :: s) = \mathrm{tail}(q :: t)$ [equality, from the supposition 1].
-3. $\mathrm{first}(p :: s, p) = p \curlywedge \mathrm{first}(q :: t, p) = q$ [Definition 1.15, twice].
-4. $\mathrm{tail}(p :: s) = s \curlywedge \mathrm{tail}(q :: t) = t$ [Definition 1.15, twice].
-5. $p = q \curlywedge s = t$ [equality and conjunctions, from 2, 3 and 4].
-6. $p :: s = q :: t \Rightarrow p = q \curlywedge s = t$ [by $\Rightarrow$ introduction, which ends the supposition 1].
-7. $\bigwedge p \bigwedge q \bigwedge s \bigwedge t\ (p :: s = q :: t \Rightarrow p = q \curlywedge s = t)$ [by $\bigwedge$ introduction, announced in 1]. ∎
+1. Let $p$ and $q$ be any objects, and $s$ and $t$ any lists.
+2. *From left to right.*
+   1. Suppose that $p :: s = q :: t.$
+   2. $\mathrm{first}(p :: s, p) = \mathrm{first}(q :: t, p) \curlywedge \mathrm{tail}(p :: s) = \mathrm{tail}(q :: t)$ [equality and conjunctions, from the supposition 2.1].
+   3. $\mathrm{first}(p :: s, p) = p \curlywedge \mathrm{first}(q :: t, p) = q$ [Definition 1.15, twice].
+   4. $\mathrm{tail}(p :: s) = s \curlywedge \mathrm{tail}(q :: t) = t$ [Definition 1.15, twice].
+   5. $p = q \curlywedge s = t$ [equality and conjunctions, from 2.2, 2.3 and 2.4].
+   6. $p :: s = q :: t \Rightarrow p = q \curlywedge s = t$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
+3. *From right to left.*
+   1. Suppose that $p = q \curlywedge s = t.$
+   2. $p :: s = q :: t$ [equality, from the supposition 3.1].
+   3. $p = q \curlywedge s = t \Rightarrow p :: s = q :: t$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+4. $p :: s = q :: t \Leftrightarrow p = q \curlywedge s = t$ [conjunctions, from 2.6 and 3.3].
+5. $\bigwedge p \bigwedge q \bigwedge s \bigwedge t\ (p :: s = q :: t \Leftrightarrow p = q \curlywedge s = t)$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 This lemma is used very often. The terms for which its letters stand can always be seen from the
 step itself, or from the step that the bracket cites. So brackets do not name them.
+
+**When two lists are the same.** Equality is not defined for lists. As for all objects, it is
+governed by the rules Reflexivity and Substitutivity (§1.1.5.2). In §1.1.1.1, we said that two lists
+are the same if and only if they have the same entries in the same order. Parts 2 and 3 are the
+exact form of this:
+
+- A list with a first entry is never the empty list.
+- Two lists that have a first entry are the same if and only if their first entries are the same and
+  their tails are the same.
+
+**Example.** By part 3, $1 :: (2 :: \varepsilon) = 1 :: (3 :: \varepsilon)$ if and only if $1 = 1$
+and $2 :: \varepsilon = 3 :: \varepsilon.$ By part 3 again, the second of these equations holds if
+and only if $2 = 3$ and $\varepsilon = \varepsilon.$ But $2 \ne 3$ (§1.3.1). So the two lists are
+different.
+
+**Example.** Repetitions matter. By part 3, $1 :: (1 :: \varepsilon) = 1 :: \varepsilon$ if and only
+if $1 = 1$ and $1 :: \varepsilon = \varepsilon.$ But $1 :: \varepsilon \ne \varepsilon$ [part 2]. So
+the two lists are different.
 
 ### 1.4.2 Concatenation
 
@@ -1721,7 +1863,7 @@ For example, $1\ 2\ 3$ is $1 :: (2 :: (3 :: \varepsilon)).$
 $\mathrm{Occurs}(q, s),$ if $\bigvee t \bigvee u\ s = t\ q\ u.$ This is the exact form of what §1.1.1.1
 says in words: $q$ is an entry of $s.$
 
-**Example.** 2 is an entry of $1\ 2\ 3,$ because this list is $t\ 2\ u,$ where $t$ is the list $1$
+**Example.** $2$ is an entry of $1\ 2\ 3,$ because this list is $t\ 2\ u,$ where $t$ is the list $1$
 and $u$ is the list $3.$
 
 **Commas.** By §1.1.1.1, the list $1\ 2\ 3$ can also be written $1, 2, 3.$ We can also write commas
@@ -1871,7 +2013,7 @@ $$\mathrm{same}(\varepsilon, t) = \mathrm{empty}(t)$$
 $$\mathrm{same}(p :: s, t) = \mathrm{cond}(\mathrm{empty}(t), 0, \mathrm{cond}(F(p, \mathrm{first}(t, p)), \mathrm{same}(s, \mathrm{tail}(t)), 0))$$
 
 **Example.** $\mathrm{same}(1\ 2, 1\ 3)$ is $\mathrm{same}(2, 3),$ because the first entries are the
-same. This is 0, because 2 is not 3.
+same. This is $0,$ because $2$ is not $3.$
 
 **Lemma 1.12 (comparing lists).**
 
@@ -1951,16 +2093,20 @@ argument is an object of the kind $K,$ and its second a list of $K$:
 
 $$\mathrm{occ}(q, \varepsilon) = 0 \qquad\qquad \mathrm{occ}(q, p :: s) = \mathrm{cond}(F(p, q), 1, \mathrm{occ}(q, s))$$
 
-**Example.** $\mathrm{occ}(2, 1\ 2)$ is $\mathrm{occ}(2, 2),$ because 1 is not 2. This is 1, because
-2 is 2.
+**Example.** $\mathrm{occ}(2, 1\ 2)$ is $\mathrm{occ}(2, 2),$ because $1$ is not $2.$ This is $1,$
+because $2$ is $2.$
 
 **Lemma 1.13 (entries).**
+
+*Letters:* $F,$ a test for $p = q,$ for objects of the kind $K.$ It is used only in part 5.
+
+*Statement:*
 
 1. $\sim\negthinspace \mathrm{Occurs}(q, \varepsilon).$
 2. $\mathrm{Occurs}(q, p\ s) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s).$
 3. $\mathrm{Occurs}(q, s\ t) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee \mathrm{Occurs}(q, t).$
 4. $\mathrm{Occurs}(q, s\ p) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee p = q.$
-5. $\mathrm{occ}$ is a test for $\mathrm{Occurs}(q, s),$ if $F$ is a test for $p = q.$
+5. $\mathrm{occ}$ is a test for $\mathrm{Occurs}(q, s).$
 
 *Proof of part 1.*
 
@@ -2073,16 +2219,16 @@ $\mathrm{occ}(q, s) = 1 \curlywedge \mathrm{Occurs}(q, s) \curlyvee \mathrm{occ}
 
 Later chapters contain definitions such as this one:
 
-1. 0 is even.
+1. $0$ is even.
 2. If $k$ is even, then $k + 2$ is even.
 
 The two conditions are called the ***clauses*** of the definition. This section says exactly what
 such a definition means, and proves what may be concluded from it.
 
-**The idea.** 4 is even, because there is the list $0, 2, 4.$ Clause 1 allows its entry 0. Clause 2
-allows 2, because 0 stands before it, and 4, because 2 stands before it. We take the following as
-the meaning of the definition: a number is even if it is an entry of a list in which every entry is
-allowed by a clause, because of entries that stand before it.
+**The idea.** $4$ is even, because there is the list $0, 2, 4.$ Clause 1 allows its entry $0.$
+Clause 2 allows $2,$ because $0$ stands before it, and $4,$ because $2$ stands before it. We take
+the following as the meaning of the definition: a number is even if it is an entry of a list in
+which every entry is allowed by a clause, because of entries that stand before it.
 
 **Definition 1.18 (inductive definition).** An ***inductive definition*** is a property $P(p, s)$ of
 objects $p$ and lists $s$ of such objects. For $P(p, s),$ we say that $p$ ***follows from*** $s,$
@@ -2098,7 +2244,7 @@ if one of the two cases in the table holds:
 
 | Clause | Case |
 |---|---|
-| 0 is even | $p = 0$ |
+| $0$ is even | $p = 0$ |
 | if $k$ is even, then $k + 2$ is even | $\bigvee k\ (\mathrm{Occurs}(k, s) \curlywedge p = k + 2)$ |
 
 The condition is fulfilled. In the first case, $s$ does not matter. In the second case, $k$ is also
@@ -2107,6 +2253,11 @@ an entry of $t.$
 All later definitions by clauses are read in this way: $p$ follows from $s$ if one of the clauses
 allows $p,$ and the objects that this clause requires are entries of $s.$ The condition is fulfilled
 for the same reason as in the example.
+
+**Any inductive definition.** In the rest of this section, $\mathrm{Follows}(p, s)$ is the property
+of any inductive definition. So the lemmas are schemas (§1.2.6). The sentence "Let an inductive
+definition be given" stands in place of the lines *Letters* and *Statement*, and the even numbers
+are the instance.
 
 **Definition 1.19 (construction).** Let an inductive definition be given.
 
@@ -2118,11 +2269,11 @@ as $s\ p\ t$:
 
 | $s$ | $p$ | $t$ | $p$ follows from $s,$ because |
 |---|---|---|---|
-| $\varepsilon$ | 0 | $2, 4$ | it is 0 |
-| $0$ | 2 | $4$ | it is $0 + 2$ |
-| $0, 2$ | 4 | $\varepsilon$ | it is $2 + 2$ |
+| $\varepsilon$ | $0$ | $2, 4$ | it is $0$ |
+| $0$ | $2$ | $4$ | it is $0 + 2$ |
+| $0, 2$ | $4$ | $\varepsilon$ | it is $2 + 2$ |
 
-The list $4, 2, 0$ is not a construction, because 4 does not follow from $\varepsilon.$
+The list $4, 2, 0$ is not a construction, because $4$ does not follow from $\varepsilon.$
 
 **Lemma 1.14 (constructions).** Let an inductive definition be given.
 
@@ -2278,8 +2429,8 @@ $\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)) \Rightarrow \b
 
 **Example.** For the even numbers, the three parts say:
 
-1. 0 is even, and if $k$ is even, then $k + 2$ is even.
-2. Every even number is 0, or $k + 2$ for some even number $k.$
+1. $0$ is even, and if $k$ is even, then $k + 2$ is even.
+2. Every even number is $0,$ or $k + 2$ for some even number $k.$
 3. If $Q(0),$ and if $Q(k)$ implies $Q(k + 2)$ for every even number $k,$ then $Q(k)$ for every even number $k.$
 
 *Proof of part 1.*

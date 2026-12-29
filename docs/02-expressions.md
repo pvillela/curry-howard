@@ -163,7 +163,7 @@ gives each type in $\mathsf U_0$ itself as its value.
 
 | Row | Expression | Form | Direct parts |
 |---|---|---|---|
-| 1 | $\mathsf U_0$ | $\mathsf U_i,$ where $i$ is 0 | none |
+| 1 | $\mathsf U_0$ | $\mathsf U_i,$ where $i$ is $0$ | none |
 | 2 | $\mathsf v_0$ | $x$ | none |
 | 3 | $\mathsf v_1$ | $x$ | none |
 | 4 | $(\lambda \mathsf v_1 : \mathsf U_0.\ \mathsf v_1)$ | $(\lambda x : A.\ b),$ where $x$ is $\mathsf v_1$ | rows 1 and 3 |
@@ -175,12 +175,12 @@ signs. What such an expression stands for is explained in §4.1.4:
 
 | Row | Expression | Form | Direct parts |
 |---|---|---|---|
-| 1 | $\mathsf U_0$ | $\mathsf U_i,$ where $i$ is 0 | none |
+| 1 | $\mathsf U_0$ | $\mathsf U_i,$ where $i$ is $0$ | none |
 | 2 | $\mathsf v_0$ | $x$ | none |
 | 3 | $\mathsf{end}$ | $\mathsf{end}$ | none |
 | 4 | $(\mathsf v_0 \mid \mathsf{end})$ | $(C \mid B)$ | rows 2 and 3 |
 | 5 | $(\mu \mathsf v_0 : \mathsf U_0.\ (\mathsf v_0 \mid \mathsf{end}))$ | $(\mu x : A.\ B),$ where $x$ is $\mathsf v_0$ | rows 1 and 4 |
-| 6 | $\mathsf c_0$ | $\mathsf c_j,$ where $j$ is 0 | none |
+| 6 | $\mathsf c_0$ | $\mathsf c_j,$ where $j$ is $0$ | none |
 | 7 | $(\mathsf c_0\ (\mu \mathsf v_0 : \mathsf U_0.\ (\mathsf v_0 \mid \mathsf{end})))$ | $(a\ b)$ | rows 6 and 5 |
 
 **Example.** $\mathsf v_0\ \mathsf v_1$ is not an expression. It has two signs, but the first five
@@ -226,15 +226,15 @@ single signs and one for each other form, in place of the parts *Base* and *Step
 to find out where $a$ ends and $b$ begins. For $(C \mid B),$ we have the same problem with $C,$ and
 for the last three forms with $A.$ To find the end of a direct part, we go through the string of
 signs from its first sign on, and count how many parentheses are open. The direct part ends as soon
-as this number is 0. For example, take the string
+as this number is $0.$ For example, take the string
 $\ulcorner\ \mathsf v_0\ \mathsf v_1\ \urcorner\ \mathsf v_2\ \urcorner.$ It begins with the
 expression $(\mathsf v_0\ \mathsf v_1)$:
 
 | Sign | $\ulcorner$ | $\mathsf v_0$ | $\mathsf v_1$ | $\urcorner$ |
 |---|---|---|---|---|
-| Parentheses open after it | 1 | 1 | 1 | 0 |
+| Parentheses open after it | $1$ | $1$ | $1$ | $0$ |
 
-The number 0 is reached after four signs. These four signs are the expression
+The number $0$ is reached after four signs. These four signs are the expression
 $(\mathsf v_0\ \mathsf v_1).$ The rest of the string is $\mathsf v_2\ \urcorner.$
 
 **Definition 2.2 (part and rest).** Suppose that $k$ parentheses are open before the sign $p.$ The
@@ -253,7 +253,7 @@ is what follows in $s.$ If there is no such sign, the values are $s$ and $\varep
 functions $\mathrm{part}$ and $\mathrm{rest}$ are defined by recursion on their first argument. For
 $\varepsilon,$ both values are $\varepsilon.$ For $p\ s,$ let $m$ be $\mathrm{open}(p, k)$:
 
-| Value | if $m$ is 0 | otherwise |
+| Value | if $m$ is $0$ | otherwise |
 |---|---|---|
 | $\mathrm{part}(p\ s, k)$ | $p$ | $p\ \mathrm{part}(s, m)$ |
 | $\mathrm{rest}(p\ s, k)$ | $s$ | $\mathrm{rest}(s, m)$ |
@@ -403,7 +403,7 @@ sign, $\mathsf{end}$ or $\ulcorner.$ These are the signs with which an expressio
 So every expression has only one form: the property for its form is true [part 2], and none of the
 others is [part 3]. There is also only one choice of the variable $x$ and of the direct parts [parts
 4 to 8]. For the forms that are single signs, that there is only one choice of the variable or
-number is given under the name Signs (§1.1).
+number is given [Signs (§1.1)].
 
 *Proof of part 1.*
 
@@ -466,9 +466,9 @@ $X = m,$ and $Q(u)$ contains $X = n.$ In each row, $m$ and $n$ are different:
 
 | $P$ | $Q$ | $X$ | $m$ and $n$ |
 |---|---|---|---|
-| one of $R_1$ to $R_5$ | another one of $R_1$ to $R_5$ | $\mathrm{class}(\mathrm{first}(u))$ | two different ones of the numbers 9, 10, 14, 15 and 13 |
-| one of $R_1$ to $R_5$ | one of $R_6$ to $R_{10}$ | $\mathrm{class}(\mathrm{first}(u))$ | one of the numbers 9, 10, 14, 15 and 13; and 2 |
-| one of $R_7$ to $R_{10}$ | another one of $R_7$ to $R_{10}$ | $\mathrm{class}(\mathrm{first}(\mathrm{tail}(u)))$ | two different ones of the numbers 12, 0, 1 and 11 |
+| one of $R_1$ to $R_5$ | another one of $R_1$ to $R_5$ | $\mathrm{class}(\mathrm{first}(u))$ | two different ones of the numbers $9,$ $10,$ $14,$ $15$ and $13$ |
+| one of $R_1$ to $R_5$ | one of $R_6$ to $R_{10}$ | $\mathrm{class}(\mathrm{first}(u))$ | one of the numbers $9,$ $10,$ $14,$ $15$ and $13;$ and $2$ |
+| one of $R_7$ to $R_{10}$ | another one of $R_7$ to $R_{10}$ | $\mathrm{class}(\mathrm{first}(\mathrm{tail}(u)))$ | two different ones of the numbers $12,$ $0,$ $1$ and $11$ |
 
 If $P$ and $Q$ are exchanged in a row, $m$ and $n$ are exchanged too, and the proof is the same.
 
@@ -480,13 +480,13 @@ If $P$ and $Q$ are exchanged in a row, $m$ and $n$ are exchanged too, and the pr
 6. $\bigwedge u\ \sim\negthinspace (P(u) \curlywedge Q(u))$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 The remaining pairs are $R_6$ with one of $R_7$ to $R_{10}.$ Let $Q$ be one of these four, $m$ its
-number 12, 0, 1 or 11, and $q$ the sign $\mathrm{first}(\mathrm{tail}(u)).$
+number $12,$ $0,$ $1$ or $11,$ and $q$ the sign $\mathrm{first}(\mathrm{tail}(u)).$
 
 *Proof for the remaining pairs.*
 
 1. Let $u$ be any string of signs, and suppose that $R_6(u) \curlywedge Q(u).$
 2. $\mathrm{class}(q) = m$ [conjunctions, from the supposition 1].
-3. $\mathrm{Begins}(q)$ [conjunctions, from the supposition 1]. This is a disjunction of six statements $\mathrm{class}(q) = n,$ where $n$ is 9, 10, 14, 15, 13 or 2.
+3. $\mathrm{Begins}(q)$ [conjunctions, from the supposition 1]. This is a disjunction of six statements $\mathrm{class}(q) = n,$ where $n$ is $9,$ $10,$ $14,$ $15,$ $13$ or $2.$
 4. Case: $\mathrm{class}(q) = n,$ for one of these six numbers. The steps are the same in all six cases.
    1. $m = n \curlywedge m \ne n$ [equality, Numbers (§1.1), Lemma 1.1, part 2, and conjunctions, from 2 and the case 4].
    2. $\sharp$ [by $\Rightarrow$ elimination, from 4.1].
@@ -539,7 +539,7 @@ It is natural to define $\mathrm{lam}$ as follows:
 
 | Form of $c$ | $\mathrm{lam}(c)$ |
 |---|---|
-| a single sign | 0 |
+| a single sign | $0$ |
 | $(a\ b)$ | $\mathrm{lam}(a) + \mathrm{lam}(b)$ |
 | $(C \mid B)$ | $\mathrm{lam}(C) + \mathrm{lam}(B)$ |
 | $(\lambda x : A.\ b)$ | $\mathrm{lam}(A) + \mathrm{lam}(b) + 1$ |
@@ -547,7 +547,7 @@ It is natural to define $\mathrm{lam}$ as follows:
 | $(\mu x : A.\ B)$ | $\mathrm{lam}(A) + \mathrm{lam}(B)$ |
 
 For example, let $c$ be $((\lambda \mathsf v_1 : \mathsf U_0.\ \mathsf v_1)\ \mathsf v_0).$ The
-value for the abstraction is $0 + 0 + 1,$ so the value for $c$ is $1 + 0,$ which is 1.
+value for the abstraction is $0 + 0 + 1,$ so the value for $c$ is $1 + 0,$ which is $1.$
 
 But an expression is a list of signs, and §1.1.3.4 allows recursion only from $p :: s$ to $s,$ and
 not to the direct parts. The next lemma shows that a definition by one equation for each form gives
@@ -560,12 +560,15 @@ $X$ is one of these terms:
 
 $$x \qquad \mathsf U_i \qquad \mathsf c_j \qquad \mathsf r_j \qquad \mathsf{end} \qquad (a\ b) \qquad (C \mid B) \qquad (\lambda x : A.\ b) \qquad (\Pi x : A.\ B) \qquad (\mu x : A.\ B)$$
 
-The letter $r$ stands for the other arguments of $F.$ There may be no other arguments, or several.
-The ten terms $W$ are of the same kind. Each letter in $W$ is $r,$ or occurs in the term $X$ of the
-same equation. The terms $W$ may contain earlier function symbols, and also $F$ itself, in the form
-$F(Z, Y).$ For each such term $F(Z, Y),$ two conditions must be fulfilled:
+The letter $r$ stands for the other arguments of $F,$ and can stand for several objects (§1.1.4.4).
+There may also be no other arguments. Then $F(X, r)$ is $F(X),$ and $r$ is omitted everywhere. The
+ten terms $W$ are of the same kind. Each letter in $W$ is one of the letters of $r,$ or occurs in
+the term $X$ of the same equation. The terms $W$ may contain earlier function symbols, and also $F$
+itself, in the form $F(Z, L),$ where $L$ is a tuple with the same product as $r.$ If there are no
+other arguments, this form is $F(Z),$ and $L$ is omitted everywhere. For each such term $F(Z, L),$
+two conditions must be fulfilled:
 
-1. $F$ does not occur in the terms $Z$ and $Y.$
+1. $F$ does not occur in $Z$ and $L.$
 2. $\mathrm{Expr}(Z) \curlywedge |Z| < |X|$ has been proved.
 
 *Instance:* let the ten equations be those for $\mathrm{lam}.$ There are no other arguments $r.$ The
@@ -581,7 +584,7 @@ of $\mathrm{lam}.$
 
 *Proof.* We define a function $G$ by recursion on a number $k,$ which limits how often the equations
 are used. Then we show that this number does not matter, if it is large enough. The proof is written
-for any choice of the ten equations. For a particular choice, a step about "each $F(Z, Y)$" stands
+for any choice of the ten equations. For a particular choice, a step about "each $F(Z, L)$" stands
 for one step for each term of this form in the ten terms $W,$ and a step about "each of the ten
 equations" stands for ten steps.
 
@@ -599,10 +602,10 @@ $\mathrm{tail}(\mathrm{tail}(\mathrm{tail}(t))).$ The table gives a term for eac
 | $(a\ b)$ | $a$ is $\mathrm{part}(t, 0),$ and $b$ is $\mathrm{part}(\mathrm{rest}(t, 0), 0)$ |
 | $(C \mid B)$ | $C$ is $\mathrm{part}(\mathrm{tail}(t), 0),$ and $B$ is $\mathrm{part}(\mathrm{rest}(\mathrm{tail}(t), 0), 0)$ |
 
-*The function* $G.$ For each of the ten equations, $W_k$ is the term $W$ with $G(k, Z, Y)$ in place
-of each $F(Z, Y).$ The function $G$ is defined by recursion on its first argument:
+*The function* $G.$ For each of the ten equations, $W_k$ is the term $W$ with $G(k, Z, L)$ in place
+of each $F(Z, L).$ The function $G$ is defined by recursion on its first argument:
 
-- $G(0, s, r)$ is 0 if the values are numbers, $\lambda$ if they are signs, and $\varepsilon$ if
+- $G(0, s, r)$ is $0$ if the values are numbers, $\lambda$ if they are signs, and $\varepsilon$ if
   they are lists. Which object is taken does not matter.
 - $G(k + 1, s, r)$ is defined by cases. The conditions are $R_1(s)$ to $R_{10}(s)$ without $R_6(s),$
   in this order (§2.4), and they are decidable [Lemmas 1.5 and 1.6]. If one of them is true, the
@@ -659,11 +662,11 @@ where the letter $c$ stands for expressions.
       1. $\bigvee m\ |c| = m + 1$ [from 3.6]. Take such an $m.$
       2. $\bigvee k'\ k = (m + 1) + k' \curlywedge \bigvee l'\ l = (m + 1) + l'$ [Definition 1.10 and equality, from 5.4.1 and the supposition 5.2]. Take such $k'$ and $l'.$
       3. $k = (m + k') + 1 \curlywedge l = (m + l') + 1$ [sums, from 5.4.2].
-      4. For each $F(Z, Y)$ in $W,$ $\mathrm{Expr}(Z) \curlywedge |Z| < |c|$ [condition 2 of the lemma and equality, from the case 5.4].
+      4. For each $F(Z, L)$ in $W,$ $\mathrm{Expr}(Z) \curlywedge |Z| < |c|$ [condition 2 of the lemma and equality, from the case 5.4].
       5. For each of these $Z,$ $|Z| + 1 \le |c|$ [Definition 1.10, from 5.4.4].
       6. For each of these $Z,$ $|Z| + 1 \le n + 1 \curlywedge |Z| + 1 \le (m + k') + 1 \curlywedge |Z| + 1 \le (m + l') + 1$ [Lemma 1.3, part 2, and equality, from 5.4.3, 5.4.5 and the supposition 5.2].
       7. For each of these $Z,$ $|Z| \le n \curlywedge |Z| \le m + k' \curlywedge |Z| \le m + l'$ [Lemma 1.3, part 3, from 5.4.6].
-      8. For each of these $Z$ and $Y,$ $G(m + k', Z, Y) = G(m + l', Z, Y)$ [the supposition 5.1, with $Z,$ $m + k',$ $m + l'$ and $Y$ for $c,$ $k,$ $l$ and $r,$ from 5.4.4 and 5.4.7].
+      8. For each of these $Z$ and $L,$ $G(m + k', Z, L) = G(m + l', Z, L)$ [the supposition 5.1, with $Z,$ $m + k',$ $m + l'$ and $L$ for $c,$ $k,$ $l$ and $r,$ from 5.4.4 and 5.4.7].
       9. $G((m + k') + 1, c, r) = W_{m + k'} \curlywedge G((m + l') + 1, c, r) = W_{m + l'}$ [equality, from 2 and the case 5.4].
       10. $W_{m + k'} = W_{m + l'}$ [equality, from 5.4.8].
       11. $G(k, c, r) = G(l, c, r)$ [equality, from 5.4.3, 5.4.9 and 5.4.10].
@@ -679,12 +682,12 @@ where the letter $c$ stands for expressions.
    2. $\bigvee m\ |X| = m + 1$ [from 3.6, with $X$ for $c.$ $X$ is an expression by Lemma 1.15, part 1, and Definition 2.1]. Take such an $m.$
    3. $F(X, r) = G(m + 1, X, r)$ [definition of $F$ and equality, from 7.2].
    4. $F(X, r) = W_m$ [equality, from 2 and 7.3].
-   5. For each $F(Z, Y)$ in $W,$ $\mathrm{Expr}(Z) \curlywedge |Z| < |X|$ [condition 2 of the lemma].
+   5. For each $F(Z, L)$ in $W,$ $\mathrm{Expr}(Z) \curlywedge |Z| < |X|$ [condition 2 of the lemma].
    6. For each of these $Z,$ $|Z| + 1 \le m + 1$ [Definition 1.10 and equality, from 7.2 and 7.5].
    7. For each of these $Z,$ $|Z| \le m$ [Lemma 1.3, part 3, from 7.6].
    8. For each of these $Z,$ $|Z| \le |Z|$ [Lemma 1.3, part 1, with $|Z|$ for $k$].
-   9. For each of these $Z$ and $Y,$ $G(m, Z, Y) = G(|Z|, Z, Y)$ [from 6, with $|Z|,$ $Z,$ $m,$ $|Z|$ and $Y$ for $n,$ $c,$ $k,$ $l$ and $r,$ from 7.5, 7.7 and 7.8].
-   10. For each of these $Z$ and $Y,$ $G(m, Z, Y) = F(Z, Y)$ [definition of $F$ and equality, from 7.9].
+   9. For each of these $Z$ and $L,$ $G(m, Z, L) = G(|Z|, Z, L)$ [from 6, with $|Z|,$ $Z,$ $m,$ $|Z|$ and $L$ for $n,$ $c,$ $k,$ $l$ and $r,$ from 7.5, 7.7 and 7.8].
+   10. For each of these $Z$ and $L,$ $G(m, Z, L) = F(Z, L)$ [definition of $F$ and equality, from 7.9].
    11. $F(X, r) = W$ [equality, from 7.4 and 7.10].
    12. $F(X, r) = W$ [by $\bigvee$ elimination, which ends the choice in 7.2, from 7.11. The letter $m$ is not free in this statement].
    13. $F(X, r) = W,$ for all objects for which the letters in $X$ and $r$ can stand [by $\bigwedge$ introduction, announced in 7.1]. ∎
@@ -705,11 +708,11 @@ expression.
 
 **Arrows.** If $x$ does not occur in $B,$ we want to write $A \to B$ for $\Pi x : A.\ B,$ without
 naming $x.$ So we have to fix which variable $x$ is meant. We take the variable whose number is
-larger by 1 than the largest number of a variable in $B,$ and $\mathsf v_0$ if there is no variable
-in $B.$
+larger by $1$ than the largest number of a variable in $B,$ and $\mathsf v_0$ if there is no
+variable in $B.$
 
 **Definition 2.3 (new variable).** The function $\mathrm{next}$ is defined by cases. Its value for
-$\mathsf v_k$ is $k + 1,$ and its value for any other sign is 0. The function $\mathrm{new}$ is
+$\mathsf v_k$ is $k + 1,$ and its value for any other sign is $0.$ The function $\mathrm{new}$ is
 defined by recursion on the string of signs $t$:
 
 $$\mathrm{new}(\varepsilon) = 0 \qquad\qquad \mathrm{new}(p\ t) = \mathrm{max}(\mathrm{next}(p), \mathrm{new}(t))$$
@@ -717,7 +720,7 @@ $$\mathrm{new}(\varepsilon) = 0 \qquad\qquad \mathrm{new}(p\ t) = \mathrm{max}(\
 The ***new variable*** for $t$ is $\mathsf v_{n},$ where $n$ is $\mathrm{new}(t).$
 
 **Example.** $\mathrm{new}(\mathsf v_0\ \mathsf v_3)$ is $\mathrm{max}(1, \mathrm{max}(4, 0)),$
-which is 4. So for the string $\mathsf v_0\ \mathsf v_3,$ the new variable is $\mathsf v_4.$ For
+which is $4.$ So for the string $\mathsf v_0\ \mathsf v_3,$ the new variable is $\mathsf v_4.$ For
 $\mathsf U_5,$ it is $\mathsf v_0.$
 
 **Lemma 2.4 (new variable).**
@@ -789,7 +792,7 @@ $B.$
 
 **Definition 2.4 (free).** A variable $x$ is ***free in an expression*** $e,$ written
 $\mathrm{Free}(x, e),$ if $\mathrm{free}(e, x) = 1.$ The function $\mathrm{free}$ is defined by
-recursion on expressions. Its value is 1 if the statement in the second column is true, and 0
+recursion on expressions. Its value is $1$ if the statement in the second column is true, and $0$
 otherwise:
 
 | $e$ | Statement |

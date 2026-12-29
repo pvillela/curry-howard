@@ -56,7 +56,7 @@ of two kinds:
 - *Axioms.* These are formulas that may be written down in a proof without any other formulas before
   them. The axioms say what the theory assumes about its subject.
 
-**Example.** Peano arithmetic is a theory about natural numbers. One of its axioms says that 0 is
+**Example.** Peano arithmetic is a theory about natural numbers. One of its axioms says that $0$ is
 not of the form $n + 1.$ Zermelo–Fraenkel set theory is a theory about sets. One of its axioms says
 that two sets with the same elements are equal. The two theories have the same rules of logic. They
 differ in their axioms, and in the signs for their subjects. For example, arithmetic has the sign
@@ -125,7 +125,7 @@ To describe a theory, we need a language in which we speak about it. So two lang
 $2,$ $+$ and $=.$
 
 - *A statement in the object language* is the formula $1 + 1 = 2.$ It is about numbers: it says that
-  the sum of 1 and 1 is 2.
+  the sum of $1$ and $1$ is $2.$
 - *Two statements in the metalanguage* are the English sentences "The formula $1 + 1 = 2$ consists of
   five signs" and "The formula $1 + 1 = 2$ is a theorem of this theory". They are about the formula,
   and not about numbers.

@@ -314,7 +314,8 @@ where they differ. The rendering rules below are constraints that those rules re
 - A term is set in bold italics, `***term***`, at the place where it is defined, and nowhere else
   (style-rules-type-first.md §1.3). Plain italics are for emphasis, labels such as *Proof*, and
   mentions before the definition, which only an introduction may make (§2 there).
-- Code font is for Lean and for file names only.
+- Code font is for Lean and for file names only. In formulas, typewriter type is used only for
+  `\texttt{+1}`, the notation for the next number (§1.1.1.3 of the book).
 
 ## 6. Pedagogy
 

@@ -45,7 +45,7 @@ rules follow in §4.4.
 and functions with values in the type. They are called the ***constructors*** of the type. For the
 numbers, we want a type $\mathsf N$ in $\mathsf U_0$ with an element $\mathsf{zero}$ and a function
 $\mathsf{succ}$ from $\mathsf N$ to $\mathsf N$ as its constructors. $\mathsf{zero}$ stands for the
-number 0, and $\mathsf{succ}\ a$ for the number after $a.$
+number $0,$ and $\mathsf{succ}\ a$ for the number after $a.$
 
 **Functions on the numbers.** The function $h$ that doubles a number is described by two equations,
 one for each constructor:
@@ -128,7 +128,7 @@ The types of $f$ and $g$ are:
 
 $$\Pi y : \mathsf N.\ V\ (\mathsf{atom}\ y) \qquad\qquad \Pi y : \mathsf{Form}.\ V\ y \to \Pi z : \mathsf{Form}.\ V\ z \to V\ (\mathsf{imp}\ y\ z)$$
 
-**Example.** The function that adds 1 to the number of each variable has these equations:
+**Example.** The function that adds $1$ to the number of each variable has these equations:
 
 $$h\ (\mathsf{atom}\ a) \equiv \mathsf{atom}\ (\mathsf{succ}\ a) \qquad\qquad h\ (\mathsf{imp}\ a\ b) \equiv \mathsf{imp}\ (h\ a)\ (h\ b)$$
 
@@ -150,7 +150,7 @@ type together with the list of its constructors.
 
 The expression for $\mathsf N$ is read: the type $x$ in $\mathsf U_0$ that has an element of $x$ and
 a function from $x$ to $x$ as its constructors. The sign $\mu$ binds the variable $x,$ as $\lambda$
-and $\Pi$ do. The constructors are numbered, beginning with 0: $\mathsf{zero}$ is written
+and $\Pi$ do. The constructors are numbered, beginning with $0$: $\mathsf{zero}$ is written
 $\mathsf c_0\ \mathsf N,$ and $\mathsf{succ}$ is written $\mathsf c_1\ \mathsf N.$
 
 **The forms of expressions.** Definition 2.1 has five forms that have not been used so far. The
@@ -175,16 +175,16 @@ longer constructor lists are written in the same way. Each entry ends before the
 $x \mid x \to x \mid \mathsf{end}$ has the two entries $x$ and $x \to x.$
 
 **Reading a constructor list.** $\mathrm{number}(B)$ is the number of entries of $B,$ and
-$\mathrm{con}(B, j)$ is entry number $j,$ where the first entry has the number 0. Both functions are
-defined by recursion on expressions (Lemma 2.3):
+$\mathrm{con}(B, j)$ is entry number $j,$ where the first entry has the number $0.$ Both functions
+are defined by recursion on expressions (Lemma 2.3):
 
 | $B$ | $\mathrm{number}(B)$ | $\mathrm{con}(B, 0)$ | $\mathrm{con}(B, j + 1)$ |
 |---|---|---|---|
 | $(C \mid D)$ | $\mathrm{number}(D) + 1$ | $C$ | $\mathrm{con}(D, j)$ |
-| any other form | 0 | $\mathsf U_0$ | $\mathsf U_0$ |
+| any other form | $0$ | $\mathsf U_0$ | $\mathsf U_0$ |
 
 For example, let $B$ be the constructor list $x \mid x \to x \mid \mathsf{end}$ of $\mathsf N.$ Then
-$\mathrm{number}(B)$ is 2, $\mathrm{con}(B, 0)$ is $x,$ and $\mathrm{con}(B, 1)$ is $x \to x.$ If
+$\mathrm{number}(B)$ is $2,$ $\mathrm{con}(B, 0)$ is $x,$ and $\mathrm{con}(B, 1)$ is $x \to x.$ If
 $j$ is not smaller than $\mathrm{number}(B),$ the value $\mathsf U_0$ has no meaning, and is never
 used.
 
@@ -373,13 +373,13 @@ other. It is defined by recursion on $w$:
 
 $$\mathrm{app}(e, \varepsilon) = e \qquad\qquad \mathrm{app}(e, a :: w) = \mathrm{app}((e\ a), w)$$
 
-$\mathrm{item}(u, j)$ is entry number $j$ of the list $u,$ where the first entry has the number 0.
+$\mathrm{item}(u, j)$ is entry number $j$ of the list $u,$ where the first entry has the number $0.$
 It is defined by recursion on $u$:
 
 $$\mathrm{item}(\varepsilon, j) = \mathsf U_0 \qquad\qquad \mathrm{item}(a :: u, 0) = a \qquad\qquad \mathrm{item}(a :: u, j + 1) = \mathrm{item}(u, j)$$
 
 The number of arguments of a constructor, $\mathrm{arity}(C),$ is defined by recursion on
-expressions. It is $\mathrm{arity}(E) + 1$ if $C$ is $(\Pi y : D.\ E),$ and 0 if $C$ has any other
+expressions. It is $\mathrm{arity}(E) + 1$ if $C$ is $(\Pi y : D.\ E),$ and $0$ if $C$ has any other
 form.
 
 **Definition 4.3 (result).** Let $h$ be the function that is to be described.
@@ -677,8 +677,8 @@ $\mathrm{con}(B, 1)$ is $(\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0).$
    1. Let $e$ be any expression and $s$ any list of expressions.
    2. $\mathrm{number}(B) = 2 \curlywedge \mathrm{arity}(\mathrm{con}(B, 0)) = 0 \curlywedge \mathrm{arity}(\mathrm{con}(B, 1)) = 1$ [definitions of $\mathrm{number}$ and $\mathrm{arity}$].
    3. $\bigwedge j\ (j < 2 \Leftrightarrow j = 0 \curlyvee j = 1)$ [Lemma 1.3, parts 1, 6, 7 and 8].
-   4. If $j$ is 0, there is a list $w$ for which the six statements are true if and only if $e = \mathsf{zero}$ [from 1.2. By the second statement, $w$ has no entries, and is $\varepsilon$ (Definition 1.14). Then the third statement is $e = \mathsf{zero}.$ The first one is true, and the last three are true because $\varepsilon$ has no entries (Lemma 1.13, part 1)].
-   5. If $j$ is 1, there is a list $w$ for which the six statements are true if and only if $\bigvee a\ (\mathrm{Occurs}(a, s) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, a) \curlywedge e = (\mathsf{succ}\ a))$ [from 1.2. By the second statement, $w$ is $a :: \varepsilon$ for some expression $a$ (Definition 1.14). Its only entry is $a$ (Lemma 1.13, parts 1 and 2). Then the third statement is $e = (\mathsf{succ}\ a),$ and the fourth one is $\sim\negthinspace \mathrm{Free}(\mathsf v_0, a).$ $\mathrm{inner}$ gives $a :: \varepsilon,$ and the fifth statement is $\mathrm{Occurs}(a, s).$ $\mathrm{outer}$ gives $\varepsilon,$ and the sixth statement is true. The first one is true too].
+   4. If $j$ is $0,$ there is a list $w$ for which the six statements are true if and only if $e = \mathsf{zero}$ [from 1.2. By the second statement, $w$ has no entries, and is $\varepsilon$ (Definition 1.14). Then the third statement is $e = \mathsf{zero}.$ The first one is true, and the last three are true because $\varepsilon$ has no entries (Lemma 1.13, part 1)].
+   5. If $j$ is $1,$ there is a list $w$ for which the six statements are true if and only if $\bigvee a\ (\mathrm{Occurs}(a, s) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, a) \curlywedge e = (\mathsf{succ}\ a))$ [from 1.2. By the second statement, $w$ is $a :: \varepsilon$ for some expression $a$ (Definition 1.14). Its only entry is $a$ (Lemma 1.13, parts 1 and 2). Then the third statement is $e = (\mathsf{succ}\ a),$ and the fourth one is $\sim\negthinspace \mathrm{Free}(\mathsf v_0, a).$ $\mathrm{inner}$ gives $a :: \varepsilon,$ and the fifth statement is $\mathrm{Occurs}(a, s).$ $\mathrm{outer}$ gives $\varepsilon,$ and the sixth statement is true. The first one is true too].
    6. $\mathrm{Follows}(e, s) \Leftrightarrow P(e, s)$ [Definition 4.5 and equivalence, from 1.2, 1.3, 1.4 and 1.5].
    7. $\bigwedge e \bigwedge s\ (\mathrm{Follows}(e, s) \Leftrightarrow P(e, s))$ [by $\bigwedge$ introduction, announced in 1.1].
 2. *From left to right.* We use Lemma 1.15, part 3, where the property is $\mathrm{Num}(e).$
@@ -709,7 +709,7 @@ $\bigwedge k\ (\mathrm{num}(j) = \mathrm{num}(k) \Rightarrow j = k).$
    2. $0 = 1$ [Lemma 4.1, part 2, with $\varepsilon$ and $\mathrm{num}(n) :: \varepsilon$ for $w$ and $w',$ from the supposition 1.1].
    3. $\sharp$ [by $\Rightarrow$ elimination, from Numbers (§1.1) and 1.2].
    4. $\bigwedge n\ \mathsf{zero} \ne (\mathsf{succ}\ \mathrm{num}(n))$ [by $\Rightarrow$ introduction, which ends the supposition 1.1, and $\bigwedge$ introduction, announced in 1.1].
-2. *Base.* We use that $k$ is 0, or $n + 1$ for some $n$ (Lemma 1.1, part 1).
+2. *Base.* We use that $k$ is $0,$ or $n + 1$ for some $n$ (Lemma 1.1, part 1).
    1. $\mathrm{num}(0) = \mathrm{num}(0) \Rightarrow 0 = 0$ [equality and $\Rightarrow$ introduction].
    2. $\bigwedge n\ (\mathrm{num}(0) = \mathrm{num}(n + 1) \Rightarrow 0 = n + 1)$ [by $\sharp$ elimination and $\Rightarrow$ introduction, from Definition 4.6 and 1.4].
    3. $Q(0)$ [Lemma 1.1, part 1, from 2.1 and 2.2].
@@ -754,7 +754,7 @@ the new variable for $(V\ (\mathsf{succ}\ \mathsf v_n))$ (§2.5).
 
 1. *Variables.*
    1. $\bigwedge x \bigwedge e\ (\mathrm{Free}(x, e) \Rightarrow \mathrm{Occurs}(x, e))$ [induction on expressions, from Definition 2.4 and Lemma 1.13, parts 2 and 3. If $x$ is free in a single sign, this sign is $x.$ If $x$ is free in an expression of another form, it is free in a direct part, and all signs of the direct part occur in the expression].
-   2. $\bigwedge x\ (\sim\negthinspace \mathrm{Free}(x, \mathsf N) \curlywedge \sim\negthinspace \mathrm{Free}(x, a)),$ for every $m$ [Definition 2.4 for $\mathsf N,$ and Induction (§1.1) on $m$ for $a,$ from Definition 2.4 and Definition 4.6].
+   2. $\bigwedge x\ (\sim\negthinspace \mathrm{Free}(x, \mathsf N) \curlywedge \sim\negthinspace \mathrm{Free}(x, a)),$ for every $m$ [Definition 2.4 for $\mathsf N,$ and, for $a,$ Induction on numbers (§1.1) on $m,$ from Definition 2.4 and Definition 4.6].
    3. $\sim\negthinspace \mathrm{Occurs}(\mathsf v_l, V) \curlywedge \mathsf v_l \ne \mathsf v_n$ [Lemma 2.4, part 2, and Lemma 1.13, parts 2 and 3].
    4. The substitution $[a/\mathsf v_n]$ does not change $V,$ $\mathsf N$ and $\mathsf{succ},$ and no substitution for $\mathsf v_l$ changes $(V\ (\mathsf{succ}\ a))$ [Definition 2.6, from 1.1, 1.2 and 1.3, because $\mathsf v_n$ does not occur in $V$].
 2. $\Gamma \vdash a : \mathsf N$ is derivable, for every $m$ [Theorem 4.2, part 1, from the first supposition of the theorem].
@@ -774,7 +774,7 @@ the new variable for $(V\ (\mathsf{succ}\ \mathsf v_n))$ (§2.5).
    9. $\bigwedge m\ (Q(m) \Rightarrow Q(m + 1))$ [by $\Rightarrow$ introduction, which ends the supposition 5.1, and $\bigwedge$ introduction, announced in 5.1].
 6. $\bigwedge m\ Q(m)$ [Induction on numbers (§1.1), from 4.2 and 5.9]. ∎
 
-**Example (doubling 2).** For the function that doubles a number (§4.1.1), $\mathrm{val}(2)$ is
+**Example (doubling $2$).** For the function that doubles a number (§4.1.1), $\mathrm{val}(2)$ is
 $g\ (\mathsf{succ}\ \mathsf{zero})\ (g\ \mathsf{zero}\ \mathsf{zero}),$ where $g$ is
 $\lambda y : \mathsf N.\ \lambda z : \mathsf N.\ \mathsf{succ}\ (\mathsf{succ}\ z).$ By the rule
 *Computation* and the rules for equality (§3.2.4), $g\ \mathsf{zero}\ \mathsf{zero}$ is equal to
@@ -796,8 +796,8 @@ length:
 
 $$\mu x : \mathsf N \to \mathsf U_0.\ x\ \mathsf{zero} \mid \Pi y : \mathsf N.\ A \to x\ y \to x\ (\mathsf{succ}\ y) \mid \mathsf{end}$$
 
-The first constructor is the list of length 0. The second one takes a number $y,$ an element of $A$
-and a list of length $y,$ and gives a list of length $\mathsf{succ}\ y.$
+The first constructor is the list of length $0.$ The second one takes a number $y,$ an element of
+$A$ and a list of length $y,$ and gives a list of length $\mathsf{succ}\ y.$
 
 **Equality.** Let $a$ be an element of $A.$ For each element $b$ of $A,$ there is the type of the
 proofs that $a$ is equal to $b$:
