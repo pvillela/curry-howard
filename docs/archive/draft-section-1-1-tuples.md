@@ -3,7 +3,6 @@
 This is a draft for chapter 1, which has not been changed. It contains:
 
 - *Section 1.1*, written anew. §1.1.1.1 states what is given. Everything after it says on which of the givens it rests.
-- *Section 1.3*, a new section directly after *How proofs are written* (§1.2). It proves induction and recursion on lists once more, as formal proofs of the Description. The present sections 1.3 to 1.5 become 1.4 to 1.6. Its lemmas have the provisional numbers 1.A to 1.D.
 - *What else would change* in chapters 0 to 4.
 
 ## 1.1 What is taken as given
@@ -19,12 +18,18 @@ objects and lists* (§1.1.1.3).
 #### 1.1.1.1 What is given
 
 There are three primitive concepts: ***numbers***, ***signs*** and ***tuples***. The tables state what is
-given about them. The rules of logic (§1.1.5.2) are given too. Everything else in chapters 1 to 4 is defined
-or proved from this.
+given about them. The *rules* of logic (§1.1.5.2) are given too. Everything else in chapters 1 to 4 is defined
+or *proved* from this. Until Definition 1.8 says exactly what a proof of a statement is, proofs are given in words.
 
 In the tables, $j$ and $k$ stand for numbers, $L$ and $M$ for tuples, and $X$ and $Y$ for anything that is a
 number, a sign or a tuple. "Is" and "is the same as" mean the same. If $X$ is $Y,$ then whatever holds for
 $X$ also holds for $Y.$
+
+**All three**
+
+| | | Given |
+|---|---|---|
+| G | *Separation* | Nothing is more than one of these: a number, a sign, a tuple. It can always be determined which of them it is. |
 
 **Numbers**
 
@@ -32,8 +37,8 @@ $X$ also holds for $Y.$
 |---|---|---|
 | N1 | *Formation* | $0$ is a number. For every number $k,$ $k\texttt{+1}$ is a number. It is the number after $k.$ |
 | N2 | *Difference* | $k\texttt{+1}$ is never $0.$ |
-| N3 | *Induction* | Suppose that something holds for $0,$ and that for every $k,$ if it holds for $k,$ then it holds for $k\texttt{+1}.$ Then it holds for every number. |
-| N4 | *Recursion* | Something is defined for every number by saying what it is for $0,$ and what it is for $k\texttt{+1}.$ For the latter, we may use $k$ and what it is for $k.$ |
+| N3 | ***Induction*** | Suppose that something holds for $0,$ and that for every $k,$ if it holds for $k,$ then it holds for $k\texttt{+1}.$ Then it holds for every number. |
+| N4 | ***Recursion*** | Something is defined for every number by saying what it is for $0,$ and what it is for $k\texttt{+1}.$ For the latter, we may use $k$ and what it is for $k.$ |
 
 $\texttt{+1}$ is a single notation, which is written after a number. How it is connected with *sums*
 (Definition 1.9) is shown after their definition. We write $1$ for $0\texttt{+1},$ $2$ for
@@ -43,7 +48,7 @@ $1\texttt{+1},$ and so on.
 
 | | | Given |
 |---|---|---|
-| S1 | *Marks and symbols* | Every sign is either a ***mark*** or a ***symbol***, and not both. No sign is a number. |
+| S1 | *Marks and symbols* | Every sign is either a ***mark*** or a ***symbol***, and not both. It can be determined which of the two it is, and whether two signs are the same. |
 | S2 | *Symbols* | There are twelve symbols without a number: $\lambda,$ $\Pi,$ the opening and the closing parenthesis, the colon, the dot, $\vdash,$ $\equiv,$ $\mathsf{ctx},$ $\mu,$ the bar $\mid,$ and $\mathsf{end}.$ For every number $k,$ there are the four symbols $\mathsf v_k,$ $\mathsf U_k,$ $\mathsf c_k$ and $\mathsf r_k.$ There are no other symbols. |
 | S3 | *Difference of symbols* | The twelve symbols are different from each other, and from all symbols with a number. Two symbols with a number are the same only if they have the same letter and the same number. |
 | S4 | *Letters* | Among the marks are the letters $i,$ $j,$ $k,$ $l,$ $m,$ $n,$ $p,$ $q,$ $r,$ $s,$ $t,$ $u$ and $w,$ and each of them with any number of primes, such as $k'$ and $k''.$ Two of these marks are the same only if they have the same letter and the same number of primes. |
@@ -61,13 +66,16 @@ $\ulcorner$ for the opening parenthesis of $\mathbf T,$ and $\urcorner$ for the 
 | | | Given |
 |---|---|---|
 | T1 | *Formation* | $\varepsilon$ is a tuple. It is called the ***empty tuple***. For every $X$ and every tuple $L,$ $X :: L$ is a tuple. |
-| T2 | *Difference* | No tuple is a number or a sign. |
-| T3 | *Induction* | Suppose that something holds for $\varepsilon,$ and that both of the following are true. For any $X$ that is not a tuple and any tuple $L,$ if it holds for $L,$ then it holds for $X :: L.$ For any tuple $X$ and any tuple $L,$ if it holds for both $X$ and $L,$ then it holds for $X :: L.$ Then it holds for every tuple. |
-| T4 | *Recursion* | Something is defined for every tuple by saying what it is for $\varepsilon,$ and what it is for $X :: L.$ For the latter, we may use $X,$ $L$ and what it is for $L.$ If $X$ is a tuple, we may also use what it is for $X.$ |
+| T2 | *Induction* | Suppose that something holds for $\varepsilon,$ and that both of the following are true. For any $X$ that is not a tuple and any tuple $L,$ if it holds for $L,$ then it holds for $X :: L.$ For any tuple $X$ and any tuple $L,$ if it holds for both $X$ and $L,$ then it holds for $X :: L.$ Then it holds for every tuple. |
+| T3 | *Recursion* | Something is defined for every tuple by saying what it is for $\varepsilon,$ and what it is for $X :: L.$ For the latter, we may use $X,$ $L$ and what it is for $L.$ If $X$ is a tuple, we may also use what it is for $X.$ |
 
-In $X :: L,$ $X$ is called the ***first component***, and $L$ the ***rest***. The ***components*** of a tuple are
-defined by recursion [T4]: $\varepsilon$ has none, and the components of $X :: L$ are $X$ and the components of
-$L.$
+In $X :: L,$ $X$ is called the ***first component***, and $L$ the ***rest***.
+
+*What can be defined by N4 and T3.* For each number or tuple, it is a number, a sign or a tuple. It can also
+depend on further things. Then, for $k\texttt{+1}$ and for $X :: L,$ we may use what it is for $k,$ and for $L$
+and $X,$ whatever the further things are. Whether something holds can also be defined in this way: we
+define the number $1$ if it holds, and $0$ if it does not. So it must be possible to determine in each case which
+of the two is so.
 
 *How tuples are written.* $X :: \varepsilon$ is written $(X).$ If $L$ is not empty, then $X :: L$ is written like
 $L,$ with $X$ and a comma put in directly after the first parenthesis. So $(X, Y)$ is
@@ -79,15 +87,25 @@ $(X, Y, Z)$ a ***triple***.
 | | Fact | Proof |
 |---|---|---|
 | C1 | If $j\texttt{+1}$ is $k\texttt{+1},$ then $j$ is $k.$ | By N4, define $D(0)$ as $0,$ and $D(k\texttt{+1})$ as $k.$ If $j\texttt{+1}$ is $k\texttt{+1},$ then $D(j\texttt{+1})$ is $D(k\texttt{+1}).$ So $j$ is $k.$ |
-| C2 | $X :: L$ is never $\varepsilon.$ | By T4, define $D(\varepsilon)$ as $0,$ and $D(X :: L)$ as $1.$ If $X :: L$ were $\varepsilon,$ then $1$ would be $0,$ against N2. |
-| C3 | $X :: L$ is $Y :: M$ if and only if $X$ is $Y$ and $L$ is $M.$ | By T4, define $D(\varepsilon)$ as $0,$ and $D(X :: L)$ as $X.$ If $X :: L$ is $Y :: M,$ then $D(X :: L)$ is $D(Y :: M).$ So $X$ is $Y.$ In the same way, with $D(X :: L)$ as $L,$ it follows that $L$ is $M.$ The converse is clear. |
-| C4 | *Induction on components.* Suppose that something holds for a tuple whenever it holds for all its components that are tuples. Then it holds for every tuple. | Let $H(L)$ say that it holds for all components of $L$ that are tuples. We show $H(L)$ for every $L$ by T3. $H(\varepsilon)$ holds, because $\varepsilon$ has no components. If $X$ is not a tuple, then $H(X :: L)$ says the same as $H(L).$ If $X$ is a tuple, and $H(X)$ and $H(L)$ hold, then it holds for $X$ by the supposition, and so $H(X :: L).$ Since $H(L)$ holds for every $L,$ it holds for every $L$ by the supposition. |
-| C5 | *Recursion on components.* Something is defined for every tuple by saying what it is for a tuple $L,$ where we may use $L$ and what it is for the components of $L$ that are tuples. | By T4, define $D(L)$ as the tuple that contains, for each component of $L$ in their order, what is to be defined for it, and $0$ if it is not a tuple. $D(\varepsilon)$ is $\varepsilon.$ $D(X :: L)$ is $0 :: D(L)$ if $X$ is not a tuple. If $X$ is a tuple, then what is to be defined for $X$ is obtained from $X$ and $D(X),$ and is put in front of $D(L).$ |
+| C2 | $X :: L$ is never $\varepsilon.$ | By T3, define $D(\varepsilon)$ as $0,$ and $D(X :: L)$ as $1.$ If $X :: L$ were $\varepsilon,$ then $1$ would be $0,$ against N2. |
+| C3 | $X :: L$ is $Y :: M$ if and only if $X$ is $Y$ and $L$ is $M.$ | By T3, define $D(\varepsilon)$ as $0,$ and $D(X :: L)$ as $X.$ If $X :: L$ is $Y :: M,$ then $D(X :: L)$ is $D(Y :: M).$ So $X$ is $Y.$ In the same way, with $D(X :: L)$ as $L,$ it follows that $L$ is $M.$ The converse is clear. |
+| C4 | It can be determined for any $X$ and $Y$ whether $X$ is $Y.$ | *Two numbers.* By N3, we show for every $j$ that it can be determined for all $k.$ By N3, every $k$ is $0,$ or it is $l\texttt{+1}$ for some $l.$ $0$ is $0,$ and it is not $l\texttt{+1}$ [N2]. $j\texttt{+1}$ is not $0$ [N2], and it is $l\texttt{+1}$ if and only if $j$ is $l$ [C1]. *Two signs.* S1. *Two tuples.* In the same way as for numbers, by T2, C2 and C3. *Otherwise,* $X$ is not $Y$ [G]. |
 
-C2 and C3 say exactly when two tuples are the same: they must have the same components in the same order.
+**Components.** That $Y$ is a ***component*** of a tuple is defined by recursion [T3, C4]: $\varepsilon$ has no
+components, and $Y$ is a component of $X :: L$ if $Y$ is $X$ or a component of $L.$ C2 and C3 say exactly when
+two tuples are the same: they must have the same components in the same order.
+
+| | Fact | Proof |
+|---|---|---|
+| C5 | *Induction on components.* Suppose that something holds for a tuple whenever it holds for all its components that are tuples. Then it holds for every tuple. | Let $H(L)$ say that it holds for all components of $L$ that are tuples. We show $H(L)$ for every $L$ by T2. $H(\varepsilon)$ holds, because $\varepsilon$ has no components. If $X$ is not a tuple, then $H(X :: L)$ says the same as $H(L).$ If $X$ is a tuple, and $H(X)$ and $H(L)$ hold, then it holds for $X$ by what is supposed, and so $H(X :: L).$ Since $H(L)$ holds for every $L,$ it holds for every $L$ by what is supposed. |
+| C6 | *Recursion on components.* Something is defined for every tuple by saying what it is for a tuple $L.$ For this, we may use $L$ and what it is for the components of $L$ that are tuples. What can be defined is the same as for T3. | By T3, define $D(\varepsilon)$ as $\varepsilon,$ and $D(X :: L)$ as $Y :: D(L).$ Here, $Y$ is $0$ if $X$ is not a tuple. If $X$ is a tuple, then $Y$ is what is to be defined for $X.$ This is said by means of $X$ and $D(X),$ because $D(X)$ contains what is to be defined for the components of $X.$ In the same way, what is to be defined for $L$ is said by means of $L$ and $D(L).$ |
+
+**Why numbers have one given more than tuples.** Formation, induction and recursion are given for both. Only N2 has
+no counterpart, because the corresponding fact about tuples is proved [C2]. This proof needs two things that are
+known to be different, namely $1$ and $0.$ Recursion alone does not show that any two things are different.
 
 **Example.** $((0, \lambda), 0)$ and $(0, \lambda, 0)$ are different. If they were the same, their first
-components would be the same [C3]. But $(0, \lambda)$ is a tuple, and $0$ is a number [T2]. Likewise, $(0)$ is
+components would be the same [C3]. But $(0, \lambda)$ is a tuple, and $0$ is a number [G]. Likewise, $(0)$ is
 not $0.$
 
 #### 1.1.1.2 Schematic letters
@@ -107,6 +125,7 @@ explained there. Until then, they are used only in examples and explanations in 
 | $W, X, Y, Z$ | terms (§1.1.2.2) |
 | $\Theta$ | *domains* (§1.1.2.1) |
 | $L$ | tuples of terms (Definition 1.1) |
+| $\sigma$ | *replacements* (§1.1.2.2) |
 | $\varphi$ | marks |
 | $P, Q, R$ | *statements* (Definition 1.4), and *properties* (Definition 1.6) |
 | $S$ | lists of *suppositions* (§1.1.5.2) |
@@ -121,10 +140,9 @@ things as the letter itself.
 **Other uses.** In some places, a letter is used only for some of the things in its row, or for other
 things:
 
-- In §1.1.1, $X,$ $Y$ and $Z$ stand for any numbers, signs and tuples, and $L$ and $M$ for any tuples.
+- In §1.1.1, $X,$ $Y$ and $Z$ stand for any numbers, signs and tuples, and $L$ and $M$ for any tuples. $D$ stands for what is defined by recursion, and $H$ for what is proved by induction.
 - In chapters 2 and 3, $s,$ $t$ and $u$ stand for strings of symbols, and $p$ and $q$ for symbols, if nothing else is said.
 - In chapter 4, $s,$ $t,$ $u$ and $w$ stand for lists of expressions.
-- In §1.3, $u$ and $w$ stand for tuples of objects.
 
 **Several objects.** Where this is said, $r$ stands for several objects. The exact meaning is
 explained in §1.1.4.4.
@@ -138,10 +156,10 @@ be the same number. Where two letters must stand for different things, this is s
 
 **Telling letters, symbols and words apart.** The way in which something is printed shows what it is:
 
-- *Schematic letters* are printed in italic, such as $k,$ $s$ and $P,$ or are the Greek letters $\Gamma,$ $\Delta,$ $\Theta$ and $\varphi.$
+- *Schematic letters* are printed in italic, such as $k,$ $s$ and $P,$ or are the Greek letters $\Gamma,$ $\Delta,$ $\Theta,$ $\sigma$ and $\varphi.$
 - *Symbols* that are made of letters are printed in sans-serif type, such as $\mathsf v_0$ and $\mathsf{ctx}.$ For example, the $\mathsf c$ of $\mathsf c_0$ is part of a symbol, while $c$ is a schematic letter. Later, names of particular expressions are printed in this way too (§2.5). The Greek letters $\lambda,$ $\Pi$ and $\mu$ are symbols of $\mathbf T.$
 - $\mathbf T,$ in bold type, is the name of the theory. The letter $T$ is not used as a schematic letter.
-- *Typewriter type* is used only for the notation $\texttt{+1}$ (§1.1.1.3).
+- *Typewriter type* is used only for the notation $\texttt{+1}$ (§1.1.1.1).
 - *Words that the Description introduces* are printed in upright type, such as $\mathrm{pred}$ (§1.1.3.3) and $\mathrm{Occurs}$ (Definition 1.17).
 
 #### 1.1.1.3 Kinds, objects and lists
@@ -151,42 +169,46 @@ be the same number. Where two letters must stand for different things, this is s
 1. The marks *number* and *symbol* are kinds.
 2. If $K$ is a kind, then the pair $(\text{list}, K)$ is a kind. Its first component is the mark *list*. It is read "list of $K$".
 
-**Of the kind** $K.$ What it means that something is ***of the kind*** $K$ is defined by recursion [C5]:
+**Of the kind** $K.$ What it means that something is ***of the kind*** $K$ is defined
+by recursion on the components of $K$ [C6]:
 
 | Kind | Of this kind are |
 |---|---|
 | number | the numbers |
 | symbol | the symbols |
-| list of $K$ | $\varepsilon,$ and every $X :: L$ where $X$ is of the kind $K,$ and $L$ is of the kind list of $K$ |
+| list of $K$ | the tuples whose components are all of the kind $K$ |
+
+So $\varepsilon$ is of the kind list of $K,$ and $X :: L$ is of this kind if and only if $X$ is of the kind $K,$
+and $L$ is of the kind list of $K.$
 
 An ***object*** is anything that is of some kind. So numbers, symbols, and certain tuples are objects.
 Marks are not.
 
 **Lists.** A ***list*** is an object of the kind list of $K,$ for some kind $K.$ Its components are also called its
-***entries***. They are all of the kind $K.$ As a list, $\varepsilon$ is also called the ***empty list***. A list of
+***entries***. As a list, $\varepsilon$ is also called the ***empty list***. A list of
 symbols is called a ***string of symbols***.
 
 If it is clear that a list is meant, we also write it without the parentheses, as in $2, 0, 2.$ Strings of
 symbols are written without commas, as in $\mathsf v_0\ \mathsf v_1.$
 
 **Example.** $2, 0, 2$ is $2 :: (0 :: (2 :: \varepsilon)).$ It is a list of numbers. $4 :: 2$ is neither a list
-nor another tuple, because $2$ is not a tuple [T2]. If we put $4$ in front of the list with the single entry
+nor another tuple, because $2$ is not a tuple [G]. If we put $4$ in front of the list with the single entry
 $2,$ we get $4 :: (2 :: \varepsilon),$ which is $4, 2.$
 
 **Facts about lists.** Here, $p$ stands for objects of the kind $K,$ and $s$ for lists of $K$:
 
 | Fact | Proof |
 |---|---|
-| *Forms of lists.* Every list of $K$ is $\varepsilon,$ or it is $p :: s$ for some $p$ and $s.$ | This is the definition. |
-| *Induction on lists.* Suppose that something holds for $\varepsilon,$ and that for every $p$ and $s,$ if it holds for $s,$ then it holds for $p :: s.$ Then it holds for every list of $K.$ | By T3, for the property of $L$: if $L$ is a list of $K,$ then it holds for $L.$ For $\varepsilon,$ it is supposed. If $X :: L$ is a list of $K,$ then $X$ is of the kind $K,$ and $L$ is a list of $K$ [C2, C3]. So it holds for $L,$ and hence for $X :: L.$ |
-| *Recursion on lists.* Something is defined for every list of $K$ by saying what it is for $\varepsilon,$ and what it is for $p :: s.$ For the latter, we may use $p,$ $s$ and what it is for $s.$ | By T4. For $\varepsilon,$ and for $X :: L$ if this is a list of $K,$ we take what is said. For any other $X :: L,$ we take $0.$ |
+| *Forms of lists.* Every list of $K$ is $\varepsilon,$ or it is $p :: s$ for some $p$ and $s.$ | By T2, every tuple is $\varepsilon,$ or it is $X :: L$ for some $X$ and $L.$ If $X :: L$ is a list of $K,$ then $X$ is of the kind $K,$ and $L$ is a list of $K.$ |
+| *Induction on lists.* Suppose that something holds for $\varepsilon,$ and that for every $p$ and $s,$ if it holds for $s,$ then it holds for $p :: s.$ Then it holds for every list of $K.$ | By T2, we show for every tuple $L$: if $L$ is a list of $K,$ then it holds for $L.$ For $\varepsilon,$ it is supposed. Now suppose that this has been shown for $L,$ and that $X :: L$ is a list of $K.$ Then $X$ is of the kind $K,$ and $L$ is a list of $K.$ So it holds for $L,$ and hence for $X :: L.$ Both cases of T2 are shown in this way. |
+| *Recursion on lists.* Something is defined for every list of $K$ by saying what it is for $\varepsilon,$ and what it is for $p :: s.$ For the latter, we may use $p,$ $s$ and what it is for $s.$ | By T3. For $\varepsilon,$ and for $X :: L$ if this is a list of $K,$ we take what is said. For any other $X :: L,$ we take $0.$ What can be defined is the same as for T3. |
 
 **One object can be of several kinds.** For example, $\varepsilon$ is a list of numbers and also a list of
 symbols. This causes no confusion, because each of the *terms* (Definition 1.1) with which we speak about
 objects has exactly one kind.
 
 **Lists that are not objects.** We also speak of a list of *statements* (Definition 1.4), for example. This is a
-tuple all of whose components are such statements. It contains marks, and so it is not an object.
+tuple all of whose components are of this form. It contains marks, and so it is not an object.
 
 ### 1.1.2 Terms and equations
 
@@ -239,16 +261,16 @@ A tuple $L$ ***fits*** a domain $\Theta$ in these two cases only:
 2. $L$ is $X :: L',$ $\Theta$ is $K :: \Theta',$ $X$ is a term of the kind $K,$ and $L'$ fits $\Theta'.$
 
 Whether a tuple is a term depends only on itself and on which of its components are terms. So this is a
-definition by recursion on components [C5].
+definition by recursion on components [C6].
 
 The components of $L$ are called the ***arguments*** of $F$ in the term $F :: L.$ There is one for each component of
 the domain, and it has exactly the kind that the domain requires.
 
-**Fact (terms can be read in only one way).** Each term has only one of the two forms, with only one choice of
-$\varphi$ and $K,$ or of $F$ and $L.$ So each term has exactly one kind.
+**Fact (terms can be read in only one way).** Each term has only one of the two forms, with only one possible
+$\varphi$ and $K,$ or $F$ and $L.$ So each term has exactly one kind.
 
 *Proof.* The first component of a letter for objects is a mark. The first component of $F :: L$ is a function
-symbol, which is a tuple, and so not a mark [T2]. So no term has both forms. In each form, the first component
+symbol, which is a tuple, and so not a mark [G]. So no term has both forms. In each form, the first component
 and the rest are determined [C3]. ∎
 
 **How terms are written:**
@@ -295,29 +317,33 @@ But $k :: s$ is not a term, because $k$ has the kind number, and not the kind sy
 | $F(k\texttt{+1})$ | no | the rest of the arguments is empty, but the rest of the domain is not |
 
 **What a term stands for.** Suppose that an object of the right kind has been chosen for each letter in a term.
-Then the term stands for an object of its kind. This is defined by recursion on components [C5]. A letter stands
+Then the term stands for an object of its kind. This is defined by recursion on components [C6]. A letter stands
 for the chosen object. If the arguments in $F :: L$ stand for certain objects, then the term stands for the
 ***value*** of $F$ for them. For the given function symbols, the value is what the table in §1.1.2.1 says. For the
 others, it is fixed by their definition (§1.1.3).
 
-**Replacing a letter.** Let $k$ be a letter for objects, and $X$ a term of the same kind. The result $Y[X/k]$ of
-replacing $k$ by $X$ in a term $Y$ is defined by recursion on components [C5]:
+**Replacing letters.** A ***replacement*** $\sigma$ is a tuple whose components are pairs $(k, X)$ of a letter for
+objects and a term of the same kind. The result $Y[\sigma]$ of carrying it out in a term $Y$ is defined by recursion
+on components [C6]:
 
-- If $Y$ is $k,$ then $Y[X/k]$ is $X.$ If $Y$ is another letter, then $Y[X/k]$ is $Y.$
-- If $Y$ is $F :: L,$ then $Y[X/k]$ is $F :: L',$ where $L'$ has $Z[X/k]$ in place of each component $Z$ of $L.$
+- If $Y$ is a letter, and $\sigma$ has a pair with the first component $Y,$ then $Y[\sigma]$ is the second component of the first such pair. If $Y$ is another letter, then $Y[\sigma]$ is $Y.$
+- If $Y$ is $F :: L,$ then $Y[\sigma]$ is $F :: L',$ where $L'$ has $Z[\sigma]$ in place of each component $Z$ of $L.$
 
-**Fact.** $Y[X/k]$ is a term of the same kind as $Y.$
+If $\sigma$ is $((k, X)),$ we write $Y[X/k].$ If $\sigma$ is $((j, X), (k, Z)),$ we write $Y[X/j, Z/k],$ and
+likewise for more pairs. All letters are replaced at the same time.
 
-*Proof.* By induction on components [C4]. For a letter, this is clear, because $X$ has the kind of $k.$ For
-$F :: L,$ each component of $L'$ is a term of the same kind as the component of $L$ whose place it takes. So $L'$
-fits the domain of $F$ too, and the kind of both terms is the codomain of $F.$ ∎
+**Fact.** $Y[\sigma]$ is a term of the same kind as $Y.$
+
+*Proof.* By induction on components [C5]. For a letter, this holds because both components of a pair in $\sigma$ have
+the same kind. For $F :: L,$ each component of $L'$ is a term of the same kind as the component of $L$ whose place it
+takes. So $L'$ fits the domain of $F$ too, and the kind of both terms is the codomain of $F.$ ∎
 
 #### 1.1.2.3 Equations
 
 **Definition 1.2 (equation, instance).**
 
 1. An ***equation*** is written $X = Y,$ where $X$ and $Y$ are terms of the same kind. $X$ is its ***left side***, and $Y$ its ***right side***. The equation says that $X$ and $Y$ stand for the same object.
-2. An ***instance*** of an equation is the result of replacing each letter in it by a term of the same kind. If a letter stands at several places, it is replaced by the same term at each of them.
+2. An ***instance*** of an equation $X = Y$ is an equation $X[\sigma] = Y[\sigma],$ where $\sigma$ is a replacement (§1.1.2.2). So a letter that stands at several places is replaced by the same term at each of them.
 
 **Example.** $k\texttt{+1} = 0$ is an equation. It is not true for any number $k$ [Numbers (§1.1)].
 $\mathsf v_k = k$ is not an equation, because its sides have different kinds.
@@ -354,8 +380,8 @@ the defining equations fix one value of $F$ for all objects of the right kinds:
 
 | Form | Why there is exactly one value |
 |---|---|
-| explicit definition | There is one equation, and its right side contains only earlier function symbols. |
-| by cases or recursion on a number | N4. What is defined for $k$ is the value of $F$ for $k$ and any other arguments. |
+| *explicit definition* (§1.1.3.2) | There is one equation, and its right side contains only earlier function symbols. |
+| by cases or recursion on a number | N4. The other arguments of $F$ are the further things on which the value depends. |
 | by cases on a symbol | Every symbol has one of the forms in S2, and only one [S3]. |
 | by cases or recursion on a list | Recursion on lists (§1.1.1.3), as for numbers. |
 
@@ -412,7 +438,7 @@ For example, $\mathrm{index}(\mathsf v_3)$ is $3,$ and $\mathrm{index}(\lambda)$
 
 #### 1.1.3.4 Definition by recursion
 
-A definition by ***recursion*** has the same left sides as a definition by cases. The case argument
+A definition by *recursion* (§1.1.1.1) has the same left sides as a definition by cases. The case argument
 is called the ***recursion argument***. It is a number or a list. A term that begins with the new
 function symbol $F$ is called a ***recursive call***. The right side of the equation for
 $k\texttt{+1}$ or for $p :: s$ can contain recursive calls, under these conditions:
@@ -488,10 +514,10 @@ terms, and $P$ and $Q$ are statements:
 | ***universal statement*** | $(\bigwedge, k, P)$ | $\bigwedge k\ P$ | for every $k,$ $P$ | instead of $k,$ there can be any letter for objects |
 | ***existential statement*** | $(\bigvee, k, P)$ | $\bigvee k\ P$ | for some $k,$ $P;$ or: there is a $k$ such that $P$ | as for a universal statement |
 
-This is a definition by recursion on components [C5].
+This is a definition by recursion on components [C6].
 
-**Fact (statements can be read in only one way).** Each statement has only one of the six forms, with only one
-choice of its parts.
+**Fact (statements can be read in only one way).** Each statement has only one of the six forms, and its
+parts are determined.
 
 *Proof.* The first component is a different mark in each form. The other components are determined too [C3]. ∎
 
@@ -548,7 +574,7 @@ $\sim\negthinspace (P).$ Extra parentheses only show where the statement begins 
 #### 1.1.4.3 Free letters and substitution
 
 **Free letters.** That a letter for objects is ***free in*** a statement or ***bound*** in it is defined by
-recursion on components [C5]:
+recursion on components [C6]:
 
 - Every letter in an equation is free in this equation.
 - A letter is free in a conjunction, a disjunction or an implication if it is free in one of the two
@@ -559,28 +585,32 @@ recursion on components [C5]:
 **Example.** In the statement $\bigvee j\ k = j\texttt{+1},$ the letter $k$ is free, and $j$ is
 bound. The statement says something about $k,$ but not about $j.$
 
-**Definition 1.5 (substitution).** Let $k$ be a letter for objects, and let $X$ be a term of the
-same kind. $P[X/k]$ is the result of the ***substitution*** of $X$ for $k$ in the statement $P.$ If
-$k$ is not free in $P,$ then $P[X/k]$ is $P.$ If $k$ is free in $P,$ the result depends on the form
-of $P$:
+**Definition 1.5 (substitution).** Let $\sigma$ be a replacement (§1.1.2.2). The statement $P[\sigma]$ is defined by
+recursion on components [C6]. It depends on the form of $P$:
 
-- *An equation* $Y = Z.$ $P[X/k]$ is $Y[X/k] = Z[X/k]$ (§1.1.2.2).
-- *A conjunction, a disjunction or an implication.* The substitution is carried out in both of the
-  statements of which $P$ is built.
-- $\bigwedge j\ Q.$ The letter $j$ is not $k,$ because $k$ is free in $P.$
-  - If $j$ is not a letter in $X,$ then $P[X/k]$ is $\bigwedge j\ Q[X/k].$
-  - If $j$ is a letter in $X,$ this letter of $X$ must not become bound. So the bound letter is changed
-    first: $P[X/k]$ is $\bigwedge i\ Q[i/j][X/k].$ Here $i$ is the letter $j$ with one or more
-    primes added, as few as possible, so that $i$ stands neither in $Q$ nor in $X.$
+- *An equation* $X = Y.$ $P[\sigma]$ is $X[\sigma] = Y[\sigma].$
+- *A conjunction, a disjunction or an implication.* $\sigma$ is carried out in both of the statements of which $P$ is built.
+- $\bigwedge j\ Q.$ $P[\sigma]$ is $\bigwedge i\ Q[(j, i) :: \sigma].$ The pair $(j, i)$ stands first. So $j$ is replaced by $i$ in $Q,$ even if $\sigma$ has a pair for $j$ too. The letter $i$ is chosen so that no letter in a term that is put in becomes bound. These terms are $k[\sigma]$ for the letters $k$ that are free in $P$:
+  - If $j$ stands in none of these terms, then $i$ is $j.$
+  - Otherwise, $i$ is $j$ with one or more primes added, as few as possible, so that $i$ stands neither in $Q$ nor in any of these terms.
 - $\bigvee j\ Q.$ The same holds with $\bigvee$ for $\bigwedge.$
 
-This is a recursion on components [C5]. In the last two items, $[X/k]$ is applied to $Q[i/j],$ and not to the
-component $Q$ itself. But $i$ does not stand in $Q.$ So $Q[i/j]$ is $Q$ with other letters, and is built in the same
-way. For each statement $Q,$ the recursion therefore defines the result at once for all statements that differ
-from $Q$ only in their letters.
+$P[X/k]$ and $P[X/j, Y/k]$ are written as for terms. $P[X/k]$ is called the result of the ***substitution*** of $X$
+for $k$ in $P.$
 
-**Fact.** $P[X/k]$ is a statement. *Proof.* By induction on components [C4], in the same way: for an equation, both
-sides are terms of the same kinds as before (§1.1.2.2), and in the other forms, the parts are statements. ∎
+**Fact.** $P[\sigma]$ is a statement.
+
+*Proof.* By induction on components [C5], we show this for all $\sigma.$ For an equation, both sides are terms of the
+same kinds as before (§1.1.2.2). In the other forms, the parts are statements. For $\bigwedge j\ Q$ and
+$\bigvee j\ Q,$ $(j, i) :: \sigma$ is a replacement too, because $i$ has the kind of $j.$ ∎
+
+**Fact.** If $k[\sigma]$ is $k$ for every letter $k$ that is free in $P,$ then $P[\sigma]$ is $P.$ In
+particular, $P[X/k]$ is $P$ if $k$ is not free in $P.$
+
+*Proof.* By induction on components [C5], we show this for all $\sigma.$ An equation and the first three
+compound forms are clear. Let $P$ be $\bigwedge j\ Q$ or $\bigvee j\ Q.$ The terms $k[\sigma]$ are the free
+letters of $P,$ and $j$ is none of them. So $i$ is $j.$ Then $(j, j) :: \sigma$ replaces every free letter
+of $Q$ by itself, and so the result for $Q$ is $Q.$ ∎
 
 Here, $[X/k]$ applies only to the statement directly before it. So $\bigwedge j\ Q[X/k]$ is
 $\bigwedge j\ (Q[X/k]).$ If several substitutions follow each other, they are carried out from left
@@ -596,15 +626,14 @@ $\bigvee j'\ j' = j\texttt{+1}.$ It is not $\bigvee j\ j = j\texttt{+1},$ which 
 numbers can be free. We write $P(k)$ for it. If $X$ is a term of the kind number, then $P(X)$ is
 $P(k)[X/k].$ Properties of other objects are written in the same way, such as $P(s).$ A property
 $P(j, k)$ of two objects is a statement in which $j$ and $k$ can be free. $P(X, Y)$ is the result of
-putting $X$ for $j$ and $Y$ for $k$ at the same time. That is, $P(X, Y)$ is
-$P(j, k)[i/j][Y/k][X/i],$ where $i$ is a letter of the kind of $j$ that stands in none of
-$P(j, k),$ $X$ and $Y.$ The same holds for properties of more than two objects.
+putting $X$ for $j$ and $Y$ for $k$ at the same time. That is, $P(X, Y)$ is $P(j, k)[X/j, Y/k].$
+The same holds for properties of more than two objects.
 
 **Several objects.** Where this is said, $r$ stands for a tuple whose components are different letters for
 objects. Then:
 
 - $F(k, r)$ is the term $F :: (k :: r).$
-- $\bigwedge r\ P$ is defined by recursion [T4]: it is $P$ if $r$ is $\varepsilon,$ and $\bigwedge j \bigwedge r'\ P$ if $r$ is $j :: r'.$ The same holds for $\bigvee.$
+- $\bigwedge r\ P$ is defined by recursion [T3]: it is $P$ if $r$ is $\varepsilon,$ and $\bigwedge j \bigwedge r'\ P$ if $r$ is $j :: r'.$ The same holds for $\bigvee.$
 
 For example, if $r$ is $(j, p),$ then $F(k, r)$ is $F(k, j, p),$ and $\bigwedge r\ P(r)$ is
 $\bigwedge j \bigwedge p\ P(j, p).$
@@ -643,8 +672,8 @@ This subsection has five parts: *The given statements* (§1.1.5.1), *The rules o
 
 #### 1.1.5.1 The given statements
 
-The table contains the statements from which proofs begin. They express the givens of §1.1.1.1, and what
-follows from them for functions and lists, as statements in the sense of Definition 1.4. The last column says
+The table contains the statements from which proofs begin. They express the givens of §1.1.1.1, and what has
+been shown from them for functions and lists, as statements in the sense of Definition 1.4. The last column says
 on what each of them rests.
 
 Each statement is meant for all objects for which its free letters can stand. So, written in full, it begins
@@ -798,315 +827,11 @@ These names are mentioned only for readers who know them. Nothing in this book d
 - *Explicit definitions* (§1.1.3.2) give nothing that definitions by cases do not give. For example, instead of $F(k) = k\texttt{+1}\texttt{+1},$ we can take the equations $F(0) = 0\texttt{+1}\texttt{+1}$ and $F(k\texttt{+1}) = k\texttt{+1}\texttt{+1}\texttt{+1}.$ Since every number is $0$ or $k\texttt{+1}$ for some $k$ (Lemma 1.1), the explicit equation can be proved from them. For lists, the same is possible with Lemma 1.8, and for symbols with the first statement about them in the table of §1.1.5.1.
 - *N2* could be proved from S3, with a function that has the value $\lambda$ for $0$ and $\Pi$ for $k\texttt{+1}.$ It is given, so that the facts about numbers do not depend on symbols.
 - *S3* could be reduced to fewer statements. It is given in full, so that it shows which symbols are different.
-- *C1, C2 and C3* are proved from recursion. We accept recursion because we have in mind that each number and each tuple is formed in only one way. So these facts are already behind N4 and T4. But the proofs are not circular, because they use only what N4 and T4 say.
-
-## 1.3 Induction and recursion on lists
-
-This section has five parts: *The extended language* (§1.3.1), *The forms of tuples* (§1.3.2), *Induction
-on lists* (§1.3.3), *From objects back to a kind* (§1.3.4), and *Recursion on lists* (§1.3.5).
-
-In §1.1.1.3, induction and recursion on lists were proved in words, from what is given about tuples. This section
-proves them once more, by formal proofs in the sense of Definition 1.8. Such proofs contain statements about every
-tuple. The kinds of §1.1.1.3 are not enough for this, so the language is extended, but only for this section.
-Nothing after this section depends on it.
-
-### 1.3.1 The extended language
-
-**Two more kinds.** In this section, the marks *tuple* and *object* are kinds too. Of the kind
-object are the numbers, the symbols, and everything of the kind tuple. Of the kind tuple are the tuples whose
-components are all of the kind object. This is a definition by recursion on components [C5].
-
-$K$ still stands only for the kinds of §1.1.1.3. In particular, there is no kind "list of objects",
-because such a list is the same as a tuple of objects.
-
-**More function symbols.** The following ones are given in addition to those of §1.1.2.1:
-
-| Mark | Domain | Codomain | Stands for |
-|---|---|---|---|
-| $\varepsilon$ | $\varepsilon$ | tuple | the empty tuple |
-| $::$ | $(\text{object}, \text{tuple})$ | tuple | the tuple with this first component and rest |
-| $\mathrm{obj}$ | $(\text{number}),$ $(\text{symbol})$ or $(\text{tuple})$ | object | the same number, symbol or tuple |
-| $\mathrm{tup}$ | $(\text{list of } K)$ | tuple | the same list |
-
-**The definitions of §1.1 stay the same.** Terms, equations, function definitions, statements and proofs
-are defined as before. The only difference is that the kinds tuple and object, and the function symbols of
-the table, can now occur in them. As before, each term has exactly one kind, and each argument has exactly
-the kind that the domain requires.
-
-**What** $\mathrm{obj}$ **and** $\mathrm{tup}$ **are for.** They do not change the thing about which we
-speak, but only the kind of the term: "obj" is short for "as an object", and "tup" for "as a tuple". For
-example, $2$ has the kind number. So it does not fit the domain $(\text{object}, \text{tuple}),$ but
-$\mathrm{obj}(2)$ can be the first argument there. The table shows three terms that all stand for the tuple
-whose only component is $2$:
-
-| Term | Its kind | Why |
-|---|---|---|
-| $2 :: \varepsilon$ | list of numbers | $2$ has the kind number, so only the function symbol $::$ for lists of numbers fits |
-| $\mathrm{obj}(2) :: \varepsilon$ | tuple | $\mathrm{obj}(2)$ has the kind object, so only the function symbol $::$ for tuples fits |
-| $\mathrm{tup}(2 :: \varepsilon)$ | tuple | this is the codomain of $\mathrm{tup}$ |
-
-**The notation** $\hat X.$ If $X$ is a term of a kind $K,$ then $\hat X$ is this term as an object. It
-stands for $\mathrm{obj}(X)$ if $K$ is number or symbol, and for $\mathrm{obj}(\mathrm{tup}(X))$ if $K$ is a
-list of some kind.
-
-**More function definitions.** The case argument can also be an object or a tuple, and the recursion
-argument can be a tuple:
-
-| Kind of the case argument | Forms of the case argument on the left side |
-|---|---|
-| object | $\mathrm{obj}(k),$ $\mathrm{obj}(q)$ and $\mathrm{obj}(u),$ where $q$ is a letter for symbols |
-| tuple | $\varepsilon,$ and $p :: u,$ where $p$ is of the kind object |
-
-In a recursion on a tuple, the recursion argument of each recursive call in the equation for $p :: u$ is
-the letter $u.$ The other conditions are those of §1.1.3.4. The defining equations are true, by T2
-and T4.
-
-**More given statements.** They express what is given about tuples (§1.1.1.1), and the forms of lists (§1.1.1.3):
-
-| Cited as | Statement | For | Rests on |
-|---|---|---|---|
-| Induction on tuples | $P(\varepsilon) \curlywedge \bigwedge p \bigwedge u\ (P(u) \Rightarrow P(p :: u)) \Rightarrow \bigwedge u\ P(u)$ | every property $P(u)$ of tuples; $p$ is of the kind object | T3 |
-| Forms of lists | $s = \varepsilon \curlyvee \bigvee p \bigvee t\ s = p :: t$ | every $K,$ $p$ of the kind $K,$ and lists $s$ and $t$ of $K$ | Forms of lists (§1.1.1.3) |
-| Lists as tuples | $\mathrm{tup}(\varepsilon) = \varepsilon \curlywedge \mathrm{tup}(p :: s) = \hat p :: \mathrm{tup}(s)$ | every $K,$ $p$ of the kind $K,$ and lists $s$ of $K$ | $\mathrm{tup}$ and $\mathrm{obj}$ change nothing |
-
-*Induction on tuples* is weaker than T3: it supposes nothing about $p,$ even if $p$ is a tuple. This is enough here.
-
-**What is not used here.** The proofs of this section do not use Induction on lists before it is proved in
-Lemma 1.B, and no definition by cases or by recursion on a list before Lemma 1.D. So they are not
-circular.
-
-### 1.3.2 The forms of tuples
-
-**Three functions.** They are defined by cases on a tuple. $p$ and $q$ are of the kind object:
-
-$$\mathrm{filled}(\varepsilon) = 0 \qquad\qquad \mathrm{filled}(p :: u) = 1$$
-
-$$\mathrm{first}(\varepsilon, q) = q \qquad\qquad \mathrm{first}(p :: u, q) = p$$
-
-$$\mathrm{tail}(\varepsilon) = \varepsilon \qquad\qquad \mathrm{tail}(p :: u) = u$$
-
-The functions $\mathrm{first}$ and $\mathrm{tail}$ for lists (Definition 1.15) have the same marks, but other
-signatures. So they are other functions.
-
-**Lemma 1.A (the forms of tuples).** For $p$ and $q$ of the kind object:
-
-1. $p :: u \ne \varepsilon.$
-2. $p :: u = q :: w \Leftrightarrow p = q \curlywedge u = w.$
-
-*Proof of part 1.*
-
-1. Let $p$ be any object and $u$ any tuple, and suppose that $p :: u = \varepsilon.$
-2. $\mathrm{filled}(p :: u) = \mathrm{filled}(\varepsilon)$ [equality, from the supposition 1].
-3. $\mathrm{filled}(p :: u) = 1 \curlywedge \mathrm{filled}(\varepsilon) = 0$ [definition of $\mathrm{filled},$ twice].
-4. $1 = 0$ [equality, from 2 and 3].
-5. $1 \ne 0$ [Numbers (§1.1)].
-6. $\sharp$ [by $\Rightarrow$ elimination, from 5 and 4].
-7. $p :: u \ne \varepsilon$ [by $\Rightarrow$ introduction, which ends the supposition 1].
-8. $\bigwedge p \bigwedge u\ p :: u \ne \varepsilon$ [by $\bigwedge$ introduction, announced in 1]. ∎
-
-*Proof of part 2.*
-
-1. Let $p$ and $q$ be any objects, and $u$ and $w$ any tuples.
-2. *From left to right.*
-   1. Suppose that $p :: u = q :: w.$
-   2. $\mathrm{first}(p :: u, p) = \mathrm{first}(q :: w, p) \curlywedge \mathrm{tail}(p :: u) = \mathrm{tail}(q :: w)$ [equality and conjunctions, from the supposition 2.1].
-   3. $\mathrm{first}(p :: u, p) = p \curlywedge \mathrm{first}(q :: w, p) = q$ [definition of $\mathrm{first},$ twice].
-   4. $\mathrm{tail}(p :: u) = u \curlywedge \mathrm{tail}(q :: w) = w$ [definition of $\mathrm{tail},$ twice].
-   5. $p = q \curlywedge u = w$ [equality and conjunctions, from 2.2, 2.3 and 2.4].
-   6. $p :: u = q :: w \Rightarrow p = q \curlywedge u = w$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
-3. *From right to left.*
-   1. Suppose that $p = q \curlywedge u = w.$
-   2. $p :: u = q :: w$ [equality, from the supposition 3.1].
-   3. $p = q \curlywedge u = w \Rightarrow p :: u = q :: w$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
-4. $p :: u = q :: w \Leftrightarrow p = q \curlywedge u = w$ [conjunctions, from 2.6 and 3.3].
-5. $\bigwedge p \bigwedge q \bigwedge u \bigwedge w\ (p :: u = q :: w \Leftrightarrow p = q \curlywedge u = w)$ [by $\bigwedge$ introduction, announced in 1]. ∎
-
-### 1.3.3 Induction on lists
-
-**Lemma 1.B (Induction on lists).**
-
-*Letters:* $K,$ a kind of §1.1.1.3; $P(s),$ a property of lists of $K.$
-
-*Instance:* In the proof of Lemma 1.C, $P(s)$ is $\mathrm{back}(\mathrm{tup}(s)) = s.$
-
-*Statement:* $P(\varepsilon) \curlywedge \bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s)) \Rightarrow \bigwedge s\ P(s),$ where $p$ is of the kind $K.$
-
-*Idea.* A list is also a tuple. So we go through all tuples $u,$ and prove $P(s)$ for the lists $s$ that
-are $u.$
-
-*Proof.* By Induction on tuples, where $Q(u)$ is
-$\bigwedge s\ (\mathrm{tup}(s) = u \Rightarrow P(s)).$ The letters $u,$ $t$ and $q$ are chosen so that
-they are not free in $P(s).$
-
-1. Suppose that $P(\varepsilon) \curlywedge \bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s)).$
-2. *Base.*
-   1. Let $s$ be any list of $K,$ and suppose that $\mathrm{tup}(s) = \varepsilon.$
-   2. $s = \varepsilon \curlyvee \bigvee p \bigvee t\ s = p :: t$ [Forms of lists (§1.3.1)].
-   3. Case: $s = \varepsilon.$
-      1. $P(\varepsilon)$ [conjunctions, from the supposition 1].
-      2. $P(s)$ [equality, from 2.3.1 and the case 2.3].
-   4. Case: $\bigvee p \bigvee t\ s = p :: t.$ Take such $p$ and $t.$
-      1. $\mathrm{tup}(p :: t) = \hat p :: \mathrm{tup}(t)$ [Lists as tuples (§1.3.1)].
-      2. $\hat p :: \mathrm{tup}(t) = \varepsilon$ [equality, from 2.4.1, the choice in 2.4 and the supposition 2.1].
-      3. $\hat p :: \mathrm{tup}(t) \ne \varepsilon$ [Lemma 1.A, part 1].
-      4. $\sharp$ [by $\Rightarrow$ elimination, from 2.4.3 and 2.4.2].
-      5. $P(s)$ [by $\sharp$ elimination, from 2.4.4].
-      6. $P(s)$ [by $\bigvee$ elimination, twice, which ends the choice in 2.4, from 2.4.5. The letters $p$ and $t$ are not free in this statement].
-   5. $P(s)$ [by $\curlyvee$ elimination on 2.2. Both cases end with this statement: 2.3.2 and 2.4.6].
-   6. $\mathrm{tup}(s) = \varepsilon \Rightarrow P(s)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
-   7. $Q(\varepsilon)$ [by $\bigwedge$ introduction, announced in 2.1].
-3. *Step.*
-   1. Let $q$ be any object and $u$ any tuple, and suppose that $Q(u)$ (the induction hypothesis).
-   2. Let $s$ be any list of $K,$ and suppose that $\mathrm{tup}(s) = q :: u.$
-   3. $s = \varepsilon \curlyvee \bigvee p \bigvee t\ s = p :: t$ [Forms of lists (§1.3.1)].
-   4. Case: $s = \varepsilon.$
-      1. $\mathrm{tup}(\varepsilon) = \varepsilon$ [Lists as tuples (§1.3.1)].
-      2. $q :: u = \varepsilon$ [equality, from 3.4.1, the case 3.4 and the supposition 3.2].
-      3. $q :: u \ne \varepsilon$ [Lemma 1.A, part 1].
-      4. $\sharp$ [by $\Rightarrow$ elimination, from 3.4.3 and 3.4.2].
-      5. $P(s)$ [by $\sharp$ elimination, from 3.4.4].
-   5. Case: $\bigvee p \bigvee t\ s = p :: t.$ Take such $p$ and $t.$
-      1. $\mathrm{tup}(p :: t) = \hat p :: \mathrm{tup}(t)$ [Lists as tuples (§1.3.1)].
-      2. $\hat p :: \mathrm{tup}(t) = q :: u$ [equality, from 3.5.1, the choice in 3.5 and the supposition 3.2].
-      3. $\mathrm{tup}(t) = u$ [Lemma 1.A, part 2, and conjunctions, from 3.5.2].
-      4. $\mathrm{tup}(t) = u \Rightarrow P(t)$ [by $\bigwedge$ elimination, from the supposition 3.1, with $t$ for $s$].
-      5. $P(t)$ [by $\Rightarrow$ elimination, from 3.5.4 and 3.5.3].
-      6. $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s))$ [conjunctions, from the supposition 1].
-      7. $P(t) \Rightarrow P(p :: t)$ [by $\bigwedge$ elimination, twice, from 3.5.6, with $p$ for $p$ and $t$ for $s$].
-      8. $P(p :: t)$ [by $\Rightarrow$ elimination, from 3.5.7 and 3.5.5].
-      9. $P(s)$ [equality, from 3.5.8 and the choice in 3.5].
-      10. $P(s)$ [by $\bigvee$ elimination, twice, which ends the choice in 3.5, from 3.5.9. The letters $p$ and $t$ are not free in this statement].
-   6. $P(s)$ [by $\curlyvee$ elimination on 3.3. Both cases end with this statement: 3.4.5 and 3.5.10].
-   7. $\mathrm{tup}(s) = q :: u \Rightarrow P(s)$ [by $\Rightarrow$ introduction, which ends the supposition 3.2].
-   8. $Q(q :: u)$ [by $\bigwedge$ introduction, announced in 3.2].
-   9. $Q(u) \Rightarrow Q(q :: u)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
-   10. $\bigwedge q \bigwedge u\ (Q(u) \Rightarrow Q(q :: u))$ [by $\bigwedge$ introduction, announced in 3.1].
-4. $\bigwedge u\ Q(u)$ [Induction on tuples (§1.3.1), from 2.7 and 3.10].
-5. Let $s$ be any list of $K.$
-6. $\mathrm{tup}(s) = \mathrm{tup}(s) \Rightarrow P(s)$ [by $\bigwedge$ elimination, twice, from 4, with $\mathrm{tup}(s)$ for $u$].
-7. $\mathrm{tup}(s) = \mathrm{tup}(s)$ [equality].
-8. $P(s)$ [by $\Rightarrow$ elimination, from 6 and 7].
-9. $\bigwedge s\ P(s)$ [by $\bigwedge$ introduction, announced in 5].
-10. $P(\varepsilon) \curlywedge \bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s)) \Rightarrow \bigwedge s\ P(s)$ [by $\Rightarrow$ introduction, which ends the supposition 1]. ∎
-
-### 1.3.4 From objects back to a kind
-
-**Definition (back).** For each $K,$ there is a function $\mathrm{back}$ from objects to
-$K.$ It gives $p$ back from $\hat p,$ and has a fixed value for all objects that do not come from $K.$
-For each $K,$ there is also a function $\mathrm{back}$ from tuples to lists of $K.$ They are defined in
-the order in which the kinds are formed. Here, $p$ is of the kind object, and $q$ is a symbol:
-
-| Function | Defining equations |
-|---|---|
-| from objects to number, by cases | $\mathrm{back}(\mathrm{obj}(k)) = k,$ $\mathrm{back}(\mathrm{obj}(q)) = 0,$ $\mathrm{back}(\mathrm{obj}(u)) = 0$ |
-| from objects to symbol, by cases | $\mathrm{back}(\mathrm{obj}(k)) = \lambda,$ $\mathrm{back}(\mathrm{obj}(q)) = q,$ $\mathrm{back}(\mathrm{obj}(u)) = \lambda$ |
-| from tuples to list of $K,$ by recursion | $\mathrm{back}(\varepsilon) = \varepsilon,$ $\mathrm{back}(p :: u) = \mathrm{back}(p) :: \mathrm{back}(u)$ |
-| from objects to list of $K,$ by cases | $\mathrm{back}(\mathrm{obj}(k)) = \varepsilon,$ $\mathrm{back}(\mathrm{obj}(q)) = \varepsilon,$ $\mathrm{back}(\mathrm{obj}(u)) = \mathrm{back}(u)$ |
-
-In the third row, $\mathrm{back}(p)$ is the function from objects to $K.$ It is an earlier function,
-because $K$ is formed before list of $K.$ In the last row, $\mathrm{back}(u)$ is the function of the
-third row.
-
-**Lemma 1.C (back).** For each $K,$ each $p$ of the kind $K,$ and each list $s$ of $K$:
-
-1. $\mathrm{back}(\hat p) = p.$
-2. $\mathrm{back}(\mathrm{tup}(s)) = s.$
-
-*Proof.* We go through the kinds of §1.1.1.3 in the order in which they are formed. For each $K,$ part 1 is
-proved first, and part 2 from it.
-
-*Part 1 for number and symbol.* $\hat p$ is $\mathrm{obj}(p).$ So $\mathrm{back}(\hat p) = p$ is one of the
-defining equations.
-
-*Part 1 for a list of* $K,$ if both parts are proved for $K.$ $\hat p$ is
-$\mathrm{obj}(\mathrm{tup}(p)).$ So $\mathrm{back}(\hat p)$ is $\mathrm{back}(\mathrm{tup}(p))$
-[definition of $\mathrm{back},$ last row], and this is $p$ [part 2 for $K,$ with $p$ for $s$].
-
-*Part 2 for* $K,$ if part 1 is proved for $K.$ By Induction on lists, where $P(s)$ is
-$\mathrm{back}(\mathrm{tup}(s)) = s.$
-
-1. *Base.*
-   1. $\mathrm{tup}(\varepsilon) = \varepsilon$ [Lists as tuples (§1.3.1)].
-   2. $\mathrm{back}(\varepsilon) = \varepsilon$ [definition of $\mathrm{back}$].
-   3. $\mathrm{back}(\mathrm{tup}(\varepsilon)) = \varepsilon$ [equality, from 1.1 and 1.2].
-2. *Step.*
-   1. Let $p$ be any object of the kind $K$ and $s$ any list of $K,$ and suppose that $\mathrm{back}(\mathrm{tup}(s)) = s$ (the induction hypothesis).
-   2. $\mathrm{tup}(p :: s) = \hat p :: \mathrm{tup}(s)$ [Lists as tuples (§1.3.1)].
-   3. $\mathrm{back}(\hat p :: \mathrm{tup}(s)) = \mathrm{back}(\hat p) :: \mathrm{back}(\mathrm{tup}(s))$ [definition of $\mathrm{back}$].
-   4. $\mathrm{back}(\hat p) = p$ [part 1 for $K$].
-   5. $\mathrm{back}(\mathrm{tup}(p :: s)) = p :: s$ [equality, from 2.2, 2.3, 2.4 and the supposition 2.1].
-   6. $P(s) \Rightarrow P(p :: s)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
-   7. $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s))$ [by $\bigwedge$ introduction, announced in 2.1].
-3. $\bigwedge s\ P(s)$ [Lemma 1.B, from 1.3 and 2.7]. ∎
-
-### 1.3.5 Recursion on lists
-
-**Lemma 1.D (recursion on lists).** Let $F(\varepsilon, r) = X$ and $F(p :: s, r) = Y$ be two equations
-that fulfill the conditions for a definition by recursion on the list $s$ (§1.1.3.4). Here, $r$ stands
-for the other arguments, and can stand for several objects or for none. Then a function $F$ can be
-defined, without recursion on lists, for which both equations are proved.
-
-*Remark.* The recursion argument is written first here. If it stands at another place, the proof is the
-same. A definition by cases on a list is the special case in which $Y$ contains no recursive call.
-
-*Idea.* We define a function $G$ by recursion on tuples that does for $\mathrm{tup}(s)$ what $F$ is to do
-for $s.$ In the equation for $F(p :: s, r),$ $p$ is of the kind $K,$ and $s$ is a list of $K.$ In a
-recursion on tuples, we have instead a $q$ of the kind object and a tuple $u.$ So we use
-$\mathrm{back}(q)$ and $\mathrm{back}(u)$ in place of $p$ and $s.$
-
-*Definition of* $G$ *and* $F.$ Let $q$ be a letter for objects of the kind object, and $u$ a letter for
-tuples, which are not in $X,$ $Y$ and $r.$ Let $Y'$ be $Y$ with these changes:
-
-- Each recursive call $F(s, L)$ becomes $G(u, L').$ Here, $L'$ is $L$ with the next two changes.
-- Everywhere else, $\mathrm{back}(q)$ stands in place of $p,$
-- and $\mathrm{back}(u)$ in place of $s.$
-
-$G$ is defined by recursion on a tuple, and then $F$ by an explicit definition:
-
-$$G(\varepsilon, r) = X \qquad\qquad G(q :: u, r) = Y'$$
-
-$$F(s, r) = G(\mathrm{tup}(s), r)$$
-
-The conditions of §1.1.3.4 are fulfilled for $G.$ $\mathrm{back}(q)$ has the kind $K,$ and
-$\mathrm{back}(u)$ the kind list of $K,$ so $Y'$ is a term of the same kind as $Y.$ In each recursive call
-of $G,$ the recursion argument is the letter $u.$ The other arguments do not contain $G,$ because those
-in $Y$ do not contain $F.$
-
-*Comparing* $Y'$ *with* $Y.$ Let $Y''$ be $Y'[\hat p/q][\mathrm{tup}(s)/u].$ Then $Y''$ is equal to
-$Y.$ The reason is that they differ only in three things:
-
-- $Y''$ has $\mathrm{back}(\hat p)$ where $Y$ has $p.$ These are equal [Lemma 1.C, part 1].
-- $Y''$ has $\mathrm{back}(\mathrm{tup}(s))$ where $Y$ has $s,$ outside the recursion arguments. These are equal [Lemma 1.C, part 2].
-- $Y''$ has $G(\mathrm{tup}(s), L'')$ where $Y$ has $F(s, L).$ Here, the components of $L''$ and $L$ differ only in the first two things, and so are equal. And $G(\mathrm{tup}(s), L)$ is equal to $F(s, L)$ [definition of $F$].
-
-*Proof of the first equation.*
-
-1. $F(\varepsilon, r) = G(\mathrm{tup}(\varepsilon), r)$ [definition of $F$].
-2. $\mathrm{tup}(\varepsilon) = \varepsilon$ [Lists as tuples (§1.3.1)].
-3. $G(\varepsilon, r) = X$ [definition of $G$].
-4. $F(\varepsilon, r) = X$ [equality, from 1, 2 and 3]. ∎
-
-*Proof of the second equation.*
-
-1. $F(p :: s, r) = G(\mathrm{tup}(p :: s), r)$ [definition of $F$].
-2. $\mathrm{tup}(p :: s) = \hat p :: \mathrm{tup}(s)$ [Lists as tuples (§1.3.1)].
-3. $G(\hat p :: \mathrm{tup}(s), r) = Y''$ [definition of $G$].
-4. $Y'' = Y$ [equality, as shown above].
-5. $F(p :: s, r) = Y$ [equality, from 1, 2, 3 and 4]. ∎
-
-**Example.** The *length* of a list (Definition 1.14) has the equations $|\varepsilon| = 0$ and
-$|p :: s| = |s|\texttt{+1}.$ Here, $G(\varepsilon) = 0$ and $G(q :: u) = G(u)\texttt{+1},$ and $|s|$ is
-$G(\mathrm{tup}(s)).$ So
-$|2 :: \varepsilon| = G(\mathrm{obj}(2) :: \varepsilon) = G(\varepsilon)\texttt{+1} = 0\texttt{+1} = 1.$
-
-**The end of the extension.** Induction on lists and recursion on lists are now proved in the form in which
-§1.1 states them. From here on, the language is again that of §1.1: the kinds are number, symbol and list of
-$K.$ The kinds tuple and object, and the functions $\mathrm{obj},$ $\mathrm{tup},$ $\mathrm{back}$ and
-$\mathrm{filled},$ are not used in any other section.
+- *C1, C2 and C3* are proved from recursion. We accept recursion because we have in mind that each number and each tuple is formed in only one way. So these facts are already behind N4 and T3. But the proofs are not circular, because they use only what N4 and T3 say.
 
 ## What else would change
 
 - **Chapter 0.** §0.2 introduces marks and symbols. §0.5.2 speaks of forming and comparing tuples instead of lists. §0.5.3 says that signs, numbers and tuples are given, and that the language of the Description is described with their help. In the table of §0.4.3, the rows *function* and *induction* are adapted.
-- **Chapter 1.** [Signs (§1.1)] becomes [Symbols (§1.1)]. In §1.2, the notation is called marks. The present sections 1.3 to 1.5 become 1.4 to 1.6. In the section on lists, *What is given* points to §1.1.1.3.
-- **Chapters 2 to 4.** *Sign* becomes *symbol* where a sign of $\mathbf T$ is meant. In Lemma 2.3, $L$ is a tuple of terms that fits the rest of the domain. The numbers of cited sections and lemmas change.
+- **Chapter 1.** [Signs (§1.1)] becomes [Symbols (§1.1)]. In §1.2, the notation is called marks. In the section on lists, *What is given* points to §1.1.1.3.
+- **Chapters 2 to 4.** *Sign* becomes *symbol* where a sign of $\mathbf T$ is meant. In Lemma 2.3, $L$ is a tuple of terms that fits the rest of the domain. The numbers of cited sections change where they point into §1.1.
 - **Style rules and notes.** The words *sign*, *mark* and *symbol*, and the reasons for this foundation, are added.
