@@ -44,17 +44,19 @@ italics, except in headings. Each of the following statements about numbers, sig
 rules of logic are *given* too (§1.1.1.2). Everything else in chapters 1 to 4 is defined or proved from what is
 *given*. "Is" and "is the same as" mean the same.
 
+That *it can be determined whether* something is true means here: it is true, or it is not true. This has to be
+stated where it holds, because our logic does not say it for every statement (§1.1.1.2).
+
 - **All three concepts**
-  - **G1 (separation).** Nothing is more than one of these: a number, a sign, a tuple. It can always be determined which of them it is.
+  - **G1 (separation).** Nothing is more than one of these: a number, a sign, a tuple. This means: if $X$ is a number, then $X$ is not a sign, and not a tuple; if $X$ is a sign, then $X$ is not a number, and not a tuple; and if $X$ is a tuple, then $X$ is not a number, and not a sign. It can always be determined which of them it is: it is a number, a sign or a tuple, and for each of the three, it can be determined whether it is one.
 - **Numbers**
   - **N1 (formation).**
     - $0$ is a number.
     - For any number $k,$ $k\texttt{+1}$ is a number.
-  - **N2 (difference).** $k\texttt{+1}$ is never $0.$
-  - **N3 (*induction*).** To show that something holds for every number, we show two things:
+  - **N2 (*induction*).** To show that something holds for every number, we show two things:
     1. It holds for $0.$
     2. For any number $k,$ if it holds for $k,$ then it holds for $k\texttt{+1}.$
-  - **N4 (*recursion*).**
+  - **N3 (*recursion*).**
     - To define a number, a sign or a tuple $D(k)$ for every number $k,$ we say what it is in each of these cases:
       1. $D(0).$
       2. $D(k\texttt{+1}).$ We may use $k$ and $D(k).$
@@ -67,6 +69,7 @@ rules of logic are *given* too (§1.1.1.2). Everything else in chapters 1 to 4 i
   - **S1 (marks and symbols).**
     - Every sign is either a mark or a symbol, and not both. It can always be determined which of the two it is.
     - For any two signs, it can be determined whether they are the same.
+    - Marks that are introduced as different marks are different. For example, $=$ is not $\curlywedge.$
   - **S2 (the symbols).**
     - For every number $k,$ there are the four symbols $\mathsf v_k,$ $\mathsf U_k,$ $\mathsf c_k$ and $\mathsf r_k.$ Each of them, with its number, is a single symbol.
     - There are twelve symbols without a number: $\lambda,$ $\Pi,$ the opening and the closing parenthesis, the colon, the dot, $\vdash,$ $\equiv,$ $\mathsf{ctx},$ $\mu,$ the bar $\mid,$ and $\mathsf{end}.$
@@ -88,7 +91,7 @@ rules of logic are *given* too (§1.1.1.2). Everything else in chapters 1 to 4 i
       1. $D(\varepsilon).$
       2. $D(X :: L),$ where $X$ is not a tuple. We may use $X,$ $L$ and $D(L).$
       3. $D(X :: L),$ where $X$ is a tuple. We may use $X,$ $L,$ $D(X)$ and $D(L).$
-    - $D$ can also have a second argument $Y,$ as in N4. Then we say what $D$ is in these cases, for every $Y$:
+    - $D$ can also have a second argument $Y,$ as in N3. Then we say what $D$ is in these cases, for every $Y$:
       1. $D(\varepsilon, Y).$
       2. $D(X :: L, Y),$ where $X$ is not a tuple. We may use $X,$ $L,$ $Y,$ and the values $D(L, Z)$ for one or more $Z.$
       3. $D(X :: L, Y),$ where $X$ is a tuple. We may use $X,$ $L,$ $Y,$ and the values $D(X, Z)$ and $D(L, Z)$ for one or more $Z.$
@@ -136,16 +139,25 @@ them is a shorthand for a statement that is written with the marks above:
 | $\sim$ | $\sim\negthinspace P$ | $P \Rightarrow \sharp$ | not $P$ |
 | $\Leftrightarrow$ | $P \Leftrightarrow Q$ | $(P \Rightarrow Q) \curlywedge (Q \Rightarrow P)$ | $P$ if and only if $Q$ |
 
-So *not* $P$ says that $P$ leads to absurdity. For example, that $X$ is not $Y$ stands for: if $X$ is $Y,$ then
-$\sharp.$ A shorthand and the statement for which it stands are the same statement. So there are no
-rules below for $\sim$ and $\Leftrightarrow.$
+A shorthand and the statement for which it stands are the same statement. So there are no rules below for $\sim$
+and $\Leftrightarrow.$
+
+**Not, and different.** *Not* $P$ means: if $P,$ then $\sharp.$ So it says that $P$ leads to absurdity. This is a
+definition, and it applies to every statement $P.$ In particular, that $X$ is not $Y$ means: if $X$ is $Y,$ then
+$\sharp.$ That $X$ and $Y$ are different means the same. So to prove that $X$ is not $Y,$ we suppose that $X$ is
+$Y,$ and prove $\sharp.$
+
+This definition does not say which things are different, and neither do the rules for *is*, which are Reflexivity
+and Substitutivity in the following table. These rules would also be right if there were only one thing. That some
+things are different comes only from what is *given*: G1, S1 and S3 say so for numbers, signs and tuples. Every
+other difference is proved from these, as in C2 (§1.1.3.1).
 
 **Intuitionistic logic.** The logic of the Description is ***intuitionistic logic***. This means that its rules
 do not contain the ***law of excluded middle***, which says $P \curlyvee \sim\negthinspace P$ for every statement
 $P.$ If this law is added to the rules, the result is ***classical logic***. That the law is not among our
 rules has two consequences for proofs:
 
-- *Alternatives.* A proof may use $P \curlyvee \sim\negthinspace P$ only for a statement $P$ for which this is *given* or has been proved, as in G1 and C7. For example, we may not use without a proof that Goldbach's conjecture is true or not true.
+- *Alternatives.* A proof may use $P \curlyvee \sim\negthinspace P$ only for a statement $P$ for which this is *given* or has been proved, as in G1 and C9. These are the statements for which *it can be determined whether* they are true (§1.1.1.1). For example, we may not use without a proof that Goldbach's conjecture is true or not true.
 - *Proofs by contradiction.* If $\sharp$ is proved from the supposition $\sim\negthinspace P,$ we may conclude $\sim\sim\negthinspace P,$ but this alone does not allow us to conclude $P.$ When we may conclude $P$ is said in §1.1.8.7.
 
 **Natural deduction.** Our rules are those of ***natural deduction***. In a system of rules of this kind, the
@@ -258,13 +270,13 @@ things as the letter itself.
 **Other uses.** In some places, a letter is used only for some of the things in its row, or for other
 things:
 
-- In §1.1.1 and §1.1.3, $X,$ $Y$ and $Z$ stand for any numbers, signs and tuples, and $L$ and $M$ for any tuples. $D$ and $E$ stand for what is defined by recursion, $R$ for what a recursion says, and $H$ for what is proved by induction.
+- In §1.1.1 and §1.1.3, $W,$ $X,$ $Y$ and $Z$ stand for any numbers, signs and tuples, and $L,$ $M,$ $\sigma$ and $\tau$ for any tuples. $D$ and $E$ stand for what is defined by recursion, $R$ for what a recursion says, and $H$ for what is proved by induction.
 - In §1.1.5 and §1.1.6, $\alpha$ and $\beta$ stand for *assignments* (§1.1.5.5), $M$ and $N$ for tuples of objects, and $H$ and $V$ for what is proved.
 - In chapters 2 and 3, $s,$ $t$ and $u$ stand for strings of symbols, and $p$ and $q$ for symbols, if nothing else is said.
 - In chapter 4, $s,$ $t,$ $u$ and $w$ stand for lists of expressions.
 
 **Several objects.** Where this is said, $r$ stands for several objects. The exact meaning is
-explained in §1.1.7.7.
+explained in §1.1.7.8.
 
 **One kind at a time.** Within one definition, lemma or example, each of the letters $p,$ $q$ and $r$ stands for
 objects of one *kind* (§1.1.4.1) only, and each of the letters $s,$ $t,$ $u$ and $w$ for lists of one kind only.
@@ -358,11 +370,39 @@ The step that ends what a phrase began also discharges what the phrase added to 
 - A case ends when its supposition is discharged.
 - A choice ends when the statement that it added is discharged.
 
+**Conclusions without a supposition.** If $Q$ has been proved, then $P \Rightarrow Q$ may be concluded for any $P$
+[by $\Rightarrow$ introduction], also if $P$ has not been supposed. The reason is Weakening: if $S \Vdash Q,$
+then $S, P \Vdash Q.$ The step then discharges nothing, and the bracket does not say that it does. An
+example:
+
+1. $0$ is a number [N1].
+2. If $X$ is a sign, then $0$ is a number [by $\Rightarrow$ introduction, from above].
+
+**Negations.** *Not* $P$ means: if $P,$ then $\sharp$ (§1.1.1.2). So the rules for $\Rightarrow$ are also used for
+negations. The bracket then contains the word *definitional*, which says that the definition of *not* is used together
+with the rule:
+
+- If *not* $P$ and $P$ have been proved, then $\sharp$ [by definitional $\Rightarrow$ elimination]. Here, *not* $P$ is read as $P \Rightarrow \sharp.$
+- If $\sharp$ has been proved from the supposition $P,$ then *not* $P$ [by definitional $\Rightarrow$ introduction, which discharges this supposition]. The rule leads to $P \Rightarrow \sharp,$ and this is written as *not* $P.$
+
+The same holds if a negation is worded in another way, for example with *different* or *it is not true that*. An
+example:
+
+1. Suppose that $0$ is a tuple.
+2. If $0$ is a tuple, then $0$ is not a number [G1].
+3. $0$ is not a number [by $\Rightarrow$ elimination, from 2 and the supposition 1].
+4. $0$ is a number [N1].
+5. $\sharp$ [by definitional $\Rightarrow$ elimination, from 3 and 4].
+6. $0$ is not a tuple [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+
+Step 3 means: if $0$ is a number, then $\sharp.$ This is the implication that step 5 uses. No $\Rightarrow$
+introduction has led to it, because it comes from a *given*. Step 6 means: if $0$ is a tuple, then $\sharp.$
+
 #### 1.1.2.4 What a bracket can name
 
 A bracket names one of the following:
 
-- one rule of logic (if it is used several times in a row, the bracket says how often);
+- one rule of logic (if it is used several times in a row, the bracket says how often, and if it is used for a negation, it says *definitional*, as described in §1.1.2.3);
 - one or more *givens*, definitions or facts;
 - one of the two simple steps [equality] and [equivalence], which are described below;
 - steps that are repeated with other letters;
@@ -409,8 +449,8 @@ the same step, and is not named. The same holds for other conditions of this kin
 **Exception 2.** The rule $\bigwedge$ elimination includes $\Rightarrow$ elimination. What is put in must be a
 number, a sign or a tuple, as the statement requires. An example with numbers:
 
-1. For every number $k,$ $k\texttt{+1}$ is not $0$ [N2].
-2. $2\texttt{+1}$ is not $0$ [by $\bigwedge$ elimination, with $2$ for $k,$ from above].
+1. For every number $k,$ $k\texttt{+1}$ is a number [N1].
+2. $2\texttt{+1}$ is a number [by $\bigwedge$ elimination, with $2$ for $k,$ from above].
 
 **Exception 3.** The rule $\bigwedge$ introduction includes $\Rightarrow$ introduction. An example with tuples:
 
@@ -428,20 +468,20 @@ tuple.
 
 ### 1.1.3 First consequences
 
-This subsection has seven parts: *The forms of numbers* (§1.1.3.1), *The forms of tuples* (§1.1.3.2), *When two
+This subsection has eight parts: *The forms of numbers* (§1.1.3.1), *The forms of tuples* (§1.1.3.2), *When two
 tuples are the same* (§1.1.3.3), *Defining conditions* (§1.1.3.4), *Components* (§1.1.3.5), *Joined tuples and
-tuples of pairs* (§1.1.3.6), and *What can be determined* (§1.1.3.7).
+tuples of pairs* (§1.1.3.6), *What can be determined* (§1.1.3.7), and *Negations* (§1.1.3.8).
 
-The facts C1 to C11 are proved from what is *given*, and are cited by these labels. As in §1.1.1, $X,$ $Y$ and
-$Z$ stand for any numbers, signs and tuples, and $L$ and $M$ for any tuples. $H(X)$ stands for a statement about
-$X.$ In C3 and C8, it can be any such statement. In the other facts, it is one particular statement, and the proof
-says at the beginning which one.
+The facts C1 to C16 are proved from what is *given*, and are cited by these labels. $W,$ $X,$ $Y$ and
+$Z$ stand for any numbers, signs and tuples, and $L$ and $M$ for any tuples. $H(X)$ and $P(X)$ stand for statements
+about $X.$ In C4, C8, C10, C11 and C15, they can be any such statements. In the other facts, $H(X)$ is one particular
+statement, and the proof says at the beginning which one. If C8 is cited, the bracket says what $P(X)$ is.
 
 #### 1.1.3.1 The forms of numbers
 
 **C1 (the forms of numbers).** Every number is $0,$ or it is $l\texttt{+1}$ for some $l.$
 
-*Proof.* By N3, where $H(k)$ is: $k$ is $0,$ or $k$ is $l\texttt{+1}$ for some $l.$
+*Proof.* By N2, where $H(k)$ is: $k$ is $0,$ or $k$ is $l\texttt{+1}$ for some $l.$
 
 1. *Base.*
    1. $0$ is $0$ [equality], so $H(0)$ [by $\curlyvee$ introduction].
@@ -450,11 +490,30 @@ says at the beginning which one.
    2. $k\texttt{+1}$ is $k\texttt{+1}$ [equality], so $k\texttt{+1}$ is $l\texttt{+1}$ for some $l$ [by $\bigvee$ introduction, with $k$ for $l$], so $H(k\texttt{+1})$ [by $\curlyvee$ introduction].
    3. If $H(k),$ then $H(k\texttt{+1})$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
    4. For every $k,$ if $H(k),$ then $H(k\texttt{+1})$ [by $\bigwedge$ introduction, from above, announced in 2.1].
-3. $H(k)$ for every number $k$ [N3, from 1.1 and 2.4]. ∎
+3. $H(k)$ for every number $k$ [N2, from 1.1 and 2.4]. ∎
 
-**C2 (the number before).** If $j\texttt{+1}$ is $k\texttt{+1},$ then $j$ is $k.$
+**C2 (zero and the other numbers).** $k\texttt{+1}$ is never $0.$
 
-*Proof.* Let $D$ be defined by N4: $D(0)$ is $0,$ and $D(k\texttt{+1})$ is $k.$
+*Proof.* Let $D$ be defined by N3: $D(0)$ is $0,$ and $D(k\texttt{+1})$ is $\varepsilon.$
+
+1. Let $k$ be any number.
+2. Suppose that $k\texttt{+1}$ is $0.$
+3. $D(k\texttt{+1})$ is $D(0)$ [equality, from the supposition 2].
+4. $D(k\texttt{+1})$ is $\varepsilon$ [definition of $D$].
+5. $D(0)$ is $0$ [definition of $D$].
+6. $\varepsilon$ is $0$ [equality, from 3, 4 and 5].
+7. $\varepsilon$ is a tuple [T1].
+8. If $\varepsilon$ is a tuple, then $\varepsilon$ is not a number [G1].
+9. $\varepsilon$ is not a number [by $\Rightarrow$ elimination, from 8 and 7].
+10. $0$ is a number [N1].
+11. $\varepsilon$ is a number [equality, from 6 and 10].
+12. $\sharp$ [by definitional $\Rightarrow$ elimination, from 9 and 11].
+13. $k\texttt{+1}$ is not $0$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+14. For every number $k,$ $k\texttt{+1}$ is not $0$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+**C3 (the number before).** If $j\texttt{+1}$ is $k\texttt{+1},$ then $j$ is $k.$
+
+*Proof.* Let $D$ be defined by N3: $D(0)$ is $0,$ and $D(k\texttt{+1})$ is $k.$
 
 1. Let $j$ and $k$ be any numbers, and suppose that $j\texttt{+1}$ is $k\texttt{+1}.$
 2. $D(j\texttt{+1})$ is $D(k\texttt{+1})$ [equality, from the supposition 1].
@@ -466,7 +525,7 @@ says at the beginning which one.
 
 #### 1.1.3.2 The forms of tuples
 
-**C3 (simple induction on tuples).** Suppose that $H(\varepsilon),$ and that for every $X$ and every tuple $L,$
+**C4 (simple induction on tuples).** Suppose that $H(\varepsilon),$ and that for every $X$ and every tuple $L,$
 if $H(L),$ then $H(X :: L).$ Then $H(L)$ for every tuple $L.$
 
 *Proof.*
@@ -489,9 +548,9 @@ if $H(L),$ then $H(X :: L).$ Then $H(L)$ for every tuple $L.$
 4. $H(L)$ for every tuple $L$ [by $\curlywedge$ elimination on the supposition 1, then T2, from 2.6 and 3.6].
 5. If the supposition 1 is true, then $H(L)$ for every tuple $L$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
 
-**C4 (the forms of tuples).** Every tuple is $\varepsilon,$ or it is $X :: L$ for some $X$ and $L.$
+**C5 (the forms of tuples).** Every tuple is $\varepsilon,$ or it is $X :: L$ for some $X$ and $L.$
 
-*Proof.* By C3, where $H(M)$ is: $M$ is $\varepsilon,$ or $M$ is $X :: L$ for some $X$ and $L.$
+*Proof.* By C4, where $H(M)$ is: $M$ is $\varepsilon,$ or $M$ is $X :: L$ for some $X$ and $L.$
 
 1. *Base.*
    1. $\varepsilon$ is $\varepsilon$ [equality], so $H(\varepsilon)$ [by $\curlyvee$ introduction].
@@ -500,9 +559,9 @@ if $H(L),$ then $H(X :: L).$ Then $H(L)$ for every tuple $L.$
    2. $Y :: M$ is $Y :: M$ [equality], so $Y :: M$ is $X :: L$ for some $X$ and $L$ [by $\bigvee$ introduction, twice, with $Y$ for $X$ and $M$ for $L$], so $H(Y :: M)$ [by $\curlyvee$ introduction].
    3. If $H(M),$ then $H(Y :: M)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
    4. For every $Y$ and every tuple $M,$ if $H(M),$ then $H(Y :: M)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
-3. $H(M)$ for every tuple $M$ [C3, from 1.1 and 2.4]. ∎
+3. $H(M)$ for every tuple $M$ [C4, from 1.1 and 2.4]. ∎
 
-**C5 (empty and other tuples).** $X :: L$ is never $\varepsilon.$
+**C6 (empty and other tuples).** $X :: L$ is never $\varepsilon.$
 
 *Proof.* Let $D$ be defined by T3: $D(\varepsilon)$ is $0,$ and $D(X :: L)$ is $1.$
 
@@ -512,19 +571,20 @@ if $H(L),$ then $H(X :: L).$ Then $H(L)$ for every tuple $L.$
 4. $D(X :: L)$ is $1$ [definition of $D$].
 5. $D(\varepsilon)$ is $0$ [definition of $D$].
 6. $1$ is $0$ [equality, from 3, 4 and 5].
-7. $1$ is not $0$ [N2, with $0$ for $k,$ because $1$ is $0\texttt{+1}$].
-8. $\sharp$ [by $\Rightarrow$ elimination, from 7 and 6].
-9. $X :: L$ is not $\varepsilon$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+7. $1$ is not $0$ [C2, with $0$ for $k,$ because $1$ is $0\texttt{+1}$].
+8. $\sharp$ [by definitional $\Rightarrow$ elimination, from 7 and 6].
+9. $X :: L$ is not $\varepsilon$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
 10. For every $X$ and every tuple $L,$ $X :: L$ is not $\varepsilon$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
-**Remark (why numbers have one *given* more than tuples).** Formation, induction and recursion are *given* for both.
-Only N2 has no counterpart, because the corresponding fact about tuples is proved [C5]. This proof needs two
-things that are known to be different, namely $1$ and $0.$ Recursion alone does not show that any two things are
-different.
+**Remark (why nothing is *given* about difference).** That $k\texttt{+1}$ is not $0,$ and that $X :: L$ is not
+$\varepsilon,$ need not be *given*, because it has been proved [C2, C6]. Recursion alone does not show that any two
+things are different. The proofs need two things that are known to be different. In the proof of C2, these are
+$\varepsilon$ and $0.$ They are different by G1, because one is a tuple, and the other is a number. In the proof of
+C6, they are $1$ and $0,$ which are different by C2.
 
 #### 1.1.3.3 When two tuples are the same
 
-**C6 (when two tuples are the same).**
+**C7 (when two tuples are the same).**
 
 1. $X :: L$ is $Y :: M$ if and only if $X$ is $Y,$ and $L$ is $M.$
 2. If $(X, Y)$ is $(X', Y'),$ then $X$ is $X',$ and $Y$ is $Y'.$
@@ -577,15 +637,52 @@ is $X,$ and $E(X :: L)$ is $L.$
 *Proof.*
 
 1. Suppose that $((0, \lambda), 0)$ is $(0, \lambda, 0).$
-2. $(0, \lambda)$ is $0,$ and $(0)$ is $(\lambda, 0)$ [C6, part 1, from left to right, from the supposition 1].
+2. $(0, \lambda)$ is $0,$ and $(0)$ is $(\lambda, 0)$ [C7, part 1, from left to right, from the supposition 1].
 3. $(0, \lambda)$ is $0$ [by $\curlywedge$ elimination, from above].
-4. $(0, \lambda)$ is a tuple [T1], so $(0, \lambda)$ is not a number [G1].
-5. $0$ is a number [N1].
-6. $(0, \lambda)$ is not $0$ [equality, from 4 and 5].
-7. $\sharp$ [by $\Rightarrow$ elimination, from 6 and 3].
-8. $((0, \lambda), 0)$ is not $(0, \lambda, 0)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
+4. $(0, \lambda)$ is a tuple [T1].
+5. If $(0, \lambda)$ is a tuple, then $(0, \lambda)$ is not a number [G1].
+6. $(0, \lambda)$ is not a number [by $\Rightarrow$ elimination, from 5 and 4].
+7. $0$ is a number [N1].
+8. $(0, \lambda)$ is a number [equality, from 3 and 7].
+9. $\sharp$ [by definitional $\Rightarrow$ elimination, from 6 and 8].
+10. $((0, \lambda), 0)$ is not $(0, \lambda, 0)$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
 
-**C7 (same or not the same).** For all $X$ and $Y,$ $X$ is $Y,$ or $X$ is not $Y.$
+**C8 (when two things are different).**
+
+1. If $X$ is not $Y,$ then $Y$ is not $X.$
+2. If $P(X),$ and $\sim\negthinspace P(Y),$ then $X$ is not $Y.$
+3. No tuple is $0.$
+
+*Proof of part 1.*
+
+1. Let $X$ and $Y$ be anything, and suppose that $X$ is not $Y.$
+2. Suppose that $Y$ is $X.$
+3. $X$ is $Y$ [equality, from the supposition 2].
+4. $\sharp$ [by definitional $\Rightarrow$ elimination, from the supposition 1 and 3].
+5. $Y$ is not $X$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+6. If $X$ is not $Y,$ then $Y$ is not $X$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+7. This holds for all $X$ and $Y$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 2.*
+
+1. Let $X$ and $Y$ be anything, and suppose that $P(X),$ and $\sim\negthinspace P(Y).$
+2. Suppose that $X$ is $Y.$
+3. $P(Y)$ [by $\curlywedge$ elimination on the supposition 1, then equality, from the supposition 2].
+4. $\sharp$ [by $\curlywedge$ elimination on the supposition 1, then definitional $\Rightarrow$ elimination, from 3].
+5. $X$ is not $Y$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+6. If $P(X),$ and $\sim\negthinspace P(Y),$ then $X$ is not $Y$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+7. This holds for all $X$ and $Y$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 3.*
+
+1. Let $L$ be any tuple.
+2. $0$ is a number [N1].
+3. If $0$ is a number, then $0$ is not a tuple [G1].
+4. $0$ is not a tuple [by $\Rightarrow$ elimination, from 3 and 2].
+5. $L$ is not $0$ [part 2, where $P(X)$ is: $X$ is a tuple, from 1 and 4].
+6. No tuple is $0$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+**C9 (same or not the same).** For all $X$ and $Y,$ $X$ is $Y,$ or $X$ is not $Y.$
 
 The proof has four parts, where $H(X)$ is: for every $Y,$ $X$ is $Y,$ or $X$ is not $Y$:
 
@@ -594,7 +691,7 @@ The proof has four parts, where $H(X)$ is: for every $Y,$ $X$ is $Y,$ or $X$ is 
 3. If $H(X)$ and $H(L),$ then $H(X :: L).$
 4. $H(X)$ for every $X.$
 
-*Proof of part 1.* By N3, where $H'(j)$ is: for every number $k,$ $j$ is $k,$ or $j$ is not $k.$
+*Proof of part 1.* By N2, where $H'(j)$ is: for every number $k,$ $j$ is $k,$ or $j$ is not $k.$
 
 1. *Base.*
    1. Let $k$ be any number.
@@ -602,7 +699,7 @@ The proof has four parts, where $H(X)$ is: for every $Y,$ $X$ is $Y,$ or $X$ is 
    3. Case: $k$ is $0.$
       1. $0$ is $k$ [equality, from the case 1.3], so $0$ is $k,$ or $0$ is not $k$ [by $\curlyvee$ introduction].
    4. Case: $k$ is $l\texttt{+1}$ for some $l.$ Take such an $l.$
-      1. $l\texttt{+1}$ is not $0$ [N2], so $0$ is not $k$ [equality, with the case 1.4], so $0$ is $k,$ or $0$ is not $k$ [by $\curlyvee$ introduction].
+      1. $l\texttt{+1}$ is not $0$ [C2], so $k$ is not $0$ [equality, with the case 1.4], so $0$ is not $k$ [C8, part 1], so $0$ is $k,$ or $0$ is not $k$ [by $\curlyvee$ introduction].
       2. $0$ is $k,$ or $0$ is not $k$ [by $\bigvee$ elimination, which ends the choice in 1.4, from above. The letter $l$ is not free in this statement].
    5. $0$ is $k,$ or $0$ is not $k$ [by $\curlyvee$ elimination on 1.2. Both cases end with this statement: 1.3.1 and 1.4.2].
    6. $H'(0)$ [by $\bigwedge$ introduction, from above, announced in 1.1].
@@ -611,7 +708,7 @@ The proof has four parts, where $H(X)$ is: for every $Y,$ $X$ is $Y,$ or $X$ is 
    2. Let $k$ be any number.
    3. $k$ is $0,$ or $k$ is $l\texttt{+1}$ for some $l$ [C1].
    4. Case: $k$ is $0.$
-      1. $j\texttt{+1}$ is not $0$ [N2], so $j\texttt{+1}$ is not $k$ [equality, with the case 2.4], so $j\texttt{+1}$ is $k,$ or $j\texttt{+1}$ is not $k$ [by $\curlyvee$ introduction].
+      1. $j\texttt{+1}$ is not $0$ [C2], so $j\texttt{+1}$ is not $k$ [equality, with the case 2.4], so $j\texttt{+1}$ is $k,$ or $j\texttt{+1}$ is not $k$ [by $\curlyvee$ introduction].
    5. Case: $k$ is $l\texttt{+1}$ for some $l.$ Take such an $l.$
       1. $j$ is $l,$ or $j$ is not $l$ [by $\bigwedge$ elimination, with $l$ for $k,$ from the supposition 2.1].
       2. Case: $j$ is $l.$
@@ -619,9 +716,9 @@ The proof has four parts, where $H(X)$ is: for every $Y,$ $X$ is $Y,$ or $X$ is 
       3. Case: $j$ is not $l.$
          1. Suppose that $j\texttt{+1}$ is $k.$
          2. $j\texttt{+1}$ is $l\texttt{+1}$ [equality, from the supposition 2.5.3.1 and the choice in 2.5].
-         3. $j$ is $l$ [C2, from above].
-         4. $\sharp$ [by $\Rightarrow$ elimination, from the case 2.5.3 and 2.5.3.3].
-         5. $j\texttt{+1}$ is not $k$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.5.3.1].
+         3. $j$ is $l$ [C3, from above].
+         4. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 2.5.3 and 2.5.3.3].
+         5. $j\texttt{+1}$ is not $k$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2.5.3.1].
          6. $j\texttt{+1}$ is $k,$ or $j\texttt{+1}$ is not $k$ [by $\curlyvee$ introduction, from above].
       4. $j\texttt{+1}$ is $k,$ or $j\texttt{+1}$ is not $k$ [by $\curlyvee$ elimination on 2.5.1. Both cases end with this statement: 2.5.2.1 and 2.5.3.6].
       5. $j\texttt{+1}$ is $k,$ or $j\texttt{+1}$ is not $k$ [by $\bigvee$ elimination, which ends the choice in 2.5, from above. The letter $l$ is not free in this statement].
@@ -629,35 +726,30 @@ The proof has four parts, where $H(X)$ is: for every $Y,$ $X$ is $Y,$ or $X$ is 
    7. $H'(j\texttt{+1})$ [by $\bigwedge$ introduction, from above, announced in 2.2].
    8. If $H'(j),$ then $H'(j\texttt{+1})$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
    9. For every $j,$ if $H'(j),$ then $H'(j\texttt{+1})$ [by $\bigwedge$ introduction, from above, announced in 2.1].
-3. $H'(j)$ for every number $j$ [N3, from 1.6 and 2.9]. ∎
+3. $H'(j)$ for every number $j$ [N2, from 1.6 and 2.9]. ∎
 
 *Proof of part 2.*
 
 1. Let $X$ be anything, and suppose that $X$ is not a tuple.
 2. Let $Y$ be anything.
-3. $X$ and $Y$ are both numbers or both signs, or this is not the case [G1].
-4. Case: $X$ and $Y$ are both numbers or both signs.
-   1. Case: $X$ and $Y$ are both numbers.
-      1. $X$ is $Y,$ or $X$ is not $Y$ [by $\curlywedge$ elimination on the case 4.1, then part 1].
-   2. Case: $X$ and $Y$ are both signs.
-      1. $X$ is $Y,$ or $X$ is not $Y$ [by $\curlywedge$ elimination on the case 4.2, then S1].
-   3. $X$ is $Y,$ or $X$ is not $Y$ [by $\curlyvee$ elimination on the case 4. Both cases end with this statement: 4.1.1 and 4.2.1].
-5. Case: $X$ and $Y$ are neither both numbers nor both signs.
-   1. Suppose that $X$ is $Y.$
-   2. $X$ is a number or a sign [G1, from the supposition 1].
-   3. Case: $X$ is a number.
-      1. $Y$ is a number [equality, from the case 5.3 and the supposition 5.1].
-      2. $X$ and $Y$ are both numbers [by $\curlywedge$ introduction, from the case 5.3 and 5.3.1].
-      3. $X$ and $Y$ are both numbers or both signs [by $\curlyvee$ introduction, from above].
-   4. Case: $X$ is a sign.
-      1. $Y$ is a sign [equality, from the case 5.4 and the supposition 5.1].
-      2. $X$ and $Y$ are both signs [by $\curlywedge$ introduction, from the case 5.4 and 5.4.1].
-      3. $X$ and $Y$ are both numbers or both signs [by $\curlyvee$ introduction, from above].
-   5. $X$ and $Y$ are both numbers or both signs [by $\curlyvee$ elimination on 5.2. Both cases end with this statement: 5.3.3 and 5.4.3].
-   6. $\sharp$ [by $\Rightarrow$ elimination, from the case 5 and 5.5].
-   7. $X$ is not $Y$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 5.1].
-   8. $X$ is $Y,$ or $X$ is not $Y$ [by $\curlyvee$ introduction, from above].
-6. $X$ is $Y,$ or $X$ is not $Y$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.3 and 5.8].
+3. $X$ is a number, or $X$ is a sign [G1, from the supposition 1].
+4. Case: $X$ is a number.
+   1. $Y$ is a number, or $Y$ is not a number [G1].
+   2. Case: $Y$ is a number.
+      1. $X$ is $Y,$ or $X$ is not $Y$ [part 1, from the case 4 and the case 4.2].
+   3. Case: $Y$ is not a number.
+      1. $X$ is not $Y$ [C8, part 2, where $P(X)$ is: $X$ is a number, from the case 4 and the case 4.3].
+      2. $X$ is $Y,$ or $X$ is not $Y$ [by $\curlyvee$ introduction, from above].
+   4. $X$ is $Y,$ or $X$ is not $Y$ [by $\curlyvee$ elimination on 4.1. Both cases end with this statement: 4.2.1 and 4.3.2].
+5. Case: $X$ is a sign.
+   1. $Y$ is a sign, or $Y$ is not a sign [G1].
+   2. Case: $Y$ is a sign.
+      1. $X$ is $Y,$ or $X$ is not $Y$ [S1, from the case 5 and the case 5.2].
+   3. Case: $Y$ is not a sign.
+      1. $X$ is not $Y$ [C8, part 2, where $P(X)$ is: $X$ is a sign, from the case 5 and the case 5.3].
+      2. $X$ is $Y,$ or $X$ is not $Y$ [by $\curlyvee$ introduction, from above].
+   4. $X$ is $Y,$ or $X$ is not $Y$ [by $\curlyvee$ elimination on 5.1. Both cases end with this statement: 5.2.1 and 5.3.2].
+6. $X$ is $Y,$ or $X$ is not $Y$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.4 and 5.4].
 7. $H(X)$ [by $\bigwedge$ introduction, from above, announced in 2].
 8. If $X$ is not a tuple, then $H(X)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
 9. For every $X,$ if $X$ is not a tuple, then $H(X)$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
@@ -668,11 +760,11 @@ The proof has four parts, where $H(X)$ is: for every $Y,$ $X$ is $Y,$ or $X$ is 
 2. Let $Y$ be anything.
 3. $Y$ is a tuple, or $Y$ is not a tuple [G1].
 4. Case: $Y$ is a tuple.
-   1. $Y$ is $\varepsilon,$ or $Y$ is $Z :: M$ for some $Z$ and $M$ [C4, from the case 4].
+   1. $Y$ is $\varepsilon,$ or $Y$ is $Z :: M$ for some $Z$ and $M$ [C5, from the case 4].
    2. Case: $Y$ is $\varepsilon.$
-      1. $X :: L$ is not $\varepsilon$ [C5], so $X :: L$ is not $Y$ [equality, with the case 4.2], so $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ introduction].
+      1. $X :: L$ is not $\varepsilon$ [C6], so $X :: L$ is not $Y$ [equality, with the case 4.2], so $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ introduction].
    3. Case: $Y$ is $Z :: M$ for some $Z$ and $M.$ Take such $Z$ and $M.$
-      1. $X :: L$ is $Y$ if and only if $X$ is $Z,$ and $L$ is $M$ [C6, part 1, with the choice in 4.3].
+      1. $X :: L$ is $Z :: M$ if and only if $X$ is $Z,$ and $L$ is $M$ [C7, part 1], so $X :: L$ is $Y$ if and only if $X$ is $Z,$ and $L$ is $M$ [equality, with the case 4.3].
       2. $X$ is $Z,$ or $X$ is not $Z$ [by $\curlywedge$ elimination on the supposition 1, then $\bigwedge$ elimination, with $Z$ for $Y$].
       3. $L$ is $M,$ or $L$ is not $M$ [by $\curlywedge$ elimination on the supposition 1, then $\bigwedge$ elimination, with $M$ for $Y$].
       4. Case: $X$ is $Z.$
@@ -684,22 +776,22 @@ The proof has four parts, where $H(X)$ is: for every $Y,$ $X$ is $Y,$ or $X$ is 
             1. Suppose that $X :: L$ is $Y.$
             2. $X$ is $Z,$ and $L$ is $M$ [by $\curlywedge$ elimination on 4.3.1, then $\Rightarrow$ elimination, from the supposition 4.3.4.2.1].
             3. $L$ is $M$ [by $\curlywedge$ elimination, from above].
-            4. $\sharp$ [by $\Rightarrow$ elimination, from the case 4.3.4.2 and 4.3.4.2.3].
-            5. $X :: L$ is not $Y$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 4.3.4.2.1].
+            4. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 4.3.4.2 and 4.3.4.2.3].
+            5. $X :: L$ is not $Y$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 4.3.4.2.1].
             6. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ introduction, from above].
          3. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ elimination on 4.3.3. Both cases end with this statement: 4.3.4.1.3 and 4.3.4.2.6].
       5. Case: $X$ is not $Z.$
          1. Suppose that $X :: L$ is $Y.$
          2. $X$ is $Z,$ and $L$ is $M$ [by $\curlywedge$ elimination on 4.3.1, then $\Rightarrow$ elimination, from the supposition 4.3.5.1].
          3. $X$ is $Z$ [by $\curlywedge$ elimination, from above].
-         4. $\sharp$ [by $\Rightarrow$ elimination, from the case 4.3.5 and 4.3.5.3].
-         5. $X :: L$ is not $Y$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 4.3.5.1].
+         4. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 4.3.5 and 4.3.5.3].
+         5. $X :: L$ is not $Y$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 4.3.5.1].
          6. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ introduction, from above].
       6. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ elimination on 4.3.2. Both cases end with this statement: 4.3.4.3 and 4.3.5.6].
       7. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\bigvee$ elimination, twice, which ends the choice in 4.3, from above. The letters $Z$ and $M$ are not free in this statement].
    4. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ elimination on 4.1. Both cases end with this statement: 4.2.1 and 4.3.7].
 5. Case: $Y$ is not a tuple.
-   1. $X :: L$ is a tuple [T1], so $X :: L$ is not $Y$ [equality, with the case 5], so $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ introduction].
+   1. $X :: L$ is a tuple [T1], so $X :: L$ is not $Y$ [C8, part 2, where $P(X)$ is: $X$ is a tuple, with the case 5], so $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ introduction].
 6. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.4 and 5.1].
 7. $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 2].
 8. If $H(X)$ and $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
@@ -711,15 +803,15 @@ The proof has four parts, where $H(X)$ is: for every $Y,$ $X$ is $Y,$ or $X$ is 
    1. Let $Y$ be anything.
    2. $Y$ is a tuple, or $Y$ is not a tuple [G1].
    3. Case: $Y$ is a tuple.
-      1. $Y$ is $\varepsilon,$ or $Y$ is $Z :: M$ for some $Z$ and $M$ [C4, from the case 1.3].
+      1. $Y$ is $\varepsilon,$ or $Y$ is $Z :: M$ for some $Z$ and $M$ [C5, from the case 1.3].
       2. Case: $Y$ is $\varepsilon.$
          1. $\varepsilon$ is $Y$ [equality, from the case 1.3.2], so $\varepsilon$ is $Y,$ or $\varepsilon$ is not $Y$ [by $\curlyvee$ introduction].
       3. Case: $Y$ is $Z :: M$ for some $Z$ and $M.$ Take such $Z$ and $M.$
-         1. $Z :: M$ is not $\varepsilon$ [C5], so $\varepsilon$ is not $Y$ [equality, with the case 1.3.3], so $\varepsilon$ is $Y,$ or $\varepsilon$ is not $Y$ [by $\curlyvee$ introduction].
+         1. $Z :: M$ is not $\varepsilon$ [C6], so $Y$ is not $\varepsilon$ [equality, with the case 1.3.3], so $\varepsilon$ is not $Y$ [C8, part 1], so $\varepsilon$ is $Y,$ or $\varepsilon$ is not $Y$ [by $\curlyvee$ introduction].
          2. $\varepsilon$ is $Y,$ or $\varepsilon$ is not $Y$ [by $\bigvee$ elimination, twice, which ends the choice in 1.3.3, from above. The letters $Z$ and $M$ are not free in this statement].
       4. $\varepsilon$ is $Y,$ or $\varepsilon$ is not $Y$ [by $\curlyvee$ elimination on 1.3.1. Both cases end with this statement: 1.3.2.1 and 1.3.3.2].
    4. Case: $Y$ is not a tuple.
-      1. $\varepsilon$ is a tuple [T1], so $\varepsilon$ is not $Y$ [equality, with the case 1.4], so $\varepsilon$ is $Y,$ or $\varepsilon$ is not $Y$ [by $\curlyvee$ introduction].
+      1. $\varepsilon$ is a tuple [T1], so $\varepsilon$ is not $Y$ [C8, part 2, where $P(X)$ is: $X$ is a tuple, with the case 1.4], so $\varepsilon$ is $Y,$ or $\varepsilon$ is not $Y$ [by $\curlyvee$ introduction].
    5. $\varepsilon$ is $Y,$ or $\varepsilon$ is not $Y$ [by $\curlyvee$ elimination on 1.2. Both cases end with this statement: 1.3.4 and 1.4.1].
    6. $H(\varepsilon)$ [by $\bigwedge$ introduction, from above, announced in 1.1].
 2. *First components that are not tuples.*
@@ -741,10 +833,10 @@ The proof has four parts, where $H(X)$ is: for every $Y,$ $X$ is $Y,$ or $X$ is 
 
 #### 1.1.3.4 Defining conditions
 
-N4 and T3 define numbers, signs and tuples. That a number is even, for example, is none of these, but a
+N3 and T3 define numbers, signs and tuples. That a number is even, for example, is none of these, but a
 condition. A condition is defined by means of a number, which is $1$ if the condition holds, and $0$ if it does not.
 
-**Example.** Let $D$ be defined by N4: $D(0)$ is $1.$ $D(k\texttt{+1})$ is $0$ if $D(k)$ is $1,$ and it is $1$
+**Example.** Let $D$ be defined by N3: $D(0)$ is $1.$ $D(k\texttt{+1})$ is $0$ if $D(k)$ is $1,$ and it is $1$
 if $D(k)$ is not $1.$ That $k$ is even means that $D(k)$ is $1.$ So $0$ is even, $1$ is not even, and $2$ is
 even.
 
@@ -758,11 +850,115 @@ determined is shown in §1.1.3.7.
 That $Y$ is a ***component*** of a tuple is a condition, which is defined by recursion [T3]:
 
 - $\varepsilon$ has no components.
-- $Y$ is a component of $X :: L$ if $Y$ is $X,$ or if $Y$ is a component of $L.$ It can be determined whether $Y$ is $X$ [C7].
+- $Y$ is a component of $X :: L$ if $Y$ is $X,$ or if $Y$ is a component of $L.$ It can be determined whether $Y$ is $X$ [C9].
 
-C5 and C6 say exactly when two tuples are the same: they must have the same components in the same order.
+C6 and C7 say exactly when two tuples are the same: they must have the same components in the same order.
 
-**C8 (induction on components).** Suppose that for every tuple $L,$ if $H(X)$ for every component $X$ of $L$
+**C10 (every component and some component).**
+
+1. $P(X)$ for every component $X$ of $\varepsilon.$
+2. $P(X)$ for every component $X$ of $Y :: L$ if and only if $P(Y),$ and $P(X)$ for every component $X$ of $L.$
+3. It is not true that $P(X)$ for some component $X$ of $\varepsilon.$
+4. $P(X)$ for some component $X$ of $Y :: L$ if and only if $P(Y),$ or $P(X)$ for some component $X$ of $L.$
+5. It is not true that $P(X)$ for some component $X$ of $L$ if and only if $\sim\negthinspace P(X)$ for every component $X$ of $L.$
+
+*Proof of part 1.*
+
+1. Let $X$ be anything, and suppose that $X$ is a component of $\varepsilon.$
+2. $X$ is not a component of $\varepsilon$ [definition of *component*].
+3. $\sharp$ [by definitional $\Rightarrow$ elimination, from 2 and the supposition 1].
+4. $P(X)$ [by $\sharp$ elimination, from above].
+5. If $X$ is a component of $\varepsilon,$ then $P(X)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+6. $P(X)$ for every component $X$ of $\varepsilon$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 2.*
+
+1. Let $Y$ be anything and $L$ any tuple.
+2. *From left to right.*
+   1. Suppose that $P(X)$ for every component $X$ of $Y :: L.$
+   2. $Y$ is a component of $Y :: L$ [definition of *component*].
+   3. $P(Y)$ [by $\bigwedge$ elimination, with $Y$ for $X,$ from the supposition 2.1 and 2.2].
+   4. Let $X$ be any component of $L.$
+   5. $X$ is a component of $Y :: L$ [definition of *component*, from above].
+   6. $P(X)$ [by $\bigwedge$ elimination, from the supposition 2.1 and 2.5].
+   7. $P(X)$ for every component $X$ of $L$ [by $\bigwedge$ introduction, from above, announced in 2.4].
+   8. $P(Y),$ and $P(X)$ for every component $X$ of $L$ [by $\curlywedge$ introduction, from 2.3 and 2.7].
+   9. If the supposition 2.1 is true, then 2.8 is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+3. *From right to left.*
+   1. Suppose that $P(Y),$ and $P(X)$ for every component $X$ of $L.$
+   2. Let $X$ be any component of $Y :: L.$
+   3. $X$ is $Y,$ or $X$ is a component of $L$ [definition of *component*, from above].
+   4. Case: $X$ is $Y.$
+      1. $P(X)$ [by $\curlywedge$ elimination on the supposition 3.1, then equality, from the case 3.4].
+   5. Case: $X$ is a component of $L.$
+      1. $P(X)$ [by $\curlywedge$ elimination on the supposition 3.1, then $\bigwedge$ elimination, from the case 3.5].
+   6. $P(X)$ [by $\curlyvee$ elimination on 3.3. Both cases end with this statement: 3.4.1 and 3.5.1].
+   7. $P(X)$ for every component $X$ of $Y :: L$ [by $\bigwedge$ introduction, from above, announced in 3.2].
+   8. If the supposition 3.1 is true, then 3.7 is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+4. $P(X)$ for every component $X$ of $Y :: L$ if and only if $P(Y),$ and $P(X)$ for every component $X$ of $L$ [by $\curlywedge$ introduction, from 2.9 and 3.8].
+5. This holds for every $Y$ and every tuple $L$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 3.*
+
+1. Suppose that $P(X)$ for some component $X$ of $\varepsilon.$ Take such an $X.$
+2. $X$ is not a component of $\varepsilon$ [definition of *component*].
+3. $\sharp$ [by $\curlywedge$ elimination on the choice in 1, then definitional $\Rightarrow$ elimination, from 2].
+4. $\sharp$ [by $\bigvee$ elimination, which ends the choice in 1, from above. The letter $X$ is not free in this statement].
+5. It is not true that $P(X)$ for some component $X$ of $\varepsilon$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
+
+*Proof of part 4.*
+
+1. Let $Y$ be anything and $L$ any tuple.
+2. *From left to right.*
+   1. Suppose that $P(X)$ for some component $X$ of $Y :: L.$ Take such an $X.$
+   2. $X$ is $Y,$ or $X$ is a component of $L$ [by $\curlywedge$ elimination on the choice in 2.1, then definition of *component*].
+   3. Case: $X$ is $Y.$
+      1. $P(Y)$ [by $\curlywedge$ elimination on the choice in 2.1, then equality, from the case 2.3].
+      2. $P(Y),$ or $P(X)$ for some component $X$ of $L$ [by $\curlyvee$ introduction, from above].
+   4. Case: $X$ is a component of $L.$
+      1. $P(X)$ for some component $X$ of $L$ [by $\curlywedge$ elimination on the choice in 2.1, then $\bigvee$ introduction, from the case 2.4].
+      2. $P(Y),$ or $P(X)$ for some component $X$ of $L$ [by $\curlyvee$ introduction, from above].
+   5. $P(Y),$ or $P(X)$ for some component $X$ of $L$ [by $\curlyvee$ elimination on 2.2. Both cases end with this statement: 2.3.2 and 2.4.2].
+   6. $P(Y),$ or $P(X)$ for some component $X$ of $L$ [by $\bigvee$ elimination, which ends the choice in 2.1, from above. The letter $X$ is not free in this statement].
+   7. If the supposition 2.1 is true, then 2.6 is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+3. *From right to left.*
+   1. Suppose that $P(Y),$ or $P(X)$ for some component $X$ of $L.$
+   2. Case: $P(Y).$
+      1. $Y$ is a component of $Y :: L$ [definition of *component*].
+      2. $P(X)$ for some component $X$ of $Y :: L$ [by $\bigvee$ introduction, with $Y$ for $X,$ from the case 3.2 and 3.2.1].
+   3. Case: $P(X)$ for some component $X$ of $L.$ Take such an $X.$
+      1. $X$ is a component of $Y :: L$ [by $\curlywedge$ elimination on the choice in 3.3, then definition of *component*].
+      2. $P(X)$ for some component $X$ of $Y :: L$ [by $\curlywedge$ elimination on the choice in 3.3, then $\bigvee$ introduction, from 3.3.1].
+      3. $P(X)$ for some component $X$ of $Y :: L$ [by $\bigvee$ elimination, which ends the choice in 3.3, from above. The letter $X$ is not free in this statement].
+   4. $P(X)$ for some component $X$ of $Y :: L$ [by $\curlyvee$ elimination on the supposition 3.1. Both cases end with this statement: 3.2.2 and 3.3.3].
+   5. If the supposition 3.1 is true, then 3.4 is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+4. $P(X)$ for some component $X$ of $Y :: L$ if and only if $P(Y),$ or $P(X)$ for some component $X$ of $L$ [by $\curlywedge$ introduction, from 2.7 and 3.5].
+5. This holds for every $Y$ and every tuple $L$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 5.*
+
+1. Let $L$ be any tuple.
+2. *From left to right.*
+   1. Suppose that it is not true that $P(X)$ for some component $X$ of $L.$
+   2. Let $X$ be any component of $L.$
+   3. Suppose that $P(X).$
+   4. $P(X)$ for some component $X$ of $L$ [by $\bigvee$ introduction, from 2.2 and the supposition 2.3].
+   5. $\sharp$ [by definitional $\Rightarrow$ elimination, from the supposition 2.1 and 2.4].
+   6. $\sim\negthinspace P(X)$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2.3].
+   7. $\sim\negthinspace P(X)$ for every component $X$ of $L$ [by $\bigwedge$ introduction, from above, announced in 2.2].
+   8. If the supposition 2.1 is true, then 2.7 is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+3. *From right to left.*
+   1. Suppose that $\sim\negthinspace P(X)$ for every component $X$ of $L.$
+   2. Suppose that $P(X)$ for some component $X$ of $L.$ Take such an $X.$
+   3. $\sim\negthinspace P(X)$ [by $\curlywedge$ elimination on the choice in 3.2, then $\bigwedge$ elimination, from the supposition 3.1].
+   4. $\sharp$ [by $\curlywedge$ elimination on the choice in 3.2, then definitional $\Rightarrow$ elimination, from 3.3].
+   5. $\sharp$ [by $\bigvee$ elimination, which ends the choice in 3.2, from above. The letter $X$ is not free in this statement].
+   6. It is not true that $P(X)$ for some component $X$ of $L$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 3.2].
+   7. If the supposition 3.1 is true, then 3.6 is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+4. It is not true that $P(X)$ for some component $X$ of $L$ if and only if $\sim\negthinspace P(X)$ for every component $X$ of $L$ [by $\curlywedge$ introduction, from 2.8 and 3.7].
+5. This holds for every tuple $L$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+**C11 (induction on components).** Suppose that for every tuple $L,$ if $H(X)$ for every component $X$ of $L$
 that is a tuple, then $H(L).$ Then $H(L)$ for every tuple $L.$
 
 *Proof.* Let $H'(L)$ be: $H(X)$ for every component $X$ of $L$ that is a tuple.
@@ -771,7 +967,7 @@ that is a tuple, then $H(L).$ Then $H(L)$ for every tuple $L.$
 2. *The empty tuple.*
    1. Let $Y$ be any tuple, and suppose that $Y$ is a component of $\varepsilon.$
    2. $Y$ is not a component of $\varepsilon$ [definition of *component*].
-   3. $\sharp$ [by $\Rightarrow$ elimination, from 2.2 and the supposition 2.1].
+   3. $\sharp$ [by definitional $\Rightarrow$ elimination, from 2.2 and the supposition 2.1].
    4. $H(Y)$ [by $\sharp$ elimination, from above].
    5. If $Y$ is a component of $\varepsilon,$ then $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
    6. $H'(\varepsilon)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
@@ -781,7 +977,7 @@ that is a tuple, then $H(L).$ Then $H(L)$ for every tuple $L.$
    3. $Y$ is $X,$ or $Y$ is a component of $L$ [definition of *component*, from the supposition 3.2].
    4. Case: $Y$ is $X.$
       1. $Y$ is not a tuple [by $\curlywedge$ elimination on the supposition 3.1, then equality, from the case 3.4].
-      2. $\sharp$ [by $\Rightarrow$ elimination, from 3.4.1, because $Y$ is a tuple by 3.2].
+      2. $\sharp$ [by definitional $\Rightarrow$ elimination, from 3.4.1, because $Y$ is a tuple by 3.2].
       3. $H(Y)$ [by $\sharp$ elimination, from above].
    5. Case: $Y$ is a component of $L.$
       1. $H(Y)$ [by $\curlywedge$ elimination on the supposition 3.1, then $\bigwedge$ elimination, from 3.2 and the case 3.5].
@@ -814,7 +1010,7 @@ that is a tuple, then $H(L).$ Then $H(L)$ for every tuple $L.$
 10. $H(L)$ for every tuple $L$ [by $\bigwedge$ introduction, from above, announced in 6].
 11. If the supposition 1 is true, then $H(L)$ for every tuple $L$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
 
-**C9 (recursion on components).** Suppose that $R(L, M)$ is a number, a sign or a tuple for all tuples $L$ and
+**C12 (recursion on components).** Suppose that $R(L, M)$ is a number, a sign or a tuple for all tuples $L$ and
 $M.$ Then $E(L)$ and $D(L)$ can be defined for every tuple $L$ so that:
 
 1. $E(L)$ is $R(L, D(L)).$
@@ -839,7 +1035,7 @@ tuple, and $R(X, D(X)) :: D(L)$ if $X$ is a tuple. Let $E(L)$ be $R(L, D(L)).$
 5. $D(X :: L)$ is $R(X, D(X)) :: D(L)$ [definition of $D$], so $D(X :: L)$ is $E(X) :: D(L)$ [definition of $E$].
 6. $D(X :: L)$ is $E(X) :: D(L)$ for all tuples $X$ and $L$ [by $\bigwedge$ introduction, from above, announced in 4]. ∎
 
-**C10 (component by component).** Let $D(X)$ and $E(X)$ be defined for every $X.$ $\bar D(L)$ is the tuple with
+**C13 (component by component).** Let $D(X)$ and $E(X)$ be defined for every $X.$ $\bar D(L)$ is the tuple with
 $D(Z)$ in place of each component $Z$ of $L.$ It is defined by T3: $\bar D(\varepsilon)$ is $\varepsilon,$ and
 $\bar D(X :: L)$ is $D(X) :: \bar D(L).$ The same holds for $\bar E.$
 
@@ -848,7 +1044,7 @@ $\bar D(X :: L)$ is $D(X) :: \bar D(L).$ The same holds for $\bar E.$
 3. If $E(D(Z))$ is $Z$ for every component $Z$ of $L,$ then $\bar E(\bar D(L))$ is $L.$
 4. If $Y$ is a component of $\bar D(L),$ then $Y$ is $D(Z)$ for some component $Z$ of $L.$
 
-*Proof of part 1.* By C3, where $H(L)$ is the statement of part 1 for $L.$
+*Proof of part 1.* By C4, where $H(L)$ is the statement of part 1 for $L.$
 
 1. *Base.*
    1. $\bar D(\varepsilon)$ is $\varepsilon$ [definition of $\bar D$].
@@ -870,23 +1066,63 @@ $\bar D(X :: L)$ is $D(X) :: \bar D(L).$ The same holds for $\bar E.$
    12. $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
    13. If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
    14. For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
-3. $H(L)$ for every tuple $L$ [C3, from 1.4 and 2.14]. ∎
+3. $H(L)$ for every tuple $L$ [C4, from 1.4 and 2.14]. ∎
 
-*Proof of part 2.* The steps are those of part 1, with $X$ for $E(X),$ $Z$ for $E(Z),$ and with $\varepsilon,$
-$L$ and $X :: L$ for $\bar E(\varepsilon),$ $\bar E(L)$ and $\bar E(X :: L).$ ∎
+*Proof of part 2.* By C4, where $H(L)$ is the statement of part 2 for $L.$
 
-*Proof of part 3.* The steps are those of part 2, with $E(D(X))$ for $D(X),$ $E(D(Z))$ for $D(Z),$ and with
-$\bar E(\bar D(\varepsilon)),$ $\bar E(\bar D(L))$ and $\bar E(\bar D(X :: L))$ for $\bar D(\varepsilon),$
-$\bar D(L)$ and $\bar D(X :: L).$ ∎
+1. *Base.*
+   1. $\bar D(\varepsilon)$ is $\varepsilon$ [definition of $\bar D$].
+   2. $H(\varepsilon)$ [by $\Rightarrow$ introduction, from above].
+2. *Step.*
+   1. Let $X$ be anything and $L$ any tuple, and suppose that $H(L)$ (the induction hypothesis).
+   2. Suppose that $D(Z)$ is $Z$ for every component $Z$ of $X :: L.$
+   3. $X$ is a component of $X :: L$ [definition of *component*].
+   4. $D(X)$ is $X$ [by $\bigwedge$ elimination, with $X$ for $Z,$ from the supposition 2.2 and 2.3].
+   5. Let $Z$ be any component of $L.$
+   6. $Z$ is a component of $X :: L$ [definition of *component*, from above].
+   7. $D(Z)$ is $Z$ [by $\bigwedge$ elimination, from the supposition 2.2 and 2.6].
+   8. $D(Z)$ is $Z$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, from above, announced in 2.5].
+   9. $\bar D(L)$ is $L$ [by $\Rightarrow$ elimination, from the supposition 2.1 and 2.8].
+   10. $\bar D(X :: L)$ is $D(X) :: \bar D(L)$ [definition of $\bar D$].
+   11. $\bar D(X :: L)$ is $X :: L$ [equality, from 2.4, 2.9 and 2.10].
+   12. $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
+   13. If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   14. For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. $H(L)$ for every tuple $L$ [C4, from 1.2 and 2.14]. ∎
 
-*Proof of part 4.* By C3, where $H(L)$ is: every component $Y$ of $\bar D(L)$ is $D(Z)$ for some component $Z$
+*Proof of part 3.* By C4, where $H(L)$ is the statement of part 3 for $L.$
+
+1. *Base.*
+   1. $\bar D(\varepsilon)$ is $\varepsilon$ [definition of $\bar D$].
+   2. $\bar E(\varepsilon)$ is $\varepsilon$ [definition of $\bar E$].
+   3. $\bar E(\bar D(\varepsilon))$ is $\varepsilon$ [equality, from 1.1 and 1.2].
+   4. $H(\varepsilon)$ [by $\Rightarrow$ introduction, from above].
+2. *Step.*
+   1. Let $X$ be anything and $L$ any tuple, and suppose that $H(L)$ (the induction hypothesis).
+   2. Suppose that $E(D(Z))$ is $Z$ for every component $Z$ of $X :: L.$
+   3. $X$ is a component of $X :: L$ [definition of *component*].
+   4. $E(D(X))$ is $X$ [by $\bigwedge$ elimination, with $X$ for $Z,$ from the supposition 2.2 and 2.3].
+   5. Let $Z$ be any component of $L.$
+   6. $Z$ is a component of $X :: L$ [definition of *component*, from above].
+   7. $E(D(Z))$ is $Z$ [by $\bigwedge$ elimination, from the supposition 2.2 and 2.6].
+   8. $E(D(Z))$ is $Z$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, from above, announced in 2.5].
+   9. $\bar E(\bar D(L))$ is $L$ [by $\Rightarrow$ elimination, from the supposition 2.1 and 2.8].
+   10. $\bar D(X :: L)$ is $D(X) :: \bar D(L)$ [definition of $\bar D$].
+   11. $\bar E(D(X) :: \bar D(L))$ is $E(D(X)) :: \bar E(\bar D(L))$ [definition of $\bar E$].
+   12. $\bar E(\bar D(X :: L))$ is $X :: L$ [equality, from 2.4, 2.9, 2.10 and 2.11].
+   13. $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
+   14. If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   15. For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. $H(L)$ for every tuple $L$ [C4, from 1.4 and 2.15]. ∎
+
+*Proof of part 4.* By C4, where $H(L)$ is: every component $Y$ of $\bar D(L)$ is $D(Z)$ for some component $Z$
 of $L.$
 
 1. *Base.*
    1. Let $Y$ be anything, and suppose that $Y$ is a component of $\bar D(\varepsilon).$
    2. $Y$ is a component of $\varepsilon$ [definition of $\bar D,$ from the supposition 1.1].
    3. $Y$ is not a component of $\varepsilon$ [definition of *component*].
-   4. $\sharp$ [by $\Rightarrow$ elimination, from 1.3 and 1.2].
+   4. $\sharp$ [by definitional $\Rightarrow$ elimination, from 1.3 and 1.2].
    5. $Y$ is $D(Z)$ for some component $Z$ of $\varepsilon$ [by $\sharp$ elimination, from above].
    6. If $Y$ is a component of $\bar D(\varepsilon),$ then $Y$ is $D(Z)$ for some component $Z$ of $\varepsilon$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1.1].
    7. $H(\varepsilon)$ [by $\bigwedge$ introduction, from above, announced in 1.1].
@@ -908,164 +1144,587 @@ of $L.$
    9. $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.2].
    10. If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
    11. For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
-3. $H(L)$ for every tuple $L$ [C3, from 1.7 and 2.11]. ∎
+3. $H(L)$ for every tuple $L$ [C4, from 1.7 and 2.11]. ∎
 
 #### 1.1.3.6 Joined tuples and tuples of pairs
 
 **Joining tuples.** $L \frown M$ is the tuple with the components of $L,$ followed by those of $M.$ It is
 defined by T3: $\varepsilon \frown M$ is $M,$ and $(X :: L) \frown M$ is $X :: (L \frown M).$
 
-**The first pair for** $X.$ Let $\sigma$ be a tuple whose components are pairs. The ***first pair for*** $X$ in
-$\sigma$ is defined by T3:
+**Tuples of pairs.** A ***tuple of pairs*** is a tuple of which every component is a pair.
 
-- In $\varepsilon,$ there is none. This is expressed by the number $0,$ which is not a pair [G1].
-- In $(Z, Y) :: \sigma',$ it is $(Z, Y)$ if $Z$ is $X.$ If $Z$ is not $X,$ it is the first pair for $X$ in $\sigma',$ if there is one there, and otherwise there is none, which is again expressed by $0.$
+**First and second components.** The first component of $Z :: L$ is $Z$ (§1.1.1). The ***second component*** of
+$Z :: L$ is the first component of $L.$ So the first and the second component of a pair $(Z, Y)$ are $Z$ and $Y.$ A
+definition by recursion needs a value in every case. So we let the first component of $\varepsilon$ and of
+everything that is not a tuple be $0,$ and likewise the second component. These values are never used.
 
-**C11 (joined tuples and tuples of pairs).** Let $\sigma$ and $\tau$ be tuples whose components are pairs.
+**The first pair for** $X.$ Let $\sigma$ be a tuple of pairs. We define $\mathrm{lookup}(X, \sigma).$ It is the first of
+the pairs in $\sigma$ whose first component is $X,$ or $0$ if there is no such pair. The definition uses T3, and has
+a value for every tuple $\sigma$:
+
+- $\mathrm{lookup}(X, \varepsilon)$ is $0.$
+- $\mathrm{lookup}(X, W :: \sigma)$ is $W$ if the first component of $W$ is $X.$ Otherwise, it is $\mathrm{lookup}(X, \sigma).$ It can be determined which of these is the case [C9].
+
+If $\mathrm{lookup}(X, \sigma)$ is $(X, Y),$ then $(X, Y)$ is called the ***first pair for*** $X$ in $\sigma.$ That there
+is no first pair for $X$ in $\sigma$ means that $\mathrm{lookup}(X, \sigma)$ is $0.$ The number $0$ is not a pair
+[C8, part 3].
+
+**Example.** Let $\sigma$ be $((1, 5), (2, 6), (1, 7)).$ Then $\mathrm{lookup}(1, \sigma)$ is $(1, 5),$
+$\mathrm{lookup}(2, \sigma)$ is $(2, 6),$ and $\mathrm{lookup}(3, \sigma)$ is $0.$
+
+**Changing the second components.** Let $D(X)$ be defined for every $X.$ $\sigma^D$ is the tuple with
+$(Z, D(Y))$ in place of each pair $(Z, Y)$ in $\sigma.$ It is defined as in C13: in place of each component $W$ of
+$\sigma,$ it has the pair $(Z, D(Y)),$ where $Z$ and $Y$ are the first and the second component of $W.$ So
+$\varepsilon^D$ is $\varepsilon,$ and $((Z, Y) :: \sigma)^D$ is $(Z, D(Y)) :: \sigma^D.$
+
+**Taking out a component.** $\mathrm{split}(L, M)$ is the pair of a component of $M$ and the tuple of the others. The
+component is the one that stands in $M$ after as many components as $L$ has. If there is none, $\mathrm{split}(L, M)$
+is $0.$ The definition uses T3, with $M$ as the second argument:
+
+- $\mathrm{split}(\varepsilon, Y :: M)$ is $(Y, M),$ and $\mathrm{split}(\varepsilon, \varepsilon)$ is $0.$
+- $\mathrm{split}(X :: L, W :: M)$ is $(Y, W :: N)$ if $\mathrm{split}(L, M)$ is $(Y, N).$ If $\mathrm{split}(L, M)$ is $0,$ then so is $\mathrm{split}(X :: L, W :: M),$ and $\mathrm{split}(X :: L, \varepsilon)$ is $0.$
+
+For example, $\mathrm{split}((1), (5, 6, 7))$ is $(6, (5, 7)).$
+
+**C14 (joined tuples and tuples of pairs).**
 
 1. $Y$ is a component of $L \frown M$ if and only if $Y$ is a component of $L$ or of $M.$
-2. If there is a first pair for $X$ in $\sigma,$ then it is also the first pair for $X$ in $\sigma \frown \tau.$ If there is none, then the first pair for $X$ in $\sigma \frown \tau$ is the one in $\tau,$ or there is none in both.
-3. Let $\sigma^D$ be $\sigma$ with $(Z, D(Y))$ in place of each pair $(Z, Y)$ [C10]. If $(X, Y)$ is the first pair for $X$ in $\sigma,$ then $(X, D(Y))$ is the first pair for $X$ in $\sigma^D.$ If there is none in $\sigma,$ then there is none in $\sigma^D.$
-4. $\bar D(L \frown M)$ is $\bar D(L) \frown \bar D(M)$ [C10].
+2. If $W :: \sigma$ is a tuple of pairs, then $W$ is a pair, and $\sigma$ is a tuple of pairs.
+3. If $\sigma$ is a tuple of pairs, then $\mathrm{lookup}(X, \sigma)$ is $0,$ or for some $Y,$ $\mathrm{lookup}(X, \sigma)$ is $(X, Y),$ and $(X, Y)$ is a component of $\sigma.$
+4. Let $\sigma$ be a tuple of pairs, and $\tau$ any tuple. If $\mathrm{lookup}(X, \sigma)$ is not $0,$ then $\mathrm{lookup}(X, \sigma \frown \tau)$ is $\mathrm{lookup}(X, \sigma).$ If $\mathrm{lookup}(X, \sigma)$ is $0,$ then $\mathrm{lookup}(X, \sigma \frown \tau)$ is $\mathrm{lookup}(X, \tau).$
+5. $\sigma^D$ is a tuple of pairs, for every tuple $\sigma.$
+6. Let $\sigma$ be a tuple of pairs. For every $Y,$ if $\mathrm{lookup}(X, \sigma)$ is $(X, Y),$ then $\mathrm{lookup}(X, \sigma^D)$ is $(X, D(Y)).$ If $\mathrm{lookup}(X, \sigma)$ is $0,$ then $\mathrm{lookup}(X, \sigma^D)$ is $0.$
+7. $\bar D(L \frown M)$ is $\bar D(L) \frown \bar D(M)$ (C13).
+8. $\mathrm{split}(L, L \frown (Y :: M))$ is $(Y, L \frown M).$
+9. If $\mathrm{split}(L, M)$ is $(Y, N),$ then $\mathrm{split}(L, \bar D(M))$ is $(D(Y), \bar D(N)).$
 
-*Proof of part 1.* By C3, where $H(L)$ is the statement of part 1 for $L$ and every $Y.$
+*Proof of part 1.* By C4, where $H(L)$ is: for every $Y,$ $Y$ is a component of $L \frown M$ if and only if $Y$ is a
+component of $L$ or of $M.$
 
-1. *Base.*
+1. Let $M$ be any tuple.
+2. *Base.*
    1. Let $Y$ be anything.
-   2. $Y$ is a component of $\varepsilon \frown M$ if and only if $Y$ is a component of $M$ [definition of $L \frown M$].
-   3. $Y$ is not a component of $\varepsilon$ [definition of *component*].
-   4. $Y$ is a component of $\varepsilon \frown M$ if and only if $Y$ is a component of $\varepsilon$ or of $M$ [equivalence, from 1.2 and 1.3].
-   5. $H(\varepsilon)$ [by $\bigwedge$ introduction, from above, announced in 1.1].
-2. *Step.*
+   2. Suppose that $Y$ is a component of $\varepsilon \frown M.$
+   3. $Y$ is a component of $M$ [definition of $L \frown M,$ from the supposition 2.2].
+   4. $Y$ is a component of $\varepsilon$ or of $M$ [by $\curlyvee$ introduction, from above].
+   5. If $Y$ is a component of $\varepsilon \frown M,$ then $Y$ is a component of $\varepsilon$ or of $M$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
+   6. Suppose that $Y$ is a component of $\varepsilon$ or of $M.$
+   7. Case: $Y$ is a component of $\varepsilon.$
+      1. $Y$ is not a component of $\varepsilon$ [definition of *component*].
+      2. $\sharp$ [by definitional $\Rightarrow$ elimination, from 2.7.1 and the case 2.7].
+      3. $Y$ is a component of $\varepsilon \frown M$ [by $\sharp$ elimination, from above].
+   8. Case: $Y$ is a component of $M.$
+      1. $Y$ is a component of $\varepsilon \frown M$ [definition of $L \frown M,$ from the case 2.8].
+   9. $Y$ is a component of $\varepsilon \frown M$ [by $\curlyvee$ elimination on the supposition 2.6. Both cases end with this statement: 2.7.3 and 2.8.1].
+   10. If $Y$ is a component of $\varepsilon$ or of $M,$ then $Y$ is a component of $\varepsilon \frown M$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.6].
+   11. $Y$ is a component of $\varepsilon \frown M$ if and only if $Y$ is a component of $\varepsilon$ or of $M$ [by $\curlywedge$ introduction, from 2.5 and 2.10].
+   12. $H(\varepsilon)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. *Step.*
    1. Let $X$ be anything and $L$ any tuple, and suppose that $H(L)$ (the induction hypothesis).
    2. Let $Y$ be anything.
-   3. $Y$ is a component of $(X :: L) \frown M$ if and only if $Y$ is a component of $X :: (L \frown M)$ [definition of $L \frown M$].
-   4. $Y$ is a component of $(X :: L) \frown M$ if and only if $Y$ is $X,$ or $Y$ is a component of $L \frown M$ [definition of *component*, from above].
-   5. $Y$ is a component of $(X :: L) \frown M$ if and only if $Y$ is $X,$ or $Y$ is a component of $L$ or of $M$ [equivalence, from 2.4 and the supposition 2.1].
-   6. $Y$ is a component of $(X :: L) \frown M$ if and only if $Y$ is a component of $X :: L$ or of $M$ [definition of *component*, from above].
-   7. $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.2].
-   8. If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
-   9. For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
-3. $H(L)$ for every tuple $L$ [C3, from 1.5 and 2.9]. ∎
+   3. $Y$ is a component of $L \frown M$ if and only if $Y$ is a component of $L$ or of $M$ [by $\bigwedge$ elimination, from the supposition 3.1].
+   4. *From left to right.*
+      1. Suppose that $Y$ is a component of $(X :: L) \frown M.$
+      2. $Y$ is a component of $X :: (L \frown M)$ [definition of $L \frown M,$ from the supposition 3.4.1].
+      3. $Y$ is $X,$ or $Y$ is a component of $L \frown M$ [definition of *component*, from above].
+      4. Case: $Y$ is $X.$
+         1. $Y$ is a component of $X :: L$ [definition of *component*, from the case 3.4.4].
+         2. $Y$ is a component of $X :: L$ or of $M$ [by $\curlyvee$ introduction, from above].
+      5. Case: $Y$ is a component of $L \frown M.$
+         1. $Y$ is a component of $L$ or of $M$ [by $\curlywedge$ elimination on 3.3, then $\Rightarrow$ elimination, from the case 3.4.5].
+         2. Case: $Y$ is a component of $L.$
+            1. $Y$ is a component of $X :: L$ [definition of *component*, from the case 3.4.5.2].
+            2. $Y$ is a component of $X :: L$ or of $M$ [by $\curlyvee$ introduction, from above].
+         3. Case: $Y$ is a component of $M.$
+            1. $Y$ is a component of $X :: L$ or of $M$ [by $\curlyvee$ introduction, from the case 3.4.5.3].
+         4. $Y$ is a component of $X :: L$ or of $M$ [by $\curlyvee$ elimination on 3.4.5.1. Both cases end with this statement: 3.4.5.2.2 and 3.4.5.3.1].
+      6. $Y$ is a component of $X :: L$ or of $M$ [by $\curlyvee$ elimination on 3.4.3. Both cases end with this statement: 3.4.4.2 and 3.4.5.4].
+      7. If $Y$ is a component of $(X :: L) \frown M,$ then $Y$ is a component of $X :: L$ or of $M$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.4.1].
+   5. *From right to left.*
+      1. Suppose that $Y$ is a component of $X :: L$ or of $M.$
+      2. Case: $Y$ is a component of $X :: L.$
+         1. $Y$ is $X,$ or $Y$ is a component of $L$ [definition of *component*, from the case 3.5.2].
+         2. Case: $Y$ is $X.$
+            1. $Y$ is a component of $X :: (L \frown M)$ [definition of *component*, from the case 3.5.2.2].
+         3. Case: $Y$ is a component of $L.$
+            1. $Y$ is a component of $L$ or of $M$ [by $\curlyvee$ introduction, from the case 3.5.2.3].
+            2. $Y$ is a component of $L \frown M$ [by $\curlywedge$ elimination on 3.3, then $\Rightarrow$ elimination, from 3.5.2.3.1].
+            3. $Y$ is a component of $X :: (L \frown M)$ [definition of *component*, from above].
+         4. $Y$ is a component of $X :: (L \frown M)$ [by $\curlyvee$ elimination on 3.5.2.1. Both cases end with this statement: 3.5.2.2.1 and 3.5.2.3.3].
+      3. Case: $Y$ is a component of $M.$
+         1. $Y$ is a component of $L$ or of $M$ [by $\curlyvee$ introduction, from the case 3.5.3].
+         2. $Y$ is a component of $L \frown M$ [by $\curlywedge$ elimination on 3.3, then $\Rightarrow$ elimination, from 3.5.3.1].
+         3. $Y$ is a component of $X :: (L \frown M)$ [definition of *component*, from above].
+      4. $Y$ is a component of $X :: (L \frown M)$ [by $\curlyvee$ elimination on the supposition 3.5.1. Both cases end with this statement: 3.5.2.4 and 3.5.3.3].
+      5. $Y$ is a component of $(X :: L) \frown M$ [definition of $L \frown M,$ from above].
+      6. If $Y$ is a component of $X :: L$ or of $M,$ then $Y$ is a component of $(X :: L) \frown M$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.5.1].
+   6. $Y$ is a component of $(X :: L) \frown M$ if and only if $Y$ is a component of $X :: L$ or of $M$ [by $\curlywedge$ introduction, from 3.4.7 and 3.5.6].
+   7. $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 3.2].
+   8. If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+   9. For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 3.1].
+4. $H(L)$ for every tuple $L$ [C4, from 2.12 and 3.9].
+5. This holds for every tuple $M$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
-*Proof of part 2.* By C3, where $H(\sigma)$ is: if the components of $\sigma$ are pairs, then part 2 holds for
-$\sigma.$ "The assertion" means the statement of part 2 for the tuple in question.
+*Proof of part 2.*
 
-1. *Base.*
-   1. There is no first pair for $X$ in $\varepsilon$ [definition of *first pair for*].
-   2. $\varepsilon \frown \tau$ is $\tau$ [definition of $L \frown M$].
-   3. Suppose that there is a first pair for $X$ in $\varepsilon.$
-   4. $\sharp$ [by $\Rightarrow$ elimination, from 1.1 and the supposition 1.3].
-   5. This pair is also the first pair for $X$ in $\varepsilon \frown \tau$ [by $\sharp$ elimination, from above].
-   6. If there is a first pair for $X$ in $\varepsilon,$ then it is also the first pair for $X$ in $\varepsilon \frown \tau$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1.3].
-   7. The first pair for $X$ in $\varepsilon \frown \tau$ is the one in $\tau,$ or there is none in both [equality, from 1.2].
-   8. If there is no first pair for $X$ in $\varepsilon,$ then 1.7 holds [by $\Rightarrow$ introduction, from above].
-   9. The assertion for $\varepsilon$ [by $\curlywedge$ introduction, from 1.6 and 1.8].
+1. Let $W$ be anything and $\sigma$ any tuple, and suppose that $W :: \sigma$ is a tuple of pairs.
+2. Every component of $W :: \sigma$ is a pair [definition of *tuple of pairs*, from the supposition 1].
+3. $W$ is a component of $W :: \sigma$ [definition of *component*].
+4. $W$ is a pair [by $\bigwedge$ elimination, from 2 and 3].
+5. Let $Z$ be any component of $\sigma.$
+6. $Z$ is a component of $W :: \sigma$ [definition of *component*, from above].
+7. $Z$ is a pair [by $\bigwedge$ elimination, from 2 and 6].
+8. Every component of $\sigma$ is a pair [by $\bigwedge$ introduction, from above, announced in 5].
+9. $\sigma$ is a tuple of pairs [definition of *tuple of pairs*, from above].
+10. $W$ is a pair, and $\sigma$ is a tuple of pairs [by $\curlywedge$ introduction, from 4 and 9].
+11. If $W :: \sigma$ is a tuple of pairs, then $W$ is a pair, and $\sigma$ is a tuple of pairs [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+12. This holds for every $W$ and every tuple $\sigma$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 3.* "The assertion for $\sigma$" means: $\mathrm{lookup}(X, \sigma)$ is $0,$ or for some $Y,$
+$\mathrm{lookup}(X, \sigma)$ is $(X, Y),$ and $(X, Y)$ is a component of $\sigma.$ The proof is by C4, where $H(\sigma)$ is:
+if $\sigma$ is a tuple of pairs, then the assertion for $\sigma.$
+
+1. Let $X$ be anything.
+2. *Base.*
+   1. $\mathrm{lookup}(X, \varepsilon)$ is $0$ [definition of $\mathrm{lookup}$].
+   2. The assertion for $\varepsilon$ [by $\curlyvee$ introduction, from above].
+   3. $H(\varepsilon)$ [by $\Rightarrow$ introduction, from above].
+3. *Step.*
+   1. Let $W$ be anything and $\sigma$ any tuple, and suppose that $H(\sigma)$ (the induction hypothesis).
+   2. Suppose that $W :: \sigma$ is a tuple of pairs.
+   3. $W$ is a pair, and $\sigma$ is a tuple of pairs [part 2, from the supposition 3.2].
+   4. $W$ is $(Z, Y)$ for some $Z$ and $Y$ [by $\curlywedge$ elimination on 3.3, then definition of *pair*]. Take such $Z$ and $Y.$
+   5. The first component of $W$ is $Z$ [definition of *first component*, from the choice in 3.4].
+   6. $Z$ is $X,$ or $Z$ is not $X$ [C9].
+   7. Case: $Z$ is $X.$
+      1. The first component of $W$ is $X$ [equality, from 3.5 and the case 3.7].
+      2. $\mathrm{lookup}(X, W :: \sigma)$ is $W$ [definition of $\mathrm{lookup},$ from above].
+      3. $W$ is $(X, Y)$ [equality, from the choice in 3.4 and the case 3.7].
+      4. $\mathrm{lookup}(X, W :: \sigma)$ is $(X, Y)$ [equality, from 3.7.2 and 3.7.3].
+      5. $W$ is a component of $W :: \sigma$ [definition of *component*].
+      6. $(X, Y)$ is a component of $W :: \sigma$ [equality, from 3.7.3 and 3.7.5].
+      7. $\mathrm{lookup}(X, W :: \sigma)$ is $(X, Y),$ and $(X, Y)$ is a component of $W :: \sigma$ [by $\curlywedge$ introduction, from 3.7.4 and 3.7.6].
+      8. For some $Y,$ $\mathrm{lookup}(X, W :: \sigma)$ is $(X, Y),$ and $(X, Y)$ is a component of $W :: \sigma$ [by $\bigvee$ introduction, from above].
+      9. The assertion for $W :: \sigma$ [by $\curlyvee$ introduction, from above].
+   8. Case: $Z$ is not $X.$
+      1. The first component of $W$ is not $X$ [equality, from 3.5 and the case 3.8].
+      2. $\mathrm{lookup}(X, W :: \sigma)$ is $\mathrm{lookup}(X, \sigma)$ [definition of $\mathrm{lookup},$ from above].
+      3. The assertion for $\sigma$ [by $\curlywedge$ elimination on 3.3, then $\Rightarrow$ elimination, from the supposition 3.1].
+      4. Case: $\mathrm{lookup}(X, \sigma)$ is $0.$
+         1. $\mathrm{lookup}(X, W :: \sigma)$ is $0$ [equality, from 3.8.2 and the case 3.8.4].
+         2. The assertion for $W :: \sigma$ [by $\curlyvee$ introduction, from above].
+      5. Case: for some $Y',$ $\mathrm{lookup}(X, \sigma)$ is $(X, Y'),$ and $(X, Y')$ is a component of $\sigma.$ Take such a $Y'.$
+         1. $\mathrm{lookup}(X, W :: \sigma)$ is $(X, Y')$ [by $\curlywedge$ elimination on the choice in 3.8.5, then equality, from 3.8.2].
+         2. $(X, Y')$ is a component of $W :: \sigma$ [by $\curlywedge$ elimination on the choice in 3.8.5, then definition of *component*].
+         3. $\mathrm{lookup}(X, W :: \sigma)$ is $(X, Y'),$ and $(X, Y')$ is a component of $W :: \sigma$ [by $\curlywedge$ introduction, from 3.8.5.1 and 3.8.5.2].
+         4. For some $Y,$ $\mathrm{lookup}(X, W :: \sigma)$ is $(X, Y),$ and $(X, Y)$ is a component of $W :: \sigma$ [by $\bigvee$ introduction, with $Y'$ for $Y,$ from above].
+         5. The assertion for $W :: \sigma$ [by $\curlyvee$ introduction, from above].
+         6. The assertion for $W :: \sigma$ [by $\bigvee$ elimination, which ends the choice in 3.8.5, from above. The letter $Y'$ is not free in this statement].
+      6. The assertion for $W :: \sigma$ [by $\curlyvee$ elimination on 3.8.3. Both cases end with this statement: 3.8.4.2 and 3.8.5.6].
+   9. The assertion for $W :: \sigma$ [by $\curlyvee$ elimination on 3.6. Both cases end with this statement: 3.7.9 and 3.8.6].
+   10. The assertion for $W :: \sigma$ [by $\bigvee$ elimination, twice, which ends the choice in 3.4, from above. The letters $Z$ and $Y$ are not free in this statement].
+   11. $H(W :: \sigma)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.2].
+   12. If $H(\sigma),$ then $H(W :: \sigma)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+   13. For every $W$ and every tuple $\sigma,$ if $H(\sigma),$ then $H(W :: \sigma)$ [by $\bigwedge$ introduction, from above, announced in 3.1].
+4. $H(\sigma)$ for every tuple $\sigma$ [C4, from 2.3 and 3.13].
+5. This holds for every $X$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 4.* "The assertion for $\sigma$" means: if $\mathrm{lookup}(X, \sigma)$ is not $0,$ then
+$\mathrm{lookup}(X, \sigma \frown \tau)$ is $\mathrm{lookup}(X, \sigma),$ and if $\mathrm{lookup}(X, \sigma)$ is $0,$ then
+$\mathrm{lookup}(X, \sigma \frown \tau)$ is $\mathrm{lookup}(X, \tau).$ The proof is by C4, where $H(\sigma)$ is: if $\sigma$
+is a tuple of pairs, then the assertion for $\sigma.$
+
+1. Let $X$ be anything and $\tau$ any tuple.
+2. *Base.*
+   1. $\mathrm{lookup}(X, \varepsilon)$ is $0$ [definition of $\mathrm{lookup}$].
+   2. Suppose that $\mathrm{lookup}(X, \varepsilon)$ is not $0.$
+   3. $\sharp$ [by definitional $\Rightarrow$ elimination, from the supposition 2.2 and 2.1].
+   4. $\mathrm{lookup}(X, \varepsilon \frown \tau)$ is $\mathrm{lookup}(X, \varepsilon)$ [by $\sharp$ elimination, from above].
+   5. If $\mathrm{lookup}(X, \varepsilon)$ is not $0,$ then $\mathrm{lookup}(X, \varepsilon \frown \tau)$ is $\mathrm{lookup}(X, \varepsilon)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
+   6. $\varepsilon \frown \tau$ is $\tau$ [definition of $L \frown M$].
+   7. $\mathrm{lookup}(X, \varepsilon \frown \tau)$ is $\mathrm{lookup}(X, \tau)$ [equality, from above].
+   8. If $\mathrm{lookup}(X, \varepsilon)$ is $0,$ then $\mathrm{lookup}(X, \varepsilon \frown \tau)$ is $\mathrm{lookup}(X, \tau)$ [by $\Rightarrow$ introduction, from above].
+   9. The assertion for $\varepsilon$ [by $\curlywedge$ introduction, from 2.5 and 2.8].
    10. $H(\varepsilon)$ [by $\Rightarrow$ introduction, from above].
-2. *Step.*
+3. *Step.*
    1. Let $W$ be anything and $\sigma$ any tuple, and suppose that $H(\sigma)$ (the induction hypothesis).
-   2. Suppose that the components of $W :: \sigma$ are pairs.
-   3. $W$ is $(Z, Y)$ for some $Z$ and $Y$ [definition of *component*, from the supposition 2.2]. Take such $Z$ and $Y.$
-   4. $(W :: \sigma) \frown \tau$ is $(Z, Y) :: (\sigma \frown \tau)$ [definition of $L \frown M,$ from the choice in 2.3].
-   5. $Z$ is $X,$ or $Z$ is not $X$ [C7].
-   6. Case: $Z$ is $X.$
-      1. $(Z, Y)$ is the first pair for $X$ in $W :: \sigma$ [definition of *first pair for*, from the choice in 2.3 and the case 2.6].
-      2. $(Z, Y)$ is the first pair for $X$ in $(W :: \sigma) \frown \tau$ [definition of *first pair for*, from 2.4 and the case 2.6].
-      3. The first pair for $X$ in $W :: \sigma$ is also the one in $(W :: \sigma) \frown \tau$ [equality, from 2.6.1 and 2.6.2].
-      4. If there is a first pair for $X$ in $W :: \sigma,$ then 2.6.3 holds [by $\Rightarrow$ introduction, from above].
-      5. Suppose that there is no first pair for $X$ in $W :: \sigma.$
-      6. $\sharp$ [by $\Rightarrow$ elimination, from the supposition 2.6.5 and 2.6.1].
-      7. The first pair for $X$ in $(W :: \sigma) \frown \tau$ is the one in $\tau,$ or there is none in both [by $\sharp$ elimination, from above].
-      8. If there is no first pair for $X$ in $W :: \sigma,$ then 2.6.7 holds [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.6.5].
-      9. The assertion for $W :: \sigma$ [by $\curlywedge$ introduction, from 2.6.4 and 2.6.8].
-   7. Case: $Z$ is not $X.$
-      1. The first pair for $X$ in $W :: \sigma$ is the one in $\sigma,$ or there is none in both [definition of *first pair for*, from the case 2.7].
-      2. The first pair for $X$ in $(W :: \sigma) \frown \tau$ is the one in $\sigma \frown \tau,$ or there is none in both [definition of *first pair for*, from 2.4 and the case 2.7].
-      3. The components of $\sigma$ are pairs [definition of *component*, from the supposition 2.2].
-      4. The assertion for $\sigma$ [by $\Rightarrow$ elimination, from the supposition 2.1 and 2.7.3].
-      5. The assertion for $W :: \sigma$ [equality, from 2.7.1, 2.7.2 and 2.7.4].
-   8. The assertion for $W :: \sigma$ [by $\curlyvee$ elimination on 2.5. Both cases end with this statement: 2.6.9 and 2.7.5].
-   9. The assertion for $W :: \sigma$ [by $\bigvee$ elimination, twice, which ends the choice in 2.3, from above. The letters $Z$ and $Y$ are not free in this statement].
-   10. $H(W :: \sigma)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
-   11. If $H(\sigma),$ then $H(W :: \sigma)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
-   12. For every $W$ and every tuple $\sigma,$ if $H(\sigma),$ then $H(W :: \sigma)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
-3. $H(\sigma)$ for every tuple $\sigma$ [C3, from 1.10 and 2.12]. ∎
+   2. Suppose that $W :: \sigma$ is a tuple of pairs.
+   3. $W$ is a pair, and $\sigma$ is a tuple of pairs [part 2, from the supposition 3.2].
+   4. $(W :: \sigma) \frown \tau$ is $W :: (\sigma \frown \tau)$ [definition of $L \frown M$].
+   5. The first component of $W$ is $X,$ or the first component of $W$ is not $X$ [C9].
+   6. Case: the first component of $W$ is $X.$
+      1. $\mathrm{lookup}(X, W :: \sigma)$ is $W$ [definition of $\mathrm{lookup},$ from the case 3.6].
+      2. $\mathrm{lookup}(X, W :: (\sigma \frown \tau))$ is $W$ [definition of $\mathrm{lookup},$ from the case 3.6].
+      3. $\mathrm{lookup}(X, (W :: \sigma) \frown \tau)$ is $\mathrm{lookup}(X, W :: \sigma)$ [equality, from 3.4, 3.6.1 and 3.6.2].
+      4. If $\mathrm{lookup}(X, W :: \sigma)$ is not $0,$ then $\mathrm{lookup}(X, (W :: \sigma) \frown \tau)$ is $\mathrm{lookup}(X, W :: \sigma)$ [by $\Rightarrow$ introduction, from above].
+      5. Suppose that $\mathrm{lookup}(X, W :: \sigma)$ is $0.$
+      6. $W$ is $0$ [equality, from 3.6.1 and the supposition 3.6.5].
+      7. $W$ is a tuple [by $\curlywedge$ elimination on 3.3, then definition of *pair*].
+      8. $W$ is not $0$ [C8, part 3, from above].
+      9. $\sharp$ [by definitional $\Rightarrow$ elimination, from 3.6.8 and 3.6.6].
+      10. $\mathrm{lookup}(X, (W :: \sigma) \frown \tau)$ is $\mathrm{lookup}(X, \tau)$ [by $\sharp$ elimination, from above].
+      11. If $\mathrm{lookup}(X, W :: \sigma)$ is $0,$ then $\mathrm{lookup}(X, (W :: \sigma) \frown \tau)$ is $\mathrm{lookup}(X, \tau)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.6.5].
+      12. The assertion for $W :: \sigma$ [by $\curlywedge$ introduction, from 3.6.4 and 3.6.11].
+   7. Case: the first component of $W$ is not $X.$
+      1. $\mathrm{lookup}(X, W :: \sigma)$ is $\mathrm{lookup}(X, \sigma)$ [definition of $\mathrm{lookup},$ from the case 3.7].
+      2. $\mathrm{lookup}(X, W :: (\sigma \frown \tau))$ is $\mathrm{lookup}(X, \sigma \frown \tau)$ [definition of $\mathrm{lookup},$ from the case 3.7].
+      3. $\mathrm{lookup}(X, (W :: \sigma) \frown \tau)$ is $\mathrm{lookup}(X, \sigma \frown \tau)$ [equality, from 3.4 and 3.7.2].
+      4. The assertion for $\sigma$ [by $\curlywedge$ elimination on 3.3, then $\Rightarrow$ elimination, from the supposition 3.1].
+      5. The assertion for $W :: \sigma$ [equality, from 3.7.1, 3.7.3 and 3.7.4].
+   8. The assertion for $W :: \sigma$ [by $\curlyvee$ elimination on 3.5. Both cases end with this statement: 3.6.12 and 3.7.5].
+   9. $H(W :: \sigma)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.2].
+   10. If $H(\sigma),$ then $H(W :: \sigma)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+   11. For every $W$ and every tuple $\sigma,$ if $H(\sigma),$ then $H(W :: \sigma)$ [by $\bigwedge$ introduction, from above, announced in 3.1].
+4. $H(\sigma)$ for every tuple $\sigma$ [C4, from 2.10 and 3.11].
+5. This holds for every $X$ and every tuple $\tau$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
-*Proof of part 3.* By C3, where $H(\sigma)$ is: if the components of $\sigma$ are pairs, then part 3 holds for
-$\sigma.$ "The assertion" means the statement of part 3 for the tuple in question.
+*Proof of part 5.*
 
-1. *Base.*
-   1. There is no first pair for $X$ in $\varepsilon$ [definition of *first pair for*].
-   2. $\varepsilon^D$ is $\varepsilon$ [definition of $\sigma^D$].
-   3. Let $Y'$ be anything, and suppose that $(X, Y')$ is the first pair for $X$ in $\varepsilon.$
-   4. $\sharp$ [by $\Rightarrow$ elimination, from 1.1 and the supposition 1.3].
-   5. $(X, D(Y'))$ is the first pair for $X$ in $\varepsilon^D$ [by $\sharp$ elimination, from above].
-   6. If $(X, Y')$ is the first pair for $X$ in $\varepsilon,$ then $(X, D(Y'))$ is the first pair for $X$ in $\varepsilon^D$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1.3].
-   7. This holds for every $Y'$ [by $\bigwedge$ introduction, from above, announced in 1.3].
-   8. There is no first pair for $X$ in $\varepsilon^D$ [equality, from 1.1 and 1.2].
-   9. If there is no first pair for $X$ in $\varepsilon,$ then there is none in $\varepsilon^D$ [by $\Rightarrow$ introduction, from above].
-   10. The assertion for $\varepsilon$ [by $\curlywedge$ introduction, from 1.7 and 1.9].
-   11. $H(\varepsilon)$ [by $\Rightarrow$ introduction, from above].
-2. *Step.*
+1. Let $\sigma$ be any tuple.
+2. Let $X$ be any component of $\sigma^D.$
+3. $X$ is $(Z, D(Y))$ for some $Z$ and $Y,$ which are the first and the second component of a component of $\sigma$ [definition of $\sigma^D,$ and C13, part 4, from above]. Take such $Z$ and $Y.$
+4. $X$ is a pair [by $\curlywedge$ elimination on the choice in 3, then definition of *pair*].
+5. $X$ is a pair [by $\bigvee$ elimination, twice, which ends the choice in 3, from above. The letters $Z$ and $Y$ are not free in this statement].
+6. Every component of $\sigma^D$ is a pair [by $\bigwedge$ introduction, from above, announced in 2].
+7. $\sigma^D$ is a tuple of pairs [definition of *tuple of pairs*, from above].
+8. This holds for every tuple $\sigma$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 6.* "The assertion for $\sigma$" means: for every $Y,$ if $\mathrm{lookup}(X, \sigma)$ is $(X, Y),$ then
+$\mathrm{lookup}(X, \sigma^D)$ is $(X, D(Y)),$ and if $\mathrm{lookup}(X, \sigma)$ is $0,$ then $\mathrm{lookup}(X, \sigma^D)$ is
+$0.$ The proof is by C4, where $H(\sigma)$ is: if $\sigma$ is a tuple of pairs, then the assertion for $\sigma.$
+
+1. Let $X$ be anything.
+2. *Base.*
+   1. $\mathrm{lookup}(X, \varepsilon)$ is $0$ [definition of $\mathrm{lookup}$].
+   2. Let $Y$ be anything, and suppose that $\mathrm{lookup}(X, \varepsilon)$ is $(X, Y).$
+   3. $(X, Y)$ is $0$ [equality, from 2.1 and the supposition 2.2].
+   4. $(X, Y)$ is a tuple [T1], so $(X, Y)$ is not $0$ [C8, part 3].
+   5. $\sharp$ [by definitional $\Rightarrow$ elimination, from 2.4 and 2.3].
+   6. $\mathrm{lookup}(X, \varepsilon^D)$ is $(X, D(Y))$ [by $\sharp$ elimination, from above].
+   7. If $\mathrm{lookup}(X, \varepsilon)$ is $(X, Y),$ then $\mathrm{lookup}(X, \varepsilon^D)$ is $(X, D(Y))$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
+   8. This holds for every $Y$ [by $\bigwedge$ introduction, from above, announced in 2.2].
+   9. $\varepsilon^D$ is $\varepsilon$ [definition of $\sigma^D$].
+   10. $\mathrm{lookup}(X, \varepsilon^D)$ is $0$ [equality, from 2.1 and 2.9].
+   11. If $\mathrm{lookup}(X, \varepsilon)$ is $0,$ then $\mathrm{lookup}(X, \varepsilon^D)$ is $0$ [by $\Rightarrow$ introduction, from above].
+   12. The assertion for $\varepsilon$ [by $\curlywedge$ introduction, from 2.8 and 2.11].
+   13. $H(\varepsilon)$ [by $\Rightarrow$ introduction, from above].
+3. *Step.*
    1. Let $W$ be anything and $\sigma$ any tuple, and suppose that $H(\sigma)$ (the induction hypothesis).
-   2. Suppose that the components of $W :: \sigma$ are pairs.
-   3. $W$ is $(Z, Y)$ for some $Z$ and $Y$ [definition of *component*, from the supposition 2.2]. Take such $Z$ and $Y.$
-   4. $(W :: \sigma)^D$ is $(Z, D(Y)) :: \sigma^D$ [definition of $\sigma^D,$ from the choice in 2.3].
-   5. $Z$ is $X,$ or $Z$ is not $X$ [C7].
-   6. Case: $Z$ is $X.$
-      1. $(Z, Y)$ is the first pair for $X$ in $W :: \sigma$ [definition of *first pair for*, from the choice in 2.3 and the case 2.6].
-      2. $(Z, D(Y))$ is the first pair for $X$ in $(W :: \sigma)^D$ [definition of *first pair for*, from 2.4 and the case 2.6].
-      3. Let $Y'$ be anything, and suppose that $(X, Y')$ is the first pair for $X$ in $W :: \sigma.$
-      4. $(X, Y')$ is $(Z, Y)$ [equality, from 2.6.1 and the supposition 2.6.3].
-      5. $X$ is $Z,$ and $Y'$ is $Y$ [C6, part 2, from above].
-      6. $Y'$ is $Y$ [by $\curlywedge$ elimination, from above].
-      7. $(X, D(Y'))$ is the first pair for $X$ in $(W :: \sigma)^D$ [equality, from 2.6.2, 2.6.6 and the case 2.6].
-      8. If $(X, Y')$ is the first pair for $X$ in $W :: \sigma,$ then $(X, D(Y'))$ is the first pair for $X$ in $(W :: \sigma)^D$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.6.3].
-      9. This holds for every $Y'$ [by $\bigwedge$ introduction, from above, announced in 2.6.3].
-      10. Suppose that there is no first pair for $X$ in $W :: \sigma.$
-      11. $\sharp$ [by $\Rightarrow$ elimination, from the supposition 2.6.10 and 2.6.1].
-      12. There is no first pair for $X$ in $(W :: \sigma)^D$ [by $\sharp$ elimination, from above].
-      13. If there is no first pair for $X$ in $W :: \sigma,$ then there is none in $(W :: \sigma)^D$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.6.10].
-      14. The assertion for $W :: \sigma$ [by $\curlywedge$ introduction, from 2.6.9 and 2.6.13].
-   7. Case: $Z$ is not $X.$
-      1. The first pair for $X$ in $W :: \sigma$ is the one in $\sigma,$ or there is none in both [definition of *first pair for*, from the choice in 2.3 and the case 2.7].
-      2. The first pair for $X$ in $(W :: \sigma)^D$ is the one in $\sigma^D,$ or there is none in both [definition of *first pair for*, from 2.4 and the case 2.7].
-      3. The components of $\sigma$ are pairs [definition of *component*, from the supposition 2.2].
-      4. The assertion for $\sigma$ [by $\Rightarrow$ elimination, from the supposition 2.1 and 2.7.3].
-      5. The assertion for $W :: \sigma$ [equality, from 2.7.1, 2.7.2 and 2.7.4].
-   8. The assertion for $W :: \sigma$ [by $\curlyvee$ elimination on 2.5. Both cases end with this statement: 2.6.14 and 2.7.5].
-   9. The assertion for $W :: \sigma$ [by $\bigvee$ elimination, twice, which ends the choice in 2.3, from above. The letters $Z$ and $Y$ are not free in this statement].
-   10. $H(W :: \sigma)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
-   11. If $H(\sigma),$ then $H(W :: \sigma)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
-   12. For every $W$ and every tuple $\sigma,$ if $H(\sigma),$ then $H(W :: \sigma)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
-3. $H(\sigma)$ for every tuple $\sigma$ [C3, from 1.11 and 2.12]. ∎
+   2. Suppose that $W :: \sigma$ is a tuple of pairs.
+   3. $W$ is a pair, and $\sigma$ is a tuple of pairs [part 2, from the supposition 3.2].
+   4. $W$ is $(Z, Y)$ for some $Z$ and $Y$ [by $\curlywedge$ elimination on 3.3, then definition of *pair*]. Take such $Z$ and $Y.$
+   5. $(W :: \sigma)^D$ is $(Z, D(Y)) :: \sigma^D$ [definition of $\sigma^D,$ from the choice in 3.4].
+   6. The first component of $W$ is $Z$ [definition of *first component*, from the choice in 3.4].
+   7. The first component of $(Z, D(Y))$ is $Z$ [definition of *first component*].
+   8. $Z$ is $X,$ or $Z$ is not $X$ [C9].
+   9. Case: $Z$ is $X.$
+      1. The first component of $W$ is $X$ [equality, from 3.6 and the case 3.9].
+      2. $\mathrm{lookup}(X, W :: \sigma)$ is $W$ [definition of $\mathrm{lookup},$ from above].
+      3. The first component of $(Z, D(Y))$ is $X$ [equality, from 3.7 and the case 3.9].
+      4. $\mathrm{lookup}(X, (Z, D(Y)) :: \sigma^D)$ is $(Z, D(Y))$ [definition of $\mathrm{lookup},$ from above].
+      5. $\mathrm{lookup}(X, (W :: \sigma)^D)$ is $(Z, D(Y))$ [equality, from 3.5 and 3.9.4].
+      6. Let $Y'$ be anything, and suppose that $\mathrm{lookup}(X, W :: \sigma)$ is $(X, Y').$
+      7. $(Z, Y)$ is $(X, Y')$ [equality, from the choice in 3.4, 3.9.2 and the supposition 3.9.6].
+      8. $Z$ is $X,$ and $Y$ is $Y'$ [C7, part 2, from above].
+      9. $\mathrm{lookup}(X, (W :: \sigma)^D)$ is $(X, D(Y'))$ [by $\curlywedge$ elimination on 3.9.8, then equality, from 3.9.5].
+      10. If $\mathrm{lookup}(X, W :: \sigma)$ is $(X, Y'),$ then $\mathrm{lookup}(X, (W :: \sigma)^D)$ is $(X, D(Y'))$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.9.6].
+      11. This holds for every $Y'$ [by $\bigwedge$ introduction, from above, announced in 3.9.6].
+      12. Suppose that $\mathrm{lookup}(X, W :: \sigma)$ is $0.$
+      13. $W$ is $0$ [equality, from 3.9.2 and the supposition 3.9.12].
+      14. $W$ is a tuple [by $\curlywedge$ elimination on 3.3, then definition of *pair*].
+      15. $W$ is not $0$ [C8, part 3, from above].
+      16. $\sharp$ [by definitional $\Rightarrow$ elimination, from 3.9.15 and 3.9.13].
+      17. $\mathrm{lookup}(X, (W :: \sigma)^D)$ is $0$ [by $\sharp$ elimination, from above].
+      18. If $\mathrm{lookup}(X, W :: \sigma)$ is $0,$ then $\mathrm{lookup}(X, (W :: \sigma)^D)$ is $0$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.9.12].
+      19. The assertion for $W :: \sigma$ [by $\curlywedge$ introduction, from 3.9.11 and 3.9.18].
+   10. Case: $Z$ is not $X.$
+       1. The first component of $W$ is not $X$ [equality, from 3.6 and the case 3.10].
+       2. $\mathrm{lookup}(X, W :: \sigma)$ is $\mathrm{lookup}(X, \sigma)$ [definition of $\mathrm{lookup},$ from above].
+       3. The first component of $(Z, D(Y))$ is not $X$ [equality, from 3.7 and the case 3.10].
+       4. $\mathrm{lookup}(X, (Z, D(Y)) :: \sigma^D)$ is $\mathrm{lookup}(X, \sigma^D)$ [definition of $\mathrm{lookup},$ from above].
+       5. $\mathrm{lookup}(X, (W :: \sigma)^D)$ is $\mathrm{lookup}(X, \sigma^D)$ [equality, from 3.5 and 3.10.4].
+       6. The assertion for $\sigma$ [by $\curlywedge$ elimination on 3.3, then $\Rightarrow$ elimination, from the supposition 3.1].
+       7. The assertion for $W :: \sigma$ [equality, from 3.10.2, 3.10.5 and 3.10.6].
+   11. The assertion for $W :: \sigma$ [by $\curlyvee$ elimination on 3.8. Both cases end with this statement: 3.9.19 and 3.10.7].
+   12. The assertion for $W :: \sigma$ [by $\bigvee$ elimination, twice, which ends the choice in 3.4, from above. The letters $Z$ and $Y$ are not free in this statement].
+   13. $H(W :: \sigma)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.2].
+   14. If $H(\sigma),$ then $H(W :: \sigma)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+   15. For every $W$ and every tuple $\sigma,$ if $H(\sigma),$ then $H(W :: \sigma)$ [by $\bigwedge$ introduction, from above, announced in 3.1].
+4. $H(\sigma)$ for every tuple $\sigma$ [C4, from 2.13 and 3.15].
+5. This holds for every $X$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
-*Proof of part 4.* By C3, where $H(L)$ is the statement of part 4 for $L.$
+*Proof of part 7.* By C4, where $H(L)$ is: $\bar D(L \frown M)$ is $\bar D(L) \frown \bar D(M).$
 
-1. *Base.*
-   1. $\varepsilon \frown M$ is $M$ [definition of $L \frown M$].
+1. Let $M$ be any tuple.
+2. *Base.*
+   1. $\bar D(\varepsilon \frown M)$ is $\bar D(M)$ [definition of $L \frown M$].
    2. $\bar D(\varepsilon) \frown \bar D(M)$ is $\bar D(M)$ [definition of $\bar D$ and of $L \frown M$].
-   3. $H(\varepsilon)$ [equality, from 1.1 and 1.2].
-2. *Step.*
+   3. $H(\varepsilon)$ [equality, from 2.1 and 2.2].
+3. *Step.*
    1. Let $X$ be anything and $L$ any tuple, and suppose that $H(L)$ (the induction hypothesis).
    2. $\bar D((X :: L) \frown M)$ is $D(X) :: \bar D(L \frown M)$ [definition of $L \frown M$ and of $\bar D$].
    3. $\bar D(X :: L) \frown \bar D(M)$ is $D(X) :: (\bar D(L) \frown \bar D(M))$ [definition of $\bar D$ and of $L \frown M$].
-   4. $H(X :: L)$ [equality, from 2.2, 2.3 and the supposition 2.1].
-   5. If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
-   6. For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
-3. $H(L)$ for every tuple $L$ [C3, from 1.3 and 2.6]. ∎
+   4. $H(X :: L)$ [equality, from 3.2, 3.3 and the supposition 3.1].
+   5. If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+   6. For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 3.1].
+4. $H(L)$ for every tuple $L$ [C4, from 2.3 and 3.6].
+5. This holds for every tuple $M$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 8.* By C4, where $H(L)$ is: $\mathrm{split}(L, L \frown (Y :: M))$ is $(Y, L \frown M).$
+
+1. Let $Y$ be anything and $M$ any tuple.
+2. *Base.*
+   1. $\varepsilon \frown (Y :: M)$ is $Y :: M,$ and $\varepsilon \frown M$ is $M$ [definition of $L \frown M$].
+   2. $\mathrm{split}(\varepsilon, Y :: M)$ is $(Y, M)$ [definition of $\mathrm{split}$].
+   3. $H(\varepsilon)$ [by $\curlywedge$ elimination on 2.1, then equality, from 2.2].
+3. *Step.*
+   1. Let $X$ be anything and $L$ any tuple, and suppose that $H(L)$ (the induction hypothesis).
+   2. $(X :: L) \frown (Y :: M)$ is $X :: (L \frown (Y :: M))$ [definition of $L \frown M$].
+   3. $\mathrm{split}(X :: L, X :: (L \frown (Y :: M)))$ is $(Y, X :: (L \frown M))$ [definition of $\mathrm{split},$ from the supposition 3.1].
+   4. $(X :: L) \frown M$ is $X :: (L \frown M)$ [definition of $L \frown M$].
+   5. $H(X :: L)$ [equality, from 3.2, 3.3 and 3.4].
+   6. If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+   7. For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 3.1].
+4. $H(L)$ for every tuple $L$ [C4, from 2.3 and 3.7].
+5. This holds for every $Y$ and every tuple $M$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 9.* By C4, where $H(L)$ is: for all $M,$ $Y$ and $N,$ if $\mathrm{split}(L, M)$ is $(Y, N),$ then
+$\mathrm{split}(L, \bar D(M))$ is $(D(Y), \bar D(N)).$
+
+1. *Base.*
+   1. Let $M$ and $N$ be any tuples and $Y$ anything, and suppose that $\mathrm{split}(\varepsilon, M)$ is $(Y, N).$
+   2. $M$ is $\varepsilon,$ or $M$ is $W :: M'$ for some $W$ and $M'$ [C5].
+   3. Case: $M$ is $\varepsilon.$
+      1. $\mathrm{split}(\varepsilon, M)$ is $0$ [definition of $\mathrm{split},$ from the case 1.3].
+      2. $(Y, N)$ is $0$ [equality, from the supposition 1.1 and 1.3.1].
+      3. $(Y, N)$ is not $0$ [C8, part 3].
+      4. $\sharp$ [by definitional $\Rightarrow$ elimination, from 1.3.3 and 1.3.2].
+      5. $\mathrm{split}(\varepsilon, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\sharp$ elimination, from above].
+   4. Case: $M$ is $W :: M'$ for some $W$ and $M'.$ Take such $W$ and $M'.$
+      1. $\mathrm{split}(\varepsilon, M)$ is $(W, M')$ [definition of $\mathrm{split},$ from the choice in 1.4].
+      2. $(W, M')$ is $(Y, N)$ [equality, from the supposition 1.1 and 1.4.1].
+      3. $W$ is $Y,$ and $M'$ is $N$ [C7, part 2, from above].
+      4. $\bar D(M)$ is $D(W) :: \bar D(M')$ [definition of $\bar D,$ from the choice in 1.4].
+      5. $\mathrm{split}(\varepsilon, \bar D(M))$ is $(D(W), \bar D(M'))$ [definition of $\mathrm{split},$ from above].
+      6. $\mathrm{split}(\varepsilon, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\curlywedge$ elimination on 1.4.3, then equality, from 1.4.5].
+      7. $\mathrm{split}(\varepsilon, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\bigvee$ elimination, twice, which ends the choice in 1.4, from above. The letters $W$ and $M'$ are not free in this statement].
+   5. $\mathrm{split}(\varepsilon, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\curlyvee$ elimination on 1.2. Both cases end with this statement: 1.3.5 and 1.4.7].
+   6. If the supposition 1.1 is true, then 1.5 is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 1.1].
+   7. $H(\varepsilon)$ [by $\bigwedge$ introduction, from above, announced in 1.1].
+2. *Step.*
+   1. Let $X$ be anything and $L$ any tuple, and suppose that $H(L)$ (the induction hypothesis).
+   2. Let $M$ and $N$ be any tuples and $Y$ anything, and suppose that $\mathrm{split}(X :: L, M)$ is $(Y, N).$
+   3. $(Y, N)$ is not $0$ [C8, part 3].
+   4. $\mathrm{split}(X :: L, M)$ is $0,$ or for some $W,$ $M',$ $Y'$ and $N',$ $M$ is $W :: M',$ $\mathrm{split}(L, M')$ is $(Y', N'),$ and $\mathrm{split}(X :: L, M)$ is $(Y', W :: N')$ [definition of $\mathrm{split}$].
+   5. Case: $\mathrm{split}(X :: L, M)$ is $0.$
+      1. $(Y, N)$ is $0$ [equality, from the supposition 2.2 and the case 2.5].
+      2. $\sharp$ [by definitional $\Rightarrow$ elimination, from 2.3 and 2.5.1].
+      3. $\mathrm{split}(X :: L, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\sharp$ elimination, from above].
+   6. Case: for some $W,$ $M',$ $Y'$ and $N',$ $M$ is $W :: M',$ $\mathrm{split}(L, M')$ is $(Y', N'),$ and $\mathrm{split}(X :: L, M)$ is $(Y', W :: N').$ Take such $W,$ $M',$ $Y'$ and $N'.$
+      1. $(Y', W :: N')$ is $(Y, N)$ [by $\curlywedge$ elimination on the choice in 2.6, then equality, from the supposition 2.2].
+      2. $Y'$ is $Y,$ and $W :: N'$ is $N$ [C7, part 2, from above].
+      3. If $\mathrm{split}(L, M')$ is $(Y', N'),$ then $\mathrm{split}(L, \bar D(M'))$ is $(D(Y'), \bar D(N'))$ [by $\bigwedge$ elimination, three times, from the supposition 2.1].
+      4. $\mathrm{split}(L, \bar D(M'))$ is $(D(Y'), \bar D(N'))$ [by $\curlywedge$ elimination on the choice in 2.6, then $\Rightarrow$ elimination, from above].
+      5. $\bar D(M)$ is $D(W) :: \bar D(M')$ [by $\curlywedge$ elimination on the choice in 2.6, then definition of $\bar D$].
+      6. $\mathrm{split}(X :: L, \bar D(M))$ is $(D(Y'), D(W) :: \bar D(N'))$ [definition of $\mathrm{split},$ from 2.6.4 and 2.6.5].
+      7. $\bar D(W :: N')$ is $D(W) :: \bar D(N')$ [definition of $\bar D$].
+      8. $\mathrm{split}(X :: L, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\curlywedge$ elimination on 2.6.2, then equality, from 2.6.6 and 2.6.7].
+      9. $\mathrm{split}(X :: L, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\bigvee$ elimination, four times, which ends the choice in 2.6, from above. The letters $W,$ $M',$ $Y'$ and $N'$ are not free in this statement].
+   7. $\mathrm{split}(X :: L, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\curlyvee$ elimination on 2.4. Both cases end with this statement: 2.5.3 and 2.6.9].
+   8. If the supposition 2.2 is true, then 2.7 is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
+   9. $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.2].
+   10. If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   11. For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. $H(L)$ for every tuple $L$ [C4, from 1.7 and 2.11]. ∎
 
 #### 1.1.3.7 What can be determined
 
-Only a condition that can be determined can be defined by recursion (§1.1.3.4). A condition can be determined if
-it is built in the following ways, and all conditions that are defined by recursion below are built in these
-ways:
+Only a condition for which it can be determined whether it holds can be defined by recursion (§1.1.3.4). Many
+conditions are built from simpler ones. The following fact shows that it is enough if this can be determined for the
+simpler ones.
 
-- $X$ is $Y$ [C7]; $X$ is a number, a sign, a mark, a symbol or a tuple [G1, S1].
+**C15 (what can be determined).** In parts 1 to 4, suppose that it can be determined whether $P$ is true, and whether
+$Q$ is true, as far as they occur. In parts 5 and 6, suppose that for every $X,$ it can be determined whether $P(X)$
+is true. Then it can be determined whether each of the following is true:
+
+1. $P$ and $Q.$
+2. $P$ or $Q.$
+3. If $P,$ then $Q.$
+4. Not $P.$
+5. $P(X)$ for every component $X$ of $L.$
+6. $P(X)$ for some component $X$ of $L.$
+
+*Proof of part 1.*
+
+1. Suppose that $P \curlyvee \sim\negthinspace P,$ and $Q \curlyvee \sim\negthinspace Q.$
+2. $P \curlyvee \sim\negthinspace P$ [by $\curlywedge$ elimination, from the supposition 1].
+3. $Q \curlyvee \sim\negthinspace Q$ [by $\curlywedge$ elimination, from the supposition 1].
+4. Case: $P.$
+   1. Case: $Q.$
+      1. $P \curlywedge Q$ [by $\curlywedge$ introduction, from the case 4 and the case 4.1].
+      2. $(P \curlywedge Q) \curlyvee \sim\negthinspace (P \curlywedge Q)$ [by $\curlyvee$ introduction, from above].
+   2. Case: $\sim\negthinspace Q.$
+      1. Suppose that $P \curlywedge Q.$
+      2. $Q$ [by $\curlywedge$ elimination, from the supposition 4.2.1].
+      3. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 4.2 and 4.2.2].
+      4. $\sim\negthinspace (P \curlywedge Q)$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 4.2.1].
+      5. $(P \curlywedge Q) \curlyvee \sim\negthinspace (P \curlywedge Q)$ [by $\curlyvee$ introduction, from above].
+   3. $(P \curlywedge Q) \curlyvee \sim\negthinspace (P \curlywedge Q)$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.1.2 and 4.2.5].
+5. Case: $\sim\negthinspace P.$
+   1. Suppose that $P \curlywedge Q.$
+   2. $P$ [by $\curlywedge$ elimination, from the supposition 5.1].
+   3. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 5 and 5.2].
+   4. $\sim\negthinspace (P \curlywedge Q)$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 5.1].
+   5. $(P \curlywedge Q) \curlyvee \sim\negthinspace (P \curlywedge Q)$ [by $\curlyvee$ introduction, from above].
+6. $(P \curlywedge Q) \curlyvee \sim\negthinspace (P \curlywedge Q)$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 4.3 and 5.5].
+7. If the supposition 1 is true, then 6 is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
+
+*Proof of part 2.*
+
+1. Suppose that $P \curlyvee \sim\negthinspace P,$ and $Q \curlyvee \sim\negthinspace Q.$
+2. $P \curlyvee \sim\negthinspace P$ [by $\curlywedge$ elimination, from the supposition 1].
+3. $Q \curlyvee \sim\negthinspace Q$ [by $\curlywedge$ elimination, from the supposition 1].
+4. Case: $P.$
+   1. $P \curlyvee Q$ [by $\curlyvee$ introduction, from the case 4].
+   2. $(P \curlyvee Q) \curlyvee \sim\negthinspace (P \curlyvee Q)$ [by $\curlyvee$ introduction, from above].
+5. Case: $\sim\negthinspace P.$
+   1. Case: $Q.$
+      1. $P \curlyvee Q$ [by $\curlyvee$ introduction, from the case 5.1].
+      2. $(P \curlyvee Q) \curlyvee \sim\negthinspace (P \curlyvee Q)$ [by $\curlyvee$ introduction, from above].
+   2. Case: $\sim\negthinspace Q.$
+      1. Suppose that $P \curlyvee Q.$
+      2. Case: $P.$
+         1. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 5 and the case 5.2.2].
+      3. Case: $Q.$
+         1. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 5.2 and the case 5.2.3].
+      4. $\sharp$ [by $\curlyvee$ elimination on the supposition 5.2.1. Both cases end with this statement: 5.2.2.1 and 5.2.3.1].
+      5. $\sim\negthinspace (P \curlyvee Q)$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 5.2.1].
+      6. $(P \curlyvee Q) \curlyvee \sim\negthinspace (P \curlyvee Q)$ [by $\curlyvee$ introduction, from above].
+   3. $(P \curlyvee Q) \curlyvee \sim\negthinspace (P \curlyvee Q)$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 5.1.2 and 5.2.6].
+6. $(P \curlyvee Q) \curlyvee \sim\negthinspace (P \curlyvee Q)$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 4.2 and 5.3].
+7. If the supposition 1 is true, then 6 is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
+
+*Proof of part 3.*
+
+1. Suppose that $P \curlyvee \sim\negthinspace P,$ and $Q \curlyvee \sim\negthinspace Q.$
+2. $P \curlyvee \sim\negthinspace P$ [by $\curlywedge$ elimination, from the supposition 1].
+3. $Q \curlyvee \sim\negthinspace Q$ [by $\curlywedge$ elimination, from the supposition 1].
+4. Case: $Q.$
+   1. $P \Rightarrow Q$ [by $\Rightarrow$ introduction, from the case 4].
+   2. $(P \Rightarrow Q) \curlyvee \sim\negthinspace (P \Rightarrow Q)$ [by $\curlyvee$ introduction, from above].
+5. Case: $\sim\negthinspace Q.$
+   1. Case: $P.$
+      1. Suppose that $P \Rightarrow Q.$
+      2. $Q$ [by $\Rightarrow$ elimination, from the supposition 5.1.1 and the case 5.1].
+      3. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 5 and 5.1.2].
+      4. $\sim\negthinspace (P \Rightarrow Q)$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 5.1.1].
+      5. $(P \Rightarrow Q) \curlyvee \sim\negthinspace (P \Rightarrow Q)$ [by $\curlyvee$ introduction, from above].
+   2. Case: $\sim\negthinspace P.$
+      1. Suppose that $P.$
+      2. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 5.2 and the supposition 5.2.1].
+      3. $Q$ [by $\sharp$ elimination, from above].
+      4. $P \Rightarrow Q$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 5.2.1].
+      5. $(P \Rightarrow Q) \curlyvee \sim\negthinspace (P \Rightarrow Q)$ [by $\curlyvee$ introduction, from above].
+   3. $(P \Rightarrow Q) \curlyvee \sim\negthinspace (P \Rightarrow Q)$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 5.1.5 and 5.2.5].
+6. $(P \Rightarrow Q) \curlyvee \sim\negthinspace (P \Rightarrow Q)$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.2 and 5.3].
+7. If the supposition 1 is true, then 6 is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
+
+*Proof of part 4.*
+
+1. Suppose that $P \curlyvee \sim\negthinspace P.$
+2. Case: $P.$
+   1. Suppose that $\sim\negthinspace P.$
+   2. $\sharp$ [by definitional $\Rightarrow$ elimination, from the supposition 2.1 and the case 2].
+   3. $\sim\sim\negthinspace P$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   4. $\sim\negthinspace P \curlyvee \sim\sim\negthinspace P$ [by $\curlyvee$ introduction, from above].
+3. Case: $\sim\negthinspace P.$
+   1. $\sim\negthinspace P \curlyvee \sim\sim\negthinspace P$ [by $\curlyvee$ introduction, from the case 3].
+4. $\sim\negthinspace P \curlyvee \sim\sim\negthinspace P$ [by $\curlyvee$ elimination on the supposition 1. Both cases end with this statement: 2.4 and 3.1].
+5. If the supposition 1 is true, then 4 is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
+
+*Proof of part 5.* By C4, where $H(L)$ is: it can be determined whether $P(X)$ for every component $X$ of $L.$
+
+1. Suppose that for every $X,$ it can be determined whether $P(X).$
+2. *Base.*
+   1. $P(X)$ for every component $X$ of $\varepsilon$ [C10, part 1].
+   2. $H(\varepsilon)$ [by $\curlyvee$ introduction, from above].
+3. *Step.*
+   1. Let $Y$ be anything and $L$ any tuple, and suppose that $H(L)$ (the induction hypothesis).
+   2. It can be determined whether $P(Y)$ [by $\bigwedge$ elimination, with $Y$ for $X,$ from the supposition 1].
+   3. It can be determined whether this is true: $P(Y),$ and $P(X)$ for every component $X$ of $L$ [part 1, from 3.2 and the supposition 3.1].
+   4. $P(X)$ for every component $X$ of $Y :: L$ if and only if $P(Y),$ and $P(X)$ for every component $X$ of $L$ [C10, part 2].
+   5. $H(Y :: L)$ [equivalence, from 3.3 and 3.4].
+   6. If $H(L),$ then $H(Y :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+   7. For every $Y$ and every tuple $L,$ if $H(L),$ then $H(Y :: L)$ [by $\bigwedge$ introduction, from above, announced in 3.1].
+4. $H(L)$ for every tuple $L$ [C4, from 2.2 and 3.7].
+5. If the supposition 1 is true, then $H(L)$ for every tuple $L$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
+
+*Proof of part 6.* By C4, where $H(L)$ is: it can be determined whether $P(X)$ for some component $X$ of $L.$
+
+1. Suppose that for every $X,$ it can be determined whether $P(X).$
+2. *Base.*
+   1. It is not true that $P(X)$ for some component $X$ of $\varepsilon$ [C10, part 3].
+   2. $H(\varepsilon)$ [by $\curlyvee$ introduction, from above].
+3. *Step.*
+   1. Let $Y$ be anything and $L$ any tuple, and suppose that $H(L)$ (the induction hypothesis).
+   2. It can be determined whether $P(Y)$ [by $\bigwedge$ elimination, with $Y$ for $X,$ from the supposition 1].
+   3. It can be determined whether this is true: $P(Y),$ or $P(X)$ for some component $X$ of $L$ [part 2, from 3.2 and the supposition 3.1].
+   4. $P(X)$ for some component $X$ of $Y :: L$ if and only if $P(Y),$ or $P(X)$ for some component $X$ of $L$ [C10, part 4].
+   5. $H(Y :: L)$ [equivalence, from 3.3 and 3.4].
+   6. If $H(L),$ then $H(Y :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+   7. For every $Y$ and every tuple $L,$ if $H(L),$ then $H(Y :: L)$ [by $\bigwedge$ introduction, from above, announced in 3.1].
+4. $H(L)$ for every tuple $L$ [C4, from 2.2 and 3.7].
+5. If the supposition 1 is true, then $H(L)$ for every tuple $L$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
+
+**The conditions that are used below.** All conditions that are defined by recursion below are built from the
+following ones, in the ways of C15:
+
+- $X$ is $Y$ [C9]; $X$ is a number, a sign, a mark, a symbol or a tuple [G1, S1].
+- $M$ is $Y :: L$ for some $Y$ and $L$ for which a further condition holds. This means that $M$ is not $\varepsilon,$ and that the condition holds for the first component of $M$ and for the rest of $M$ [C5, C7]. The first component and the rest are defined by T3: for $Y :: L,$ they are $Y$ and $L,$ and for $\varepsilon,$ they are $0.$ The forms $(Y, Z)$ and $(Y, Z, Z')$ are treated in the same way, one component after the other.
 - $X$ is a function symbol that is *given* or has already been introduced. The marks that have been introduced so far can be gone through one by one.
-- A condition that has already been defined by recursion.
-- *And, or, if …, then, not*, applied to such conditions.
-- *For every component* $X$ *of* $L,$ and *for some component* $X$ *of* $L,$ applied to such a condition on $X.$ By T3, the first is $1$ for $\varepsilon,$ and for $Y :: L$ if it is $1$ for $L$ and the condition holds for $Y.$ The second is $0$ for $\varepsilon,$ and $1$ for $Y :: L$ if it is $1$ for $L,$ or if the condition holds for $Y.$
+- A condition that has already been defined by recursion. It means that a certain number is $1$ (§1.1.3.4), and whether this is so can be determined [C9].
+
+#### 1.1.3.8 Negations
+
+**C16 (negations).**
+
+1. $\sim\negthinspace (P \curlyvee Q)$ if and only if $\sim\negthinspace P,$ and $\sim\negthinspace Q.$
+2. If $P \Rightarrow Q,$ and $\sim\negthinspace Q,$ then $\sim\negthinspace P.$
+
+*Proof of part 1.*
+
+1. *From left to right.*
+   1. Suppose that $\sim\negthinspace (P \curlyvee Q).$
+   2. Suppose that $P.$
+   3. $P \curlyvee Q$ [by $\curlyvee$ introduction, from the supposition 1.2].
+   4. $\sharp$ [by definitional $\Rightarrow$ elimination, from the supposition 1.1 and 1.3].
+   5. $\sim\negthinspace P$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 1.2].
+   6. Suppose that $Q.$
+   7. $P \curlyvee Q$ [by $\curlyvee$ introduction, from the supposition 1.6].
+   8. $\sharp$ [by definitional $\Rightarrow$ elimination, from the supposition 1.1 and 1.7].
+   9. $\sim\negthinspace Q$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 1.6].
+   10. $\sim\negthinspace P,$ and $\sim\negthinspace Q$ [by $\curlywedge$ introduction, from 1.5 and 1.9].
+   11. If $\sim\negthinspace (P \curlyvee Q),$ then $\sim\negthinspace P,$ and $\sim\negthinspace Q$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1.1].
+2. *From right to left.*
+   1. Suppose that $\sim\negthinspace P,$ and $\sim\negthinspace Q.$
+   2. Suppose that $P \curlyvee Q.$
+   3. Case: $P.$
+      1. $\sharp$ [by $\curlywedge$ elimination on the supposition 2.1, then definitional $\Rightarrow$ elimination, from the case 2.3].
+   4. Case: $Q.$
+      1. $\sharp$ [by $\curlywedge$ elimination on the supposition 2.1, then definitional $\Rightarrow$ elimination, from the case 2.4].
+   5. $\sharp$ [by $\curlyvee$ elimination on the supposition 2.2. Both cases end with this statement: 2.3.1 and 2.4.1].
+   6. $\sim\negthinspace (P \curlyvee Q)$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
+   7. If $\sim\negthinspace P,$ and $\sim\negthinspace Q,$ then $\sim\negthinspace (P \curlyvee Q)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+3. $\sim\negthinspace (P \curlyvee Q)$ if and only if $\sim\negthinspace P,$ and $\sim\negthinspace Q$ [by $\curlywedge$ introduction, from 1.11 and 2.7]. ∎
+
+*Proof of part 2.*
+
+1. Suppose that $P \Rightarrow Q,$ and $\sim\negthinspace Q.$
+2. Suppose that $P.$
+3. $Q$ [by $\curlywedge$ elimination on the supposition 1, then $\Rightarrow$ elimination, from the supposition 2].
+4. $\sharp$ [by $\curlywedge$ elimination on the supposition 1, then definitional $\Rightarrow$ elimination, from 3].
+5. $\sim\negthinspace P$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+6. If $P \Rightarrow Q,$ and $\sim\negthinspace Q,$ then $\sim\negthinspace P$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
 
 ### 1.1.4 Kinds, objects and lists
 
@@ -1080,7 +1739,7 @@ This subsection has three parts: *Kinds and objects* (§1.1.4.1), *Lists* (§1.1
 2. If $K$ is a kind, then the pair $(\text{list}, K)$ is a kind. Its first component is the mark *list*. It is read "list of $K$".
 
 **Of the kind** $K.$ What it means that something is ***of the kind*** $K$ is defined by recursion on the
-components of $K$ [C9]:
+components of $K$ [C12]:
 
 | Kind | Of this kind are |
 |---|---|
@@ -1113,76 +1772,50 @@ tuple all of whose components are of this form. It contains marks, and so it is 
 
 #### 1.1.4.3 Facts about lists
 
-**C12 (when a tuple is a list).** For every kind $K$:
+**C17 (when a tuple is a list).** For every kind $K$:
 
 1. $\varepsilon$ is of the kind list of $K.$
 2. $X :: L$ is of the kind list of $K$ if and only if $X$ is of the kind $K,$ and $L$ is of the kind list of $K.$
 
 *Proof of part 1.*
 
-1. Let $X$ be anything, and suppose that $X$ is a component of $\varepsilon.$
-2. $X$ is not a component of $\varepsilon$ [definition of *component*].
-3. $\sharp$ [by $\Rightarrow$ elimination, from 2 and the supposition 1].
-4. $X$ is of the kind $K$ [by $\sharp$ elimination, from above].
-5. If $X$ is a component of $\varepsilon,$ then $X$ is of the kind $K$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
-6. Every component of $\varepsilon$ is of the kind $K$ [by $\bigwedge$ introduction, from above, announced in 1].
-7. $\varepsilon$ is of the kind list of $K$ [definition of *of the kind*, from above]. ∎
+1. Let $K$ be any kind.
+2. Every component of $\varepsilon$ is of the kind $K$ [C10, part 1].
+3. $\varepsilon$ is of the kind list of $K$ [definition of *of the kind*, from above].
+4. This holds for every kind $K$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
 *Proof of part 2.*
 
-1. Let $X$ be anything, and $L$ any tuple.
-2. *From left to right.*
-   1. Suppose that $X :: L$ is of the kind list of $K.$
-   2. Every component of $X :: L$ is of the kind $K$ [definition of *of the kind*, from the supposition 2.1].
-   3. $X$ is a component of $X :: L$ [definition of *component*].
-   4. $X$ is of the kind $K$ [by $\bigwedge$ elimination, from 2.2 and 2.3].
-   5. Let $Y$ be any component of $L.$
-   6. $Y$ is a component of $X :: L$ [definition of *component*, from above].
-   7. $Y$ is of the kind $K$ [by $\bigwedge$ elimination, from 2.2 and 2.6].
-   8. Every component of $L$ is of the kind $K$ [by $\bigwedge$ introduction, from above, announced in 2.5].
-   9. $L$ is of the kind list of $K$ [definition of *of the kind*, from above].
-   10. $X$ is of the kind $K,$ and $L$ is of the kind list of $K$ [by $\curlywedge$ introduction, from 2.4 and 2.9].
-   11. If $X :: L$ is of the kind list of $K,$ then $X$ is of the kind $K,$ and $L$ is of the kind list of $K$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
-3. *From right to left.*
-   1. Suppose that $X$ is of the kind $K,$ and $L$ is of the kind list of $K.$
-   2. Every component of $L$ is of the kind $K$ [by $\curlywedge$ elimination on the supposition 3.1, then definition of *of the kind*].
-   3. Let $Y$ be anything, and suppose that $Y$ is a component of $X :: L.$
-   4. $Y$ is $X,$ or $Y$ is a component of $L$ [definition of *component*, from the supposition 3.3].
-   5. Case: $Y$ is $X.$
-      1. $Y$ is of the kind $K$ [by $\curlywedge$ elimination on the supposition 3.1, then equality, from the case 3.5].
-   6. Case: $Y$ is a component of $L.$
-      1. $Y$ is of the kind $K$ [by $\bigwedge$ elimination, from 3.2 and the case 3.6].
-   7. $Y$ is of the kind $K$ [by $\curlyvee$ elimination on 3.4. Both cases end with this statement: 3.5.1 and 3.6.1].
-   8. If $Y$ is a component of $X :: L,$ then $Y$ is of the kind $K$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.3].
-   9. Every component of $X :: L$ is of the kind $K$ [by $\bigwedge$ introduction, from above, announced in 3.3].
-   10. $X :: L$ is of the kind list of $K$ [definition of *of the kind*, from above].
-   11. If $X$ is of the kind $K,$ and $L$ is of the kind list of $K,$ then $X :: L$ is of the kind list of $K$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
-4. $X :: L$ is of the kind list of $K$ if and only if $X$ is of the kind $K,$ and $L$ is of the kind list of $K$ [by $\curlywedge$ introduction, from 2.11 and 3.11].
-5. This holds for every $X$ and every tuple $L$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+1. Let $K$ be any kind, $X$ anything, and $L$ any tuple.
+2. $X :: L$ is of the kind list of $K$ if and only if every component of $X :: L$ is of the kind $K$ [definition of *of the kind*].
+3. Every component of $X :: L$ is of the kind $K$ if and only if $X$ is of the kind $K,$ and every component of $L$ is of the kind $K$ [C10, part 2].
+4. $X :: L$ is of the kind list of $K$ if and only if $X$ is of the kind $K,$ and every component of $L$ is of the kind $K$ [equivalence, from 2 and 3].
+5. $X :: L$ is of the kind list of $K$ if and only if $X$ is of the kind $K,$ and $L$ is of the kind list of $K$ [definition of *of the kind*, from above].
+6. This holds for all $K,$ $X$ and $L$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
-In C13 to C15, $p$ stands for objects of the kind $K,$ and $s$ and $t$ for lists of $K.$
+In C18 to C20, $p$ stands for objects of the kind $K,$ and $s$ and $t$ for lists of $K.$
 
-**C13 (the forms of lists).** Every list of $K$ is $\varepsilon,$ or it is $p :: s$ for some $p$ and $s.$
+**C18 (the forms of lists).** Every list of $K$ is $\varepsilon,$ or it is $p :: s$ for some $p$ and $s.$
 
 *Proof.*
 
-1. Let $t$ be any list of $K.$
-2. $t$ is $\varepsilon,$ or $t$ is $X :: L$ for some $X$ and $L$ [C4].
+1. Let $K$ be any kind, and $t$ any list of $K.$
+2. $t$ is $\varepsilon,$ or $t$ is $X :: L$ for some $X$ and $L$ [C5].
 3. Case: $t$ is $\varepsilon.$
    1. $t$ is $\varepsilon,$ or $t$ is $p :: s$ for some $p$ and $s$ [by $\curlyvee$ introduction, from the case 3].
 4. Case: $t$ is $X :: L$ for some $X$ and $L.$ Take such $X$ and $L.$
    1. $X :: L$ is a list of $K$ [equality, from 1 and the choice in 4].
-   2. $X$ is of the kind $K,$ and $L$ is a list of $K$ [C12, part 2, from left to right, from above].
+   2. $X$ is of the kind $K,$ and $L$ is a list of $K$ [C17, part 2, from left to right, from above].
    3. $t$ is $p :: s$ for some $p$ and $s$ [by $\curlywedge$ elimination on 4.2, then $\bigvee$ introduction, twice, with $X$ for $p$ and $L$ for $s,$ from the choice in 4].
    4. $t$ is $\varepsilon,$ or $t$ is $p :: s$ for some $p$ and $s$ [by $\curlyvee$ introduction, from above].
    5. $t$ is $\varepsilon,$ or $t$ is $p :: s$ for some $p$ and $s$ [by $\bigvee$ elimination, twice, which ends the choice in 4, from above. The letters $X$ and $L$ are not free in this statement].
 5. $t$ is $\varepsilon,$ or $t$ is $p :: s$ for some $p$ and $s$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.1 and 4.5].
-6. This holds for every list $t$ of $K$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+6. This holds for every kind $K$ and every list $t$ of $K$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
-**C14 (induction on lists).** Suppose that $H(\varepsilon),$ and that for every $p$ and $s,$ if $H(s),$ then
+**C19 (induction on lists).** Suppose that $H(\varepsilon),$ and that for every $p$ and $s,$ if $H(s),$ then
 $H(p :: s).$ Then $H(s)$ for every list $s$ of $K.$
 
-*Proof.* Let $H'(L)$ be: if $L$ is a list of $K,$ then $H(L).$
+*Proof.* Let $K$ be any kind, and let $H'(L)$ be: if $L$ is a list of $K,$ then $H(L).$
 
 1. Suppose that $H(\varepsilon),$ and that for every $p$ and $s,$ if $H(s),$ then $H(p :: s).$
 2. *Base.*
@@ -1190,21 +1823,21 @@ $H(p :: s).$ Then $H(s)$ for every list $s$ of $K.$
 3. *Step.*
    1. Let $X$ be anything and $L$ any tuple, and suppose that $H'(L)$ (the induction hypothesis).
    2. Suppose that $X :: L$ is a list of $K.$
-   3. $X$ is of the kind $K,$ and $L$ is a list of $K$ [C12, part 2, from left to right, from the supposition 3.2].
+   3. $X$ is of the kind $K,$ and $L$ is a list of $K$ [C17, part 2, from left to right, from the supposition 3.2].
    4. $H(L)$ [by $\curlywedge$ elimination on 3.3, then $\Rightarrow$ elimination, from the supposition 3.1].
    5. If $H(L),$ then $H(X :: L)$ [by $\curlywedge$ elimination on the supposition 1 and on 3.3, then $\bigwedge$ elimination, with $X$ for $p$ and $L$ for $s$].
    6. $H(X :: L)$ [by $\Rightarrow$ elimination, from 3.5 and 3.4].
    7. $H'(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.2].
    8. If $H'(L),$ then $H'(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
    9. For every $X$ and every tuple $L,$ if $H'(L),$ then $H'(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 3.1].
-4. $H'(L)$ for every tuple $L$ [C3, from 2.1 and 3.9].
+4. $H'(L)$ for every tuple $L$ [C4, from 2.1 and 3.9].
 5. Let $s$ be any list of $K.$
 6. If $s$ is a list of $K,$ then $H(s)$ [by $\bigwedge$ elimination, from 4, because every list is a tuple].
 7. $H(s)$ [by $\Rightarrow$ elimination, from 6 and 5].
 8. $H(s)$ for every list $s$ of $K$ [by $\bigwedge$ introduction, from above, announced in 5].
 9. If the supposition 1 is true, then $H(s)$ for every list $s$ of $K$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
 
-**C15 (recursion on lists).** Suppose that $Z$ is a number, a sign or a tuple, and so is $R(X, L, Y)$ for all
+**C20 (recursion on lists).** Suppose that $Z$ is a number, a sign or a tuple, and so is $R(X, L, Y)$ for all
 $X,$ $Y$ and all tuples $L.$ Then $E(s)$ can be defined for every list $s$ of $K$ so that:
 
 1. $E(\varepsilon)$ is $Z.$
@@ -1212,12 +1845,12 @@ $X,$ $Y$ and all tuples $L.$ Then $E(s)$ can be defined for every list $s$ of $K
 
 $E$ can also have a second argument, as in T3.
 
-*Proof.* Let $E$ be defined by T3: $E(\varepsilon)$ is $Z.$ $E(X :: L)$ is $R(X, L, E(L))$ if $X :: L$ is a list
-of $K,$ and $0$ if it is not.
+*Proof.* Let $K$ be any kind. Let $E$ be defined by T3: $E(\varepsilon)$ is $Z.$ $E(X :: L)$ is $R(X, L, E(L))$ if
+$X :: L$ is a list of $K,$ and $0$ if it is not.
 
 1. $E(\varepsilon)$ is $Z$ [definition of $E$].
 2. Let $p$ be any object of the kind $K,$ and $s$ any list of $K.$
-3. $p :: s$ is a list of $K$ [C12, part 2, from right to left].
+3. $p :: s$ is a list of $K$ [C17, part 2, from right to left].
 4. $E(p :: s)$ is $R(p, s, E(s))$ [definition of $E,$ from above].
 5. $E(p :: s)$ is $R(p, s, E(s))$ for every $p$ and $s$ [by $\bigwedge$ introduction, from above, announced in 2]. ∎
 
@@ -1230,7 +1863,7 @@ This subsection has seven parts: *Letters for objects* (§1.1.5.1), *Function sy
 From here to §1.1.7, we define the language in which we make exact statements about objects. Like the language
 of $\mathbf T,$ it has exact rules, but it belongs to the Description. We call it ***our formal language***. It
 consists of marks and of tuples. So what is *given* about tuples also applies to it, and its definition relies on
-facts such as C6 and C9. This is why these facts are proved in English, before the language is defined. Our
+facts such as C7 and C12. This is why these facts are proved in English, before the language is defined. Our
 formal language speaks only about objects, and not about all signs and tuples. The reasons are explained in
 §1.1.8.9.
 
@@ -1253,7 +1886,7 @@ The text says which kind is meant. Apart from the kind, letters for objects are 
 | $(\varphi, 1, K),$ $(\varphi, 2, K)$ and $(\varphi, 3, K)$ | also $\varphi',$ $\varphi''$ and $\varphi'''$ |
 
 For example, $(k, 2, \text{number})$ is written $k_2$ or $k''.$ Both are the same letter. Since every number can
-be an index, there is always a letter that has not been used yet.
+be an index, there is always a letter that has not been used yet. This is proved in §1.1.7.5 [C29, part 4].
 
 #### 1.1.5.2 Function symbols
 
@@ -1296,52 +1929,120 @@ A tuple $L$ ***fits*** a domain $\Theta$ in exactly the following two cases:
 2. $L$ is $X :: L',$ $\Theta$ is $K :: \Theta',$ $X$ is a term of the kind $K,$ and $L'$ fits $\Theta'.$
 
 Whether a tuple is a term depends only on itself and on which of its components are terms. So this is a
-definition by recursion on components [C9].
+definition by recursion on components [C12].
 
 The components of $L$ are called the ***arguments*** of $F$ in the term $F :: L.$ There is one for each component of
 the domain, and it has exactly the kind that the domain requires.
 
-**C16 (terms can be read in only one way).**
+**C21 (terms can be read in only one way).**
 
 1. If $(\varphi, n, K)$ is a letter for objects, and $F$ is a function symbol, then $(\varphi, n, K)$ is not $F :: L.$
 2. Each term has exactly one kind.
+3. If $F :: L$ is a term, where $F$ is a function symbol, then $L$ fits the domain of $F,$ every component of $L$ is a term, and the domain of $F$ is the tuple of the kinds of the components of $L.$
 
-By C6, the parts of a term are determined too: $\varphi,$ $n$ and $K$ in $(\varphi, n, K),$ and $F$ and $L$ in
+By C7, the parts of a term are determined too: $\varphi,$ $n$ and $K$ in $(\varphi, n, K),$ and $F$ and $L$ in
 $F :: L.$
 
 *Proof of part 1.*
 
 1. Let $(\varphi, n, K)$ be any letter for objects, $F$ any function symbol, and $L$ any tuple.
 2. Suppose that $(\varphi, n, K)$ is $F :: L.$
-3. $\varphi$ is $F,$ and $(n, K)$ is $L$ [C6, part 1, from left to right, from the supposition 2].
+3. $\varphi$ is $F,$ and $(n, K)$ is $L$ [C7, part 1, from left to right, from the supposition 2].
 4. $\varphi$ is $F$ [by $\curlywedge$ elimination, from above].
 5. $\varphi$ is a sign [definition of *letter for objects*].
-6. $F$ is a tuple [definition of *function symbol*], so $F$ is not a sign [G1].
-7. $\varphi$ is not $F$ [equality, from 5 and 6].
-8. $\sharp$ [by $\Rightarrow$ elimination, from 7 and 4].
-9. $(\varphi, n, K)$ is not $F :: L$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
-10. This holds for all $(\varphi, n, K),$ $F$ and $L$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+6. $F$ is a tuple [definition of *function symbol*].
+7. If $F$ is a tuple, then $F$ is not a sign [G1].
+8. $F$ is not a sign [by $\Rightarrow$ elimination, from 7 and 6].
+9. $\varphi$ is not $F$ [C8, part 2, where $P(X)$ is: $X$ is a sign, from 5 and 8].
+10. $\sharp$ [by definitional $\Rightarrow$ elimination, from 9 and 4].
+11. $(\varphi, n, K)$ is not $F :: L$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+12. This holds for all $(\varphi, n, K),$ $F$ and $L$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
 *Proof of part 2.* Definition 1.1 gives each term a kind. It remains to show that there is only one.
 
 1. Let $X$ be any term, and suppose that $X$ has the kinds $K$ and $K'.$
-2. $X$ is a letter for objects $(\varphi, n, K_1),$ or $X$ is $F :: L$ for some function symbol $F$ [Definition 1.1].
-3. Case: $X$ is a letter for objects $(\varphi, n, K_1)$ for some $\varphi,$ $n$ and $K_1.$ Take such $\varphi,$ $n$ and $K_1.$
-   1. $X$ is not $F :: L$ for any function symbol $F$ [part 1].
-   2. $K$ is $K_1$ [by $\curlywedge$ elimination on the supposition 1, then Definition 1.1, from 3.1 and C6, part 3].
-   3. $K'$ is $K_1$ [by $\curlywedge$ elimination on the supposition 1, then Definition 1.1, from 3.1 and C6, part 3].
-   4. $K$ is $K'$ [equality, from 3.2 and 3.3].
-   5. $K$ is $K'$ [by $\bigvee$ elimination, three times, which ends the choice in 3, from above. The letters $\varphi,$ $n$ and $K_1$ are not free in this statement].
-4. Case: $X$ is $F :: L$ for some function symbol $F$ and some $L.$ Take such $F$ and $L.$
-   1. $X$ is not a letter for objects [part 1].
-   2. $K$ is the codomain of $F$ [by $\curlywedge$ elimination on the supposition 1, then Definition 1.1, from 4.1 and C6, part 1, from left to right].
-   3. $K'$ is the codomain of $F$ [by $\curlywedge$ elimination on the supposition 1, then Definition 1.1, from 4.1 and C6, part 1, from left to right].
-   4. $F$ has only one codomain [C6, part 3].
-   5. $K$ is $K'$ [equality, from 4.2, 4.3 and 4.4].
-   6. $K$ is $K'$ [by $\bigvee$ elimination, twice, which ends the choice in 4, from above. The letters $F$ and $L$ are not free in this statement].
-5. $K$ is $K'$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.5 and 4.6].
-6. If $X$ has the kinds $K$ and $K',$ then $K$ is $K'$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
-7. This holds for every term $X$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+2. $X$ is $(\varphi, n, K)$ for some $\varphi$ and $n,$ or $X$ is $F :: L$ for some $F$ and $L,$ where $K$ is the codomain of $F$ [by $\curlywedge$ elimination on the supposition 1, then Definition 1.1].
+3. $X$ is $(\varphi', n', K')$ for some $\varphi'$ and $n',$ or $X$ is $F' :: L'$ for some $F'$ and $L',$ where $K'$ is the codomain of $F'$ [by $\curlywedge$ elimination on the supposition 1, then Definition 1.1].
+4. Case: $X$ is $(\varphi, n, K)$ for some $\varphi$ and $n.$ Take such $\varphi$ and $n.$
+   1. Case: $X$ is $(\varphi', n', K')$ for some $\varphi'$ and $n'.$ Take such $\varphi'$ and $n'.$
+      1. $(\varphi, n, K)$ is $(\varphi', n', K')$ [equality, from the choice in 4 and the choice in 4.1].
+      2. $\varphi$ is $\varphi',$ $n$ is $n',$ and $K$ is $K'$ [C7, part 3, from above].
+      3. $K$ is $K'$ [by $\curlywedge$ elimination, from above].
+      4. $K$ is $K'$ [by $\bigvee$ elimination, twice, which ends the choice in 4.1, from above. The letters $\varphi'$ and $n'$ are not free in this statement].
+   2. Case: $X$ is $F' :: L'$ for some $F'$ and $L',$ where $K'$ is the codomain of $F'.$ Take such $F'$ and $L'.$
+      1. $(\varphi, n, K)$ is $F' :: L'$ [by $\curlywedge$ elimination on the choice in 4.2, then equality, from the choice in 4].
+      2. $(\varphi, n, K)$ is not $F' :: L'$ [part 1].
+      3. $\sharp$ [by definitional $\Rightarrow$ elimination, from 4.2.2 and 4.2.1].
+      4. $K$ is $K'$ [by $\sharp$ elimination, from above].
+      5. $K$ is $K'$ [by $\bigvee$ elimination, twice, which ends the choice in 4.2, from above. The letters $F'$ and $L'$ are not free in this statement].
+   3. $K$ is $K'$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.1.4 and 4.2.5].
+   4. $K$ is $K'$ [by $\bigvee$ elimination, twice, which ends the choice in 4, from above. The letters $\varphi$ and $n$ are not free in this statement].
+5. Case: $X$ is $F :: L$ for some $F$ and $L,$ where $K$ is the codomain of $F.$ Take such $F$ and $L.$
+   1. Case: $X$ is $(\varphi', n', K')$ for some $\varphi'$ and $n'.$ Take such $\varphi'$ and $n'.$
+      1. $(\varphi', n', K')$ is $F :: L$ [by $\curlywedge$ elimination on the choice in 5, then equality, from the choice in 5.1].
+      2. $(\varphi', n', K')$ is not $F :: L$ [part 1].
+      3. $\sharp$ [by definitional $\Rightarrow$ elimination, from 5.1.2 and 5.1.1].
+      4. $K$ is $K'$ [by $\sharp$ elimination, from above].
+      5. $K$ is $K'$ [by $\bigvee$ elimination, twice, which ends the choice in 5.1, from above. The letters $\varphi'$ and $n'$ are not free in this statement].
+   2. Case: $X$ is $F' :: L'$ for some $F'$ and $L',$ where $K'$ is the codomain of $F'.$ Take such $F'$ and $L'.$
+      1. $F :: L$ is $F' :: L'$ [by $\curlywedge$ elimination on the choice in 5 and on the choice in 5.2, then equality].
+      2. $F$ is $F',$ and $L$ is $L'$ [C7, part 1, from left to right, from above].
+      3. The codomain of $F$ is the codomain of $F'$ [by $\curlywedge$ elimination on 5.2.2, then equality].
+      4. $K$ is $K'$ [by $\curlywedge$ elimination on the choice in 5 and on the choice in 5.2, then equality, from 5.2.3].
+      5. $K$ is $K'$ [by $\bigvee$ elimination, twice, which ends the choice in 5.2, from above. The letters $F'$ and $L'$ are not free in this statement].
+   3. $K$ is $K'$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 5.1.5 and 5.2.5].
+   4. $K$ is $K'$ [by $\bigvee$ elimination, twice, which ends the choice in 5, from above. The letters $F$ and $L$ are not free in this statement].
+6. $K$ is $K'$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 4.4 and 5.4].
+7. If $X$ has the kinds $K$ and $K',$ then $K$ is $K'$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+8. This holds for every term $X$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 3.* By C4. $D(Z)$ is the kind of $Z$ if $Z$ is a term, and $0$ if it is not. $\bar D(L)$ is defined from
+$D$ as in C13. "The assertion for $L$ and $\Theta$" means: every component of $L$ is a term, and $\Theta$ is
+$\bar D(L).$ $H(\Theta)$ is: for every tuple $L,$ if $L$ fits $\Theta,$ then the assertion for $L$ and $\Theta.$
+
+1. *Base.*
+   1. Let $L$ be any tuple, and suppose that $L$ fits $\varepsilon.$
+   2. $L$ is $\varepsilon$ [definition of *fits*, from the supposition 1.1].
+   3. Every component of $\varepsilon$ is a term [C10, part 1].
+   4. $\bar D(\varepsilon)$ is $\varepsilon$ [definition of $\bar D$].
+   5. Every component of $L$ is a term [equality, from 1.2 and 1.3].
+   6. $\varepsilon$ is $\bar D(L)$ [equality, from 1.2 and 1.4].
+   7. The assertion for $L$ and $\varepsilon$ [by $\curlywedge$ introduction, from 1.5 and 1.6].
+   8. If $L$ fits $\varepsilon,$ then the assertion for $L$ and $\varepsilon$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1.1].
+   9. $H(\varepsilon)$ [by $\bigwedge$ introduction, from above, announced in 1.1].
+2. *Step.*
+   1. Let $K$ be anything and $\Theta$ any tuple, and suppose that $H(\Theta)$ (the induction hypothesis).
+   2. Let $L$ be any tuple, and suppose that $L$ fits $K :: \Theta.$
+   3. $L$ is $X :: L'$ for some term $X$ of the kind $K$ and some tuple $L'$ that fits $\Theta$ [definition of *fits*, from the supposition 2.2]. Take such $X$ and $L'.$
+   4. The assertion for $L'$ and $\Theta$ [by $\curlywedge$ elimination on the choice in 2.3, then $\bigwedge$ elimination, with $L'$ for $L,$ from the supposition 2.1].
+   5. $X$ is a term, and every component of $L'$ is a term [by $\curlywedge$ elimination on the choice in 2.3 and on 2.4, then $\curlywedge$ introduction].
+   6. Every component of $X :: L'$ is a term [C10, part 2, from right to left, from above].
+   7. Every component of $L$ is a term [by $\curlywedge$ elimination on the choice in 2.3, then equality, from 2.6].
+   8. $\bar D(X :: L')$ is $D(X) :: \bar D(L')$ [definition of $\bar D$].
+   9. $D(X)$ is $K$ [by $\curlywedge$ elimination on the choice in 2.3, then definition of $D$].
+   10. $K :: \Theta$ is $\bar D(L)$ [by $\curlywedge$ elimination on the choice in 2.3 and on 2.4, then equality, from 2.8 and 2.9].
+   11. The assertion for $L$ and $K :: \Theta$ [by $\curlywedge$ introduction, from 2.7 and 2.10].
+   12. The assertion for $L$ and $K :: \Theta$ [by $\bigvee$ elimination, twice, which ends the choice in 2.3, from above. The letters $X$ and $L'$ are not free in this statement].
+   13. If $L$ fits $K :: \Theta,$ then the assertion for $L$ and $K :: \Theta$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
+   14. $H(K :: \Theta)$ [by $\bigwedge$ introduction, from above, announced in 2.2].
+   15. If $H(\Theta),$ then $H(K :: \Theta)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   16. For every $K$ and every tuple $\Theta,$ if $H(\Theta),$ then $H(K :: \Theta)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. $H(\Theta)$ for every tuple $\Theta$ [C4, from 1.9 and 2.16].
+4. Let $F$ be any function symbol and $L$ any tuple, and suppose that $F :: L$ is a term.
+5. $F :: L$ is a letter for objects, or $F :: L$ is $F' :: L'$ for some $F'$ and $L',$ where $L'$ fits the domain of $F'$ [Definition 1.1, from the supposition 4].
+6. Case: $F :: L$ is a letter for objects.
+   1. $F :: L$ is not a letter for objects [part 1].
+   2. $\sharp$ [by definitional $\Rightarrow$ elimination, from 6.1 and the case 6].
+   3. $L$ fits the domain of $F$ [by $\sharp$ elimination, from above].
+7. Case: $F :: L$ is $F' :: L'$ for some $F'$ and $L',$ where $L'$ fits the domain of $F'.$ Take such $F'$ and $L'.$
+   1. $F$ is $F',$ and $L$ is $L'$ [by $\curlywedge$ elimination on the choice in 7, then C7, part 1, from left to right].
+   2. $L$ fits the domain of $F$ [by $\curlywedge$ elimination on 7.1 and on the choice in 7, then equality].
+   3. $L$ fits the domain of $F$ [by $\bigvee$ elimination, twice, which ends the choice in 7, from above. The letters $F'$ and $L'$ are not free in this statement].
+8. $L$ fits the domain of $F$ [by $\curlyvee$ elimination on 5. Both cases end with this statement: 6.3 and 7.3].
+9. The assertion for $L$ and the domain of $F$ [by $\bigwedge$ elimination, twice, with the domain of $F$ for $\Theta,$ from 3 and 8].
+10. $L$ fits the domain of $F,$ and the assertion for $L$ and the domain of $F$ [by $\curlywedge$ introduction, from 8 and 9].
+11. If $F :: L$ is a term, then 10 is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 4].
+12. This holds for every function symbol $F$ and every tuple $L$ [by $\bigwedge$ introduction, from above, announced in 4]. ∎
 
 #### 1.1.5.4 How terms are written
 
@@ -1393,22 +2094,22 @@ But $k :: s$ is not a term, because $k$ has the kind number, and not the kind sy
 A term stands for an object as soon as it is fixed for which objects its letters
 stand. This is made exact as follows.
 
-An ***assignment*** $\alpha$ is a tuple whose components are pairs $(k, p)$ of a letter for objects and an
+An ***assignment*** $\alpha$ is a tuple of pairs $(k, p)$ of a letter for objects and an
 object of its kind. The ***value*** $Y^\alpha$ of a term $Y$ under $\alpha$ is defined by recursion on
-components [C9]:
+components [C12]:
 
-- If $Y$ is a letter, and $(Y, p)$ is the first pair for $Y$ in $\alpha,$ then $Y^\alpha$ is $p.$ If there is none, then $Y^\alpha$ is $0,$ $\lambda$ or $\varepsilon,$ depending on whether the kind of $Y$ is number, symbol, or a kind of lists.
-- If $Y$ is $F :: L,$ then $Y^\alpha$ is $\hat F(L^\alpha).$ Here, $L^\alpha$ is the tuple with $Z^\alpha$ in place of each component $Z$ of $L$ [C10], and $\hat F(L^\alpha)$ is the value of $F$ for this tuple.
+- If $Y$ is a letter, and $(Y, p)$ is the *first pair for* $Y$ in $\alpha$ (§1.1.3.6), then $Y^\alpha$ is $p.$ If there is none, then $Y^\alpha$ is $0,$ $\lambda$ or $\varepsilon,$ depending on whether the kind of $Y$ is number, symbol, or a kind of lists.
+- If $Y$ is $F :: L,$ then $Y^\alpha$ is $\hat F(L^\alpha).$ Here, $L^\alpha$ is the tuple with $Z^\alpha$ in place of each component $Z$ of $L$ [C13], and $\hat F(L^\alpha)$ is the value of $F$ for this tuple.
 
 The *value* $\hat F(M)$ of a function symbol $F$ for a tuple $M$ of objects is found with the table in §1.1.5.2,
 or with the definition of $F$ (§1.1.6.6), for every $M$ that *matches* the domain of $F.$ For any other $M,$
-$\hat F(M)$ is $0.$ This is never needed, as C18 shows. A tuple $M$ ***matches*** a domain $\Theta$ in exactly the
+$\hat F(M)$ is $0.$ This is never needed [C23, part 7]. A tuple $M$ ***matches*** a domain $\Theta$ in exactly the
 following two cases:
 
 1. $M$ and $\Theta$ are both $\varepsilon.$
 2. $M$ is $p :: M',$ $\Theta$ is $K :: \Theta',$ $p$ is an object of the kind $K,$ and $M'$ matches $\Theta'.$
 
-That $Y^\alpha$ is always defined, and is an object of the kind of $Y,$ is proved in §1.1.6.7 [C18].
+That $Y^\alpha$ is always defined, and is an object of the kind of $Y,$ is proved in §1.1.6.7 [C23].
 
 **Example.** Let $\alpha$ be $((k, 2)).$ The value of $k\texttt{+1}$ under $\alpha$ is $3,$ and the value of
 $k\texttt{+1} :: \varepsilon$ is the list $(3).$
@@ -1416,88 +2117,95 @@ $k\texttt{+1} :: \varepsilon$ is the list $(3).$
 #### 1.1.5.6 Replacing letters
 
 **Letters in a term.** That a letter for objects $k$ ***stands in*** a term $Y$ is defined by recursion on
-components [C9]:
+components [C12]:
 
 - If $Y$ is a letter, then $k$ stands in $Y$ if $k$ is $Y.$
 - If $Y$ is $F :: L,$ then $k$ stands in $Y$ if it stands in a component of $L.$
 
-**Replacing letters.** A ***replacement*** $\sigma$ is a tuple whose components are pairs $(k, X)$ of a letter
+**Replacing letters.** A ***replacement*** $\sigma$ is a tuple of pairs $(k, X)$ of a letter
 for objects and a term of the same kind. The result $Y[\sigma]$ of carrying it out in a term $Y$ is defined by
-recursion on components [C9]:
+recursion on components [C12]:
 
 - If $Y$ is a letter, and $(Y, X)$ is the *first pair for* $Y$ in $\sigma$ (§1.1.3.6), then $Y[\sigma]$ is $X.$ If there is none, then $Y[\sigma]$ is $Y.$
-- If $Y$ is $F :: L,$ then $Y[\sigma]$ is $F :: L[\sigma].$ Here, $L[\sigma]$ is the tuple with $Z[\sigma]$ in place of each component $Z$ of $L$ [C10].
+- If $Y$ is $F :: L,$ then $Y[\sigma]$ is $F :: L[\sigma].$ Here, $L[\sigma]$ is the tuple with $Z[\sigma]$ in place of each component $Z$ of $L$ [C13].
 
 If $\sigma$ is $((k, X)),$ we write $Y[X/k].$ If $\sigma$ is $((j, X), (k, Z)),$ we write $Y[X/j, Z/k],$ and
 likewise for more pairs. All letters are replaced at the same time.
 
-**C17 (replacing letters in a term).** Let $\sigma$ be a replacement.
+**C22 (replacing letters in a term).** Let $\sigma$ be a replacement.
 
 1. If $L$ fits a domain $\Theta,$ and $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L,$ then $L[\sigma]$ fits $\Theta.$
 2. If $Y$ is a term, then $Y[\sigma]$ is a term of the same kind as $Y.$
 
-*Proof of part 1.* By C3, where $H(L)$ is the statement of part 1 for $L$ and every $\Theta.$
+*Proof of part 1.* By C4, where $H(\Theta)$ is: for every tuple $L,$ if $L$ fits $\Theta,$ and $Z[\sigma]$ is a term of
+the same kind as $Z$ for every component $Z$ of $L,$ then $L[\sigma]$ fits $\Theta.$
 
-1. *Base.*
-   1. Let $\Theta$ be any domain. Suppose that $\varepsilon$ fits $\Theta,$ and that $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $\varepsilon.$
-   2. $\varepsilon[\sigma]$ is $\varepsilon$ [definition of $L[\sigma]$].
-   3. $\varepsilon[\sigma]$ fits $\Theta$ [by $\curlywedge$ elimination on the supposition 1.1, then equality, from 1.2].
-   4. If the supposition 1.1 is true, then $\varepsilon[\sigma]$ fits $\Theta$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1.1].
-   5. $H(\varepsilon)$ [by $\bigwedge$ introduction, from above, announced in 1.1].
-2. *Step.*
-   1. Let $X$ be anything and $L$ any tuple, and suppose that $H(L)$ (the induction hypothesis).
-   2. Let $\Theta$ be any domain. Suppose that $X :: L$ fits $\Theta,$ and that $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $X :: L.$
-   3. $\Theta$ is $K :: \Theta'$ for some $K$ and $\Theta',$ where $X$ is a term of the kind $K,$ and $L$ fits $\Theta'$ [by $\curlywedge$ elimination on the supposition 2.2, then definition of *fits*]. Take such $K$ and $\Theta'.$
-   4. $X$ is a component of $X :: L$ [definition of *component*].
-   5. $X[\sigma]$ is a term of the same kind as $X$ [by $\curlywedge$ elimination on the supposition 2.2, then $\bigwedge$ elimination, with $X$ for $Z,$ from 2.4].
-   6. $X[\sigma]$ is a term of the kind $K$ [by $\curlywedge$ elimination on the choice in 2.3, then equality, from 2.5].
-   7. Let $Z$ be any component of $L.$
-   8. $Z$ is a component of $X :: L$ [definition of *component*, from above].
-   9. $Z[\sigma]$ is a term of the same kind as $Z$ [by $\curlywedge$ elimination on the supposition 2.2, then $\bigwedge$ elimination, from 2.8].
-   10. $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, from above, announced in 2.7].
-   11. $L$ fits $\Theta',$ and $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L$ [by $\curlywedge$ elimination on the choice in 2.3, then $\curlywedge$ introduction, from 2.10].
-   12. If 2.11 is true, then $L[\sigma]$ fits $\Theta'$ [by $\bigwedge$ elimination, with $\Theta'$ for $\Theta,$ from the supposition 2.1].
-   13. $L[\sigma]$ fits $\Theta'$ [by $\Rightarrow$ elimination, from 2.12 and 2.11].
-   14. $X[\sigma] :: L[\sigma]$ fits $K :: \Theta'$ [definition of *fits*, from 2.6 and 2.13].
-   15. $(X :: L)[\sigma]$ fits $\Theta$ [by $\curlywedge$ elimination on the choice in 2.3, then definition of $L[\sigma],$ from 2.14].
-   16. $(X :: L)[\sigma]$ fits $\Theta$ [by $\bigvee$ elimination, twice, which ends the choice in 2.3, from above. The letters $K$ and $\Theta'$ are not free in this statement].
-   17. If the supposition 2.2 is true, then $(X :: L)[\sigma]$ fits $\Theta$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
-   18. $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.2].
-   19. If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
-   20. For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
-3. $H(L)$ for every tuple $L$ [C3, from 1.5 and 2.20]. ∎
+1. Let $\sigma$ be any replacement.
+2. *Base.*
+   1. Let $L$ be any tuple. Suppose that $L$ fits $\varepsilon,$ and that $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L.$
+   2. $L$ is $\varepsilon$ [by $\curlywedge$ elimination on the supposition 2.1, then definition of *fits*].
+   3. $\varepsilon[\sigma]$ is $\varepsilon$ [definition of $L[\sigma]$].
+   4. $L[\sigma]$ is $\varepsilon$ [equality, from 2.2 and 2.3].
+   5. $L[\sigma]$ fits $\varepsilon$ [definition of *fits*, from above].
+   6. If the supposition 2.1 is true, then $L[\sigma]$ fits $\varepsilon$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   7. $H(\varepsilon)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. *Step.*
+   1. Let $K$ be anything and $\Theta$ any tuple, and suppose that $H(\Theta)$ (the induction hypothesis).
+   2. Let $L$ be any tuple. Suppose that $L$ fits $K :: \Theta,$ and that $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L.$
+   3. $L$ is $X :: L'$ for some term $X$ of the kind $K$ and some tuple $L'$ that fits $\Theta$ [by $\curlywedge$ elimination on the supposition 3.2, then definition of *fits*]. Take such $X$ and $L'.$
+   4. $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $X :: L'$ [by $\curlywedge$ elimination on the supposition 3.2 and on the choice in 3.3, then equality].
+   5. $X[\sigma]$ is a term of the same kind as $X,$ and $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L'$ [C10, part 2, from left to right, from above].
+   6. $X[\sigma]$ is a term of the kind $K$ [by $\curlywedge$ elimination on 3.5 and on the choice in 3.3, then equality].
+   7. $L'$ fits $\Theta,$ and $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L'$ [by $\curlywedge$ elimination on the choice in 3.3 and on 3.5, then $\curlywedge$ introduction].
+   8. If 3.7 is true, then $L'[\sigma]$ fits $\Theta$ [by $\bigwedge$ elimination, with $L'$ for $L,$ from the supposition 3.1].
+   9. $L'[\sigma]$ fits $\Theta$ [by $\Rightarrow$ elimination, from 3.8 and 3.7].
+   10. $(X :: L')[\sigma]$ is $X[\sigma] :: L'[\sigma]$ [definition of $L[\sigma]$].
+   11. $L[\sigma]$ is $X[\sigma] :: L'[\sigma]$ [by $\curlywedge$ elimination on the choice in 3.3, then equality, from 3.10].
+   12. $L[\sigma]$ fits $K :: \Theta$ [definition of *fits*, from 3.6, 3.9 and 3.11].
+   13. $L[\sigma]$ fits $K :: \Theta$ [by $\bigvee$ elimination, twice, which ends the choice in 3.3, from above. The letters $X$ and $L'$ are not free in this statement].
+   14. If the supposition 3.2 is true, then $L[\sigma]$ fits $K :: \Theta$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.2].
+   15. $H(K :: \Theta)$ [by $\bigwedge$ introduction, from above, announced in 3.2].
+   16. If $H(\Theta),$ then $H(K :: \Theta)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+   17. For every $K$ and every tuple $\Theta,$ if $H(\Theta),$ then $H(K :: \Theta)$ [by $\bigwedge$ introduction, from above, announced in 3.1].
+4. $H(\Theta)$ for every tuple $\Theta$ [C4, from 2.7 and 3.17].
+5. This holds for every replacement $\sigma$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
-*Proof of part 2.* By C8, where $H(Y)$ is the statement of part 2 for $Y.$
+*Proof of part 2.* Let $\sigma$ be any replacement. The proof is by C11, where $H(Y)$ is the
+statement of part 2 for $Y.$
 
 1. Let $Y$ be any tuple, and suppose that $H(Z)$ for every component $Z$ of $Y$ that is a tuple (the induction hypothesis).
 2. Suppose that $Y$ is a term.
-3. $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [Definition 1.1].
+3. $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [Definition 1.1, from the supposition 2].
 4. Case: $Y$ is a letter for objects.
-   1. There is a first pair for $Y$ in $\sigma,$ or there is none [definition of *first pair for*].
-   2. Case: there is a first pair for $Y$ in $\sigma.$
-      1. $Y[\sigma]$ is a term of the same kind as $Y$ [definition of *replacement*].
-   3. Case: there is no first pair for $Y$ in $\sigma.$
-      1. $Y[\sigma]$ is $Y$ [definition of $Y[\sigma]$], so $Y[\sigma]$ is a term of the same kind as $Y$ [equality].
-   4. $Y[\sigma]$ is a term of the same kind as $Y$ [by $\curlyvee$ elimination on 4.1. Both cases end with this statement: 4.2.1 and 4.3.1].
+   1. $\mathrm{lookup}(Y, \sigma)$ is $0,$ or for some $X,$ $\mathrm{lookup}(Y, \sigma)$ is $(Y, X),$ and $(Y, X)$ is a component of $\sigma$ [definition of *replacement*, and C14, part 3].
+   2. Case: $\mathrm{lookup}(Y, \sigma)$ is $0.$
+      1. $Y[\sigma]$ is $Y$ [definition of $Y[\sigma],$ from the case 4.2].
+      2. $Y[\sigma]$ is a term of the same kind as $Y$ [equality, from 4.2.1 and the supposition 2].
+   3. Case: for some $X,$ $\mathrm{lookup}(Y, \sigma)$ is $(Y, X),$ and $(Y, X)$ is a component of $\sigma.$ Take such an $X.$
+      1. $Y[\sigma]$ is $X$ [by $\curlywedge$ elimination on the choice in 4.3, then definition of $Y[\sigma]$].
+      2. $X$ is a term of the same kind as $Y$ [by $\curlywedge$ elimination on the choice in 4.3, then definition of *replacement*].
+      3. $Y[\sigma]$ is a term of the same kind as $Y$ [equality, from 4.3.1 and 4.3.2].
+      4. $Y[\sigma]$ is a term of the same kind as $Y$ [by $\bigvee$ elimination, which ends the choice in 4.3, from above. The letter $X$ is not free in this statement].
+   4. $Y[\sigma]$ is a term of the same kind as $Y$ [by $\curlyvee$ elimination on 4.1. Both cases end with this statement: 4.2.2 and 4.3.4].
 5. Case: $Y$ is $F :: L$ for some $F$ and $L.$ Take such $F$ and $L.$
-   1. $L$ fits the domain of $F$ [Definition 1.1].
+   1. $L$ fits the domain of $F$ [C21, part 3, from the supposition 2 and the choice in 5].
    2. Let $Z$ be any component of $L.$
-   3. $Z$ is a term [Definition 1.1].
+   3. $Z$ is a term [C21, part 3, from the supposition 2, the choice in 5 and 5.2].
    4. $Z$ is a tuple [Definition 1.1, from above].
-   5. $Z$ is a component of $Y$ [definition of *component*].
+   5. $Z$ is a component of $Y$ [definition of *component*, from the choice in 5 and 5.2].
    6. If $Z$ is a term, then $Z[\sigma]$ is a term of the same kind as $Z$ [by $\bigwedge$ elimination, from the supposition 1, 5.4 and 5.5].
    7. $Z[\sigma]$ is a term of the same kind as $Z$ [by $\Rightarrow$ elimination, from 5.6 and 5.3].
    8. $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, from above, announced in 5.2].
    9. $L[\sigma]$ fits the domain of $F$ [part 1, from 5.1 and 5.8].
-   10. $F :: L[\sigma]$ is a term [Definition 1.1, from above].
+   10. $F :: L[\sigma]$ is a term [Definition 1.1, from the choice in 5 and 5.9].
    11. The kind of $F :: L[\sigma]$ is the codomain of $F$ [Definition 1.1, from above].
-   12. $Y[\sigma]$ is a term of the same kind as $Y$ [definition of $Y[\sigma],$ from 5.10 and 5.11].
+   12. $Y[\sigma]$ is a term of the same kind as $Y$ [definition of $Y[\sigma],$ from the choice in 5, 5.10 and 5.11].
    13. $Y[\sigma]$ is a term of the same kind as $Y$ [by $\bigvee$ elimination, twice, which ends the choice in 5, from above. The letters $F$ and $L$ are not free in this statement].
 6. $Y[\sigma]$ is a term of the same kind as $Y$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.4 and 5.13].
 7. $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
 8. If $H(Z)$ for every component $Z$ of $Y$ that is a tuple, then $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
 9. This holds for every tuple $Y$ [by $\bigwedge$ introduction, from above, announced in 1].
-10. $H(Y)$ for every tuple $Y$ [C8, from above]. ∎
+10. $H(Y)$ for every tuple $Y$ [C11, from above]. ∎
 
 #### 1.1.5.7 Equations
 
@@ -1506,7 +2214,7 @@ likewise for more pairs. All letters are replaced at the same time.
 1. An ***equation*** is written $X = Y,$ where $X$ and $Y$ are terms of the same kind. $X$ is its ***left side***, and $Y$ its ***right side***. The equation says that $X$ and $Y$ stand for the same object. It is ***true*** if $X^\alpha$ is $Y^\alpha$ (§1.1.5.5) for every assignment $\alpha.$
 2. An ***instance*** of an equation $X = Y$ is an equation $X[\sigma] = Y[\sigma],$ where $\sigma$ is a replacement (§1.1.5.6). So a letter that stands at several places is replaced by the same term at each of them.
 
-**Example.** $k\texttt{+1} = 0$ is an equation. Its sides have different values under every assignment [N2].
+**Example.** $k\texttt{+1} = 0$ is an equation. Its sides have different values under every assignment [C2].
 $\mathsf v_k = k$ is not an equation, because its sides have different kinds.
 
 **Example.** Let $F$ have one argument, a number, and let its value be a number. Then
@@ -1539,7 +2247,7 @@ A ***function*** is a function symbol together with its defining equations. We w
 the same way as its function symbol, and speak of the function $F.$
 
 **The defining equations are true.** That is, every instance of a defining equation is true. This is proved in
-§1.1.6.8 [C19, parts 4 and 5].
+§1.1.6.8 [C24, parts 4 and 5].
 
 A function is not an object. In particular, it cannot be an argument of a function, and there are no
 lists of functions.
@@ -1653,174 +2361,350 @@ would be $n\texttt{+1}.$
 
 #### 1.1.6.6 The value of a function
 
-**Pairing letters with objects.** Let $L$ be a tuple of letters for objects, and $M$ a tuple of objects.
-$[L \mapsto M]$ is the assignment that is defined by T3: $[\varepsilon \mapsto M]$ is $\varepsilon,$ and
-$[k :: L \mapsto p :: M]$ is $(k, p) :: [L \mapsto M].$ It is used only if there are as many letters as objects,
-and each object has the kind of its letter.
+**Pairing letters with objects.** Let $L$ be a tuple of letters for objects, and $M$ any tuple. $[L \mapsto M]$ is
+the assignment that gives the components of $M$ to the letters in $L,$ in the same order. It is defined by T3, with
+$M$ as the second argument, and has a value for all $L$ and $M$:
+
+- $[\varepsilon \mapsto M]$ is $\varepsilon.$
+- $[X :: L \mapsto \varepsilon]$ is $\varepsilon.$
+- $[X :: L \mapsto Y :: M]$ is $(X, Y) :: [L \mapsto M]$ if $Y$ is an object of the kind of $X.$ If it is not, it is $[L \mapsto M].$
+
+The second case and the last half of the third case are never needed. They make sure that the value is always an
+assignment [C23, part 1].
 
 **The values of** $F.$ Let $F$ be introduced by a function definition. The values of all earlier function
-symbols have already been defined. For each defining equation, $X$ is its right side.
+symbols have already been defined. For each defining equation, $X$ is its right side. The following says what
+$\hat F(M)$ is for every tuple $M$ that matches the domain of $F.$
 
 *Explicit definition.* Let $F :: L$ be the left side. $\hat F(M)$ is $X^\alpha,$ where $\alpha$ is
 $[L \mapsto M].$
 
 *Definition by cases or by recursion.* The arguments on each left side are $L_1 \frown (Z :: L_2),$ where $Z$ is
-the case argument or recursion argument, and $L_1$ and $L_2$ are tuples of letters. $L$ is $L_1 \frown L_2.$ If
-$M$ matches the domain of $F,$ then $M$ is $N_1 \frown (q :: N_2),$ where $q$ stands at the place of $Z.$ $N$ is
-$N_1 \frown N_2.$ $\hat F(M)$ is written $\hat F\langle q, N \rangle.$ It is $X^\alpha,$ where $X$ and $\alpha$
-depend on the form of $q.$
+the case argument or recursion argument, and $L_1$ and $L_2$ are tuples of letters. $L$ is $L_1 \frown L_2.$ Let $K$
+be the kind of $Z,$ and let $\Theta_1$ and $\Theta_2$ be the tuples of the kinds of the letters in $L_1$ and $L_2.$
+The domain of $F$ is $\Theta_1 \frown (K :: \Theta_2)$ [C21, part 3, and C14, part 7]. That $N$ is *a tuple of objects
+of the kinds of the other arguments* means that it matches $\Theta_1 \frown \Theta_2.$
+
+If $M$ matches the domain of $F,$ then $\mathrm{split}(L_1, M)$ (§1.1.3.6) is $(q, N)$ for some object $q$ of the kind
+$K$ and some tuple $N$ of objects of the kinds of the other arguments [C23, part 2]. $\hat F(M)$ is written
+$\hat F\langle q, N \rangle.$ It is $X^\alpha,$ where $X$ and $\alpha$ depend on the form of $q.$
 
 In the following table, $n,$ $p'$ and $s'$ are the objects of which $q$ is built:
 
 | $q$ | Equation for | $\alpha$ | Defined by |
 |---|---|---|---|
-| the number $0$ | $0$ | $[L \mapsto N]$ | N4 |
-| the number $n\texttt{+1}$ | $k\texttt{+1}$ | $(k, n) :: [L \mapsto N]$ | N4 |
+| the number $0$ | $0$ | $[L \mapsto N]$ | N3 |
+| the number $n\texttt{+1}$ | $k\texttt{+1}$ | $(k, n) :: [L \mapsto N]$ | N3 |
 | a symbol without a number | this symbol | $[L \mapsto N]$ | S2, S3 |
 | the symbol $\mathsf v_n$ | $\mathsf v_k$ | $(k, n) :: [L \mapsto N]$ | S2, S3; likewise for $\mathsf U,$ $\mathsf c$ and $\mathsf r$ |
-| the list $\varepsilon$ | $\varepsilon$ | $[L \mapsto N]$ | C15 |
-| the list $p' :: s'$ | $p :: s$ | $(p, p') :: ((s, s') :: [L \mapsto N])$ | C15 |
+| the list $\varepsilon$ | $\varepsilon$ | $[L \mapsto N]$ | C20 |
+| the list $p' :: s'$ | $p :: s$ | $(p, p') :: ((s, s') :: [L \mapsto N])$ | C20 |
 
-*Recursive calls.* The recursion argument of a recursive call is the letter $k$ or $s$ (§1.1.6.4, condition 1).
+*Recursive calls.* The recursion argument of a recursive call $F :: L'$ is the first component of
+$\mathrm{split}(L_1, L').$ It is the letter $k$ or $s$ (§1.1.6.4, condition 1).
 Its value under $\alpha$ is $n$ or $s'.$ So for $n\texttt{+1},$ $X^\alpha$ uses only values
 $\hat F\langle n, N' \rangle,$ and for $p' :: s',$ only values $\hat F\langle s', N' \rangle.$ $N$ is the second
-argument in the sense of N4 and T3. So it can be replaced by another one, namely $N'.$ $X$ is one particular
-term. So its value is found from $\alpha$ and these values in finitely many steps.
+argument in the sense of N3 and T3. So it can be replaced by another one, namely $N'.$ $X$ is one particular
+term, and the clauses that define $Y^\alpha$ reduce its value, component by component, to an expression in $n$ or $s',$
+the other values under $\alpha,$ the values of earlier function symbols, and these values of $F.$ This
+expression is what N3 and T3 require: it says what $\hat F\langle n\texttt{+1}, N \rangle$ or
+$\hat F\langle p' :: s', N \rangle$ is.
 
 #### 1.1.6.7 Values have the right kind
 
 **Terms in a term.** That a term $Z$ *stands in* a term $Y$ is defined as for letters: $Z$ is $Y,$ or $Y$ is
 $F :: L,$ and $Z$ stands in a component of $L.$
 
-**C18 (values have the right kind).** $V(F)$ means: if $M$ matches the domain of $F,$ then $\hat F(M)$ is an
+**C23 (values have the right kind).** $V(F)$ means: if $M$ matches the domain of $F,$ then $\hat F(M)$ is an
 object of the kind of the codomain of $F.$
 
-1. Let $Y$ be a term, and $\alpha$ an assignment. Suppose that for every term $F' :: L$ that stands in $Y,$ if $L^\alpha$ matches the domain of $F',$ then $\hat F'(L^\alpha)$ is an object of the kind of the codomain of $F'.$ Then $Y^\alpha$ is an object of the kind of $Y.$
-2. $V(F)$ for every *given* function symbol $F.$
-3. If $F$ is introduced by a function definition, and $V(F')$ for every earlier function symbol $F',$ then $V(F).$
-4. $V(F)$ for every function symbol $F.$
-5. $Y^\alpha$ is an object of the kind of $Y$ for every term $Y$ and every assignment $\alpha.$
+1. If $L$ is a tuple of letters for objects, then $[L \mapsto M]$ is an assignment for every tuple $M.$
+2. Let $D(Z)$ be the kind of $Z$ for every term $Z,$ and $\bar D$ as in C13. If $M$ matches $\bar D(L) \frown (K :: \Theta),$ then for some object $q$ of the kind $K$ and some tuple $N$ that matches $\bar D(L) \frown \Theta,$ $\mathrm{split}(L, M)$ is $(q, N).$
+3. Let $Y$ be a term, and $\alpha$ an assignment. Suppose that for every term $F' :: L$ that stands in $Y,$ if $L^\alpha$ matches the domain of $F',$ then $\hat F'(L^\alpha)$ is an object of the kind of the codomain of $F'.$ Then $Y^\alpha$ is an object of the kind of $Y.$
+4. $V(F)$ for every *given* function symbol $F.$
+5. If $F$ is introduced by a function definition, and $V(F')$ for every earlier function symbol $F',$ then $V(F).$
+6. $V(F)$ for every function symbol $F.$
+7. For every assignment $\alpha,$ $Y^\alpha$ is an object of the kind of $Y$ for every term $Y,$ and $L^\alpha$ matches the domain of $F$ for every term $F :: L.$
 
-*Proof of part 1.* By C8, where $H(Y)$ is the statement of part 1 for $Y$ and the assignment $\alpha$ of part 1.
+*Proof of part 1.* By C4, where $H(L)$ is: if every component of $L$ is a letter for objects, then $[L \mapsto M]$ is an
+assignment for every tuple $M.$
+
+1. *Base.*
+   1. Let $M$ be any tuple.
+   2. $[\varepsilon \mapsto M]$ is $\varepsilon$ [definition of $[L \mapsto M]$].
+   3. $\varepsilon$ is an assignment [definition of *assignment*, and C10, part 1].
+   4. $[\varepsilon \mapsto M]$ is an assignment [equality, from 1.2 and 1.3].
+   5. $[\varepsilon \mapsto M]$ is an assignment for every tuple $M$ [by $\bigwedge$ introduction, from above, announced in 1.1].
+   6. $H(\varepsilon)$ [by $\Rightarrow$ introduction, from above].
+2. *Step.*
+   1. Let $X$ be anything and $L$ any tuple, and suppose that $H(L)$ (the induction hypothesis).
+   2. Suppose that every component of $X :: L$ is a letter for objects.
+   3. $X$ is a letter for objects, and every component of $L$ is a letter for objects [C10, part 2, from left to right, from the supposition 2.2].
+   4. $[L \mapsto M]$ is an assignment for every tuple $M$ [by $\curlywedge$ elimination on 2.3, then $\Rightarrow$ elimination, from the supposition 2.1].
+   5. Let $M$ be any tuple.
+   6. $M$ is $\varepsilon,$ or $M$ is $Y :: M'$ for some $Y$ and $M'$ [C5].
+   7. Case: $M$ is $\varepsilon.$
+      1. $[X :: L \mapsto M]$ is $\varepsilon$ [definition of $[L \mapsto M],$ from the case 2.7].
+      2. $\varepsilon$ is an assignment [definition of *assignment*, and C10, part 1].
+      3. $[X :: L \mapsto M]$ is an assignment [equality, from 2.7.1 and 2.7.2].
+   8. Case: $M$ is $Y :: M'$ for some $Y$ and $M'.$ Take such $Y$ and $M'.$
+      1. $[L \mapsto M']$ is an assignment [by $\bigwedge$ elimination, with $M'$ for $M,$ from 2.4].
+      2. $Y$ is an object of the kind of $X,$ or $Y$ is not an object of the kind of $X$ [C9, because *of the kind* is defined by recursion (§1.1.3.7)].
+      3. Case: $Y$ is an object of the kind of $X.$
+         1. $[X :: L \mapsto M]$ is $(X, Y) :: [L \mapsto M']$ [definition of $[L \mapsto M],$ from the choice in 2.8 and the case 2.8.3].
+         2. $X$ is a letter for objects, and $Y$ is an object of the kind of $X$ [by $\curlywedge$ elimination on 2.3, then $\curlywedge$ introduction, from the case 2.8.3].
+         3. $(X, Y) :: [L \mapsto M']$ is an assignment [definition of *assignment*, and C10, part 2, from right to left, from 2.8.3.2 and 2.8.1].
+         4. $[X :: L \mapsto M]$ is an assignment [equality, from 2.8.3.1 and 2.8.3.3].
+      4. Case: $Y$ is not an object of the kind of $X.$
+         1. $[X :: L \mapsto M]$ is $[L \mapsto M']$ [definition of $[L \mapsto M],$ from the choice in 2.8 and the case 2.8.4].
+         2. $[X :: L \mapsto M]$ is an assignment [equality, from 2.8.1 and 2.8.4.1].
+      5. $[X :: L \mapsto M]$ is an assignment [by $\curlyvee$ elimination on 2.8.2. Both cases end with this statement: 2.8.3.4 and 2.8.4.2].
+      6. $[X :: L \mapsto M]$ is an assignment [by $\bigvee$ elimination, twice, which ends the choice in 2.8, from above. The letters $Y$ and $M'$ are not free in this statement].
+   9. $[X :: L \mapsto M]$ is an assignment [by $\curlyvee$ elimination on 2.6. Both cases end with this statement: 2.7.3 and 2.8.6].
+   10. $[X :: L \mapsto M]$ is an assignment for every tuple $M$ [by $\bigwedge$ introduction, from above, announced in 2.5].
+   11. $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
+   12. If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   13. For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. $H(L)$ for every tuple $L$ [C4, from 1.6 and 2.13]. ∎
+
+*Proof of part 2.* By C4, where $H(L)$ is: for every $M,$ if $M$ matches $\bar D(L) \frown (K :: \Theta),$ then the
+assertion for $L$ and $M.$ This assertion means: for some object $q$ of the kind $K$ and some tuple $N$ that
+matches $\bar D(L) \frown \Theta,$ $\mathrm{split}(L, M)$ is $(q, N).$
+
+1. Let $K$ be any kind and $\Theta$ any tuple.
+2. *Base.*
+   1. Let $M$ be any tuple that matches $\bar D(\varepsilon) \frown (K :: \Theta).$
+   2. $\bar D(\varepsilon) \frown (K :: \Theta)$ is $K :: \Theta,$ and $\bar D(\varepsilon) \frown \Theta$ is $\Theta$ [definition of $\bar D$ and of $L \frown M$].
+   3. $M$ matches $K :: \Theta$ [by $\curlywedge$ elimination on 2.2, then equality, from 2.1].
+   4. $M$ is $q :: N$ for some object $q$ of the kind $K$ and some tuple $N$ that matches $\Theta$ [definition of *matches*, from above]. Take such $q$ and $N.$
+   5. $\mathrm{split}(\varepsilon, M)$ is $(q, N)$ [by $\curlywedge$ elimination on the choice in 2.4, then definition of $\mathrm{split}$].
+   6. $N$ matches $\bar D(\varepsilon) \frown \Theta$ [by $\curlywedge$ elimination on 2.2 and on the choice in 2.4, then equality].
+   7. The assertion for $\varepsilon$ and $M$ [by $\curlywedge$ elimination on the choice in 2.4, then $\bigvee$ introduction, twice, from 2.5 and 2.6].
+   8. The assertion for $\varepsilon$ and $M$ [by $\bigvee$ elimination, twice, which ends the choice in 2.4, from above. The letters $q$ and $N$ are not free in this statement].
+   9. $H(\varepsilon)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. *Step.*
+   1. Let $X$ be anything and $L$ any tuple, and suppose that $H(L)$ (the induction hypothesis).
+   2. Let $M$ be any tuple that matches $\bar D(X :: L) \frown (K :: \Theta).$
+   3. $\bar D(X :: L) \frown (K :: \Theta)$ is $D(X) :: (\bar D(L) \frown (K :: \Theta))$ [definition of $\bar D$ and of $L \frown M$].
+   4. $M$ matches $D(X) :: (\bar D(L) \frown (K :: \Theta))$ [equality, from 3.2 and 3.3].
+   5. $M$ is $p :: M'$ for some object $p$ of the kind $D(X)$ and some tuple $M'$ that matches $\bar D(L) \frown (K :: \Theta)$ [definition of *matches*, from above]. Take such $p$ and $M'.$
+   6. The assertion for $L$ and $M'$ [by $\curlywedge$ elimination on the choice in 3.5, then $\bigwedge$ elimination, with $M'$ for $M,$ from the supposition 3.1]. Take such $q$ and $N.$
+   7. $\mathrm{split}(X :: L, M)$ is $(q, p :: N)$ [by $\curlywedge$ elimination on the choice in 3.5 and on the choice in 3.6, then definition of $\mathrm{split}$].
+   8. $p :: N$ matches $D(X) :: (\bar D(L) \frown \Theta)$ [by $\curlywedge$ elimination on the choice in 3.5 and on the choice in 3.6, then definition of *matches*].
+   9. $\bar D(X :: L) \frown \Theta$ is $D(X) :: (\bar D(L) \frown \Theta)$ [definition of $\bar D$ and of $L \frown M$].
+   10. $p :: N$ matches $\bar D(X :: L) \frown \Theta$ [equality, from 3.8 and 3.9].
+   11. The assertion for $X :: L$ and $M$ [by $\curlywedge$ elimination on the choice in 3.6, then $\bigvee$ introduction, twice, with $p :: N$ for $N,$ from 3.7 and 3.10].
+   12. The assertion for $X :: L$ and $M$ [by $\bigvee$ elimination, twice, which ends the choice in 3.6, from above. The letters $q$ and $N$ are not free in this statement].
+   13. The assertion for $X :: L$ and $M$ [by $\bigvee$ elimination, twice, which ends the choice in 3.5, from above. The letters $p$ and $M'$ are not free in this statement].
+   14. $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 3.2].
+   15. If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+   16. For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 3.1].
+4. $H(L)$ for every tuple $L$ [C4, from 2.9 and 3.16].
+5. This holds for every kind $K$ and every tuple $\Theta$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 3.* Let $\alpha$ be any assignment. The proof is by C11, where $H(Y)$ is the statement of part 3 for
+$Y.$ "The supposition of part 3" is its second sentence.
 
 1. Let $Y$ be any tuple, and suppose that $H(Z)$ for every component $Z$ of $Y$ that is a tuple (the induction hypothesis).
-2. Suppose that $Y$ is a term, and that the supposition of part 1 is true for $Y.$
-3. $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [Definition 1.1].
+2. Suppose that $Y$ is a term, and that the supposition of part 3 is true for $Y.$
+3. $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [by $\curlywedge$ elimination on the supposition 2, then Definition 1.1].
 4. Case: $Y$ is a letter for objects.
-   1. There is a first pair for $Y$ in $\alpha,$ or there is none [definition of *first pair for*].
-   2. Case: there is a first pair $(Y, p)$ for $Y$ in $\alpha.$
-      1. $Y^\alpha$ is an object of the kind of $Y$ [definition of *assignment*].
-   3. Case: there is no first pair for $Y$ in $\alpha.$
+   1. $\mathrm{lookup}(Y, \alpha)$ is $0,$ or for some $X,$ $\mathrm{lookup}(Y, \alpha)$ is $(Y, X),$ and $(Y, X)$ is a component of $\alpha$ [definition of *assignment*, and C14, part 3].
+   2. Case: $\mathrm{lookup}(Y, \alpha)$ is $0.$
       1. $0$ is a number [N1].
       2. $\lambda$ is a symbol [S2].
-      3. $\varepsilon$ is a list of every kind [C12, part 1].
-      4. $Y^\alpha$ is an object of the kind of $Y$ [definition of $Y^\alpha,$ from 4.3.1, 4.3.2 and 4.3.3].
-   4. $Y^\alpha$ is an object of the kind of $Y$ [by $\curlyvee$ elimination on 4.1. Both cases end with this statement: 4.2.1 and 4.3.4].
+      3. $\varepsilon$ is a list of every kind [C17, part 1].
+      4. $Y^\alpha$ is an object of the kind of $Y$ [definition of $Y^\alpha,$ from the case 4.2, 4.2.1, 4.2.2 and 4.2.3].
+   3. Case: for some $X,$ $\mathrm{lookup}(Y, \alpha)$ is $(Y, X),$ and $(Y, X)$ is a component of $\alpha.$ Take such an $X.$
+      1. $Y^\alpha$ is $X$ [by $\curlywedge$ elimination on the choice in 4.3, then definition of $Y^\alpha$].
+      2. $X$ is an object of the kind of $Y$ [by $\curlywedge$ elimination on the choice in 4.3, then definition of *assignment*].
+      3. $Y^\alpha$ is an object of the kind of $Y$ [equality, from 4.3.1 and 4.3.2].
+      4. $Y^\alpha$ is an object of the kind of $Y$ [by $\bigvee$ elimination, which ends the choice in 4.3, from above. The letter $X$ is not free in this statement].
+   4. $Y^\alpha$ is an object of the kind of $Y$ [by $\curlyvee$ elimination on 4.1. Both cases end with this statement: 4.2.4 and 4.3.4].
 5. Case: $Y$ is $F :: L$ for some $F$ and $L.$ Take such $F$ and $L.$
-   1. $L$ fits the domain of $F$ [Definition 1.1].
+   1. $L$ fits the domain of $F$ [by $\curlywedge$ elimination on the supposition 2, then C21, part 3, from the choice in 5].
    2. Let $Z$ be any component of $L.$
-   3. $Z$ is a term [Definition 1.1].
+   3. $Z$ is a term [by $\curlywedge$ elimination on the supposition 2, then C21, part 3, from the choice in 5 and 5.2].
    4. $Z$ is a tuple [Definition 1.1, from above].
-   5. Every term that stands in $Z$ stands in $Y$ [definition of *stands in*].
+   5. Every term that stands in $Z$ stands in $Y$ [definition of *stands in*, from the choice in 5 and 5.2].
    6. Let $F' :: L'$ be any term that stands in $Z.$
    7. $F' :: L'$ stands in $Y$ [by $\bigwedge$ elimination, from 5.5 and 5.6].
    8. If $L'^\alpha$ matches the domain of $F',$ then $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\curlywedge$ elimination on the supposition 2, then $\bigwedge$ elimination, from 5.7].
-   9. The supposition of part 1 is true for $Z$ [by $\bigwedge$ introduction, from above, announced in 5.6].
-   10. $Z$ is a term, and the supposition of part 1 is true for $Z$ [by $\curlywedge$ introduction, from 5.3 and 5.9].
-   11. $Z$ is a component of $Y$ [definition of *component*].
+   9. The supposition of part 3 is true for $Z$ [by $\bigwedge$ introduction, from above, announced in 5.6].
+   10. $Z$ is a term, and the supposition of part 3 is true for $Z$ [by $\curlywedge$ introduction, from 5.3 and 5.9].
+   11. $Z$ is a component of $Y$ [definition of *component*, from the choice in 5 and 5.2].
    12. If 5.10 is true, then $Z^\alpha$ is an object of the kind of $Z$ [by $\bigwedge$ elimination, from the supposition 1, 5.4 and 5.11].
    13. $Z^\alpha$ is an object of the kind of $Z$ [by $\Rightarrow$ elimination, from 5.12 and 5.10].
    14. $Z^\alpha$ is an object of the kind of $Z$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, from above, announced in 5.2].
-   15. $L^\alpha$ matches the domain of $F$ [the steps of C17, part 1, with $L^\alpha$ for $L[\sigma],$ *object* for *term*, and *matches* for *fits* in what is said about $L^\alpha,$ from 5.1 and 5.14].
+   15. $L^\alpha$ matches the domain of $F$ [the steps of C22, part 1, with $L^\alpha$ for $L[\sigma],$ *object* for *term*, and *matches* for *fits* in what is said about $L^\alpha,$ from 5.1 and 5.14].
    16. If $L^\alpha$ matches the domain of $F,$ then $\hat F(L^\alpha)$ is an object of the kind of the codomain of $F$ [by $\curlywedge$ elimination on the supposition 2, then $\bigwedge$ elimination, because $Y$ stands in $Y$].
    17. $\hat F(L^\alpha)$ is an object of the kind of the codomain of $F$ [by $\Rightarrow$ elimination, from 5.16 and 5.15].
-   18. $Y^\alpha$ is an object of the kind of $Y$ [definition of $Y^\alpha,$ from above].
+   18. $Y^\alpha$ is an object of the kind of $Y$ [definition of $Y^\alpha,$ from the choice in 5 and 5.17].
    19. $Y^\alpha$ is an object of the kind of $Y$ [by $\bigvee$ elimination, twice, which ends the choice in 5, from above. The letters $F$ and $L$ are not free in this statement].
 6. $Y^\alpha$ is an object of the kind of $Y$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.4 and 5.19].
 7. $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
 8. If $H(Z)$ for every component $Z$ of $Y$ that is a tuple, then $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
 9. This holds for every tuple $Y$ [by $\bigwedge$ introduction, from above, announced in 1].
-10. $H(Y)$ for every tuple $Y$ [C8, from above]. ∎
+10. $H(Y)$ for every tuple $Y$ [C11, from above]. ∎
 
-*Proof of part 2.* The table in §1.1.5.2 has six rows.
+*Proof of part 4.* The cases are the six rows of the table in §1.1.5.2.
 
-1. $0$ is a number, and $n\texttt{+1}$ is a number for every number $n$ [N1].
-2. The twelve symbols without a number are symbols, and for every number $n,$ $\mathsf v_n,$ $\mathsf U_n,$ $\mathsf c_n$ and $\mathsf r_n$ are symbols [S2].
-3. $\varepsilon$ is a list of $K$ [C12, part 1].
-4. $p :: s$ is a list of $K$ for every $p$ of the kind $K$ and every list $s$ of $K$ [C12, part 2, from right to left].
-5. $V(F)$ for every *given* function symbol $F$ [by $\curlywedge$ elimination on 1 and 2, then definition of *matches*, from 3 and 4]. ∎
-
-*Proof of part 3.*
-
-1. Suppose that $V(F')$ for every earlier function symbol $F'$ of $F.$
-2. The definition is explicit, or it is by cases or by recursion [Definition 1.3].
-3. Case: the definition is explicit.
-   1. Let $M$ be any tuple that matches the domain of $F.$
-   2. Every function symbol in $X$ is earlier than $F$ [Definition 1.3].
-   3. Let $F' :: L'$ be any term that stands in $X.$
-   4. $F'$ is earlier than $F$ [by $\bigwedge$ elimination, from 3.2 and 3.3].
-   5. $V(F')$ [by $\bigwedge$ elimination, from the supposition 1 and 3.4].
-   6. If $L'^\alpha$ matches the domain of $F',$ where $\alpha$ is $[L \mapsto M],$ then $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [definition of $V(F),$ from above].
-   7. The supposition of part 1 is true for $X$ and $[L \mapsto M]$ [by $\bigwedge$ introduction, from above, announced in 3.3].
-   8. $\hat F(M)$ is an object of the kind of $X$ [part 1, from above].
-   9. $\hat F(M)$ is an object of the kind of the codomain of $F$ [Definition 1.3, from above].
-   10. $V(F)$ [by $\bigwedge$ introduction, from above, announced in 3.1].
-4. Case: the definition is by cases or by recursion. That $F$ is *right for* $q$ means: for every tuple $N$ of objects of the kinds of the other arguments, $\hat F\langle q, N \rangle$ is an object of the kind of the codomain of $F.$
-   1. $q$ is a number, a symbol or a list [§1.1.6.3 and §1.1.6.4].
-   2. Case: $q$ is a number.
-      1. $F$ is right for $0$ [the steps 3.1 to 3.10, with $N$ for $M$ and $\hat F\langle 0, N \rangle$ for $\hat F(M),$ because the equation for $0$ contains no recursive call].
-      2. Let $n$ be any number, and suppose that $F$ is right for $n$ (the induction hypothesis).
-      3. Let $N$ be any tuple of objects of the kinds of the other arguments, and let $\alpha$ be $(k, n) :: [L \mapsto N].$
-      4. Let $F' :: L'$ be any term that stands in $X,$ and suppose that $L'^\alpha$ matches the domain of $F'.$
-      5. $F'$ is earlier than $F,$ or $F'$ is $F$ [Definition 1.3].
-      6. Case: $F'$ is earlier than $F.$
-         1. $V(F')$ [by $\bigwedge$ elimination, from the supposition 1 and the case 4.2.6].
-         2. $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [definition of $V(F),$ from 4.2.6.1 and the supposition 4.2.4].
-      7. Case: $F'$ is $F.$
-         1. The recursion argument in $L'$ is the letter $k$ [§1.1.6.4, condition 1].
-         2. The value of $k$ under $\alpha$ is $n$ [definition of $Y^\alpha$].
-         3. $\hat F'(L'^\alpha)$ is $\hat F\langle n, N' \rangle$ for some $N'$ of the kinds of the other arguments [definition of $\hat F\langle q, N \rangle,$ from 4.2.7.1, 4.2.7.2 and the supposition 4.2.4]. Take such an $N'.$
-         4. $\hat F\langle n, N' \rangle$ is an object of the kind of the codomain of $F$ [by $\curlywedge$ elimination on the choice in 4.2.7.3, then $\bigwedge$ elimination, with $N'$ for $N,$ from the supposition 4.2.2].
-         5. $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\curlywedge$ elimination on the choice in 4.2.7.3, then equality, from 4.2.7.4 and the case 4.2.7].
-         6. $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\bigvee$ elimination, which ends the choice in 4.2.7.3, from above. The letter $N'$ is not free in this statement].
-      8. $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\curlyvee$ elimination on 4.2.5. Both cases end with this statement: 4.2.6.2 and 4.2.7.6].
-      9. If $L'^\alpha$ matches the domain of $F',$ then $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 4.2.4].
-      10. The supposition of part 1 is true for $X$ and $\alpha$ [by $\bigwedge$ introduction, from above, announced in 4.2.4].
-      11. $\hat F\langle n\texttt{+1}, N \rangle$ is an object of the kind of $X$ [part 1, from above].
-      12. $\hat F\langle n\texttt{+1}, N \rangle$ is an object of the kind of the codomain of $F$ [Definition 1.3, from above].
-      13. $F$ is right for $n\texttt{+1}$ [by $\bigwedge$ introduction, from above, announced in 4.2.3].
-      14. If $F$ is right for $n,$ then $F$ is right for $n\texttt{+1}$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 4.2.2].
-      15. For every $n,$ if $F$ is right for $n,$ then $F$ is right for $n\texttt{+1}$ [by $\bigwedge$ introduction, from above, announced in 4.2.2].
-      16. $F$ is right for every number $q$ [N3, from 4.2.1 and 4.2.15].
-   3. Case: $q$ is a symbol.
-      1. $F$ is right for every symbol $q$ [the steps 3.1 to 3.10, with $N$ for $M$ and $\hat F\langle q, N \rangle$ for $\hat F(M),$ for each form in S2, because no equation contains a recursive call].
-   4. Case: $q$ is a list.
-      1. $F$ is right for every list $q$ [the steps 4.2.1 to 4.2.16, with $\varepsilon$ for $0,$ $p' :: s'$ for $n\texttt{+1},$ $s'$ for $n,$ $s$ for $k,$ $(p, p') :: ((s, s') :: [L \mapsto N])$ for $\alpha,$ and C14 for N3].
-   5. $F$ is right for every $q$ of the kind of the case argument [by $\curlyvee$ elimination on 4.1, twice. All cases end with this statement: 4.2.16, 4.3.1 and 4.4.1].
-   6. $V(F)$ [definition of $\hat F\langle q, N \rangle,$ from above].
-5. $V(F)$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.10 and 4.6].
-6. If $V(F')$ for every earlier function symbol $F'$ of $F,$ then $V(F)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
-
-*Proof of part 4.* By N3, where $H(n)$ is: $V(F)$ for every *given* function symbol, and for those of the first
-$n$ function definitions. Definitions that differ only in the kinds (§1.1.6.5) count as one here.
-
-1. *Base.*
-   1. $H(0)$ [part 2].
-2. *Step.*
-   1. Let $n$ be any number, and suppose that $H(n)$ (the induction hypothesis).
-   2. $V(F)$ for the function symbol $F$ of the next function definition, if there is one [part 3, from the supposition 2.1].
-   3. $H(n\texttt{+1})$ [by $\curlywedge$ elimination on the supposition 2.1, then $\curlywedge$ introduction, from 2.2].
-   4. If $H(n),$ then $H(n\texttt{+1})$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
-   5. For every $n,$ if $H(n),$ then $H(n\texttt{+1})$ [by $\bigwedge$ introduction, from above, announced in 2.1].
-3. $V(F)$ for every function symbol $F$ [N3, from 1.1 and 2.5]. ∎
+1. Let $F$ be any *given* function symbol, and let $M$ be any tuple that matches the domain of $F.$
+2. The function mark of $F$ is $0,$ or it is the mark for a symbol without a number, or it is $\varepsilon,$ or it is $\texttt{+1},$ or it is $\mathsf v,$ $\mathsf U,$ $\mathsf c$ or $\mathsf r,$ or it is $::$ [the table in §1.1.5.2].
+3. Case: it is $0.$
+   1. $\hat F(M)$ is $0,$ and the codomain of $F$ is number [the table in §1.1.5.2, from the case 3].
+   2. $0$ is a number [N1].
+   3. $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\curlywedge$ elimination on 3.1, then equality, from 3.2].
+4. Case: it is the mark for a symbol without a number.
+   1. $\hat F(M)$ is this symbol, and the codomain of $F$ is symbol [the table in §1.1.5.2, from the case 4].
+   2. $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\curlywedge$ elimination on 4.1, then S2].
+5. Case: it is $\varepsilon.$
+   1. $\hat F(M)$ is $\varepsilon,$ and the codomain of $F$ is list of $K$ for some kind $K$ [the table in §1.1.5.2, from the case 5]. Take such a $K.$
+   2. $\varepsilon$ is a list of $K$ [C17, part 1].
+   3. $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\curlywedge$ elimination on the choice in 5.1, then equality, from 5.2].
+   4. $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\bigvee$ elimination, which ends the choice in 5.1, from above. The letter $K$ is not free in this statement].
+6. Case: it is $\texttt{+1}.$
+   1. The domain of $F$ is $(\text{number}),$ and its codomain is number [the table in §1.1.5.2, from the case 6].
+   2. $M$ matches $(\text{number})$ [by $\curlywedge$ elimination on 6.1, then equality, from 1].
+   3. $M$ is $n :: M'$ for some number $n$ and some tuple $M'$ that matches $\varepsilon$ [definition of *matches*, from above]. Take such $n$ and $M'.$
+   4. $M'$ is $\varepsilon$ [by $\curlywedge$ elimination on the choice in 6.3, then definition of *matches*].
+   5. $M$ is $(n)$ [by $\curlywedge$ elimination on the choice in 6.3, then equality, from 6.4].
+   6. $\hat F(M)$ is $n\texttt{+1}$ [the table in §1.1.5.2, from the case 6 and 6.5].
+   7. $n\texttt{+1}$ is a number [by $\curlywedge$ elimination on the choice in 6.3, then N1].
+   8. $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\curlywedge$ elimination on 6.1, then equality, from 6.6 and 6.7].
+   9. $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\bigvee$ elimination, twice, which ends the choice in 6.3, from above. The letters $n$ and $M'$ are not free in this statement].
+7. Case: it is $\mathsf v,$ $\mathsf U,$ $\mathsf c$ or $\mathsf r.$
+   1. $\hat F(M)$ is an object of the kind of the codomain of $F$ [the steps 6.1 to 6.9, with *symbol* for *number* as the codomain, with $\mathsf v_n,$ $\mathsf U_n,$ $\mathsf c_n$ or $\mathsf r_n$ for $n\texttt{+1},$ and with S2 for N1].
+8. Case: it is $::.$
+   1. For some kind $K,$ the domain of $F$ is $(K, \text{list of } K),$ and its codomain is list of $K$ [the table in §1.1.5.2, from the case 8]. Take such a $K.$
+   2. $M$ matches $(K, \text{list of } K)$ [by $\curlywedge$ elimination on the choice in 8.1, then equality, from 1].
+   3. $M$ is $p :: M'$ for some object $p$ of the kind $K$ and some tuple $M'$ that matches $(\text{list of } K)$ [definition of *matches*, from above]. Take such $p$ and $M'.$
+   4. $M'$ is $s :: M''$ for some list $s$ of $K$ and some tuple $M''$ that matches $\varepsilon$ [by $\curlywedge$ elimination on the choice in 8.3, then definition of *matches*]. Take such $s$ and $M''.$
+   5. $M''$ is $\varepsilon$ [by $\curlywedge$ elimination on the choice in 8.4, then definition of *matches*].
+   6. $M$ is $(p, s)$ [by $\curlywedge$ elimination on the choice in 8.3 and on the choice in 8.4, then equality, from 8.5].
+   7. $\hat F(M)$ is $p :: s$ [the table in §1.1.5.2, from the case 8 and 8.6].
+   8. $p$ is of the kind $K,$ and $s$ is a list of $K$ [by $\curlywedge$ elimination on the choice in 8.3 and on the choice in 8.4, then $\curlywedge$ introduction].
+   9. $p :: s$ is a list of $K$ [C17, part 2, from right to left, from above].
+   10. $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\curlywedge$ elimination on the choice in 8.1, then equality, from 8.7 and 8.9].
+   11. $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\bigvee$ elimination, twice, which ends the choice in 8.4, from above. The letters $s$ and $M''$ are not free in this statement].
+   12. $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\bigvee$ elimination, twice, which ends the choice in 8.3, from above. The letters $p$ and $M'$ are not free in this statement].
+   13. $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\bigvee$ elimination, which ends the choice in 8.1, from above. The letter $K$ is not free in this statement].
+9. $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\curlyvee$ elimination on 2, five times. All cases end with this statement: 3.3, 4.2, 5.4, 6.9, 7.1 and 8.13].
+10. $V(F)$ for every *given* function symbol $F$ [by $\bigwedge$ introduction, twice, from above, announced in 1]. ∎
 
 *Proof of part 5.*
 
-1. $Y^\alpha$ is an object of the kind of $Y$ for every term $Y$ and every assignment $\alpha$ [part 1, from part 4]. ∎
+1. Let $F$ be any function symbol that is introduced by a function definition, and suppose that $V(F')$ for every earlier function symbol $F'$ of $F.$
+2. The definition is explicit, or it is by cases or by recursion [Definition 1.3].
+3. Case: the definition is explicit. $F :: L$ is the left side of its defining equation, and $X$ the right side.
+   1. Let $M$ be any tuple that matches the domain of $F,$ and let $\alpha$ be $[L \mapsto M].$
+   2. $\alpha$ is an assignment [part 1].
+   3. Let $F' :: L'$ be any term that stands in $X.$
+   4. $F'$ is earlier than $F$ [Definition 1.3, from above].
+   5. $V(F')$ [by $\bigwedge$ elimination, from the supposition 1 and 3.4].
+   6. If $L'^\alpha$ matches the domain of $F',$ then $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\bigwedge$ elimination, with $L'^\alpha$ for $M,$ from above].
+   7. This holds for every term $F' :: L'$ that stands in $X$ [by $\bigwedge$ introduction, from above, announced in 3.3].
+   8. $X^\alpha$ is an object of the kind of $X$ [part 3, from 3.2 and 3.7].
+   9. $\hat F(M)$ is $X^\alpha$ [definition of the values of $F,$ from 3.1].
+   10. The kind of $X$ is the codomain of $F$ [Definition 1.3].
+   11. $\hat F(M)$ is an object of the kind of the codomain of $F$ [equality, from 3.8, 3.9 and 3.10].
+   12. $V(F)$ [by $\bigwedge$ introduction, from above, announced in 3.1].
+4. Case: the definition is by cases or by recursion. That $F$ is *right for* $q$ means: for every tuple $N$ of objects of the kinds of the other arguments, $\hat F\langle q, N \rangle$ is an object of the kind of the codomain of $F.$
+   1. The kind of the case argument is number, or it is symbol, or it is list of $K$ for some kind $K$ [definition of *kind*].
+   2. Case: it is number.
+      1. $F$ is right for $0$ [the steps 3.1 to 3.12, with $N$ for $M,$ $\hat F\langle 0, N \rangle$ for $\hat F(M),$ and the right side of the equation for $0$ for $X.$ This right side contains no recursive call].
+      2. Let $n$ be any number, and suppose that $F$ is right for $n$ (the induction hypothesis).
+      3. Let $N$ be any tuple of objects of the kinds of the other arguments, let $X$ be the right side of the equation for $k\texttt{+1},$ and let $\alpha$ be $(k, n) :: [L \mapsto N].$
+      4. $\alpha$ is an assignment [definition of *assignment*, part 1, and C10, part 2, from right to left].
+      5. Let $F' :: L'$ be any term that stands in $X,$ and suppose that $L'^\alpha$ matches the domain of $F'.$
+      6. $F'$ is earlier than $F,$ or $F'$ is $F$ [Definition 1.3, from above].
+      7. Case: $F'$ is earlier than $F.$
+         1. $V(F')$ [by $\bigwedge$ elimination, from the supposition 1 and the case 4.2.7].
+         2. $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\bigwedge$ elimination, with $L'^\alpha$ for $M,$ from 4.2.7.1 and the supposition 4.2.5].
+      8. Case: $F'$ is $F.$
+         1. $\mathrm{split}(L_1, L')$ is $(k, L'')$ for some $L''$ [§1.1.6.4, condition 1, from the case 4.2.8]. Take such an $L''.$
+         2. $\mathrm{split}(L_1, L'^\alpha)$ is $(k^\alpha, L''^\alpha)$ [C14, part 9, from above].
+         3. $k^\alpha$ is $n$ [definition of $Y^\alpha,$ from 4.2.3].
+         4. $\mathrm{split}(L_1, L'^\alpha)$ is $(q, N')$ for some $q$ and some tuple $N'$ of objects of the kinds of the other arguments [part 2, from the supposition 4.2.5 and the case 4.2.8]. Take such $q$ and $N'.$
+         5. $(k^\alpha, L''^\alpha)$ is $(q, N')$ [by $\curlywedge$ elimination on the choice in 4.2.8.4, then equality, from 4.2.8.2].
+         6. $k^\alpha$ is $q,$ and $L''^\alpha$ is $N'$ [C7, part 2, from above].
+         7. $\mathrm{split}(L_1, L'^\alpha)$ is $(n, N')$ [by $\curlywedge$ elimination on 4.2.8.6, then equality, from 4.2.8.2 and 4.2.8.3].
+         8. $\hat F'(L'^\alpha)$ is $\hat F\langle n, N' \rangle$ [definition of $\hat F\langle q, N \rangle,$ from the supposition 4.2.5, the case 4.2.8 and 4.2.8.7].
+         9. $\hat F\langle n, N' \rangle$ is an object of the kind of the codomain of $F$ [by $\curlywedge$ elimination on the choice in 4.2.8.4, then $\bigwedge$ elimination, with $N'$ for $N,$ from the supposition 4.2.2].
+         10. $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [equality, from 4.2.8.8, 4.2.8.9 and the case 4.2.8].
+         11. $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\bigvee$ elimination, twice, which ends the choice in 4.2.8.4, from above. The letters $q$ and $N'$ are not free in this statement].
+         12. $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\bigvee$ elimination, which ends the choice in 4.2.8.1, from above. The letter $L''$ is not free in this statement].
+      9. $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\curlyvee$ elimination on 4.2.6. Both cases end with this statement: 4.2.7.2 and 4.2.8.12].
+      10. If $L'^\alpha$ matches the domain of $F',$ then $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 4.2.5].
+      11. This holds for every term $F' :: L'$ that stands in $X$ [by $\bigwedge$ introduction, from above, announced in 4.2.5].
+      12. $X^\alpha$ is an object of the kind of $X$ [part 3, from 4.2.4 and 4.2.11].
+      13. $\hat F\langle n\texttt{+1}, N \rangle$ is $X^\alpha$ [definition of $\hat F\langle q, N \rangle,$ from 4.2.3].
+      14. The kind of $X$ is the codomain of $F$ [Definition 1.3].
+      15. $\hat F\langle n\texttt{+1}, N \rangle$ is an object of the kind of the codomain of $F$ [equality, from 4.2.12, 4.2.13 and 4.2.14].
+      16. $F$ is right for $n\texttt{+1}$ [by $\bigwedge$ introduction, from above, announced in 4.2.3].
+      17. If $F$ is right for $n,$ then $F$ is right for $n\texttt{+1}$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 4.2.2].
+      18. For every number $n,$ if $F$ is right for $n,$ then $F$ is right for $n\texttt{+1}$ [by $\bigwedge$ introduction, from above, announced in 4.2.2].
+      19. $F$ is right for every number $q$ [N2, from 4.2.1 and 4.2.18].
+      20. $F$ is right for every $q$ of the kind of the case argument [equality, from the case 4.2 and 4.2.19].
+   3. Case: it is symbol.
+      1. $F$ is right for every symbol $q$ [the steps 3.1 to 3.12, for each form of symbols in S2, with $N$ for $M,$ $\hat F\langle q, N \rangle$ for $\hat F(M),$ the right side of the equation for this form for $X,$ and the assignment in the table of §1.1.6.6 for $\alpha.$ No equation contains a recursive call].
+      2. $F$ is right for every $q$ of the kind of the case argument [equality, from the case 4.3 and 4.3.1].
+   4. Case: it is list of $K$ for some kind $K.$ Take such a $K.$
+      1. $F$ is right for every list $q$ of $K$ [the steps 4.2.1 to 4.2.19, with $\varepsilon$ for $0,$ $p' :: s'$ for $n\texttt{+1},$ $s'$ for $n,$ $s$ for $k,$ $(p, p') :: ((s, s') :: [L \mapsto N])$ for $\alpha,$ and C19 for N2].
+      2. $F$ is right for every $q$ of the kind of the case argument [equality, from the choice in 4.4 and 4.4.1].
+      3. $F$ is right for every $q$ of the kind of the case argument [by $\bigvee$ elimination, which ends the choice in 4.4, from above. The letter $K$ is not free in this statement].
+   5. $F$ is right for every $q$ of the kind of the case argument [by $\curlyvee$ elimination on 4.1, twice. All cases end with this statement: 4.2.20, 4.3.2 and 4.4.3].
+   6. Let $M$ be any tuple that matches the domain of $F.$
+   7. $\hat F(M)$ is $\hat F\langle q, N \rangle$ for some $q$ of the kind of the case argument and some tuple $N$ of objects of the kinds of the other arguments [part 2, and definition of $\hat F\langle q, N \rangle,$ from above]. Take such $q$ and $N.$
+   8. $\hat F\langle q, N \rangle$ is an object of the kind of the codomain of $F$ [by $\curlywedge$ elimination on the choice in 4.7, then $\bigwedge$ elimination, twice, from 4.5].
+   9. $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\curlywedge$ elimination on the choice in 4.7, then equality, from 4.8].
+   10. $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\bigvee$ elimination, twice, which ends the choice in 4.7, from above. The letters $q$ and $N$ are not free in this statement].
+   11. $V(F)$ [by $\bigwedge$ introduction, from above, announced in 4.6].
+5. $V(F)$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.12 and 4.11].
+6. If $V(F')$ for every earlier function symbol $F'$ of $F,$ then $V(F)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+7. This holds for every function symbol $F$ that is introduced by a function definition [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 6.* By N2, where $H(n)$ is: $V(F)$ for every *given* function symbol $F,$ and for those of the first
+$n$ function definitions. Definitions that differ only in the kinds (§1.1.6.5) count as one here.
+
+1. *Base.*
+   1. $H(0)$ [part 4].
+2. *Step.*
+   1. Let $n$ be any number, and suppose that $H(n)$ (the induction hypothesis).
+   2. $V(F)$ for the function symbols $F$ of the next function definition, if there is one [part 5, from the supposition 2.1].
+   3. $H(n\texttt{+1})$ [by $\curlywedge$ elimination on the supposition 2.1, then $\curlywedge$ introduction, from 2.2].
+   4. If $H(n),$ then $H(n\texttt{+1})$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   5. For every $n,$ if $H(n),$ then $H(n\texttt{+1})$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. $H(n)$ for every number $n$ [N2, from 1.1 and 2.5].
+4. Let $F$ be any function symbol.
+5. For some number $n,$ $F$ is *given* or belongs to the first $n$ function definitions [§1.1.6.1]. Take such an $n.$
+6. $H(n)$ [by $\bigwedge$ elimination, from 3].
+7. $V(F)$ [by $\bigwedge$ elimination, from 6 and the choice in 5].
+8. $V(F)$ [by $\bigvee$ elimination, which ends the choice in 5, from above. The letter $n$ is not free in this statement].
+9. $V(F)$ for every function symbol $F$ [by $\bigwedge$ introduction, from above, announced in 4]. ∎
+
+*Proof of part 7.*
+
+1. Let $Y$ be any term, and $\alpha$ any assignment.
+2. Let $F' :: L$ be any term that stands in $Y.$
+3. $V(F')$ [part 6].
+4. If $L^\alpha$ matches the domain of $F',$ then $\hat F'(L^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\bigwedge$ elimination, with $L^\alpha$ for $M,$ from above].
+5. This holds for every term $F' :: L$ that stands in $Y$ [by $\bigwedge$ introduction, from above, announced in 2].
+6. $Y^\alpha$ is an object of the kind of $Y$ [part 3, from above].
+7. This holds for every term $Y$ and every assignment $\alpha$ [by $\bigwedge$ introduction, from above, announced in 1].
+8. Let $F :: L$ be any term, and $\alpha$ any assignment.
+9. $L$ fits the domain of $F,$ and every component of $L$ is a term [C21, part 3, from above].
+10. Let $Z$ be any component of $L.$
+11. $Z$ is a term [by $\curlywedge$ elimination on 9, then $\bigwedge$ elimination, from 10].
+12. $Z^\alpha$ is an object of the kind of $Z$ [by $\bigwedge$ elimination, twice, from 7 and 11].
+13. This holds for every component $Z$ of $L$ [by $\bigwedge$ introduction, from above, announced in 10].
+14. $L^\alpha$ matches the domain of $F$ [the steps of C22, part 1, with $L^\alpha$ for $L[\sigma],$ *object* for *term*, and *matches* for *fits* in what is said about $L^\alpha,$ from 9 and 13].
+15. This holds for every term $F :: L$ and every assignment $\alpha$ [by $\bigwedge$ introduction, from above, announced in 8].
+16. For every assignment $\alpha,$ $Y^\alpha$ is an object of the kind of $Y$ for every term $Y,$ and $L^\alpha$ matches the domain of $F$ for every term $F :: L$ [by $\curlywedge$ introduction, from 7 and 15]. ∎
 
 #### 1.1.6.8 True equations
 
-**C19 (true equations).** Let $\alpha$ and $\beta$ be assignments, $Y$ a term, and $\sigma$ a replacement.
+**C24 (true equations).** Let $\alpha$ and $\beta$ be assignments, $Y$ a term, and $\sigma$ a replacement.
 
 1. If $k^\alpha$ is $k^\beta$ for every letter $k$ that stands in $Y,$ then $Y^\alpha$ is $Y^\beta.$
 2. If $k$ is a component of a tuple $L$ of letters for objects, then the value of $k$ under $[L \mapsto L^\alpha]$ is $k^\alpha.$
@@ -1828,128 +2712,159 @@ $n$ function definitions. Definitions that differ only in the kinds (§1.1.6.5) 
 4. Every defining equation is *true* (Definition 1.2).
 5. Every instance of a true equation is true.
 
-*Proof of part 1.* By C8, where $H(Y)$ is: if $Y$ is a term, then part 1 holds for $Y.$
+*Proof of part 1.* Let $\alpha$ and $\beta$ be any assignments. The proof is by C11, where $H(Y)$ is: if $Y$ is a
+term, and $k^\alpha$ is $k^\beta$ for every letter $k$ that stands in $Y,$ then $Y^\alpha$ is $Y^\beta.$
 
 1. Let $Y$ be any tuple, and suppose that $H(Z)$ for every component $Z$ of $Y$ that is a tuple (the induction hypothesis).
 2. Suppose that $Y$ is a term, and that $k^\alpha$ is $k^\beta$ for every letter $k$ that stands in $Y.$
-3. $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [Definition 1.1].
+3. $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [by $\curlywedge$ elimination on the supposition 2, then Definition 1.1].
 4. Case: $Y$ is a letter for objects.
    1. $Y$ stands in $Y$ [definition of *stands in*].
    2. $Y^\alpha$ is $Y^\beta$ [by $\curlywedge$ elimination on the supposition 2, then $\bigwedge$ elimination, with $Y$ for $k,$ from 4.1].
 5. Case: $Y$ is $F :: L$ for some $F$ and $L.$ Take such $F$ and $L.$
    1. Let $Z$ be any component of $L.$
-   2. $Z$ is a term [Definition 1.1].
+   2. $Z$ is a term [by $\curlywedge$ elimination on the supposition 2, then C21, part 3, from the choice in 5 and 5.1].
    3. $Z$ is a tuple [Definition 1.1, from above].
-   4. Every letter that stands in $Z$ stands in $Y$ [definition of *stands in*].
+   4. Every letter that stands in $Z$ stands in $Y$ [definition of *stands in*, from the choice in 5 and 5.1].
    5. Let $k$ be any letter that stands in $Z.$
    6. $k$ stands in $Y$ [by $\bigwedge$ elimination, from 5.4 and 5.5].
    7. $k^\alpha$ is $k^\beta$ [by $\curlywedge$ elimination on the supposition 2, then $\bigwedge$ elimination, from 5.6].
    8. $k^\alpha$ is $k^\beta$ for every letter $k$ that stands in $Z$ [by $\bigwedge$ introduction, from above, announced in 5.5].
-   9. $Z$ is a component of $Y$ [definition of *component*].
+   9. $Z$ is a component of $Y$ [definition of *component*, from the choice in 5 and 5.1].
    10. $H(Z)$ [by $\bigwedge$ elimination, from the supposition 1, 5.3 and 5.9].
-   11. $Z^\alpha$ is $Z^\beta$ [by $\Rightarrow$ elimination, twice, from 5.10, 5.2 and 5.8].
-   12. $Z^\alpha$ is $Z^\beta$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, from above, announced in 5.1].
-   13. $L^\alpha$ is $L^\beta$ [C10, part 1, from above].
-   14. $Y^\alpha$ is $Y^\beta$ [definition of $Y^\alpha,$ from above].
-   15. $Y^\alpha$ is $Y^\beta$ [by $\bigvee$ elimination, twice, which ends the choice in 5, from above. The letters $F$ and $L$ are not free in this statement].
-6. $Y^\alpha$ is $Y^\beta$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.2 and 5.15].
+   11. $Z$ is a term, and $k^\alpha$ is $k^\beta$ for every letter $k$ that stands in $Z$ [by $\curlywedge$ introduction, from 5.2 and 5.8].
+   12. $Z^\alpha$ is $Z^\beta$ [by $\Rightarrow$ elimination, from 5.10 and 5.11].
+   13. $Z^\alpha$ is $Z^\beta$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, from above, announced in 5.1].
+   14. $L^\alpha$ is $L^\beta$ [C13, part 1, from above].
+   15. $Y^\alpha$ is $Y^\beta$ [definition of $Y^\alpha,$ from the choice in 5 and 5.14].
+   16. $Y^\alpha$ is $Y^\beta$ [by $\bigvee$ elimination, twice, which ends the choice in 5, from above. The letters $F$ and $L$ are not free in this statement].
+6. $Y^\alpha$ is $Y^\beta$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.2 and 5.16].
 7. $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
 8. If $H(Z)$ for every component $Z$ of $Y$ that is a tuple, then $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
 9. This holds for every tuple $Y$ [by $\bigwedge$ introduction, from above, announced in 1].
-10. $H(Y)$ for every tuple $Y$ [C8, from above]. ∎
+10. $H(Y)$ for every tuple $Y$ [C11, from above]. ∎
 
-*Proof of part 2.* By C3, where $H(L)$ is the statement of part 2 for $L$ and every $k.$
+*Proof of part 2.* By C4, where $H(L)$ is: if every component of $L$ is a letter for objects, then for every component
+$k$ of $L,$ the value of $k$ under $[L \mapsto L^\alpha]$ is $k^\alpha.$
 
-1. *Base.*
-   1. Let $k$ be any letter for objects, and suppose that $k$ is a component of $\varepsilon.$
-   2. $k$ is not a component of $\varepsilon$ [definition of *component*].
-   3. $\sharp$ [by $\Rightarrow$ elimination, from 1.2 and the supposition 1.1].
-   4. The value of $k$ under $[\varepsilon \mapsto \varepsilon^\alpha]$ is $k^\alpha$ [by $\sharp$ elimination, from above].
-   5. If $k$ is a component of $\varepsilon,$ then the value of $k$ under $[\varepsilon \mapsto \varepsilon^\alpha]$ is $k^\alpha$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1.1].
-   6. $H(\varepsilon)$ [by $\bigwedge$ introduction, from above, announced in 1.1].
-2. *Step.*
-   1. Let $j$ be any letter for objects and $L$ any tuple of such letters, and suppose that $H(L)$ (the induction hypothesis).
-   2. Let $k$ be any letter for objects, and suppose that $k$ is a component of $j :: L.$
-   3. $[j :: L \mapsto (j :: L)^\alpha]$ is $(j, j^\alpha) :: [L \mapsto L^\alpha]$ [definition of $[L \mapsto M]$].
-   4. $k$ is $j,$ or $k$ is not $j$ [C7].
-   5. Case: $k$ is $j.$
-      1. The value of $k$ under $[j :: L \mapsto (j :: L)^\alpha]$ is $k^\alpha$ [definition of $Y^\alpha,$ from 2.3 and the case 2.5].
-   6. Case: $k$ is not $j.$
-      1. $k$ is a component of $L$ [definition of *component*, from the supposition 2.2 and the case 2.6].
-      2. The value of $k$ under $[L \mapsto L^\alpha]$ is $k^\alpha$ [by $\bigwedge$ elimination, from the supposition 2.1 and 2.6.1].
-      3. The value of $k$ under $[j :: L \mapsto (j :: L)^\alpha]$ is its value under $[L \mapsto L^\alpha]$ [definition of $Y^\alpha,$ from 2.3 and the case 2.6].
-      4. The value of $k$ under $[j :: L \mapsto (j :: L)^\alpha]$ is $k^\alpha$ [equality, from 2.6.2 and 2.6.3].
-   7. The value of $k$ under $[j :: L \mapsto (j :: L)^\alpha]$ is $k^\alpha$ [by $\curlyvee$ elimination on 2.4. Both cases end with this statement: 2.5.1 and 2.6.4].
-   8. If $k$ is a component of $j :: L,$ then the value of $k$ under $[j :: L \mapsto (j :: L)^\alpha]$ is $k^\alpha$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
-   9. $H(j :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.2].
-   10. If $H(L),$ then $H(j :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
-   11. For every $j$ and $L,$ if $H(L),$ then $H(j :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
-3. $H(L)$ for every tuple $L$ of letters for objects [C3, from 1.6 and 2.11]. ∎
+1. Let $\alpha$ be any assignment.
+2. *Base.*
+   1. For every component $k$ of $\varepsilon,$ the value of $k$ under $[\varepsilon \mapsto \varepsilon^\alpha]$ is $k^\alpha$ [C10, part 1].
+   2. $H(\varepsilon)$ [by $\Rightarrow$ introduction, from above].
+3. *Step.*
+   1. Let $X$ be anything and $L$ any tuple, and suppose that $H(L)$ (the induction hypothesis).
+   2. Suppose that every component of $X :: L$ is a letter for objects.
+   3. $X$ is a letter for objects, and every component of $L$ is a letter for objects [C10, part 2, from left to right, from the supposition 3.2].
+   4. For every component $k$ of $L,$ the value of $k$ under $[L \mapsto L^\alpha]$ is $k^\alpha$ [by $\curlywedge$ elimination on 3.3, then $\Rightarrow$ elimination, from the supposition 3.1].
+   5. $X^\alpha$ is an object of the kind of $X$ [by $\curlywedge$ elimination on 3.3, then C23, part 7].
+   6. $(X :: L)^\alpha$ is $X^\alpha :: L^\alpha$ [definition of $L^\alpha$].
+   7. $[X :: L \mapsto X^\alpha :: L^\alpha]$ is $(X, X^\alpha) :: [L \mapsto L^\alpha]$ [definition of $[L \mapsto M],$ from 3.5].
+   8. $[X :: L \mapsto (X :: L)^\alpha]$ is $(X, X^\alpha) :: [L \mapsto L^\alpha]$ [equality, from 3.6 and 3.7].
+   9. Let $k$ be any component of $X :: L.$
+   10. $X$ is $k,$ or $X$ is not $k$ [C9].
+   11. Case: $X$ is $k.$
+       1. The value of $k$ under $[X :: L \mapsto (X :: L)^\alpha]$ is $X^\alpha$ [definition of $Y^\alpha,$ from 3.8 and the case 3.11].
+       2. The value of $k$ under $[X :: L \mapsto (X :: L)^\alpha]$ is $k^\alpha$ [equality, from 3.11.1 and the case 3.11].
+   12. Case: $X$ is not $k.$
+       1. $k$ is $X,$ or $k$ is a component of $L$ [definition of *component*, from 3.9].
+       2. Case: $k$ is $X.$
+          1. $X$ is $k$ [equality, from the case 3.12.2].
+          2. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 3.12 and 3.12.2.1].
+          3. The value of $k$ under $[X :: L \mapsto (X :: L)^\alpha]$ is $k^\alpha$ [by $\sharp$ elimination, from above].
+       3. Case: $k$ is a component of $L.$
+          1. The value of $k$ under $[L \mapsto L^\alpha]$ is $k^\alpha$ [by $\bigwedge$ elimination, from 3.4 and the case 3.12.3].
+          2. The value of $k$ under $[X :: L \mapsto (X :: L)^\alpha]$ is its value under $[L \mapsto L^\alpha]$ [definition of $Y^\alpha,$ from 3.8 and the case 3.12].
+          3. The value of $k$ under $[X :: L \mapsto (X :: L)^\alpha]$ is $k^\alpha$ [equality, from 3.12.3.1 and 3.12.3.2].
+       4. The value of $k$ under $[X :: L \mapsto (X :: L)^\alpha]$ is $k^\alpha$ [by $\curlyvee$ elimination on 3.12.1. Both cases end with this statement: 3.12.2.3 and 3.12.3.3].
+   13. The value of $k$ under $[X :: L \mapsto (X :: L)^\alpha]$ is $k^\alpha$ [by $\curlyvee$ elimination on 3.10. Both cases end with this statement: 3.11.2 and 3.12.4].
+   14. This holds for every component $k$ of $X :: L$ [by $\bigwedge$ introduction, from above, announced in 3.9].
+   15. $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.2].
+   16. If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+   17. For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 3.1].
+4. $H(L)$ for every tuple $L$ [C4, from 2.2 and 3.17].
+5. This holds for every assignment $\alpha$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
-*Proof of part 3.* By C8, where $H(Y)$ is: if $Y$ is a term, then $Y[\sigma]^\alpha$ is $Y^\beta.$
+*Proof of part 3.* Let $\alpha$ and $\beta$ be any assignments and $\sigma$ any replacement, where $\beta$ is
+$\sigma^\alpha \frown \alpha.$ The proof is by C11, where $H(Y)$ is: if $Y$ is a term, then $Y[\sigma]^\alpha$ is $Y^\beta.$
 
 1. Let $Y$ be any tuple, and suppose that $H(Z)$ for every component $Z$ of $Y$ that is a tuple (the induction hypothesis).
 2. Suppose that $Y$ is a term.
-3. $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [Definition 1.1].
+3. $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [Definition 1.1, from the supposition 2].
 4. Case: $Y$ is a letter for objects.
-   1. There is a first pair for $Y$ in $\sigma,$ or there is none [definition of *first pair for*].
-   2. Case: there is a first pair for $Y$ in $\sigma,$ namely $(Y, X)$ for some $X.$ Take such an $X.$
-      1. $(Y, X^\alpha)$ is the first pair for $Y$ in $\sigma^\alpha$ [C11, part 3, from the case 4.2].
-      2. $(Y, X^\alpha)$ is the first pair for $Y$ in $\beta$ [C11, part 2, from above].
-      3. $Y^\beta$ is $X^\alpha$ [definition of $Y^\alpha,$ from above].
-      4. $Y[\sigma]$ is $X$ [definition of $Y[\sigma],$ from the case 4.2].
-      5. $Y[\sigma]^\alpha$ is $Y^\beta$ [equality, from 4.2.3 and 4.2.4].
-      6. $Y[\sigma]^\alpha$ is $Y^\beta$ [by $\bigvee$ elimination, which ends the choice in 4.2, from above. The letter $X$ is not free in this statement].
-   3. Case: there is no first pair for $Y$ in $\sigma.$
-      1. There is no first pair for $Y$ in $\sigma^\alpha$ [C11, part 3, from the case 4.3].
-      2. The first pair for $Y$ in $\beta$ is the one in $\alpha,$ or there is none in both [C11, part 2, from above].
+   1. $\mathrm{lookup}(Y, \sigma)$ is $0,$ or for some $X,$ $\mathrm{lookup}(Y, \sigma)$ is $(Y, X),$ and $(Y, X)$ is a component of $\sigma$ [definition of *replacement*, and C14, part 3].
+   2. Case: $\mathrm{lookup}(Y, \sigma)$ is $0.$
+      1. $\mathrm{lookup}(Y, \sigma^\alpha)$ is $0$ [definition of *replacement*, and C14, part 6, from the case 4.2].
+      2. $\mathrm{lookup}(Y, \beta)$ is $\mathrm{lookup}(Y, \alpha)$ [C14, parts 4 and 5, from above].
       3. $Y^\beta$ is $Y^\alpha$ [definition of $Y^\alpha,$ from above].
-      4. $Y[\sigma]$ is $Y$ [definition of $Y[\sigma],$ from the case 4.3].
-      5. $Y[\sigma]^\alpha$ is $Y^\beta$ [equality, from 4.3.3 and 4.3.4].
-   4. $Y[\sigma]^\alpha$ is $Y^\beta$ [by $\curlyvee$ elimination on 4.1. Both cases end with this statement: 4.2.6 and 4.3.5].
+      4. $Y[\sigma]$ is $Y$ [definition of $Y[\sigma],$ from the case 4.2].
+      5. $Y[\sigma]^\alpha$ is $Y^\beta$ [equality, from 4.2.3 and 4.2.4].
+   3. Case: for some $X,$ $\mathrm{lookup}(Y, \sigma)$ is $(Y, X),$ and $(Y, X)$ is a component of $\sigma.$ Take such an $X.$
+      1. $\mathrm{lookup}(Y, \sigma^\alpha)$ is $(Y, X^\alpha)$ [by $\curlywedge$ elimination on the choice in 4.3, then definition of *replacement*, and C14, part 6].
+      2. $(Y, X^\alpha)$ is a tuple [T1], so $(Y, X^\alpha)$ is not $0$ [C8, part 3].
+      3. $\mathrm{lookup}(Y, \sigma^\alpha)$ is not $0$ [equality, from 4.3.1 and 4.3.2].
+      4. $\mathrm{lookup}(Y, \beta)$ is $\mathrm{lookup}(Y, \sigma^\alpha)$ [C14, parts 4 and 5, from above].
+      5. $\mathrm{lookup}(Y, \beta)$ is $(Y, X^\alpha)$ [equality, from 4.3.1 and 4.3.4].
+      6. $Y^\beta$ is $X^\alpha$ [definition of $Y^\alpha,$ from above].
+      7. $Y[\sigma]$ is $X$ [by $\curlywedge$ elimination on the choice in 4.3, then definition of $Y[\sigma]$].
+      8. $Y[\sigma]^\alpha$ is $Y^\beta$ [equality, from 4.3.6 and 4.3.7].
+      9. $Y[\sigma]^\alpha$ is $Y^\beta$ [by $\bigvee$ elimination, which ends the choice in 4.3, from above. The letter $X$ is not free in this statement].
+   4. $Y[\sigma]^\alpha$ is $Y^\beta$ [by $\curlyvee$ elimination on 4.1. Both cases end with this statement: 4.2.5 and 4.3.9].
 5. Case: $Y$ is $F :: L$ for some $F$ and $L.$ Take such $F$ and $L.$
    1. Let $Z$ be any component of $L.$
-   2. $Z$ is a term [Definition 1.1].
+   2. $Z$ is a term [C21, part 3, from the supposition 2, the choice in 5 and 5.1].
    3. $Z$ is a tuple [Definition 1.1, from above].
-   4. $Z$ is a component of $Y$ [definition of *component*].
+   4. $Z$ is a component of $Y$ [definition of *component*, from the choice in 5 and 5.1].
    5. If $Z$ is a term, then $Z[\sigma]^\alpha$ is $Z^\beta$ [by $\bigwedge$ elimination, from the supposition 1, 5.3 and 5.4].
    6. $Z[\sigma]^\alpha$ is $Z^\beta$ [by $\Rightarrow$ elimination, from 5.5 and 5.2].
    7. $Z[\sigma]^\alpha$ is $Z^\beta$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, from above, announced in 5.1].
-   8. $L[\sigma]^\alpha$ is $L^\beta$ [the steps of C10, part 1, with $Z[\sigma]^\alpha$ and $Z^\beta$ for $D(Z)$ and $E(Z),$ and $L[\sigma]^\alpha$ and $L^\beta$ for $\bar D(L)$ and $\bar E(L),$ from above].
-   9. $Y[\sigma]^\alpha$ is $\hat F(L[\sigma]^\alpha)$ [definition of $Y[\sigma]$ and of $Y^\alpha$].
-   10. $Y^\beta$ is $\hat F(L^\beta)$ [definition of $Y^\alpha$].
+   8. $L[\sigma]^\alpha$ is $L^\beta$ [the steps of C13, part 1, with $Z[\sigma]^\alpha$ and $Z^\beta$ for $D(Z)$ and $E(Z),$ and $L[\sigma]^\alpha$ and $L^\beta$ for $\bar D(L)$ and $\bar E(L),$ from above].
+   9. $Y[\sigma]^\alpha$ is $\hat F(L[\sigma]^\alpha)$ [definition of $Y[\sigma]$ and of $Y^\alpha,$ from the choice in 5].
+   10. $Y^\beta$ is $\hat F(L^\beta)$ [definition of $Y^\alpha,$ from the choice in 5].
    11. $Y[\sigma]^\alpha$ is $Y^\beta$ [equality, from 5.8, 5.9 and 5.10].
    12. $Y[\sigma]^\alpha$ is $Y^\beta$ [by $\bigvee$ elimination, twice, which ends the choice in 5, from above. The letters $F$ and $L$ are not free in this statement].
 6. $Y[\sigma]^\alpha$ is $Y^\beta$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.4 and 5.12].
 7. $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
 8. If $H(Z)$ for every component $Z$ of $Y$ that is a tuple, then $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
 9. This holds for every tuple $Y$ [by $\bigwedge$ introduction, from above, announced in 1].
-10. $H(Y)$ for every tuple $Y$ [C8, from above]. ∎
+10. $H(Y)$ for every tuple $Y$ [C11, from above]. ∎
 
-*Proof of part 4.* Let $Y = X$ be the defining equation, and $L$ the tuple of the letters that are arguments in
-$Y.$ In a definition by cases or by recursion, $L$ is $L_1 \frown L_2.$
+*Proof of part 4.* Let $Y = X$ be any defining equation of a function symbol $F,$ and $L$ the tuple of the letters
+that are arguments in $Y.$ In a definition by cases or by recursion, $L$ is $L_1 \frown L_2.$
 
 1. Let $\alpha$ be any assignment.
 2. The equation belongs to an explicit definition, or to a definition by cases or by recursion [Definition 1.3].
 3. Case: it belongs to an explicit definition.
-   1. $Y^\alpha$ is $\hat F(L^\alpha)$ [definition of $Y^\alpha$], so $Y^\alpha$ is the value of $X$ under $[L \mapsto L^\alpha]$ [definition of the values of $F$].
-   2. Every letter that stands in $X$ is a component of $L$ [Definition 1.3].
-   3. For every letter $k$ that stands in $X,$ the value of $k$ under $[L \mapsto L^\alpha]$ is $k^\alpha$ [part 2, from above].
-   4. The value of $X$ under $[L \mapsto L^\alpha]$ is $X^\alpha$ [part 1, from above].
-   5. $Y^\alpha$ is $X^\alpha$ [equality, from 3.1 and 3.4].
-4. Case: it belongs to a definition by cases or by recursion. The arguments in $Y$ are $L_1 \frown (Z :: L_2),$ as above. $L'$ is the tuple of the letters in $Z,$ namely $\varepsilon,$ $(k)$ or $(p, s).$
-   1. $(L_1 \frown (Z :: L_2))^\alpha$ is $L_1^\alpha \frown (Z^\alpha :: L_2^\alpha)$ [C11, part 4].
-   2. $L^\alpha$ is $L_1^\alpha \frown L_2^\alpha$ [C11, part 4].
-   3. $Y^\alpha$ is $\hat F\langle Z^\alpha, L^\alpha \rangle$ [definition of $Y^\alpha$ and of $\hat F\langle q, N \rangle,$ from 4.1 and 4.2].
-   4. $Z^\alpha$ has the form of the row for this equation in the table above [definition of $Y^\alpha,$ from the table in §1.1.5.2].
-   5. The parts of $Z^\alpha$ are the values under $\alpha$ of the letters in $L'$ [definition of $Y^\alpha,$ from the table in §1.1.5.2].
-   6. $Y^\alpha$ is the value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [definition of $\hat F\langle q, N \rangle,$ from 4.3, 4.4 and 4.5].
-   7. Every letter that stands in $X$ is a component of $L'$ or of $L$ [Definition 1.3].
-   8. Every letter that stands in $X$ is a component of $L' \frown L$ [C11, part 1, from right to left, from above].
-   9. For every letter $k$ that stands in $X,$ the value of $k$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ is $k^\alpha$ [part 2, from above].
-   10. The value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ is $X^\alpha$ [part 1, from above].
-   11. $Y^\alpha$ is $X^\alpha$ [equality, from 4.6 and 4.10].
-5. $Y^\alpha$ is $X^\alpha$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.5 and 4.11].
+   1. $L^\alpha$ matches the domain of $F$ [C23, part 7, because $Y$ is the term $F :: L$].
+   2. $Y^\alpha$ is $\hat F(L^\alpha)$ [definition of $Y^\alpha$].
+   3. $Y^\alpha$ is the value of $X$ under $[L \mapsto L^\alpha]$ [definition of the values of $F,$ from 3.1 and 3.2].
+   4. $[L \mapsto L^\alpha]$ is an assignment [C23, part 1].
+   5. Every letter that stands in $X$ is a component of $L$ [Definition 1.3].
+   6. Let $k$ be any letter that stands in $X.$
+   7. $k$ is a component of $L$ [by $\bigwedge$ elimination, from 3.5 and 3.6].
+   8. The value of $k$ under $[L \mapsto L^\alpha]$ is $k^\alpha$ [part 2, from above].
+   9. This holds for every letter $k$ that stands in $X$ [by $\bigwedge$ introduction, from above, announced in 3.6].
+   10. The value of $X$ under $[L \mapsto L^\alpha]$ is $X^\alpha$ [part 1, from 3.4 and 3.9].
+   11. $Y^\alpha$ is $X^\alpha$ [equality, from 3.3 and 3.10].
+4. Case: it belongs to a definition by cases or by recursion. The arguments in $Y$ are $L_1 \frown (Z :: L_2),$ as in §1.1.6.6. $L'$ is the tuple of the letters in $Z,$ namely $\varepsilon,$ $(k)$ or $(p, s).$ $M$ is $(L_1 \frown (Z :: L_2))^\alpha.$
+   1. $M$ matches the domain of $F$ [C23, part 7, because $Y$ is the term $F :: (L_1 \frown (Z :: L_2))$].
+   2. $\mathrm{split}(L_1, L_1 \frown (Z :: L_2))$ is $(Z, L)$ [C14, part 8].
+   3. $\mathrm{split}(L_1, M)$ is $(Z^\alpha, L^\alpha)$ [C14, part 9, from above].
+   4. $Y^\alpha$ is $\hat F(M)$ [definition of $Y^\alpha$].
+   5. $Y^\alpha$ is $\hat F\langle Z^\alpha, L^\alpha \rangle$ [definition of $\hat F\langle q, N \rangle,$ from 4.1, 4.3 and 4.4].
+   6. Each letter in $L'$ has as its value under $\alpha$ an object of its kind [C23, part 7].
+   7. $Z^\alpha$ is the object $q$ in the row for this equation in the table of §1.1.6.6, where $k^\alpha$ is taken for $n,$ $p^\alpha$ for $p',$ and $s^\alpha$ for $s'$ [definition of $Y^\alpha,$ from the table in §1.1.5.2].
+   8. The assignment in this row is $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [definition of $[L \mapsto M]$ and of $L^\alpha,$ from 4.6].
+   9. $Y^\alpha$ is the value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [definition of $\hat F\langle q, N \rangle,$ from 4.5, 4.7 and 4.8].
+   10. $[L' \frown L \mapsto (L' \frown L)^\alpha]$ is an assignment [C23, part 1].
+   11. Every letter that stands in $X$ is a component of $L'$ or of $L$ [Definition 1.3].
+   12. Let $k$ be any letter that stands in $X.$
+   13. $k$ is a component of $L'$ or of $L$ [by $\bigwedge$ elimination, from 4.11 and 4.12].
+   14. $k$ is a component of $L' \frown L$ [C14, part 1, from right to left, from above].
+   15. The value of $k$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ is $k^\alpha$ [part 2, from above].
+   16. This holds for every letter $k$ that stands in $X$ [by $\bigwedge$ introduction, from above, announced in 4.12].
+   17. The value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ is $X^\alpha$ [part 1, from 4.10 and 4.16].
+   18. $Y^\alpha$ is $X^\alpha$ [equality, from 4.9 and 4.17].
+5. $Y^\alpha$ is $X^\alpha$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.11 and 4.18].
 6. $Y^\alpha$ is $X^\alpha$ for every assignment $\alpha$ [by $\bigwedge$ introduction, from above, announced in 1].
 7. $Y = X$ is true [Definition 1.2, from above]. ∎
 
@@ -1957,25 +2872,34 @@ $Y.$ In a definition by cases or by recursion, $L$ is $L_1 \frown L_2.$
 
 1. Let $X = Y$ be any equation, and $\sigma$ any replacement. Suppose that $X = Y$ is true.
 2. Let $\alpha$ be any assignment, and let $\beta$ be $\sigma^\alpha \frown \alpha.$
-3. Let $(k, Z)$ be any pair in $\sigma.$
-4. $Z$ is a term of the kind of $k$ [definition of *replacement*].
-5. $Z^\alpha$ is an object of the kind of $k$ [C18, part 5, from above].
-6. This holds for every pair $(k, Z)$ in $\sigma$ [by $\bigwedge$ introduction, from above, announced in 3].
-7. $\beta$ is an assignment [C11, part 1, from left to right, from above].
-8. $X[\sigma]^\alpha$ is $X^\beta$ [part 3].
-9. $Y[\sigma]^\alpha$ is $Y^\beta$ [part 3].
-10. $X^\beta$ is $Y^\beta$ [Definition 1.2, from the supposition 1 and 7].
-11. $X[\sigma]^\alpha$ is $Y[\sigma]^\alpha$ [equality, from 8, 9 and 10].
-12. $X[\sigma]^\alpha$ is $Y[\sigma]^\alpha$ for every assignment $\alpha$ [by $\bigwedge$ introduction, from above, announced in 2].
-13. $X[\sigma] = Y[\sigma]$ is true [Definition 1.2, from above].
-14. If $X = Y$ is true, then $X[\sigma] = Y[\sigma]$ is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
-15. This holds for every equation $X = Y$ and every replacement $\sigma$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+3. Let $W$ be any component of $\beta.$
+4. $W$ is a component of $\sigma^\alpha$ or of $\alpha$ [C14, part 1, from left to right, from above].
+5. Case: $W$ is a component of $\sigma^\alpha.$
+   1. $W$ is $(k, Z^\alpha)$ for some component $(k, Z)$ of $\sigma$ [definition of $\sigma^\alpha,$ and C13, part 4, from the case 5]. Take such $k$ and $Z.$
+   2. $k$ is a letter for objects, and $Z$ is a term of its kind [by $\curlywedge$ elimination on the choice in 5.1, then definition of *replacement*].
+   3. $Z^\alpha$ is an object of the kind of $Z$ [by $\curlywedge$ elimination on 5.2, then C23, part 7].
+   4. $Z^\alpha$ is an object of the kind of $k$ [by $\curlywedge$ elimination on 5.2, then equality, from 5.3].
+   5. $W$ is a pair of a letter for objects and an object of its kind [by $\curlywedge$ elimination on the choice in 5.1 and on 5.2, then $\bigvee$ introduction, twice, from 5.4].
+   6. $W$ is a pair of a letter for objects and an object of its kind [by $\bigvee$ elimination, twice, which ends the choice in 5.1, from above. The letters $k$ and $Z$ are not free in this statement].
+6. Case: $W$ is a component of $\alpha.$
+   1. $W$ is a pair of a letter for objects and an object of its kind [definition of *assignment*, from the case 6].
+7. $W$ is a pair of a letter for objects and an object of its kind [by $\curlyvee$ elimination on 4. Both cases end with this statement: 5.6 and 6.1].
+8. This holds for every component $W$ of $\beta$ [by $\bigwedge$ introduction, from above, announced in 3].
+9. $\beta$ is an assignment [definition of *assignment*, from above].
+10. $X[\sigma]^\alpha$ is $X^\beta$ [part 3, from 2].
+11. $Y[\sigma]^\alpha$ is $Y^\beta$ [part 3, from 2].
+12. $X^\beta$ is $Y^\beta$ [Definition 1.2, from the supposition 1 and 9].
+13. $X[\sigma]^\alpha$ is $Y[\sigma]^\alpha$ [equality, from 10, 11 and 12].
+14. $X[\sigma]^\alpha$ is $Y[\sigma]^\alpha$ for every assignment $\alpha$ [by $\bigwedge$ introduction, from above, announced in 2].
+15. $X[\sigma] = Y[\sigma]$ is true [Definition 1.2, from above].
+16. If $X = Y$ is true, then $X[\sigma] = Y[\sigma]$ is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+17. This holds for every equation $X = Y$ and every replacement $\sigma$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
 ### 1.1.7 Statements
 
-This subsection has eight parts: *The forms of statements* (§1.1.7.1), *Abbreviations* (§1.1.7.2), *Omitting
-parentheses* (§1.1.7.3), *Free letters* (§1.1.7.4), *Substitution* (§1.1.7.5), *Facts about substitution*
-(§1.1.7.6), *Properties* (§1.1.7.7), and *Schemas* (§1.1.7.8).
+This subsection has nine parts: *The forms of statements* (§1.1.7.1), *Abbreviations* (§1.1.7.2), *Omitting
+parentheses* (§1.1.7.3), *Free letters* (§1.1.7.4), *An unused index* (§1.1.7.5), *Substitution* (§1.1.7.6), *Facts
+about substitution* (§1.1.7.7), *Properties* (§1.1.7.8), and *Schemas* (§1.1.7.9).
 
 #### 1.1.7.1 The forms of statements
 
@@ -1992,34 +2916,50 @@ terms, and $P$ and $Q$ are statements:
 | ***existential statement*** | $(\bigvee, k, P)$ | $\bigvee k\ P$ | for some $k,$ $P;$ or: there is a $k$ such that $P$ | as for a universal statement |
 | absurdity | $(\sharp)$ | $\sharp$ | absurdity (§1.1.1.2) | |
 
-This is a definition by recursion on components [C9]. The mark $\sharp$ is the only component of the last tuple. We
+This is a definition by recursion on components [C12]. The mark $\sharp$ is the only component of the last tuple. We
 write $\sharp$ for the mark and for the statement. The other six forms have two *parts*, which are the second and
 the third component of the tuple.
 
-**C20 (statements can be read in only one way).** Each statement has only one of the seven forms. If it is not
-$\sharp,$ then its two parts are determined.
+**C25 (statements can be read in only one way).** Let $\varphi$ and $\varphi'$ be any of the marks $=,$
+$\curlywedge,$ $\curlyvee,$ $\Rightarrow,$ $\bigwedge$ and $\bigvee.$
 
-*Proof.* In $(\sharp)$ and in step 1.3, $\sharp$ is the mark. In step 1.6, $\sharp$ is what this step says (§1.1.1.2).
+1. $(\sharp)$ is never $(\varphi, X, Y).$
+2. If $\varphi$ is not $\varphi',$ then $(\varphi, X, Y)$ is never $(\varphi', X', Y').$
+3. If $(\varphi, X, Y)$ is $(\varphi, X', Y'),$ then $X$ is $X',$ and $Y$ is $Y'.$
 
-1. *Absurdity and the other forms.*
-   1. Let $\varphi$ be any mark, and let $X$ and $Y$ be anything.
-   2. Suppose that $(\sharp)$ is $(\varphi, X, Y).$
-   3. $\sharp$ is $\varphi,$ and $\varepsilon$ is $(X, Y)$ [C6, part 1, from left to right, from the supposition 1.2, because $(\sharp)$ is $\sharp :: \varepsilon,$ and $(\varphi, X, Y)$ is $\varphi :: (X, Y)$].
-   4. $\varepsilon$ is $(X, Y)$ [by $\curlywedge$ elimination, from above].
-   5. $(X, Y)$ is not $\varepsilon$ [C5], so $\varepsilon$ is not $(X, Y)$ [equality].
-   6. $\sharp$ [by $\Rightarrow$ elimination, from 1.5 and 1.4].
-   7. $(\sharp)$ is not $(\varphi, X, Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1.2].
-   8. This holds for all $\varphi,$ $X$ and $Y$ [by $\bigwedge$ introduction, from above, announced in 1.1].
-2. *The forms with two parts.*
-   1. Let $P$ be any statement, and suppose that $P$ is $(\varphi, X, Y),$ and also $(\varphi', X', Y'),$ by Definition 1.4.
-   2. $(\varphi, X, Y)$ is $(\varphi', X', Y')$ [by $\curlywedge$ elimination on the supposition 2.1, then equality].
-   3. $\varphi$ is $\varphi',$ $X$ is $X',$ and $Y$ is $Y'$ [C6, part 3, from above].
-   4. The marks $=,$ $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$ $\bigwedge$ and $\bigvee$ are different [S1].
-   5. $P$ has only one of the six forms with two parts [by $\curlywedge$ elimination on 2.3, then Definition 1.4, from 2.4].
-   6. $P$ has only one of these six forms, and its two parts are determined [by $\curlywedge$ elimination on 2.3, then $\curlywedge$ introduction, from 2.5].
-   7. If the supposition 2.1 is true, then 2.6 holds [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
-   8. This holds for every statement $P$ [by $\bigwedge$ introduction, from above, announced in 2.1].
-3. Each statement has only one of the seven forms, and if it is not $\sharp,$ then its two parts are determined [by $\curlywedge$ introduction, from 1.8 and 2.8]. ∎
+The six marks are different from each other [S1]. So by parts 1 and 2, each statement has only one of the seven forms.
+By part 3, the two parts of a statement that is not $\sharp$ are determined.
+
+*Proof of part 1.* In $(\sharp)$ and in step 3, $\sharp$ is the mark. In step 6, $\sharp$ is what this step says
+(§1.1.1.2).
+
+1. Let $\varphi$ be any of the six marks, and let $X$ and $Y$ be anything.
+2. Suppose that $(\sharp)$ is $(\varphi, X, Y).$
+3. $\sharp$ is $\varphi,$ and $\varepsilon$ is $(X, Y)$ [C7, part 1, from left to right, from the supposition 2, because $(\sharp)$ is $\sharp :: \varepsilon,$ and $(\varphi, X, Y)$ is $\varphi :: (X, Y)$].
+4. $\varepsilon$ is $(X, Y)$ [by $\curlywedge$ elimination, from above].
+5. $(X, Y)$ is not $\varepsilon$ [C6], so $\varepsilon$ is not $(X, Y)$ [C8, part 1].
+6. $\sharp$ [by definitional $\Rightarrow$ elimination, from 5 and 4].
+7. $(\sharp)$ is not $(\varphi, X, Y)$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+8. This holds for all $\varphi,$ $X$ and $Y$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 2.*
+
+1. Let $\varphi$ and $\varphi'$ be any of the six marks, and let $X,$ $Y,$ $X'$ and $Y'$ be anything. Suppose that $\varphi$ is not $\varphi'.$
+2. Suppose that $(\varphi, X, Y)$ is $(\varphi', X', Y').$
+3. $\varphi$ is $\varphi',$ $X$ is $X',$ and $Y$ is $Y'$ [C7, part 3, from above].
+4. $\varphi$ is $\varphi'$ [by $\curlywedge$ elimination, from above].
+5. $\sharp$ [by definitional $\Rightarrow$ elimination, from the supposition 1 and 4].
+6. $(\varphi, X, Y)$ is not $(\varphi', X', Y')$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+7. If $\varphi$ is not $\varphi',$ then $(\varphi, X, Y)$ is not $(\varphi', X', Y')$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+8. This holds for all $\varphi,$ $\varphi',$ $X,$ $Y,$ $X'$ and $Y'$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 3.*
+
+1. Let $\varphi$ be any of the six marks, and let $X,$ $Y,$ $X'$ and $Y'$ be anything. Suppose that $(\varphi, X, Y)$ is $(\varphi, X', Y').$
+2. $\varphi$ is $\varphi,$ $X$ is $X',$ and $Y$ is $Y'$ [C7, part 3, from the supposition 1].
+3. $X$ is $X',$ and $Y$ is $Y'$ [by $\curlywedge$ elimination, from above].
+4. If $(\varphi, X, Y)$ is $(\varphi, X', Y'),$ then $X$ is $X',$ and $Y$ is $Y'$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+5. This holds for all $\varphi,$ $X,$ $Y,$ $X'$ and $Y'$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
 **Letters in statements.** Of the letters in the table of §1.1.1.3, only those in the first three rows are also
 parts of terms and statements, namely as the first components of letters for objects (§1.1.5.1). For example,
@@ -2084,7 +3024,7 @@ $\sim\negthinspace (P).$ Extra parentheses only show where the statement begins 
 #### 1.1.7.4 Free letters
 
 That a letter for objects is ***free in*** a statement or ***bound*** in it is defined by recursion on
-components [C9]:
+components [C12]:
 
 - Every letter in an equation is free in this equation.
 - A letter is free in a conjunction, a disjunction or an implication if it is free in one of the two
@@ -2104,16 +3044,622 @@ $\bigvee k\ P$:
 **Example.** In the statement $\bigvee j\ k = j\texttt{+1},$ the letter $k$ is free, and $j$ is
 bound. The statement says something about $k,$ but not about $j.$
 
-#### 1.1.7.5 Substitution
+#### 1.1.7.5 An unused index
+
+When a term is put into $\bigwedge j\ Q,$ the letter $j$ must sometimes be replaced by one that has not been used
+(§1.1.7.6). This part proves that there is always such a letter. As in §1.1.3, $W,$ $X$ and $Y$ stand here for any
+numbers, signs and tuples, and $L$ and $M$ for any tuples, if nothing else is said.
+
+**Sums.** $\mathrm{sum}(j, k)$ is defined by N3, with $k$ as the second argument: $\mathrm{sum}(0, k)$ is $k,$ and
+$\mathrm{sum}(j\texttt{+1}, k)$ is $\mathrm{sum}(j, k)\texttt{+1}.$ That $m$ is ***greater than*** $n$ means: for some
+$i,$ $m$ is $\mathrm{sum}(n, i\texttt{+1}).$
+
+Definitions 1.9 and 1.10 introduce sums and the order of the numbers in our formal language. They cannot be used here,
+because that language is not completely defined before §1.1.7.6.
+
+**C26 (sums).**
+
+1. $\mathrm{sum}(k, 0)$ is $k.$
+2. $\mathrm{sum}(j, k\texttt{+1})$ is $\mathrm{sum}(j, k)\texttt{+1}.$
+3. $\mathrm{sum}(j, k)$ is $\mathrm{sum}(k, j).$
+4. If $m$ is greater than $n,$ then $m$ is not $n.$
+5. $n\texttt{+1}$ is greater than $n.$
+6. If $m$ is greater than $n,$ then $m\texttt{+1}$ is greater than $n.$
+7. If $m$ is greater than $n,$ then $\mathrm{sum}(k, m)$ is greater than $n.$
+8. $\mathrm{sum}(n\texttt{+1}, k)$ is greater than $n.$
+
+*Proof of part 1.* By N2, where $H(k)$ is: $\mathrm{sum}(k, 0)$ is $k.$
+
+1. *Base.*
+   1. $H(0)$ [definition of $\mathrm{sum}$].
+2. *Step.*
+   1. Let $k$ be any number, and suppose that $H(k)$ (the induction hypothesis).
+   2. $\mathrm{sum}(k\texttt{+1}, 0)$ is $\mathrm{sum}(k, 0)\texttt{+1}$ [definition of $\mathrm{sum}$].
+   3. $H(k\texttt{+1})$ [equality, from the supposition 2.1 and 2.2].
+   4. If $H(k),$ then $H(k\texttt{+1})$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   5. For every $k,$ if $H(k),$ then $H(k\texttt{+1})$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. $H(k)$ for every number $k$ [N2, from 1.1 and 2.5]. ∎
+
+*Proof of part 2.* By N2, where $H(j)$ is: $\mathrm{sum}(j, k\texttt{+1})$ is $\mathrm{sum}(j, k)\texttt{+1}.$
+
+1. Let $k$ be any number.
+2. *Base.*
+   1. $\mathrm{sum}(0, k\texttt{+1})$ is $k\texttt{+1}$ [definition of $\mathrm{sum}$].
+   2. $\mathrm{sum}(0, k)$ is $k$ [definition of $\mathrm{sum}$].
+   3. $H(0)$ [equality, from 2.1 and 2.2].
+3. *Step.*
+   1. Let $j$ be any number, and suppose that $H(j)$ (the induction hypothesis).
+   2. $\mathrm{sum}(j\texttt{+1}, k\texttt{+1})$ is $\mathrm{sum}(j, k\texttt{+1})\texttt{+1}$ [definition of $\mathrm{sum}$].
+   3. $\mathrm{sum}(j\texttt{+1}, k)$ is $\mathrm{sum}(j, k)\texttt{+1}$ [definition of $\mathrm{sum}$].
+   4. $H(j\texttt{+1})$ [equality, from the supposition 3.1, 3.2 and 3.3].
+   5. If $H(j),$ then $H(j\texttt{+1})$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+   6. For every $j,$ if $H(j),$ then $H(j\texttt{+1})$ [by $\bigwedge$ introduction, from above, announced in 3.1].
+4. $H(j)$ for every number $j$ [N2, from 2.3 and 3.6].
+5. This holds for every number $k$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 3.* By N2, where $H(j)$ is: $\mathrm{sum}(j, k)$ is $\mathrm{sum}(k, j).$
+
+1. Let $k$ be any number.
+2. *Base.*
+   1. $\mathrm{sum}(0, k)$ is $k$ [definition of $\mathrm{sum}$].
+   2. $\mathrm{sum}(k, 0)$ is $k$ [part 1].
+   3. $H(0)$ [equality, from 2.1 and 2.2].
+3. *Step.*
+   1. Let $j$ be any number, and suppose that $H(j)$ (the induction hypothesis).
+   2. $\mathrm{sum}(j\texttt{+1}, k)$ is $\mathrm{sum}(j, k)\texttt{+1}$ [definition of $\mathrm{sum}$].
+   3. $\mathrm{sum}(k, j\texttt{+1})$ is $\mathrm{sum}(k, j)\texttt{+1}$ [part 2].
+   4. $H(j\texttt{+1})$ [equality, from the supposition 3.1, 3.2 and 3.3].
+   5. If $H(j),$ then $H(j\texttt{+1})$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+   6. For every $j,$ if $H(j),$ then $H(j\texttt{+1})$ [by $\bigwedge$ introduction, from above, announced in 3.1].
+4. $H(j)$ for every number $j$ [N2, from 2.3 and 3.6].
+5. This holds for every number $k$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 4.* By N2, where $H(n)$ is: $\mathrm{sum}(n, i\texttt{+1})$ is not $n,$ for every number $i.$
+
+1. *Base.*
+   1. Let $i$ be any number.
+   2. $\mathrm{sum}(0, i\texttt{+1})$ is $i\texttt{+1}$ [definition of $\mathrm{sum}$].
+   3. $i\texttt{+1}$ is not $0$ [C2].
+   4. $\mathrm{sum}(0, i\texttt{+1})$ is not $0$ [equality, from 1.2 and 1.3].
+   5. $H(0)$ [by $\bigwedge$ introduction, from above, announced in 1.1].
+2. *Step.*
+   1. Let $n$ be any number, and suppose that $H(n)$ (the induction hypothesis).
+   2. Let $i$ be any number.
+   3. Suppose that $\mathrm{sum}(n\texttt{+1}, i\texttt{+1})$ is $n\texttt{+1}.$
+   4. $\mathrm{sum}(n\texttt{+1}, i\texttt{+1})$ is $\mathrm{sum}(n, i\texttt{+1})\texttt{+1}$ [definition of $\mathrm{sum}$].
+   5. $\mathrm{sum}(n, i\texttt{+1})\texttt{+1}$ is $n\texttt{+1}$ [equality, from the supposition 2.3 and 2.4].
+   6. $\mathrm{sum}(n, i\texttt{+1})$ is $n$ [C3, from above].
+   7. $\mathrm{sum}(n, i\texttt{+1})$ is not $n$ [by $\bigwedge$ elimination, from the supposition 2.1].
+   8. $\sharp$ [by definitional $\Rightarrow$ elimination, from 2.7 and 2.6].
+   9. $\mathrm{sum}(n\texttt{+1}, i\texttt{+1})$ is not $n\texttt{+1}$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2.3].
+   10. $H(n\texttt{+1})$ [by $\bigwedge$ introduction, from above, announced in 2.2].
+   11. If $H(n),$ then $H(n\texttt{+1})$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   12. For every $n,$ if $H(n),$ then $H(n\texttt{+1})$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. $H(n)$ for every number $n$ [N2, from 1.5 and 2.12].
+4. Let $m$ and $n$ be any numbers, and suppose that $m$ is greater than $n.$
+5. $m$ is $\mathrm{sum}(n, i\texttt{+1})$ for some $i$ [definition of *greater than*, from the supposition 4]. Take such an $i.$
+6. $\mathrm{sum}(n, i\texttt{+1})$ is not $n$ [by $\bigwedge$ elimination, twice, from 3].
+7. $m$ is not $n$ [equality, from the choice in 5 and 6].
+8. $m$ is not $n$ [by $\bigvee$ elimination, which ends the choice in 5, from above. The letter $i$ is not free in this statement].
+9. If $m$ is greater than $n,$ then $m$ is not $n$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 4].
+10. This holds for all numbers $m$ and $n$ [by $\bigwedge$ introduction, from above, announced in 4]. ∎
+
+*Proof of part 5.*
+
+1. Let $n$ be any number.
+2. $\mathrm{sum}(n, 0\texttt{+1})$ is $\mathrm{sum}(n, 0)\texttt{+1}$ [part 2].
+3. $\mathrm{sum}(n, 0)$ is $n$ [part 1].
+4. $n\texttt{+1}$ is $\mathrm{sum}(n, 0\texttt{+1})$ [equality, from 2 and 3].
+5. For some $i,$ $n\texttt{+1}$ is $\mathrm{sum}(n, i\texttt{+1})$ [by $\bigvee$ introduction, with $0$ for $i,$ from above].
+6. $n\texttt{+1}$ is greater than $n$ [definition of *greater than*, from above].
+7. This holds for every number $n$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 6.*
+
+1. Let $m$ and $n$ be any numbers, and suppose that $m$ is greater than $n.$
+2. $m$ is $\mathrm{sum}(n, i\texttt{+1})$ for some $i$ [definition of *greater than*, from the supposition 1]. Take such an $i.$
+3. $\mathrm{sum}(n, i\texttt{+1}\texttt{+1})$ is $\mathrm{sum}(n, i\texttt{+1})\texttt{+1}$ [part 2].
+4. $m\texttt{+1}$ is $\mathrm{sum}(n, i\texttt{+1}\texttt{+1})$ [equality, from the choice in 2 and 3].
+5. For some $l,$ $m\texttt{+1}$ is $\mathrm{sum}(n, l\texttt{+1})$ [by $\bigvee$ introduction, with $i\texttt{+1}$ for $l,$ from above].
+6. $m\texttt{+1}$ is greater than $n$ [definition of *greater than*, from above].
+7. $m\texttt{+1}$ is greater than $n$ [by $\bigvee$ elimination, which ends the choice in 2, from above. The letter $i$ is not free in this statement].
+8. If $m$ is greater than $n,$ then $m\texttt{+1}$ is greater than $n$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+9. This holds for all numbers $m$ and $n$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 7.* By N2, where $H(k)$ is: $\mathrm{sum}(k, m)$ is greater than $n.$
+
+1. Let $m$ and $n$ be any numbers, and suppose that $m$ is greater than $n.$
+2. *Base.*
+   1. $\mathrm{sum}(0, m)$ is $m$ [definition of $\mathrm{sum}$].
+   2. $H(0)$ [equality, from the supposition 1 and 2.1].
+3. *Step.*
+   1. Let $k$ be any number, and suppose that $H(k)$ (the induction hypothesis).
+   2. $\mathrm{sum}(k, m)\texttt{+1}$ is greater than $n$ [part 6, from the supposition 3.1].
+   3. $\mathrm{sum}(k\texttt{+1}, m)$ is $\mathrm{sum}(k, m)\texttt{+1}$ [definition of $\mathrm{sum}$].
+   4. $H(k\texttt{+1})$ [equality, from 3.2 and 3.3].
+   5. If $H(k),$ then $H(k\texttt{+1})$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+   6. For every $k,$ if $H(k),$ then $H(k\texttt{+1})$ [by $\bigwedge$ introduction, from above, announced in 3.1].
+4. $H(k)$ for every number $k$ [N2, from 2.2 and 3.6].
+5. If $m$ is greater than $n,$ then $H(k)$ for every number $k$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+6. This holds for all numbers $m$ and $n$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 8.*
+
+1. Let $n$ and $k$ be any numbers.
+2. $\mathrm{sum}(n\texttt{+1}, k)$ is $\mathrm{sum}(n, k)\texttt{+1}$ [definition of $\mathrm{sum}$].
+3. $\mathrm{sum}(n, k\texttt{+1})$ is $\mathrm{sum}(n, k)\texttt{+1}$ [part 2].
+4. $\mathrm{sum}(n\texttt{+1}, k)$ is $\mathrm{sum}(n, k\texttt{+1})$ [equality, from 2 and 3].
+5. For some $i,$ $\mathrm{sum}(n\texttt{+1}, k)$ is $\mathrm{sum}(n, i\texttt{+1})$ [by $\bigvee$ introduction, with $k$ for $i,$ from above].
+6. $\mathrm{sum}(n\texttt{+1}, k)$ is greater than $n$ [definition of *greater than*, from above].
+7. This holds for all numbers $n$ and $k$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+**The smallest number with a property.** Suppose that for every number $n,$ it can be determined whether $P(n).$ Then
+$\mathrm{least}(n)$ is defined by N3. It is found by trying $0,$ $1,$ $2,$ and so on, up to $n$:
+
+- $\mathrm{least}(0)$ is $0.$
+- $\mathrm{least}(n\texttt{+1})$ is $\mathrm{least}(n)$ if $P(\mathrm{least}(n)).$ Otherwise, it is $n\texttt{+1}.$
+
+If $P(n)$ for some $n,$ then $\mathrm{least}(n)$ is called the ***smallest number*** with $P.$ The following fact shows
+that $P$ is true for it, that every such $n$ gives the same number, and that no number for which $P$ is true is
+smaller.
+
+**C27 (the smallest number with a property).** Suppose that for every number $n,$ it can be determined whether $P(n).$
+
+1. If $P(n),$ then $P(\mathrm{least}(n)).$
+2. If $P(\mathrm{least}(n)),$ then $\mathrm{least}(\mathrm{sum}(k, n))$ is $\mathrm{least}(n).$
+3. If $P(m)$ and $P(n),$ then $\mathrm{least}(m)$ is $\mathrm{least}(n).$
+4. If $P(m)$ and $P(n),$ then $m$ is $\mathrm{least}(n),$ or $m$ is greater than $\mathrm{least}(n).$
+
+*Proof of part 1.*
+
+1. Let $n$ be any number, and suppose that $P(n).$
+2. $n$ is $0,$ or $n$ is $l\texttt{+1}$ for some $l$ [C1].
+3. Case: $n$ is $0.$
+   1. $\mathrm{least}(n)$ is $n$ [definition of $\mathrm{least},$ from the case 3].
+   2. $P(\mathrm{least}(n))$ [equality, from the supposition 1 and 3.1].
+4. Case: $n$ is $l\texttt{+1}$ for some $l.$ Take such an $l.$
+   1. $P(\mathrm{least}(l)),$ or not $P(\mathrm{least}(l))$ [the condition of C27].
+   2. Case: $P(\mathrm{least}(l)).$
+      1. $\mathrm{least}(n)$ is $\mathrm{least}(l)$ [definition of $\mathrm{least},$ from the choice in 4 and the case 4.2].
+      2. $P(\mathrm{least}(n))$ [equality, from the case 4.2 and 4.2.1].
+   3. Case: not $P(\mathrm{least}(l)).$
+      1. $\mathrm{least}(n)$ is $n$ [definition of $\mathrm{least},$ from the choice in 4 and the case 4.3].
+      2. $P(\mathrm{least}(n))$ [equality, from the supposition 1 and 4.3.1].
+   4. $P(\mathrm{least}(n))$ [by $\curlyvee$ elimination on 4.1. Both cases end with this statement: 4.2.2 and 4.3.2].
+   5. $P(\mathrm{least}(n))$ [by $\bigvee$ elimination, which ends the choice in 4, from above. The letter $l$ is not free in this statement].
+5. $P(\mathrm{least}(n))$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.2 and 4.5].
+6. If $P(n),$ then $P(\mathrm{least}(n))$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+7. This holds for every number $n$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 2.* By N2, where $H(k)$ is: $\mathrm{least}(\mathrm{sum}(k, n))$ is $\mathrm{least}(n).$
+
+1. Let $n$ be any number, and suppose that $P(\mathrm{least}(n)).$
+2. *Base.*
+   1. $\mathrm{sum}(0, n)$ is $n$ [definition of $\mathrm{sum}$].
+   2. $H(0)$ [equality, from above].
+3. *Step.*
+   1. Let $k$ be any number, and suppose that $H(k)$ (the induction hypothesis).
+   2. $P(\mathrm{least}(\mathrm{sum}(k, n)))$ [equality, from the supposition 1 and the supposition 3.1].
+   3. $\mathrm{least}(\mathrm{sum}(k, n)\texttt{+1})$ is $\mathrm{least}(\mathrm{sum}(k, n))$ [definition of $\mathrm{least},$ from above].
+   4. $\mathrm{sum}(k\texttt{+1}, n)$ is $\mathrm{sum}(k, n)\texttt{+1}$ [definition of $\mathrm{sum}$].
+   5. $H(k\texttt{+1})$ [equality, from the supposition 3.1, 3.3 and 3.4].
+   6. If $H(k),$ then $H(k\texttt{+1})$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+   7. For every $k,$ if $H(k),$ then $H(k\texttt{+1})$ [by $\bigwedge$ introduction, from above, announced in 3.1].
+4. $H(k)$ for every number $k$ [N2, from 2.2 and 3.7].
+5. If $P(\mathrm{least}(n)),$ then $H(k)$ for every number $k$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+6. This holds for every number $n$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 3.*
+
+1. Let $m$ and $n$ be any numbers, and suppose that $P(m)$ and $P(n).$
+2. $P(\mathrm{least}(m))$ [by $\curlywedge$ elimination on the supposition 1, then part 1].
+3. $P(\mathrm{least}(n))$ [by $\curlywedge$ elimination on the supposition 1, then part 1].
+4. $\mathrm{least}(\mathrm{sum}(n, m))$ is $\mathrm{least}(m)$ [part 2, from 2].
+5. $\mathrm{least}(\mathrm{sum}(m, n))$ is $\mathrm{least}(n)$ [part 2, from 3].
+6. $\mathrm{sum}(m, n)$ is $\mathrm{sum}(n, m)$ [C26, part 3].
+7. $\mathrm{least}(m)$ is $\mathrm{least}(n)$ [equality, from 4, 5 and 6].
+8. If $P(m)$ and $P(n),$ then $\mathrm{least}(m)$ is $\mathrm{least}(n)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+9. This holds for all numbers $m$ and $n$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 4.* By N2, where $H(m)$ is: $m$ is $\mathrm{least}(m),$ or $m$ is greater than $\mathrm{least}(m).$
+
+1. *Base.*
+   1. $0$ is $\mathrm{least}(0)$ [definition of $\mathrm{least}$].
+   2. $H(0)$ [by $\curlyvee$ introduction, from above].
+2. *Step.*
+   1. Let $m$ be any number, and suppose that $H(m)$ (the induction hypothesis).
+   2. $P(\mathrm{least}(m)),$ or not $P(\mathrm{least}(m))$ [the condition of C27].
+   3. Case: $P(\mathrm{least}(m)).$
+      1. $\mathrm{least}(m\texttt{+1})$ is $\mathrm{least}(m)$ [definition of $\mathrm{least},$ from the case 2.3].
+      2. Case: $m$ is $\mathrm{least}(m).$
+         1. $m\texttt{+1}$ is greater than $m$ [C26, part 5].
+         2. $m\texttt{+1}$ is greater than $\mathrm{least}(m)$ [equality, from the case 2.3.2 and 2.3.2.1].
+      3. Case: $m$ is greater than $\mathrm{least}(m).$
+         1. $m\texttt{+1}$ is greater than $\mathrm{least}(m)$ [C26, part 6, from the case 2.3.3].
+      4. $m\texttt{+1}$ is greater than $\mathrm{least}(m)$ [by $\curlyvee$ elimination on the supposition 2.1. Both cases end with this statement: 2.3.2.2 and 2.3.3.1].
+      5. $m\texttt{+1}$ is greater than $\mathrm{least}(m\texttt{+1})$ [equality, from 2.3.1 and 2.3.4].
+      6. $H(m\texttt{+1})$ [by $\curlyvee$ introduction, from above].
+   4. Case: not $P(\mathrm{least}(m)).$
+      1. $m\texttt{+1}$ is $\mathrm{least}(m\texttt{+1})$ [definition of $\mathrm{least},$ from the case 2.4].
+      2. $H(m\texttt{+1})$ [by $\curlyvee$ introduction, from above].
+   5. $H(m\texttt{+1})$ [by $\curlyvee$ elimination on 2.2. Both cases end with this statement: 2.3.6 and 2.4.2].
+   6. If $H(m),$ then $H(m\texttt{+1})$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   7. For every $m,$ if $H(m),$ then $H(m\texttt{+1})$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. $H(m)$ for every number $m$ [N2, from 1.2 and 2.7].
+4. Let $m$ and $n$ be any numbers, and suppose that $P(m)$ and $P(n).$
+5. $\mathrm{least}(m)$ is $\mathrm{least}(n)$ [part 3, from the supposition 4].
+6. $m$ is $\mathrm{least}(m),$ or $m$ is greater than $\mathrm{least}(m)$ [by $\bigwedge$ elimination, from 3].
+7. $m$ is $\mathrm{least}(n),$ or $m$ is greater than $\mathrm{least}(n)$ [equality, from 5 and 6].
+8. If $P(m)$ and $P(n),$ then $m$ is $\mathrm{least}(n),$ or $m$ is greater than $\mathrm{least}(n)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 4].
+9. This holds for all numbers $m$ and $n$ [by $\bigwedge$ introduction, from above, announced in 4]. ∎
+
+**What lies in a tuple.** $\mathrm{inside}(L)$ is the tuple of the components of $L,$ of the components of these
+components, and so on. It is defined by T3:
+
+- $\mathrm{inside}(\varepsilon)$ is $\varepsilon.$
+- $\mathrm{inside}(Y :: L)$ is $Y :: \mathrm{inside}(L)$ if $Y$ is not a tuple.
+- $\mathrm{inside}(Y :: L)$ is $Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ if $Y$ is a tuple.
+
+That $X$ ***lies in*** $L$ means that $X$ is a component of $\mathrm{inside}(L).$ For example, $1,$ $(2, 3),$ $2$ and
+$3$ lie in $(1, (2, 3)).$
+
+**C28 (what lies in a tuple).**
+
+1. $Y$ lies in $Y :: L.$ If $X$ lies in $L,$ then $X$ lies in $Y :: L.$
+2. If $Y$ is a tuple, and $X$ lies in $Y,$ then $X$ lies in $Y :: L.$
+3. Every component of $L$ lies in $L.$
+4. If $Y$ is a tuple and a component of $L,$ and $X$ lies in $Y,$ then $X$ lies in $L.$
+5. If $Y$ is a term, and the letter $k$ stands in $Y,$ then $k$ is $Y,$ or $k$ lies in $Y.$
+6. If $P$ is a statement, and the letter $k$ is free in $P,$ then $k$ stands in $P.$
+7. If $P$ is a statement, and the letter $k$ stands in $P,$ then $k$ lies in $P.$
+
+*Proof of part 1.*
+
+1. Let $X$ and $Y$ be anything, and $L$ any tuple.
+2. $Y$ is a tuple, or $Y$ is not a tuple [G1].
+3. Case: $Y$ is a tuple.
+   1. $\mathrm{inside}(Y :: L)$ is $Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ [definition of $\mathrm{inside},$ from the case 3].
+   2. $Y$ is a component of $Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ [definition of *component*].
+   3. $Y$ lies in $Y :: L$ [definition of *lies in*, from 3.1 and 3.2].
+   4. Suppose that $X$ lies in $L.$
+   5. $X$ is a component of $\mathrm{inside}(L)$ [definition of *lies in*, from the supposition 3.4].
+   6. $X$ is a component of $\mathrm{inside}(Y)$ or of $\mathrm{inside}(L)$ [by $\curlyvee$ introduction, from above].
+   7. $X$ is a component of $\mathrm{inside}(Y) \frown \mathrm{inside}(L)$ [C14, part 1, from right to left, from above].
+   8. $X$ is a component of $Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ [definition of *component*, from above].
+   9. $X$ lies in $Y :: L$ [definition of *lies in*, from 3.1 and 3.8].
+   10. If $X$ lies in $L,$ then $X$ lies in $Y :: L$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.4].
+   11. $Y$ lies in $Y :: L,$ and if $X$ lies in $L,$ then $X$ lies in $Y :: L$ [by $\curlywedge$ introduction, from 3.3 and 3.10].
+4. Case: $Y$ is not a tuple.
+   1. $\mathrm{inside}(Y :: L)$ is $Y :: \mathrm{inside}(L)$ [definition of $\mathrm{inside},$ from the case 4].
+   2. $Y$ is a component of $Y :: \mathrm{inside}(L)$ [definition of *component*].
+   3. $Y$ lies in $Y :: L$ [definition of *lies in*, from 4.1 and 4.2].
+   4. Suppose that $X$ lies in $L.$
+   5. $X$ is a component of $\mathrm{inside}(L)$ [definition of *lies in*, from the supposition 4.4].
+   6. $X$ is a component of $Y :: \mathrm{inside}(L)$ [definition of *component*, from above].
+   7. $X$ lies in $Y :: L$ [definition of *lies in*, from 4.1 and 4.6].
+   8. If $X$ lies in $L,$ then $X$ lies in $Y :: L$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 4.4].
+   9. $Y$ lies in $Y :: L,$ and if $X$ lies in $L,$ then $X$ lies in $Y :: L$ [by $\curlywedge$ introduction, from 4.3 and 4.8].
+5. $Y$ lies in $Y :: L,$ and if $X$ lies in $L,$ then $X$ lies in $Y :: L$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.11 and 4.9].
+6. This holds for all $X,$ $Y$ and $L$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 2.*
+
+1. Let $X$ be anything, and $Y$ and $L$ any tuples. Suppose that $X$ lies in $Y.$
+2. $\mathrm{inside}(Y :: L)$ is $Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ [definition of $\mathrm{inside},$ because $Y$ is a tuple by 1].
+3. $X$ is a component of $\mathrm{inside}(Y)$ [definition of *lies in*, from the supposition 1].
+4. $X$ is a component of $\mathrm{inside}(Y)$ or of $\mathrm{inside}(L)$ [by $\curlyvee$ introduction, from above].
+5. $X$ is a component of $\mathrm{inside}(Y) \frown \mathrm{inside}(L)$ [C14, part 1, from right to left, from above].
+6. $X$ is a component of $Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ [definition of *component*, from above].
+7. $X$ lies in $Y :: L$ [definition of *lies in*, from 2 and 6].
+8. If $X$ lies in $Y,$ then $X$ lies in $Y :: L$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+9. This holds for every $X$ and all tuples $Y$ and $L$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 3.* By C4, where $H(L)$ is: every component of $L$ lies in $L.$
+
+1. *Base.*
+   1. $H(\varepsilon)$ [C10, part 1].
+2. *Step.*
+   1. Let $Y$ be anything and $L$ any tuple, and suppose that $H(L)$ (the induction hypothesis).
+   2. Let $X$ be any component of $L.$
+   3. $X$ lies in $L$ [by $\bigwedge$ elimination, from the supposition 2.1 and 2.2].
+   4. If $X$ lies in $L,$ then $X$ lies in $Y :: L$ [part 1].
+   5. $X$ lies in $Y :: L$ [by $\Rightarrow$ elimination, from 2.4 and 2.3].
+   6. Every component of $L$ lies in $Y :: L$ [by $\bigwedge$ introduction, from above, announced in 2.2].
+   7. $Y$ lies in $Y :: L$ [part 1].
+   8. $Y$ lies in $Y :: L,$ and every component of $L$ lies in $Y :: L$ [by $\curlywedge$ introduction, from 2.7 and 2.6].
+   9. $H(Y :: L)$ [C10, part 2, from right to left, from above].
+   10. If $H(L),$ then $H(Y :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   11. For every $Y$ and every tuple $L,$ if $H(L),$ then $H(Y :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. $H(L)$ for every tuple $L$ [C4, from 1.1 and 2.11]. ∎
+
+*Proof of part 4.* By C4, where $H(L)$ is: for every component $Y$ of $L$ that is a tuple, everything that lies in $Y$
+lies in $L.$
+
+1. *Base.*
+   1. $H(\varepsilon)$ [C10, part 1].
+2. *Step.*
+   1. Let $W$ be anything and $L$ any tuple, and suppose that $H(L)$ (the induction hypothesis).
+   2. Let $Y$ be any component of $W :: L$ that is a tuple, and let $X$ be anything that lies in $Y.$
+   3. $Y$ is $W,$ or $Y$ is a component of $L$ [definition of *component*, from above].
+   4. Case: $Y$ is $W.$
+      1. $X$ lies in $Y :: L$ [part 2, from 2.2].
+      2. $X$ lies in $W :: L$ [equality, from the case 2.4 and 2.4.1].
+   5. Case: $Y$ is a component of $L.$
+      1. $X$ lies in $L$ [by $\bigwedge$ elimination, twice, from the supposition 2.1, the case 2.5 and 2.2].
+      2. If $X$ lies in $L,$ then $X$ lies in $W :: L$ [part 1].
+      3. $X$ lies in $W :: L$ [by $\Rightarrow$ elimination, from 2.5.2 and 2.5.1].
+   6. $X$ lies in $W :: L$ [by $\curlyvee$ elimination on 2.3. Both cases end with this statement: 2.4.2 and 2.5.3].
+   7. $H(W :: L)$ [by $\bigwedge$ introduction, twice, from above, announced in 2.2].
+   8. If $H(L),$ then $H(W :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   9. For every $W$ and every tuple $L,$ if $H(L),$ then $H(W :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. $H(L)$ for every tuple $L$ [C4, from 1.1 and 2.9]. ∎
+
+*Proof of part 5.* Let $k$ be any letter for objects. The proof is by C11, where $H(Y)$ is: if $Y$ is a term, and $k$
+stands in $Y,$ then $k$ is $Y,$ or $k$ lies in $Y.$
+
+1. Let $Y$ be any tuple, and suppose that $H(Z)$ for every component $Z$ of $Y$ that is a tuple (the induction hypothesis).
+2. Suppose that $Y$ is a term, and that $k$ stands in $Y.$
+3. $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [by $\curlywedge$ elimination on the supposition 2, then Definition 1.1].
+4. Case: $Y$ is a letter for objects.
+   1. $k$ is $Y$ [by $\curlywedge$ elimination on the supposition 2, then definition of *stands in*, from the case 4].
+   2. $k$ is $Y,$ or $k$ lies in $Y$ [by $\curlyvee$ introduction, from above].
+5. Case: $Y$ is $F :: L$ for some $F$ and $L.$ Take such $F$ and $L.$
+   1. $k$ stands in $Z$ for some component $Z$ of $L$ [by $\curlywedge$ elimination on the supposition 2, then definition of *stands in*, from the choice in 5]. Take such a $Z.$
+   2. $Z$ is a term [by $\curlywedge$ elimination on the supposition 2 and on the choice in 5.1, then C21, part 3, from the choice in 5].
+   3. $Z$ is a tuple [Definition 1.1, from above].
+   4. $Z$ is a component of $Y$ [by $\curlywedge$ elimination on the choice in 5.1, then definition of *component*, from the choice in 5].
+   5. $H(Z)$ [by $\bigwedge$ elimination, from the supposition 1, 5.3 and 5.4].
+   6. $Z$ is a term, and $k$ stands in $Z$ [by $\curlywedge$ elimination on the choice in 5.1, then $\curlywedge$ introduction, from 5.2].
+   7. $k$ is $Z,$ or $k$ lies in $Z$ [by $\Rightarrow$ elimination, from 5.5 and 5.6].
+   8. Case: $k$ is $Z.$
+      1. $Z$ lies in $Y$ [part 3, from 5.4].
+      2. $k$ lies in $Y$ [equality, from the case 5.8 and 5.8.1].
+   9. Case: $k$ lies in $Z.$
+      1. $k$ lies in $Y$ [part 4, from 5.3, 5.4 and the case 5.9].
+   10. $k$ lies in $Y$ [by $\curlyvee$ elimination on 5.7. Both cases end with this statement: 5.8.2 and 5.9.1].
+   11. $k$ is $Y,$ or $k$ lies in $Y$ [by $\curlyvee$ introduction, from above].
+   12. $k$ is $Y,$ or $k$ lies in $Y$ [by $\bigvee$ elimination, which ends the choice in 5.1, from above. The letter $Z$ is not free in this statement].
+   13. $k$ is $Y,$ or $k$ lies in $Y$ [by $\bigvee$ elimination, twice, which ends the choice in 5, from above. The letters $F$ and $L$ are not free in this statement].
+6. $k$ is $Y,$ or $k$ lies in $Y$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.2 and 5.13].
+7. $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+8. If $H(Z)$ for every component $Z$ of $Y$ that is a tuple, then $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+9. This holds for every tuple $Y$ [by $\bigwedge$ introduction, from above, announced in 1].
+10. $H(Y)$ for every tuple $Y$ [C11, from above]. ∎
+
+*Proof of part 6.* Let $k$ be any letter for objects. The proof is by C11, where $H(P)$ is: if $P$ is a statement, and
+$k$ is free in $P,$ then $k$ stands in $P.$
+
+1. Let $P$ be any tuple, and suppose that $H(Q)$ for every component $Q$ of $P$ that is a tuple (the induction hypothesis).
+2. Suppose that $P$ is a statement, and that $k$ is free in $P.$
+3. $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some $j$ and $Q,$ or $P$ is $\sharp$ [by $\curlywedge$ elimination on the supposition 2, then Definition 1.4].
+4. Case: $P$ is an equation.
+   1. $k$ stands in $P$ [by $\curlywedge$ elimination on the supposition 2, then definition of *free in*, from the case 4].
+5. Case: $P$ is a conjunction, a disjunction or an implication of some statements $Q$ and $R.$ Take such $Q$ and $R.$
+   1. $k$ is free in $Q,$ or $k$ is free in $R$ [by $\curlywedge$ elimination on the supposition 2, then definition of *free in*, from the choice in 5].
+   2. Case: $k$ is free in $Q.$
+      1. $Q$ is a component of $P$ [definition of *component*, from the choice in 5].
+      2. $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 5, then Definition 1.4].
+      3. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 1, 5.2.1 and 5.2.2].
+      4. $Q$ is a statement, and $k$ is free in $Q$ [by $\curlywedge$ elimination on the choice in 5, then $\curlywedge$ introduction, from the case 5.2].
+      5. $k$ stands in $Q$ [by $\Rightarrow$ elimination, from 5.2.3 and 5.2.4].
+      6. $k$ stands in $P$ [definition of *stands in*, from the choice in 5 and 5.2.5].
+   3. Case: $k$ is free in $R.$
+      1. $k$ stands in $P$ [the steps 5.2.1 to 5.2.6, with $R$ for $Q$].
+   4. $k$ stands in $P$ [by $\curlyvee$ elimination on 5.1. Both cases end with this statement: 5.2.6 and 5.3.1].
+   5. $k$ stands in $P$ [by $\bigvee$ elimination, twice, which ends the choice in 5, from above. The letters $Q$ and $R$ are not free in this statement].
+6. Case: $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some letter $j$ and some statement $Q.$ Take such $j$ and $Q.$
+   1. $k$ is free in $Q$ [by $\curlywedge$ elimination on the supposition 2, then definition of *free in*, from the choice in 6].
+   2. $Q$ is a component of $P$ [definition of *component*, from the choice in 6].
+   3. $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 6, then Definition 1.4].
+   4. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 1, 6.2 and 6.3].
+   5. $Q$ is a statement, and $k$ is free in $Q$ [by $\curlywedge$ elimination on the choice in 6, then $\curlywedge$ introduction, from 6.1].
+   6. $k$ stands in $Q$ [by $\Rightarrow$ elimination, from 6.4 and 6.5].
+   7. $k$ stands in $P$ [definition of *stands in*, from the choice in 6 and 6.6].
+   8. $k$ stands in $P$ [by $\bigvee$ elimination, twice, which ends the choice in 6, from above. The letters $j$ and $Q$ are not free in this statement].
+7. Case: $P$ is $\sharp.$
+   1. $k$ is not free in $P$ [definition of *free in*, from the case 7].
+   2. $\sharp$ [by $\curlywedge$ elimination on the supposition 2, then definitional $\Rightarrow$ elimination, from 7.1].
+   3. $k$ stands in $P$ [by $\sharp$ elimination, from above].
+8. $k$ stands in $P$ [by $\curlyvee$ elimination on 3, three times. All cases end with this statement: 4.1, 5.5, 6.8 and 7.3].
+9. $H(P)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+10. If $H(Q)$ for every component $Q$ of $P$ that is a tuple, then $H(P)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+11. This holds for every tuple $P$ [by $\bigwedge$ introduction, from above, announced in 1].
+12. $H(P)$ for every tuple $P$ [C11, from above]. ∎
+
+*Proof of part 7.* Let $k$ be any letter for objects. The proof is by C11, where $H(P)$ is: if $P$ is a statement, and
+$k$ stands in $P,$ then $k$ lies in $P.$
+
+1. Let $P$ be any tuple, and suppose that $H(Q)$ for every component $Q$ of $P$ that is a tuple (the induction hypothesis).
+2. Suppose that $P$ is a statement, and that $k$ stands in $P.$
+3. $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some $j$ and $Q,$ or $P$ is $\sharp$ [by $\curlywedge$ elimination on the supposition 2, then Definition 1.4].
+4. Case: $P$ is $X = Y$ for some terms $X$ and $Y.$ Take such $X$ and $Y.$
+   1. $k$ stands in $X,$ or $k$ stands in $Y$ [by $\curlywedge$ elimination on the supposition 2, then definition of *stands in*, from the choice in 4].
+   2. Case: $k$ stands in $X.$
+      1. $X$ is a component of $P$ [definition of *component*, from the choice in 4].
+      2. $X$ is a tuple [by $\curlywedge$ elimination on the choice in 4, then Definition 1.1].
+      3. $k$ is $X,$ or $k$ lies in $X$ [by $\curlywedge$ elimination on the choice in 4, then part 5, from the case 4.2].
+      4. Case: $k$ is $X.$
+         1. $X$ lies in $P$ [part 3, from 4.2.1].
+         2. $k$ lies in $P$ [equality, from the case 4.2.4 and 4.2.4.1].
+      5. Case: $k$ lies in $X.$
+         1. $k$ lies in $P$ [part 4, from 4.2.1, 4.2.2 and the case 4.2.5].
+      6. $k$ lies in $P$ [by $\curlyvee$ elimination on 4.2.3. Both cases end with this statement: 4.2.4.2 and 4.2.5.1].
+   3. Case: $k$ stands in $Y.$
+      1. $k$ lies in $P$ [the steps 4.2.1 to 4.2.6, with $Y$ for $X$].
+   4. $k$ lies in $P$ [by $\curlyvee$ elimination on 4.1. Both cases end with this statement: 4.2.6 and 4.3.1].
+   5. $k$ lies in $P$ [by $\bigvee$ elimination, twice, which ends the choice in 4, from above. The letters $X$ and $Y$ are not free in this statement].
+5. Case: $P$ is a conjunction, a disjunction or an implication of some statements $Q$ and $R.$ Take such $Q$ and $R.$
+   1. $k$ stands in $Q,$ or $k$ stands in $R$ [by $\curlywedge$ elimination on the supposition 2, then definition of *stands in*, from the choice in 5].
+   2. Case: $k$ stands in $Q.$
+      1. $Q$ is a component of $P$ [definition of *component*, from the choice in 5].
+      2. $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 5, then Definition 1.4].
+      3. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 1, 5.2.1 and 5.2.2].
+      4. $Q$ is a statement, and $k$ stands in $Q$ [by $\curlywedge$ elimination on the choice in 5, then $\curlywedge$ introduction, from the case 5.2].
+      5. $k$ lies in $Q$ [by $\Rightarrow$ elimination, from 5.2.3 and 5.2.4].
+      6. $k$ lies in $P$ [part 4, from 5.2.1, 5.2.2 and 5.2.5].
+   3. Case: $k$ stands in $R.$
+      1. $k$ lies in $P$ [the steps 5.2.1 to 5.2.6, with $R$ for $Q$].
+   4. $k$ lies in $P$ [by $\curlyvee$ elimination on 5.1. Both cases end with this statement: 5.2.6 and 5.3.1].
+   5. $k$ lies in $P$ [by $\bigvee$ elimination, twice, which ends the choice in 5, from above. The letters $Q$ and $R$ are not free in this statement].
+6. Case: $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some letter $j$ and some statement $Q.$ Take such $j$ and $Q.$
+   1. $k$ is $j,$ or $k$ stands in $Q$ [by $\curlywedge$ elimination on the supposition 2, then definition of *stands in*, from the choice in 6].
+   2. Case: $k$ is $j.$
+      1. $j$ is a component of $P$ [definition of *component*, from the choice in 6].
+      2. $j$ lies in $P$ [part 3, from above].
+      3. $k$ lies in $P$ [equality, from the case 6.2 and 6.2.2].
+   3. Case: $k$ stands in $Q.$
+      1. $Q$ is a component of $P$ [definition of *component*, from the choice in 6].
+      2. $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 6, then Definition 1.4].
+      3. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 1, 6.3.1 and 6.3.2].
+      4. $Q$ is a statement, and $k$ stands in $Q$ [by $\curlywedge$ elimination on the choice in 6, then $\curlywedge$ introduction, from the case 6.3].
+      5. $k$ lies in $Q$ [by $\Rightarrow$ elimination, from 6.3.3 and 6.3.4].
+      6. $k$ lies in $P$ [part 4, from 6.3.1, 6.3.2 and 6.3.5].
+   4. $k$ lies in $P$ [by $\curlyvee$ elimination on 6.1. Both cases end with this statement: 6.2.3 and 6.3.6].
+   5. $k$ lies in $P$ [by $\bigvee$ elimination, twice, which ends the choice in 6, from above. The letters $j$ and $Q$ are not free in this statement].
+7. Case: $P$ is $\sharp.$
+   1. $k$ does not stand in $P$ [definition of *stands in*, from the case 7].
+   2. $\sharp$ [by $\curlywedge$ elimination on the supposition 2, then definitional $\Rightarrow$ elimination, from 7.1].
+   3. $k$ lies in $P$ [by $\sharp$ elimination, from above].
+8. $k$ lies in $P$ [by $\curlyvee$ elimination on 3, three times. All cases end with this statement: 4.5, 5.5, 6.5 and 7.3].
+9. $H(P)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+10. If $H(Q)$ for every component $Q$ of $P$ that is a tuple, then $H(P)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+11. This holds for every tuple $P$ [by $\bigwedge$ introduction, from above, announced in 1].
+12. $H(P)$ for every tuple $P$ [C11, from above]. ∎
+
+**A number that is greater than every index.** $\mathrm{idx}(X)$ is the second component of $X$ (§1.1.3.6) if this is a
+number, and $0$ otherwise. So $\mathrm{idx}((\varphi, n, K))$ is $n.$ $\mathrm{above}(L)$ is defined by T3:
+$\mathrm{above}(\varepsilon)$ is $0,$ and $\mathrm{above}(X :: L)$ is
+$\mathrm{sum}(\mathrm{idx}(X)\texttt{+1}, \mathrm{above}(L)).$
+
+**Unused.** In C29, let $P$ be a statement $\bigwedge j\ Q$ or $\bigvee j\ Q,$ where $j$ is the letter
+$(\varphi, m, K),$ and let $\sigma$ be a replacement. "The terms" are the terms $k[\sigma]$ for the letters $k$ that
+are free in $P.$ A number $n$ is ***unused*** if the letter $(\varphi, n, K)$ stands neither in $Q$ nor in one of the
+terms.
+
+**C29 (an unused index).**
+
+1. For every letter $i$ for objects, it can be determined whether $i$ stands in one of the terms.
+2. For every number $n,$ it can be determined whether $n$ is unused.
+3. $\mathrm{above}(L)$ is greater than $\mathrm{idx}(X)$ for every component $X$ of $L.$
+4. There is an unused number.
+
+*Proof of part 1.* $P'(X)$ means: $X$ is a letter for objects that is free in $P,$ and $i$ stands in $X[\sigma].$
+
+1. Let $i$ be any letter for objects.
+2. For every $X,$ it can be determined whether $P'(X)$ [C15, part 1, and C9, because the two parts of $P'(X)$ are defined by recursion (§1.1.3.7)].
+3. It can be determined whether $P'(X)$ for some component $X$ of $\mathrm{inside}(P)$ [C15, part 6, from above].
+4. *From left to right.*
+   1. Suppose that $P'(X)$ for some component $X$ of $\mathrm{inside}(P).$ Take such an $X.$
+   2. $i$ stands in one of the terms [by $\curlywedge$ elimination on the choice in 4.1, then $\bigvee$ introduction, with $X$ for $k$].
+   3. $i$ stands in one of the terms [by $\bigvee$ elimination, which ends the choice in 4.1, from above. The letter $X$ is not free in this statement].
+   4. If the supposition 4.1 is true, then $i$ stands in one of the terms [by $\Rightarrow$ introduction, from above, which discharges the supposition 4.1].
+5. *From right to left.*
+   1. Suppose that $i$ stands in one of the terms, which means: in $k[\sigma]$ for some letter $k$ that is free in $P.$ Take such a $k.$
+   2. $k$ stands in $P$ [by $\curlywedge$ elimination on the choice in 5.1, then C28, part 6].
+   3. $k$ lies in $P$ [C28, part 7, from above].
+   4. $k$ is a component of $\mathrm{inside}(P)$ [definition of *lies in*, from above].
+   5. $P'(X)$ for some component $X$ of $\mathrm{inside}(P)$ [by $\bigvee$ introduction, with $k$ for $X,$ from the choice in 5.1 and 5.4].
+   6. $P'(X)$ for some component $X$ of $\mathrm{inside}(P)$ [by $\bigvee$ elimination, which ends the choice in 5.1, from above. The letter $k$ is not free in this statement].
+   7. If the supposition 5.1 is true, then 5.6 is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 5.1].
+6. $P'(X)$ for some component $X$ of $\mathrm{inside}(P)$ if and only if $i$ stands in one of the terms [by $\curlywedge$ introduction, from 4.4 and 5.7].
+7. It can be determined whether $i$ stands in one of the terms [equivalence, from 3 and 6].
+8. This holds for every letter $i$ for objects [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 2.*
+
+1. Let $n$ be any number, and let $i$ be the letter $(\varphi, n, K).$
+2. It can be determined whether $i$ stands in $Q$ [C9, because *stands in* is defined by recursion (§1.1.3.7)].
+3. It can be determined whether $i$ does not stand in $Q$ [C15, part 4, from above].
+4. It can be determined whether $i$ stands in one of the terms [part 1].
+5. It can be determined whether $i$ does not stand in one of the terms [C15, part 4, from above].
+6. It can be determined whether $n$ is unused [definition of *unused*, and C15, part 1, from 3 and 5].
+7. This holds for every number $n$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+
+*Proof of part 3.* By C4, where $H(L)$ is the statement of part 3 for $L.$
+
+1. *Base.*
+   1. $H(\varepsilon)$ [C10, part 1].
+2. *Step.*
+   1. Let $Y$ be anything and $L$ any tuple, and suppose that $H(L)$ (the induction hypothesis).
+   2. $\mathrm{above}(Y :: L)$ is $\mathrm{sum}(\mathrm{idx}(Y)\texttt{+1}, \mathrm{above}(L))$ [definition of $\mathrm{above}$].
+   3. $\mathrm{sum}(\mathrm{idx}(Y)\texttt{+1}, \mathrm{above}(L))$ is greater than $\mathrm{idx}(Y)$ [C26, part 8].
+   4. $\mathrm{above}(Y :: L)$ is greater than $\mathrm{idx}(Y)$ [equality, from 2.2 and 2.3].
+   5. Let $X$ be any component of $L.$
+   6. $\mathrm{above}(L)$ is greater than $\mathrm{idx}(X)$ [by $\bigwedge$ elimination, from the supposition 2.1 and 2.5].
+   7. $\mathrm{sum}(\mathrm{idx}(Y)\texttt{+1}, \mathrm{above}(L))$ is greater than $\mathrm{idx}(X)$ [C26, part 7, from above].
+   8. $\mathrm{above}(Y :: L)$ is greater than $\mathrm{idx}(X)$ [equality, from 2.2 and 2.7].
+   9. This holds for every component $X$ of $L$ [by $\bigwedge$ introduction, from above, announced in 2.5].
+   10. $\mathrm{above}(Y :: L)$ is greater than $\mathrm{idx}(Y),$ and it is greater than $\mathrm{idx}(X)$ for every component $X$ of $L$ [by $\curlywedge$ introduction, from 2.4 and 2.9].
+   11. $H(Y :: L)$ [C10, part 2, from right to left, from above].
+   12. If $H(L),$ then $H(Y :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   13. For every $Y$ and every tuple $L,$ if $H(L),$ then $H(Y :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. $H(L)$ for every tuple $L$ [C4, from 1.1 and 2.13]. ∎
+
+*Proof of part 4.* $W$ is $\mathrm{inside}(P) \frown \mathrm{inside}(\sigma),$ $n$ is $\mathrm{above}(W),$ and $i$ is the letter
+$(\varphi, n, K).$
+
+1. *The letter* $i$ *is new.*
+   1. Suppose that $i$ is a component of $W.$
+   2. $\mathrm{above}(W)$ is greater than $\mathrm{idx}(i)$ [part 3, from the supposition 1.1].
+   3. $\mathrm{idx}(i)$ is $n$ [definition of $\mathrm{idx}$].
+   4. $n$ is greater than $n$ [equality, from 1.2 and 1.3, because $n$ is $\mathrm{above}(W)$].
+   5. $n$ is not $n$ [C26, part 4, from above].
+   6. $n$ is $n$ [equality].
+   7. $\sharp$ [by definitional $\Rightarrow$ elimination, from 1.5 and 1.6].
+   8. $i$ is not a component of $W$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 1.1].
+   9. $i$ is a component of $W$ if and only if $i$ is a component of $\mathrm{inside}(P)$ or of $\mathrm{inside}(\sigma)$ [C14, part 1].
+   10. It is not true that $i$ is a component of $\mathrm{inside}(P)$ or of $\mathrm{inside}(\sigma)$ [equivalence, from 1.8 and 1.9].
+   11. $i$ does not lie in $P,$ and $i$ does not lie in $\sigma$ [definition of *lies in*, and C16, part 1, from left to right, from above].
+2. *The statement* $Q.$
+   1. Suppose that $i$ stands in $Q.$
+   2. $Q$ is a statement, a tuple and a component of $P$ [Definition 1.4, and definition of *component*].
+   3. $i$ lies in $Q$ [by $\curlywedge$ elimination on 2.2, then C28, part 7, from the supposition 2.1].
+   4. $i$ lies in $P$ [by $\curlywedge$ elimination on 2.2, then C28, part 4, from 2.3].
+   5. $\sharp$ [by $\curlywedge$ elimination on 1.11, then definitional $\Rightarrow$ elimination, from 2.4].
+   6. $i$ does not stand in $Q$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+3. *The terms.*
+   1. Suppose that $i$ stands in one of the terms, which means: in $k[\sigma]$ for some letter $k$ that is free in $P.$ Take such a $k.$
+   2. $\mathrm{lookup}(k, \sigma)$ is $0,$ or for some $X,$ $\mathrm{lookup}(k, \sigma)$ is $(k, X),$ and $(k, X)$ is a component of $\sigma$ [definition of *replacement*, and C14, part 3].
+   3. Case: $\mathrm{lookup}(k, \sigma)$ is $0.$
+      1. $k[\sigma]$ is $k$ [definition of $Y[\sigma],$ from the case 3.3].
+      2. $i$ stands in $k$ [by $\curlywedge$ elimination on the choice in 3.1, then equality, from 3.3.1].
+      3. $i$ is $k$ [definition of *stands in*, from above].
+      4. $k$ stands in $P$ [by $\curlywedge$ elimination on the choice in 3.1, then C28, part 6].
+      5. $k$ lies in $P$ [C28, part 7, from above].
+      6. $i$ lies in $P$ [equality, from 3.3.3 and 3.3.5].
+      7. $\sharp$ [by $\curlywedge$ elimination on 1.11, then definitional $\Rightarrow$ elimination, from 3.3.6].
+   4. Case: for some $X,$ $\mathrm{lookup}(k, \sigma)$ is $(k, X),$ and $(k, X)$ is a component of $\sigma.$ Take such an $X.$
+      1. $k[\sigma]$ is $X$ [by $\curlywedge$ elimination on the choice in 3.4, then definition of $Y[\sigma]$].
+      2. $i$ stands in $X$ [by $\curlywedge$ elimination on the choice in 3.1, then equality, from 3.4.1].
+      3. $X$ is a term [by $\curlywedge$ elimination on the choice in 3.4, then definition of *replacement*].
+      4. $X$ is a tuple [Definition 1.1, from above].
+      5. $X$ is a component of $(k, X)$ [definition of *component*].
+      6. $i$ is $X,$ or $i$ lies in $X$ [C28, part 5, from 3.4.2 and 3.4.3].
+      7. Case: $i$ is $X.$
+         1. $X$ lies in $(k, X)$ [C28, part 3, from 3.4.5].
+         2. $i$ lies in $(k, X)$ [equality, from the case 3.4.7 and 3.4.7.1].
+      8. Case: $i$ lies in $X.$
+         1. $i$ lies in $(k, X)$ [C28, part 4, from 3.4.4, 3.4.5 and the case 3.4.8].
+      9. $i$ lies in $(k, X)$ [by $\curlyvee$ elimination on 3.4.6. Both cases end with this statement: 3.4.7.2 and 3.4.8.1].
+      10. $i$ lies in $\sigma$ [by $\curlywedge$ elimination on the choice in 3.4, then C28, part 4, from 3.4.9].
+      11. $\sharp$ [by $\curlywedge$ elimination on 1.11, then definitional $\Rightarrow$ elimination, from 3.4.10].
+      12. $\sharp$ [by $\bigvee$ elimination, which ends the choice in 3.4, from above. The letter $X$ is not free in this statement].
+   5. $\sharp$ [by $\curlyvee$ elimination on 3.2. Both cases end with this statement: 3.3.7 and 3.4.12].
+   6. $\sharp$ [by $\bigvee$ elimination, which ends the choice in 3.1, from above. The letter $k$ is not free in this statement].
+   7. $i$ does not stand in one of the terms [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+4. $n$ is unused [definition of *unused*, from 2.6 and 3.7].
+5. There is an unused number [by $\bigvee$ introduction, from above]. ∎
+
+#### 1.1.7.6 Substitution
 
 **Definition 1.5 (substitution).** Let $\sigma$ be a replacement (§1.1.5.6). The statement $P[\sigma]$ is
-defined by recursion on components [C9]. It depends on the form of $P$:
+defined by recursion on components [C12]. It depends on the form of $P$:
 
 - *An equation* $X = Y.$ $P[\sigma]$ is $X[\sigma] = Y[\sigma].$
 - *A conjunction, a disjunction or an implication.* $\sigma$ is carried out in both of the statements of which $P$ is built.
 - $\bigwedge j\ Q.$ $P[\sigma]$ is $\bigwedge i\ Q[(j, i) :: \sigma].$ The pair $(j, i)$ stands first. So $j$ is replaced by $i$ in $Q,$ even if $\sigma$ has a pair for $j$ too. The letter $i$ is chosen so that no letter in a term that is put in becomes bound. These terms are $k[\sigma]$ for the letters $k$ that are free in $P$:
-  - If $j$ stands in none of these terms, then $i$ is $j.$
-  - Otherwise, $i$ is $j$ with another index. It is the smallest index for which $i$ stands neither in $Q$ nor in any of these terms, and is found by trying $0,$ $1,$ $2,$ and so on. There is such an index, because only finitely many letters stand in $Q$ and in these terms.
+  - If $j$ stands in none of these terms, then $i$ is $j.$ Whether this is so can be determined [C29, part 1].
+  - Otherwise, $i$ is $j$ with another index. It is the smallest index for which $i$ stands neither in $Q$ nor in any of these terms. There is such an index [C29, part 4], and the smallest one is found by trying $0,$ $1,$ $2,$ and so on [C27, and C29, part 2].
 - $\bigvee j\ Q.$ The same holds with $\bigvee$ for $\bigwedge.$
 - $\sharp.$ $P[\sigma]$ is $\sharp.$
 
@@ -2127,27 +3673,27 @@ $P$ is written with an abbreviation, the substitution is carried out in the stat
 **Example.** Let $P$ be the statement $\bigvee j\ j = k\texttt{+1}.$ Then $P[j/k]$ is the statement
 $\bigvee j'\ j' = j\texttt{+1}.$ It is not $\bigvee j\ j = j\texttt{+1},$ which is false.
 
-**C21 (substitution in a statement).** If $P$ is a statement, and $\sigma$ is a replacement, then $P[\sigma]$ is a statement.
+**C30 (substitution in a statement).** If $P$ is a statement, and $\sigma$ is a replacement, then $P[\sigma]$ is a statement.
 
-*Proof.* By C8, where $H(P)$ is: if $P$ is a statement, then $P[\sigma]$ is a statement for every replacement
-$\sigma.$
+*Proof.* By C11, where $H(P)$ is: for every replacement $\sigma,$ if $P$ is a statement, then $P[\sigma]$ is
+a statement.
 
 1. Let $P$ be any tuple, and suppose that $H(Q)$ for every component $Q$ of $P$ that is a tuple (the induction hypothesis).
 2. Let $\sigma$ be any replacement, and suppose that $P$ is a statement.
-3. $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q,$ or $P$ is $\sharp$ [Definition 1.4].
+3. $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some $j$ and $Q,$ or $P$ is $\sharp$ [Definition 1.4, from the supposition 2].
 4. Case: $P$ is $X = Y$ for some terms $X$ and $Y$ of the same kind. Take such $X$ and $Y.$
-   1. $X[\sigma]$ is a term of the same kind as $X$ [C17, part 2].
-   2. $Y[\sigma]$ is a term of the same kind as $Y$ [C17, part 2].
+   1. $X[\sigma]$ is a term of the same kind as $X$ [C22, part 2].
+   2. $Y[\sigma]$ is a term of the same kind as $Y$ [C22, part 2].
    3. $X[\sigma]$ and $Y[\sigma]$ have the same kind [by $\curlywedge$ elimination on the choice in 4, then equality, from 4.1 and 4.2].
    4. $X[\sigma] = Y[\sigma]$ is a statement [Definition 1.4, from 4.1, 4.2 and 4.3].
    5. $P[\sigma]$ is a statement [Definition 1.5, from above].
    6. $P[\sigma]$ is a statement [by $\bigvee$ elimination, twice, which ends the choice in 4, from above. The letters $X$ and $Y$ are not free in this statement].
 5. Case: $P$ is a conjunction, a disjunction or an implication of some statements $Q$ and $R.$ Take such $Q$ and $R.$
    1. $Q$ is a component of $P$ [definition of *component*, from the choice in 5].
-   2. $Q$ is a tuple [Definition 1.4].
+   2. $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 5, then Definition 1.4].
    3. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 1, 5.1 and 5.2].
-   4. $Q[\tau]$ is a statement for every replacement $\tau$ [by $\curlywedge$ elimination on the choice in 5, then $\Rightarrow$ elimination, from 5.3].
-   5. $Q[\sigma]$ is a statement [by $\bigwedge$ elimination, with $\sigma$ for $\tau,$ from above].
+   4. If $Q$ is a statement, then $Q[\sigma]$ is a statement [by $\bigwedge$ elimination, from above].
+   5. $Q[\sigma]$ is a statement [by $\curlywedge$ elimination on the choice in 5, then $\Rightarrow$ elimination, from above].
    6. $R[\sigma]$ is a statement [the steps 5.1 to 5.5, with $R$ for $Q$].
    7. The conjunction of $Q[\sigma]$ and $R[\sigma]$ is a statement [Definition 1.4, from 5.5 and 5.6].
    8. The disjunction of $Q[\sigma]$ and $R[\sigma]$ is a statement [Definition 1.4, from 5.5 and 5.6].
@@ -2158,10 +3704,10 @@ $\sigma.$
    1. The letter $i$ of Definition 1.5 has the kind of $j$ [Definition 1.5].
    2. $(j, i) :: \sigma$ is a replacement [definition of *replacement*, from above].
    3. $Q$ is a component of $P$ [definition of *component*, from the choice in 6].
-   4. $Q$ is a tuple [Definition 1.4].
+   4. $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 6, then Definition 1.4].
    5. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 1, 6.3 and 6.4].
-   6. $Q[\tau]$ is a statement for every replacement $\tau$ [by $\curlywedge$ elimination on the choice in 6, then $\Rightarrow$ elimination, from 6.5].
-   7. $Q[(j, i) :: \sigma]$ is a statement [by $\bigwedge$ elimination, with $(j, i) :: \sigma$ for $\tau,$ from 6.6 and 6.2].
+   6. If $Q$ is a statement, then $Q[(j, i) :: \sigma]$ is a statement [by $\bigwedge$ elimination, with $(j, i) :: \sigma$ for $\sigma,$ from 6.5 and 6.2].
+   7. $Q[(j, i) :: \sigma]$ is a statement [by $\curlywedge$ elimination on the choice in 6, then $\Rightarrow$ elimination, from above].
    8. $\bigwedge i\ Q[(j, i) :: \sigma]$ is a statement [Definition 1.4, from above].
    9. $\bigvee i\ Q[(j, i) :: \sigma]$ is a statement [Definition 1.4, from 6.7].
    10. $P[\sigma]$ is a statement [Definition 1.5, from 6.8 and 6.9].
@@ -2174,11 +3720,11 @@ $\sigma.$
 10. $H(P)$ [by $\bigwedge$ introduction, from above, announced in 2].
 11. If $H(Q)$ for every component $Q$ of $P$ that is a tuple, then $H(P)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
 12. This holds for every tuple $P$ [by $\bigwedge$ introduction, from above, announced in 1].
-13. $H(P)$ for every tuple $P$ [C8, from above]. ∎
+13. $H(P)$ for every tuple $P$ [C11, from above]. ∎
 
-#### 1.1.7.6 Facts about substitution
+#### 1.1.7.7 Facts about substitution
 
-**C22 (only the free letters matter).** Let $\sigma$ and $\tau$ be replacements, $Y$ a term, and $P$ a
+**C31 (only the free letters matter).** Let $\sigma$ and $\tau$ be replacements, $Y$ a term, and $P$ a
 statement.
 
 1. If $k[\sigma]$ is $k[\tau]$ for every letter $k$ that stands in $Y,$ then $Y[\sigma]$ is $Y[\tau].$
@@ -2186,44 +3732,46 @@ statement.
 3. $Y[\varepsilon]$ is $Y,$ and $P[\varepsilon]$ is $P.$
 4. If $k$ is not free in $P,$ then $P[X/k]$ is $P.$
 
-*Proof of part 1.* By C8, where $H(Y)$ is: if $Y$ is a term, then part 1 holds for $Y.$
+*Proof of part 1.* Let $\sigma$ and $\tau$ be any replacements. The proof is by C11, where $H(Y)$ is: if $Y$ is a
+term, and $k[\sigma]$ is $k[\tau]$ for every letter $k$ that stands in $Y,$ then $Y[\sigma]$ is $Y[\tau].$
 
 1. Let $Y$ be any tuple, and suppose that $H(Z)$ for every component $Z$ of $Y$ that is a tuple (the induction hypothesis).
 2. Suppose that $Y$ is a term, and that $k[\sigma]$ is $k[\tau]$ for every letter $k$ that stands in $Y.$
-3. $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [Definition 1.1].
+3. $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [by $\curlywedge$ elimination on the supposition 2, then Definition 1.1].
 4. Case: $Y$ is a letter for objects.
    1. $Y$ stands in $Y$ [definition of *stands in*].
    2. $Y[\sigma]$ is $Y[\tau]$ [by $\curlywedge$ elimination on the supposition 2, then $\bigwedge$ elimination, with $Y$ for $k,$ from 4.1].
 5. Case: $Y$ is $F :: L$ for some $F$ and $L.$ Take such $F$ and $L.$
    1. Let $Z$ be any component of $L.$
-   2. $Z$ is a term [Definition 1.1].
+   2. $Z$ is a term [by $\curlywedge$ elimination on the supposition 2, then C21, part 3, from the choice in 5 and 5.1].
    3. $Z$ is a tuple [Definition 1.1, from above].
-   4. Every letter that stands in $Z$ stands in $Y$ [definition of *stands in*].
+   4. Every letter that stands in $Z$ stands in $Y$ [definition of *stands in*, from the choice in 5 and 5.1].
    5. Let $k$ be any letter that stands in $Z.$
    6. $k$ stands in $Y$ [by $\bigwedge$ elimination, from 5.4 and 5.5].
    7. $k[\sigma]$ is $k[\tau]$ [by $\curlywedge$ elimination on the supposition 2, then $\bigwedge$ elimination, from 5.6].
    8. $k[\sigma]$ is $k[\tau]$ for every letter $k$ that stands in $Z$ [by $\bigwedge$ introduction, from above, announced in 5.5].
-   9. $Z$ is a component of $Y$ [definition of *component*].
+   9. $Z$ is a component of $Y$ [definition of *component*, from the choice in 5 and 5.1].
    10. $H(Z)$ [by $\bigwedge$ elimination, from the supposition 1, 5.3 and 5.9].
-   11. $Z[\sigma]$ is $Z[\tau]$ [by $\Rightarrow$ elimination, twice, from 5.10, 5.2 and 5.8].
-   12. $Z[\sigma]$ is $Z[\tau]$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, from above, announced in 5.1].
-   13. $L[\sigma]$ is $L[\tau]$ [C10, part 1, from above].
-   14. $Y[\sigma]$ is $Y[\tau]$ [definition of $Y[\sigma],$ from above].
-   15. $Y[\sigma]$ is $Y[\tau]$ [by $\bigvee$ elimination, twice, which ends the choice in 5, from above. The letters $F$ and $L$ are not free in this statement].
-6. $Y[\sigma]$ is $Y[\tau]$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.2 and 5.15].
+   11. $Z$ is a term, and $k[\sigma]$ is $k[\tau]$ for every letter $k$ that stands in $Z$ [by $\curlywedge$ introduction, from 5.2 and 5.8].
+   12. $Z[\sigma]$ is $Z[\tau]$ [by $\Rightarrow$ elimination, from 5.10 and 5.11].
+   13. $Z[\sigma]$ is $Z[\tau]$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, from above, announced in 5.1].
+   14. $L[\sigma]$ is $L[\tau]$ [C13, part 1, from above].
+   15. $Y[\sigma]$ is $Y[\tau]$ [definition of $Y[\sigma],$ from the choice in 5 and 5.14].
+   16. $Y[\sigma]$ is $Y[\tau]$ [by $\bigvee$ elimination, twice, which ends the choice in 5, from above. The letters $F$ and $L$ are not free in this statement].
+6. $Y[\sigma]$ is $Y[\tau]$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.2 and 5.16].
 7. $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
 8. If $H(Z)$ for every component $Z$ of $Y$ that is a tuple, then $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
 9. This holds for every tuple $Y$ [by $\bigwedge$ introduction, from above, announced in 1].
-10. $H(Y)$ for every tuple $Y$ [C8, from above]. ∎
+10. $H(Y)$ for every tuple $Y$ [C11, from above]. ∎
 
-*Proof of part 2.* By C8, where $H(P)$ is: if $P$ is a statement, then part 2 holds for $P$ and all $\sigma$ and
-$\tau.$
+*Proof of part 2.* By C11, where $H(P)$ is: for all replacements $\sigma$ and $\tau,$ if $P$ is a statement, and
+$k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigma]$ is $P[\tau].$
 
 1. Let $P$ be any tuple, and suppose that $H(Q)$ for every component $Q$ of $P$ that is a tuple (the induction hypothesis).
 2. Let $\sigma$ and $\tau$ be any replacements. Suppose that $P$ is a statement, and that $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P.$
-3. $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q,$ or $P$ is $\sharp$ [Definition 1.4].
+3. $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some $j$ and $Q,$ or $P$ is $\sharp$ [by $\curlywedge$ elimination on the supposition 2, then Definition 1.4].
 4. Case: $P$ is $X = Y$ for some terms $X$ and $Y.$ Take such $X$ and $Y.$
-   1. Every letter that stands in $X$ is free in $P$ [definition of *free in*].
+   1. Every letter that stands in $X$ is free in $P$ [definition of *free in*, from the choice in 4].
    2. Let $k$ be any letter that stands in $X.$
    3. $k$ is free in $P$ [by $\bigwedge$ elimination, from 4.1 and 4.2].
    4. $k[\sigma]$ is $k[\tau]$ [by $\curlywedge$ elimination on the supposition 2, then $\bigwedge$ elimination, from 4.3].
@@ -2233,66 +3781,85 @@ $\tau.$
    8. $P[\sigma]$ is $P[\tau]$ [Definition 1.5, from 4.6 and 4.7].
    9. $P[\sigma]$ is $P[\tau]$ [by $\bigvee$ elimination, twice, which ends the choice in 4, from above. The letters $X$ and $Y$ are not free in this statement].
 5. Case: $P$ is a conjunction, a disjunction or an implication of some statements $Q$ and $R.$ Take such $Q$ and $R.$
-   1. Every letter that is free in $Q$ is free in $P$ [definition of *free in*].
+   1. Every letter that is free in $Q$ is free in $P$ [definition of *free in*, from the choice in 5].
    2. Let $k$ be any letter that is free in $Q.$
    3. $k$ is free in $P$ [by $\bigwedge$ elimination, from 5.1 and 5.2].
    4. $k[\sigma]$ is $k[\tau]$ [by $\curlywedge$ elimination on the supposition 2, then $\bigwedge$ elimination, from 5.3].
    5. $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $Q$ [by $\bigwedge$ introduction, from above, announced in 5.2].
    6. $Q$ is a component of $P$ [definition of *component*, from the choice in 5].
-   7. $Q$ is a tuple [Definition 1.4].
+   7. $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 5, then Definition 1.4].
    8. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 1, 5.6 and 5.7].
-   9. Part 2 holds for $Q$ and all replacements [by $\curlywedge$ elimination on the choice in 5, then $\Rightarrow$ elimination, from 5.8].
-   10. If $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $Q,$ then $Q[\sigma]$ is $Q[\tau]$ [by $\bigwedge$ elimination, from above].
-   11. $Q[\sigma]$ is $Q[\tau]$ [by $\Rightarrow$ elimination, from 5.10 and 5.5].
+   9. If $Q$ is a statement, and $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $Q,$ then $Q[\sigma]$ is $Q[\tau]$ [by $\bigwedge$ elimination, twice, from above].
+   10. $Q$ is a statement, and $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $Q$ [by $\curlywedge$ elimination on the choice in 5, then $\curlywedge$ introduction, from 5.5].
+   11. $Q[\sigma]$ is $Q[\tau]$ [by $\Rightarrow$ elimination, from 5.9 and 5.10].
    12. $R[\sigma]$ is $R[\tau]$ [the steps 5.1 to 5.11, with $R$ for $Q$].
    13. $P[\sigma]$ is $P[\tau]$ [Definition 1.5, from 5.11 and 5.12].
    14. $P[\sigma]$ is $P[\tau]$ [by $\bigvee$ elimination, twice, which ends the choice in 5, from above. The letters $Q$ and $R$ are not free in this statement].
 6. Case: $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some letter $j$ and some statement $Q.$ Take such $j$ and $Q.$
    1. The letter $i$ is the same for $\sigma$ and for $\tau$ [by $\curlywedge$ elimination on the supposition 2, then Definition 1.5].
-   2. Let $k$ be any letter, and suppose that $k$ is free in $Q.$
-   3. $k$ is $j,$ or $k$ is not $j$ [C7].
+   2. Let $k$ be any letter that is free in $Q.$
+   3. $k$ is $j,$ or $k$ is not $j$ [C9].
    4. Case: $k$ is $j.$
       1. $k[(j, i) :: \sigma]$ is $i$ [definition of $Y[\sigma],$ from the case 6.4].
       2. $k[(j, i) :: \tau]$ is $i$ [definition of $Y[\sigma],$ from the case 6.4].
       3. $k[(j, i) :: \sigma]$ is $k[(j, i) :: \tau]$ [equality, from 6.4.1 and 6.4.2].
    5. Case: $k$ is not $j.$
-      1. $k$ is free in $P$ [definition of *free in*, from the supposition 6.2 and the case 6.5].
+      1. $k$ is free in $P$ [definition of *free in*, from the choice in 6, 6.2 and the case 6.5].
       2. $k[\sigma]$ is $k[\tau]$ [by $\curlywedge$ elimination on the supposition 2, then $\bigwedge$ elimination, from 6.5.1].
       3. $k[(j, i) :: \sigma]$ is $k[\sigma]$ [definition of $Y[\sigma],$ from the case 6.5].
       4. $k[(j, i) :: \tau]$ is $k[\tau]$ [definition of $Y[\sigma],$ from the case 6.5].
       5. $k[(j, i) :: \sigma]$ is $k[(j, i) :: \tau]$ [equality, from 6.5.2, 6.5.3 and 6.5.4].
    6. $k[(j, i) :: \sigma]$ is $k[(j, i) :: \tau]$ [by $\curlyvee$ elimination on 6.3. Both cases end with this statement: 6.4.3 and 6.5.5].
-   7. If $k$ is free in $Q,$ then $k[(j, i) :: \sigma]$ is $k[(j, i) :: \tau]$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 6.2].
-   8. This holds for every letter $k$ [by $\bigwedge$ introduction, from above, announced in 6.2].
-   9. $Q$ is a component of $P$ [definition of *component*, from the choice in 6].
-   10. $Q$ is a tuple [Definition 1.4].
-   11. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 1, 6.9 and 6.10].
-   12. Part 2 holds for $Q$ and all replacements [by $\curlywedge$ elimination on the choice in 6, then $\Rightarrow$ elimination, from 6.11].
-   13. If $k[(j, i) :: \sigma]$ is $k[(j, i) :: \tau]$ for every letter $k$ that is free in $Q,$ then $Q[(j, i) :: \sigma]$ is $Q[(j, i) :: \tau]$ [by $\bigwedge$ elimination, with $(j, i) :: \sigma$ for $\sigma$ and $(j, i) :: \tau$ for $\tau,$ from above, because $i$ has the kind of $j$ by Definition 1.5].
-   14. $Q[(j, i) :: \sigma]$ is $Q[(j, i) :: \tau]$ [by $\Rightarrow$ elimination, from 6.13 and 6.8].
-   15. $P[\sigma]$ is $P[\tau]$ [Definition 1.5, from 6.1 and 6.14].
-   16. $P[\sigma]$ is $P[\tau]$ [by $\bigvee$ elimination, twice, which ends the choice in 6, from above. The letters $j$ and $Q$ are not free in this statement].
+   7. This holds for every letter $k$ that is free in $Q$ [by $\bigwedge$ introduction, from above, announced in 6.2].
+   8. $Q$ is a component of $P$ [definition of *component*, from the choice in 6].
+   9. $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 6, then Definition 1.4].
+   10. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 1, 6.8 and 6.9].
+   11. If $Q$ is a statement, and $k[(j, i) :: \sigma]$ is $k[(j, i) :: \tau]$ for every letter $k$ that is free in $Q,$ then $Q[(j, i) :: \sigma]$ is $Q[(j, i) :: \tau]$ [by $\bigwedge$ elimination, twice, with $(j, i) :: \sigma$ for $\sigma$ and $(j, i) :: \tau$ for $\tau,$ from above, because $i$ has the kind of $j$ by Definition 1.5].
+   12. $Q$ is a statement, and $k[(j, i) :: \sigma]$ is $k[(j, i) :: \tau]$ for every letter $k$ that is free in $Q$ [by $\curlywedge$ elimination on the choice in 6, then $\curlywedge$ introduction, from 6.7].
+   13. $Q[(j, i) :: \sigma]$ is $Q[(j, i) :: \tau]$ [by $\Rightarrow$ elimination, from 6.11 and 6.12].
+   14. $P[\sigma]$ is $P[\tau]$ [Definition 1.5, from 6.1 and 6.13].
+   15. $P[\sigma]$ is $P[\tau]$ [by $\bigvee$ elimination, twice, which ends the choice in 6, from above. The letters $j$ and $Q$ are not free in this statement].
 7. Case: $P$ is $\sharp.$
    1. $P[\sigma]$ is $\sharp$ [Definition 1.5, from the case 7].
    2. $P[\tau]$ is $\sharp$ [Definition 1.5, from the case 7].
    3. $P[\sigma]$ is $P[\tau]$ [equality, from 7.1 and 7.2].
-8. $P[\sigma]$ is $P[\tau]$ [by $\curlyvee$ elimination on 3, three times. All cases end with this statement: 4.9, 5.14, 6.16 and 7.3].
+8. $P[\sigma]$ is $P[\tau]$ [by $\curlyvee$ elimination on 3, three times. All cases end with this statement: 4.9, 5.14, 6.15 and 7.3].
 9. If the supposition 2 is true, then $P[\sigma]$ is $P[\tau]$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
 10. $H(P)$ [by $\bigwedge$ introduction, from above, announced in 2].
 11. If $H(Q)$ for every component $Q$ of $P$ that is a tuple, then $H(P)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
 12. This holds for every tuple $P$ [by $\bigwedge$ introduction, from above, announced in 1].
-13. $H(P)$ for every tuple $P$ [C8, from above]. ∎
+13. $H(P)$ for every tuple $P$ [C11, from above]. ∎
 
-*Proof of part 3, for terms.* The steps are those of part 1, with $\varepsilon$ for $\sigma,$ with $Y,$ $Z$ and
-$L$ for $Y[\tau],$ $Z[\tau]$ and $L[\tau],$ and with $k$ for $k[\tau].$ In step 5.13, C10, part 2, is used
-instead of part 1. The second half of the supposition 2 is not needed, because $k[\varepsilon]$ is $k$
-[definition of $Y[\sigma]$]. ∎
+*Proof of part 3, for terms.* By C11, where $H(Y)$ is: if $Y$ is a term, then $Y[\varepsilon]$ is $Y.$
 
-*Proof of part 3, for statements.* By C8, where $H(P)$ is: if $P$ is a statement, then $P[\varepsilon]$ is $P.$
+1. Let $Y$ be any tuple, and suppose that $H(Z)$ for every component $Z$ of $Y$ that is a tuple (the induction hypothesis).
+2. Suppose that $Y$ is a term.
+3. $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [Definition 1.1, from the supposition 2].
+4. Case: $Y$ is a letter for objects.
+   1. $\mathrm{lookup}(Y, \varepsilon)$ is $0$ [definition of $\mathrm{lookup}$].
+   2. $Y[\varepsilon]$ is $Y$ [definition of $Y[\sigma],$ from 4.1 and the case 4].
+5. Case: $Y$ is $F :: L$ for some $F$ and $L.$ Take such $F$ and $L.$
+   1. Let $Z$ be any component of $L.$
+   2. $Z$ is a term [C21, part 3, from the supposition 2, the choice in 5 and 5.1].
+   3. $Z$ is a tuple [Definition 1.1, from above].
+   4. $Z$ is a component of $Y$ [definition of *component*, from the choice in 5 and 5.1].
+   5. $H(Z)$ [by $\bigwedge$ elimination, from the supposition 1, 5.3 and 5.4].
+   6. $Z[\varepsilon]$ is $Z$ [by $\Rightarrow$ elimination, from 5.5 and 5.2].
+   7. $Z[\varepsilon]$ is $Z$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, from above, announced in 5.1].
+   8. $L[\varepsilon]$ is $L$ [C13, part 2, from above].
+   9. $Y[\varepsilon]$ is $Y$ [definition of $Y[\sigma],$ from the choice in 5 and 5.8].
+   10. $Y[\varepsilon]$ is $Y$ [by $\bigvee$ elimination, twice, which ends the choice in 5, from above. The letters $F$ and $L$ are not free in this statement].
+6. $Y[\varepsilon]$ is $Y$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.2 and 5.10].
+7. $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+8. If $H(Z)$ for every component $Z$ of $Y$ that is a tuple, then $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+9. This holds for every tuple $Y$ [by $\bigwedge$ introduction, from above, announced in 1].
+10. $H(Y)$ for every tuple $Y$ [C11, from above]. ∎
+
+*Proof of part 3, for statements.* By C11, where $H(P)$ is: if $P$ is a statement, then $P[\varepsilon]$ is $P.$
 
 1. Let $P$ be any tuple, and suppose that $H(Q)$ for every component $Q$ of $P$ that is a tuple (the induction hypothesis).
 2. Suppose that $P$ is a statement.
-3. $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q,$ or $P$ is $\sharp$ [Definition 1.4].
+3. $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some $j$ and $Q,$ or $P$ is $\sharp$ [Definition 1.4, from the supposition 2].
 4. Case: $P$ is $X = Y$ for some terms $X$ and $Y.$ Take such $X$ and $Y.$
    1. $X[\varepsilon]$ is $X$ [part 3, for terms].
    2. $Y[\varepsilon]$ is $Y$ [part 3, for terms].
@@ -2300,182 +3867,238 @@ instead of part 1. The second half of the supposition 2 is not needed, because $
    4. $P[\varepsilon]$ is $P$ [by $\bigvee$ elimination, twice, which ends the choice in 4, from above. The letters $X$ and $Y$ are not free in this statement].
 5. Case: $P$ is a conjunction, a disjunction or an implication of some statements $Q$ and $R.$ Take such $Q$ and $R.$
    1. $Q$ is a component of $P$ [definition of *component*, from the choice in 5].
-   2. $Q$ is a tuple [Definition 1.4].
+   2. $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 5, then Definition 1.4].
    3. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 1, 5.1 and 5.2].
    4. $Q[\varepsilon]$ is $Q$ [by $\curlywedge$ elimination on the choice in 5, then $\Rightarrow$ elimination, from 5.3].
    5. $R[\varepsilon]$ is $R$ [the steps 5.1 to 5.4, with $R$ for $Q$].
    6. $P[\varepsilon]$ is $P$ [Definition 1.5, from 5.4 and 5.5].
    7. $P[\varepsilon]$ is $P$ [by $\bigvee$ elimination, twice, which ends the choice in 5, from above. The letters $Q$ and $R$ are not free in this statement].
 6. Case: $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some letter $j$ and some statement $Q.$ Take such $j$ and $Q.$
-   1. $k[\varepsilon]$ is $k$ for every letter $k$ [definition of $Y[\sigma]$].
-   2. $j$ is not free in $P$ [definition of *free in*].
-   3. $j$ stands in none of the terms $k[\varepsilon]$ for the letters $k$ that are free in $P$ [definition of *stands in*, from 6.1 and 6.2].
-   4. The letter $i$ is $j$ [Definition 1.5, from above].
-   5. $k[(j, j) :: \varepsilon]$ is $k[\varepsilon]$ for every letter $k$ [definition of $Y[\sigma]$].
-   6. $Q[(j, j) :: \varepsilon]$ is $Q[\varepsilon]$ [part 2, from above].
-   7. $Q$ is a component of $P$ [definition of *component*, from the choice in 6].
-   8. $Q$ is a tuple [Definition 1.4].
-   9. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 1, 6.7 and 6.8].
-   10. $Q[\varepsilon]$ is $Q$ [by $\curlywedge$ elimination on the choice in 6, then $\Rightarrow$ elimination, from 6.9].
-   11. $P[\varepsilon]$ is $P$ [Definition 1.5, from 6.4, 6.6 and 6.10].
-   12. $P[\varepsilon]$ is $P$ [by $\bigvee$ elimination, twice, which ends the choice in 6, from above. The letters $j$ and $Q$ are not free in this statement].
+   1. $j$ is not free in $P$ [definition of *free in*, from the choice in 6].
+   2. Let $k$ be any letter that is free in $P.$
+   3. $k$ is not $j$ [C8, part 2, for the statement that $X$ is free in $P,$ from 6.2 and 6.1].
+   4. $j$ is not $k$ [C8, part 1, from above].
+   5. $j$ does not stand in $k$ [definition of *stands in*, from above].
+   6. $k[\varepsilon]$ is $k$ [part 3, for terms].
+   7. $j$ does not stand in $k[\varepsilon]$ [equality, from 6.5 and 6.6].
+   8. This holds for every letter $k$ that is free in $P$ [by $\bigwedge$ introduction, from above, announced in 6.2].
+   9. The letter $i$ is $j$ [Definition 1.5, from above].
+   10. Let $k$ be any letter for objects.
+   11. $j$ is $k,$ or $j$ is not $k$ [C9].
+   12. Case: $j$ is $k.$
+       1. $k[(j, j) :: \varepsilon]$ is $j$ [definition of $Y[\sigma],$ from the case 6.12].
+       2. $k[\varepsilon]$ is $k$ [part 3, for terms].
+       3. $k[(j, j) :: \varepsilon]$ is $k[\varepsilon]$ [equality, from 6.12.1, 6.12.2 and the case 6.12].
+   13. Case: $j$ is not $k.$
+       1. $k[(j, j) :: \varepsilon]$ is $k[\varepsilon]$ [definition of $Y[\sigma],$ from the case 6.13].
+   14. $k[(j, j) :: \varepsilon]$ is $k[\varepsilon]$ [by $\curlyvee$ elimination on 6.11. Both cases end with this statement: 6.12.3 and 6.13.1].
+   15. This holds for every letter $k$ for objects [by $\bigwedge$ introduction, from above, announced in 6.10].
+   16. $Q[(j, j) :: \varepsilon]$ is $Q[\varepsilon]$ [by $\curlywedge$ elimination on the choice in 6, then part 2, from 6.15].
+   17. $Q$ is a component of $P$ [definition of *component*, from the choice in 6].
+   18. $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 6, then Definition 1.4].
+   19. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 1, 6.17 and 6.18].
+   20. $Q[\varepsilon]$ is $Q$ [by $\curlywedge$ elimination on the choice in 6, then $\Rightarrow$ elimination, from 6.19].
+   21. $P[\varepsilon]$ is $P$ [Definition 1.5, from the choice in 6, 6.9, 6.16 and 6.20].
+   22. $P[\varepsilon]$ is $P$ [by $\bigvee$ elimination, twice, which ends the choice in 6, from above. The letters $j$ and $Q$ are not free in this statement].
 7. Case: $P$ is $\sharp.$
    1. $P[\varepsilon]$ is $\sharp$ [Definition 1.5, from the case 7].
    2. $P[\varepsilon]$ is $P$ [equality, from 7.1 and the case 7].
-8. $P[\varepsilon]$ is $P$ [by $\curlyvee$ elimination on 3, three times. All cases end with this statement: 4.4, 5.7, 6.12 and 7.2].
+8. $P[\varepsilon]$ is $P$ [by $\curlyvee$ elimination on 3, three times. All cases end with this statement: 4.4, 5.7, 6.22 and 7.2].
 9. $H(P)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
 10. If $H(Q)$ for every component $Q$ of $P$ that is a tuple, then $H(P)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
 11. This holds for every tuple $P$ [by $\bigwedge$ introduction, from above, announced in 1].
-12. $H(P)$ for every tuple $P$ [C8, from above]. ∎
+12. $H(P)$ for every tuple $P$ [C11, from above]. ∎
 
 *Proof of part 4.*
 
-1. Let $P$ be any statement, $k$ any letter for objects, and $X$ any term of the same kind.
+1. Let $P$ be any statement, $k$ any letter for objects, and $X$ any term of the kind of $k.$
 2. Suppose that $k$ is not free in $P.$
-3. $j[X/k]$ is $j[\varepsilon]$ for every letter $j$ that is free in $P$ [definition of $Y[\sigma],$ because $j$ is not $k$ by the supposition 2].
-4. $P[X/k]$ is $P[\varepsilon]$ [part 2, from above].
-5. $P[\varepsilon]$ is $P$ [part 3, for statements].
-6. $P[X/k]$ is $P$ [equality, from 4 and 5].
-7. If $k$ is not free in $P,$ then $P[X/k]$ is $P$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
-8. This holds for all $P,$ $k$ and $X$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+3. Let $j$ be any letter that is free in $P.$
+4. $j$ is not $k$ [C8, part 2, for the statement that $X$ is free in $P,$ from 3 and the supposition 2].
+5. $j[X/k]$ is $j[\varepsilon]$ [definition of $Y[\sigma],$ and C8, part 1, from above].
+6. $j[X/k]$ is $j[\varepsilon]$ for every letter $j$ that is free in $P$ [by $\bigwedge$ introduction, from above, announced in 3].
+7. $P[X/k]$ is $P[\varepsilon]$ [part 2, from above].
+8. $P[\varepsilon]$ is $P$ [part 3, for statements].
+9. $P[X/k]$ is $P$ [equality, from 7 and 8].
+10. If $k$ is not free in $P,$ then $P[X/k]$ is $P$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+11. This holds for all $P,$ $k$ and $X$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
-**C23 (exchanging a letter and back).** Let $j$ and $k$ be different letters for objects of the same kind.
+**C32 (exchanging a letter and back).** Let $j$ and $k$ be different letters for objects of the same kind.
 
 1. If $j$ does not stand in the term $Y,$ then $k$ does not stand in $Y[j/k],$ and $Y[j/k][k/j]$ is $Y.$
 2. If $j$ does not stand in the statement $P,$ then $j$ is not free in $P,$ $k$ is not free in $P[j/k],$ and $P[j/k][k/j]$ is $P.$
 
-*Proof of part 1.* By C8, where $H(Y)$ is: if $Y$ is a term, then part 1 holds for $Y.$ "The assertion" means:
-$k$ does not stand in $Y[j/k],$ and $Y[j/k][k/j]$ is $Y.$
+*Proof of part 1.* "The assertion" means: $k$ does not stand in $Y[j/k],$ and $Y[j/k][k/j]$ is $Y.$ The proof is by
+C11, where $H(Y)$ is: if $Y$ is a term, and $j$ does not stand in $Y,$ then the assertion.
 
-1. Let $Y$ be any tuple, and suppose that $H(Z)$ for every component $Z$ of $Y$ that is a tuple (the induction hypothesis).
-2. Suppose that $Y$ is a term, and that $j$ does not stand in $Y.$
-3. $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [Definition 1.1].
-4. Case: $Y$ is a letter for objects.
-   1. $Y$ is $k,$ or $Y$ is not $k$ [C7].
+1. Let $j$ and $k$ be any letters for objects of the same kind, and suppose that $j$ is not $k.$
+2. $k$ is not $j$ [C8, part 1, from the supposition 1].
+3. Let $Y$ be any tuple, and suppose that $H(Z)$ for every component $Z$ of $Y$ that is a tuple (the induction hypothesis).
+4. Suppose that $Y$ is a term, and that $j$ does not stand in $Y.$
+5. $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [by $\curlywedge$ elimination on the supposition 4, then Definition 1.1].
+6. Case: $Y$ is a letter for objects.
+   1. $Y$ is $k,$ or $Y$ is not $k$ [C9].
    2. Case: $Y$ is $k.$
-      1. $Y[j/k]$ is $j$ [definition of $Y[\sigma],$ from the case 4.2].
+      1. $Y[j/k]$ is $j$ [definition of $Y[\sigma],$ from the case 6.2].
       2. $j[k/j]$ is $k$ [definition of $Y[\sigma]$].
-      3. $k$ does not stand in $j$ [definition of *stands in*, because $j$ and $k$ are different].
-      4. $k$ does not stand in $Y[j/k]$ [equality, from 4.2.1 and 4.2.3].
-      5. $Y[j/k][k/j]$ is $Y$ [equality, from 4.2.1, 4.2.2 and the case 4.2].
-      6. The assertion [by $\curlywedge$ introduction, from 4.2.4 and 4.2.5].
+      3. $k$ does not stand in $j$ [definition of *stands in*, from 2].
+      4. $k$ does not stand in $Y[j/k]$ [equality, from 6.2.1 and 6.2.3].
+      5. $Y[j/k][k/j]$ is $Y$ [equality, from 6.2.1, 6.2.2 and the case 6.2].
+      6. The assertion [by $\curlywedge$ introduction, from 6.2.4 and 6.2.5].
    3. Case: $Y$ is not $k.$
-      1. $Y$ is not $j$ [by $\curlywedge$ elimination on the supposition 2, then definition of *stands in*].
-      2. $Y[j/k]$ is $Y$ [definition of $Y[\sigma],$ from the case 4.3].
-      3. $Y[k/j]$ is $Y$ [definition of $Y[\sigma],$ from 4.3.1].
-      4. $k$ does not stand in $Y$ [definition of *stands in*, from the case 4.3].
-      5. $k$ does not stand in $Y[j/k]$ [equality, from 4.3.2 and 4.3.4].
-      6. $Y[j/k][k/j]$ is $Y$ [equality, from 4.3.2 and 4.3.3].
-      7. The assertion [by $\curlywedge$ introduction, from 4.3.5 and 4.3.6].
-   4. The assertion [by $\curlyvee$ elimination on 4.1. Both cases end with this statement: 4.2.6 and 4.3.7].
-5. Case: $Y$ is $F :: L$ for some $F$ and $L.$ Take such $F$ and $L.$
-   1. Let $Z$ be any component of $L.$
-   2. $Z$ is a term [Definition 1.1].
-   3. $Z$ is a tuple [Definition 1.1, from above].
-   4. $j$ does not stand in $Z$ [by $\curlywedge$ elimination on the supposition 2, then definition of *stands in*].
-   5. $Z$ is a component of $Y$ [definition of *component*].
-   6. $H(Z)$ [by $\bigwedge$ elimination, from the supposition 1, 5.3 and 5.5].
-   7. $k$ does not stand in $Z[j/k],$ and $Z[j/k][k/j]$ is $Z$ [by $\Rightarrow$ elimination, twice, from 5.6, 5.2 and 5.4].
-   8. This holds for every component $Z$ of $L$ [by $\bigwedge$ introduction, from above, announced in 5.1].
-   9. Let $Z$ be any component of $L.$
-   10. $k$ does not stand in $Z[j/k],$ and $Z[j/k][k/j]$ is $Z$ [by $\bigwedge$ elimination, from 5.8 and 5.9].
-   11. $Z[j/k][k/j]$ is $Z$ [by $\curlywedge$ elimination, from above].
-   12. $Z[j/k][k/j]$ is $Z$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, from above, announced in 5.9].
-   13. $L[j/k][k/j]$ is $L$ [C10, part 3, from above].
-   14. Every component of $L[j/k]$ is $Z[j/k]$ for some component $Z$ of $L$ [C10, part 4].
-   15. Let $W$ be any component of $L[j/k].$
-   16. $W$ is $Z[j/k]$ for some component $Z$ of $L$ [by $\bigwedge$ elimination, from 5.14 and 5.15]. Take such a $Z.$
-   17. $k$ does not stand in $Z[j/k],$ and $Z[j/k][k/j]$ is $Z$ [by $\curlywedge$ elimination on the choice in 5.16, then $\bigwedge$ elimination, from 5.8].
-   18. $k$ does not stand in $W$ [by $\curlywedge$ elimination on the choice in 5.16 and on 5.17, then equality].
-   19. $k$ does not stand in $W$ [by $\bigvee$ elimination, which ends the choice in 5.16, from above. The letter $Z$ is not free in this statement].
-   20. This holds for every component $W$ of $L[j/k]$ [by $\bigwedge$ introduction, from above, announced in 5.15].
-   21. $k$ does not stand in $Y[j/k]$ [definition of *stands in*, from above].
-   22. $Y[j/k][k/j]$ is $Y$ [definition of $Y[\sigma],$ from 5.13].
-   23. The assertion [by $\curlywedge$ introduction, from 5.21 and 5.22].
-   24. The assertion [by $\bigvee$ elimination, twice, which ends the choice in 5, from above. The letters $F$ and $L$ are not free in this statement].
-6. The assertion [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.4 and 5.24].
-7. $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
-8. If $H(Z)$ for every component $Z$ of $Y$ that is a tuple, then $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
-9. This holds for every tuple $Y$ [by $\bigwedge$ introduction, from above, announced in 1].
-10. $H(Y)$ for every tuple $Y$ [C8, from above]. ∎
+      1. $j$ is not $Y$ [by $\curlywedge$ elimination on the supposition 4, then definition of *stands in*, from the case 6].
+      2. $k$ is not $Y$ [C8, part 1, from the case 6.3].
+      3. $Y[j/k]$ is $Y$ [definition of $Y[\sigma],$ from 6.3.2].
+      4. $Y[k/j]$ is $Y$ [definition of $Y[\sigma],$ from 6.3.1].
+      5. $k$ does not stand in $Y$ [definition of *stands in*, from 6.3.2].
+      6. $k$ does not stand in $Y[j/k]$ [equality, from 6.3.3 and 6.3.5].
+      7. $Y[j/k][k/j]$ is $Y$ [equality, from 6.3.3 and 6.3.4].
+      8. The assertion [by $\curlywedge$ introduction, from 6.3.6 and 6.3.7].
+   4. The assertion [by $\curlyvee$ elimination on 6.1. Both cases end with this statement: 6.2.6 and 6.3.8].
+7. Case: $Y$ is $F :: L$ for some $F$ and $L.$ Take such $F$ and $L.$
+   1. For every component $Z$ of $L,$ $j$ does not stand in $Z$ [by $\curlywedge$ elimination on the supposition 4, then definition of *stands in*, and C10, part 5, from left to right, from the choice in 7].
+   2. Let $Z$ be any component of $L.$
+   3. $Z$ is a term [by $\curlywedge$ elimination on the supposition 4, then C21, part 3, from the choice in 7 and 7.2].
+   4. $Z$ is a tuple [Definition 1.1, from above].
+   5. $Z$ is a component of $Y$ [definition of *component*, from the choice in 7 and 7.2].
+   6. $H(Z)$ [by $\bigwedge$ elimination, from the supposition 3, 7.4 and 7.5].
+   7. $j$ does not stand in $Z$ [by $\bigwedge$ elimination, from 7.1 and 7.2].
+   8. $Z$ is a term, and $j$ does not stand in $Z$ [by $\curlywedge$ introduction, from 7.3 and 7.7].
+   9. $k$ does not stand in $Z[j/k],$ and $Z[j/k][k/j]$ is $Z$ [by $\Rightarrow$ elimination, from 7.6 and 7.8].
+   10. This holds for every component $Z$ of $L$ [by $\bigwedge$ introduction, from above, announced in 7.2].
+   11. Let $Z$ be any component of $L.$
+   12. $k$ does not stand in $Z[j/k],$ and $Z[j/k][k/j]$ is $Z$ [by $\bigwedge$ elimination, from 7.10 and 7.11].
+   13. $Z[j/k][k/j]$ is $Z$ [by $\curlywedge$ elimination, from above].
+   14. $Z[j/k][k/j]$ is $Z$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, from above, announced in 7.11].
+   15. $L[j/k][k/j]$ is $L$ [C13, part 3, from above].
+   16. Let $W$ be any component of $L[j/k].$
+   17. $W$ is $Z[j/k]$ for some component $Z$ of $L$ [C13, part 4, from above]. Take such a $Z.$
+   18. $k$ does not stand in $Z[j/k],$ and $Z[j/k][k/j]$ is $Z$ [by $\curlywedge$ elimination on the choice in 7.17, then $\bigwedge$ elimination, from 7.10].
+   19. $k$ does not stand in $W$ [by $\curlywedge$ elimination on the choice in 7.17 and on 7.18, then equality].
+   20. $k$ does not stand in $W$ [by $\bigvee$ elimination, which ends the choice in 7.17, from above. The letter $Z$ is not free in this statement].
+   21. For every component $W$ of $L[j/k],$ $k$ does not stand in $W$ [by $\bigwedge$ introduction, from above, announced in 7.16].
+   22. $k$ does not stand in $Y[j/k]$ [definition of $Y[\sigma]$ and of *stands in*, and C10, part 5, from right to left, from the choice in 7 and 7.21].
+   23. $Y[j/k][k/j]$ is $Y$ [definition of $Y[\sigma],$ from the choice in 7 and 7.15].
+   24. The assertion [by $\curlywedge$ introduction, from 7.22 and 7.23].
+   25. The assertion [by $\bigvee$ elimination, twice, which ends the choice in 7, from above. The letters $F$ and $L$ are not free in this statement].
+8. The assertion [by $\curlyvee$ elimination on 5. Both cases end with this statement: 6.4 and 7.25].
+9. $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 4].
+10. If $H(Z)$ for every component $Z$ of $Y$ that is a tuple, then $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3].
+11. This holds for every tuple $Y$ [by $\bigwedge$ introduction, from above, announced in 3].
+12. $H(Y)$ for every tuple $Y$ [C11, from above].
+13. If $j$ is not $k,$ then $H(Y)$ for every tuple $Y$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+14. This holds for all letters $j$ and $k$ for objects of the same kind [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
-*Proof of part 2.* By C8, where $H(P)$ is: if $P$ is a statement, then part 2 holds for $P.$ "The assertion"
-means: $j$ is not free in $P,$ $k$ is not free in $P[j/k],$ and $P[j/k][k/j]$ is $P.$
+*Proof of part 2.* "The assertion" means: $j$ is not free in $P,$ $k$ is not free in $P[j/k],$ and $P[j/k][k/j]$ is
+$P.$ The proof is by C11, where $H(P)$ is: if $P$ is a statement, and $j$ does not stand in $P,$ then the assertion.
 
-1. Let $P$ be any tuple, and suppose that $H(Q)$ for every component $Q$ of $P$ that is a tuple (the induction hypothesis).
-2. Suppose that $P$ is a statement, and that $j$ does not stand in $P.$
-3. $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge i\ Q$ or $\bigvee i\ Q,$ or $P$ is $\sharp$ [Definition 1.4].
-4. Case: $P$ is $X = Y$ for some terms $X$ and $Y.$ Take such $X$ and $Y.$
-   1. $j$ does not stand in $X$ [by $\curlywedge$ elimination on the supposition 2, then definition of *stands in*].
-   2. $j$ does not stand in $Y$ [by $\curlywedge$ elimination on the supposition 2, then definition of *stands in*].
-   3. $k$ does not stand in $X[j/k],$ and $X[j/k][k/j]$ is $X$ [part 1, from 4.1].
-   4. $k$ does not stand in $Y[j/k],$ and $Y[j/k][k/j]$ is $Y$ [part 1, from 4.2].
-   5. $j$ is not free in $P$ [definition of *free in*, from 4.1 and 4.2].
-   6. $k$ is not free in $P[j/k]$ [by $\curlywedge$ elimination on 4.3 and on 4.4, then definition of *free in*].
-   7. $P[j/k][k/j]$ is $P$ [by $\curlywedge$ elimination on 4.3 and on 4.4, then Definition 1.5, twice].
-   8. The assertion [by $\curlywedge$ introduction, from 4.5, 4.6 and 4.7].
-   9. The assertion [by $\bigvee$ elimination, twice, which ends the choice in 4, from above. The letters $X$ and $Y$ are not free in this statement].
-5. Case: $P$ is a conjunction, a disjunction or an implication of some statements $Q$ and $R.$ Take such $Q$ and $R.$
-   1. $j$ does not stand in $Q$ [by $\curlywedge$ elimination on the supposition 2, then definition of *stands in*].
-   2. $Q$ is a component of $P$ [definition of *component*, from the choice in 5].
-   3. $Q$ is a tuple [Definition 1.4].
-   4. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 1, 5.2 and 5.3].
-   5. $j$ is not free in $Q,$ $k$ is not free in $Q[j/k],$ and $Q[j/k][k/j]$ is $Q$ [by $\curlywedge$ elimination on the choice in 5, then $\Rightarrow$ elimination, twice, from 5.4 and 5.1].
-   6. $j$ is not free in $R,$ $k$ is not free in $R[j/k],$ and $R[j/k][k/j]$ is $R$ [the steps 5.1 to 5.5, with $R$ for $Q$].
-   7. $j$ is not free in $P$ [by $\curlywedge$ elimination on 5.5 and on 5.6, then definition of *free in*].
-   8. $k$ is not free in $P[j/k]$ [by $\curlywedge$ elimination on 5.5 and on 5.6, then definition of *free in*].
-   9. $P[j/k][k/j]$ is $P$ [by $\curlywedge$ elimination on 5.5 and on 5.6, then Definition 1.5, twice].
-   10. The assertion [by $\curlywedge$ introduction, from 5.7, 5.8 and 5.9].
-   11. The assertion [by $\bigvee$ elimination, twice, which ends the choice in 5, from above. The letters $Q$ and $R$ are not free in this statement].
-6. Case: $P$ is $\bigwedge i\ Q$ or $\bigvee i\ Q$ for some letter $i$ and some statement $Q.$ Take such $i$ and $Q.$ The steps are written for $\bigwedge.$ For $\bigvee,$ put $\bigvee$ for $\bigwedge.$
-   1. $i$ is not $j$ [by $\curlywedge$ elimination on the supposition 2, then definition of *stands in*].
-   2. $j$ does not stand in $Q$ [by $\curlywedge$ elimination on the supposition 2, then definition of *stands in*].
-   3. $Q$ is a component of $P$ [definition of *component*, from the choice in 6].
-   4. $Q$ is a tuple [Definition 1.4].
-   5. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 1, 6.3 and 6.4].
-   6. $j$ is not free in $Q,$ $k$ is not free in $Q[j/k],$ and $Q[j/k][k/j]$ is $Q$ [by $\curlywedge$ elimination on the choice in 6, then $\Rightarrow$ elimination, twice, from 6.5 and 6.2].
-   7. $j$ is not free in $P$ [by $\curlywedge$ elimination on 6.6, then definition of *free in*].
-   8. $i$ is $k,$ or $i$ is not $k$ [C7].
-   9. Case: $i$ is $k.$
-      1. $k$ is not free in $P$ [definition of *free in*, from the case 6.9].
-      2. $P[j/k]$ is $P$ [C22, part 4, from above].
-      3. $P[k/j]$ is $P$ [C22, part 4, from 6.7].
-      4. $k$ is not free in $P[j/k]$ [equality, from 6.9.1 and 6.9.2].
-      5. $P[j/k][k/j]$ is $P$ [equality, from 6.9.2 and 6.9.3].
-      6. The assertion [by $\curlywedge$ introduction, from 6.7, 6.9.4 and 6.9.5].
-   10. Case: $i$ is not $k.$
-      1. For every letter $l$ that is free in $P,$ $l[j/k]$ is $j$ or $l$ [definition of $Y[\sigma]$].
-      2. $i$ stands in none of the terms $l[j/k]$ for the letters $l$ that are free in $P$ [definition of *stands in*, from 6.1 and 6.10.1, because $i$ is not free in $P$].
-      3. $P[j/k]$ is $\bigwedge i\ Q[i/i, j/k]$ [Definition 1.5, from above].
-      4. $l[i/i, j/k]$ is $l[j/k]$ for every letter $l$ [definition of $Y[\sigma],$ from the case 6.10].
-      5. $Q[i/i, j/k]$ is $Q[j/k]$ [C22, part 2, from above].
-      6. $P[j/k]$ is $\bigwedge i\ Q[j/k]$ [equality, from 6.10.3 and 6.10.5].
-      7. $k$ is not free in $P[j/k]$ [by $\curlywedge$ elimination on 6.6, then definition of *free in*, from 6.10.6].
-      8. For every letter $l$ that is free in $P[j/k],$ $l[k/j]$ is $k$ or $l$ [definition of $Y[\sigma]$].
-      9. $i$ is not free in $P[j/k]$ [definition of *free in*, from 6.10.6].
-      10. $i$ stands in none of the terms $l[k/j]$ for the letters $l$ that are free in $P[j/k]$ [definition of *stands in*, from the case 6.10, 6.10.8 and 6.10.9].
-      11. $P[j/k][k/j]$ is $\bigwedge i\ Q[j/k][i/i, k/j]$ [Definition 1.5, from 6.10.6 and 6.10.10].
-      12. $l[i/i, k/j]$ is $l[k/j]$ for every letter $l$ [definition of $Y[\sigma],$ from 6.1].
-      13. $Q[j/k][i/i, k/j]$ is $Q[j/k][k/j]$ [C22, part 2, from above].
-      14. $P[j/k][k/j]$ is $P$ [by $\curlywedge$ elimination on 6.6, then equality, from 6.10.11 and 6.10.13].
-      15. The assertion [by $\curlywedge$ introduction, from 6.7, 6.10.7 and 6.10.14].
-   11. The assertion [by $\curlyvee$ elimination on 6.8. Both cases end with this statement: 6.9.6 and 6.10.15].
-   12. The assertion [by $\bigvee$ elimination, twice, which ends the choice in 6, from above. The letters $i$ and $Q$ are not free in this statement].
-7. Case: $P$ is $\sharp.$
-   1. $P[j/k]$ is $P$ [Definition 1.5, from the case 7].
-   2. $P[k/j]$ is $P$ [Definition 1.5, from the case 7].
-   3. $j$ is not free in $P$ [definition of *free in*, from the case 7].
-   4. $k$ is not free in $P$ [definition of *free in*, from the case 7].
-   5. $k$ is not free in $P[j/k]$ [equality, from 7.1 and 7.4].
-   6. $P[j/k][k/j]$ is $P$ [equality, from 7.1 and 7.2].
-   7. The assertion [by $\curlywedge$ introduction, from 7.3, 7.5 and 7.6].
-8. The assertion [by $\curlyvee$ elimination on 3, three times. All cases end with this statement: 4.9, 5.11, 6.12 and 7.7].
-9. $H(P)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
-10. If $H(Q)$ for every component $Q$ of $P$ that is a tuple, then $H(P)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
-11. This holds for every tuple $P$ [by $\bigwedge$ introduction, from above, announced in 1].
-12. $H(P)$ for every tuple $P$ [C8, from above]. ∎
+1. Let $j$ and $k$ be any letters for objects of the same kind, and suppose that $j$ is not $k.$
+2. $k$ is not $j$ [C8, part 1, from the supposition 1].
+3. Let $P$ be any tuple, and suppose that $H(Q)$ for every component $Q$ of $P$ that is a tuple (the induction hypothesis).
+4. Suppose that $P$ is a statement, and that $j$ does not stand in $P.$
+5. $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge i\ Q$ or $\bigvee i\ Q,$ or $P$ is $\sharp$ [by $\curlywedge$ elimination on the supposition 4, then Definition 1.4].
+6. Case: $P$ is $X = Y$ for some terms $X$ and $Y.$ Take such $X$ and $Y.$
+   1. $j$ does not stand in $X,$ and $j$ does not stand in $Y$ [by $\curlywedge$ elimination on the supposition 4, then definition of *stands in*, and C16, part 1, from left to right, from the choice in 6].
+   2. $k$ does not stand in $X[j/k],$ and $X[j/k][k/j]$ is $X$ [by $\curlywedge$ elimination on 6.1, then part 1].
+   3. $k$ does not stand in $Y[j/k],$ and $Y[j/k][k/j]$ is $Y$ [by $\curlywedge$ elimination on 6.1, then part 1].
+   4. $j$ is not free in $P$ [definition of *free in*, and C16, part 1, from right to left, from the choice in 6 and 6.1].
+   5. $k$ does not stand in $X[j/k],$ and $k$ does not stand in $Y[j/k]$ [by $\curlywedge$ elimination on 6.2 and on 6.3, then $\curlywedge$ introduction].
+   6. $k$ is not free in $P[j/k]$ [Definition 1.5, definition of *free in*, and C16, part 1, from right to left, from the choice in 6 and 6.5].
+   7. $P[j/k][k/j]$ is $P$ [by $\curlywedge$ elimination on 6.2 and on 6.3, then Definition 1.5, twice, from the choice in 6].
+   8. The assertion [by $\curlywedge$ introduction, twice, from 6.4, 6.6 and 6.7].
+   9. The assertion [by $\bigvee$ elimination, twice, which ends the choice in 6, from above. The letters $X$ and $Y$ are not free in this statement].
+7. Case: $P$ is a conjunction, a disjunction or an implication of some statements $Q$ and $R.$ Take such $Q$ and $R.$
+   1. $j$ does not stand in $Q,$ and $j$ does not stand in $R$ [by $\curlywedge$ elimination on the supposition 4, then definition of *stands in*, and C16, part 1, from left to right, from the choice in 7].
+   2. $Q$ is a component of $P$ [definition of *component*, from the choice in 7].
+   3. $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 7, then Definition 1.4].
+   4. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 3, 7.2 and 7.3].
+   5. $Q$ is a statement, and $j$ does not stand in $Q$ [by $\curlywedge$ elimination on the choice in 7 and on 7.1, then $\curlywedge$ introduction].
+   6. $j$ is not free in $Q,$ $k$ is not free in $Q[j/k],$ and $Q[j/k][k/j]$ is $Q$ [by $\Rightarrow$ elimination, from 7.4 and 7.5].
+   7. $j$ is not free in $R,$ $k$ is not free in $R[j/k],$ and $R[j/k][k/j]$ is $R$ [the steps 7.2 to 7.6, with $R$ for $Q$].
+   8. $j$ is not free in $Q,$ and $j$ is not free in $R$ [by $\curlywedge$ elimination on 7.6 and on 7.7, then $\curlywedge$ introduction].
+   9. $j$ is not free in $P$ [definition of *free in*, and C16, part 1, from right to left, from the choice in 7 and 7.8].
+   10. $k$ is not free in $Q[j/k],$ and $k$ is not free in $R[j/k]$ [by $\curlywedge$ elimination on 7.6 and on 7.7, then $\curlywedge$ introduction].
+   11. $k$ is not free in $P[j/k]$ [Definition 1.5, definition of *free in*, and C16, part 1, from right to left, from the choice in 7 and 7.10].
+   12. $P[j/k][k/j]$ is $P$ [by $\curlywedge$ elimination on 7.6 and on 7.7, then Definition 1.5, twice, from the choice in 7].
+   13. The assertion [by $\curlywedge$ introduction, twice, from 7.9, 7.11 and 7.12].
+   14. The assertion [by $\bigvee$ elimination, twice, which ends the choice in 7, from above. The letters $Q$ and $R$ are not free in this statement].
+8. Case: $P$ is $\bigwedge i\ Q$ or $\bigvee i\ Q$ for some letter $i$ and some statement $Q.$ Take such $i$ and $Q.$ The steps are written for $\bigwedge.$ For $\bigvee,$ put $\bigvee$ for $\bigwedge.$
+   1. $j$ is not $i,$ and $j$ does not stand in $Q$ [by $\curlywedge$ elimination on the supposition 4, then definition of *stands in*, and C16, part 1, from left to right, from the choice in 8].
+   2. $j$ is not $i$ [by $\curlywedge$ elimination, from above].
+   3. $i$ is not $j$ [C8, part 1, from above].
+   4. $Q$ is a component of $P$ [definition of *component*, from the choice in 8].
+   5. $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 8, then Definition 1.4].
+   6. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 3, 8.4 and 8.5].
+   7. $Q$ is a statement, and $j$ does not stand in $Q$ [by $\curlywedge$ elimination on the choice in 8 and on 8.1, then $\curlywedge$ introduction].
+   8. $j$ is not free in $Q,$ $k$ is not free in $Q[j/k],$ and $Q[j/k][k/j]$ is $Q$ [by $\Rightarrow$ elimination, from 8.6 and 8.7].
+   9. If $j$ is free in $P,$ then $j$ is free in $Q$ [definition of *free in*, from the choice in 8].
+   10. $j$ is not free in $P$ [by $\curlywedge$ elimination on 8.8, then C16, part 2, from 8.9].
+   11. $i$ is $k,$ or $i$ is not $k$ [C9].
+   12. Case: $i$ is $k.$
+       1. $k$ is not free in $P$ [definition of *free in*, from the choice in 8 and the case 8.12].
+       2. $P[j/k]$ is $P$ [C31, part 4, from above].
+       3. $P[k/j]$ is $P$ [C31, part 4, from 8.10].
+       4. $k$ is not free in $P[j/k]$ [equality, from 8.12.1 and 8.12.2].
+       5. $P[j/k][k/j]$ is $P$ [equality, from 8.12.2 and 8.12.3].
+       6. The assertion [by $\curlywedge$ introduction, twice, from 8.10, 8.12.4 and 8.12.5].
+   13. Case: $i$ is not $k.$
+       1. $i$ is not free in $P$ [definition of *free in*, from the choice in 8].
+       2. Let $l$ be any letter that is free in $P.$
+       3. $l$ is not $i$ [C8, part 2, for the statement that $X$ is free in $P,$ from 8.13.2 and 8.13.1].
+       4. $i$ is not $l$ [C8, part 1, from above].
+       5. $k$ is $l,$ or $k$ is not $l$ [C9].
+       6. Case: $k$ is $l.$
+          1. $l[j/k]$ is $j$ [definition of $Y[\sigma],$ from the case 8.13.6].
+          2. $i$ does not stand in $j$ [definition of *stands in*, from 8.3].
+          3. $i$ does not stand in $l[j/k]$ [equality, from 8.13.6.1 and 8.13.6.2].
+       7. Case: $k$ is not $l.$
+          1. $l[j/k]$ is $l$ [definition of $Y[\sigma],$ from the case 8.13.7].
+          2. $i$ does not stand in $l$ [definition of *stands in*, from 8.13.4].
+          3. $i$ does not stand in $l[j/k]$ [equality, from 8.13.7.1 and 8.13.7.2].
+       8. $i$ does not stand in $l[j/k]$ [by $\curlyvee$ elimination on 8.13.5. Both cases end with this statement: 8.13.6.3 and 8.13.7.3].
+       9. This holds for every letter $l$ that is free in $P$ [by $\bigwedge$ introduction, from above, announced in 8.13.2].
+       10. $P[j/k]$ is $\bigwedge i\ Q[i/i, j/k]$ [Definition 1.5, from the choice in 8 and 8.13.9].
+       11. Let $l$ be any letter for objects.
+       12. $i$ is $l,$ or $i$ is not $l$ [C9].
+       13. Case: $i$ is $l.$
+           1. $l[i/i, j/k]$ is $i$ [definition of $Y[\sigma],$ from the case 8.13.13].
+           2. $i[j/k]$ is $i$ [definition of $Y[\sigma],$ and C8, part 1, from the case 8.13].
+           3. $l[i/i, j/k]$ is $l[j/k]$ [equality, from 8.13.13.1, 8.13.13.2 and the case 8.13.13].
+       14. Case: $i$ is not $l.$
+           1. $l[i/i, j/k]$ is $l[j/k]$ [definition of $Y[\sigma],$ from the case 8.13.14].
+       15. $l[i/i, j/k]$ is $l[j/k]$ [by $\curlyvee$ elimination on 8.13.12. Both cases end with this statement: 8.13.13.3 and 8.13.14.1].
+       16. This holds for every letter $l$ for objects [by $\bigwedge$ introduction, from above, announced in 8.13.11].
+       17. $Q[i/i, j/k]$ is $Q[j/k]$ [by $\curlywedge$ elimination on the choice in 8, then C31, part 2, from 8.13.16].
+       18. $P[j/k]$ is $\bigwedge i\ Q[j/k]$ [equality, from 8.13.10 and 8.13.17].
+       19. If $k$ is free in $P[j/k],$ then $k$ is free in $Q[j/k]$ [definition of *free in*, from above].
+       20. $k$ is not free in $P[j/k]$ [by $\curlywedge$ elimination on 8.8, then C16, part 2, from 8.13.19].
+       21. $i$ is not free in $P[j/k]$ [definition of *free in*, from 8.13.18].
+       22. For every letter $l$ that is free in $P[j/k],$ $i$ does not stand in $l[k/j]$ [the steps 8.13.2 to 8.13.9, with $P[j/k]$ for $P,$ and with $j$ and $k$ exchanged. 8.13.21 takes the place of 8.13.1, and the case 8.13 that of 8.3].
+       23. $P[j/k][k/j]$ is $\bigwedge i\ Q[j/k][i/i, k/j]$ [Definition 1.5, from 8.13.18 and 8.13.22].
+       24. $l[i/i, k/j]$ is $l[k/j]$ for every letter $l$ for objects [the steps 8.13.11 to 8.13.16, with $j$ and $k$ exchanged. 8.3 takes the place of the case 8.13].
+       25. $Q[j/k]$ is a statement [by $\curlywedge$ elimination on the choice in 8, then C30].
+       26. $Q[j/k][i/i, k/j]$ is $Q[j/k][k/j]$ [C31, part 2, from 8.13.24 and 8.13.25].
+       27. $P[j/k][k/j]$ is $P$ [by $\curlywedge$ elimination on 8.8, then equality, from the choice in 8, 8.13.23 and 8.13.26].
+       28. The assertion [by $\curlywedge$ introduction, twice, from 8.10, 8.13.20 and 8.13.27].
+   14. The assertion [by $\curlyvee$ elimination on 8.11. Both cases end with this statement: 8.12.6 and 8.13.28].
+   15. The assertion [by $\bigvee$ elimination, twice, which ends the choice in 8, from above. The letters $i$ and $Q$ are not free in this statement].
+9. Case: $P$ is $\sharp.$
+   1. $P[j/k]$ is $P$ [Definition 1.5, from the case 9].
+   2. $P[k/j]$ is $P$ [Definition 1.5, from the case 9].
+   3. $j$ is not free in $P$ [definition of *free in*, from the case 9].
+   4. $k$ is not free in $P$ [definition of *free in*, from the case 9].
+   5. $k$ is not free in $P[j/k]$ [equality, from 9.1 and 9.4].
+   6. $P[j/k][k/j]$ is $P$ [equality, from 9.1 and 9.2].
+   7. The assertion [by $\curlywedge$ introduction, twice, from 9.3, 9.5 and 9.6].
+10. The assertion [by $\curlyvee$ elimination on 5, three times. All cases end with this statement: 6.9, 7.14, 8.15 and 9.7].
+11. $H(P)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 4].
+12. If $H(Q)$ for every component $Q$ of $P$ that is a tuple, then $H(P)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3].
+13. This holds for every tuple $P$ [by $\bigwedge$ introduction, from above, announced in 3].
+14. $H(P)$ for every tuple $P$ [C11, from above].
+15. If $j$ is not $k,$ then $H(P)$ for every tuple $P$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+16. This holds for all letters $j$ and $k$ for objects of the same kind [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
-#### 1.1.7.7 Properties
+#### 1.1.7.8 Properties
 
 **Definition 1.6 (property).** A ***property*** of objects of the kind $K$ is a pair $(k, P)$ of a letter $k$
 for objects of this kind and a statement $P.$ The letter $k$ can be free in $P,$ but need not be. We write
@@ -2505,7 +4128,7 @@ instead.
 **Only one.** That there is only one $k$ with $P(k)$ means
 $\bigwedge j \bigwedge k\ (P(j) \curlywedge P(k) \Rightarrow j = k).$
 
-#### 1.1.7.8 Schemas
+#### 1.1.7.9 Schemas
 
 **Definition 1.7 (schema, instance).** A ***schema*** is a statement or a sentence that is written with
 schematic letters for other things than objects, namely for tuples such as statements, properties, terms,
@@ -2551,7 +4174,7 @@ explains why we accept the *given* statements and the rules. No proof of a state
 
 The ***given statements*** are those in the table below. Proofs begin with them. They are *given*, like the rules of
 logic. The last column says which *given* of §1.1.1.1, or which fact, each of them expresses as a statement in the
-sense of Definition 1.4. That the defining equations are true has been proved [C19]. In the two rows on
+sense of Definition 1.4. That the defining equations are true has been proved [C24]. In the two rows on
 induction, "it holds for $k$" means that the statement $P(k)$ is true, and likewise for $s.$
 
 Each statement is meant for all objects for which its free letters can stand. So, written in full, it begins
@@ -2559,7 +4182,7 @@ with $\bigwedge$ for each of these letters. For example, the first one is $\bigw
 
 | Cited as | Statement | For | Expresses |
 |---|---|---|---|
-| Numbers | $k\texttt{+1} \ne 0$ | | N2 |
+| Numbers | $k\texttt{+1} \ne 0$ | | C2 |
 | Symbols | $\mathrm{Plain}(p) \curlyvee \bigvee k\ p = \mathsf v_k \curlyvee \bigvee k\ p = \mathsf U_k \curlyvee \bigvee k\ p = \mathsf c_k \curlyvee \bigvee k\ p = \mathsf r_k$ | symbols $p$ | S2 |
 | Symbols | $X \ne Y$ | any two different symbols $X$ and $Y$ without a number | S3 |
 | Symbols | $X \ne \mathsf v_k \curlywedge X \ne \mathsf U_k \curlywedge X \ne \mathsf c_k \curlywedge X \ne \mathsf r_k$ | each symbol $X$ without a number | S3 |
@@ -2567,12 +4190,12 @@ with $\bigwedge$ for each of these letters. For example, the first one is $\bigw
 | Symbols | $\mathsf U_j \ne \mathsf c_k \curlywedge \mathsf U_j \ne \mathsf r_k \curlywedge \mathsf c_j \ne \mathsf r_k$ | | S3 |
 | Symbols | $(\mathsf v_j = \mathsf v_k \Rightarrow j = k) \curlywedge (\mathsf U_j = \mathsf U_k \Rightarrow j = k)$ | | S3 |
 | Symbols | $(\mathsf c_j = \mathsf c_k \Rightarrow j = k) \curlywedge (\mathsf r_j = \mathsf r_k \Rightarrow j = k)$ | | S3 |
-| the definition of the function | the defining equations | every function definition | C19 |
-| Induction on numbers | $P(0) \curlywedge \bigwedge k\ (P(k) \Rightarrow P(k\texttt{+1})) \Rightarrow \bigwedge k\ P(k)$ | every property $P(k)$ of numbers | N3 |
-| Induction on lists | $P(\varepsilon) \curlywedge \bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s)) \Rightarrow \bigwedge s\ P(s)$ | every kind $K,$ and every property $P(s)$ of lists of $K$ | C14 |
+| the definition of the function | the defining equations | every function definition | C24 |
+| Induction on numbers | $P(0) \curlywedge \bigwedge k\ (P(k) \Rightarrow P(k\texttt{+1})) \Rightarrow \bigwedge k\ P(k)$ | every property $P(k)$ of numbers | N2 |
+| Induction on lists | $P(\varepsilon) \curlywedge \bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s)) \Rightarrow \bigwedge s\ P(s)$ | every kind $K,$ and every property $P(s)$ of lists of $K$ | C19 |
 
-Formation (N1, T1) is not in the table, because it is contained in the definition of terms. C1 and C2, and C5
-and C6 for lists, are not in the table either, because they can be proved from it (Lemmas 1.1 and 1.8).
+Formation (N1, T1) is not in the table, because it is contained in the definition of terms. C1 and C3, and C6
+and C7 for lists, are not in the table either, because they can be proved from it (Lemmas 1.1 and 1.8).
 
 Here, $\mathrm{Plain}(p)$ says that $p$ is one of the twelve symbols without a number. It stands for:
 
@@ -2700,8 +4323,8 @@ first three derived rules, $j$ is a letter that does not stand in $X,$ $Y$ or $Z
 2. $S, Y = X \Vdash X \ne Y$ [Weakening, from 1].
 3. $S, Y = X \Vdash Y = X$ [Supposition].
 4. $S, Y = X \Vdash X = Y$ [Symmetry, from 3].
-5. $S, Y = X \Vdash \sharp$ [by $\Rightarrow$ elimination, from 2 and 4].
-6. $S \Vdash Y \ne X$ [by $\Rightarrow$ introduction, from 5]. ∎
+5. $S, Y = X \Vdash \sharp$ [by definitional $\Rightarrow$ elimination, from 2 and 4].
+6. $S \Vdash Y \ne X$ [by definitional $\Rightarrow$ introduction, from 5]. ∎
 
 #### 1.1.8.6 Derived rules for bound letters
 
@@ -2721,8 +4344,9 @@ that case, if one of them is proved from $S,$ then so is the other.
 1. $\bigwedge k\ P(k)$ and $\bigwedge j\ P(j)$ can be proved from each other.
 2. $\bigvee k\ P(k)$ and $\bigvee j\ P(j)$ can be proved from each other.
 
-By C23, part 2, $j$ is not free in $P(k),$ $k$ is not free in $P(j),$ and $P(j)[k/j]$ is $P(k).$ So everything
-that is said about $P(k)$ and $j$ here also holds for $P(j)$ and $k.$
+By C32, part 2, $j$ is not free in $P(k),$ $k$ is not free in $P(j),$ and $P(j)[k/j]$ is $P(k).$ By definition,
+$P(k)[j/k]$ is $P(j).$ The following proofs use nothing else about $j$ and $k.$ These statements remain true when
+$P(k)$ and $j$ are exchanged with $P(j)$ and $k.$ So the other direction is proved in the same way.
 
 *Proof of part 1.*
 
@@ -2743,7 +4367,8 @@ The other direction is proved by the same steps, with $j$ and $k$ exchanged. ∎
 
 **5. Order.** $\bigwedge j \bigwedge k\ P$ and $\bigwedge k \bigwedge j\ P$ can be proved from each other.
 
-*Proof.* Let $Q$ be $\bigwedge j \bigwedge k\ P.$ $P[j/j]$ and $P[k/k]$ are $P$ [C22].
+*Proof.* Let $Q$ be $\bigwedge j \bigwedge k\ P.$ $l[j/j]$ is $l[\varepsilon]$ for every letter $l,$ and so
+$P[j/j]$ is $P$ [C31, parts 2 and 3]. In the same way, $P[k/k]$ is $P.$
 
 1. $Q \Vdash \bigwedge j \bigwedge k\ P$ [Supposition].
 2. $Q \Vdash \bigwedge k\ P$ [by $\bigwedge$ elimination, with $j$ for $X,$ from 1].
@@ -2771,6 +4396,8 @@ inside a statement, the rows are used several times, from the inside to the outs
 In each proof, the statement with $Q$ is proved from the statement with $P,$ which is the only statement in $S.$
 The other direction is proved by the same steps, with $P$ and $Q$ exchanged. "Exchange" means that $Q$ is proved
 from $S$ if $P$ is, or $P$ if $Q$ is, as shown before rule 4.
+
+In rows 5 and 6, $P[k/k]$ is $P,$ and $Q[k/k]$ is $Q,$ as in rule 5.
 
 *Proof of row 1.*
 
@@ -2848,14 +4475,14 @@ Nothing in this book depends on them.
 
 - *Explicit definitions* (§1.1.6.2) give nothing that definitions by cases do not give. For example, instead of $F(k) = k\texttt{+1}\texttt{+1},$ we can take the equations $F(0) = 0\texttt{+1}\texttt{+1}$ and $F(k\texttt{+1}) = k\texttt{+1}\texttt{+1}\texttt{+1}.$ Since every number is $0$ or $k\texttt{+1}$ for some $k$ (Lemma 1.1), the explicit equation can be proved from them. For lists, the same is possible with Lemma 1.8, and for symbols with the first statement about them in the table of §1.1.8.2.
 - *The form* $\sharp$ of statements could be left out. $\sharp$ could be an abbreviation for $0 = 1,$ because these two statements can be proved from each other: $0 = 1$ from $\sharp$ [by $\sharp$ elimination], and $\sharp$ from $0 = 1$ [by $\Rightarrow$ elimination, because $0 \ne 1$ by Numbers and Symmetry for $\ne$]. But $\sharp$ stands for untruth in general, and not for a particular untrue statement. So it has a form of its own.
-- *N2* could be proved from S3, with a function that has the value $\lambda$ for $0$ and $\Pi$ for $k\texttt{+1}.$ It is *given*, so that the facts about numbers do not depend on symbols.
+- *The statement cited as Numbers,* $k\texttt{+1} \ne 0,$ could be proved from Symbols, with a function that has the value $\lambda$ for $0$ and $\Pi$ for $k\texttt{+1}.$ The proof of C2 cannot be repeated here, because it uses recursion with values of different kinds, and all values of a function are of the kind of its codomain. The statement is *given*, so that the facts about numbers do not depend on symbols.
 - *S3* could be reduced to fewer statements. It is stated in full, so that it shows which symbols are different.
-- *C2, C5 and C6* are proved from recursion. We accept recursion because we have in mind that each number and each tuple is formed in only one way. So these facts are already behind N4 and T3. But the proofs are not circular, because they use only what N4 and T3 say.
+- *C2, C3, C6 and C7* are proved from recursion. We accept recursion because we have in mind that each number and each tuple is formed in only one way. So these facts are already behind N3 and T3. But the proofs are not circular, because they use only what N3, T3 and G1 say.
 
 #### 1.1.8.9 Why our formal language speaks only about objects
 
 Numbers, symbols and lists are objects, but marks are not, and neither are tuples such as $(2, \lambda).$ So the
-facts about all tuples, such as C4 and C6, are proved in English and are not statements in the sense of
+facts about all tuples, such as C5 and C7, are proved in English and are not statements in the sense of
 Definition 1.4. This is a choice. Our formal language could be extended to all numbers, signs and tuples. Here
 is what this would mean, and why it is not done.
 
@@ -2865,15 +4492,15 @@ codomain tuple. T2 would become a *given* statement, like Induction on numbers.
 
 **What it would cost**
 
-1. *Conversions.* Each term has exactly one kind [C16]. So $2,$ which has the kind number, could not be used where the kind anything is required. We would need function symbols that lead from the other kinds to this one, for example $\mathrm{num}$ for numbers, $\mathrm{sym}$ for symbols and $\mathrm{tup}$ for tuples. Then the tuple $(2, \lambda)$ would be written $\mathrm{num}(2) :: (\mathrm{sym}(\lambda) :: \varepsilon),$ and the tuple $((2))$ would be written $\mathrm{tup}(\mathrm{num}(2) :: \varepsilon) :: \varepsilon.$ If a term could have several kinds instead, C16 would no longer hold, and the kind of a term would not be determined by the term.
+1. *Conversions.* Each term has exactly one kind [C21]. So $2,$ which has the kind number, could not be used where the kind anything is required. We would need function symbols that lead from the other kinds to this one, for example $\mathrm{num}$ for numbers, $\mathrm{sym}$ for symbols and $\mathrm{tup}$ for tuples. Then the tuple $(2, \lambda)$ would be written $\mathrm{num}(2) :: (\mathrm{sym}(\lambda) :: \varepsilon),$ and the tuple $((2))$ would be written $\mathrm{tup}(\mathrm{num}(2) :: \varepsilon) :: \varepsilon.$ If a term could have several kinds instead, C21 would no longer hold, and the kind of a term would not be determined by the term.
 2. *Two versions of each list.* A term of the kind list of $K$ would not have the kind tuple. So lists would need a conversion too, and facts about tuples could be used for lists only by means of it.
 3. *More forms of function definitions.* A definition by cases on anything would have to cover numbers, marks, symbols and tuples. A recursion on tuples would use the values for $X$ and for $L,$ as in T3. The definitions and proofs of §1.1.6 would have to cover these forms.
 4. *More given statements.* G1 would have to be expressed by statements about the conversions. The marks would need function symbols of their own, and statements that say which of them are different.
 
 **What it would bring**
 
-1. *Formal versions of the facts about tuples.* Facts such as C4 and C6 could be written as statements, and proved with the rules of §1.1.8.4.
-2. *But no better foundation.* Our formal language is defined with the help of these facts: C6 shows that terms can be read in only one way, C7 shows that conditions can be determined, and C9 allows the definitions by recursion on components. So they must be proved before there are formal statements. If they were proved only with the formal rules, the argument would be circular. A second, formal proof would come too late to justify the definitions.
+1. *Formal versions of the facts about tuples.* Facts such as C5 and C7 could be written as statements, and proved with the rules of §1.1.8.4.
+2. *But no better foundation.* Our formal language is defined with the help of these facts: C7 shows that terms can be read in only one way, C9 and C15 show that conditions can be determined, and C12 allows the definitions by recursion on components. So they must be proved before there are formal statements. If they were proved only with the formal rules, the argument would be circular. A second, formal proof would come too late to justify the definitions.
 3. *And no use in the chapters that follow.* After this section, the statements of chapters 1 to 4 speak only about numbers, symbols and lists.
 
 **Conclusion.** The extension would make the language and all definitions about it longer, but chapters 1 to 4
@@ -2887,7 +4514,7 @@ its justification.
 - **Chapter 1.** [Signs (§1.1)] becomes [Symbols (§1.1)]. In §1.2.2 and §1.2.5, sequents are written $S \Vdash P,$ and no longer with the word *from*. In §1.2, the notation is called marks, $S$ is a tuple of statements instead of a list, and *choice* and *induction hypothesis* are no longer defined, because §1.1.2.2 defines them. In the section on lists, *What is given* points to §1.1.4.2.
 - **References to what follows.** Where "the table" means a table that has not been shown yet, it becomes "the following table", in all chapters.
 - **Discharging.** In all proofs of chapters 1, 2 and 4, "ends the supposition" becomes "discharges the supposition". "Ends the choice" stays.
-- **Brackets in proofs.** In chapters 1, 2 and 4, the bracket [conjunctions] is no longer used. The brackets follow §1.1.2.4 and §1.1.2.5: they name one rule, apart from the four exceptions, and other conclusions are divided into several steps. $\bigwedge$ introduction and $\Rightarrow$ introduction also cite the step that they use, often as *from above*. A cited equivalence gets its direction. §1.2.3 no longer describes *conjunctions* as a routine step.
+- **Brackets in proofs.** In chapters 1, 2 and 4, the bracket [conjunctions] is no longer used. The brackets follow §1.1.2.4 and §1.1.2.5: they name one rule, apart from the four exceptions, and other conclusions are divided into several steps. $\bigwedge$ introduction and $\Rightarrow$ introduction also cite the step that they use, often as *from above*. If $\Rightarrow$ introduction or $\Rightarrow$ elimination is used for a negation, the bracket says *definitional* (§1.1.2.3). A cited equivalence gets its direction. §1.2.3 no longer describes *conjunctions* as a routine step.
 - **Absurdity.** In chapter 1, $\sharp$ is no longer an abbreviation for $0 = 1,$ but a form of statement of its own.
 - **Chapters 2 to 4.** *Sign* becomes *symbol* where a sign of $\mathbf T$ is meant. In Lemma 2.3, $L$ is a tuple of terms that fits the rest of the domain. The numbers of cited sections change as the table below shows.
 - **All chapters.** Where *given* has the meaning of §1.1.1.1, it is printed in italics.

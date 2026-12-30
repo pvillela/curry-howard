@@ -471,9 +471,20 @@ begins with "by".
 - **Free letters.** A lemma with free letters is meant for all objects. So its proof ends with
   $\bigwedge$ introduction for these letters, or with the step that applies the induction.
 - **Induction.** The proof has a part *Base* and a part *Step*, each an indented list, or one part
-  for each form of expressions. The property is stated in full before the first step or in it.
+  for each form of expressions. The property is stated in full before the first step or in it. Its form fits the
+  steps: if they prove "for every $\sigma,$ if $P,$ then $Q$", it does not say "if $P,$ then for every $\sigma,$ $Q$".
   *Step* ends with $\bigwedge k\ (P(k) \Rightarrow P(k + 1)).$ The last step names Induction or the
   lemma that is used.
+- **Difference.** That $X$ is not $Y$ is not concluded by *equality* from a property that only one of them has, or from
+  $Y$ not being $X.$ C8 of the draft of section 1.1 is cited, with the property.
+- **Negations.** *Not* $P$ means: if $P,$ then $\sharp.$ A step that uses this definition together with a rule says so:
+  [by definitional $\Rightarrow$ introduction] if it ends in a negation, and [by definitional $\Rightarrow$ elimination]
+  if it concludes $\sharp$ from a negation. The same holds for *is not* and *different*.
+- **A *given* and its use.** That something is not a number because it is a tuple takes three steps: it is a tuple; if
+  it is a tuple, then it is not a number [G1]; it is not a number [by $\Rightarrow$ elimination].
+- **Every component is a term.** What a definition says about the parts of something is not cited for each
+  component of a tuple as if it were one step. It is proved once by induction on the tuple, as a fact, and
+  this fact is cited.
 - **Contradiction.** A statement $P$ is proved by a contradiction from $\sim\negthinspace P$ only if $P$ is
   decidable. The step says why it is.
 
@@ -706,6 +717,12 @@ and the rule is made general enough to cover similar passages.
 | "The same holds for *givens* and definitions", after two sentences about facts | It is not clear what "the same" means, and one of the two did not hold for them. The text says what holds, and for what. | §3.2 |
 | "For a definition, no direction is given", in the part *Citing facts* | It answers a question that nobody asked, and definitions are not facts. If the paragraphs of a passage begin with a subject in bold, each subject has its own paragraph, and nothing stands under the wrong one. | §3.1 |
 | "The two simple steps [equality] and [equivalence]", before they are described | A term that is explained only later is marked as such: "which are described below", or with the number of the section. | §3.2 (pointing forward) |
+| $X$ is not $Y$ [equality], in the draft of section 1.1, where $X$ is a tuple and $Y$ is not | Found when §1.1.3 was compared with its own rules. *Equality* only puts $Y$ for $X$ if $X$ is $Y.$ The difference needs a contradiction, which C8 now contains. | §6.4 (difference) |
+| "The first pair is the one in $\tau,$ or there is none in both", in C14 of the same draft | Found in the same way. The sentence hides cases, and the definition had no value for some tuples. It is now a function with a value in every case, and the steps are equations. | §6.4 (nothing between the lines), §6.8 |
+| N2, that $k\texttt{+1}$ is never $0,$ as a *given* | Found in the same way. It can be proved from recursion and G1, and is now C2. | §6.5 (as little as possible is given) |
+| "$Z$ is a term [Definition 1.1]", for any component $Z$ of $L$ in $F :: L,$ in the same draft | Found when the proofs from §1.1.4 on were read critically. The definition speaks of *fits*, which is defined by recursion. So this needs an induction, which is now in C21, part 3. | §6.4 (every component is a term) |
+| "Conditions built with *and*, *or*, *if* and *not* can be determined", as a remark | Found in the same way. It is a claim, and is now proved as C15. | §6.5 (on faith or proved) |
+| $\sharp$ [by $\Rightarrow$ elimination, from 7 and 9], in the proof of C2, where step 7 says in one chain that $\varepsilon$ is a tuple and so not a number | "I can't see where ⇒ was introduced to be eliminated." The implication was hidden in *not*, and its origin in a short form. The same was true of the step that concludes a negation. | §6.4 (negations, a *given* and its use) |
 
 ## 10. Decisions for the later chapters
 
