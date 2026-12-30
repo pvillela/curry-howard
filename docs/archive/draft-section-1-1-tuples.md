@@ -142,10 +142,11 @@ them is a shorthand for a statement that is written with the marks above:
 A shorthand and the statement for which it stands are the same statement. So there are no rules below for $\sim$
 and $\Leftrightarrow.$
 
-**Not, and different.** *Not* $P$ means: if $P,$ then $\sharp.$ So it says that $P$ leads to absurdity. This is a
-definition, and it applies to every statement $P.$ In particular, that $X$ is not $Y$ means: if $X$ is $Y,$ then
-$\sharp.$ That $X$ and $Y$ are different means the same. So to prove that $X$ is not $Y,$ we suppose that $X$ is
-$Y,$ and prove $\sharp.$
+**Is not, and different.** *Not* $P$ means: if $P,$ then $\sharp.$ This is a definition, and it applies to every
+statement $P.$ It is also contained in the words *is not* and *different*, where it is less easy to see: that $X$ is not
+$Y$ means: if $X$ is $Y,$ then $\sharp.$ That $X$ and $Y$ are different means the same. In the same way, that $X$ is not a
+number means: if $X$ is a number, then $\sharp.$ So to prove that $X$ is not $Y,$ we suppose that $X$ is $Y,$ and prove
+$\sharp.$
 
 This definition does not say which things are different, and neither do the rules for *is*, which are Reflexivity
 and Substitutivity in the following table. These rules would also be right if there were only one thing. That some
@@ -284,6 +285,27 @@ objects of one *kind* (§1.1.4.1) only, and each of the letters $s,$ $t,$ $u$ an
 **Same or different.** Different letters may stand for the same thing. For example, $j$ and $k$ may
 be the same number. Where two letters must stand for different things, this is said.
 
+**Letters without "for every".** If a *given* or a fact contains a letter, and does not say *for every* or *for
+some* for it, then it is meant for everything for which the letter can stand. For example, C8, part 1, says: if $X$ is
+not $Y,$ then $Y$ is not $X.$ Written in full, it is: for every $X$ and every $Y,$ if $X$ is not $Y,$ then $Y$ is not
+$X.$ So its proof begins with "Let $X$ and $Y$ be anything", and ends with $\bigwedge$ introduction. When the fact is
+used, $\bigwedge$ elimination puts particular things for these letters.
+
+The *for every* stands before the whole statement, and not only before a part of it. If a fact has several parts, this
+holds for each part.
+
+A fact can begin with a sentence such as "Let $\sigma$ be a replacement" or "Suppose that …". This sentence is a
+condition, and belongs to each part of the fact. For example, C22, part 2, says in full: for every $\sigma$ and every
+$Y,$ if $\sigma$ is a replacement, and $Y$ is a term, then $Y[\sigma]$ is a term of the same kind as $Y.$
+(*Kinds* are defined in §1.1.4.1, *terms* in §1.1.5.3, and *replacements* in §1.1.5.6.)
+
+Letters for statements, such as $P$ in C8, are different, and so are letters for what is defined by recursion or for
+what a recursion says, such as $D$ in C13 and $R$ in C12. $\bigwedge$ is not used for them. Such a fact is meant for
+each $P,$ $D$ or $R$ separately, and its proof is the same for all of them.
+
+Within a proof, a letter that has been introduced by *let* or *take* stands for one particular thing. There, a step
+that contains it does not say *for every*.
+
 **Telling letters, symbols and words apart.** The way in which something is printed shows what it is:
 
 - *Schematic letters* are printed in italic, such as $k,$ $s$ and $P,$ or are the Greek letters $\Gamma,$ $\Delta,$ $\Theta,$ $\sigma,$ $\tau,$ $\varphi,$ $\alpha$ and $\beta.$
@@ -379,20 +401,25 @@ example:
 2. If $X$ is a sign, then $0$ is a number [by $\Rightarrow$ introduction, from above].
 
 **Negations.** *Not* $P$ means: if $P,$ then $\sharp$ (§1.1.1.2). So the rules for $\Rightarrow$ are also used for
-negations. The bracket then contains the word *definitional*, which says that the definition of *not* is used together
-with the rule:
+negations:
 
-- If *not* $P$ and $P$ have been proved, then $\sharp$ [by definitional $\Rightarrow$ elimination]. Here, *not* $P$ is read as $P \Rightarrow \sharp.$
-- If $\sharp$ has been proved from the supposition $P,$ then *not* $P$ [by definitional $\Rightarrow$ introduction, which discharges this supposition]. The rule leads to $P \Rightarrow \sharp,$ and this is written as *not* $P.$
+- If *not* $P$ and $P$ have been proved, then $\sharp$ [by $\Rightarrow$ elimination]. Here, *not* $P$ is the implication $P \Rightarrow \sharp.$
+- If $\sharp$ has been proved from the supposition $P,$ then *not* $P$ [by $\Rightarrow$ introduction, which discharges this supposition].
 
-The same holds if a negation is worded in another way, for example with *different* or *it is not true that*. An
-example:
+In a statement such as $\sim\negthinspace P,$ the implication is easy to see. It is less easy to see behind the words
+*is not* and *different*. For these, the bracket contains the word *definitional*. It says that a statement with
+these words is meant as the implication for which it stands by definition:
+
+- For $\Rightarrow$ elimination, the word stands after the step that contains *is not* or *different*, as in: [by $\Rightarrow$ elimination, from 3 (definitional) and 4].
+- For $\Rightarrow$ introduction, the word stands before the rule, because the conclusion contains *is not* or *different*, as in: [by definitional $\Rightarrow$ introduction, from above].
+
+An example:
 
 1. Suppose that $0$ is a tuple.
 2. If $0$ is a tuple, then $0$ is not a number [G1].
 3. $0$ is not a number [by $\Rightarrow$ elimination, from 2 and the supposition 1].
 4. $0$ is a number [N1].
-5. $\sharp$ [by definitional $\Rightarrow$ elimination, from 3 and 4].
+5. $\sharp$ [by $\Rightarrow$ elimination, from 3 (definitional) and 4].
 6. $0$ is not a tuple [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 1].
 
 Step 3 means: if $0$ is a number, then $\sharp.$ This is the implication that step 5 uses. No $\Rightarrow$
@@ -402,7 +429,7 @@ introduction has led to it, because it comes from a *given*. Step 6 means: if $0
 
 A bracket names one of the following:
 
-- one rule of logic (if it is used several times in a row, the bracket says how often, and if it is used for a negation, it says *definitional*, as described in §1.1.2.3);
+- one rule of logic (if it is used several times in a row, the bracket says how often, and for *is not* and *different*, it contains the word *definitional*, as described in §1.1.2.3);
 - one or more *givens*, definitions or facts;
 - one of the two simple steps [equality] and [equivalence], which are described below;
 - steps that are repeated with other letters;
@@ -507,7 +534,7 @@ statement, and the proof says at the beginning which one. If C8 is cited, the br
 9. $\varepsilon$ is not a number [by $\Rightarrow$ elimination, from 8 and 7].
 10. $0$ is a number [N1].
 11. $\varepsilon$ is a number [equality, from 6 and 10].
-12. $\sharp$ [by definitional $\Rightarrow$ elimination, from 9 and 11].
+12. $\sharp$ [by $\Rightarrow$ elimination, from 9 (definitional) and 11].
 13. $k\texttt{+1}$ is not $0$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
 14. For every number $k,$ $k\texttt{+1}$ is not $0$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
@@ -572,7 +599,7 @@ if $H(L),$ then $H(X :: L).$ Then $H(L)$ for every tuple $L.$
 5. $D(\varepsilon)$ is $0$ [definition of $D$].
 6. $1$ is $0$ [equality, from 3, 4 and 5].
 7. $1$ is not $0$ [C2, with $0$ for $k,$ because $1$ is $0\texttt{+1}$].
-8. $\sharp$ [by definitional $\Rightarrow$ elimination, from 7 and 6].
+8. $\sharp$ [by $\Rightarrow$ elimination, from 7 (definitional) and 6].
 9. $X :: L$ is not $\varepsilon$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
 10. For every $X$ and every tuple $L,$ $X :: L$ is not $\varepsilon$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
@@ -644,7 +671,7 @@ is $X,$ and $E(X :: L)$ is $L.$
 6. $(0, \lambda)$ is not a number [by $\Rightarrow$ elimination, from 5 and 4].
 7. $0$ is a number [N1].
 8. $(0, \lambda)$ is a number [equality, from 3 and 7].
-9. $\sharp$ [by definitional $\Rightarrow$ elimination, from 6 and 8].
+9. $\sharp$ [by $\Rightarrow$ elimination, from 6 (definitional) and 8].
 10. $((0, \lambda), 0)$ is not $(0, \lambda, 0)$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
 
 **C8 (when two things are different).**
@@ -658,7 +685,7 @@ is $X,$ and $E(X :: L)$ is $L.$
 1. Let $X$ and $Y$ be anything, and suppose that $X$ is not $Y.$
 2. Suppose that $Y$ is $X.$
 3. $X$ is $Y$ [equality, from the supposition 2].
-4. $\sharp$ [by definitional $\Rightarrow$ elimination, from the supposition 1 and 3].
+4. $\sharp$ [by $\Rightarrow$ elimination, from the supposition 1 (definitional) and 3].
 5. $Y$ is not $X$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
 6. If $X$ is not $Y,$ then $Y$ is not $X$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
 7. This holds for all $X$ and $Y$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
@@ -668,7 +695,7 @@ is $X,$ and $E(X :: L)$ is $L.$
 1. Let $X$ and $Y$ be anything, and suppose that $P(X),$ and $\sim\negthinspace P(Y).$
 2. Suppose that $X$ is $Y.$
 3. $P(Y)$ [by $\curlywedge$ elimination on the supposition 1, then equality, from the supposition 2].
-4. $\sharp$ [by $\curlywedge$ elimination on the supposition 1, then definitional $\Rightarrow$ elimination, from 3].
+4. $\sharp$ [by $\curlywedge$ elimination on the supposition 1, then $\Rightarrow$ elimination, from 3].
 5. $X$ is not $Y$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
 6. If $P(X),$ and $\sim\negthinspace P(Y),$ then $X$ is not $Y$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
 7. This holds for all $X$ and $Y$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
@@ -717,7 +744,7 @@ The proof has four parts, where $H(X)$ is: for every $Y,$ $X$ is $Y,$ or $X$ is 
          1. Suppose that $j\texttt{+1}$ is $k.$
          2. $j\texttt{+1}$ is $l\texttt{+1}$ [equality, from the supposition 2.5.3.1 and the choice in 2.5].
          3. $j$ is $l$ [C3, from above].
-         4. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 2.5.3 and 2.5.3.3].
+         4. $\sharp$ [by $\Rightarrow$ elimination, from the case 2.5.3 (definitional) and 2.5.3.3].
          5. $j\texttt{+1}$ is not $k$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2.5.3.1].
          6. $j\texttt{+1}$ is $k,$ or $j\texttt{+1}$ is not $k$ [by $\curlyvee$ introduction, from above].
       4. $j\texttt{+1}$ is $k,$ or $j\texttt{+1}$ is not $k$ [by $\curlyvee$ elimination on 2.5.1. Both cases end with this statement: 2.5.2.1 and 2.5.3.6].
@@ -776,7 +803,7 @@ The proof has four parts, where $H(X)$ is: for every $Y,$ $X$ is $Y,$ or $X$ is 
             1. Suppose that $X :: L$ is $Y.$
             2. $X$ is $Z,$ and $L$ is $M$ [by $\curlywedge$ elimination on 4.3.1, then $\Rightarrow$ elimination, from the supposition 4.3.4.2.1].
             3. $L$ is $M$ [by $\curlywedge$ elimination, from above].
-            4. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 4.3.4.2 and 4.3.4.2.3].
+            4. $\sharp$ [by $\Rightarrow$ elimination, from the case 4.3.4.2 (definitional) and 4.3.4.2.3].
             5. $X :: L$ is not $Y$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 4.3.4.2.1].
             6. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ introduction, from above].
          3. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ elimination on 4.3.3. Both cases end with this statement: 4.3.4.1.3 and 4.3.4.2.6].
@@ -784,7 +811,7 @@ The proof has four parts, where $H(X)$ is: for every $Y,$ $X$ is $Y,$ or $X$ is 
          1. Suppose that $X :: L$ is $Y.$
          2. $X$ is $Z,$ and $L$ is $M$ [by $\curlywedge$ elimination on 4.3.1, then $\Rightarrow$ elimination, from the supposition 4.3.5.1].
          3. $X$ is $Z$ [by $\curlywedge$ elimination, from above].
-         4. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 4.3.5 and 4.3.5.3].
+         4. $\sharp$ [by $\Rightarrow$ elimination, from the case 4.3.5 (definitional) and 4.3.5.3].
          5. $X :: L$ is not $Y$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 4.3.5.1].
          6. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ introduction, from above].
       6. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ elimination on 4.3.2. Both cases end with this statement: 4.3.4.3 and 4.3.5.6].
@@ -866,7 +893,7 @@ C6 and C7 say exactly when two tuples are the same: they must have the same comp
 
 1. Let $X$ be anything, and suppose that $X$ is a component of $\varepsilon.$
 2. $X$ is not a component of $\varepsilon$ [definition of *component*].
-3. $\sharp$ [by definitional $\Rightarrow$ elimination, from 2 and the supposition 1].
+3. $\sharp$ [by $\Rightarrow$ elimination, from 2 (definitional) and the supposition 1].
 4. $P(X)$ [by $\sharp$ elimination, from above].
 5. If $X$ is a component of $\varepsilon,$ then $P(X)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
 6. $P(X)$ for every component $X$ of $\varepsilon$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
@@ -902,9 +929,9 @@ C6 and C7 say exactly when two tuples are the same: they must have the same comp
 
 1. Suppose that $P(X)$ for some component $X$ of $\varepsilon.$ Take such an $X.$
 2. $X$ is not a component of $\varepsilon$ [definition of *component*].
-3. $\sharp$ [by $\curlywedge$ elimination on the choice in 1, then definitional $\Rightarrow$ elimination, from 2].
+3. $\sharp$ [by $\curlywedge$ elimination on the choice in 1, then $\Rightarrow$ elimination, from 2 (definitional)].
 4. $\sharp$ [by $\bigvee$ elimination, which ends the choice in 1, from above. The letter $X$ is not free in this statement].
-5. It is not true that $P(X)$ for some component $X$ of $\varepsilon$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
+5. It is not true that $P(X)$ for some component $X$ of $\varepsilon$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
 
 *Proof of part 4.*
 
@@ -943,17 +970,17 @@ C6 and C7 say exactly when two tuples are the same: they must have the same comp
    2. Let $X$ be any component of $L.$
    3. Suppose that $P(X).$
    4. $P(X)$ for some component $X$ of $L$ [by $\bigvee$ introduction, from 2.2 and the supposition 2.3].
-   5. $\sharp$ [by definitional $\Rightarrow$ elimination, from the supposition 2.1 and 2.4].
-   6. $\sim\negthinspace P(X)$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2.3].
+   5. $\sharp$ [by $\Rightarrow$ elimination, from the supposition 2.1 and 2.4].
+   6. $\sim\negthinspace P(X)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.3].
    7. $\sim\negthinspace P(X)$ for every component $X$ of $L$ [by $\bigwedge$ introduction, from above, announced in 2.2].
    8. If the supposition 2.1 is true, then 2.7 is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
 3. *From right to left.*
    1. Suppose that $\sim\negthinspace P(X)$ for every component $X$ of $L.$
    2. Suppose that $P(X)$ for some component $X$ of $L.$ Take such an $X.$
    3. $\sim\negthinspace P(X)$ [by $\curlywedge$ elimination on the choice in 3.2, then $\bigwedge$ elimination, from the supposition 3.1].
-   4. $\sharp$ [by $\curlywedge$ elimination on the choice in 3.2, then definitional $\Rightarrow$ elimination, from 3.3].
+   4. $\sharp$ [by $\curlywedge$ elimination on the choice in 3.2, then $\Rightarrow$ elimination, from 3.3].
    5. $\sharp$ [by $\bigvee$ elimination, which ends the choice in 3.2, from above. The letter $X$ is not free in this statement].
-   6. It is not true that $P(X)$ for some component $X$ of $L$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 3.2].
+   6. It is not true that $P(X)$ for some component $X$ of $L$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.2].
    7. If the supposition 3.1 is true, then 3.6 is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
 4. It is not true that $P(X)$ for some component $X$ of $L$ if and only if $\sim\negthinspace P(X)$ for every component $X$ of $L$ [by $\curlywedge$ introduction, from 2.8 and 3.7].
 5. This holds for every tuple $L$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
@@ -967,7 +994,7 @@ that is a tuple, then $H(L).$ Then $H(L)$ for every tuple $L.$
 2. *The empty tuple.*
    1. Let $Y$ be any tuple, and suppose that $Y$ is a component of $\varepsilon.$
    2. $Y$ is not a component of $\varepsilon$ [definition of *component*].
-   3. $\sharp$ [by definitional $\Rightarrow$ elimination, from 2.2 and the supposition 2.1].
+   3. $\sharp$ [by $\Rightarrow$ elimination, from 2.2 (definitional) and the supposition 2.1].
    4. $H(Y)$ [by $\sharp$ elimination, from above].
    5. If $Y$ is a component of $\varepsilon,$ then $H(Y)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
    6. $H'(\varepsilon)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
@@ -977,7 +1004,7 @@ that is a tuple, then $H(L).$ Then $H(L)$ for every tuple $L.$
    3. $Y$ is $X,$ or $Y$ is a component of $L$ [definition of *component*, from the supposition 3.2].
    4. Case: $Y$ is $X.$
       1. $Y$ is not a tuple [by $\curlywedge$ elimination on the supposition 3.1, then equality, from the case 3.4].
-      2. $\sharp$ [by definitional $\Rightarrow$ elimination, from 3.4.1, because $Y$ is a tuple by 3.2].
+      2. $\sharp$ [by $\Rightarrow$ elimination, from 3.4.1 (definitional), because $Y$ is a tuple by 3.2].
       3. $H(Y)$ [by $\sharp$ elimination, from above].
    5. Case: $Y$ is a component of $L.$
       1. $H(Y)$ [by $\curlywedge$ elimination on the supposition 3.1, then $\bigwedge$ elimination, from 3.2 and the case 3.5].
@@ -1122,7 +1149,7 @@ of $L.$
    1. Let $Y$ be anything, and suppose that $Y$ is a component of $\bar D(\varepsilon).$
    2. $Y$ is a component of $\varepsilon$ [definition of $\bar D,$ from the supposition 1.1].
    3. $Y$ is not a component of $\varepsilon$ [definition of *component*].
-   4. $\sharp$ [by definitional $\Rightarrow$ elimination, from 1.3 and 1.2].
+   4. $\sharp$ [by $\Rightarrow$ elimination, from 1.3 (definitional) and 1.2].
    5. $Y$ is $D(Z)$ for some component $Z$ of $\varepsilon$ [by $\sharp$ elimination, from above].
    6. If $Y$ is a component of $\bar D(\varepsilon),$ then $Y$ is $D(Z)$ for some component $Z$ of $\varepsilon$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1.1].
    7. $H(\varepsilon)$ [by $\bigwedge$ introduction, from above, announced in 1.1].
@@ -1211,7 +1238,7 @@ component of $L$ or of $M.$
    6. Suppose that $Y$ is a component of $\varepsilon$ or of $M.$
    7. Case: $Y$ is a component of $\varepsilon.$
       1. $Y$ is not a component of $\varepsilon$ [definition of *component*].
-      2. $\sharp$ [by definitional $\Rightarrow$ elimination, from 2.7.1 and the case 2.7].
+      2. $\sharp$ [by $\Rightarrow$ elimination, from 2.7.1 (definitional) and the case 2.7].
       3. $Y$ is a component of $\varepsilon \frown M$ [by $\sharp$ elimination, from above].
    8. Case: $Y$ is a component of $M.$
       1. $Y$ is a component of $\varepsilon \frown M$ [definition of $L \frown M,$ from the case 2.8].
@@ -1338,7 +1365,7 @@ is a tuple of pairs, then the assertion for $\sigma.$
 2. *Base.*
    1. $\mathrm{lookup}(X, \varepsilon)$ is $0$ [definition of $\mathrm{lookup}$].
    2. Suppose that $\mathrm{lookup}(X, \varepsilon)$ is not $0.$
-   3. $\sharp$ [by definitional $\Rightarrow$ elimination, from the supposition 2.2 and 2.1].
+   3. $\sharp$ [by $\Rightarrow$ elimination, from the supposition 2.2 (definitional) and 2.1].
    4. $\mathrm{lookup}(X, \varepsilon \frown \tau)$ is $\mathrm{lookup}(X, \varepsilon)$ [by $\sharp$ elimination, from above].
    5. If $\mathrm{lookup}(X, \varepsilon)$ is not $0,$ then $\mathrm{lookup}(X, \varepsilon \frown \tau)$ is $\mathrm{lookup}(X, \varepsilon)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
    6. $\varepsilon \frown \tau$ is $\tau$ [definition of $L \frown M$].
@@ -1361,7 +1388,7 @@ is a tuple of pairs, then the assertion for $\sigma.$
       6. $W$ is $0$ [equality, from 3.6.1 and the supposition 3.6.5].
       7. $W$ is a tuple [by $\curlywedge$ elimination on 3.3, then definition of *pair*].
       8. $W$ is not $0$ [C8, part 3, from above].
-      9. $\sharp$ [by definitional $\Rightarrow$ elimination, from 3.6.8 and 3.6.6].
+      9. $\sharp$ [by $\Rightarrow$ elimination, from 3.6.8 (definitional) and 3.6.6].
       10. $\mathrm{lookup}(X, (W :: \sigma) \frown \tau)$ is $\mathrm{lookup}(X, \tau)$ [by $\sharp$ elimination, from above].
       11. If $\mathrm{lookup}(X, W :: \sigma)$ is $0,$ then $\mathrm{lookup}(X, (W :: \sigma) \frown \tau)$ is $\mathrm{lookup}(X, \tau)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.6.5].
       12. The assertion for $W :: \sigma$ [by $\curlywedge$ introduction, from 3.6.4 and 3.6.11].
@@ -1399,7 +1426,7 @@ $0.$ The proof is by C4, where $H(\sigma)$ is: if $\sigma$ is a tuple of pairs, 
    2. Let $Y$ be anything, and suppose that $\mathrm{lookup}(X, \varepsilon)$ is $(X, Y).$
    3. $(X, Y)$ is $0$ [equality, from 2.1 and the supposition 2.2].
    4. $(X, Y)$ is a tuple [T1], so $(X, Y)$ is not $0$ [C8, part 3].
-   5. $\sharp$ [by definitional $\Rightarrow$ elimination, from 2.4 and 2.3].
+   5. $\sharp$ [by $\Rightarrow$ elimination, from 2.4 (definitional) and 2.3].
    6. $\mathrm{lookup}(X, \varepsilon^D)$ is $(X, D(Y))$ [by $\sharp$ elimination, from above].
    7. If $\mathrm{lookup}(X, \varepsilon)$ is $(X, Y),$ then $\mathrm{lookup}(X, \varepsilon^D)$ is $(X, D(Y))$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
    8. This holds for every $Y$ [by $\bigwedge$ introduction, from above, announced in 2.2].
@@ -1433,7 +1460,7 @@ $0.$ The proof is by C4, where $H(\sigma)$ is: if $\sigma$ is a tuple of pairs, 
       13. $W$ is $0$ [equality, from 3.9.2 and the supposition 3.9.12].
       14. $W$ is a tuple [by $\curlywedge$ elimination on 3.3, then definition of *pair*].
       15. $W$ is not $0$ [C8, part 3, from above].
-      16. $\sharp$ [by definitional $\Rightarrow$ elimination, from 3.9.15 and 3.9.13].
+      16. $\sharp$ [by $\Rightarrow$ elimination, from 3.9.15 (definitional) and 3.9.13].
       17. $\mathrm{lookup}(X, (W :: \sigma)^D)$ is $0$ [by $\sharp$ elimination, from above].
       18. If $\mathrm{lookup}(X, W :: \sigma)$ is $0,$ then $\mathrm{lookup}(X, (W :: \sigma)^D)$ is $0$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.9.12].
       19. The assertion for $W :: \sigma$ [by $\curlywedge$ introduction, from 3.9.11 and 3.9.18].
@@ -1498,7 +1525,7 @@ $\mathrm{split}(L, \bar D(M))$ is $(D(Y), \bar D(N)).$
       1. $\mathrm{split}(\varepsilon, M)$ is $0$ [definition of $\mathrm{split},$ from the case 1.3].
       2. $(Y, N)$ is $0$ [equality, from the supposition 1.1 and 1.3.1].
       3. $(Y, N)$ is not $0$ [C8, part 3].
-      4. $\sharp$ [by definitional $\Rightarrow$ elimination, from 1.3.3 and 1.3.2].
+      4. $\sharp$ [by $\Rightarrow$ elimination, from 1.3.3 (definitional) and 1.3.2].
       5. $\mathrm{split}(\varepsilon, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\sharp$ elimination, from above].
    4. Case: $M$ is $W :: M'$ for some $W$ and $M'.$ Take such $W$ and $M'.$
       1. $\mathrm{split}(\varepsilon, M)$ is $(W, M')$ [definition of $\mathrm{split},$ from the choice in 1.4].
@@ -1518,7 +1545,7 @@ $\mathrm{split}(L, \bar D(M))$ is $(D(Y), \bar D(N)).$
    4. $\mathrm{split}(X :: L, M)$ is $0,$ or for some $W,$ $M',$ $Y'$ and $N',$ $M$ is $W :: M',$ $\mathrm{split}(L, M')$ is $(Y', N'),$ and $\mathrm{split}(X :: L, M)$ is $(Y', W :: N')$ [definition of $\mathrm{split}$].
    5. Case: $\mathrm{split}(X :: L, M)$ is $0.$
       1. $(Y, N)$ is $0$ [equality, from the supposition 2.2 and the case 2.5].
-      2. $\sharp$ [by definitional $\Rightarrow$ elimination, from 2.3 and 2.5.1].
+      2. $\sharp$ [by $\Rightarrow$ elimination, from 2.3 (definitional) and 2.5.1].
       3. $\mathrm{split}(X :: L, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\sharp$ elimination, from above].
    6. Case: for some $W,$ $M',$ $Y'$ and $N',$ $M$ is $W :: M',$ $\mathrm{split}(L, M')$ is $(Y', N'),$ and $\mathrm{split}(X :: L, M)$ is $(Y', W :: N').$ Take such $W,$ $M',$ $Y'$ and $N'.$
       1. $(Y', W :: N')$ is $(Y, N)$ [by $\curlywedge$ elimination on the choice in 2.6, then equality, from the supposition 2.2].
@@ -1566,15 +1593,15 @@ is true. Then it can be determined whether each of the following is true:
    2. Case: $\sim\negthinspace Q.$
       1. Suppose that $P \curlywedge Q.$
       2. $Q$ [by $\curlywedge$ elimination, from the supposition 4.2.1].
-      3. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 4.2 and 4.2.2].
-      4. $\sim\negthinspace (P \curlywedge Q)$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 4.2.1].
+      3. $\sharp$ [by $\Rightarrow$ elimination, from the case 4.2 and 4.2.2].
+      4. $\sim\negthinspace (P \curlywedge Q)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 4.2.1].
       5. $(P \curlywedge Q) \curlyvee \sim\negthinspace (P \curlywedge Q)$ [by $\curlyvee$ introduction, from above].
    3. $(P \curlywedge Q) \curlyvee \sim\negthinspace (P \curlywedge Q)$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.1.2 and 4.2.5].
 5. Case: $\sim\negthinspace P.$
    1. Suppose that $P \curlywedge Q.$
    2. $P$ [by $\curlywedge$ elimination, from the supposition 5.1].
-   3. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 5 and 5.2].
-   4. $\sim\negthinspace (P \curlywedge Q)$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 5.1].
+   3. $\sharp$ [by $\Rightarrow$ elimination, from the case 5 and 5.2].
+   4. $\sim\negthinspace (P \curlywedge Q)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 5.1].
    5. $(P \curlywedge Q) \curlyvee \sim\negthinspace (P \curlywedge Q)$ [by $\curlyvee$ introduction, from above].
 6. $(P \curlywedge Q) \curlyvee \sim\negthinspace (P \curlywedge Q)$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 4.3 and 5.5].
 7. If the supposition 1 is true, then 6 is true [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
@@ -1594,11 +1621,11 @@ is true. Then it can be determined whether each of the following is true:
    2. Case: $\sim\negthinspace Q.$
       1. Suppose that $P \curlyvee Q.$
       2. Case: $P.$
-         1. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 5 and the case 5.2.2].
+         1. $\sharp$ [by $\Rightarrow$ elimination, from the case 5 and the case 5.2.2].
       3. Case: $Q.$
-         1. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 5.2 and the case 5.2.3].
+         1. $\sharp$ [by $\Rightarrow$ elimination, from the case 5.2 and the case 5.2.3].
       4. $\sharp$ [by $\curlyvee$ elimination on the supposition 5.2.1. Both cases end with this statement: 5.2.2.1 and 5.2.3.1].
-      5. $\sim\negthinspace (P \curlyvee Q)$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 5.2.1].
+      5. $\sim\negthinspace (P \curlyvee Q)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 5.2.1].
       6. $(P \curlyvee Q) \curlyvee \sim\negthinspace (P \curlyvee Q)$ [by $\curlyvee$ introduction, from above].
    3. $(P \curlyvee Q) \curlyvee \sim\negthinspace (P \curlyvee Q)$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 5.1.2 and 5.2.6].
 6. $(P \curlyvee Q) \curlyvee \sim\negthinspace (P \curlyvee Q)$ [by $\curlyvee$ elimination on 2. Both cases end with this statement: 4.2 and 5.3].
@@ -1616,12 +1643,12 @@ is true. Then it can be determined whether each of the following is true:
    1. Case: $P.$
       1. Suppose that $P \Rightarrow Q.$
       2. $Q$ [by $\Rightarrow$ elimination, from the supposition 5.1.1 and the case 5.1].
-      3. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 5 and 5.1.2].
-      4. $\sim\negthinspace (P \Rightarrow Q)$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 5.1.1].
+      3. $\sharp$ [by $\Rightarrow$ elimination, from the case 5 and 5.1.2].
+      4. $\sim\negthinspace (P \Rightarrow Q)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 5.1.1].
       5. $(P \Rightarrow Q) \curlyvee \sim\negthinspace (P \Rightarrow Q)$ [by $\curlyvee$ introduction, from above].
    2. Case: $\sim\negthinspace P.$
       1. Suppose that $P.$
-      2. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 5.2 and the supposition 5.2.1].
+      2. $\sharp$ [by $\Rightarrow$ elimination, from the case 5.2 and the supposition 5.2.1].
       3. $Q$ [by $\sharp$ elimination, from above].
       4. $P \Rightarrow Q$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 5.2.1].
       5. $(P \Rightarrow Q) \curlyvee \sim\negthinspace (P \Rightarrow Q)$ [by $\curlyvee$ introduction, from above].
@@ -1634,8 +1661,8 @@ is true. Then it can be determined whether each of the following is true:
 1. Suppose that $P \curlyvee \sim\negthinspace P.$
 2. Case: $P.$
    1. Suppose that $\sim\negthinspace P.$
-   2. $\sharp$ [by definitional $\Rightarrow$ elimination, from the supposition 2.1 and the case 2].
-   3. $\sim\sim\negthinspace P$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   2. $\sharp$ [by $\Rightarrow$ elimination, from the supposition 2.1 and the case 2].
+   3. $\sim\sim\negthinspace P$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
    4. $\sim\negthinspace P \curlyvee \sim\sim\negthinspace P$ [by $\curlyvee$ introduction, from above].
 3. Case: $\sim\negthinspace P.$
    1. $\sim\negthinspace P \curlyvee \sim\sim\negthinspace P$ [by $\curlyvee$ introduction, from the case 3].
@@ -1697,23 +1724,23 @@ following ones, in the ways of C15:
    1. Suppose that $\sim\negthinspace (P \curlyvee Q).$
    2. Suppose that $P.$
    3. $P \curlyvee Q$ [by $\curlyvee$ introduction, from the supposition 1.2].
-   4. $\sharp$ [by definitional $\Rightarrow$ elimination, from the supposition 1.1 and 1.3].
-   5. $\sim\negthinspace P$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 1.2].
+   4. $\sharp$ [by $\Rightarrow$ elimination, from the supposition 1.1 and 1.3].
+   5. $\sim\negthinspace P$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1.2].
    6. Suppose that $Q.$
    7. $P \curlyvee Q$ [by $\curlyvee$ introduction, from the supposition 1.6].
-   8. $\sharp$ [by definitional $\Rightarrow$ elimination, from the supposition 1.1 and 1.7].
-   9. $\sim\negthinspace Q$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 1.6].
+   8. $\sharp$ [by $\Rightarrow$ elimination, from the supposition 1.1 and 1.7].
+   9. $\sim\negthinspace Q$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1.6].
    10. $\sim\negthinspace P,$ and $\sim\negthinspace Q$ [by $\curlywedge$ introduction, from 1.5 and 1.9].
    11. If $\sim\negthinspace (P \curlyvee Q),$ then $\sim\negthinspace P,$ and $\sim\negthinspace Q$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1.1].
 2. *From right to left.*
    1. Suppose that $\sim\negthinspace P,$ and $\sim\negthinspace Q.$
    2. Suppose that $P \curlyvee Q.$
    3. Case: $P.$
-      1. $\sharp$ [by $\curlywedge$ elimination on the supposition 2.1, then definitional $\Rightarrow$ elimination, from the case 2.3].
+      1. $\sharp$ [by $\curlywedge$ elimination on the supposition 2.1, then $\Rightarrow$ elimination, from the case 2.3].
    4. Case: $Q.$
-      1. $\sharp$ [by $\curlywedge$ elimination on the supposition 2.1, then definitional $\Rightarrow$ elimination, from the case 2.4].
+      1. $\sharp$ [by $\curlywedge$ elimination on the supposition 2.1, then $\Rightarrow$ elimination, from the case 2.4].
    5. $\sharp$ [by $\curlyvee$ elimination on the supposition 2.2. Both cases end with this statement: 2.3.1 and 2.4.1].
-   6. $\sim\negthinspace (P \curlyvee Q)$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
+   6. $\sim\negthinspace (P \curlyvee Q)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2].
    7. If $\sim\negthinspace P,$ and $\sim\negthinspace Q,$ then $\sim\negthinspace (P \curlyvee Q)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
 3. $\sim\negthinspace (P \curlyvee Q)$ if and only if $\sim\negthinspace P,$ and $\sim\negthinspace Q$ [by $\curlywedge$ introduction, from 1.11 and 2.7]. ∎
 
@@ -1722,8 +1749,8 @@ following ones, in the ways of C15:
 1. Suppose that $P \Rightarrow Q,$ and $\sim\negthinspace Q.$
 2. Suppose that $P.$
 3. $Q$ [by $\curlywedge$ elimination on the supposition 1, then $\Rightarrow$ elimination, from the supposition 2].
-4. $\sharp$ [by $\curlywedge$ elimination on the supposition 1, then definitional $\Rightarrow$ elimination, from 3].
-5. $\sim\negthinspace P$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+4. $\sharp$ [by $\curlywedge$ elimination on the supposition 1, then $\Rightarrow$ elimination, from 3].
+5. $\sim\negthinspace P$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
 6. If $P \Rightarrow Q,$ and $\sim\negthinspace Q,$ then $\sim\negthinspace P$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
 
 ### 1.1.4 Kinds, objects and lists
@@ -1954,7 +1981,7 @@ $F :: L.$
 7. If $F$ is a tuple, then $F$ is not a sign [G1].
 8. $F$ is not a sign [by $\Rightarrow$ elimination, from 7 and 6].
 9. $\varphi$ is not $F$ [C8, part 2, where $P(X)$ is: $X$ is a sign, from 5 and 8].
-10. $\sharp$ [by definitional $\Rightarrow$ elimination, from 9 and 4].
+10. $\sharp$ [by $\Rightarrow$ elimination, from 9 (definitional) and 4].
 11. $(\varphi, n, K)$ is not $F :: L$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
 12. This holds for all $(\varphi, n, K),$ $F$ and $L$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
@@ -1972,7 +1999,7 @@ $F :: L.$
    2. Case: $X$ is $F' :: L'$ for some $F'$ and $L',$ where $K'$ is the codomain of $F'.$ Take such $F'$ and $L'.$
       1. $(\varphi, n, K)$ is $F' :: L'$ [by $\curlywedge$ elimination on the choice in 4.2, then equality, from the choice in 4].
       2. $(\varphi, n, K)$ is not $F' :: L'$ [part 1].
-      3. $\sharp$ [by definitional $\Rightarrow$ elimination, from 4.2.2 and 4.2.1].
+      3. $\sharp$ [by $\Rightarrow$ elimination, from 4.2.2 (definitional) and 4.2.1].
       4. $K$ is $K'$ [by $\sharp$ elimination, from above].
       5. $K$ is $K'$ [by $\bigvee$ elimination, twice, which ends the choice in 4.2, from above. The letters $F'$ and $L'$ are not free in this statement].
    3. $K$ is $K'$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.1.4 and 4.2.5].
@@ -1981,7 +2008,7 @@ $F :: L.$
    1. Case: $X$ is $(\varphi', n', K')$ for some $\varphi'$ and $n'.$ Take such $\varphi'$ and $n'.$
       1. $(\varphi', n', K')$ is $F :: L$ [by $\curlywedge$ elimination on the choice in 5, then equality, from the choice in 5.1].
       2. $(\varphi', n', K')$ is not $F :: L$ [part 1].
-      3. $\sharp$ [by definitional $\Rightarrow$ elimination, from 5.1.2 and 5.1.1].
+      3. $\sharp$ [by $\Rightarrow$ elimination, from 5.1.2 (definitional) and 5.1.1].
       4. $K$ is $K'$ [by $\sharp$ elimination, from above].
       5. $K$ is $K'$ [by $\bigvee$ elimination, twice, which ends the choice in 5.1, from above. The letters $\varphi'$ and $n'$ are not free in this statement].
    2. Case: $X$ is $F' :: L'$ for some $F'$ and $L',$ where $K'$ is the codomain of $F'.$ Take such $F'$ and $L'.$
@@ -2032,7 +2059,7 @@ $\bar D(L).$ $H(\Theta)$ is: for every tuple $L,$ if $L$ fits $\Theta,$ then the
 5. $F :: L$ is a letter for objects, or $F :: L$ is $F' :: L'$ for some $F'$ and $L',$ where $L'$ fits the domain of $F'$ [Definition 1.1, from the supposition 4].
 6. Case: $F :: L$ is a letter for objects.
    1. $F :: L$ is not a letter for objects [part 1].
-   2. $\sharp$ [by definitional $\Rightarrow$ elimination, from 6.1 and the case 6].
+   2. $\sharp$ [by $\Rightarrow$ elimination, from 6.1 (definitional) and the case 6].
    3. $L$ fits the domain of $F$ [by $\sharp$ elimination, from above].
 7. Case: $F :: L$ is $F' :: L'$ for some $F'$ and $L',$ where $L'$ fits the domain of $F'.$ Take such $F'$ and $L'.$
    1. $F$ is $F',$ and $L$ is $L'$ [by $\curlywedge$ elimination on the choice in 7, then C7, part 1, from left to right].
@@ -2769,7 +2796,7 @@ $k$ of $L,$ the value of $k$ under $[L \mapsto L^\alpha]$ is $k^\alpha.$
        1. $k$ is $X,$ or $k$ is a component of $L$ [definition of *component*, from 3.9].
        2. Case: $k$ is $X.$
           1. $X$ is $k$ [equality, from the case 3.12.2].
-          2. $\sharp$ [by definitional $\Rightarrow$ elimination, from the case 3.12 and 3.12.2.1].
+          2. $\sharp$ [by $\Rightarrow$ elimination, from the case 3.12 (definitional) and 3.12.2.1].
           3. The value of $k$ under $[X :: L \mapsto (X :: L)^\alpha]$ is $k^\alpha$ [by $\sharp$ elimination, from above].
        3. Case: $k$ is a component of $L.$
           1. The value of $k$ under $[L \mapsto L^\alpha]$ is $k^\alpha$ [by $\bigwedge$ elimination, from 3.4 and the case 3.12.3].
@@ -2938,7 +2965,7 @@ By part 3, the two parts of a statement that is not $\sharp$ are determined.
 3. $\sharp$ is $\varphi,$ and $\varepsilon$ is $(X, Y)$ [C7, part 1, from left to right, from the supposition 2, because $(\sharp)$ is $\sharp :: \varepsilon,$ and $(\varphi, X, Y)$ is $\varphi :: (X, Y)$].
 4. $\varepsilon$ is $(X, Y)$ [by $\curlywedge$ elimination, from above].
 5. $(X, Y)$ is not $\varepsilon$ [C6], so $\varepsilon$ is not $(X, Y)$ [C8, part 1].
-6. $\sharp$ [by definitional $\Rightarrow$ elimination, from 5 and 4].
+6. $\sharp$ [by $\Rightarrow$ elimination, from 5 (definitional) and 4].
 7. $(\sharp)$ is not $(\varphi, X, Y)$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
 8. This holds for all $\varphi,$ $X$ and $Y$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
@@ -2948,7 +2975,7 @@ By part 3, the two parts of a statement that is not $\sharp$ are determined.
 2. Suppose that $(\varphi, X, Y)$ is $(\varphi', X', Y').$
 3. $\varphi$ is $\varphi',$ $X$ is $X',$ and $Y$ is $Y'$ [C7, part 3, from above].
 4. $\varphi$ is $\varphi'$ [by $\curlywedge$ elimination, from above].
-5. $\sharp$ [by definitional $\Rightarrow$ elimination, from the supposition 1 and 4].
+5. $\sharp$ [by $\Rightarrow$ elimination, from the supposition 1 (definitional) and 4].
 6. $(\varphi, X, Y)$ is not $(\varphi', X', Y')$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
 7. If $\varphi$ is not $\varphi',$ then $(\varphi, X, Y)$ is not $(\varphi', X', Y')$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
 8. This holds for all $\varphi,$ $\varphi',$ $X,$ $Y,$ $X'$ and $Y'$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
@@ -3130,7 +3157,7 @@ because that language is not completely defined before §1.1.7.6.
    5. $\mathrm{sum}(n, i\texttt{+1})\texttt{+1}$ is $n\texttt{+1}$ [equality, from the supposition 2.3 and 2.4].
    6. $\mathrm{sum}(n, i\texttt{+1})$ is $n$ [C3, from above].
    7. $\mathrm{sum}(n, i\texttt{+1})$ is not $n$ [by $\bigwedge$ elimination, from the supposition 2.1].
-   8. $\sharp$ [by definitional $\Rightarrow$ elimination, from 2.7 and 2.6].
+   8. $\sharp$ [by $\Rightarrow$ elimination, from 2.7 (definitional) and 2.6].
    9. $\mathrm{sum}(n\texttt{+1}, i\texttt{+1})$ is not $n\texttt{+1}$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2.3].
    10. $H(n\texttt{+1})$ [by $\bigwedge$ introduction, from above, announced in 2.2].
    11. If $H(n),$ then $H(n\texttt{+1})$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
@@ -3458,7 +3485,7 @@ $k$ is free in $P,$ then $k$ stands in $P.$
    8. $k$ stands in $P$ [by $\bigvee$ elimination, twice, which ends the choice in 6, from above. The letters $j$ and $Q$ are not free in this statement].
 7. Case: $P$ is $\sharp.$
    1. $k$ is not free in $P$ [definition of *free in*, from the case 7].
-   2. $\sharp$ [by $\curlywedge$ elimination on the supposition 2, then definitional $\Rightarrow$ elimination, from 7.1].
+   2. $\sharp$ [by $\curlywedge$ elimination on the supposition 2, then $\Rightarrow$ elimination, from 7.1 (definitional)].
    3. $k$ stands in $P$ [by $\sharp$ elimination, from above].
 8. $k$ stands in $P$ [by $\curlyvee$ elimination on 3, three times. All cases end with this statement: 4.1, 5.5, 6.8 and 7.3].
 9. $H(P)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
@@ -3518,7 +3545,7 @@ $k$ stands in $P,$ then $k$ lies in $P.$
    5. $k$ lies in $P$ [by $\bigvee$ elimination, twice, which ends the choice in 6, from above. The letters $j$ and $Q$ are not free in this statement].
 7. Case: $P$ is $\sharp.$
    1. $k$ does not stand in $P$ [definition of *stands in*, from the case 7].
-   2. $\sharp$ [by $\curlywedge$ elimination on the supposition 2, then definitional $\Rightarrow$ elimination, from 7.1].
+   2. $\sharp$ [by $\curlywedge$ elimination on the supposition 2, then $\Rightarrow$ elimination, from 7.1].
    3. $k$ lies in $P$ [by $\sharp$ elimination, from above].
 8. $k$ lies in $P$ [by $\curlyvee$ elimination on 3, three times. All cases end with this statement: 4.5, 5.5, 6.5 and 7.3].
 9. $H(P)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
@@ -3605,7 +3632,7 @@ $(\varphi, n, K).$
    4. $n$ is greater than $n$ [equality, from 1.2 and 1.3, because $n$ is $\mathrm{above}(W)$].
    5. $n$ is not $n$ [C26, part 4, from above].
    6. $n$ is $n$ [equality].
-   7. $\sharp$ [by definitional $\Rightarrow$ elimination, from 1.5 and 1.6].
+   7. $\sharp$ [by $\Rightarrow$ elimination, from 1.5 (definitional) and 1.6].
    8. $i$ is not a component of $W$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 1.1].
    9. $i$ is a component of $W$ if and only if $i$ is a component of $\mathrm{inside}(P)$ or of $\mathrm{inside}(\sigma)$ [C14, part 1].
    10. It is not true that $i$ is a component of $\mathrm{inside}(P)$ or of $\mathrm{inside}(\sigma)$ [equivalence, from 1.8 and 1.9].
@@ -3615,8 +3642,8 @@ $(\varphi, n, K).$
    2. $Q$ is a statement, a tuple and a component of $P$ [Definition 1.4, and definition of *component*].
    3. $i$ lies in $Q$ [by $\curlywedge$ elimination on 2.2, then C28, part 7, from the supposition 2.1].
    4. $i$ lies in $P$ [by $\curlywedge$ elimination on 2.2, then C28, part 4, from 2.3].
-   5. $\sharp$ [by $\curlywedge$ elimination on 1.11, then definitional $\Rightarrow$ elimination, from 2.4].
-   6. $i$ does not stand in $Q$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   5. $\sharp$ [by $\curlywedge$ elimination on 1.11, then $\Rightarrow$ elimination, from 2.4].
+   6. $i$ does not stand in $Q$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
 3. *The terms.*
    1. Suppose that $i$ stands in one of the terms, which means: in $k[\sigma]$ for some letter $k$ that is free in $P.$ Take such a $k.$
    2. $\mathrm{lookup}(k, \sigma)$ is $0,$ or for some $X,$ $\mathrm{lookup}(k, \sigma)$ is $(k, X),$ and $(k, X)$ is a component of $\sigma$ [definition of *replacement*, and C14, part 3].
@@ -3627,7 +3654,7 @@ $(\varphi, n, K).$
       4. $k$ stands in $P$ [by $\curlywedge$ elimination on the choice in 3.1, then C28, part 6].
       5. $k$ lies in $P$ [C28, part 7, from above].
       6. $i$ lies in $P$ [equality, from 3.3.3 and 3.3.5].
-      7. $\sharp$ [by $\curlywedge$ elimination on 1.11, then definitional $\Rightarrow$ elimination, from 3.3.6].
+      7. $\sharp$ [by $\curlywedge$ elimination on 1.11, then $\Rightarrow$ elimination, from 3.3.6].
    4. Case: for some $X,$ $\mathrm{lookup}(k, \sigma)$ is $(k, X),$ and $(k, X)$ is a component of $\sigma.$ Take such an $X.$
       1. $k[\sigma]$ is $X$ [by $\curlywedge$ elimination on the choice in 3.4, then definition of $Y[\sigma]$].
       2. $i$ stands in $X$ [by $\curlywedge$ elimination on the choice in 3.1, then equality, from 3.4.1].
@@ -3642,11 +3669,11 @@ $(\varphi, n, K).$
          1. $i$ lies in $(k, X)$ [C28, part 4, from 3.4.4, 3.4.5 and the case 3.4.8].
       9. $i$ lies in $(k, X)$ [by $\curlyvee$ elimination on 3.4.6. Both cases end with this statement: 3.4.7.2 and 3.4.8.1].
       10. $i$ lies in $\sigma$ [by $\curlywedge$ elimination on the choice in 3.4, then C28, part 4, from 3.4.9].
-      11. $\sharp$ [by $\curlywedge$ elimination on 1.11, then definitional $\Rightarrow$ elimination, from 3.4.10].
+      11. $\sharp$ [by $\curlywedge$ elimination on 1.11, then $\Rightarrow$ elimination, from 3.4.10].
       12. $\sharp$ [by $\bigvee$ elimination, which ends the choice in 3.4, from above. The letter $X$ is not free in this statement].
    5. $\sharp$ [by $\curlyvee$ elimination on 3.2. Both cases end with this statement: 3.3.7 and 3.4.12].
    6. $\sharp$ [by $\bigvee$ elimination, which ends the choice in 3.1, from above. The letter $k$ is not free in this statement].
-   7. $i$ does not stand in one of the terms [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+   7. $i$ does not stand in one of the terms [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
 4. $n$ is unused [definition of *unused*, from 2.6 and 3.7].
 5. There is an unused number [by $\bigvee$ introduction, from above]. ∎
 
@@ -4323,7 +4350,7 @@ first three derived rules, $j$ is a letter that does not stand in $X,$ $Y$ or $Z
 2. $S, Y = X \Vdash X \ne Y$ [Weakening, from 1].
 3. $S, Y = X \Vdash Y = X$ [Supposition].
 4. $S, Y = X \Vdash X = Y$ [Symmetry, from 3].
-5. $S, Y = X \Vdash \sharp$ [by definitional $\Rightarrow$ elimination, from 2 and 4].
+5. $S, Y = X \Vdash \sharp$ [by $\Rightarrow$ elimination, from 2 (definitional) and 4].
 6. $S \Vdash Y \ne X$ [by definitional $\Rightarrow$ introduction, from 5]. ∎
 
 #### 1.1.8.6 Derived rules for bound letters
@@ -4514,7 +4541,7 @@ its justification.
 - **Chapter 1.** [Signs (§1.1)] becomes [Symbols (§1.1)]. In §1.2.2 and §1.2.5, sequents are written $S \Vdash P,$ and no longer with the word *from*. In §1.2, the notation is called marks, $S$ is a tuple of statements instead of a list, and *choice* and *induction hypothesis* are no longer defined, because §1.1.2.2 defines them. In the section on lists, *What is given* points to §1.1.4.2.
 - **References to what follows.** Where "the table" means a table that has not been shown yet, it becomes "the following table", in all chapters.
 - **Discharging.** In all proofs of chapters 1, 2 and 4, "ends the supposition" becomes "discharges the supposition". "Ends the choice" stays.
-- **Brackets in proofs.** In chapters 1, 2 and 4, the bracket [conjunctions] is no longer used. The brackets follow §1.1.2.4 and §1.1.2.5: they name one rule, apart from the four exceptions, and other conclusions are divided into several steps. $\bigwedge$ introduction and $\Rightarrow$ introduction also cite the step that they use, often as *from above*. If $\Rightarrow$ introduction or $\Rightarrow$ elimination is used for a negation, the bracket says *definitional* (§1.1.2.3). A cited equivalence gets its direction. §1.2.3 no longer describes *conjunctions* as a routine step.
+- **Brackets in proofs.** In chapters 1, 2 and 4, the bracket [conjunctions] is no longer used. The brackets follow §1.1.2.4 and §1.1.2.5: they name one rule, apart from the four exceptions, and other conclusions are divided into several steps. $\bigwedge$ introduction and $\Rightarrow$ introduction also cite the step that they use, often as *from above*. If $\Rightarrow$ introduction or $\Rightarrow$ elimination is used for *is not* or *different*, the bracket contains the word *definitional* (§1.1.2.3). A cited equivalence gets its direction. §1.2.3 no longer describes *conjunctions* as a routine step.
 - **Absurdity.** In chapter 1, $\sharp$ is no longer an abbreviation for $0 = 1,$ but a form of statement of its own.
 - **Chapters 2 to 4.** *Sign* becomes *symbol* where a sign of $\mathbf T$ is meant. In Lemma 2.3, $L$ is a tuple of terms that fits the rest of the domain. The numbers of cited sections change as the table below shows.
 - **All chapters.** Where *given* has the meaning of §1.1.1.1, it is printed in italics.

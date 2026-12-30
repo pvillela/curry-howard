@@ -470,6 +470,7 @@ begins with "by".
   steps.
 - **Free letters.** A lemma with free letters is meant for all objects. So its proof ends with
   $\bigwedge$ introduction for these letters, or with the step that applies the induction.
+  The convention that a *given* or a fact may leave out *for every* is stated before it is first used (§1.1.1.3).
 - **Induction.** The proof has a part *Base* and a part *Step*, each an indented list, or one part
   for each form of expressions. The property is stated in full before the first step or in it. Its form fits the
   steps: if they prove "for every $\sigma,$ if $P,$ then $Q$", it does not say "if $P,$ then for every $\sigma,$ $Q$".
@@ -477,9 +478,11 @@ begins with "by".
   lemma that is used.
 - **Difference.** That $X$ is not $Y$ is not concluded by *equality* from a property that only one of them has, or from
   $Y$ not being $X.$ C8 of the draft of section 1.1 is cited, with the property.
-- **Negations.** *Not* $P$ means: if $P,$ then $\sharp.$ A step that uses this definition together with a rule says so:
-  [by definitional $\Rightarrow$ introduction] if it ends in a negation, and [by definitional $\Rightarrow$ elimination]
-  if it concludes $\sharp$ from a negation. The same holds for *is not* and *different*.
+- **Negations.** *Is not* and *different* hide an implication: that $X$ is not $Y$ means: if $X$ is $Y,$ then $\sharp.$
+  Where a step uses this, the bracket contains the word *definitional*. For $\Rightarrow$ elimination, it stands after
+  the step that contains these words: [by $\Rightarrow$ elimination, from 9 (definitional) and 11]. For $\Rightarrow$
+  introduction, it stands before the rule: [by definitional $\Rightarrow$ introduction]. For *not* in general, such as
+  $\sim\negthinspace P,$ the word is not used, because there the implication is easy to see.
 - **A *given* and its use.** That something is not a number because it is a tuple takes three steps: it is a tuple; if
   it is a tuple, then it is not a number [G1]; it is not a number [by $\Rightarrow$ elimination].
 - **Every component is a term.** What a definition says about the parts of something is not cited for each
@@ -723,6 +726,8 @@ and the rule is made general enough to cover similar passages.
 | "$Z$ is a term [Definition 1.1]", for any component $Z$ of $L$ in $F :: L,$ in the same draft | Found when the proofs from §1.1.4 on were read critically. The definition speaks of *fits*, which is defined by recursion. So this needs an induction, which is now in C21, part 3. | §6.4 (every component is a term) |
 | "Conditions built with *and*, *or*, *if* and *not* can be determined", as a remark | Found in the same way. It is a claim, and is now proved as C15. | §6.5 (on faith or proved) |
 | $\sharp$ [by $\Rightarrow$ elimination, from 7 and 9], in the proof of C2, where step 7 says in one chain that $\varepsilon$ is a tuple and so not a number | "I can't see where ⇒ was introduced to be eliminated." The implication was hidden in *not*, and its origin in a short form. The same was true of the step that concludes a negation. | §6.4 (negations, a *given* and its use) |
+| C8, part 2, has no *for every*, but its proof ends with $\bigwedge$ introduction. | "Have you stated somewhere the convention for omitting quantifiers in English assertions?" It was stated only for the formal language. | §6.4 (free letters) |
+| *Definitional* in every step that uses a negation. | It was meant only for *is not* and *different from*, and only for the step that hides the implication. | §6.4 (negations) |
 
 ## 10. Decisions for the later chapters
 
