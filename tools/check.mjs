@@ -187,7 +187,10 @@ const checkForce = (steps, say) => {
   let before = null;
   for (const s of steps) {
     const { num, line } = s;
-    const text = clean(s.text);
+    // "From above" cites the last step before this one.
+    if (/\bfrom above\b/.test(s.text) && (!before || /^(?:Case|\*(?:Base|Step)\b)/.test(at.get(before).text)))
+      say(line, `step ${num} says "from above", but there is no step above it that proves something`);
+    const text = clean(s.text).replace(/\bfrom above\b/g, `from ${before}`);
     // Lists that have come to an end before this step.
     if (before)
       for (let n = before; parent(n) != "" && !(num + ".").startsWith(parent(n) + "."); n = parent(n))
@@ -199,7 +202,7 @@ const checkForce = (steps, say) => {
     const end = (what, ns) => {
       for (const n of ns) if (!now.delete(`${what} ${n}`)) say(line, `step ${num} ends the ${what} ${n}, which is not in force`);
     };
-    for (const [, ns] of text.matchAll(/ends the suppositions? ([\d., and]+)/g)) end("supposition", numbers(ns));
+    for (const [, ns] of text.matchAll(/(?:ends|discharges) the suppositions? ([\d., and]+)/g)) end("supposition", numbers(ns));
     for (const [, ns] of text.matchAll(/ends the choices? in ([\d., and]+)/g)) end("choice", numbers(ns));
     for (const [, ns] of text.matchAll(/announced in ([\d., and]+)/g)) end("announcement", numbers(ns));
     const body = text.replace(/\[[^\]]*\]/g, "");
@@ -219,7 +222,7 @@ const checkForce = (steps, say) => {
       const refs = bracket
         .replace(/(?:Theorem|Lemma|Definition)s? \d+\.\d+(?:(?:,| and|, and) \d+\.\d+)*|§\d+(?:\.\d+)*|parts? \d+(?:(?:,| and| to|, and) \d+)*/g, "")
         .replace(/the steps [\d.]+ to [\d.]+/g, "")
-        .replace(/ends the (?:suppositions?|choices? in) [\d., and]+|announced in [\d., and]+/g, "");
+        .replace(/(?:ends|discharges) the (?:suppositions?|choices? in) [\d., and]+|announced in [\d., and]+/g, "");
       const cases = refs.match(/cases end with this statement: (.*)\]/);
       const own = cases ? refs.slice(0, cases.index) : refs;
       if (cases) for (const n of numbers(cases[1])) {
@@ -233,10 +236,10 @@ const checkForce = (steps, say) => {
       for (const n of numbers(own)) {
         if (!force.has(n) || n == num) { say(line, `step ${num} cites ${n}, which is not an earlier step`); continue; }
         // The step is available if everything on which it depends is still in force.
-        const extra = [...force.get(n)].filter((x) => !now.has(x) && !text.includes("ends the") );
+        const extra = [...force.get(n)].filter((x) => !now.has(x) && !/(?:ends|discharges) the/.test(text));
         const really = extra.filter((x) => !x.startsWith("announcement"));
         if (really.length) say(line, `step ${num} cites ${n}, which depends on ${really.join(", ")}`);
-        const ended = [...force.get(n)].filter((x) => !now.has(x) && x.split(" ")[1] != n && /ends the/.test(text) && !text.includes(x.split(" ")[1]));
+        const ended = [...force.get(n)].filter((x) => !now.has(x) && x.split(" ")[1] != n && /(?:ends|discharges) the/.test(text) && !text.includes(x.split(" ")[1]));
         if (ended.length) say(line, `step ${num} cites ${n}, which depends on ${ended.join(", ")}`);
       }
     }

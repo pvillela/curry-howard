@@ -138,10 +138,15 @@ keep a sentence that says nothing.
 - No run-on paragraphs.
 - Content with several parts is laid out as bullets, numbered steps or a table. A list of more than
   three items is not written as running prose, except for the list of parts that opens a section.
+- Rules, forms or cases that all have the same parts are given as a table with one column for each part,
+  and not as nested bullets. The notation of the table is introduced before the table. A column that is
+  empty in most rows is left out. A condition that only a few rules have stands beside their premises.
 - Each row of a table can be understood without the other rows. Its first cell says in full what the
   row is about. It does not refer to the row above ("this statement"), and it is not a fragment that
   leaves open what is meant ("given by"). In a table that compares things, a question is often the
   clearest first cell. What does not fit into a cell is explained below the table.
+- In a list that explains phrases, the phrase is separated from its explanation by a long dash: "*Suppose
+  that* $P$ — adds $P$ to $S.$" Each phrase has its own item. The author types `--` for the dash.
 - A comparison says the same kind of thing about both sides. For example, what one theory can state is
   compared with what the other can state, and not with what can be proved about the other. What is
   true of both sides is not presented as a difference.
@@ -154,6 +159,9 @@ keep a sentence that says nothing.
   different. Each may stand for any expression."
 - **Clear pronouns.** A word such as "it" or "this" is used only if there is one thing that it can
   refer to. Otherwise, the noun is repeated.
+- **Pointing forward.** What has not been shown yet is called "the following table", "the following list" or
+  "the table below", and not "the table", "it", "this" or "these". These words point only back, to what has been
+  mentioned or shown. "Here is" is allowed: "Here is an example."
 - **After a heading or a table.** A paragraph or list item does not begin with "it", "they", "this" or
   "these" if the word refers to something in a bold heading, a table or an earlier paragraph.
 - **Lists name their entries.** The text says what a list is a list of: "a list of judgments", and not
@@ -165,7 +173,8 @@ keep a sentence that says nothing.
   apart. A proof that treats two cases is *based on two alternatives*.
 - **Standard terms.** If there is a standard term, such as *intuitionistic logic*, *law of excluded
   middle* or *decidable*, the text uses it. It defines the term in a sentence or two, and does not
-  paraphrase it instead.
+  paraphrase it instead. The definition stands where the subject is first treated, and not only where
+  the text comes back to it.
 - **No new names for known things.** What a mathematician calls a function is called a function. If
   the notion is narrower than usual, the text says in which way, and does not choose another word.
 - **Dots.** A definition, a rule or a proof uses dots only if the text has defined precisely what they
@@ -274,6 +283,10 @@ The book speaks about things on several levels. The text always shows which one 
   the book.
 - The first level is called "the Description", with a capital D. The word "description" with a small
   letter has its ordinary meaning.
+- **Ordinary words with a special meaning.** If an ordinary word also has a special meaning in the book, it is
+  defined, and its print shows which meaning is meant. For example, *given* is printed in italics where it means:
+  accepted without a definition or a proof. Headings, and text that is in italics anyway, are not changed. For the
+  ordinary meaning, another word is used, such as "stated" or "explained".
 
 ### 4.3 The means of the Description
 
@@ -302,6 +315,8 @@ The book speaks about things on several levels. The text always shows which one 
 - The signs $\wedge,$ $\vee,$ $\to,$ $\forall,$ $\exists$ and $\neg$ are not used for the
   Description. They belong to the logics that are studied later, and $\to$ also to $\mathbf T.$ In
   the same way, $\vdash$ and $\equiv$ belong to $\mathbf T.$
+- **Turnstile.** That $P$ has been proved from the suppositions $S$ is written $S \Vdash P,$ with the mark
+  $\Vdash$ of the Description. The word *context* is used only for the contexts of $\mathbf T.$
 - **One reading.** Parentheses are omitted only as §1.1.4.2 of the book allows. So every statement
   can be read in only one way. A phrase such as "for some $k,$ $Q$ and $P$" does not show how far "for
   some" reaches.
@@ -358,15 +373,29 @@ has no justification. Neither has a line "We show that …", which says what the
 - an earlier step, a supposition in force or the case, by its number;
 - a routine step, by its name.
 
-Each bracket names the rule of that one step, not of several. There are two exceptions: routine
-steps, and one rule that is applied several times in a row. The bracket then says how often. "This
-can be seen from the strings of signs" is not a justification.
+Each bracket names the rule of that one step, not of several. The only exceptions are the four in
+§1.1.2.5 of the draft of section 1.1, and routine steps. A new exception is made only if the author
+agrees. A rule that is applied several times in a row stands in one step, and the bracket says how
+often.
+
+**From above.** Every bracket shows which steps are used, also for $\Rightarrow$ introduction and
+$\bigwedge$ introduction. If the only step that is cited is the one directly above, the bracket says "from
+above". If several steps are cited, all of them are cited by their numbers. The formal proofs of
+§1.1.8 of the draft use only numbers.
+
+"This can be seen from the strings of signs" is not a justification.
 
 **Terms.** A lemma that is used with other letters says which: [Lemma 1.9, part 3, with $t\ u$ for
 $t$]. The same holds for a definition, a supposition and an earlier step.
 
+**Conjunctions.** If a step uses a part of a conjunction, its bracket cites the step with this
+conjunction, names $\curlywedge$ elimination, and then names one other rule:
+[by $\curlywedge$ elimination on 2, then equality, from 3]. Two facts that are used separately are two
+steps, and are not joined first. A cited fact that is an equivalence gets its direction, *from left to
+right* or *from right to left*. This does not concern definitions. Chapters 1, 2 and 4 do not follow these rules yet.
+
 **Routine steps.** They are described in §1.2.3 of the book, and two of them after Lemmas 1.2 and
-1.9: *conjunctions*, *equality*, *sums*, *grouping*, *equivalence*, and the use of a statement with
+1.9: *equality*, *sums*, *grouping*, *equivalence*, and the use of a statement with
 $\bigwedge$ or $\Rightarrow.$ The bracket names the routine step. A condition of a lemma is a
 numbered step, a supposition or a case, and is cited. A new kind of routine step is described in the
 book before it is used.
@@ -429,7 +458,8 @@ begins with "by".
   is exchanged, is not.
 - **One rule, several times.** It may be written in one step, if the step lists the objects to which
   the rule is applied, in their order, as in step 3.6 of the proof of part 4 of Lemma 2.1.
-- **Everything that is opened is ended.** The step that ends it names the rule and what it ends. The
+- **Everything that is opened is ended.** The step that ends it names the rule and what it ends. For a
+  supposition, the step says that it *discharges* it, which is the standard term of natural deduction. The
   table at the end of this section shows the wording.
 - **After the end,** no step cites a step that depended on what has been ended.
 - **Cases.** Each case ends with the statement that is to be proved, written out. If a letter was
@@ -451,8 +481,8 @@ How a step ends what was opened:
 
 | Opened by | Ended by |
 |---|---|
-| Suppose that $P$ | [by $\Rightarrow$ introduction, which ends the supposition 2.1] |
-| Let $k$ be any number | [by $\bigwedge$ introduction, announced in 2.1] |
+| Suppose that $P$ | [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1] |
+| Let $k$ be any number | [by $\bigwedge$ introduction, from above, announced in 2.1] |
 | Take such a $k$ | [by $\bigvee$ elimination, which ends the choice in 2.1, from 2.5. The letter $k$ is not free in this statement] |
 | Case: $P$ | [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.6 and 4.2] |
 
@@ -494,7 +524,7 @@ The proofs of Lemmas 1.10, 1.12 and 2.1 of the book are the models. A small one 
 >    5. $|(p :: s)\ t| = (|s| + 1) + |t|$ [sums, from 3.4].
 >    6. $|p :: s| = |s| + 1$ [Definition 1.14].
 >    7. $|(p :: s)\ t| = |p :: s| + |t|$ [equality, from 3.5 and 3.6].
->    8. $P(s) \Rightarrow P(p :: s)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
+>    8. $P(s) \Rightarrow P(p :: s)$ [by $\Rightarrow$ introduction, which discharges the supposition 3.1].
 >    9. $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s))$ [by $\bigwedge$ introduction, announced in 3.1].
 > 4. $\bigwedge s\ P(s)$ [Induction on lists (§1.1), from 2.4 and 3.9].
 > 5. $\bigwedge t \bigwedge s\ |s\ t| = |s| + |t|$ [by $\bigwedge$ introduction, announced in 1, from 4]. ∎
@@ -644,6 +674,38 @@ and the rule is made general enough to cover similar passages.
 | $F(X_1, \dots, X_n),$ in the first correction of this passage | $\dots$ is undefined, so this is not much better. A fixed number of arguments is not acceptable either. What is missing are tuples, whose components can have different kinds. Dots are acceptable in principle, if they are defined precisely. | §3.2 (dots), §4.3 |
 | "A function symbol $F$ is a name", and "listed under one of six names", in §1.1 | It is not clear what a "name" is meant to be. It is used as a special notion from early on. | §1.3 (definitions) |
 | "Signature", in a proposal, for the kinds of the arguments only | The signature of a function includes the kind of its value. | §3.2 (standard terms) |
+| The rules of logic in §1.1.1.2 of the draft of section 1.1, given as nested bullets in words, with *intuitionistic* and *natural deduction* only in §1.1.8.7 | It has to be said here that the logic is intuitionistic, what this means, and that the rules are those of natural deduction. The marks of logic, the shorthand $\sim,$ and introduction and elimination rules have to be explained. The rules fit in a table. | §3.1 (tables), §3.2 (standard terms) |
+| The table of these rules, with a column *Condition* that was empty in most rows, and with phrases such as "the supposition ends" | The column squeezes the others. The notion of suppositions dances around contexts and the turnstile, which can be introduced before statements are formalized. | §3.1 (tables), §4.4 (turnstile) |
+| The words "is given", as the premise of the rule *Given* in the table of the rules of logic | Our *givens* have a special meaning, so the word is distinguished in print. | §4.2 (ordinary words with a special meaning) |
+| The sentence: That $Q$ is proved *from the supposition* $P$ means that $P$ may be used in the proof of $Q$ | Does not make sense: what may be used does not say what has been proved. | §3.4 (the exact statement) |
+| The explanation of $\sharp$ as the statement that $0$ is $1,$ in the table of the marks of logic | Absurdity stands for untruth in general, and not for one particular untrue statement. The earlier book had said this correctly. | §1.4, §3.2 (exact scope) |
+| "A rule *ends* a supposition", in the draft of section 1.1 | The normal term is *discharges*. | §3.2 (standard terms), §6.4 |
+| The example for rules that end a supposition: $P$ is a supposition in the premise, "but need not be one in the conclusion" | Not helpful. It took the place of a definition of *ends*. | §1.3 (definitions), §3.3 |
+| "So statements of these two forms need no rules of their own", after two abbreviations | States the obvious. | §3.3 |
+| The sentences: $H(X)$ says that something holds for $X.$ The proofs are the same whatever this is. | Does not make sense. It was not clear what "this" is, and not said that $H(X)$ is a statement. | §2 (letters), §3.2 (clear pronouns) |
+| The sentence: We then say that $Z$ is not *free in* this statement. It stood at the end of a row that had already described this in other words | Too late. A term is introduced before the place that needs it, and is then used. | §2 (define before use) |
+| The phrase: Let $X$ be anything. It was explained by the words "can be anything" | It has to be said that this means: any number, sign or tuple. | §3.2 (exact scope) |
+| "The following phrases are used in all proofs of the book" | Not true. The phrases can be used in any proof, and the table says what they mean. | §3.2 (claims about the whole book) |
+| "The table contains phrases", before the table | It should be "The following table". Such words are not used for what comes later. | §3.2 (pointing forward) |
+| The list of phrases in §1.1.2.3 of the draft of section 1.1, with items such as: *Suppose that* $P$ adds $P$ to $S$ | The phrase has to be separated from the rest of the text. | §3.1 (lists of phrases) |
+| "The step in the column *How it ends*" | The column does not contain steps, but describes their effects. | §3.2 (the exact word) |
+| "Substitutivity is used, also from right to left" | Not understood. It was not said what is put for what, and not shown why this is allowed. | §3.2 (one reading), §6.5 |
+| "Statements are joined by *and*, or parts of such a statement are used", about the bracket [conjunctions] | The "or" does not make sense. The two rules that are meant were not named. | §3.2 (one reading) |
+| The bracket [conjunctions], for $\curlywedge$ introduction and $\curlywedge$ elimination in one step | The two rules must not be mixed under one name. A step that uses only a part of a conjunction cites the conjunction and the elimination rule. Both can stand in one bracket with the other rule. | §6.1 (conjunctions) |
+| "A bracket can name several rules, in the order in which they are used" | This allows everything. The combinations that are allowed must be listed one by one, also those for $\bigwedge$ elimination for numbers. | §6.1 (justifications) |
+| Two tables of allowed combinations, some rows for numbers and some in general, with brackets that stand for up to six rules | Not understood, and too much. They were taken out again. | §3.1, §6.1 |
+| Examples in the draft of the four exceptions that cite "step 1" and "step 2" without showing them, and speak only of numbers | An example shows all its steps. What holds for numbers, signs and tuples is said for all three. | §5 |
+| [by $\bigwedge$ introduction, announced in 1] | The bracket does not show the role of step 2, which proves the statement. | §6.1 (from above) |
+| [by $\bigwedge$ introduction, from 2, announced in 1] | The previous step should be cited concisely, without its number. | §6.1 (from above) |
+| "How the proofs are written" as one long part of *First consequences*, without parts of its own | Too flat. It is a subsection of its own, before its first use, with parts, and with an introduction that says why it is needed and what replaces it. | §1.1 |
+| The introduction of a table at the end of a paragraph about something else, and a text on another subject between the table and the paragraph that explains it | A table has its own introduction, and what explains it follows directly. | §3.1 |
+| The suppositions of a step "can be seen from the phrases" | This implies that every step depends on a phrase. The case in which there are none is mentioned too. | §3.2 (claims are checked) |
+| A step with a phrase "needs no justification" | Only the phrase needs none. The step can also claim something, as before "Take such a", and this needs one. | §6.1 (steps) |
+| "A step with the statement $P$ stands for" a sequent, although steps can also contain phrases or several claims | A sentence about all steps has to be true for every kind of step. | §3.2 (claims are checked) |
+| A list of what a bracket can name, followed by a paragraph with the exceptions | What belongs to the list is an item of the list. | §3.1 |
+| "The same holds for *givens* and definitions", after two sentences about facts | It is not clear what "the same" means, and one of the two did not hold for them. The text says what holds, and for what. | §3.2 |
+| "For a definition, no direction is given", in the part *Citing facts* | It answers a question that nobody asked, and definitions are not facts. If the paragraphs of a passage begin with a subject in bold, each subject has its own paragraph, and nothing stands under the wrong one. | §3.1 |
+| "The two simple steps [equality] and [equivalence]", before they are described | A term that is explained only later is marked as such: "which are described below", or with the number of the section. | §3.2 (pointing forward) |
 
 ## 10. Decisions for the later chapters
 
