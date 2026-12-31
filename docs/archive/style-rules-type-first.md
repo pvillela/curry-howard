@@ -59,6 +59,9 @@ keep a sentence that says nothing.
 - Definitions, theorems, lemmas, corollaries, examples and remarks begin with a bold label:
   **Definition 2.1 (expression).**, **Lemma 2.2 (unique reading).**, **Example.**,
   **Remark.** Each example and each remark has its own label.
+- **Labels of facts.** Facts that are labeled with a letter and a number, such as C1, are numbered from
+  1, in the order of the text. Every fact with a proof has such a label. If a fact is inserted, the
+  later ones are renumbered. A fact does not get the number 0 in order to avoid this.
 - An example that is only part of a paragraph begins with "For example", and has no label.
 - A notion that proofs rely on gets a numbered definition block. A term that one sentence defines
   fully may be defined in that sentence.
@@ -310,7 +313,7 @@ The book speaks about things on several levels. The text always shows which one 
   $\sharp,$ $=$ and $\ne.$ This holds for lemmas, for the steps of proofs, and for every condition or
   property that a proof uses.
 - **Words** are used in explanations, and in the phrases of proofs, such as "Suppose that" and "Take
-  such a $k$" (§1.2.2 of the book). If a definition or lemma is hard to read in signs, an
+  $k$ such that" (§1.1.2.2 of the draft of section 1.1). If a definition or lemma is hard to read in signs, an
   explanation in words follows it.
 - The signs $\wedge,$ $\vee,$ $\to,$ $\forall,$ $\exists$ and $\neg$ are not used for the
   Description. They belong to the logics that are studied later, and $\to$ also to $\mathbf T.$ In
@@ -419,12 +422,12 @@ begins with "by".
 
 ### 6.2 Letters
 
-- Every letter in a proof is introduced in it, by "let", by "take such a", or as an abbreviation
+- Every letter in a proof is introduced in it, by "let", by "take … such that", or as an abbreviation
   before the first step. This also holds for the free letters of the lemma. A letter that is
   introduced in a case does not keep its meaning after that case.
 - If several steps use a letter, they are sub-steps of the one that introduces it.
 - What is proved for is named: "Let $c$ be an expression", and not "the whole expression".
-- $\bigvee r'\ P(r')$ is followed by "Take such an $r'$" before $r'$ is used.
+- $\bigvee r'\ P(r')$ is followed by a step "Take $r'$ such that $P(r')$" before $r'$ is used.
 
 ### 6.3 Strings of signs
 
@@ -464,8 +467,12 @@ begins with "by".
 - **Everything that is opened is ended.** The step that ends it names the rule and what it ends. For a
   supposition, the step says that it *discharges* it, which is the standard term of natural deduction. The
   table at the end of this section shows the wording.
-- **Letters and suppositions.** *Let* and *Suppose that* do not stand in the same step, because they are ended by
-  different steps.
+- **One phrase in each step.** *Let*, *Suppose that*, *Case* and *Take … such that* never stand in the same step, and
+  none of them stands in a step that makes a claim. Each of them is ended by a step of its own, so each needs its own
+  number. A choice from a supposition or a case adds a second statement to what is supposed, and this statement is
+  written out: "Take $V$ such that $P(V)$", and not "Take such a $V$".
+- **Defects of one kind.** If a remark shows a defect, all forms of the same defect are looked for, and not only the
+  form in the remark.
 - **After the end,** no step cites a step that depended on what has been ended.
 - **Cases.** Each case ends with the statement that is to be proved, written out. If a letter was
   chosen in the case, the choice is ended in the case too, and the step that ends the cases cites
@@ -505,7 +512,7 @@ How a step ends what was opened:
 |---|---|
 | Suppose that $P$ | [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2] |
 | Let $k$ be any number | [by $\bigwedge$ introduction, from above, announced in 2.1] |
-| Take such a $k$ | [by $\bigvee$ elimination, which ends the choice in 2.1, from 2.5. The letter $k$ is not free in this statement] |
+| Take $k$ such that $P(k)$ | [by $\bigvee$ elimination on 2.1, which discharges the choice in 2.2, from 2.6. The letter $k$ is not free in this statement] |
 | Case: $P$ | [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.6 and 4.2] |
 
 ### 6.5 What needs a proof
@@ -723,7 +730,7 @@ and the rule is made general enough to cover similar passages.
 | "How the proofs are written" as one long part of *First consequences*, without parts of its own | Too flat. It is a subsection of its own, before its first use, with parts, and with an introduction that says why it is needed and what replaces it. | §1.1 |
 | The introduction of a table at the end of a paragraph about something else, and a text on another subject between the table and the paragraph that explains it | A table has its own introduction, and what explains it follows directly. | §3.1 |
 | The suppositions of a step "can be seen from the phrases" | This implies that every step depends on a phrase. The case in which there are none is mentioned too. | §3.2 (claims are checked) |
-| A step with a phrase "needs no justification" | Only the phrase needs none. The step can also claim something, as before "Take such a", and this needs one. | §6.1 (steps) |
+| A step with a phrase "needs no justification" | Only the phrase needs none. The step can also claim something, as before "Take such a", and this needs one. Later, the phrase got a step of its own (§6.4). | §6.1 (steps) |
 | "A step with the statement $P$ stands for" a sequent, although steps can also contain phrases or several claims | A sentence about all steps has to be true for every kind of step. | §3.2 (claims are checked) |
 | A list of what a bracket can name, followed by a paragraph with the exceptions | What belongs to the list is an item of the list. | §3.1 |
 | "The same holds for *givens* and definitions", after two sentences about facts | It is not clear what "the same" means, and one of the two did not hold for them. The text says what holds, and for what. | §3.2 |
@@ -741,7 +748,10 @@ and the rule is made general enough to cover similar passages.
 | "By N2, where $H(k)$ is …", in the proof of C1, while N2 said "something holds for $k$" | "C1 refers to $H(k)$ in N2, but N2 has no $H(k)$." N2 and T2 are now stated with $H.$ | §6.4 (induction) |
 | $\bigwedge L\ H(L),$ in C4 of the same draft | "The quantifier on $L$ doesn't constrain $L$ to be a tuple." It does by a convention, but this stood at the end of a paragraph on something else, and was not recalled where it is used. | §4.4 (letters that carry a condition) |
 | $\bigwedge L\ H(L)$ [by $\curlywedge$ elimination on the supposition 1, then T2, from 2.6 and 3.6], in the proof of C4 | "Too compressed." One of the conditions of T2 was hidden in the first rule of the bracket. | §6.4 (induction) |
-| "Let $Y$ be anything and $M$ any tuple, and suppose that $H(M),$" as step 2.1 of the proof of C5 | Confusing: step 2.3 discharged the supposition 2.1, and step 2.4 used 2.1 again, for the letters. | §6.4 (letters and suppositions) |
+| "Let $Y$ be anything and $M$ any tuple, and suppose that $H(M),$" as step 2.1 of the proof of C5 | Confusing: step 2.3 discharged the supposition 2.1, and step 2.4 used 2.1 again, for the letters. | §6.4 (one phrase in each step) |
+| "Suppose that $\bigvee V\ (P(X, V) \curlywedge Q(V)).$ Take such a $V,$" as step 3.1 of the proof of R1, in the proposal to prove recursion | "Step 3.5 discharges 3.1, so how can 3.1 be discharged again in step 6?" "We had a similar issue before." The step made two suppositions, and only the letters had been separated after the first remark. 102 steps were split. | §6.4 (one phrase in each step, defects of one kind) |
+| "This statement is functional", in the proposal to prove recursion | *Functional* should be in italics. It is an ordinary word with a special meaning, like *given*. | §4.2 (ordinary words with a special meaning) |
+| R0 to R12, in the proposal to prove recursion, and a fact with a proof but no label before R0 | "Why did you start numbering from 0, while all other consequences are numbered starting from 1?" The 0 had no meaning. They are now R1 to R14. | §1.3 (labels of facts) |
 
 ## 10. Decisions for the later chapters
 

@@ -164,7 +164,7 @@ const checkSteps = (steps) => {
       for (const [cited] of bracket.matchAll(/\b\d+(?:\.\d+)*\b/g))
         if (!at.has(cited)) say(line, `step ${num} cites step ${cited}, which does not exist`);
         else if (at.get(cited) >= k) say(line, `step ${num} cites the later step ${cited}`);
-      const numbered = bracket.replace(/(?:suppositions?(?: of)?(?: step)?|the case) \d+(?:\.\d+)*/g, "");
+      const numbered = bracket.replace(/(?:suppositions?(?: of)?(?: step)?|the case|the choice in) \d+(?:\.\d+)*/g, "");
       if (chain && /\b\d+(?:\.\d+)*\b/.test(numbered))
         say(line, `the chain in step ${num} cites a numbered step ${bracket}`);
     }
@@ -203,16 +203,17 @@ const checkForce = (steps, say) => {
       for (const n of ns) if (!now.delete(`${what} ${n}`)) say(line, `step ${num} ends the ${what} ${n}, which is not in force`);
     };
     for (const [, ns] of text.matchAll(/(?:ends|discharges) the suppositions? ([\d., and]+)/g)) end("supposition", numbers(ns));
-    for (const [, ns] of text.matchAll(/ends the choices? in ([\d., and]+)/g)) end("choice", numbers(ns));
+    for (const [, ns] of text.matchAll(/(?:ends|discharges) the choices? in ([\d., and]+)/g)) end("choice", numbers(ns));
     for (const [, ns] of text.matchAll(/announced in ([\d., and]+)/g)) end("announcement", numbers(ns));
     const body = text.replace(/\[[^\]]*\]/g, "");
     const heading = /^(?:\*[^*]+\*|We show)/.test(text);
     if (/\b[Ss]uppose\b/.test(body)) now.add("supposition " + num);
     if (/^Case/.test(body)) now.add("case " + num);
-    if (/\bTake such\b/.test(body)) now.add("choice " + num);
+    // "Take $k$ such that …" is a step of its own. "Take such a $k$" after a claim is the older form.
+    if (/^Take\b|\bTake such\b/.test(body)) now.add("choice " + num);
     if (/^Let\b/.test(body)) now.add("announcement " + num);
     force.set(num, now);
-    const opens = /^(?:Let|Suppose|Case|Now suppose)\b/.test(text) || heading;
+    const opens = /^(?:Let|Suppose|Case|Take|Now suppose)\b/.test(text) || heading;
     const rest = body.replace(/Take such [^.]*(?:\.|$)/, "").replace(/\(the induction hypothesis[^)]*\)/, "");
     if (!opens && !text.includes("[")) say(line, `step ${num} has no justification`);
     if (!opens && /\. +[A-Z$]/.test(rest.replace(/\.\s*$/, "")) && !/This is|This says/.test(rest)) say(line, `step ${num} states more than one thing`);
