@@ -5,6 +5,10 @@ This is a draft for chapter 1, which has not been changed. It contains:
 - *Section 1.1*, written anew. §1.1.1 describes the primitive concepts, and §1.1.1.1 states what is *given* about them. Everything after it is defined or proved from this, and all proofs are written in numbered steps.
 - *What else would change* in chapters 0 to 4.
 
+**Trial (not decided yet).** §1.1.1.1 and §1.1.1.2 introduce the marks $\doteq$ and $\mathrel{\sim\doteq}.$ The
+facts C1 to C9 (§1.1.3.1 to §1.1.3.3) and C30 (§1.1.7.6) are written with them and with the marks of logic. There,
+the word *definitional* (§1.1.2.3) is not needed. All other parts still say *is* and *is not*, and are unchanged.
+
 ## 1.1 What is taken as given
 
 This section has eight parts: *The primitive concepts* (§1.1.1), *How proofs are written* (§1.1.2), *First
@@ -13,8 +17,8 @@ consequences* (§1.1.3), *Kinds, objects and lists* (§1.1.4), *Terms and equati
 
 ### 1.1.1 The primitive concepts
 
-This subsection has three parts: *What is given* (§1.1.1.1), *The rules of logic* (§1.1.1.2), and *Schematic
-letters* (§1.1.1.3).
+This subsection has four parts: *What is given* (§1.1.1.1), *The rules of logic* (§1.1.1.2), *Schematic letters*
+(§1.1.1.3), and *Omitting universal quantifiers* (§1.1.1.4).
 
 There are three primitive concepts: ***numbers***, ***signs*** and ***tuples***. They are not defined, but
 only described here, together with the way in which they are written. What is *given* about them is stated in
@@ -42,7 +46,16 @@ number, a sign or a tuple.
 What we accept without a definition or a proof is called ***given***. In this meaning, the word is always printed in
 italics, except in headings. Each of the following statements about numbers, signs and tuples is a *given*. The
 rules of logic are *given* too (§1.1.1.2). Everything else in chapters 1 to 4 is defined or proved from what is
-*given*. "Is" and "is the same as" mean the same.
+*given*.
+
+**The same.** $X \doteq Y$ says that $X$ and $Y$ are the same number, sign or tuple. In words, we also say that $X$
+*is* $Y,$ or that $X$ *is the same as* $Y.$ In a sentence such as "The number is even" or in *is a number*, the word
+*is* has another meaning, for which $\doteq$ is not used.
+
+The mark $=$ has another use. It belongs to *equations* (Definition 1.2), which are tuples, and consist of two
+*terms* (§1.1.5.3). For example, the equation $\mathrm{pred}(1) = 0$ is true, because both sides stand for the same
+number (§1.1.6.3). But its two sides are different tuples. So it is not true that $\mathrm{pred}(1) \doteq 0,$ if we
+speak about these terms.
 
 That *it can be determined whether* something is true means here: it is true, or it is not true. This has to be
 stated where it holds, because our logic does not say it for every statement (§1.1.1.2).
@@ -109,9 +122,9 @@ A ***supposition*** is a statement that is used in a part of a proof as if it ha
 that $Q$ is true if $P$ is true. The same words are used for several suppositions: then it is shown that $Q$ is
 true if all of them are true.
 
-For example, suppose that $k$ is $0.$ Then $k\texttt{+1}$ is $0\texttt{+1},$ which is $1.$ So the statement that
-$k\texttt{+1}$ is $1$ has been proved from the supposition that $k$ is $0.$ This does not show that
-$k\texttt{+1}$ is $1$ for every number $k.$
+For example, suppose that $k \doteq 0.$ Then $k\texttt{+1} \doteq 0\texttt{+1},$ and $0\texttt{+1} \doteq 1.$ So the
+statement $k\texttt{+1} \doteq 1$ has been proved from the supposition $k \doteq 0.$ This does not show that
+$k\texttt{+1} \doteq 1$ for every number $k.$
 
 **The marks of logic.** The following table contains marks that are used to write statements. A statement in the
 second column is short for the words in the third column, and we use both ways of writing it:
@@ -125,33 +138,45 @@ second column is short for the words in the third column, and we use both ways o
 | $\bigvee$ | $\bigvee X\ P(X)$ | for some $X,$ $P(X)$ | There is at least one number, sign or tuple $X$ for which $P(X)$ is true. |
 | $\sharp$ | $\sharp$ | absurdity | This is never true. |
 
-The mark $\sharp$ stands for ***absurdity***, by which we mean a statement of which nothing else is said than that it
-is never true. So $\sharp$ stands for untruth in general, and not for a particular untrue statement, such as the
-statement that $0$ is $1.$
+The mark $\sharp$ stands for ***absurdity***, by which we mean a statement of which nothing else is said than that
+it is never true. So $\sharp$ stands for untruth in general, and not for a particular untrue statement, such as the
+statement $0 \doteq 1.$
 
-Parentheses show which parts of a statement belong together, as in $(P \curlywedge Q) \Rightarrow R.$
+Parentheses show which parts of a statement belong together, as in $(P \curlywedge Q) \Rightarrow R.$ They may be
+omitted if the following order, from the strongest to the weakest, shows where they belong:
 
-**Shorthands.** There are two more marks, $\sim$ and $\Leftrightarrow.$ A statement that is written with one of
-them is a shorthand for a statement that is written with the marks above:
+1. $\doteq$ and $\mathrel{\sim\doteq}$ (see below), and words such as *is a number*;
+2. $\bigwedge X,$ $\bigvee X$ and $\sim;$
+3. $\curlywedge;$
+4. $\curlyvee;$
+5. $\Rightarrow$ and $\Leftrightarrow.$
+
+For example, $X \doteq Y \curlywedge P \Rightarrow Q$ stands for $((X \doteq Y) \curlywedge P) \Rightarrow Q.$ The
+same order is used in our formal language, and more examples are given there (§1.1.7.3).
+
+**Shorthands.** There are three more marks, $\sim,$ $\Leftrightarrow$ and $\mathrel{\sim\doteq}.$ A statement that
+is written with one of them is a shorthand for a statement that is written with the marks above:
 
 | Mark | Shorthand | Stands for | Read |
 |---|---|---|---|
 | $\sim$ | $\sim\negthinspace P$ | $P \Rightarrow \sharp$ | not $P$ |
 | $\Leftrightarrow$ | $P \Leftrightarrow Q$ | $(P \Rightarrow Q) \curlywedge (Q \Rightarrow P)$ | $P$ if and only if $Q$ |
+| $\mathrel{\sim\doteq}$ | $X \mathrel{\sim\doteq} Y$ | $\sim\negthinspace (X \doteq Y)$ | $X$ is not $Y;$ or: $X$ and $Y$ are different |
 
-A shorthand and the statement for which it stands are the same statement. So there are no rules below for $\sim$
-and $\Leftrightarrow.$
+A shorthand and the statement for which it stands are the same statement. So there are no rules below for $\sim,$
+$\Leftrightarrow$ and $\mathrel{\sim\doteq}.$
 
 **Is not, and different.** *Not* $P$ means: if $P,$ then $\sharp.$ This is a definition, and it applies to every
-statement $P.$ It is also contained in the words *is not* and *different*, where it is less easy to see: that $X$ is not
-$Y$ means: if $X$ is $Y,$ then $\sharp.$ That $X$ and $Y$ are different means the same. In the same way, that $X$ is not a
-number means: if $X$ is a number, then $\sharp.$ So to prove that $X$ is not $Y,$ we suppose that $X$ is $Y,$ and prove
-$\sharp.$
+statement $P.$ It is also contained in the words *is not* and *different*, where it is less easy to see: that $X$ is
+not $Y,$ or that $X$ and $Y$ are different, means $X \mathrel{\sim\doteq} Y,$ and this means
+$X \doteq Y \Rightarrow \sharp.$ In the same way, that $X$ is not a number means
+$\sim\negthinspace (X \text{ is a number}).$ So to prove $X \mathrel{\sim\doteq} Y,$ we suppose that $X \doteq Y,$
+and prove $\sharp.$
 
-This definition does not say which things are different, and neither do the rules for *is*, which are Reflexivity
-and Substitutivity in the following table. These rules would also be right if there were only one thing. That some
-things are different comes only from what is *given*: G1, S1 and S3 say so for numbers, signs and tuples. Every
-other difference is proved from these, as in C2 (§1.1.3.1).
+This definition does not say which things are different, and neither do the rules for $\doteq,$ which are
+Reflexivity and Substitutivity in the following table. These rules would also be right if there were only one thing.
+That some things are different comes only from what is *given*: G1, S1 and S3 say so for numbers, signs and tuples.
+Every other difference is proved from these, as in C2 (§1.1.3.1).
 
 **Intuitionistic logic.** The logic of the Description is ***intuitionistic logic***. This means that its rules
 do not contain the ***law of excluded middle***, which says $P \curlyvee \sim\negthinspace P$ for every statement
@@ -214,8 +239,8 @@ says. Where the second column says "or", one of the two premises is enough.
 | $\bigvee$ introduction | $S \Vdash P(Y)$ | $S \Vdash \bigvee X\ P(X)$ |
 | $\bigvee$ elimination | $S \Vdash \bigvee X\ P(X)$ and $S, P(X) \Vdash R,$ with $X$ not free in $S$ or $R$ | $S \Vdash R$ |
 | $\sharp$ elimination | $S \Vdash \sharp$ | $S \Vdash P$ |
-| Reflexivity | none | $S \Vdash X \text{ is } X$ |
-| Substitutivity | $S \Vdash X \text{ is } Y$ and $S \Vdash P(X)$ | $S \Vdash P(Y)$ |
+| Reflexivity | none | $S \Vdash X \doteq X$ |
+| Substitutivity | $S \Vdash X \doteq Y$ and $S \Vdash P(X)$ | $S \Vdash P(Y)$ |
 
 A rule ***discharges*** a supposition if this supposition is added to $S$ in a premise, and the conclusion has only
 $S.$ There are three such rules:
@@ -238,6 +263,10 @@ For statements about every number or some number, the following abbreviations ar
 For example, suppose that $P(k)$ for every number $k.$ Since $2$ is a number, we may conclude $P(2)$ [by
 $\bigwedge$ elimination and $\Rightarrow$ elimination]. Statements about every tuple or some tuple, and about every
 sign or some sign, are abbreviations of the same form.
+
+With $\bigwedge$ and $\bigvee,$ the letter shows which of these is meant (§1.1.1.3). For example, $j,$ $k$ and $l$
+stand for numbers, and $L$ and $M$ for tuples. So $\bigwedge k\ P(k)$ says that $P(k)$ for every number $k,$ and
+$\bigvee L\ P(L)$ says that $P(L)$ for some tuple $L.$
 
 #### 1.1.1.3 Schematic letters
 
@@ -285,27 +314,6 @@ objects of one *kind* (§1.1.4.1) only, and each of the letters $s,$ $t,$ $u$ an
 **Same or different.** Different letters may stand for the same thing. For example, $j$ and $k$ may
 be the same number. Where two letters must stand for different things, this is said.
 
-**Letters without "for every".** If a *given* or a fact contains a letter, and does not say *for every* or *for
-some* for it, then it is meant for everything for which the letter can stand. For example, C8, part 1, says: if $X$ is
-not $Y,$ then $Y$ is not $X.$ Written in full, it is: for every $X$ and every $Y,$ if $X$ is not $Y,$ then $Y$ is not
-$X.$ So its proof begins with "Let $X$ and $Y$ be anything", and ends with $\bigwedge$ introduction. When the fact is
-used, $\bigwedge$ elimination puts particular things for these letters.
-
-The *for every* stands before the whole statement, and not only before a part of it. If a fact has several parts, this
-holds for each part.
-
-A fact can begin with a sentence such as "Let $\sigma$ be a replacement" or "Suppose that …". This sentence is a
-condition, and belongs to each part of the fact. For example, C22, part 2, says in full: for every $\sigma$ and every
-$Y,$ if $\sigma$ is a replacement, and $Y$ is a term, then $Y[\sigma]$ is a term of the same kind as $Y.$
-(*Kinds* are defined in §1.1.4.1, *terms* in §1.1.5.3, and *replacements* in §1.1.5.6.)
-
-Letters for statements, such as $P$ in C8, are different, and so are letters for what is defined by recursion or for
-what a recursion says, such as $D$ in C13 and $R$ in C12. $\bigwedge$ is not used for them. Such a fact is meant for
-each $P,$ $D$ or $R$ separately, and its proof is the same for all of them.
-
-Within a proof, a letter that has been introduced by *let* or *take* stands for one particular thing. There, a step
-that contains it does not say *for every*.
-
 **Telling letters, symbols and words apart.** The way in which something is printed shows what it is:
 
 - *Schematic letters* are printed in italic, such as $k,$ $s$ and $P,$ or are the Greek letters $\Gamma,$ $\Delta,$ $\Theta,$ $\sigma,$ $\tau,$ $\varphi,$ $\alpha$ and $\beta.$
@@ -313,6 +321,20 @@ that contains it does not say *for every*.
 - $\mathbf T,$ in bold type, is the name of the theory. The letter $T$ is not used as a schematic letter.
 - *Typewriter type* is used only for the notation $\texttt{+1}$ (§1.1.1).
 - *Words that the Description introduces* are printed in upright type, such as $\mathrm{pred}$ (§1.1.6.3) and $\mathrm{Occurs}$ (Definition 1.17).
+
+#### 1.1.1.4 Omitting universal quantifiers
+
+$\bigwedge X,$ or in words *for every* $X,$ is called a ***universal quantifier***.
+
+**Convention.** Universal quantifiers at the very left of a *given* or a fact may be omitted.
+
+For example, C8, part 1, says: $X \mathrel{\sim\doteq} Y \Rightarrow Y \mathrel{\sim\doteq} X.$ Written in full, it is
+$\bigwedge X\ \bigwedge Y\ (X \mathrel{\sim\doteq} Y \Rightarrow Y \mathrel{\sim\doteq} X).$ This is why its proof ends
+with $\bigwedge$ introduction.
+
+- **Parentheses.** In the full form, the statement after the quantifiers is written in parentheses.
+- **Order.** The order of the omitted quantifiers does not matter.
+- **Facts with several parts.** If the parts of a fact are enumerated, the convention applies to each part.
 
 ### 1.1.2 How proofs are written
 
@@ -499,364 +521,367 @@ This subsection has eight parts: *The forms of numbers* (§1.1.3.1), *The forms 
 tuples are the same* (§1.1.3.3), *Defining conditions* (§1.1.3.4), *Components* (§1.1.3.5), *Joined tuples and
 tuples of pairs* (§1.1.3.6), *What can be determined* (§1.1.3.7), and *Negations* (§1.1.3.8).
 
-The facts C1 to C16 are proved from what is *given*, and are cited by these labels. $W,$ $X,$ $Y$ and
-$Z$ stand for any numbers, signs and tuples, and $L$ and $M$ for any tuples. $H(X)$ and $P(X)$ stand for statements
-about $X.$ In C4, C8, C10, C11 and C15, they can be any such statements. In the other facts, $H(X)$ is one particular
-statement, and the proof says at the beginning which one. If C8 is cited, the bracket says what $P(X)$ is.
+The facts C1 to C16 are proved from what is *given*, and are cited by these labels. $W,$ $X,$ $Y$ and $Z$ stand for
+any numbers, signs and tuples, and $L$ and $M$ for any tuples. Universal quantifiers are often omitted (§1.1.1.4). For
+example, C1 is meant for every number $k.$
+
+$H(X)$ and $P(X)$ stand for statements about $X.$ In C4, C8, C10, C11 and C15, they can be any such statements. In the
+other facts, $H(X)$ is one particular statement, and the proof says at the beginning which one. If C8 is cited, the
+bracket says what $P(X)$ is.
 
 #### 1.1.3.1 The forms of numbers
 
-**C1 (the forms of numbers).** Every number is $0,$ or it is $l\texttt{+1}$ for some $l.$
+**C1 (the forms of numbers).** $k \doteq 0 \curlyvee \bigvee l\ k \doteq l\texttt{+1}.$
 
-*Proof.* By N2, where $H(k)$ is: $k$ is $0,$ or $k$ is $l\texttt{+1}$ for some $l.$
+*Proof.* By N2, where $H(k)$ is: $k \doteq 0 \curlyvee \bigvee l\ k \doteq l\texttt{+1}.$
 
 1. *Base.*
-   1. $0$ is $0$ [equality], so $H(0)$ [by $\curlyvee$ introduction].
+   1. $0 \doteq 0$ [equality], so $H(0)$ [by $\curlyvee$ introduction].
 2. *Step.*
    1. Let $k$ be any number, and suppose that $H(k)$ (the induction hypothesis, which is not needed).
-   2. $k\texttt{+1}$ is $k\texttt{+1}$ [equality], so $k\texttt{+1}$ is $l\texttt{+1}$ for some $l$ [by $\bigvee$ introduction, with $k$ for $l$], so $H(k\texttt{+1})$ [by $\curlyvee$ introduction].
-   3. If $H(k),$ then $H(k\texttt{+1})$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
-   4. For every $k,$ if $H(k),$ then $H(k\texttt{+1})$ [by $\bigwedge$ introduction, from above, announced in 2.1].
-3. $H(k)$ for every number $k$ [N2, from 1.1 and 2.4]. ∎
+   2. $k\texttt{+1} \doteq k\texttt{+1}$ [equality], so $\bigvee l\ k\texttt{+1} \doteq l\texttt{+1}$ [by $\bigvee$ introduction, with $k$ for $l$], so $H(k\texttt{+1})$ [by $\curlyvee$ introduction].
+   3. $H(k) \Rightarrow H(k\texttt{+1})$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   4. $\bigwedge k\ (H(k) \Rightarrow H(k\texttt{+1}))$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. $\bigwedge k\ H(k)$ [N2, from 1.1 and 2.4]. ∎
 
-**C2 (zero and the other numbers).** $k\texttt{+1}$ is never $0.$
+**C2 (zero and the other numbers).** $k\texttt{+1} \mathrel{\sim\doteq} 0.$
 
-*Proof.* Let $D$ be defined by N3: $D(0)$ is $0,$ and $D(k\texttt{+1})$ is $\varepsilon.$
+*Proof.* Let $D$ be defined by N3: $D(0) \doteq 0,$ and $D(k\texttt{+1}) \doteq \varepsilon.$
 
 1. Let $k$ be any number.
-2. Suppose that $k\texttt{+1}$ is $0.$
-3. $D(k\texttt{+1})$ is $D(0)$ [equality, from the supposition 2].
-4. $D(k\texttt{+1})$ is $\varepsilon$ [definition of $D$].
-5. $D(0)$ is $0$ [definition of $D$].
-6. $\varepsilon$ is $0$ [equality, from 3, 4 and 5].
+2. Suppose that $k\texttt{+1} \doteq 0.$
+3. $D(k\texttt{+1}) \doteq D(0)$ [equality, from the supposition 2].
+4. $D(k\texttt{+1}) \doteq \varepsilon$ [definition of $D$].
+5. $D(0) \doteq 0$ [definition of $D$].
+6. $\varepsilon \doteq 0$ [equality, from 3, 4 and 5].
 7. $\varepsilon$ is a tuple [T1].
-8. If $\varepsilon$ is a tuple, then $\varepsilon$ is not a number [G1].
-9. $\varepsilon$ is not a number [by $\Rightarrow$ elimination, from 8 and 7].
+8. $\varepsilon \text{ is a tuple} \Rightarrow \sim\negthinspace (\varepsilon \text{ is a number})$ [G1].
+9. $\sim\negthinspace (\varepsilon \text{ is a number})$ [by $\Rightarrow$ elimination, from 8 and 7].
 10. $0$ is a number [N1].
 11. $\varepsilon$ is a number [equality, from 6 and 10].
-12. $\sharp$ [by $\Rightarrow$ elimination, from 9 (definitional) and 11].
-13. $k\texttt{+1}$ is not $0$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
-14. For every number $k,$ $k\texttt{+1}$ is not $0$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+12. $\sharp$ [by $\Rightarrow$ elimination, from 9 and 11].
+13. $k\texttt{+1} \mathrel{\sim\doteq} 0$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+14. $\bigwedge k\ k\texttt{+1} \mathrel{\sim\doteq} 0$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
-**C3 (the number before).** If $j\texttt{+1}$ is $k\texttt{+1},$ then $j$ is $k.$
+**C3 (the number before).** $j\texttt{+1} \doteq k\texttt{+1} \Rightarrow j \doteq k.$
 
-*Proof.* Let $D$ be defined by N3: $D(0)$ is $0,$ and $D(k\texttt{+1})$ is $k.$
+*Proof.* Let $D$ be defined by N3: $D(0) \doteq 0,$ and $D(k\texttt{+1}) \doteq k.$
 
-1. Let $j$ and $k$ be any numbers, and suppose that $j\texttt{+1}$ is $k\texttt{+1}.$
-2. $D(j\texttt{+1})$ is $D(k\texttt{+1})$ [equality, from the supposition 1].
-3. $D(j\texttt{+1})$ is $j$ [definition of $D$].
-4. $D(k\texttt{+1})$ is $k$ [definition of $D$].
-5. $j$ is $k$ [equality, from 2, 3 and 4].
-6. If $j\texttt{+1}$ is $k\texttt{+1},$ then $j$ is $k$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
-7. For all $j$ and $k,$ if $j\texttt{+1}$ is $k\texttt{+1},$ then $j$ is $k$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+1. Let $j$ and $k$ be any numbers, and suppose that $j\texttt{+1} \doteq k\texttt{+1}.$
+2. $D(j\texttt{+1}) \doteq D(k\texttt{+1})$ [equality, from the supposition 1].
+3. $D(j\texttt{+1}) \doteq j$ [definition of $D$].
+4. $D(k\texttt{+1}) \doteq k$ [definition of $D$].
+5. $j \doteq k$ [equality, from 2, 3 and 4].
+6. $j\texttt{+1} \doteq k\texttt{+1} \Rightarrow j \doteq k$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+7. $\bigwedge j\ \bigwedge k\ (j\texttt{+1} \doteq k\texttt{+1} \Rightarrow j \doteq k)$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
 #### 1.1.3.2 The forms of tuples
 
-**C4 (simple induction on tuples).** Suppose that $H(\varepsilon),$ and that for every $X$ and every tuple $L,$
-if $H(L),$ then $H(X :: L).$ Then $H(L)$ for every tuple $L.$
+**C4 (simple induction on tuples).**
+$H(\varepsilon) \curlywedge \bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L)) \Rightarrow \bigwedge L\ H(L).$
 
 *Proof.*
 
-1. Suppose that $H(\varepsilon),$ and that for every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L).$
+1. Suppose that $H(\varepsilon) \curlywedge \bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L)).$
 2. *First components that are not tuples.*
-   1. Let $X$ be anything and $L$ any tuple, and suppose that $X$ is not a tuple, and that $H(L).$
-   2. If $H(L),$ then $H(X :: L)$ [by $\curlywedge$ elimination on the supposition 1, then $\bigwedge$ elimination].
+   1. Let $X$ be anything and $L$ any tuple, and suppose that $\sim\negthinspace (X \text{ is a tuple}) \curlywedge H(L).$
+   2. $H(L) \Rightarrow H(X :: L)$ [by $\curlywedge$ elimination on the supposition 1, then $\bigwedge$ elimination].
    3. $H(L)$ [by $\curlywedge$ elimination, from the supposition 2.1].
    4. $H(X :: L)$ [by $\Rightarrow$ elimination, from 2.2 and 2.3].
-   5. If $X$ is not a tuple, and $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
-   6. For every $X$ and every tuple $L,$ if $X$ is not a tuple, and $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+   5. $\sim\negthinspace (X \text{ is a tuple}) \curlywedge H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   6. $\bigwedge X\ \bigwedge L\ (\sim\negthinspace (X \text{ is a tuple}) \curlywedge H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, from above, announced in 2.1].
 3. *First components that are tuples.*
-   1. Let $X$ and $L$ be any tuples, and suppose that $H(X)$ and $H(L).$
-   2. If $H(L),$ then $H(X :: L)$ [by $\curlywedge$ elimination on the supposition 1, then $\bigwedge$ elimination].
+   1. Let $M$ and $L$ be any tuples, and suppose that $H(M) \curlywedge H(L).$
+   2. $H(L) \Rightarrow H(M :: L)$ [by $\curlywedge$ elimination on the supposition 1, then $\bigwedge$ elimination, with $M$ for $X$].
    3. $H(L)$ [by $\curlywedge$ elimination, from the supposition 3.1].
-   4. $H(X :: L)$ [by $\Rightarrow$ elimination, from 3.2 and 3.3].
-   5. If $H(X)$ and $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
-   6. For all tuples $X$ and $L,$ if $H(X)$ and $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 3.1].
-4. $H(L)$ for every tuple $L$ [by $\curlywedge$ elimination on the supposition 1, then T2, from 2.6 and 3.6].
-5. If the supposition 1 is true, then $H(L)$ for every tuple $L$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
+   4. $H(M :: L)$ [by $\Rightarrow$ elimination, from 3.2 and 3.3].
+   5. $H(M) \curlywedge H(L) \Rightarrow H(M :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+   6. $\bigwedge M\ \bigwedge L\ (H(M) \curlywedge H(L) \Rightarrow H(M :: L))$ [by $\bigwedge$ introduction, from above, announced in 3.1].
+4. $\bigwedge L\ H(L)$ [by $\curlywedge$ elimination on the supposition 1, then T2, from 2.6 and 3.6].
+5. $H(\varepsilon) \curlywedge \bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L)) \Rightarrow \bigwedge L\ H(L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
 
-**C5 (the forms of tuples).** Every tuple is $\varepsilon,$ or it is $X :: L$ for some $X$ and $L.$
+**C5 (the forms of tuples).** $M \doteq \varepsilon \curlyvee \bigvee X\ \bigvee L\ M \doteq X :: L.$
 
-*Proof.* By C4, where $H(M)$ is: $M$ is $\varepsilon,$ or $M$ is $X :: L$ for some $X$ and $L.$
+*Proof.* By C4, where $H(M)$ is: $M \doteq \varepsilon \curlyvee \bigvee X\ \bigvee L\ M \doteq X :: L.$
 
 1. *Base.*
-   1. $\varepsilon$ is $\varepsilon$ [equality], so $H(\varepsilon)$ [by $\curlyvee$ introduction].
+   1. $\varepsilon \doteq \varepsilon$ [equality], so $H(\varepsilon)$ [by $\curlyvee$ introduction].
 2. *Step.*
    1. Let $Y$ be anything and $M$ any tuple, and suppose that $H(M)$ (the induction hypothesis, which is not needed).
-   2. $Y :: M$ is $Y :: M$ [equality], so $Y :: M$ is $X :: L$ for some $X$ and $L$ [by $\bigvee$ introduction, twice, with $Y$ for $X$ and $M$ for $L$], so $H(Y :: M)$ [by $\curlyvee$ introduction].
-   3. If $H(M),$ then $H(Y :: M)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
-   4. For every $Y$ and every tuple $M,$ if $H(M),$ then $H(Y :: M)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
-3. $H(M)$ for every tuple $M$ [C4, from 1.1 and 2.4]. ∎
+   2. $Y :: M \doteq Y :: M$ [equality], so $\bigvee X\ \bigvee L\ Y :: M \doteq X :: L$ [by $\bigvee$ introduction, twice, with $Y$ for $X$ and $M$ for $L$], so $H(Y :: M)$ [by $\curlyvee$ introduction].
+   3. $H(M) \Rightarrow H(Y :: M)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   4. $\bigwedge Y\ \bigwedge M\ (H(M) \Rightarrow H(Y :: M))$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. $\bigwedge M\ H(M)$ [C4, from 1.1 and 2.4]. ∎
 
-**C6 (empty and other tuples).** $X :: L$ is never $\varepsilon.$
+**C6 (empty and other tuples).** $X :: L \mathrel{\sim\doteq} \varepsilon.$
 
-*Proof.* Let $D$ be defined by T3: $D(\varepsilon)$ is $0,$ and $D(X :: L)$ is $1.$
+*Proof.* Let $D$ be defined by T3: $D(\varepsilon) \doteq 0,$ and $D(X :: L) \doteq 1.$
 
 1. Let $X$ be anything and $L$ any tuple.
-2. Suppose that $X :: L$ is $\varepsilon.$
-3. $D(X :: L)$ is $D(\varepsilon)$ [equality, from the supposition 2].
-4. $D(X :: L)$ is $1$ [definition of $D$].
-5. $D(\varepsilon)$ is $0$ [definition of $D$].
-6. $1$ is $0$ [equality, from 3, 4 and 5].
-7. $1$ is not $0$ [C2, with $0$ for $k,$ because $1$ is $0\texttt{+1}$].
-8. $\sharp$ [by $\Rightarrow$ elimination, from 7 (definitional) and 6].
-9. $X :: L$ is not $\varepsilon$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
-10. For every $X$ and every tuple $L,$ $X :: L$ is not $\varepsilon$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+2. Suppose that $X :: L \doteq \varepsilon.$
+3. $D(X :: L) \doteq D(\varepsilon)$ [equality, from the supposition 2].
+4. $D(X :: L) \doteq 1$ [definition of $D$].
+5. $D(\varepsilon) \doteq 0$ [definition of $D$].
+6. $1 \doteq 0$ [equality, from 3, 4 and 5].
+7. $1 \mathrel{\sim\doteq} 0$ [C2, with $0$ for $k,$ because $1 \doteq 0\texttt{+1}$].
+8. $\sharp$ [by $\Rightarrow$ elimination, from 7 and 6].
+9. $X :: L \mathrel{\sim\doteq} \varepsilon$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+10. $\bigwedge X\ \bigwedge L\ X :: L \mathrel{\sim\doteq} \varepsilon$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
-**Remark (why nothing is *given* about difference).** That $k\texttt{+1}$ is not $0,$ and that $X :: L$ is not
-$\varepsilon,$ need not be *given*, because it has been proved [C2, C6]. Recursion alone does not show that any two
-things are different. The proofs need two things that are known to be different. In the proof of C2, these are
-$\varepsilon$ and $0.$ They are different by G1, because one is a tuple, and the other is a number. In the proof of
-C6, they are $1$ and $0,$ which are different by C2.
+**Remark (why nothing is *given* about difference).** That $k\texttt{+1} \mathrel{\sim\doteq} 0,$ and that
+$X :: L \mathrel{\sim\doteq} \varepsilon,$ need not be *given*, because it has been proved [C2, C6]. Recursion alone
+does not show that any two things are different. The proofs need two things that are known to be different. In the
+proof of C2, these are $\varepsilon$ and $0.$ They are different by G1, because one is a tuple, and the other is a
+number. In the proof of C6, they are $1$ and $0,$ which are different by C2.
 
 #### 1.1.3.3 When two tuples are the same
 
 **C7 (when two tuples are the same).**
 
-1. $X :: L$ is $Y :: M$ if and only if $X$ is $Y,$ and $L$ is $M.$
-2. If $(X, Y)$ is $(X', Y'),$ then $X$ is $X',$ and $Y$ is $Y'.$
-3. If $(X, Y, Z)$ is $(X', Y', Z'),$ then $X$ is $X',$ $Y$ is $Y',$ and $Z$ is $Z'.$
+1. $X :: L \doteq Y :: M \Leftrightarrow X \doteq Y \curlywedge L \doteq M.$
+2. $(X, Y) \doteq (X', Y') \Rightarrow X \doteq X' \curlywedge Y \doteq Y'.$
+3. $(X, Y, Z) \doteq (X', Y', Z') \Rightarrow X \doteq X' \curlywedge Y \doteq Y' \curlywedge Z \doteq Z'.$
 
-*Proof of part 1.* Let $D$ and $E$ be defined by T3: $D(\varepsilon)$ and $E(\varepsilon)$ are $0,$ $D(X :: L)$
-is $X,$ and $E(X :: L)$ is $L.$
+*Proof of part 1.* Let $D$ and $E$ be defined by T3: $D(\varepsilon) \doteq 0,$ $E(\varepsilon) \doteq 0,$
+$D(X :: L) \doteq X,$ and $E(X :: L) \doteq L.$
 
 1. Let $X$ and $Y$ be anything, and $L$ and $M$ any tuples.
 2. *From left to right.*
-   1. Suppose that $X :: L$ is $Y :: M.$
-   2. $D(X :: L)$ is $D(Y :: M)$ [equality, from the supposition 2.1].
-   3. $D(X :: L)$ is $X$ [definition of $D$].
-   4. $D(Y :: M)$ is $Y$ [definition of $D$].
-   5. $X$ is $Y$ [equality, from 2.2, 2.3 and 2.4].
-   6. $E(X :: L)$ is $E(Y :: M)$ [equality, from the supposition 2.1].
-   7. $E(X :: L)$ is $L$ [definition of $E$].
-   8. $E(Y :: M)$ is $M$ [definition of $E$].
-   9. $L$ is $M$ [equality, from 2.6, 2.7 and 2.8].
-   10. $X$ is $Y,$ and $L$ is $M$ [by $\curlywedge$ introduction, from 2.5 and 2.9].
-   11. If $X :: L$ is $Y :: M,$ then $X$ is $Y,$ and $L$ is $M$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   1. Suppose that $X :: L \doteq Y :: M.$
+   2. $D(X :: L) \doteq D(Y :: M)$ [equality, from the supposition 2.1].
+   3. $D(X :: L) \doteq X$ [definition of $D$].
+   4. $D(Y :: M) \doteq Y$ [definition of $D$].
+   5. $X \doteq Y$ [equality, from 2.2, 2.3 and 2.4].
+   6. $E(X :: L) \doteq E(Y :: M)$ [equality, from the supposition 2.1].
+   7. $E(X :: L) \doteq L$ [definition of $E$].
+   8. $E(Y :: M) \doteq M$ [definition of $E$].
+   9. $L \doteq M$ [equality, from 2.6, 2.7 and 2.8].
+   10. $X \doteq Y \curlywedge L \doteq M$ [by $\curlywedge$ introduction, from 2.5 and 2.9].
+   11. $X :: L \doteq Y :: M \Rightarrow X \doteq Y \curlywedge L \doteq M$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
 3. *From right to left.*
-   1. Suppose that $X$ is $Y,$ and $L$ is $M.$
-   2. $X :: L$ is $Y :: M$ [by $\curlywedge$ elimination on the supposition 3.1, then equality].
-   3. If $X$ is $Y,$ and $L$ is $M,$ then $X :: L$ is $Y :: M$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
-4. $X :: L$ is $Y :: M$ if and only if $X$ is $Y,$ and $L$ is $M$ [by $\curlywedge$ introduction, from 2.11 and 3.3].
+   1. Suppose that $X \doteq Y \curlywedge L \doteq M.$
+   2. $X :: L \doteq Y :: M$ [by $\curlywedge$ elimination on the supposition 3.1, then equality].
+   3. $X \doteq Y \curlywedge L \doteq M \Rightarrow X :: L \doteq Y :: M$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 3.1].
+4. $X :: L \doteq Y :: M \Leftrightarrow X \doteq Y \curlywedge L \doteq M$ [by $\curlywedge$ introduction, from 2.11 and 3.3].
 5. This holds for all $X,$ $Y,$ $L$ and $M$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
 *Proof of part 2.*
 
-1. Let $X,$ $Y,$ $X'$ and $Y'$ be anything, and suppose that $(X, Y)$ is $(X', Y').$
-2. $X$ is $X',$ and $(Y)$ is $(Y')$ [part 1, from left to right, from the supposition 1, because $(X, Y)$ is $X :: (Y)$].
-3. $Y$ is $Y',$ and $\varepsilon$ is $\varepsilon$ [by $\curlywedge$ elimination on 2, then part 1, from left to right, because $(Y)$ is $Y :: \varepsilon$].
-4. $Y$ is $Y'$ [by $\curlywedge$ elimination, from above].
-5. $X$ is $X',$ and $Y$ is $Y'$ [by $\curlywedge$ elimination on 2, then $\curlywedge$ introduction, from 4].
-6. If $(X, Y)$ is $(X', Y'),$ then $X$ is $X',$ and $Y$ is $Y'$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+1. Let $X,$ $Y,$ $X'$ and $Y'$ be anything, and suppose that $(X, Y) \doteq (X', Y').$
+2. $X \doteq X' \curlywedge (Y) \doteq (Y')$ [part 1, from left to right, from the supposition 1, because $(X, Y) \doteq X :: (Y)$].
+3. $Y \doteq Y' \curlywedge \varepsilon \doteq \varepsilon$ [by $\curlywedge$ elimination on 2, then part 1, from left to right, because $(Y) \doteq Y :: \varepsilon$].
+4. $Y \doteq Y'$ [by $\curlywedge$ elimination, from above].
+5. $X \doteq X' \curlywedge Y \doteq Y'$ [by $\curlywedge$ elimination on 2, then $\curlywedge$ introduction, from 4].
+6. $(X, Y) \doteq (X', Y') \Rightarrow X \doteq X' \curlywedge Y \doteq Y'$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
 7. This holds for all $X,$ $Y,$ $X'$ and $Y'$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
 *Proof of part 3.*
 
-1. Let $X,$ $Y,$ $Z,$ $X',$ $Y'$ and $Z'$ be anything, and suppose that $(X, Y, Z)$ is $(X', Y', Z').$
-2. $X$ is $X',$ and $(Y, Z)$ is $(Y', Z')$ [part 1, from left to right, from the supposition 1, because $(X, Y, Z)$ is $X :: (Y, Z)$].
-3. $Y$ is $Y',$ and $Z$ is $Z'$ [by $\curlywedge$ elimination on 2, then part 2].
-4. $X$ is $X',$ $Y$ is $Y',$ and $Z$ is $Z'$ [by $\curlywedge$ elimination on 2, then $\curlywedge$ introduction, from 3].
-5. If $(X, Y, Z)$ is $(X', Y', Z'),$ then $X$ is $X',$ $Y$ is $Y',$ and $Z$ is $Z'$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+1. Let $X,$ $Y,$ $Z,$ $X',$ $Y'$ and $Z'$ be anything, and suppose that $(X, Y, Z) \doteq (X', Y', Z').$
+2. $X \doteq X' \curlywedge (Y, Z) \doteq (Y', Z')$ [part 1, from left to right, from the supposition 1, because $(X, Y, Z) \doteq X :: (Y, Z)$].
+3. $Y \doteq Y' \curlywedge Z \doteq Z'$ [by $\curlywedge$ elimination on 2, then part 2].
+4. $X \doteq X' \curlywedge Y \doteq Y' \curlywedge Z \doteq Z'$ [by $\curlywedge$ elimination on 2, then $\curlywedge$ introduction, from 3].
+5. $(X, Y, Z) \doteq (X', Y', Z') \Rightarrow X \doteq X' \curlywedge Y \doteq Y' \curlywedge Z \doteq Z'$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
 6. This holds for all $X,$ $Y,$ $Z,$ $X',$ $Y'$ and $Z'$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
-**Example.** $((0, \lambda), 0)$ and $(0, \lambda, 0)$ are different.
+**Example.** $((0, \lambda), 0) \mathrel{\sim\doteq} (0, \lambda, 0).$
 
 *Proof.*
 
-1. Suppose that $((0, \lambda), 0)$ is $(0, \lambda, 0).$
-2. $(0, \lambda)$ is $0,$ and $(0)$ is $(\lambda, 0)$ [C7, part 1, from left to right, from the supposition 1].
-3. $(0, \lambda)$ is $0$ [by $\curlywedge$ elimination, from above].
+1. Suppose that $((0, \lambda), 0) \doteq (0, \lambda, 0).$
+2. $(0, \lambda) \doteq 0 \curlywedge (0) \doteq (\lambda, 0)$ [C7, part 1, from left to right, from the supposition 1].
+3. $(0, \lambda) \doteq 0$ [by $\curlywedge$ elimination, from above].
 4. $(0, \lambda)$ is a tuple [T1].
-5. If $(0, \lambda)$ is a tuple, then $(0, \lambda)$ is not a number [G1].
-6. $(0, \lambda)$ is not a number [by $\Rightarrow$ elimination, from 5 and 4].
+5. $(0, \lambda) \text{ is a tuple} \Rightarrow \sim\negthinspace ((0, \lambda) \text{ is a number})$ [G1].
+6. $\sim\negthinspace ((0, \lambda) \text{ is a number})$ [by $\Rightarrow$ elimination, from 5 and 4].
 7. $0$ is a number [N1].
 8. $(0, \lambda)$ is a number [equality, from 3 and 7].
-9. $\sharp$ [by $\Rightarrow$ elimination, from 6 (definitional) and 8].
-10. $((0, \lambda), 0)$ is not $(0, \lambda, 0)$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
+9. $\sharp$ [by $\Rightarrow$ elimination, from 6 and 8].
+10. $((0, \lambda), 0) \mathrel{\sim\doteq} (0, \lambda, 0)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1]. ∎
 
 **C8 (when two things are different).**
 
-1. If $X$ is not $Y,$ then $Y$ is not $X.$
-2. If $P(X),$ and $\sim\negthinspace P(Y),$ then $X$ is not $Y.$
-3. No tuple is $0.$
+1. $X \mathrel{\sim\doteq} Y \Rightarrow Y \mathrel{\sim\doteq} X.$
+2. $P(X) \curlywedge \sim\negthinspace P(Y) \Rightarrow X \mathrel{\sim\doteq} Y.$
+3. $L \mathrel{\sim\doteq} 0.$
 
 *Proof of part 1.*
 
-1. Let $X$ and $Y$ be anything, and suppose that $X$ is not $Y.$
-2. Suppose that $Y$ is $X.$
-3. $X$ is $Y$ [equality, from the supposition 2].
-4. $\sharp$ [by $\Rightarrow$ elimination, from the supposition 1 (definitional) and 3].
-5. $Y$ is not $X$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
-6. If $X$ is not $Y,$ then $Y$ is not $X$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
-7. This holds for all $X$ and $Y$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+1. Let $X$ and $Y$ be anything, and suppose that $X \mathrel{\sim\doteq} Y.$
+2. Suppose that $Y \doteq X.$
+3. $X \doteq Y$ [equality, from the supposition 2].
+4. $\sharp$ [by $\Rightarrow$ elimination, from the supposition 1 and 3].
+5. $Y \mathrel{\sim\doteq} X$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+6. $X \mathrel{\sim\doteq} Y \Rightarrow Y \mathrel{\sim\doteq} X$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+7. $\bigwedge X\ \bigwedge Y\ (X \mathrel{\sim\doteq} Y \Rightarrow Y \mathrel{\sim\doteq} X)$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
 *Proof of part 2.*
 
-1. Let $X$ and $Y$ be anything, and suppose that $P(X),$ and $\sim\negthinspace P(Y).$
-2. Suppose that $X$ is $Y.$
+1. Let $X$ and $Y$ be anything, and suppose that $P(X) \curlywedge \sim\negthinspace P(Y).$
+2. Suppose that $X \doteq Y.$
 3. $P(Y)$ [by $\curlywedge$ elimination on the supposition 1, then equality, from the supposition 2].
 4. $\sharp$ [by $\curlywedge$ elimination on the supposition 1, then $\Rightarrow$ elimination, from 3].
-5. $X$ is not $Y$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2].
-6. If $P(X),$ and $\sim\negthinspace P(Y),$ then $X$ is not $Y$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
-7. This holds for all $X$ and $Y$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+5. $X \mathrel{\sim\doteq} Y$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+6. $P(X) \curlywedge \sim\negthinspace P(Y) \Rightarrow X \mathrel{\sim\doteq} Y$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+7. $\bigwedge X\ \bigwedge Y\ (P(X) \curlywedge \sim\negthinspace P(Y) \Rightarrow X \mathrel{\sim\doteq} Y)$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
 *Proof of part 3.*
 
 1. Let $L$ be any tuple.
 2. $0$ is a number [N1].
-3. If $0$ is a number, then $0$ is not a tuple [G1].
-4. $0$ is not a tuple [by $\Rightarrow$ elimination, from 3 and 2].
-5. $L$ is not $0$ [part 2, where $P(X)$ is: $X$ is a tuple, from 1 and 4].
-6. No tuple is $0$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+3. $0 \text{ is a number} \Rightarrow \sim\negthinspace (0 \text{ is a tuple})$ [G1].
+4. $\sim\negthinspace (0 \text{ is a tuple})$ [by $\Rightarrow$ elimination, from 3 and 2].
+5. $L \mathrel{\sim\doteq} 0$ [part 2, where $P(X)$ is: $X$ is a tuple, from 1 and 4].
+6. $\bigwedge L\ L \mathrel{\sim\doteq} 0$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
-**C9 (same or not the same).** For all $X$ and $Y,$ $X$ is $Y,$ or $X$ is not $Y.$
+**C9 (same or not the same).** $X \doteq Y \curlyvee X \mathrel{\sim\doteq} Y.$
 
-The proof has four parts, where $H(X)$ is: for every $Y,$ $X$ is $Y,$ or $X$ is not $Y$:
+The proof has four parts, where $H(X)$ is: $\bigwedge Y\ (X \doteq Y \curlyvee X \mathrel{\sim\doteq} Y)$:
 
-1. For all numbers $j$ and $k,$ $j$ is $k,$ or $j$ is not $k.$
-2. If $X$ is not a tuple, then $H(X).$
-3. If $H(X)$ and $H(L),$ then $H(X :: L).$
-4. $H(X)$ for every $X.$
+1. $\bigwedge j\ \bigwedge k\ (j \doteq k \curlyvee j \mathrel{\sim\doteq} k).$
+2. $\sim\negthinspace (X \text{ is a tuple}) \Rightarrow H(X).$
+3. $H(X) \curlywedge H(L) \Rightarrow H(X :: L).$
+4. $\bigwedge X\ H(X).$
 
-*Proof of part 1.* By N2, where $H'(j)$ is: for every number $k,$ $j$ is $k,$ or $j$ is not $k.$
+*Proof of part 1.* By N2, where $H'(j)$ is: $\bigwedge k\ (j \doteq k \curlyvee j \mathrel{\sim\doteq} k).$
 
 1. *Base.*
    1. Let $k$ be any number.
-   2. $k$ is $0,$ or $k$ is $l\texttt{+1}$ for some $l$ [C1].
-   3. Case: $k$ is $0.$
-      1. $0$ is $k$ [equality, from the case 1.3], so $0$ is $k,$ or $0$ is not $k$ [by $\curlyvee$ introduction].
-   4. Case: $k$ is $l\texttt{+1}$ for some $l.$ Take such an $l.$
-      1. $l\texttt{+1}$ is not $0$ [C2], so $k$ is not $0$ [equality, with the case 1.4], so $0$ is not $k$ [C8, part 1], so $0$ is $k,$ or $0$ is not $k$ [by $\curlyvee$ introduction].
-      2. $0$ is $k,$ or $0$ is not $k$ [by $\bigvee$ elimination, which ends the choice in 1.4, from above. The letter $l$ is not free in this statement].
-   5. $0$ is $k,$ or $0$ is not $k$ [by $\curlyvee$ elimination on 1.2. Both cases end with this statement: 1.3.1 and 1.4.2].
+   2. $k \doteq 0 \curlyvee \bigvee l\ k \doteq l\texttt{+1}$ [C1].
+   3. Case: $k \doteq 0.$
+      1. $0 \doteq k$ [equality, from the case 1.3], so $0 \doteq k \curlyvee 0 \mathrel{\sim\doteq} k$ [by $\curlyvee$ introduction].
+   4. Case: $\bigvee l\ k \doteq l\texttt{+1}.$ Take such an $l.$
+      1. $l\texttt{+1} \mathrel{\sim\doteq} 0$ [C2], so $k \mathrel{\sim\doteq} 0$ [equality, with the case 1.4], so $0 \mathrel{\sim\doteq} k$ [C8, part 1], so $0 \doteq k \curlyvee 0 \mathrel{\sim\doteq} k$ [by $\curlyvee$ introduction].
+      2. $0 \doteq k \curlyvee 0 \mathrel{\sim\doteq} k$ [by $\bigvee$ elimination, which ends the choice in 1.4, from above. The letter $l$ is not free in this statement].
+   5. $0 \doteq k \curlyvee 0 \mathrel{\sim\doteq} k$ [by $\curlyvee$ elimination on 1.2. Both cases end with this statement: 1.3.1 and 1.4.2].
    6. $H'(0)$ [by $\bigwedge$ introduction, from above, announced in 1.1].
 2. *Step.*
    1. Let $j$ be any number, and suppose that $H'(j)$ (the induction hypothesis).
    2. Let $k$ be any number.
-   3. $k$ is $0,$ or $k$ is $l\texttt{+1}$ for some $l$ [C1].
-   4. Case: $k$ is $0.$
-      1. $j\texttt{+1}$ is not $0$ [C2], so $j\texttt{+1}$ is not $k$ [equality, with the case 2.4], so $j\texttt{+1}$ is $k,$ or $j\texttt{+1}$ is not $k$ [by $\curlyvee$ introduction].
-   5. Case: $k$ is $l\texttt{+1}$ for some $l.$ Take such an $l.$
-      1. $j$ is $l,$ or $j$ is not $l$ [by $\bigwedge$ elimination, with $l$ for $k,$ from the supposition 2.1].
-      2. Case: $j$ is $l.$
-         1. $j\texttt{+1}$ is $k$ [equality, from the case 2.5.2 and the case 2.5], so $j\texttt{+1}$ is $k,$ or $j\texttt{+1}$ is not $k$ [by $\curlyvee$ introduction].
-      3. Case: $j$ is not $l.$
-         1. Suppose that $j\texttt{+1}$ is $k.$
-         2. $j\texttt{+1}$ is $l\texttt{+1}$ [equality, from the supposition 2.5.3.1 and the choice in 2.5].
-         3. $j$ is $l$ [C3, from above].
-         4. $\sharp$ [by $\Rightarrow$ elimination, from the case 2.5.3 (definitional) and 2.5.3.3].
-         5. $j\texttt{+1}$ is not $k$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 2.5.3.1].
-         6. $j\texttt{+1}$ is $k,$ or $j\texttt{+1}$ is not $k$ [by $\curlyvee$ introduction, from above].
-      4. $j\texttt{+1}$ is $k,$ or $j\texttt{+1}$ is not $k$ [by $\curlyvee$ elimination on 2.5.1. Both cases end with this statement: 2.5.2.1 and 2.5.3.6].
-      5. $j\texttt{+1}$ is $k,$ or $j\texttt{+1}$ is not $k$ [by $\bigvee$ elimination, which ends the choice in 2.5, from above. The letter $l$ is not free in this statement].
-   6. $j\texttt{+1}$ is $k,$ or $j\texttt{+1}$ is not $k$ [by $\curlyvee$ elimination on 2.3. Both cases end with this statement: 2.4.1 and 2.5.5].
+   3. $k \doteq 0 \curlyvee \bigvee l\ k \doteq l\texttt{+1}$ [C1].
+   4. Case: $k \doteq 0.$
+      1. $j\texttt{+1} \mathrel{\sim\doteq} 0$ [C2], so $j\texttt{+1} \mathrel{\sim\doteq} k$ [equality, with the case 2.4], so $j\texttt{+1} \doteq k \curlyvee j\texttt{+1} \mathrel{\sim\doteq} k$ [by $\curlyvee$ introduction].
+   5. Case: $\bigvee l\ k \doteq l\texttt{+1}.$ Take such an $l.$
+      1. $j \doteq l \curlyvee j \mathrel{\sim\doteq} l$ [by $\bigwedge$ elimination, with $l$ for $k,$ from the supposition 2.1].
+      2. Case: $j \doteq l.$
+         1. $j\texttt{+1} \doteq k$ [equality, from the case 2.5.2 and the case 2.5], so $j\texttt{+1} \doteq k \curlyvee j\texttt{+1} \mathrel{\sim\doteq} k$ [by $\curlyvee$ introduction].
+      3. Case: $j \mathrel{\sim\doteq} l.$
+         1. Suppose that $j\texttt{+1} \doteq k.$
+         2. $j\texttt{+1} \doteq l\texttt{+1}$ [equality, from the supposition 2.5.3.1 and the choice in 2.5].
+         3. $j \doteq l$ [C3, from above].
+         4. $\sharp$ [by $\Rightarrow$ elimination, from the case 2.5.3 and 2.5.3.3].
+         5. $j\texttt{+1} \mathrel{\sim\doteq} k$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.5.3.1].
+         6. $j\texttt{+1} \doteq k \curlyvee j\texttt{+1} \mathrel{\sim\doteq} k$ [by $\curlyvee$ introduction, from above].
+      4. $j\texttt{+1} \doteq k \curlyvee j\texttt{+1} \mathrel{\sim\doteq} k$ [by $\curlyvee$ elimination on 2.5.1. Both cases end with this statement: 2.5.2.1 and 2.5.3.6].
+      5. $j\texttt{+1} \doteq k \curlyvee j\texttt{+1} \mathrel{\sim\doteq} k$ [by $\bigvee$ elimination, which ends the choice in 2.5, from above. The letter $l$ is not free in this statement].
+   6. $j\texttt{+1} \doteq k \curlyvee j\texttt{+1} \mathrel{\sim\doteq} k$ [by $\curlyvee$ elimination on 2.3. Both cases end with this statement: 2.4.1 and 2.5.5].
    7. $H'(j\texttt{+1})$ [by $\bigwedge$ introduction, from above, announced in 2.2].
-   8. If $H'(j),$ then $H'(j\texttt{+1})$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
-   9. For every $j,$ if $H'(j),$ then $H'(j\texttt{+1})$ [by $\bigwedge$ introduction, from above, announced in 2.1].
-3. $H'(j)$ for every number $j$ [N2, from 1.6 and 2.9]. ∎
+   8. $H'(j) \Rightarrow H'(j\texttt{+1})$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   9. $\bigwedge j\ (H'(j) \Rightarrow H'(j\texttt{+1}))$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. $\bigwedge j\ H'(j)$ [N2, from 1.6 and 2.9]. ∎
 
 *Proof of part 2.*
 
-1. Let $X$ be anything, and suppose that $X$ is not a tuple.
+1. Let $X$ be anything, and suppose that $\sim\negthinspace (X \text{ is a tuple}).$
 2. Let $Y$ be anything.
-3. $X$ is a number, or $X$ is a sign [G1, from the supposition 1].
+3. $X \text{ is a number} \curlyvee X \text{ is a sign}$ [G1, from the supposition 1].
 4. Case: $X$ is a number.
-   1. $Y$ is a number, or $Y$ is not a number [G1].
+   1. $Y \text{ is a number} \curlyvee \sim\negthinspace (Y \text{ is a number})$ [G1].
    2. Case: $Y$ is a number.
-      1. $X$ is $Y,$ or $X$ is not $Y$ [part 1, from the case 4 and the case 4.2].
-   3. Case: $Y$ is not a number.
-      1. $X$ is not $Y$ [C8, part 2, where $P(X)$ is: $X$ is a number, from the case 4 and the case 4.3].
-      2. $X$ is $Y,$ or $X$ is not $Y$ [by $\curlyvee$ introduction, from above].
-   4. $X$ is $Y,$ or $X$ is not $Y$ [by $\curlyvee$ elimination on 4.1. Both cases end with this statement: 4.2.1 and 4.3.2].
+      1. $X \doteq Y \curlyvee X \mathrel{\sim\doteq} Y$ [part 1, from the case 4 and the case 4.2].
+   3. Case: $\sim\negthinspace (Y \text{ is a number}).$
+      1. $X \mathrel{\sim\doteq} Y$ [C8, part 2, where $P(X)$ is: $X$ is a number, from the case 4 and the case 4.3].
+      2. $X \doteq Y \curlyvee X \mathrel{\sim\doteq} Y$ [by $\curlyvee$ introduction, from above].
+   4. $X \doteq Y \curlyvee X \mathrel{\sim\doteq} Y$ [by $\curlyvee$ elimination on 4.1. Both cases end with this statement: 4.2.1 and 4.3.2].
 5. Case: $X$ is a sign.
-   1. $Y$ is a sign, or $Y$ is not a sign [G1].
+   1. $Y \text{ is a sign} \curlyvee \sim\negthinspace (Y \text{ is a sign})$ [G1].
    2. Case: $Y$ is a sign.
-      1. $X$ is $Y,$ or $X$ is not $Y$ [S1, from the case 5 and the case 5.2].
-   3. Case: $Y$ is not a sign.
-      1. $X$ is not $Y$ [C8, part 2, where $P(X)$ is: $X$ is a sign, from the case 5 and the case 5.3].
-      2. $X$ is $Y,$ or $X$ is not $Y$ [by $\curlyvee$ introduction, from above].
-   4. $X$ is $Y,$ or $X$ is not $Y$ [by $\curlyvee$ elimination on 5.1. Both cases end with this statement: 5.2.1 and 5.3.2].
-6. $X$ is $Y,$ or $X$ is not $Y$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.4 and 5.4].
+      1. $X \doteq Y \curlyvee X \mathrel{\sim\doteq} Y$ [S1, from the case 5 and the case 5.2].
+   3. Case: $\sim\negthinspace (Y \text{ is a sign}).$
+      1. $X \mathrel{\sim\doteq} Y$ [C8, part 2, where $P(X)$ is: $X$ is a sign, from the case 5 and the case 5.3].
+      2. $X \doteq Y \curlyvee X \mathrel{\sim\doteq} Y$ [by $\curlyvee$ introduction, from above].
+   4. $X \doteq Y \curlyvee X \mathrel{\sim\doteq} Y$ [by $\curlyvee$ elimination on 5.1. Both cases end with this statement: 5.2.1 and 5.3.2].
+6. $X \doteq Y \curlyvee X \mathrel{\sim\doteq} Y$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.4 and 5.4].
 7. $H(X)$ [by $\bigwedge$ introduction, from above, announced in 2].
-8. If $X$ is not a tuple, then $H(X)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
-9. For every $X,$ if $X$ is not a tuple, then $H(X)$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+8. $\sim\negthinspace (X \text{ is a tuple}) \Rightarrow H(X)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+9. $\bigwedge X\ (\sim\negthinspace (X \text{ is a tuple}) \Rightarrow H(X))$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
 *Proof of part 3.*
 
-1. Let $X$ be anything and $L$ any tuple, and suppose that $H(X)$ and $H(L).$
+1. Let $X$ be anything and $L$ any tuple, and suppose that $H(X) \curlywedge H(L).$
 2. Let $Y$ be anything.
-3. $Y$ is a tuple, or $Y$ is not a tuple [G1].
+3. $Y \text{ is a tuple} \curlyvee \sim\negthinspace (Y \text{ is a tuple})$ [G1].
 4. Case: $Y$ is a tuple.
-   1. $Y$ is $\varepsilon,$ or $Y$ is $Z :: M$ for some $Z$ and $M$ [C5, from the case 4].
-   2. Case: $Y$ is $\varepsilon.$
-      1. $X :: L$ is not $\varepsilon$ [C6], so $X :: L$ is not $Y$ [equality, with the case 4.2], so $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ introduction].
-   3. Case: $Y$ is $Z :: M$ for some $Z$ and $M.$ Take such $Z$ and $M.$
-      1. $X :: L$ is $Z :: M$ if and only if $X$ is $Z,$ and $L$ is $M$ [C7, part 1], so $X :: L$ is $Y$ if and only if $X$ is $Z,$ and $L$ is $M$ [equality, with the case 4.3].
-      2. $X$ is $Z,$ or $X$ is not $Z$ [by $\curlywedge$ elimination on the supposition 1, then $\bigwedge$ elimination, with $Z$ for $Y$].
-      3. $L$ is $M,$ or $L$ is not $M$ [by $\curlywedge$ elimination on the supposition 1, then $\bigwedge$ elimination, with $M$ for $Y$].
-      4. Case: $X$ is $Z.$
-         1. Case: $L$ is $M.$
-            1. $X$ is $Z,$ and $L$ is $M$ [by $\curlywedge$ introduction, from the case 4.3.4 and the case 4.3.4.1].
-            2. $X :: L$ is $Y$ [by $\curlywedge$ elimination on 4.3.1, then $\Rightarrow$ elimination, from 4.3.4.1.1].
-            3. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ introduction, from above].
-         2. Case: $L$ is not $M.$
-            1. Suppose that $X :: L$ is $Y.$
-            2. $X$ is $Z,$ and $L$ is $M$ [by $\curlywedge$ elimination on 4.3.1, then $\Rightarrow$ elimination, from the supposition 4.3.4.2.1].
-            3. $L$ is $M$ [by $\curlywedge$ elimination, from above].
-            4. $\sharp$ [by $\Rightarrow$ elimination, from the case 4.3.4.2 (definitional) and 4.3.4.2.3].
-            5. $X :: L$ is not $Y$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 4.3.4.2.1].
-            6. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ introduction, from above].
-         3. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ elimination on 4.3.3. Both cases end with this statement: 4.3.4.1.3 and 4.3.4.2.6].
-      5. Case: $X$ is not $Z.$
-         1. Suppose that $X :: L$ is $Y.$
-         2. $X$ is $Z,$ and $L$ is $M$ [by $\curlywedge$ elimination on 4.3.1, then $\Rightarrow$ elimination, from the supposition 4.3.5.1].
-         3. $X$ is $Z$ [by $\curlywedge$ elimination, from above].
-         4. $\sharp$ [by $\Rightarrow$ elimination, from the case 4.3.5 (definitional) and 4.3.5.3].
-         5. $X :: L$ is not $Y$ [by definitional $\Rightarrow$ introduction, from above, which discharges the supposition 4.3.5.1].
-         6. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ introduction, from above].
-      6. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ elimination on 4.3.2. Both cases end with this statement: 4.3.4.3 and 4.3.5.6].
-      7. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\bigvee$ elimination, twice, which ends the choice in 4.3, from above. The letters $Z$ and $M$ are not free in this statement].
-   4. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ elimination on 4.1. Both cases end with this statement: 4.2.1 and 4.3.7].
-5. Case: $Y$ is not a tuple.
-   1. $X :: L$ is a tuple [T1], so $X :: L$ is not $Y$ [C8, part 2, where $P(X)$ is: $X$ is a tuple, with the case 5], so $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ introduction].
-6. $X :: L$ is $Y,$ or $X :: L$ is not $Y$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.4 and 5.1].
+   1. $Y \doteq \varepsilon \curlyvee \bigvee Z\ \bigvee M\ Y \doteq Z :: M$ [C5, from the case 4].
+   2. Case: $Y \doteq \varepsilon.$
+      1. $X :: L \mathrel{\sim\doteq} \varepsilon$ [C6], so $X :: L \mathrel{\sim\doteq} Y$ [equality, with the case 4.2], so $X :: L \doteq Y \curlyvee X :: L \mathrel{\sim\doteq} Y$ [by $\curlyvee$ introduction].
+   3. Case: $\bigvee Z\ \bigvee M\ Y \doteq Z :: M.$ Take such $Z$ and $M.$
+      1. $X :: L \doteq Z :: M \Leftrightarrow X \doteq Z \curlywedge L \doteq M$ [C7, part 1], so $X :: L \doteq Y \Leftrightarrow X \doteq Z \curlywedge L \doteq M$ [equality, with the case 4.3].
+      2. $X \doteq Z \curlyvee X \mathrel{\sim\doteq} Z$ [by $\curlywedge$ elimination on the supposition 1, then $\bigwedge$ elimination, with $Z$ for $Y$].
+      3. $L \doteq M \curlyvee L \mathrel{\sim\doteq} M$ [by $\curlywedge$ elimination on the supposition 1, then $\bigwedge$ elimination, with $M$ for $Y$].
+      4. Case: $X \doteq Z.$
+         1. Case: $L \doteq M.$
+            1. $X \doteq Z \curlywedge L \doteq M$ [by $\curlywedge$ introduction, from the case 4.3.4 and the case 4.3.4.1].
+            2. $X :: L \doteq Y$ [by $\curlywedge$ elimination on 4.3.1, then $\Rightarrow$ elimination, from 4.3.4.1.1].
+            3. $X :: L \doteq Y \curlyvee X :: L \mathrel{\sim\doteq} Y$ [by $\curlyvee$ introduction, from above].
+         2. Case: $L \mathrel{\sim\doteq} M.$
+            1. Suppose that $X :: L \doteq Y.$
+            2. $X \doteq Z \curlywedge L \doteq M$ [by $\curlywedge$ elimination on 4.3.1, then $\Rightarrow$ elimination, from the supposition 4.3.4.2.1].
+            3. $L \doteq M$ [by $\curlywedge$ elimination, from above].
+            4. $\sharp$ [by $\Rightarrow$ elimination, from the case 4.3.4.2 and 4.3.4.2.3].
+            5. $X :: L \mathrel{\sim\doteq} Y$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 4.3.4.2.1].
+            6. $X :: L \doteq Y \curlyvee X :: L \mathrel{\sim\doteq} Y$ [by $\curlyvee$ introduction, from above].
+         3. $X :: L \doteq Y \curlyvee X :: L \mathrel{\sim\doteq} Y$ [by $\curlyvee$ elimination on 4.3.3. Both cases end with this statement: 4.3.4.1.3 and 4.3.4.2.6].
+      5. Case: $X \mathrel{\sim\doteq} Z.$
+         1. Suppose that $X :: L \doteq Y.$
+         2. $X \doteq Z \curlywedge L \doteq M$ [by $\curlywedge$ elimination on 4.3.1, then $\Rightarrow$ elimination, from the supposition 4.3.5.1].
+         3. $X \doteq Z$ [by $\curlywedge$ elimination, from above].
+         4. $\sharp$ [by $\Rightarrow$ elimination, from the case 4.3.5 and 4.3.5.3].
+         5. $X :: L \mathrel{\sim\doteq} Y$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 4.3.5.1].
+         6. $X :: L \doteq Y \curlyvee X :: L \mathrel{\sim\doteq} Y$ [by $\curlyvee$ introduction, from above].
+      6. $X :: L \doteq Y \curlyvee X :: L \mathrel{\sim\doteq} Y$ [by $\curlyvee$ elimination on 4.3.2. Both cases end with this statement: 4.3.4.3 and 4.3.5.6].
+      7. $X :: L \doteq Y \curlyvee X :: L \mathrel{\sim\doteq} Y$ [by $\bigvee$ elimination, twice, which ends the choice in 4.3, from above. The letters $Z$ and $M$ are not free in this statement].
+   4. $X :: L \doteq Y \curlyvee X :: L \mathrel{\sim\doteq} Y$ [by $\curlyvee$ elimination on 4.1. Both cases end with this statement: 4.2.1 and 4.3.7].
+5. Case: $\sim\negthinspace (Y \text{ is a tuple}).$
+   1. $X :: L$ is a tuple [T1], so $X :: L \mathrel{\sim\doteq} Y$ [C8, part 2, where $P(X)$ is: $X$ is a tuple, with the case 5], so $X :: L \doteq Y \curlyvee X :: L \mathrel{\sim\doteq} Y$ [by $\curlyvee$ introduction].
+6. $X :: L \doteq Y \curlyvee X :: L \mathrel{\sim\doteq} Y$ [by $\curlyvee$ elimination on 3. Both cases end with this statement: 4.4 and 5.1].
 7. $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 2].
-8. If $H(X)$ and $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
-9. For every $X$ and every tuple $L,$ if $H(X)$ and $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
+8. $H(X) \curlywedge H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
+9. $\bigwedge X\ \bigwedge L\ (H(X) \curlywedge H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, from above, announced in 1]. ∎
 
 *Proof of part 4.*
 
 1. *The empty tuple.*
    1. Let $Y$ be anything.
-   2. $Y$ is a tuple, or $Y$ is not a tuple [G1].
+   2. $Y \text{ is a tuple} \curlyvee \sim\negthinspace (Y \text{ is a tuple})$ [G1].
    3. Case: $Y$ is a tuple.
-      1. $Y$ is $\varepsilon,$ or $Y$ is $Z :: M$ for some $Z$ and $M$ [C5, from the case 1.3].
-      2. Case: $Y$ is $\varepsilon.$
-         1. $\varepsilon$ is $Y$ [equality, from the case 1.3.2], so $\varepsilon$ is $Y,$ or $\varepsilon$ is not $Y$ [by $\curlyvee$ introduction].
-      3. Case: $Y$ is $Z :: M$ for some $Z$ and $M.$ Take such $Z$ and $M.$
-         1. $Z :: M$ is not $\varepsilon$ [C6], so $Y$ is not $\varepsilon$ [equality, with the case 1.3.3], so $\varepsilon$ is not $Y$ [C8, part 1], so $\varepsilon$ is $Y,$ or $\varepsilon$ is not $Y$ [by $\curlyvee$ introduction].
-         2. $\varepsilon$ is $Y,$ or $\varepsilon$ is not $Y$ [by $\bigvee$ elimination, twice, which ends the choice in 1.3.3, from above. The letters $Z$ and $M$ are not free in this statement].
-      4. $\varepsilon$ is $Y,$ or $\varepsilon$ is not $Y$ [by $\curlyvee$ elimination on 1.3.1. Both cases end with this statement: 1.3.2.1 and 1.3.3.2].
-   4. Case: $Y$ is not a tuple.
-      1. $\varepsilon$ is a tuple [T1], so $\varepsilon$ is not $Y$ [C8, part 2, where $P(X)$ is: $X$ is a tuple, with the case 1.4], so $\varepsilon$ is $Y,$ or $\varepsilon$ is not $Y$ [by $\curlyvee$ introduction].
-   5. $\varepsilon$ is $Y,$ or $\varepsilon$ is not $Y$ [by $\curlyvee$ elimination on 1.2. Both cases end with this statement: 1.3.4 and 1.4.1].
+      1. $Y \doteq \varepsilon \curlyvee \bigvee Z\ \bigvee M\ Y \doteq Z :: M$ [C5, from the case 1.3].
+      2. Case: $Y \doteq \varepsilon.$
+         1. $\varepsilon \doteq Y$ [equality, from the case 1.3.2], so $\varepsilon \doteq Y \curlyvee \varepsilon \mathrel{\sim\doteq} Y$ [by $\curlyvee$ introduction].
+      3. Case: $\bigvee Z\ \bigvee M\ Y \doteq Z :: M.$ Take such $Z$ and $M.$
+         1. $Z :: M \mathrel{\sim\doteq} \varepsilon$ [C6], so $Y \mathrel{\sim\doteq} \varepsilon$ [equality, with the case 1.3.3], so $\varepsilon \mathrel{\sim\doteq} Y$ [C8, part 1], so $\varepsilon \doteq Y \curlyvee \varepsilon \mathrel{\sim\doteq} Y$ [by $\curlyvee$ introduction].
+         2. $\varepsilon \doteq Y \curlyvee \varepsilon \mathrel{\sim\doteq} Y$ [by $\bigvee$ elimination, twice, which ends the choice in 1.3.3, from above. The letters $Z$ and $M$ are not free in this statement].
+      4. $\varepsilon \doteq Y \curlyvee \varepsilon \mathrel{\sim\doteq} Y$ [by $\curlyvee$ elimination on 1.3.1. Both cases end with this statement: 1.3.2.1 and 1.3.3.2].
+   4. Case: $\sim\negthinspace (Y \text{ is a tuple}).$
+      1. $\varepsilon$ is a tuple [T1], so $\varepsilon \mathrel{\sim\doteq} Y$ [C8, part 2, where $P(X)$ is: $X$ is a tuple, with the case 1.4], so $\varepsilon \doteq Y \curlyvee \varepsilon \mathrel{\sim\doteq} Y$ [by $\curlyvee$ introduction].
+   5. $\varepsilon \doteq Y \curlyvee \varepsilon \mathrel{\sim\doteq} Y$ [by $\curlyvee$ elimination on 1.2. Both cases end with this statement: 1.3.4 and 1.4.1].
    6. $H(\varepsilon)$ [by $\bigwedge$ introduction, from above, announced in 1.1].
 2. *First components that are not tuples.*
-   1. Let $X$ be anything and $L$ any tuple, and suppose that $X$ is not a tuple, and that $H(L).$
+   1. Let $X$ be anything and $L$ any tuple, and suppose that $\sim\negthinspace (X \text{ is a tuple}) \curlywedge H(L).$
    2. $H(X)$ [by $\curlywedge$ elimination on the supposition 2.1, then part 2].
    3. $H(X :: L)$ [by $\curlywedge$ elimination on the supposition 2.1, then part 3, from 2.2].
-   4. If $X$ is not a tuple, and $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
-   5. For every $X$ and every tuple $L,$ if $X$ is not a tuple, and $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, from above, announced in 2.1].
-3. For all tuples $X$ and $L,$ if $H(X)$ and $H(L),$ then $H(X :: L)$ [part 3].
-4. $H(L)$ for every tuple $L$ [T2, from 1.6, 2.5 and 3].
+   4. $\sim\negthinspace (X \text{ is a tuple}) \curlywedge H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1].
+   5. $\bigwedge X\ \bigwedge L\ (\sim\negthinspace (X \text{ is a tuple}) \curlywedge H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, from above, announced in 2.1].
+3. $\bigwedge M\ \bigwedge L\ (H(M) \curlywedge H(L) \Rightarrow H(M :: L))$ [part 3, with $M$ for $X$].
+4. $\bigwedge L\ H(L)$ [T2, from 1.6, 2.5 and 3].
 5. Let $X$ be anything.
-6. $X$ is a tuple, or $X$ is not a tuple [G1].
+6. $X \text{ is a tuple} \curlyvee \sim\negthinspace (X \text{ is a tuple})$ [G1].
 7. Case: $X$ is a tuple.
    1. $H(X)$ [by $\bigwedge$ elimination, with $X$ for $L,$ from 4 and the case 7].
-8. Case: $X$ is not a tuple.
+8. Case: $\sim\negthinspace (X \text{ is a tuple}).$
    1. $H(X)$ [part 2, from the case 8].
 9. $H(X)$ [by $\curlyvee$ elimination on 6. Both cases end with this statement: 7.1 and 8.1].
-10. $H(X)$ for every $X$ [by $\bigwedge$ introduction, from above, announced in 5]. ∎
+10. $\bigwedge X\ H(X)$ [by $\bigwedge$ introduction, from above, announced in 5]. ∎
 
 #### 1.1.3.4 Defining conditions
 
@@ -3700,26 +3725,32 @@ $P$ is written with an abbreviation, the substitution is carried out in the stat
 **Example.** Let $P$ be the statement $\bigvee j\ j = k\texttt{+1}.$ Then $P[j/k]$ is the statement
 $\bigvee j'\ j' = j\texttt{+1}.$ It is not $\bigvee j\ j = j\texttt{+1},$ which is false.
 
-**C30 (substitution in a statement).** If $P$ is a statement, and $\sigma$ is a replacement, then $P[\sigma]$ is a statement.
+In the following proof, both kinds of equality occur. $P \doteq (X = Y)$ says that $P$ is the equation $X = Y.$ The
+parentheses only show what belongs together, and do not form a tuple. In $P \doteq \sharp,$ $\sharp$ is the
+statement, and not the mark.
 
-*Proof.* By C11, where $H(P)$ is: for every replacement $\sigma,$ if $P$ is a statement, then $P[\sigma]$ is
-a statement.
+**C30 (substitution in a statement).**
+$P \text{ is a statement} \curlywedge \sigma \text{ is a replacement} \Rightarrow P[\sigma] \text{ is a statement}.$
+
+*Proof.* By C11, where $H(P)$ is: for every replacement $\sigma,$
+$P \text{ is a statement} \Rightarrow P[\sigma] \text{ is a statement}.$
 
 1. Let $P$ be any tuple, and suppose that $H(Q)$ for every component $Q$ of $P$ that is a tuple (the induction hypothesis).
 2. Let $\sigma$ be any replacement, and suppose that $P$ is a statement.
-3. $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some $j$ and $Q,$ or $P$ is $\sharp$ [Definition 1.4, from the supposition 2].
-4. Case: $P$ is $X = Y$ for some terms $X$ and $Y$ of the same kind. Take such $X$ and $Y.$
+3. $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P \doteq (\bigwedge j\ Q) \curlyvee P \doteq (\bigvee j\ Q)$ for some $j$ and $Q,$ or $P \doteq \sharp$ [Definition 1.4, from the supposition 2].
+4. Case: $P \doteq (X = Y)$ for some terms $X$ and $Y$ of the same kind. Take such $X$ and $Y.$
    1. $X[\sigma]$ is a term of the same kind as $X$ [C22, part 2].
    2. $Y[\sigma]$ is a term of the same kind as $Y$ [C22, part 2].
    3. $X[\sigma]$ and $Y[\sigma]$ have the same kind [by $\curlywedge$ elimination on the choice in 4, then equality, from 4.1 and 4.2].
    4. $X[\sigma] = Y[\sigma]$ is a statement [Definition 1.4, from 4.1, 4.2 and 4.3].
-   5. $P[\sigma]$ is a statement [Definition 1.5, from above].
-   6. $P[\sigma]$ is a statement [by $\bigvee$ elimination, twice, which ends the choice in 4, from above. The letters $X$ and $Y$ are not free in this statement].
+   5. $P[\sigma] \doteq (X[\sigma] = Y[\sigma])$ [by $\curlywedge$ elimination on the choice in 4, then Definition 1.5].
+   6. $P[\sigma]$ is a statement [equality, from 4.4 and 4.5].
+   7. $P[\sigma]$ is a statement [by $\bigvee$ elimination, twice, which ends the choice in 4, from above. The letters $X$ and $Y$ are not free in this statement].
 5. Case: $P$ is a conjunction, a disjunction or an implication of some statements $Q$ and $R.$ Take such $Q$ and $R.$
    1. $Q$ is a component of $P$ [definition of *component*, from the choice in 5].
    2. $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 5, then Definition 1.4].
    3. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 1, 5.1 and 5.2].
-   4. If $Q$ is a statement, then $Q[\sigma]$ is a statement [by $\bigwedge$ elimination, from above].
+   4. $Q \text{ is a statement} \Rightarrow Q[\sigma] \text{ is a statement}$ [by $\bigwedge$ elimination, from above].
    5. $Q[\sigma]$ is a statement [by $\curlywedge$ elimination on the choice in 5, then $\Rightarrow$ elimination, from above].
    6. $R[\sigma]$ is a statement [the steps 5.1 to 5.5, with $R$ for $Q$].
    7. The conjunction of $Q[\sigma]$ and $R[\sigma]$ is a statement [Definition 1.4, from 5.5 and 5.6].
@@ -3727,23 +3758,23 @@ a statement.
    9. The implication of $Q[\sigma]$ and $R[\sigma]$ is a statement [Definition 1.4, from 5.5 and 5.6].
    10. $P[\sigma]$ is a statement [Definition 1.5, from 5.7, 5.8 and 5.9].
    11. $P[\sigma]$ is a statement [by $\bigvee$ elimination, twice, which ends the choice in 5, from above. The letters $Q$ and $R$ are not free in this statement].
-6. Case: $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some letter $j$ and some statement $Q.$ Take such $j$ and $Q.$
+6. Case: $P \doteq (\bigwedge j\ Q) \curlyvee P \doteq (\bigvee j\ Q)$ for some letter $j$ and some statement $Q.$ Take such $j$ and $Q.$
    1. The letter $i$ of Definition 1.5 has the kind of $j$ [Definition 1.5].
    2. $(j, i) :: \sigma$ is a replacement [definition of *replacement*, from above].
    3. $Q$ is a component of $P$ [definition of *component*, from the choice in 6].
    4. $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 6, then Definition 1.4].
    5. $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 1, 6.3 and 6.4].
-   6. If $Q$ is a statement, then $Q[(j, i) :: \sigma]$ is a statement [by $\bigwedge$ elimination, with $(j, i) :: \sigma$ for $\sigma,$ from 6.5 and 6.2].
+   6. $Q \text{ is a statement} \Rightarrow Q[(j, i) :: \sigma] \text{ is a statement}$ [by $\bigwedge$ elimination, with $(j, i) :: \sigma$ for $\sigma,$ from 6.5 and 6.2].
    7. $Q[(j, i) :: \sigma]$ is a statement [by $\curlywedge$ elimination on the choice in 6, then $\Rightarrow$ elimination, from above].
    8. $\bigwedge i\ Q[(j, i) :: \sigma]$ is a statement [Definition 1.4, from above].
    9. $\bigvee i\ Q[(j, i) :: \sigma]$ is a statement [Definition 1.4, from 6.7].
    10. $P[\sigma]$ is a statement [Definition 1.5, from 6.8 and 6.9].
    11. $P[\sigma]$ is a statement [by $\bigvee$ elimination, twice, which ends the choice in 6, from above. The letters $j$ and $Q$ are not free in this statement].
-7. Case: $P$ is $\sharp.$
-   1. $P[\sigma]$ is $\sharp$ [Definition 1.5, from the case 7].
-   2. $P[\sigma]$ is a statement [Definition 1.4, from above].
-8. $P[\sigma]$ is a statement [by $\curlyvee$ elimination on 3, three times. All cases end with this statement: 4.6, 5.11, 6.11 and 7.2].
-9. If $P$ is a statement, then $P[\sigma]$ is a statement [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
+7. Case: $P \doteq \sharp.$
+   1. $P[\sigma] \doteq \sharp$ [Definition 1.5, from the case 7].
+   2. $P[\sigma]$ is a statement [equality, from above, because $\sharp$ is a statement by Definition 1.4].
+8. $P[\sigma]$ is a statement [by $\curlyvee$ elimination on 3, three times. All cases end with this statement: 4.7, 5.11, 6.11 and 7.2].
+9. $P \text{ is a statement} \Rightarrow P[\sigma] \text{ is a statement}$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 2].
 10. $H(P)$ [by $\bigwedge$ introduction, from above, announced in 2].
 11. If $H(Q)$ for every component $Q$ of $P$ that is a tuple, then $H(P)$ [by $\Rightarrow$ introduction, from above, which discharges the supposition 1].
 12. This holds for every tuple $P$ [by $\bigwedge$ introduction, from above, announced in 1].

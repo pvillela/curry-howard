@@ -470,7 +470,8 @@ begins with "by".
   steps.
 - **Free letters.** A lemma with free letters is meant for all objects. So its proof ends with
   $\bigwedge$ introduction for these letters, or with the step that applies the induction.
-  The convention that a *given* or a fact may leave out *for every* is stated before it is first used (§1.1.1.3).
+  The convention that a *given* or a fact may leave out *for every* is stated before it is first used, in a section of its
+  own (§1.1.1.4). It is a convention about statements, and not about schematic letters.
 - **Induction.** The proof has a part *Base* and a part *Step*, each an indented list, or one part
   for each form of expressions. The property is stated in full before the first step or in it. Its form fits the
   steps: if they prove "for every $\sigma,$ if $P,$ then $Q$", it does not say "if $P,$ then for every $\sigma,$ $Q$".
@@ -728,6 +729,7 @@ and the rule is made general enough to cover similar passages.
 | $\sharp$ [by $\Rightarrow$ elimination, from 7 and 9], in the proof of C2, where step 7 says in one chain that $\varepsilon$ is a tuple and so not a number | "I can't see where ⇒ was introduced to be eliminated." The implication was hidden in *not*, and its origin in a short form. The same was true of the step that concludes a negation. | §6.4 (negations, a *given* and its use) |
 | C8, part 2, has no *for every*, but its proof ends with $\bigwedge$ introduction. | "Have you stated somewhere the convention for omitting quantifiers in English assertions?" It was stated only for the formal language. | §6.4 (free letters) |
 | *Definitional* in every step that uses a negation. | It was meant only for *is not* and *different from*, and only for the step that hides the implication. | §6.4 (negations) |
+| "The omitted quantifiers stand before the whole statement, and not only before a part of it." | Vague, and could lead to ill-formed formulas. A convention for a short form shows the full form in an example, with its parentheses. An attempt to cover every case was "over the top": a convention is stated in one sentence, and only for the simple case. | §6.4 (free letters) |
 
 ## 10. Decisions for the later chapters
 
