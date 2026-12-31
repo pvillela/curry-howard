@@ -327,6 +327,9 @@ The book speaks about things on several levels. The text always shows which one 
   our own.
 - $\bigwedge$ or $\bigvee$ before a letter for variables or expressions is an abbreviation, which §2.3
   of the book defines.
+- **Letters that carry a condition.** If the letter after $\bigwedge$ or $\bigvee$ stands only for some things, such as
+  $L$ for tuples, the condition is not written in the statement. The convention has its own label, shows the form
+  written out, and is recalled at the beginning of the section that uses it.
 
 ## 5. Examples
 
@@ -461,6 +464,8 @@ begins with "by".
 - **Everything that is opened is ended.** The step that ends it names the rule and what it ends. For a
   supposition, the step says that it *discharges* it, which is the standard term of natural deduction. The
   table at the end of this section shows the wording.
+- **Letters and suppositions.** *Let* and *Suppose that* do not stand in the same step, because they are ended by
+  different steps.
 - **After the end,** no step cites a step that depended on what has been ended.
 - **Cases.** Each case ends with the statement that is to be proved, written out. If a letter was
   chosen in the case, the choice is ended in the case too, and the step that ends the cases cites
@@ -476,7 +481,9 @@ begins with "by".
   for each form of expressions. The property is stated in full before the first step or in it. Its form fits the
   steps: if they prove "for every $\sigma,$ if $P,$ then $Q$", it does not say "if $P,$ then for every $\sigma,$ $Q$".
   *Step* ends with $\bigwedge k\ (P(k) \Rightarrow P(k + 1)).$ The last step names Induction or the
-  lemma that is used.
+  lemma that is used. If a proof says "by N2, where $H(k)$ is …", then N2 itself is stated with $H(k).$
+  The step that applies the induction does nothing else, and cites one step for each condition. So the case of $0$ or
+  $\varepsilon$ is a step of its own, even if it is only a part of a supposition.
 - **Difference.** That $X$ is not $Y$ is not concluded by *equality* from a property that only one of them has, or from
   $Y$ not being $X.$ C8 of the draft of section 1.1 is cited, with the property.
 - **Negations.** *Is not* and *different* hide an implication: that $X$ is not $Y$ means: if $X$ is $Y,$ then $\sharp.$
@@ -496,7 +503,7 @@ How a step ends what was opened:
 
 | Opened by | Ended by |
 |---|---|
-| Suppose that $P$ | [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.1] |
+| Suppose that $P$ | [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2] |
 | Let $k$ be any number | [by $\bigwedge$ introduction, from above, announced in 2.1] |
 | Take such a $k$ | [by $\bigvee$ elimination, which ends the choice in 2.1, from 2.5. The letter $k$ is not free in this statement] |
 | Case: $P$ | [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.6 and 4.2] |
@@ -532,16 +539,17 @@ The proofs of Lemmas 1.10, 1.12 and 2.1 of the book are the models. A small one 
 >    3. $0 + |t| = |t|$ [Lemma 1.2, part 1, with $|t|$ for $k$].
 >    4. $|\varepsilon\ t| = |\varepsilon| + |t|$ [equality, from 2.1, 2.2 and 2.3].
 > 3. *Step.*
->    1. Let $p$ be any object and $s$ any list, and suppose that $|s\ t| = |s| + |t|$ (the induction hypothesis).
->    2. $(p :: s)\ t = p :: (s\ t)$ [Definition 1.16].
->    3. $|p :: (s\ t)| = |s\ t| + 1$ [Definition 1.14].
->    4. $|(p :: s)\ t| = (|s| + |t|) + 1$ [equality, from 3.2, 3.3 and the supposition 3.1].
->    5. $|(p :: s)\ t| = (|s| + 1) + |t|$ [sums, from 3.4].
->    6. $|p :: s| = |s| + 1$ [Definition 1.14].
->    7. $|(p :: s)\ t| = |p :: s| + |t|$ [equality, from 3.5 and 3.6].
->    8. $P(s) \Rightarrow P(p :: s)$ [by $\Rightarrow$ introduction, which discharges the supposition 3.1].
->    9. $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s))$ [by $\bigwedge$ introduction, announced in 3.1].
-> 4. $\bigwedge s\ P(s)$ [Induction on lists (§1.1), from 2.4 and 3.9].
+>    1. Let $p$ be any object and $s$ any list.
+>    2. Suppose that $|s\ t| = |s| + |t|$ (the induction hypothesis).
+>    3. $(p :: s)\ t = p :: (s\ t)$ [Definition 1.16].
+>    4. $|p :: (s\ t)| = |s\ t| + 1$ [Definition 1.14].
+>    5. $|(p :: s)\ t| = (|s| + |t|) + 1$ [equality, from 3.3, 3.4 and the supposition 3.2].
+>    6. $|(p :: s)\ t| = (|s| + 1) + |t|$ [sums, from 3.5].
+>    7. $|p :: s| = |s| + 1$ [Definition 1.14].
+>    8. $|(p :: s)\ t| = |p :: s| + |t|$ [equality, from 3.6 and 3.7].
+>    9. $P(s) \Rightarrow P(p :: s)$ [by $\Rightarrow$ introduction, which discharges the supposition 3.2].
+>    10. $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s))$ [by $\bigwedge$ introduction, announced in 3.1].
+> 4. $\bigwedge s\ P(s)$ [Induction on lists (§1.1), from 2.4 and 3.10].
 > 5. $\bigwedge t \bigwedge s\ |s\ t| = |s| + |t|$ [by $\bigwedge$ introduction, announced in 1, from 4]. ∎
 
 ### 6.7 General lemmas
@@ -730,6 +738,10 @@ and the rule is made general enough to cover similar passages.
 | C8, part 2, has no *for every*, but its proof ends with $\bigwedge$ introduction. | "Have you stated somewhere the convention for omitting quantifiers in English assertions?" It was stated only for the formal language. | §6.4 (free letters) |
 | *Definitional* in every step that uses a negation. | It was meant only for *is not* and *different from*, and only for the step that hides the implication. | §6.4 (negations) |
 | "The omitted quantifiers stand before the whole statement, and not only before a part of it." | Vague, and could lead to ill-formed formulas. A convention for a short form shows the full form in an example, with its parentheses. An attempt to cover every case was "over the top": a convention is stated in one sentence, and only for the simple case. | §6.4 (free letters) |
+| "By N2, where $H(k)$ is …", in the proof of C1, while N2 said "something holds for $k$" | "C1 refers to $H(k)$ in N2, but N2 has no $H(k)$." N2 and T2 are now stated with $H.$ | §6.4 (induction) |
+| $\bigwedge L\ H(L),$ in C4 of the same draft | "The quantifier on $L$ doesn't constrain $L$ to be a tuple." It does by a convention, but this stood at the end of a paragraph on something else, and was not recalled where it is used. | §4.4 (letters that carry a condition) |
+| $\bigwedge L\ H(L)$ [by $\curlywedge$ elimination on the supposition 1, then T2, from 2.6 and 3.6], in the proof of C4 | "Too compressed." One of the conditions of T2 was hidden in the first rule of the bracket. | §6.4 (induction) |
+| "Let $Y$ be anything and $M$ any tuple, and suppose that $H(M),$" as step 2.1 of the proof of C5 | Confusing: step 2.3 discharged the supposition 2.1, and step 2.4 used 2.1 again, for the letters. | §6.4 (letters and suppositions) |
 
 ## 10. Decisions for the later chapters
 
