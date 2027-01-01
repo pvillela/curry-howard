@@ -11,6 +11,8 @@
 //   ordinaryWords below are not checked. The option --words prints their early occurrences, to be judged by reading;
 // - in a proof with numbered steps, a cited step exists and comes earlier, a case distinction cites
 //   the last step of each case, and a chain cites no numbered step (style-rules-type-first.md, section 6);
+// - in a proof with blocks, each block is ended once, by the step directly after it, and no step cites anything
+//   from a block that has ended (style-rules-type-first.md, section 6.1);
 // - a section with parts opens with a list of them, by their full headings;
 // - the label of a stipulation is not written in parentheses.
 //
@@ -248,11 +250,90 @@ const checkForce = (steps, say) => {
   }
   for (let n = before; n; n = parent(n)) closed(parent(n), n, at.get(n).line);
 };
+// Proofs with blocks (style-rules-type-first.md, section 6.1): the steps are numbered 1, 2, 3, and a block is a quote
+// in Markdown. The step directly after a block, or after the last of several cases, ends it. `rows` are the lines of
+// the proof with their depth. `intro` is the text before step 1.
+const checkBlocks = (rows, intro) => {
+  const phrases = { Suppose: "Rightarrow$ introduction", Any: "bigwedge$ introduction", Some: "bigvee$ elimination", Case: "curlyvee$ elimination" };
+  const names = { supposition: "Suppose", case: "Case", choice: "Some" };
+  const steps = [];
+  let blocks = []; // the blocks that are open
+  let gap = 0; // the smallest depth since the last step
+  const report = (list) => list.forEach((b) => say(b.line, `the block ${b.num} is not ended by the step directly after it`));
+  for (const { depth, text, line } of rows) {
+    const m = text.match(/^(\d+) (.*)/);
+    if (!m) {
+      if (text) say(line, "a line in a proof is not a step");
+      gap = Math.min(gap, depth);
+      continue;
+    }
+    const num = Number(m[1]);
+    const body = m[2].replace(/\$[^$]*\$/g, "$");
+    const before = steps.at(-1);
+    if (num != steps.length + 1) say(line, `step ${num} should have the number ${steps.length + 1}`);
+    const phrase = body.match(/^\*\*(Suppose|Any|Some|Case)\*\*/)?.[1];
+    // The blocks that are closed before this step. A case brings the cases directly before it with it.
+    const kept = Math.min(gap, depth);
+    const left = blocks.slice(kept);
+    report(left.slice(1));
+    let closed = left.length ? [...left[0].earlier, left[0]] : [];
+    blocks = blocks.slice(0, kept);
+    if (depth > kept) {
+      if (depth > kept + 1 || !phrase) say(line, `step ${num} begins a block without a phrase`);
+      const next = phrase == "Case" && closed.length && closed.every((b) => b.phrase == "Case");
+      blocks.push({ num, phrase, line, earlier: next ? closed : [] });
+      if (next) closed = [];
+    } else if (phrase) say(line, `the phrase in step ${num} does not begin a block`);
+    // The step that ends blocks.
+    const ends = (body.match(/which ends (\d+(?:, \d+)*(?: and \d+)?)/)?.[1].match(/\d+/g) ?? []).map(Number);
+    const due = closed.map((b) => b.num);
+    if (due.join() != ends.join())
+      say(line, `step ${num} ends ${ends.join(", ") || "no block"}, but the blocks directly before it are ${due.join(", ") || "none"}`);
+    else
+      for (const b of closed)
+        if (!m[2].includes(phrases[b.phrase])) say(line, `step ${num} ends the block ${b.num} by another rule than ${phrases[b.phrase]}`);
+    const step = { num, line, phrase, body, scope: blocks.map((b) => b.num) };
+    steps.push(step);
+    const heading = /^(?:\*[^*]+\*|We show)/.test(body);
+    if (!phrase && !heading && !body.includes("[")) say(line, `step ${num} has no justification`);
+    if (!phrase && /\], and /.test(body)) say(line, `step ${num} joins two statements with "and"`);
+    if (/\bfrom above\b/.test(body) && (!before || before.phrase == "Case" || /^\*[^*]+\*$/.test(before.body)))
+      say(line, `step ${num} says "from above", but there is no step above it that proves something`);
+    for (const [bracket] of body.matchAll(/\[[^\]]*\]/g)) {
+      const refs = bracket
+        .replace(/(?:Theorem|Lemma|Definition)s? \d+\.\d+(?:(?:,| and|, and) \d+\.\d+)*|§\d+(?:\.\d+)*|(?:parts?|conditions?) \d+(?:(?:,| and| to|, and) \d+)*/g, "")
+        .replace(/which ends \d+(?:, \d+)*(?: and \d+)?/g, "");
+      const copied = refs.includes("the steps ");
+      for (const c of refs.matchAll(/(?:the (supposition|case|choice)(?: in)? )?\b(\d+)\b/g)) {
+        const cited = steps[c[2] - 1];
+        if (!cited || cited == step) say(line, `step ${num} cites ${c[2]}, which is not an earlier step`);
+        else if (!copied && !cited.scope.every((b) => step.scope.includes(b))) say(line, `step ${num} cites ${c[2]}, which stands in a block that has ended`);
+        else if (c[1] && cited.phrase != names[c[1]]) say(line, `step ${num} cites the ${c[1]} ${c[2]}, which is not a ${c[1]}`);
+      }
+    }
+    gap = depth;
+  }
+  report(blocks);
+  // What holds for the whole proof is introduced before step 1.
+  const supposed = intro.match(/(?:^|\s)Suppose that\b/g)?.length ?? 0;
+  const ended = steps.filter((s) => /which ends the (?:\w+ )?supposition of the proof/.test(s.body)).length;
+  if (supposed != ended) say(rows[0].line, `${supposed} suppositions before step 1, but ${ended} are ended`);
+};
 let proof = null,
-  open = [];
+  open = [],
+  rows = [],
+  intro = "";
 src.split("\n").forEach((l, k) => {
-  if (/^\*(?:Schema proof|Proof)/.test(l)) (proof = []), (open = []);
+  if (/^\*(?:Schema proof|Proof)/.test(l)) (proof = []), (open = []), (rows = []), (intro = "");
   if (!proof) return;
+  const quote = l.match(/^(?:> ?)*/)[0];
+  const row = { depth: quote.split(">").length - 1, text: l.slice(quote.length), line: k + 1 };
+  if (rows.length || (!proof.length && /^\d+ \S/.test(row.text))) rows.push(row);
+  else intro += l + " ";
+  if (rows.length) {
+    if (l.includes("∎")) checkBlocks(rows, intro), (proof = null);
+    return;
+  }
   const m = l.match(/^( *)\d+\. (.*)/);
   if (m) {
     while (open.length && open.at(-1).indent > m[1].length) open.pop();

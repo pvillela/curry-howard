@@ -312,8 +312,8 @@ The book speaks about things on several levels. The text always shows which one 
   $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$ $\Leftrightarrow,$ $\bigwedge,$ $\bigvee,$ $\sim,$
   $\sharp,$ $=$ and $\ne.$ This holds for lemmas, for the steps of proofs, and for every condition or
   property that a proof uses.
-- **Words** are used in explanations, and in the phrases of proofs, such as "Suppose that" and "Take
-  $k$ such that" (§1.1.2.2 of the draft of section 1.1). If a definition or lemma is hard to read in signs, an
+- **Words** are used in explanations, and in the phrases of proofs, such as "**Suppose**" and
+  "**Some** $k$ such that" (§1.1.2.2 of the draft of section 1.1). If a definition or lemma is hard to read in signs, an
   explanation in words follows it.
 - The signs $\wedge,$ $\vee,$ $\to,$ $\forall,$ $\exists$ and $\neg$ are not used for the
   Description. They belong to the logics that are studied later, and $\to$ also to $\mathbf T.$ In
@@ -360,14 +360,31 @@ not left out because it is long or easy.
 
 ### 6.1 Form
 
+This is the form of the draft of section 1.1. The chapters in `docs/` still have the older form, with lists, *Let*,
+*Suppose that* and *Take such a*, until the draft is approved.
+
 **Delimiting.** Every proof begins with an italic label and ends with ∎. The labels are *Proof.* and
 *Proof of part 3.* Each part of a lemma has its own proof. Between the label and the first step
-stand only abbreviations, such as that $Q$ stands for a certain statement, and the kind of
-induction. A supposition is a step.
+stand only abbreviations, such as that $Q$ stands for a certain statement, the kind of
+induction, and what holds for the whole proof.
 
-**Steps.** A proof is a numbered list of steps. Each step states one statement and gives its
-justification in brackets. A step that only supposes something, opens a case or begins with "let"
-has no justification. Neither has a line "We show that …", which says what the steps below it prove.
+**Steps.** The steps are numbered 1, 2, 3 and so on, through the whole proof. The number has no dot, and each step is a
+paragraph of its own. Each step states one statement and gives its justification in brackets. A step that begins a block
+has no justification. Neither has a title, such as *Base*, or a line "We show that …", which says what the steps
+after it prove.
+
+**Blocks.** A supposition, a case, a chosen letter and a general letter each begin a block, with one of the phrases
+**Suppose** $P,$ **Case** $P,$ **Some** $Z$ such that $P(Z),$ and **Any** $X.$ The phrase is printed in bold type. In
+Markdown, a block is a quote, so it has a vertical line on the left. Two blocks that follow each other are separated by a
+line without the innermost `>`.
+
+- The step directly after a block ends it, by the rule that belongs to the phrase, and says: which ends 2. One step ends all the cases of a distinction together.
+- Each block has one phrase, and is ended once. No other step cites a step of a block that has ended.
+- The step that ends a block uses the last step of the block, and does not cite it. For $\bigvee$ elimination, the bracket names the statement with $\bigvee$ too.
+
+**What holds for the whole proof.** A letter or a supposition that is needed up to the last steps is introduced before
+step 1, with *Let* and *Suppose that*. It does not begin a block. The step that ends it says: which ends the scope of
+$X,$ or: which ends the supposition of the proof.
 
 **Justifications.** A justification is one of these:
 
@@ -384,8 +401,8 @@ Each bracket names the rule of that one step, not of several. The only exception
 agrees. A rule that is applied several times in a row stands in one step, and the bracket says how
 often.
 
-**From above.** Every bracket shows which steps are used, also for $\Rightarrow$ introduction and
-$\bigwedge$ introduction. If the only step that is cited is the one directly above, the bracket says "from
+**From above.** Every bracket shows which steps are used, except that a step that ends a block does not cite the last
+step of the block. If the only step that is cited is the one directly above, the bracket says "from
 above". If several steps are cited, all of them are cited by their numbers. The formal proofs of
 §1.1.8 of the draft use only numbers.
 
@@ -422,12 +439,12 @@ begins with "by".
 
 ### 6.2 Letters
 
-- Every letter in a proof is introduced in it, by "let", by "take … such that", or as an abbreviation
+- Every letter in a proof is introduced in it, by **Any**, by **Some**, or before the first step, by "let" or as an abbreviation
   before the first step. This also holds for the free letters of the lemma. A letter that is
   introduced in a case does not keep its meaning after that case.
-- If several steps use a letter, they are sub-steps of the one that introduces it.
+- The steps that use a letter stand in the block that begins with it.
 - What is proved for is named: "Let $c$ be an expression", and not "the whole expression".
-- $\bigvee r'\ P(r')$ is followed by a step "Take $r'$ such that $P(r')$" before $r'$ is used.
+- $\bigvee r'\ P(r')$ is followed by a step "**Some** $r'$ such that $P(r')$" before $r'$ is used.
 
 ### 6.3 Strings of signs
 
@@ -458,19 +475,22 @@ begins with "by".
 - **Nothing between the lines.** If a conclusion takes two thoughts, there are two steps. "For any
   other one, it has more than one sign, and so begins with a parenthesis" hides three.
 - **Before the cases,** a step states the alternatives with $\curlyvee$ and says why there are no others: a
-  lemma, or the forms of a definition. Then come the cases, one indented list for each.
+  lemma, or the forms of a definition. Then come the cases, one block for each.
 - **Repetition.** "The steps are those of case 4, with $\Pi$ for $\lambda$" is allowed if exchanging
   the named signs and letters really gives the other proof. "In the same way", without saying what
   is exchanged, is not.
 - **One rule, several times.** It may be written in one step, if the step lists the objects to which
   the rule is applied, in their order, as in step 3.6 of the proof of part 4 of Lemma 2.1.
-- **Everything that is opened is ended.** The step that ends it names the rule and what it ends. For a
-  supposition, the step says that it *discharges* it, which is the standard term of natural deduction. The
+- **Everything that is opened is ended.** The step that ends a block names the rule and the block. Where the text speaks
+  about what this does to a supposition, it says *discharges*, which is the standard term of natural deduction. The
   table at the end of this section shows the wording.
-- **One phrase in each step.** *Let*, *Suppose that*, *Case* and *Take … such that* never stand in the same step, and
-  none of them stands in a step that makes a claim. Each of them is ended by a step of its own, so each needs its own
-  number. A choice from a supposition or a case adds a second statement to what is supposed, and this statement is
-  written out: "Take $V$ such that $P(V)$", and not "Take such a $V$".
+- **Several forms at once.** If a step covers several forms of a statement, such as conjunctions, disjunctions and
+  implications, the form is written with a letter $\varphi$ for the mark, as in C30 of the draft of section 1.1. Otherwise,
+  each form is a case. A step that uses the form of $P$ cites the choice or the case that says which form it is.
+- **One phrase in each step.** **Any**, **Suppose**, **Case** and **Some** never stand in the same step, and
+  none of them stands in a step that makes a claim. Each of them begins a block of its own. A choice from a supposition
+  or a case adds a second statement to what is supposed, and this statement is written out: "**Some** $V$ such that
+  $P(V)$", and not "Take such a $V$".
 - **Defects of one kind.** If a remark shows a defect, all forms of the same defect are looked for, and not only the
   form in the remark.
 - **After the end,** no step cites a step that depended on what has been ended.
@@ -484,7 +504,7 @@ begins with "by".
   $\bigwedge$ introduction for these letters, or with the step that applies the induction.
   The convention that a *given* or a fact may leave out *for every* is stated before it is first used, in a section of its
   own (§1.1.1.4). It is a convention about statements, and not about schematic letters.
-- **Induction.** The proof has a part *Base* and a part *Step*, each an indented list, or one part
+- **Induction.** The proof has a part *Base* and a part *Step*, each with a title, or one part
   for each form of expressions. The property is stated in full before the first step or in it. Its form fits the
   steps: if they prove "for every $\sigma,$ if $P,$ then $Q$", it does not say "if $P,$ then for every $\sigma,$ $Q$".
   *Step* ends with $\bigwedge k\ (P(k) \Rightarrow P(k + 1)).$ The last step names Induction or the
@@ -510,10 +530,12 @@ How a step ends what was opened:
 
 | Opened by | Ended by |
 |---|---|
-| Suppose that $P$ | [by $\Rightarrow$ introduction, from above, which discharges the supposition 2.2] |
-| Let $k$ be any number | [by $\bigwedge$ introduction, from above, announced in 2.1] |
-| Take $k$ such that $P(k)$ | [by $\bigvee$ elimination on 2.1, which discharges the choice in 2.2, from 2.6. The letter $k$ is not free in this statement] |
-| Case: $P$ | [by $\curlyvee$ elimination on 2. Both cases end with this statement: 3.6 and 4.2] |
+| **Suppose** $P$ | [by $\Rightarrow$ introduction, which ends 2] |
+| **Any** number $k$ | [by $\bigwedge$ introduction, which ends 1] |
+| **Some** $k$ such that $P(k)$ | [by $\bigvee$ elimination on 3, which ends 4. The letter $k$ is not free in this statement] |
+| **Case** $P$ | [by $\curlyvee$ elimination on 5, which ends 6 and 9] |
+| Suppose that $P,$ before step 1 | [by $\Rightarrow$ introduction, which ends the supposition of the proof] |
+| Let $k$ be any number, before step 1 | [by $\bigwedge$ introduction, which ends the scope of $k$] |
 
 ### 6.5 What needs a proof
 
@@ -535,29 +557,47 @@ How a step ends what was opened:
 The proofs of Lemmas 1.10, 1.12 and 2.1 of the book are the models. A small one is part 3 of Lemma
 1.9:
 
-> **Lemma.** $|s\ t| = |s| + |t|.$
+**Lemma.** $|s\ t| = |s| + |t|.$
+
+*Proof.*
+
+Let $t$ be any list. We use Induction on lists, where $P(s)$ is $|s\ t| = |s| + |t|.$
+
+1 *Base.*
+
+2 $\varepsilon\ t = t$ [Definition 1.16].
+
+3 $|\varepsilon| = 0$ [Definition 1.14].
+
+4 $0 + |t| = |t|$ [Lemma 1.2, part 1, with $|t|$ for $k$].
+
+5 $|\varepsilon\ t| = |\varepsilon| + |t|$ [equality, from 2, 3 and 4].
+
+6 *Step.*
+
+> 7 **Any** object $p$ and any list $s.$
 >
-> *Proof.*
+> > 8 **Suppose** $|s\ t| = |s| + |t|$ (the induction hypothesis).
+> >
+> > 9 $(p :: s)\ t = p :: (s\ t)$ [Definition 1.16].
+> >
+> > 10 $|p :: (s\ t)| = |s\ t| + 1$ [Definition 1.14].
+> >
+> > 11 $|(p :: s)\ t| = (|s| + |t|) + 1$ [equality, from 9, 10 and the supposition 8].
+> >
+> > 12 $|(p :: s)\ t| = (|s| + 1) + |t|$ [sums, from above].
+> >
+> > 13 $|p :: s| = |s| + 1$ [Definition 1.14].
+> >
+> > 14 $|(p :: s)\ t| = |p :: s| + |t|$ [equality, from 12 and 13].
 >
-> 1. Let $t$ be any list. We use Induction on lists, where $P(s)$ is $|s\ t| = |s| + |t|.$
-> 2. *Base.*
->    1. $\varepsilon\ t = t$ [Definition 1.16].
->    2. $|\varepsilon| = 0$ [Definition 1.14].
->    3. $0 + |t| = |t|$ [Lemma 1.2, part 1, with $|t|$ for $k$].
->    4. $|\varepsilon\ t| = |\varepsilon| + |t|$ [equality, from 2.1, 2.2 and 2.3].
-> 3. *Step.*
->    1. Let $p$ be any object and $s$ any list.
->    2. Suppose that $|s\ t| = |s| + |t|$ (the induction hypothesis).
->    3. $(p :: s)\ t = p :: (s\ t)$ [Definition 1.16].
->    4. $|p :: (s\ t)| = |s\ t| + 1$ [Definition 1.14].
->    5. $|(p :: s)\ t| = (|s| + |t|) + 1$ [equality, from 3.3, 3.4 and the supposition 3.2].
->    6. $|(p :: s)\ t| = (|s| + 1) + |t|$ [sums, from 3.5].
->    7. $|p :: s| = |s| + 1$ [Definition 1.14].
->    8. $|(p :: s)\ t| = |p :: s| + |t|$ [equality, from 3.6 and 3.7].
->    9. $P(s) \Rightarrow P(p :: s)$ [by $\Rightarrow$ introduction, which discharges the supposition 3.2].
->    10. $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s))$ [by $\bigwedge$ introduction, announced in 3.1].
-> 4. $\bigwedge s\ P(s)$ [Induction on lists (§1.1), from 2.4 and 3.10].
-> 5. $\bigwedge t \bigwedge s\ |s\ t| = |s| + |t|$ [by $\bigwedge$ introduction, announced in 1, from 4]. ∎
+> 15 $P(s) \Rightarrow P(p :: s)$ [by $\Rightarrow$ introduction, which ends 8].
+
+16 $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s))$ [by $\bigwedge$ introduction, which ends 7].
+
+17 $\bigwedge s\ P(s)$ [Induction on lists (§1.1), from 5 and 16].
+
+18 $\bigwedge t \bigwedge s\ |s\ t| = |s| + |t|$ [by $\bigwedge$ introduction, which ends the scope of $t$]. ∎
 
 ### 6.7 General lemmas
 
@@ -625,7 +665,8 @@ or technical words without a definition. So for each section, these are listed b
 the place that introduces it.
 
 For each proof, the program reports a step without a justification, a supposition, case, choice or
-announcement that is not ended by its rule, a step that cites something no longer in force, and a
+general letter that is not ended by its rule, and a step that cites something no longer in force. For proofs with blocks,
+it reports each block that is not ended by the step directly after it. For the older form, it also reports a
 chain that cites a numbered step. It does not check that a step really follows by the rule that it
 names.
 
@@ -750,6 +791,9 @@ and the rule is made general enough to cover similar passages.
 | $\bigwedge L\ H(L)$ [by $\curlywedge$ elimination on the supposition 1, then T2, from 2.6 and 3.6], in the proof of C4 | "Too compressed." One of the conditions of T2 was hidden in the first rule of the bracket. | §6.4 (induction) |
 | "Let $Y$ be anything and $M$ any tuple, and suppose that $H(M),$" as step 2.1 of the proof of C5 | Confusing: step 2.3 discharged the supposition 2.1, and step 2.4 used 2.1 again, for the letters. | §6.4 (one phrase in each step) |
 | "Suppose that $\bigvee V\ (P(X, V) \curlywedge Q(V)).$ Take such a $V,$" as step 3.1 of the proof of R1, in the proposal to prove recursion | "Step 3.5 discharges 3.1, so how can 3.1 be discharged again in step 6?" "We had a similar issue before." The step made two suppositions, and only the letters had been separated after the first remark. 102 steps were split. | §6.4 (one phrase in each step, defects of one kind) |
+| Proofs as nested lists, in which only cases were indented | "The scope of suppositions is not clearly visible and a double discharge of the same supposition could go unnoticed." Three layouts were tried (trial-proof-layout-20261231.md), and the one with vertical lines and simple numbers was chosen. | §6.1 (blocks, steps) |
+| *Let* $X$ *be anything* and *Take* $V$ *such that*, in the same proofs | "It is hard to see, when a variable is introduced, whether that variable is a special case or a general case." | §6.1 (blocks: **Any** and **Some**) |
+| The first letter of a proof as a block of its own, in the plan for the new layout | Then every number would begin with 1, "which doesn't help much". | §6.1 (what holds for the whole proof) |
 | "This statement is functional", in the proposal to prove recursion | *Functional* should be in italics. It is an ordinary word with a special meaning, like *given*. | §4.2 (ordinary words with a special meaning) |
 | R0 to R12, in the proposal to prove recursion, and a fact with a proof but no label before R0 | "Why did you start numbering from 0, while all other consequences are numbered starting from 1?" The 0 had no meaning. They are now R1 to R14. | §1.3 (labels of facts) |
 
