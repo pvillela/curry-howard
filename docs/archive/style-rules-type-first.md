@@ -5,7 +5,8 @@ How the chapters are written in the book of
 type theory $\mathbf T$ from signs and works inside it. Started on 2026-12-23, during the author's
 review of the first chapters, which are in `docs/` since 2026-12-27. The rules are extended as the
 review goes on (§9). A number such as §1.1.4 or Lemma 2.1 that is followed by "of the book" belongs
-to a chapter. §9 calls the first drafts of the chapters "the trial".
+to a chapter. §9 calls the first drafts of the chapters "the trial". It also names the draft of section 1.1 and the proposal to
+prove recursion, which became §1.1 of the book on 2027-01-01. Their labels and section numbers are not those of the book.
 
 - *Origin.* Many rules come from style-rules.md, which was written for the earlier book, based on a
   metatheory $\mathbf M,$ and is on the branch `metatheory`. They are repeated here, so that this
@@ -38,7 +39,7 @@ keep a sentence that says nothing.
 | `#` | chapter | `# Chapter 2. Expressions` |
 | `##` | section | `## 2.4 Unique reading` |
 | `###` | subsection | `### 3.2.1 Contexts and variables` |
-| `####` | sub-subsection | `#### 1.1.3.4 Definition by recursion` |
+| `####` | sub-subsection | `#### 1.1.8.4 Definition by recursion` |
 
 - Every block on one subject that is longer than about two paragraphs gets a numbered
   sub-subsection. Then the structure can be seen, and the block can be cited. A labeled block (§1.3)
@@ -124,10 +125,10 @@ keep a sentence that says nothing.
 - **Notation before the notations that rely on it.**
 - **Letters.** The text says what a letter stands for before it uses the letter. This also holds for
   sections that say what is taken as given.
-- **One standard for letters.** The table in §1.1.1.2 of the book contains the schematic letters of
+- **One standard for letters.** The table in §1.1.1.3 of the book contains the schematic letters of
   the whole book, also of chapter 0. A chapter uses only these letters, and only for the things in
   their rows. If a chapter needs another letter, or uses a letter only for some of the things in its
-  row, this is first added in §1.1.1.2. If a better letter is found, it is changed in the whole
+  row, this is first added in §1.1.1.3. If a better letter is found, it is changed in the whole
   book. $T$ is not used, because it looks like the name $\mathbf T$ of the theory.
 - **Given and defined.** A notation for something given does not look like a notation that is defined
   later. For example, the number after $k$ is written $k\texttt{+1}$ until sums are defined, and it is
@@ -139,7 +140,7 @@ keep a sentence that says nothing.
 - **One notation for several kinds.** If the same notation is used for things of several kinds, such
   as $\varepsilon$ for the empty lists of all kinds, the text says so where it introduces it.
 - **What is given.** Everything that the Description takes as given stands in §1.1 of the book, and
-  §1.1.5.5 shows it together for numbers and lists. Before something is added there, check whether
+  §1.1.1.1 shows it together. §1.1.10.2 shows what is given as statements of the formal language. Before something is added there, check whether
   it can be proved from the rest. If something is given although it could be proved, the text says
   so, and why. If things are built up step by step, the text says with what every such construction
   begins, and an example shows what is not allowed.
@@ -229,7 +230,7 @@ keep a sentence that says nothing.
 - A remark about a lemma stands next to the lemma.
 - A sentence is deleted if the reader understands and can do just as much without it. This holds in
   particular for answers to objections that no reader would have.
-- A definition that says which strings of signs are of a certain kind is not followed by an argument
+- A definition that says which strings of symbols are of a certain kind is not followed by an argument
   that it is well-defined, if this is obvious.
 - Where an operation is defined by recursion on expressions, the text names the method (Lemma 2.3 of
   the book). It gives a reason only for what is not obvious, such as the use of an expression
@@ -276,13 +277,13 @@ The book speaks about things on several levels. The text always shows which one 
 
 ### 4.1 Signs and what they stand for
 
-- An *expression* is a string of signs. It *stands for* something: a type, or an element of a type.
-- Definitions, rules and proofs about expressions speak only of the strings of signs. What an
+- An *expression* is a string of symbols. It *stands for* something: a type, or an element of a type.
+- Definitions, rules and proofs about expressions speak only of the strings of symbols. What an
   expression stands for is explained separately, and is never used in them as a reason.
 - "The type $A$" is short for "the type for which the expression $A$ stands". The text says this
   once.
 - Letters for expressions, such as $a$ and $A,$ belong to the Description. The variables of
-  $\mathbf T,$ such as $\mathsf v_0,$ are signs of $\mathbf T.$
+  $\mathbf T,$ such as $\mathsf v_0,$ are symbols of $\mathbf T.$
 
 ### 4.2 The theory and what is studied in it
 
@@ -324,28 +325,33 @@ The book speaks about things on several levels. The text always shows which one 
   definitions, statements, rules of logic.
 - A phrase in English that stands for such a form is introduced together with the form.
 - An explanation in words may accompany such a definition, but never replaces it.
-- If §1.1.1.1 of the book explains something in words, and a lemma gives it an exact form, the text
+- If §1.1.1 of the book explains something in words, and a lemma gives it an exact form, the text
   after the lemma says so. An example is part 3 of Lemma 1.8, on when two lists are the same.
 
-### 4.4 The logical signs of the Description
+### 4.4 The marks of logic in the Description
 
-- Statements of the Description are written with the signs of Definition 1.4 of the book:
+- Statements of the Description are written with the marks of §1.1.1.2 and Definition 1.4 of the book:
   $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$ $\Leftrightarrow,$ $\bigwedge,$ $\bigvee,$ $\sim,$
   $\sharp,$ $=$ and $\ne.$ This holds for lemmas, for the steps of proofs, and for every condition or
   property that a proof uses.
+- **Equality.** In §1.1 of the book, *is the same as* is written $\doteq,$ and $X \mathrel{\sim\doteq} Y$ stands for
+  $\sim\negthinspace (X \doteq Y).$ The marks $=$ and $\ne$ belong to the statements of the formal language, and are used
+  from §1.2 on.
+- **Sign, mark and symbol.** *Sign* is the general word. A *mark* is a sign of the notation of the Description. A
+  *symbol* is a sign of $\mathbf T,$ or of another system that the text speaks about.
 - **Words** are used in explanations, and in the phrases of proofs, such as "**Suppose**" and
-  "**Some** $k$ such that" (§1.1.2.2 of the draft of section 1.1). If a definition or lemma is hard to read in signs, an
+  "**Some** $k$ such that" (§1.1.2.2 of the book). If a definition or lemma is hard to read in marks, an
   explanation in words follows it.
-- The signs $\wedge,$ $\vee,$ $\to,$ $\forall,$ $\exists$ and $\neg$ are not used for the
+- The marks $\wedge,$ $\vee,$ $\to,$ $\forall,$ $\exists$ and $\neg$ are not used for the
   Description. They belong to the logics that are studied later, and $\to$ also to $\mathbf T.$ In
   the same way, $\vdash$ and $\equiv$ belong to $\mathbf T.$
 - **Turnstile.** That $P$ has been proved from the suppositions $S$ is written $S \Vdash P,$ with the mark
   $\Vdash$ of the Description. The word *context* is used only for the contexts of $\mathbf T.$
-- **One reading.** Parentheses are omitted only as §1.1.4.2 of the book allows. So every statement
+- **One reading.** Parentheses are omitted only as §1.1.9.3 of the book allows. So every statement
   can be read in only one way. A phrase such as "for some $k,$ $Q$ and $P$" does not show how far "for
   some" reaches.
 - **Abbreviations of statements** begin with a capital letter, such as $\mathrm{Occurs}(q, s),$ and
-  are defined by a statement written with signs. Functions begin with a small letter, such as
+  are defined by a statement written with marks. Functions begin with a small letter, such as
   $\mathrm{occ}(q, s).$
 - **Parentheses of** $\mathbf T$ are written $\ulcorner$ and $\urcorner$ where they could be taken for
   our own.
@@ -375,14 +381,11 @@ The book speaks about things on several levels. The text always shows which one 
 
 ## 6. Proofs
 
-These rules hold for every proof of the Description, as in chapters 1 and 2. The book
-explains them to the reader in §1.2. Rigour, precision and clarity come before brevity: a step is
+These rules hold for every proof of the Description, as in chapters 1, 2 and 4. The book
+explains them to the reader in §1.1.2 and §1.2. Rigour, precision and clarity come before brevity: a step is
 not left out because it is long or easy.
 
 ### 6.1 Form
-
-This is the form of the draft of section 1.1. The chapters in `docs/` still have the older form, with lists, *Let*,
-*Suppose that* and *Take such a*, until the draft is approved.
 
 **Delimiting.** Every proof begins with an italic label and ends with ∎. The labels are *Proof.* and
 *Proof of part 3.* Each part of a lemma has its own proof. Between the label and the first step
@@ -401,7 +404,8 @@ a fact or a text follows the last proof of a fact, a horizontal line (`---`) sta
 a heading, and none between the proofs of the parts of one fact.
 
 **Steps.** The steps are numbered 1, 2, 3 and so on, through the whole proof. The number has no dot, and each step is a
-paragraph of its own. Each step states one statement and gives its justification in brackets. A step that begins a block
+paragraph of its own. Each step states one statement and gives its justification in brackets. Several statements joined by
+the word *and* stand for one step for each of them, with the same justification. A step that begins a block
 has no justification. Neither has a title, such as *Base*, or a line "We show that …", which says what the steps
 after it prove.
 
@@ -428,25 +432,25 @@ with such a letter, the bracket says: from above and the introduction of $X.$
 
 **Justifications.** A justification is one of these:
 
-- a rule of logic (§1.1.5.2 of the book), by its name;
-- a given statement, as the first column of the table in §1.1.5.1 of the book says, and not by a
+- a rule of logic (§1.1.1.2 and §1.1.10.4 of the book), by its name;
+- a given statement, in §1.1 by its label, such as N2, and later as the first column of the table in §1.1.10.2 of the book says, and not by a
   number, which could be taken for the number of a step:
-  [Induction on lists (§1.1), from 1.1 and 2.5];
+  [Induction on lists (§1.1), from 5 and 16];
 - a definition or a lemma;
 - an earlier step, a supposition in force or the case, by its number;
 - a routine step, by its name.
 
 Each bracket names the rule of that one step, not of several. The only exceptions are the four in
-§1.1.2.5 of the draft of section 1.1, and routine steps. A new exception is made only if the author
+§1.1.2.5 of the book, and routine steps (§1.2.3 of the book). A new exception is made only if the author
 agrees. A rule that is applied several times in a row stands in one step, and the bracket says how
 often.
 
 **From above.** Every bracket shows which steps are used, except that a step that ends a block does not cite the last
 step of the block. If the only step that is cited is the one directly above, the bracket says "from
 above". If several steps are cited, all of them are cited by their numbers. The formal proofs of
-§1.1.8 of the draft use only numbers.
+§1.1.10 of the book use only numbers.
 
-"This can be seen from the strings of signs" is not a justification.
+"This can be seen from the strings of symbols" is not a justification.
 
 **Terms.** A lemma that is used with other letters says which: [Lemma 1.9, part 3, with $t\ u$ for
 $t$]. The same holds for a definition, a supposition and an earlier step.
@@ -455,7 +459,8 @@ $t$]. The same holds for a definition, a supposition and an earlier step.
 conjunction, names $\curlywedge$ elimination, and then names one other rule:
 [by $\curlywedge$ elimination on 2, then equality, from 3]. Two facts that are used separately are two
 steps, and are not joined first. A cited fact that is an equivalence gets its direction, *from left to
-right* or *from right to left*. This does not concern definitions. Chapters 1, 2 and 4 do not follow these rules yet.
+right* or *from right to left*. This does not concern definitions. If the parts of a fact are cited separately, the fact
+states them as separate claims, joined by the word *and*, as in Lemma 1.7 of the book.
 
 **Routine steps.** They are described in §1.2.3 of the book, and two of them after Lemmas 1.2 and
 1.9: *equality*, *sums*, *grouping*, *equivalence*, and the use of a statement with
@@ -486,21 +491,21 @@ begins with "by".
 - What is proved for is named: "Let $c$ be an expression", and not "the whole expression".
 - $\bigvee r'\ P(r')$ is followed by a step "**Some** $r'$ such that $P(r')$" before $r'$ is used.
 
-### 6.3 Strings of signs
+### 6.3 Strings of symbols
 
 - **No descriptions of how a string is made up.** A sentence such as "It consists of some whole
-  direct parts, some signs, and possibly a beginning of one more part" is not a step of a proof.
+  direct parts, some symbols, and possibly a beginning of one more part" is not a step of a proof.
   Neither is "write $s$ as a list of pieces $p_1, \dots, p_n$", if it is not said what the pieces
   are and why there are such pieces.
-- **Two strings at a time.** A statement about strings of signs is proved for a concatenation of two
+- **Two strings at a time.** A statement about strings of symbols is proved for a concatenation of two
   strings, and then applied to each form, written out. The model is Lemma 2.1 of the book.
 - **Definitions are used.** If a notion has a definition, a proof about it goes back to this
   definition or to a lemma about it. It does not use another description of the same notion.
-- **Only defined operations.** A proof uses an operation on strings of signs only if it is given in
-  §1.1 or defined, as concatenation is in §1.4.2. These are neither: taking the first $k$ signs,
-  removing signs, "what follows the first four signs", "what stands between $a$ and the last sign",
-  and replacing a sign at a certain place.
-- **No positions.** Instead of saying where something stands in a string of signs, write the string
+- **Only defined operations.** A proof uses an operation on strings of symbols only if it is given in
+  §1.1 or defined, as concatenation is in §1.4.2. These are neither: taking the first $k$ symbols,
+  removing symbols, "what follows the first four symbols", "what stands between $a$ and the last symbol",
+  and replacing a symbol at a certain place.
+- **No positions.** Instead of saying where something stands in a string of symbols, write the string
   as a concatenation, and compare two such ways of writing it. The means are part 3 of Lemma 1.8
   and part 1 of Lemma 2.2.
 - **Recursion instead of replacement.** An operation that changes an expression, such as renaming,
@@ -513,19 +518,19 @@ begins with "by".
   uses nothing from the steps between it and its reason is moved up. The parts of a proof that do
   not depend on each other are kept apart.
 - **Nothing between the lines.** If a conclusion takes two thoughts, there are two steps. "For any
-  other one, it has more than one sign, and so begins with a parenthesis" hides three.
+  other one, it has more than one symbol, and so begins with a parenthesis" hides three.
 - **Before the cases,** a step states the alternatives with $\curlyvee$ and says why there are no others: a
   lemma, or the forms of a definition. Then come the cases, one block for each.
 - **Repetition.** "The steps are those of case 4, with $\Pi$ for $\lambda$" is allowed if exchanging
-  the named signs and letters really gives the other proof. "In the same way", without saying what
+  the named symbols and letters really gives the other proof. "In the same way", without saying what
   is exchanged, is not.
 - **One rule, several times.** It may be written in one step, if the step lists the objects to which
-  the rule is applied, in their order, as in step 3.6 of the proof of part 4 of Lemma 2.1.
+  the rule is applied, in their order, as in step 31 of the proof of part 4 of Lemma 2.1 of the book.
 - **Everything that is opened is ended.** The step that ends a block names the rule and the block. Where the text speaks
   about what this does to a supposition, it says *discharges*, which is the standard term of natural deduction. The
   table at the end of this section shows the wording.
 - **Several forms at once.** If a step covers several forms of a statement, such as conjunctions, disjunctions and
-  implications, the form is written with a letter $\varphi$ for the mark, as in C30 of the draft of section 1.1. Otherwise,
+  implications, the form is written with a letter $\varphi$ for the mark, as in C40 of the book. Otherwise,
   each form is a case. A step that uses the form of $P$ cites the choice or the case that says which form it is.
 - **One phrase in each step.** **Any**, **Suppose**, **Case** and **Some** never stand in the same step, and
   none of them stands in a step that makes a claim. Each of them begins a block of its own. A choice from a supposition
@@ -552,12 +557,9 @@ begins with "by".
   The step that applies the induction does nothing else, and cites one step for each condition. So the case of $0$ or
   $\varepsilon$ is a step of its own, even if it is only a part of a supposition.
 - **Difference.** That $X$ is not $Y$ is not concluded by *equality* from a property that only one of them has, or from
-  $Y$ not being $X.$ C8 of the draft of section 1.1 is cited, with the property.
-- **Negations.** *Is not* and *different* hide an implication: that $X$ is not $Y$ means: if $X$ is $Y,$ then $\sharp.$
-  Where a step uses this, the bracket contains the word *definitional*. For $\Rightarrow$ elimination, it stands after
-  the step that contains these words: [by $\Rightarrow$ elimination, from 9 (definitional) and 11]. For $\Rightarrow$
-  introduction, it stands before the rule: [by definitional $\Rightarrow$ introduction]. For *not* in general, such as
-  $\sim\negthinspace P,$ the word is not used, because there the implication is easy to see.
+  $Y$ not being $X.$ C5 of the book is cited, with the property.
+- **Negations.** $X \mathrel{\sim\doteq} Y$ stands for an implication: if $X \doteq Y,$ then $\sharp.$ The same holds for every
+  $\sim\negthinspace P.$ So the rules for $\Rightarrow$ are used for them by their names, and the bracket says nothing more.
 - **A *given* and its use.** That something is not a number because it is a tuple takes three steps: it is a tuple; if
   it is a tuple, then it is not a number [G1]; it is not a number [by $\Rightarrow$ elimination].
 - **Every component is a term.** What a definition says about the parts of something is not cited for each
@@ -588,7 +590,7 @@ How a step ends what was opened:
   by equations, in one of the forms of Definition 1.3, or by Lemma 2.3. Induction is used only for a
   statement in the sense of Definition 1.4.
 - **As little as possible is given.** What follows from the other items is a lemma. A notion that is
-  a special case of another one gets no assumptions of its own: strings of signs, contexts,
+  a special case of another one gets no assumptions of its own: strings of symbols, contexts,
   judgments and derivations are all lists.
 - A test on examples by a program does not replace a proof.
 
@@ -662,7 +664,7 @@ The definition of a function of the Description has these parts:
 1. *Purpose.* One sentence says what the value is, and of which kinds the arguments and the value are, unless this is clear from the equations.
 2. *Equations.* They are written as a display, or as a table with one row for each case. The text
    says which argument is the case argument or the recursion argument. If the definition has none of
-   the three forms of §1.1.3, the text names the lemma that allows it.
+   the three forms of §1.1.8, the text names the lemma that allows it.
 3. *Example.* A value is calculated.
 
 ### 6.9 Inductive definitions
@@ -706,7 +708,7 @@ the place that introduces it.
 
 For each proof, the program reports a step without a justification, a supposition, case, choice or
 general letter that is not ended by its rule, and a step that cites something no longer in force. For proofs with blocks,
-it reports each block that is not ended by the step directly after it. For the older form, it also reports a
+it reports each block that is not ended by the step directly after it. It also reports a
 chain that cites a numbered step. It does not check that a step really follows by the rule that it
 names.
 
@@ -870,7 +872,7 @@ The sections in the first column are those of style-rules.md on the branch `meta
 | §3.3 Precise wording | §3.2. Restored: dots, fixed choices, concrete contrast. The rules on strings inside $\mathbf M$ and on typefaces are left out. The logical signs are restored in §4.4. |
 | §4 Meaning and proof | §4.1, in another form: what an expression stands for is never used as a reason. |
 | §5 Proofs | §6. Restored in full on 2026-12-24: labels, one rule for each bracket, routine steps, chains, the steps that end suppositions, cases and choices, and *Base* and *Step*. New are §6.3 and §6.5. The exception for proofs of the Description, which could give their justifications in words, is not taken over. |
-| §6 Schemas | §6.7. The definition of a schema and the text on schema proofs were restored in the book on 2026-12-27 (§1.1.4.5 and §1.2.6 of the book). |
+| §6 Schemas | §6.7. The definition of a schema and the text on schema proofs were restored in the book on 2026-12-27 (now §1.1.9.9 and §1.2.6 of the book). |
 | §7 Function definitions | §6.8, restored in another form. |
 | §8 Inductive definitions | §6.9, restored in another form. |
 | §9 Decisions | §1.1 (counters). The decisions on the pages of chapter 0 are left out. |

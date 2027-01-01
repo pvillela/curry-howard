@@ -3,7 +3,7 @@ set_option linter.unusedVariables false
 /-!
 # Check of the lemmas of chapters 1 and 2
 
-Numbers, signs and lists are defined anew here, so that no other facts about them are used than those
+Numbers, symbols and lists are defined anew here, so that no other facts about them are used than those
 of §1.1. The names of the theorems are short. The comments say to which lemma of the book they belong.
 
 This file is not quoted in the book, and `lake build` does not cover it. To check it, run this command
@@ -256,7 +256,7 @@ theorem induction' (P : α → Prop) (H : ∀ u p, C u p → (∀ q, Occ q u →
   exact this w hw p a
 end Ind
 -- chapter 2: reading
--- all signs of §1.1.1; `cc` and `rr` are the constructor and recursor signs, `fin` is the sign end
+-- all symbols of §1.1.1.1; `cc` and `rr` are the constructor and recursor symbols, `fin` is the symbol end
 inductive Sg | lam | pi | lp | rp | col | dot | tur | eqv | ctx | mu | bar | fin
   | v (k : N) | U (k : N) | cc (k : N) | rr (k : N)
 open Sg
@@ -373,7 +373,7 @@ theorem ltTest (j k : N) : (leF (s j) k = s z ∧ lt j k) ∨ (leF (s j) k = z �
 theorem o7 (k : N) : ¬ lt k k := o4b (o1b k)
 theorem o8 (j k : N) : lt j (s k) ↔ le j k := o3' j k
 theorem o6max {j k : N} : le j k → ¬ lt j k → j = k := fun a b => (o5 a).elim (fun x => (b x).elim) id
--- Lemma 1.6, part 4, for all signs
+-- Lemma 1.6, part 4, for all symbols
 def num : Nat → N | 0 => z | n+1 => s (num n)
 def cls : Sg → N
   | .lam => num 0 | .pi => num 1 | .lp => num 2 | .rp => num 3 | .col => num 4 | .dot => num 5 | .tur => num 6
@@ -440,7 +440,7 @@ theorem r3 (r : Str) (h : Q1 r) : Q0 (o .lp ++' (r ++' o .rp)) ∧ Q1 (o .lp ++'
     · show rest ((r ++' o .rp) ++' t) (s (s k)) = _; rw [c2, a.2]; rfl
 
 -- Lemma 2.2, parts 4 to 8
-/-- the signs that bind a variable -/
+/-- the symbols that bind a variable -/
 abbrev Bd (q : Sg) := q = Sg.lam ∨ q = Sg.pi ∨ q = Sg.mu
 abbrev Bar (a b : Str) : Str := c lp (c Sg.bar (a ++' (b ++' o rp)))
 abbrev App (a b : Str) : Str := c lp (a ++' (b ++' o rp))
@@ -454,7 +454,7 @@ theorem u4 {q : Sg} {k k' : N} {a b a' b' : Str} (h : Ex a) (hb : Ex b) (h' : Ex
 theorem u5 {a b a' b' : Str} (h : Ex a) (hb : Ex b) (h' : Ex a') (hb' : Ex b') (e1 : Bar a b = Bar a' b') : a = a' ∧ b = b' := by
   injection e1 with _ e2; injection e2 with _ e3; obtain ⟨x, y⟩ := unique h h' e3; exact ⟨x, (unique hb hb' y).1⟩
 -- Lemma 2.5, for any function that fulfills the equations of Definition 2.5 for expressions
-/-- the single signs that are expressions and not variables -/
+/-- the single symbols that are expressions and not variables -/
 def Single (p : Sg) := (∃ i, p = U i) ∨ (∃ i, p = cc i) ∨ (∃ i, p = rr i) ∨ p = Sg.fin
 theorem exS {p : Sg} (h : Single p) : Ex (o p) := by
   rcases h with ⟨i, rfl⟩ | ⟨i, rfl⟩ | ⟨i, rfl⟩ | rfl

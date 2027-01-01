@@ -45,13 +45,14 @@ ZFC is not assumed on any level.
 
 ### 2.2 The Description
 
-*Decided.* It is finitary: it speaks only about numbers, signs and lists, and not about sets. What
-is taken as given is stated in §1.1, once and completely:
+*Decided.* It is finitary: it speaks only about numbers, signs and tuples, and not about sets. What
+is taken as given is stated in §1.1.1, once and completely:
 
-- numbers, signs and lists;
-- functions given by equations of three exact forms;
-- the rules of intuitionistic logic;
-- induction on numbers, for the statements that §1.1 defines.
+- numbers, signs and tuples, with induction on numbers and on tuples;
+- the rules of intuitionistic logic.
+
+Lists are tuples of a certain form. Recursion is proved, and so the three forms of function definitions are justified (since
+2027-01-01).
 
 Everything else is defined or proved from this. The strength is that of Heyting arithmetic.
 
@@ -228,7 +229,7 @@ with equal values are equal.
 - *Kept.* **Logic.** Natural deduction with sequents is primary. The tree style is shown once and
   proved equivalent. The sequent calculus LJ and cut elimination are in appendix A.
 - *Kept.* **Proofs by cases on the form** are written out in every case for the core system. A case
-  may be given by exchanging named signs in another one, if this really gives the proof. Later
+  may be given by exchanging named symbols in another one, if this really gives the proof. Later
   systems may list only the new cases.
 - *Kept.* **Motivation.** The interpretation of Brouwer, Heyting and Kolmogorov is required
   motivation, now in chapter 7. The index has a historical note of one page, with primary
@@ -320,7 +321,7 @@ where they differ. The rendering rules below are constraints that those rules re
   (style-rules-type-first.md §1.3). Plain italics are for emphasis, labels such as *Proof*, and
   mentions before the definition, which only an introduction may make (§2 there).
 - Code font is for Lean and for file names only. In formulas, typewriter type is used only for
-  `\texttt{+1}`, the notation for the next number (§1.1.1.3 of the book).
+  `\texttt{+1}`, the notation for the next number (§1.1.1 of the book).
 
 ## 6. Pedagogy
 
@@ -345,7 +346,7 @@ functions (decided on 2026-12-27). The names of the files that do not exist yet 
 | `index.md` | Roadmap, dependencies, notation table, historical note, references |
 | `00-theories-and-metatheory.md` | Theories; object language and metalanguage; the three levels; where the Description begins |
 | `01-numbers-signs-and-lists.md` | What is taken as given; how proofs are written; numbers, lists, inductive definitions |
-| `02-expressions.md` | Signs, expressions, unique reading, free and bound variables, substitution |
+| `02-expressions.md` | Symbols, expressions, unique reading, free and bound variables, substitution |
 | `03-judgments-and-derivations.md` | Contexts, rules for functions and universes, equality by computation, checking a derivation |
 | `04-inductive-types.md` | The numbers and the formulas; the general form; the rules; elements built with constructors; families and equality; free generation, proved from the outside and in $\mathbf T$ |
 | `05-data-and-recursion.md` | Truth values, pairs, sums, lists, functions on numbers; how recursion is used |
@@ -385,8 +386,8 @@ functions (decided on 2026-12-27). The names of the files that do not exist yet 
 
 Each chapter depends only on earlier ones.
 
-**State.** Chapters 0 to 4 are written, and the site shows them. The author has not yet accepted
-them. What was checked is in
+**State.** Chapters 0 to 4 are written. The author has not yet accepted
+them as a whole. §1.1 and the layout of all proofs are new since 2027-01-01. What was checked is in
 [notes-on-chapters-0-to-4-20261227.md](notes-on-chapters-0-to-4-20261227.md).
 
 ### 7.2 Lean (`lean/`)

@@ -1,11 +1,15 @@
 # Draft: section 1.1, founded on signs, numbers and tuples
 
-This is a draft for chapter 1, which has not been changed. It contains:
+**Incorporated on 2027-01-01.** The author accepted this draft together with
+[proposal-recursion-proved-20261231.md](proposal-recursion-proved-20261231.md). §1.1 of the book now contains both, with new
+labels and section numbers, and replaces this file. It is kept as a record, and is no longer changed.
+
+This was a draft for chapter 1. It contains:
 
 - *Section 1.1*, written anew. §1.1.1 describes the primitive concepts, and §1.1.1.1 states what is *given* about them. Everything after it is defined or proved from this, and all proofs are written in numbered steps.
 - *What else would change* in chapters 0 to 4.
 
-**Trial (not decided yet).** §1.1.1.1 and §1.1.1.2 introduce the marks $\doteq$ and $\mathrel{\sim\doteq}.$ The
+**Trial (accepted on 2027-01-01, and used in the whole of §1.1 of the book).** §1.1.1.1 and §1.1.1.2 introduce the marks $\doteq$ and $\mathrel{\sim\doteq}.$ The
 facts C1 to C9 (§1.1.3.1 to §1.1.3.3) and C30 (§1.1.7.6) are written with them and with the marks of logic, and so are
 the examples in §1.1.2. There,
 the word *definitional* (§1.1.2.3) is not needed. All other parts still say *is* and *is not*, and are unchanged.

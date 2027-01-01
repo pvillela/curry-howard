@@ -1,5 +1,8 @@
 # Trial: how the scope of suppositions and letters is shown in proofs
 
+**Decided.** The author chose the layout with vertical lines and simple numbers. All proofs of the book have it since
+2027-01-01 (§1.1.2.2 of the book).
+
 This file shows the proofs of R1 and C9 in three new layouts. It is only a trial, and nothing in the draft of section
 1.1 or in the proposal on recursion has been changed for it. The proofs themselves are the same as there. Only the
 layout, the numbers and the wording of the phrases are new.

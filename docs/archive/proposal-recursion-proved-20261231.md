@@ -1,6 +1,9 @@
 # Proposal: recursion proved from more elementary givens
 
-Written on 2026-12-31. This is a proposal for section 1.1, and nothing has been decided. The draft
+**Incorporated on 2027-01-01.** The author accepted this proposal. §1.1.4 and §1.1.5 of the book now contain it, with new
+labels and section numbers. This file is kept as a record, and is no longer changed.
+
+Written on 2026-12-31, as a proposal for section 1.1. The draft
 [draft-section-1-1-tuples.md](draft-section-1-1-tuples.md) has not been changed for it. The labels N1 to N3, T1 to T3,
 G1, and C1 to C32, and the numbers of sections, are those of this draft. New *givens* have the labels N4, N5, and T4 to
 T6. New facts have the labels R1 to R17.

@@ -3,7 +3,7 @@
 
 The expressions of 𝐓 are the elements of the type `E`, with one constructor for each form of
 Definition 2.1 (the three forms that bind a variable are taken together). That this gives the same
-as strings of signs is Lemma 2.2, which is checked in `Chapters1And2.lean`. `Der` is the inductive
+as strings of symbols is Lemma 2.2, which is checked in `Chapters1And2.lean`. `Der` is the inductive
 definition of the derivable judgments. It has the 22 rules of chapter 3 and the eight rules of
 chapter 4, in the form of §4.6.2.
 
@@ -44,7 +44,7 @@ def free (x : Nat) : E → Bool
   | bnd _ y A b => free x A || (y != x && free x b)
   | _ => false
 
-/-- The variable `x` is one of the signs of `e`. -/
+/-- The variable `x` is one of the symbols of `e`. -/
 def occurs (x : Nat) : E → Bool
   | v y => y == x
   | app a b => occurs x a || occurs x b

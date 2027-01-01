@@ -3,6 +3,23 @@
 These notes stood at the end of the first draft of chapters 2 and 3. They were moved here and brought
 up to date on 2026-12-27, when chapter 4 was added. They are not part of the book.
 
+**Section numbers.** Since 2027-01-01, §1.1 has new parts (see the end of these notes). Everything before that
+still uses the old numbers of §1.1. They correspond to the new ones as follows:
+
+| Old number | Subject | New number |
+|---|---|---|
+| §1.1.1.1 | lists, signs and numbers | §1.1.1 and §1.1.6.2 |
+| §1.1.1.2 | schematic letters | §1.1.1.3 |
+| §1.1.1.3 | what is given | §1.1.1.1 |
+| §1.1.2 | terms and equations | §1.1.7 |
+| §1.1.3 | function definitions | §1.1.8 |
+| §1.1.4 | statements | §1.1.9 |
+| §1.1.5.1 | the given statements | §1.1.10.2 |
+| §1.1.5.2 | the rules of logic | §1.1.1.2 and §1.1.10.4 |
+| §1.1.5.3 | derived rules | §1.1.10.5 and §1.1.10.6 |
+| §1.1.5.4 | the law of excluded middle | §1.1.10.7 |
+| §1.1.5.5 | what is given about numbers and lists | §1.1.1.1 and §1.1.10.8 |
+
 **What is left out.** Statements about all derivations, for example that $A$ stands for a type whenever
 $\Gamma \vdash a : A$ is derivable, are not proved. They would need proofs by induction on
 derivations. Consistency and canonicity are not proved either (§0.6 and §4.8).
@@ -147,3 +164,37 @@ text.
   lemma, definition or rule, on 2026-12-27.
 
 Tests on small cases do not replace the proofs.
+
+**The new section 1.1.** On 2027-01-01, the draft of section 1.1
+([draft-section-1-1-tuples.md](draft-section-1-1-tuples.md)) and the proposal to prove recursion
+([proposal-recursion-proved-20261231.md](proposal-recursion-proved-20261231.md)) were put into chapter 1:
+
+- *What is given.* Numbers, signs and tuples are primitive, with the *givens* N1 to N4, S1 to S3, T1 to T5 and G1. Lists are
+  tuples of a certain form. Function symbols, terms, statements and proofs are tuples too.
+- *Recursion is proved* (C13, C21, C25 and C29), and is not *given* any more. So it is proved that each function definition
+  gives a function with values of the right kind (§1.1.8.6 to §1.1.8.8).
+- *Notation.* *Is the same as* is written $\doteq$ in §1.1, and $=$ belongs to the formal language. The signs of
+  $\mathbf T$ are called symbols.
+
+Two places of the proposal were corrected:
+
+- *Recursion on components.* C25 now allows another second argument for the components. Definition 1.5
+  needs this, because substitution can rename a bound letter.
+- *Several recursive calls.* The proposal said that only the values of functions need them. This is not true: the kind
+  *list of* $K$ needs them too, for a component that is itself a tuple. So C29, part 2, holds for all numbers, signs and tuples
+  as first components.
+
+C22 is a new fact. It says what the components of $X :: L$ are.
+
+**The proofs.** On the same day, all proofs of chapters 1, 2 and 4 got the layout of §1.1.2.2, with blocks. Each proof has
+an *Approach*, each headline is a claim, and each bracket names one rule (§1.1.2.5 and §1.2.3). Lemmas 1.3, 1.4, 1.7, 2.1
+and 2.5 now state separate claims in place of a conjunction. Otherwise, the lemmas, theorems and definitions from §1.3 on claim the same as before,
+and their numbers have not changed.
+
+**What was checked on 2027-01-01,** and what was not:
+
+- `tools/check.mjs` finds no defects of form in chapters 0 to 4. Another program checked for all proofs of chapters 1, 2 and 4 that the steps are
+  numbered without gaps, that each block is ended exactly once, and that no step cites a step of a block that has ended.
+- The Lean files in `lean/audit` were not changed, apart from comments. They cover the lemmas of §1.3 to §1.5, chapter 2 and chapter 4. They take
+  numbers, signs and lists with their recursion from Lean. So they do **not** cover the facts C1 to C47 of §1.1.
+- The facts C1 to C47 were checked only by reading and by `tools/check.mjs`.
