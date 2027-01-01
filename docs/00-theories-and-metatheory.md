@@ -139,8 +139,8 @@ different languages:
   $1 + 1 = 2.$
 
 **Symbols and marks.** The signs of the object language are its *symbols* (§0.1.1). The signs of the metalanguage are called
-***marks***. In the example, $+$ is a symbol of arithmetic. The metalanguage has marks too, because exact statements about a
-theory are written with them. For example, $\curlywedge$ is a mark that is read "and" (§1.1.1.2). Symbols and marks can look
+***marks***. In the example, $+$ is a symbol of arithmetic. Exact statements about a theory are written with marks. For
+example, $\curlywedge$ is a mark that is read "and" (§1.1.1.2). Symbols and marks can look
 alike. If nothing else is said, *symbol* means a symbol of the theory $\mathbf T$ of this book.
 
 **Metatheory.** To speak about a theory is one thing, and to prove something about it is another. To
@@ -331,14 +331,14 @@ says which level is meant, unless this is clear.
 | and, or, if … then, for every, for some | In exact statements, they are written $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$ $\bigwedge$ and $\bigvee$ (§1.1.9). They form statements from statements. | They are ways to form types. Since propositions are understood as types (§0.1.3), a proposition that is formed with one of these words is a type that is formed from other types. For example, "if … then" forms the type of the functions from $A$ to $B$ from the types $A$ and $B.$ The types for the other words are explained in a later chapter. |
 | number | It is taken as *given* (§1.1.1). | It is an element of a type of numbers, which is defined in chapter 4. |
 | rule | The rules of logic are used to prove statements about lists of symbols (§1.1.10.4). | The rules of $\mathbf T$ are used to conclude which expressions stand for elements of which types (§3.2). |
-| proof | It is a tuple of *sequents* (§1.1.10.3). A sequent consists of a statement and a tuple of other statements, the suppositions from which it is proved. Each sequent is added by a rule of logic (Definition 1.8). The text writes such a list in English (§1.2). | It is a list of judgments, called a *derivation*. Each judgment is concluded by a rule of $\mathbf T$ from judgments before it (Definition 3.3). |
+| proof | It is a tuple of *sequents* (§1.1.10.3). A sequent consists of a statement and a tuple of other statements, the suppositions from which it is proved. Each sequent is added by a rule of logic (Definition 1.8). The text writes such a tuple in English (§1.2). | It is a list of judgments, called a *derivation*. Each judgment is concluded by a rule of $\mathbf T$ from judgments before it (Definition 3.3). |
 | induction | It is taken as *given* for numbers and for tuples (§1.1.1.1). From this, it is proved for lists [C34]. | The type of the numbers has a rule of induction, which is one of the rules of $\mathbf T.$ The rule is used to prove that every number has a certain property. Other types, such as types of lists, have rules of induction of their own. These rules are introduced in later chapters, together with the types. |
 
 **Systems on the third level.** Some of the words in the table have one more meaning in a system
 that is studied in $\mathbf T.$ For example, a logic has its own rules and its own proofs (§0.3.1).
 
-**Symbols that are used on several levels.** Symbols, too, can have different meanings on
-different levels. For example, the arrow is used in $\mathbf T$ and in many logics:
+**Symbols that look alike.** Symbols of different systems can look alike, and have different
+meanings. For example, $\mathbf T$ and many logics have an arrow:
 
 - In $\mathbf T,$ $A \to B$ is the type of the functions from $A$ to $B.$
 - In a logic, $a \to b$ is a formula, which is read as: if $a,$ then $b.$
