@@ -151,8 +151,10 @@ omitted if the following order, from the strongest to the weakest, shows where t
 4. $\curlyvee;$
 5. $\Rightarrow$ and $\Leftrightarrow.$
 
-For example, $X \doteq Y \curlywedge P \Rightarrow Q$ stands for $((X \doteq Y) \curlywedge P) \Rightarrow Q.$ The
-same order is used in our formal language, and more examples are given there (§1.1.7.3).
+For example, $X \doteq Y \curlywedge P \Rightarrow Q$ stands for $((X \doteq Y) \curlywedge P) \Rightarrow Q.$ If
+$\curlywedge$ or $\curlyvee$ is used several times in a row, the parts are joined from left to right:
+$P \curlywedge Q \curlywedge R$ stands for $(P \curlywedge Q) \curlywedge R,$ and $P \curlyvee Q \curlyvee R$ for
+$(P \curlyvee Q) \curlyvee R.$ The same order is used in our formal language, and more examples are given there (§1.1.7.3).
 
 **Shorthands.** There are three more marks, $\sim,$ $\Leftrightarrow$ and $\mathrel{\sim\doteq}.$ A statement that
 is written with one of them is a shorthand for a statement that is written with the marks above:
@@ -830,7 +832,7 @@ $D(X :: L) \doteq X,$ and $E(X :: L) \doteq L.$ Let $X$ and $Y$ be anything, and
 
 2 $Y \doteq Y' \curlywedge Z \doteq Z'$ [by $\curlywedge$ elimination on 1, then part 2].
 
-3 $X \doteq X' \curlywedge Y \doteq Y' \curlywedge Z \doteq Z'$ [by $\curlywedge$ elimination on 1, then $\curlywedge$ introduction, from 2].
+3 $X \doteq X' \curlywedge Y \doteq Y' \curlywedge Z \doteq Z'$ [by $\curlywedge$ elimination on 1 and on 2, then $\curlywedge$ introduction, twice].
 
 4 $(X, Y, Z) \doteq (X', Y', Z') \Rightarrow X \doteq X' \curlywedge Y \doteq Y' \curlywedge Z \doteq Z'$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
@@ -988,7 +990,7 @@ The proof has four parts, where $H(X)$ is: $\bigwedge Y\ (X \doteq Y \curlyvee X
 
 *Proof of part 2.* Let $X$ be anything. Suppose that $\sim\negthinspace (X \text{ is a tuple}).$ Let $Y$ be anything.
 
-1 $X \text{ is a number} \curlyvee X \text{ is a sign}$ [G1, from the supposition of the proof].
+1 $X \text{ is a number} \curlyvee X \text{ is a sign} \curlyvee X \text{ is a tuple}$ [G1].
 
 > 2 **Case** $X$ is a number.
 >
@@ -1022,13 +1024,19 @@ The proof has four parts, where $H(X)$ is: $\bigwedge Y\ (X \doteq Y \curlyvee X
 >
 > 17 $X \doteq Y \curlyvee X \mathrel{\sim\doteq} Y$ [by $\curlyvee$ elimination on 11, which ends 12 and 14].
 
-18 $X \doteq Y \curlyvee X \mathrel{\sim\doteq} Y$ [by $\curlyvee$ elimination on 1, which ends 2 and 10].
+> 18 **Case** $X$ is a tuple.
+>
+> 19 $\sharp$ [by $\Rightarrow$ elimination, from the supposition of the proof and the case 18].
+>
+> 20 $X \doteq Y \curlyvee X \mathrel{\sim\doteq} Y$ [by $\sharp$ elimination, from above].
 
-19 $H(X)$ [by $\bigwedge$ introduction, which ends the scope of $Y$].
+21 $X \doteq Y \curlyvee X \mathrel{\sim\doteq} Y$ [by $\curlyvee$ elimination on 1, twice, which ends 2, 10 and 18].
 
-20 $\sim\negthinspace (X \text{ is a tuple}) \Rightarrow H(X)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+22 $H(X)$ [by $\bigwedge$ introduction, which ends the scope of $Y$].
 
-21 $\bigwedge X\ (\sim\negthinspace (X \text{ is a tuple}) \Rightarrow H(X))$ [by $\bigwedge$ introduction, which ends the scope of $X$]. ∎
+23 $\sim\negthinspace (X \text{ is a tuple}) \Rightarrow H(X)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+
+24 $\bigwedge X\ (\sim\negthinspace (X \text{ is a tuple}) \Rightarrow H(X))$ [by $\bigwedge$ introduction, which ends the scope of $X$]. ∎
 
 *Proof of part 3.* Let $X$ be anything and $L$ any tuple. Suppose that $H(X) \curlywedge H(L).$ Let $Y$ be anything.
 
@@ -5832,6 +5840,11 @@ In the following proof, both kinds of equality occur. $P \doteq (X = Y)$ says th
 parentheses only show what belongs together, and do not form a tuple. In $P \doteq \sharp,$ $\sharp$ is the
 statement, and not the mark.
 
+Conjunctions, disjunctions and implications are treated together, by means of a letter $\varphi$ for their mark. If
+$\varphi$ is $\curlywedge,$ $\curlyvee$ or $\Rightarrow,$ then $P \doteq (\varphi, Q, R)$ says that $P$ is the conjunction,
+the disjunction or the implication of $Q$ and $R$ (Definition 1.4). Here, the parentheses form a tuple. In the same way, if
+$\varphi$ is $\bigwedge$ or $\bigvee,$ then $P \doteq (\varphi, j, Q)$ says that $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q.$
+
 **C30 (substitution in a statement).**
 $P \text{ is a statement} \curlywedge \sigma \text{ is a replacement} \Rightarrow P[\sigma] \text{ is a statement}.$
 
@@ -5846,15 +5859,15 @@ $P \text{ is a statement} \Rightarrow P[\sigma] \text{ is a statement}.$
 > > >
 > > > > 4 **Suppose** $P$ is a statement.
 > > > >
-> > > > 5 $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P \doteq (\bigwedge j\ Q) \curlyvee P \doteq (\bigvee j\ Q)$ for some $j$ and $Q,$ or $P \doteq \sharp$ [Definition 1.4, from the supposition 4].
+> > > > 5 $\bigvee X\ \bigvee Y\ ((X \text{ and } Y \text{ are terms of the same kind}) \curlywedge P \doteq (X = Y)) \curlyvee \bigvee \varphi\ \bigvee Q\ \bigvee R\ ((\varphi \text{ is } \curlywedge, \curlyvee \text{ or } \Rightarrow) \curlywedge (Q \text{ and } R \text{ are statements}) \curlywedge P \doteq (\varphi, Q, R)) \curlyvee \bigvee \varphi\ \bigvee j\ \bigvee Q\ ((\varphi \text{ is } \bigwedge \text{ or } \bigvee) \curlywedge (j \text{ is a letter for objects}) \curlywedge (Q \text{ is a statement}) \curlywedge P \doteq (\varphi, j, Q)) \curlyvee P \doteq \sharp$ [Definition 1.4, from the supposition 4].
 > > > >
-> > > > > 6 **Case** $P \doteq (X = Y)$ for some terms $X$ and $Y$ of the same kind.
+> > > > > 6 **Case** $\bigvee X\ \bigvee Y\ ((X \text{ and } Y \text{ are terms of the same kind}) \curlywedge P \doteq (X = Y)).$
 > > > > >
-> > > > > > 7 **Some** terms $X$ and $Y$ of the same kind such that $P \doteq (X = Y).$
+> > > > > > 7 **Some** $X$ and $Y$ such that $(X \text{ and } Y \text{ are terms of the same kind}) \curlywedge P \doteq (X = Y).$
 > > > > > >
-> > > > > > 8 $X[\sigma]$ is a term of the same kind as $X$ [C22, part 2].
+> > > > > > 8 $X[\sigma]$ is a term of the same kind as $X$ [by $\curlywedge$ elimination on the choice in 7, then C22, part 2].
 > > > > > >
-> > > > > > 9 $Y[\sigma]$ is a term of the same kind as $Y$ [C22, part 2].
+> > > > > > 9 $Y[\sigma]$ is a term of the same kind as $Y$ [by $\curlywedge$ elimination on the choice in 7, then C22, part 2].
 > > > > > >
 > > > > > > 10 $X[\sigma]$ and $Y[\sigma]$ have the same kind [by $\curlywedge$ elimination on the choice in 7, then equality, from 8 and 9].
 > > > > > >
@@ -5866,11 +5879,11 @@ $P \text{ is a statement} \Rightarrow P[\sigma] \text{ is a statement}.$
 > > > > >
 > > > > > 14 $P[\sigma]$ is a statement [by $\bigvee$ elimination on the case 6, twice, which ends 7. The letters $X$ and $Y$ are not free in this statement].
 > > > >
-> > > > > 15 **Case** $P$ is a conjunction, a disjunction or an implication of some statements $Q$ and $R.$
+> > > > > 15 **Case** $\bigvee \varphi\ \bigvee Q\ \bigvee R\ ((\varphi \text{ is } \curlywedge, \curlyvee \text{ or } \Rightarrow) \curlywedge (Q \text{ and } R \text{ are statements}) \curlywedge P \doteq (\varphi, Q, R)).$
 > > > > >
-> > > > > > 16 **Some** statements $Q$ and $R$ such that $P$ is a conjunction, a disjunction or an implication of $Q$ and $R.$
+> > > > > > 16 **Some** $\varphi,$ $Q$ and $R$ such that $(\varphi \text{ is } \curlywedge, \curlyvee \text{ or } \Rightarrow) \curlywedge (Q \text{ and } R \text{ are statements}) \curlywedge P \doteq (\varphi, Q, R).$
 > > > > > >
-> > > > > > 17 $Q$ is a component of $P$ [definition of *component*, from the choice in 16].
+> > > > > > 17 $Q$ is a component of $P$ [by $\curlywedge$ elimination on the choice in 16, then definition of *component*].
 > > > > > >
 > > > > > > 18 $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 16, then Definition 1.4].
 > > > > > >
@@ -5882,59 +5895,57 @@ $P \text{ is a statement} \Rightarrow P[\sigma] \text{ is a statement}.$
 > > > > > >
 > > > > > > 22 $R[\sigma]$ is a statement [the steps 17 to 21, with $R$ for $Q$].
 > > > > > >
-> > > > > > 23 The conjunction of $Q[\sigma]$ and $R[\sigma]$ is a statement [Definition 1.4, from 21 and 22].
+> > > > > > 23 $(\varphi, Q[\sigma], R[\sigma])$ is a statement [by $\curlywedge$ elimination on the choice in 16, then Definition 1.4, from 21 and 22].
 > > > > > >
-> > > > > > 24 The disjunction of $Q[\sigma]$ and $R[\sigma]$ is a statement [Definition 1.4, from 21 and 22].
+> > > > > > 24 $P[\sigma] \doteq (\varphi, Q[\sigma], R[\sigma])$ [by $\curlywedge$ elimination on the choice in 16, then Definition 1.5].
 > > > > > >
-> > > > > > 25 The implication of $Q[\sigma]$ and $R[\sigma]$ is a statement [Definition 1.4, from 21 and 22].
-> > > > > >
-> > > > > > 26 $P[\sigma]$ is a statement [Definition 1.5, from 23, 24 and 25].
+> > > > > > 25 $P[\sigma]$ is a statement [equality, from 23 and 24].
 > > > > >
-> > > > > 27 $P[\sigma]$ is a statement [by $\bigvee$ elimination on the case 15, twice, which ends 16. The letters $Q$ and $R$ are not free in this statement].
+> > > > > 26 $P[\sigma]$ is a statement [by $\bigvee$ elimination on the case 15, three times, which ends 16. The letters $\varphi,$ $Q$ and $R$ are not free in this statement].
 > > > >
-> > > > > 28 **Case** $P \doteq (\bigwedge j\ Q) \curlyvee P \doteq (\bigvee j\ Q)$ for some letter $j$ and some statement $Q.$
+> > > > > 27 **Case** $\bigvee \varphi\ \bigvee j\ \bigvee Q\ ((\varphi \text{ is } \bigwedge \text{ or } \bigvee) \curlywedge (j \text{ is a letter for objects}) \curlywedge (Q \text{ is a statement}) \curlywedge P \doteq (\varphi, j, Q)).$
 > > > > >
-> > > > > > 29 **Some** letter $j$ and some statement $Q$ such that $P \doteq (\bigwedge j\ Q) \curlyvee P \doteq (\bigvee j\ Q).$
+> > > > > > 28 **Some** $\varphi,$ $j$ and $Q$ such that $(\varphi \text{ is } \bigwedge \text{ or } \bigvee) \curlywedge (j \text{ is a letter for objects}) \curlywedge (Q \text{ is a statement}) \curlywedge P \doteq (\varphi, j, Q).$
 > > > > > >
-> > > > > > 30 The letter $i$ of Definition 1.5 has the kind of $j$ [Definition 1.5].
+> > > > > > 29 The letter $i$ of Definition 1.5 has the kind of $j$ [by $\curlywedge$ elimination on the choice in 28, then Definition 1.5].
 > > > > > >
-> > > > > > 31 $(j, i) :: \sigma$ is a replacement [definition of *replacement*, from above].
+> > > > > > 30 $(j, i) :: \sigma$ is a replacement [definition of *replacement*, from above].
 > > > > > >
-> > > > > > 32 $Q$ is a component of $P$ [definition of *component*, from the choice in 29].
+> > > > > > 31 $Q$ is a component of $P$ [by $\curlywedge$ elimination on the choice in 28, then definition of *component*].
 > > > > > >
-> > > > > > 33 $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 29, then Definition 1.4].
+> > > > > > 32 $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 28, then Definition 1.4].
 > > > > > >
-> > > > > > 34 $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 2, 32 and 33].
+> > > > > > 33 $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 2, 31 and 32].
 > > > > > >
-> > > > > > 35 $Q \text{ is a statement} \Rightarrow Q[(j, i) :: \sigma] \text{ is a statement}$ [by $\bigwedge$ elimination, with $(j, i) :: \sigma$ for $\sigma,$ from 34 and 31].
+> > > > > > 34 $Q \text{ is a statement} \Rightarrow Q[(j, i) :: \sigma] \text{ is a statement}$ [by $\bigwedge$ elimination, with $(j, i) :: \sigma$ for $\sigma,$ from 33 and 30].
 > > > > > >
-> > > > > > 36 $Q[(j, i) :: \sigma]$ is a statement [by $\curlywedge$ elimination on the choice in 29, then $\Rightarrow$ elimination, from above].
+> > > > > > 35 $Q[(j, i) :: \sigma]$ is a statement [by $\curlywedge$ elimination on the choice in 28, then $\Rightarrow$ elimination, from above].
 > > > > > >
-> > > > > > 37 $\bigwedge i\ Q[(j, i) :: \sigma]$ is a statement [Definition 1.4, from above].
+> > > > > > 36 $(\varphi, i, Q[(j, i) :: \sigma])$ is a statement [by $\curlywedge$ elimination on the choice in 28, then Definition 1.4, from 29 and 35].
 > > > > > >
-> > > > > > 38 $\bigvee i\ Q[(j, i) :: \sigma]$ is a statement [Definition 1.4, from 36].
+> > > > > > 37 $P[\sigma] \doteq (\varphi, i, Q[(j, i) :: \sigma])$ [by $\curlywedge$ elimination on the choice in 28, then Definition 1.5].
 > > > > > >
-> > > > > > 39 $P[\sigma]$ is a statement [Definition 1.5, from 37 and 38].
+> > > > > > 38 $P[\sigma]$ is a statement [equality, from 36 and 37].
 > > > > >
-> > > > > 40 $P[\sigma]$ is a statement [by $\bigvee$ elimination on the case 28, twice, which ends 29. The letters $j$ and $Q$ are not free in this statement].
+> > > > > 39 $P[\sigma]$ is a statement [by $\bigvee$ elimination on the case 27, three times, which ends 28. The letters $\varphi,$ $j$ and $Q$ are not free in this statement].
 > > > >
-> > > > > 41 **Case** $P \doteq \sharp.$
+> > > > > 40 **Case** $P \doteq \sharp.$
 > > > > >
-> > > > > 42 $P[\sigma] \doteq \sharp$ [Definition 1.5, from the case 41].
+> > > > > 41 $P[\sigma] \doteq \sharp$ [Definition 1.5, from the case 40].
 > > > > >
-> > > > > 43 $P[\sigma]$ is a statement [equality, from above, because $\sharp$ is a statement by Definition 1.4].
+> > > > > 42 $P[\sigma]$ is a statement [equality, from above, because $\sharp$ is a statement by Definition 1.4].
 > > > >
-> > > > 44 $P[\sigma]$ is a statement [by $\curlyvee$ elimination on 5, three times, which ends 6, 15, 28 and 41].
+> > > > 43 $P[\sigma]$ is a statement [by $\curlyvee$ elimination on 5, three times, which ends 6, 15, 27 and 40].
 > > >
-> > > 45 $P \text{ is a statement} \Rightarrow P[\sigma] \text{ is a statement}$ [by $\Rightarrow$ introduction, which ends 4].
+> > > 44 $P \text{ is a statement} \Rightarrow P[\sigma] \text{ is a statement}$ [by $\Rightarrow$ introduction, which ends 4].
 > >
-> > 46 $H(P)$ [by $\bigwedge$ introduction, which ends 3].
+> > 45 $H(P)$ [by $\bigwedge$ introduction, which ends 3].
 >
-> 47 If $H(Q)$ for every component $Q$ of $P$ that is a tuple, then $H(P)$ [by $\Rightarrow$ introduction, which ends 2].
+> 46 If $H(Q)$ for every component $Q$ of $P$ that is a tuple, then $H(P)$ [by $\Rightarrow$ introduction, which ends 2].
 
-48 This holds for every tuple $P$ [by $\bigwedge$ introduction, which ends 1].
+47 This holds for every tuple $P$ [by $\bigwedge$ introduction, which ends 1].
 
-49 $H(P)$ for every tuple $P$ [C11, from above]. ∎
+48 $H(P)$ for every tuple $P$ [C11, from above]. ∎
 
 #### 1.1.7.7 Facts about substitution
 
@@ -6040,7 +6051,7 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 > > > > > >
 > > > > > > 14 $Y[\sigma]$ is $Y[\tau]$ [the steps 8 to 13, with $Y$ for $X$].
 > > > > > >
-> > > > > > 15 $P[\sigma]$ is $P[\tau]$ [Definition 1.5, from 13 and 14].
+> > > > > > 15 $P[\sigma]$ is $P[\tau]$ [Definition 1.5, from the choice in 7, 13 and 14].
 > > > > >
 > > > > > 16 $P[\sigma]$ is $P[\tau]$ [by $\bigvee$ elimination on the case 6, twice, which ends 7. The letters $X$ and $Y$ are not free in this statement].
 > > > >
@@ -6072,7 +6083,7 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 > > > > > >
 > > > > > > 30 $R[\sigma]$ is $R[\tau]$ [the steps 19 to 29, with $R$ for $Q$].
 > > > > > >
-> > > > > > 31 $P[\sigma]$ is $P[\tau]$ [Definition 1.5, from 29 and 30].
+> > > > > > 31 $P[\sigma]$ is $P[\tau]$ [Definition 1.5, from the choice in 18, 29 and 30].
 > > > > >
 > > > > > 32 $P[\sigma]$ is $P[\tau]$ [by $\bigvee$ elimination on the case 17, twice, which ends 18. The letters $Q$ and $R$ are not free in this statement].
 > > > >
@@ -6080,7 +6091,7 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 > > > > >
 > > > > > > 34 **Some** letter $j$ and some statement $Q$ such that $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q.$
 > > > > > >
-> > > > > > 35 The letter $i$ is the same for $\sigma$ and for $\tau$ [by $\curlywedge$ elimination on the supposition 4, then Definition 1.5].
+> > > > > > 35 The letter $i$ is the same for $\sigma$ and for $\tau$ [by $\curlywedge$ elimination on the supposition 4, then Definition 1.5, from the choice in 34].
 > > > > > >
 > > > > > > > 36 **Any** letter $k$ that is free in $Q.$
 > > > > > > >
@@ -6116,13 +6127,13 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 > > > > > >
 > > > > > > 52 $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 2, 50 and 51].
 > > > > > >
-> > > > > > 53 If $Q$ is a statement, and $k[(j, i) :: \sigma]$ is $k[(j, i) :: \tau]$ for every letter $k$ that is free in $Q,$ then $Q[(j, i) :: \sigma]$ is $Q[(j, i) :: \tau]$ [by $\bigwedge$ elimination, twice, with $(j, i) :: \sigma$ for $\sigma$ and $(j, i) :: \tau$ for $\tau,$ from above, because $i$ has the kind of $j$ by Definition 1.5].
+> > > > > > 53 If $Q$ is a statement, and $k[(j, i) :: \sigma]$ is $k[(j, i) :: \tau]$ for every letter $k$ that is free in $Q,$ then $Q[(j, i) :: \sigma]$ is $Q[(j, i) :: \tau]$ [by $\bigwedge$ elimination, twice, with $(j, i) :: \sigma$ for $\sigma$ and $(j, i) :: \tau$ for $\tau,$ from above, because $i$ has the kind of $j$ by Definition 1.5 and the choice in 34].
 > > > > > >
 > > > > > > 54 $Q$ is a statement, and $k[(j, i) :: \sigma]$ is $k[(j, i) :: \tau]$ for every letter $k$ that is free in $Q$ [by $\curlywedge$ elimination on the choice in 34, then $\curlywedge$ introduction, from 49].
 > > > > > >
 > > > > > > 55 $Q[(j, i) :: \sigma]$ is $Q[(j, i) :: \tau]$ [by $\Rightarrow$ elimination, from 53 and 54].
 > > > > > >
-> > > > > > 56 $P[\sigma]$ is $P[\tau]$ [Definition 1.5, from 35 and 55].
+> > > > > > 56 $P[\sigma]$ is $P[\tau]$ [Definition 1.5, from the choice in 34, 35 and 55].
 > > > > >
 > > > > > 57 $P[\sigma]$ is $P[\tau]$ [by $\bigvee$ elimination on the case 33, twice, which ends 34. The letters $j$ and $Q$ are not free in this statement].
 > > > >
@@ -6214,7 +6225,7 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 > > > > >
 > > > > > 8 $Y[\varepsilon]$ is $Y$ [part 3, for terms].
 > > > > >
-> > > > > 9 $P[\varepsilon]$ is $P$ [Definition 1.5, from 7 and 8].
+> > > > > 9 $P[\varepsilon]$ is $P$ [Definition 1.5, from the choice in 6, 7 and 8].
 > > > >
 > > > > 10 $P[\varepsilon]$ is $P$ [by $\bigvee$ elimination on the case 5, twice, which ends 6. The letters $X$ and $Y$ are not free in this statement].
 > > >
@@ -6232,7 +6243,7 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 > > > > >
 > > > > > 17 $R[\varepsilon]$ is $R$ [the steps 13 to 16, with $R$ for $Q$].
 > > > > >
-> > > > > 18 $P[\varepsilon]$ is $P$ [Definition 1.5, from 16 and 17].
+> > > > > 18 $P[\varepsilon]$ is $P$ [Definition 1.5, from the choice in 12, 16 and 17].
 > > > >
 > > > > 19 $P[\varepsilon]$ is $P$ [by $\bigvee$ elimination on the case 11, twice, which ends 12. The letters $Q$ and $R$ are not free in this statement].
 > > >
@@ -6256,7 +6267,7 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 > > > > >
 > > > > > 29 This holds for every letter $k$ that is free in $P$ [by $\bigwedge$ introduction, which ends 23].
 > > > > >
-> > > > > 30 The letter $i$ is $j$ [Definition 1.5, from above].
+> > > > > 30 The letter $i$ is $j$ [Definition 1.5, from the choice in 21 and 29].
 > > > > >
 > > > > > > 31 **Any** letter $k$ for objects.
 > > > > > >
