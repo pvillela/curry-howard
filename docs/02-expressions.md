@@ -701,6 +701,8 @@ Let $u$ be any string of symbols. Suppose that $P(u) \curlywedge Q(u).$
 The remaining pairs are $R_6$ with one of $R_7$ to $R_{10}.$ Let $Q$ be one of these four, $m$ its
 number $12,$ $0,$ $1$ or $11,$ and $q$ the symbol $\mathrm{first}(\mathrm{tail}(u)).$
 
+*Approach.* The numbers for the second symbol are compared. None of the six numbers that $\mathrm{Begins}$ allows is $m.$
+
 *Proof for the remaining pairs.* Let $u$ be any string of symbols. Suppose that $R_6(u) \curlywedge Q(u).$
 
 1 $\mathrm{class}(q) = m$ [by $\curlywedge$ elimination, from the supposition of the proof].

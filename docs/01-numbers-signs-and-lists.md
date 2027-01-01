@@ -9518,6 +9518,8 @@ first three derived rules, $j$ is a letter that does not stand in $X,$ $Y$ or $Z
 
 **1. Symmetry.** If $X = Y$ is proved from $S,$ then so is $Y = X.$
 
+*Approach.* In $X = X,$ the first $X$ is replaced by $Y$ [Substitutivity].
+
 *Proof.* Let $P(j)$ be $j = X.$
 
 1. $S \Vdash X = Y$ [the condition].
@@ -9528,6 +9530,8 @@ first three derived rules, $j$ is a letter that does not stand in $X,$ $Y$ or $Z
 
 **2. Transitivity.** If $X = Y$ and $Y = Z$ are proved from $S,$ then so is $X = Z.$
 
+*Approach.* In $X = Y,$ $Y$ is replaced by $Z$ [Substitutivity].
+
 *Proof.* Let $P(j)$ be $X = j.$
 
 1. $S \Vdash Y = Z$ [the second condition].
@@ -9537,6 +9541,8 @@ first three derived rules, $j$ is a letter that does not stand in $X,$ $Y$ or $Z
 ---
 
 **3. Symmetry for** $\ne.$ If $X \ne Y$ is proved from $S,$ then so is $Y \ne X.$
+
+*Approach.* If $Y = X$ is supposed, then Symmetry gives $X = Y,$ which contradicts $X \ne Y.$
 
 *Proof.* $X \ne Y$ stands for $X = Y \Rightarrow \sharp,$ and $Y \ne X$ for $Y = X \Rightarrow \sharp.$
 
@@ -9551,6 +9557,8 @@ first three derived rules, $j$ is a letter that does not stand in $X,$ $Y$ or $Z
 
 Two statements $P$ and $Q$ ***can be proved from each other*** if $Q$ is proved from $P,$ and $P$ from $Q.$ In
 that case, if one of them is proved from $S,$ then so is the other.
+
+*Approach.* The condition gives $P \Rightarrow Q,$ and this is used for $P.$
 
 *Proof for* $P.$ For $Q,$ exchange $P$ and $Q.$
 
@@ -9571,6 +9579,8 @@ By C47, part 2, $j$ is not free in $P(k),$ $k$ is not free in $P(j),$ and $P(j)[
 $P(k)[j/k]$ is $P(j).$ The following proofs use nothing else about $j$ and $k.$ These statements remain true when
 $P(k)$ and $j$ are exchanged with $P(j)$ and $k.$ So the other direction is proved in the same way.
 
+*Approach.* $\bigwedge k$ is eliminated with the new letter $j,$ and $\bigwedge j$ is introduced.
+
 *Proof of part 1.*
 
 1. $\bigwedge k\ P(k) \Vdash \bigwedge k\ P(k)$ [Supposition].
@@ -9578,6 +9588,8 @@ $P(k)$ and $j$ are exchanged with $P(j)$ and $k.$ So the other direction is prov
 3. $\bigwedge k\ P(k) \Vdash \bigwedge j\ P(j)$ [by $\bigwedge$ introduction, from 2. The letter $j$ is not free in $\bigwedge k\ P(k)$].
 
 The other direction is proved by the same steps, with $j$ and $k$ exchanged. ∎
+
+*Approach.* The $k$ for which $P(k)$ is supposed is named in $\bigvee j\ P(j)$ [by $\bigvee$ introduction].
 
 *Proof of part 2.*
 
@@ -9591,6 +9603,8 @@ The other direction is proved by the same steps, with $j$ and $k$ exchanged. ∎
 ---
 
 **5. Order.** $\bigwedge j \bigwedge k\ P$ and $\bigwedge k \bigwedge j\ P$ can be proved from each other.
+
+*Approach.* Both $\bigwedge$ are eliminated with their own letters, and introduced again in the other order.
 
 *Proof.* Let $Q$ be $\bigwedge j \bigwedge k\ P.$ $l[j/j]$ is $l[\varepsilon]$ for every letter $l,$ and so
 $P[j/j]$ is $P$ [C46, parts 2 and 3]. In the same way, $P[k/k]$ is $P.$
@@ -9625,6 +9639,8 @@ The other direction is proved by the same steps, with $P$ and $Q$ exchanged. "Ex
 from $S$ if $P$ is, or $P$ if $Q$ is, as shown before rule 4.
 
 In rows 5 and 6, $P[k/k]$ is $P,$ and $Q[k/k]$ is $Q,$ as in rule 5.
+
+*Approach.* In all six rows, the mark that joins the parts is eliminated, $P$ is exchanged for $Q,$ and the mark is introduced again.
 
 *Proof of row 1.*
 
