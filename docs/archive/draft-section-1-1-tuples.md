@@ -643,6 +643,8 @@ bracket says what $P(X)$ is.
 
 9 $\bigwedge k\ H(k)$ [N2, from 2 and 8]. ∎
 
+---
+
 **C2 (zero and the other numbers).** $k\texttt{+1} \mathrel{\sim\doteq} 0.$
 
 *Proof.* Let $D$ be defined by N3: $D(0) \doteq 0,$ and $D(k\texttt{+1}) \doteq \varepsilon.$ Let $k$ be any number.
@@ -671,6 +673,8 @@ Suppose that $k\texttt{+1} \doteq 0.$
 11 $k\texttt{+1} \mathrel{\sim\doteq} 0$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 12 $\bigwedge k\ k\texttt{+1} \mathrel{\sim\doteq} 0$ [by $\bigwedge$ introduction, which ends the scope of $k$]. ∎
+
+---
 
 **C3 (the number before).** $j\texttt{+1} \doteq k\texttt{+1} \Rightarrow j \doteq k.$
 
@@ -737,6 +741,8 @@ $H(\varepsilon) \curlywedge \bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L
 
 20 $H(\varepsilon) \curlywedge \bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L)) \Rightarrow \bigwedge L\ H(L)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
 
+---
+
 **C5 (the forms of tuples).** $M \doteq \varepsilon \curlyvee \bigvee X\ \bigvee L\ M \doteq X :: L.$
 
 *Proof.* By C4, where $H(M)$ is: $M \doteq \varepsilon \curlyvee \bigvee X\ \bigvee L\ M \doteq X :: L.$
@@ -759,6 +765,8 @@ $H(\varepsilon) \curlywedge \bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L
 
 9 $\bigwedge M\ H(M)$ [C4, from 2 and 8]. ∎
 
+---
+
 **C6 (empty and other tuples).** $X :: L \mathrel{\sim\doteq} \varepsilon.$
 
 *Proof.* Let $D$ be defined by T3: $D(\varepsilon) \doteq 0,$ and $D(X :: L) \doteq 1.$ Let $X$ be anything and $L$
@@ -779,6 +787,8 @@ any tuple. Suppose that $X :: L \doteq \varepsilon.$
 7 $X :: L \mathrel{\sim\doteq} \varepsilon$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 8 $\bigwedge X\ \bigwedge L\ X :: L \mathrel{\sim\doteq} \varepsilon$ [by $\bigwedge$ introduction, which ends the scope of $X$ and $L$]. ∎
+
+---
 
 **Remark (why nothing is *given* about difference).** That $k\texttt{+1} \mathrel{\sim\doteq} 0,$ and that
 $X :: L \mathrel{\sim\doteq} \varepsilon,$ need not be *given*, because it has been proved [C2, C6]. Recursion alone
@@ -865,6 +875,8 @@ $D(X :: L) \doteq X,$ and $E(X :: L) \doteq L.$ Let $X$ and $Y$ be anything, and
 
 5 This holds for all $X,$ $Y,$ $Z,$ $X',$ $Y'$ and $Z'$ [by $\bigwedge$ introduction, which ends the scope of $X,$ $Y,$ $Z,$ $X',$ $Y'$ and $Z'$]. ∎
 
+---
+
 **Example.** $((0, \lambda), 0) \mathrel{\sim\doteq} (0, \lambda, 0).$
 
 *Proof.* Suppose that $((0, \lambda), 0) \doteq (0, \lambda, 0).$
@@ -886,6 +898,8 @@ $D(X :: L) \doteq X,$ and $E(X :: L) \doteq L.$ Let $X$ and $Y$ be anything, and
 8 $\sharp$ [by $\Rightarrow$ elimination, from 5 and 7].
 
 9 $((0, \lambda), 0) \mathrel{\sim\doteq} (0, \lambda, 0)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+
+---
 
 **C8 (when two things are different).**
 
@@ -929,6 +943,8 @@ $X \doteq Y.$
 4 $L \mathrel{\sim\doteq} 0$ [part 2, where $P(X)$ is: $X$ is a tuple, from the introduction of $L$ and 3].
 
 5 $\bigwedge L\ L \mathrel{\sim\doteq} 0$ [by $\bigwedge$ introduction, which ends the scope of $L$]. ∎
+
+---
 
 **C9 (same or not the same).** $X \doteq Y \curlyvee X \mathrel{\sim\doteq} Y.$
 
@@ -1414,6 +1430,8 @@ C6 and C7 say exactly when two tuples are the same: they must have the same comp
 
 20 This holds for every tuple $L$ [by $\bigwedge$ introduction, which ends the scope of $L$]. ∎
 
+---
+
 **C11 (induction on components).** Suppose that for every tuple $L,$ if $H(X)$ for every component $X$ of $L$
 that is a tuple, then $H(L).$ Then $H(L)$ for every tuple $L.$
 
@@ -1520,6 +1538,8 @@ $H'(L),$ then $H(L).$
 
 50 If the supposition of the proof is true, then $H(L)$ for every tuple $L$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
 
+---
+
 **C12 (recursion on components).** Suppose that $R(L, M)$ is a number, a sign or a tuple for all tuples $L$ and
 $M.$ Then $E(L)$ and $D(L)$ can be defined for every tuple $L$ so that:
 
@@ -1549,6 +1569,8 @@ tuple, and $R(X, D(X)) :: D(L)$ if $X$ is a tuple. Let $E(L)$ be $R(L, D(L)).$
 > 5 $D(X :: L)$ is $R(X, D(X)) :: D(L)$ [definition of $D$], so $D(X :: L)$ is $E(X) :: D(L)$ [definition of $E$].
 
 6 $D(X :: L)$ is $E(X) :: D(L)$ for all tuples $X$ and $L$ [by $\bigwedge$ introduction, which ends 4]. ∎
+
+---
 
 **C13 (component by component).** Let $D(X)$ and $E(X)$ be defined for every $X.$ $\bar D(L)$ is the tuple with
 $D(Z)$ in place of each component $Z$ of $L.$ It is defined by T3: $\bar D(\varepsilon)$ is $\varepsilon,$ and
@@ -2697,6 +2719,8 @@ that for every $X,$ it can be determined whether $P(X).$
 
 14 If the supposition of the proof is true, then $H(L)$ for every tuple $L$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
 
+---
+
 **The conditions that are used below.** All conditions that are defined by recursion below are built from the
 following ones, in the ways of C15:
 
@@ -2841,6 +2865,8 @@ tuple all of whose components are of this form. It contains marks, and so it is 
 
 5 This holds for all $K,$ $X$ and $L$ [by $\bigwedge$ introduction, which ends the scope of $K,$ $X$ and $L$]. ∎
 
+---
+
 In C18 to C20, $p$ stands for objects of the kind $K,$ and $s$ and $t$ for lists of $K.$
 
 **C18 (the forms of lists).** Every list of $K$ is $\varepsilon,$ or it is $p :: s$ for some $p$ and $s.$
@@ -2870,6 +2896,8 @@ In C18 to C20, $p$ stands for objects of the kind $K,$ and $s$ and $t$ for lists
 11 $t$ is $\varepsilon,$ or $t$ is $p :: s$ for some $p$ and $s$ [by $\curlyvee$ elimination on 1, which ends 2 and 4].
 
 12 This holds for every kind $K$ and every list $t$ of $K$ [by $\bigwedge$ introduction, which ends the scope of $K$ and $t$]. ∎
+
+---
 
 **C19 (induction on lists).** Suppose that $H(\varepsilon),$ and that for every $p$ and $s,$ if $H(s),$ then
 $H(p :: s).$ Then $H(s)$ for every list $s$ of $K.$
@@ -2916,6 +2944,8 @@ and that for every $p$ and $s,$ if $H(s),$ then $H(p :: s).$
 19 If the supposition of the proof is true, then $H(s)$ for every list $s$ of $K$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 20 This holds for every kind $K$ [by $\bigwedge$ introduction, which ends the scope of $K$]. ∎
+
+---
 
 **C20 (recursion on lists).** Suppose that $Z$ is a number, a sign or a tuple, and so is $R(X, L, Y)$ for all
 $X,$ $Y$ and all tuples $L.$ Then $E(s)$ can be defined for every list $s$ of $K$ so that:
@@ -4772,6 +4802,8 @@ $(\varphi, X, Y)$ is $(\varphi, X', Y').$
 
 4 This holds for all $\varphi,$ $X,$ $Y,$ $X'$ and $Y'$ [by $\bigwedge$ introduction, which ends the scope of $\varphi,$ $X,$ $Y,$ $X'$ and $Y'$]. ∎
 
+---
+
 **Letters in statements.** Of the letters in the table of §1.1.1.3, only those in the first three rows are also
 parts of terms and statements, namely as the first components of letters for objects (§1.1.5.1). For example,
 $\bigwedge k\ k\texttt{+1} \ne 0$ contains $(k, 0, \text{number}),$ and so it contains the mark $k.$ The other
@@ -5103,6 +5135,8 @@ Suppose that $m$ is greater than $n.$
 
 6 This holds for all numbers $n$ and $k$ [by $\bigwedge$ introduction, which ends the scope of $n$ and $k$]. ∎
 
+---
+
 **The smallest number with a property.** Suppose that for every number $n,$ it can be determined whether $P(n).$ Then
 $\mathrm{least}(n)$ is defined by N3. It is found by trying $0,$ $1,$ $2,$ and so on, up to $n$:
 
@@ -5272,6 +5306,8 @@ $\mathrm{least}(n).$ Suppose that $P(\mathrm{least}(n)).$
 > 30 If $P(m)$ and $P(n),$ then $m$ is $\mathrm{least}(n),$ or $m$ is greater than $\mathrm{least}(n)$ [by $\Rightarrow$ introduction, which ends 26].
 
 31 This holds for all numbers $m$ and $n$ [by $\bigwedge$ introduction, which ends 25]. ∎
+
+---
 
 **What lies in a tuple.** $\mathrm{inside}(L)$ is the tuple of the components of $L,$ of the components of these
 components, and so on. It is defined by T3:
@@ -5712,6 +5748,8 @@ $k$ stands in $P,$ then $k$ lies in $P.$
 60 $H(P)$ for every tuple $P$ [C11, from above].
 
 61 This holds for every letter $k$ for objects [by $\bigwedge$ introduction, which ends the scope of $k$]. ∎
+
+---
 
 **A number that is greater than every index.** $\mathrm{idx}(X)$ is the second component of $X$ (§1.1.3.6) if this is a
 number, and $0$ otherwise. So $\mathrm{idx}((\varphi, n, K))$ is $n.$ $\mathrm{above}(L)$ is defined by T3:
@@ -6463,6 +6501,8 @@ that $k$ is not free in $P.$
 
 9 This holds for all $P,$ $k$ and $X$ [by $\bigwedge$ introduction, which ends the scope of $P,$ $k$ and $X$]. ∎
 
+---
+
 **C32 (exchanging a letter and back).** Let $j$ and $k$ be different letters for objects of the same kind.
 
 1. If $j$ does not stand in the term $Y,$ then $k$ does not stand in $Y[j/k],$ and $Y[j/k][k/j]$ is $Y.$
@@ -7023,6 +7063,8 @@ first three derived rules, $j$ is a letter that does not stand in $X,$ $Y$ or $Z
 2. $S \Vdash X = X$ [Reflexivity]. This is $S \Vdash P(X).$
 3. $S \Vdash Y = X$ [Substitutivity, from 1 and 2]. This is $S \Vdash P(Y).$ ∎
 
+---
+
 **2. Transitivity.** If $X = Y$ and $Y = Z$ are proved from $S,$ then so is $X = Z.$
 
 *Proof.* Let $P(j)$ be $X = j.$
@@ -7030,6 +7072,8 @@ first three derived rules, $j$ is a letter that does not stand in $X,$ $Y$ or $Z
 1. $S \Vdash Y = Z$ [the second condition].
 2. $S \Vdash X = Y$ [the first condition]. This is $S \Vdash P(Y).$
 3. $S \Vdash X = Z$ [Substitutivity, with $Y$ for $X$ and $Z$ for $Y,$ from 1 and 2]. This is $S \Vdash P(Z).$ ∎
+
+---
 
 **3. Symmetry for** $\ne.$ If $X \ne Y$ is proved from $S,$ then so is $Y \ne X.$
 
@@ -7054,6 +7098,8 @@ that case, if one of them is proved from $S,$ then so is the other.
 3. $S \Vdash P \Rightarrow Q$ [by $\Rightarrow$ introduction, from 2].
 4. $S \Vdash P$ [the condition].
 5. $S \Vdash Q$ [by $\Rightarrow$ elimination, from 3 and 4]. ∎
+
+---
 
 **4. Renaming.** Let $j$ be a letter of the kind of $k$ that does not stand in $P(k),$ and is not $k.$
 
@@ -7081,6 +7127,8 @@ The other direction is proved by the same steps, with $j$ and $k$ exchanged. ∎
 
 The other direction is proved by the same steps, with $j$ and $k$ exchanged. ∎
 
+---
+
 **5. Order.** $\bigwedge j \bigwedge k\ P$ and $\bigwedge k \bigwedge j\ P$ can be proved from each other.
 
 *Proof.* Let $Q$ be $\bigwedge j \bigwedge k\ P.$ $l[j/j]$ is $l[\varepsilon]$ for every letter $l,$ and so
@@ -7093,6 +7141,8 @@ $P[j/j]$ is $P$ [C31, parts 2 and 3]. In the same way, $P[k/k]$ is $P.$
 5. $Q \Vdash \bigwedge k \bigwedge j\ P$ [by $\bigwedge$ introduction, from 4. The letter $k$ is not free in $Q$].
 
 The other direction is proved by the same steps, with $j$ and $k$ exchanged. ∎
+
+---
 
 **6. Replacing a part.** Let $P$ and $Q$ be statements that can be proved from each other, and let $R$ be any
 statement. Then the two statements in each row can be proved from each other:
@@ -7163,6 +7213,8 @@ In rows 5 and 6, $P[k/k]$ is $P,$ and $Q[k/k]$ is $Q,$ as in rule 5.
 3. $S, P \Vdash Q$ [Exchange, from 2].
 4. $S, P \Vdash \bigvee k\ Q$ [by $\bigvee$ introduction, with $k$ for $X,$ from 3].
 5. $S \Vdash \bigvee k\ Q$ [by $\bigvee$ elimination, from 1 and 4. The letter $k$ is not free in $\bigvee k\ Q$ and in $\bigvee k\ P$]. ∎
+
+---
 
 By 4 and 6, a bound letter can be renamed wherever it is bound in a statement.
 

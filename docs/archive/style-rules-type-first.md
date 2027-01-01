@@ -372,6 +372,10 @@ This is the form of the draft of section 1.1. The chapters in `docs/` still have
 stand only abbreviations, such as that $Q$ stands for a certain statement, the kind of
 induction, and what holds for the whole proof.
 
+**The end of a fact.** The steps are ordinary paragraphs, so the fact after a proof could be taken for another step. If
+a fact or a text follows the last proof of a fact, a horizontal line (`---`) stands between them. There is no line before
+a heading, and none between the proofs of the parts of one fact.
+
 **Steps.** The steps are numbered 1, 2, 3 and so on, through the whole proof. The number has no dot, and each step is a
 paragraph of its own. Each step states one statement and gives its justification in brackets. A step that begins a block
 has no justification. Neither has a title, such as *Base*, or a line "We show that …", which says what the steps
@@ -813,6 +817,7 @@ and the rule is made general enough to cover similar passages.
 | "It is simple", after the definition of *simple* in the same proposal | *Simple* should be in italics, for the same reason. | §4.2 (ordinary words with a special meaning) |
 | "$A(W, Y)$ is the value for a simple $W$", in the same proposal | It does not say which mapping is meant. "The value of $D$ for a simple $W$" is not enough either, because $D$ has two arguments: the value is written $D(W, Y).$ | §3.4 (arguments and values) |
 | R0 to R12, in the proposal to prove recursion, and a fact with a proof but no label before R0 | "Why did you start numbering from 0, while all other consequences are numbered starting from 1?" The 0 had no meaning. They are now R1 to R14. | §1.3 (labels of facts) |
+| R6, directly after the last step of the proof of R5, in the same proposal | It is hard to separate visually from that step. | §6.1 (the end of a fact) |
 
 ## 10. Decisions for the later chapters
 

@@ -129,6 +129,8 @@ from right to left is true only because there is *only one* $V$ with $P(X, V).$
 
 16 This holds for every $X$ [by $\bigwedge$ introduction, which ends the scope of $X$]. ∎
 
+---
+
 **R2 (values by cases).** Suppose that $Q \curlyvee \sim\negthinspace Q.$ Then there is exactly one $V$ for which
 $(Q \curlywedge V \doteq X) \curlyvee (\sim\negthinspace Q \curlywedge V \doteq Y).$
 
@@ -325,6 +327,8 @@ $\bigwedge W\ (\mathrm{Simple}(W) \Rightarrow H(W)) \curlywedge \bigwedge k\ (H(
 46 $\bigwedge X\ H(X)$ [by $\bigwedge$ introduction, which ends 37].
 
 47 If the supposition of the proof is true, then 46 is true [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+
+---
 
 **R4 (the forms exclude each other).**
 
@@ -731,6 +735,8 @@ $\bigvee V_1\ \bigvee V_2\ (P(X, c(X, L, Y), V_1) \curlywedge P(L, d(X, L, Y), V
 
 44 This holds for all $X,$ $Y$ and $V,$ and every tuple $L$ [by $\bigwedge$ introduction, which ends the scope of $X,$ $Y,$ $V$ and $L$]. ∎
 
+---
+
 **R6 (from** $P$ **to** $P'$**).** Let $P(X, Y, V)$ and $P'(X, Y, V)$ be any statements about $X,$ $Y$ and $V.$
 
 $\bigwedge X\ \bigwedge Y\ \bigwedge V\ (P(X, Y, V) \Rightarrow P'(X, Y, V)) \Rightarrow (\mathrm{Step}(P; W, Y, V) \Rightarrow \mathrm{Step}(P'; W, Y, V)).$
@@ -945,6 +951,8 @@ R7 is used to put both into one tuple. Joined tuples (§1.1.3.6) cannot be used 
 66 $\bigwedge \sigma\ H(\sigma)$ [C4, from 17 and 65].
 
 67 $\bigwedge \tau\ \bigwedge \sigma\ H(\sigma)$ [by $\bigwedge$ introduction, which ends the scope of $\tau$]. ∎
+
+---
 
 **R8 (records).**
 
@@ -1283,6 +1291,8 @@ obtained as the equations of §3.1 require, and R10 that for all $W$ and $Y,$ th
 
 87 This holds for all $W,$ $Y$ and $V$ [by $\bigwedge$ introduction, which ends the scope of $W,$ $Y$ and $V$]. ∎
 
+---
+
 **R10** ($\mathrm{Val}$ **is functional**). $\bigvee V\ (\mathrm{Val}(X, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val}(X, Y, V') \Rightarrow V' \doteq V)).$
 
 *Proof.* By R3, where $H(X)$ is: $\bigwedge Y\ \bigvee V\ (\mathrm{Val}(X, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val}(X, Y, V') \Rightarrow V' \doteq V)).$
@@ -1536,6 +1546,8 @@ $D(L, d(X, L, Y)),$ and let $Z$ be $C(X, L, Y, V_1, V_2).$
 10 $D(X :: L, Y) \doteq C(X, L, Y, V_1, V_2)$ [equality, from 9 and 3].
 
 11 This holds for all $X$ and $Y,$ and every tuple $L$ [by $\bigwedge$ introduction, which ends the scope of $X,$ $Y$ and $L$]. ∎
+
+---
 
 R12 gives N3 and T3, for the case that $D(k\texttt{+1}, Y)$ uses *one* value $D(k, Z),$ and $D(X :: L, Y)$ one value $D(X, Z)$
 and one value $D(L, Z').$ A $D$ without a second argument is obtained if $0$ is always taken for $Y.$
