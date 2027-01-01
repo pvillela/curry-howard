@@ -3,14 +3,14 @@
 Written on 2026-12-31. This is a proposal for section 1.1, and nothing has been decided. The draft
 [draft-section-1-1-tuples.md](draft-section-1-1-tuples.md) has not been changed for it. The labels N1 to N3, T1 to T3,
 G1, and C1 to C32, and the numbers of sections, are those of this draft. New *givens* have the labels N4, N5, and T4 to
-T6. New facts have the labels R1 to R14.
+T6. New facts have the labels R1 to R17.
 
 **In short.** In the draft, recursion is *given* [N3, T3], and the elementary facts about numbers and tuples are proved
-from it [C2, C3, C6, C7]. Here it is the other way round: the elementary facts are *given*, and recursion is proved [R11,
-R12]. This also needs a *given* on components [T6], and the notion of a *mapping* (§1.2).
+from it [C2, C3, C6, C7]. Here it is the other way round: the elementary facts are *given*, and recursion is proved [R7,
+R15]. This also needs a *given* on components [T6], and the notion of a *mapping* (§1.2).
 
-This document has seven parts: *What is given* (§1), *The forms of numbers, signs and tuples* (§2), *Records* (§3),
-*Exactly one value* (§4), *Recursion* (§5), *Several recursive calls* (§6), and *What would change in the draft* (§7).
+This document has five parts: *What is given* (§1), *Recursion on numbers* (§2), *Recursion on tuples* (§3), *Several
+recursive calls* (§4), and *What would change in the draft* (§5).
 
 ## 1. What is given
 
@@ -85,7 +85,7 @@ We do not call $D$ a *function*, because this word is needed for the functions o
 They are introduced by function symbols, which are tuples.
 
 **What this has to do with recursion.** N3 and T3 now introduce mappings without a *functional* statement. Here, every mapping
-is the mapping of a *functional* statement. For recursion, R10 proves that there is such a statement.
+is the mapping of a *functional* statement. For recursion, R6 and R14 prove that there is such a statement.
 
 **R1 (writing a statement without the mapping).** Let $P$ be *functional*, let $D$ be its mapping, and let $Q(V)$ be any
 statement about $V.$ Then:
@@ -214,607 +214,721 @@ The following table contains the schematic letters of this document. They can al
 | $P, H$ | statements about one or more numbers, signs and tuples |
 | $A, B, C, D, E, G, J, R$ and $b, c, d$ | mappings |
 
-$Q$ stands for statements in §1 and §3, and for a mapping in §6. $M_\tau$ (§6.3) is a mapping, although $M$ stands for
+$Q$ stands for statements in §1 to §3, and for a mapping in §4. $M_\tau$ (§4.3) is a mapping, although $M$ stands for
 tuples.
 
 As in §1.1.1.4, universal quantifiers at the very left of a *given* or a fact are omitted. $P \curlywedge Q \curlywedge R$
 stands for $(P \curlywedge Q) \curlywedge R$ if $P,$ $Q$ and $R$ are statements, and likewise for $\curlyvee.$
 
-## 2. The forms of numbers, signs and tuples
+## 2. Recursion on numbers
 
-**Simple things.** $W$ is called ***simple*** if $W \doteq 0 \curlyvee W\text{ is a sign} \curlyvee W \doteq \varepsilon.$
-$\mathrm{Simple}(W)$ stands for this statement.
+### 2.1 What is to be defined
 
-So everything is of exactly one of three forms: it is *simple*, or it is $k\texttt{+1},$ or it is $X :: L.$
-R3 is induction for all numbers, signs and tuples together. R4 says that the three forms exclude each other.
+We want to define a mapping $D$ with two arguments, a number $k$ and any $Y,$ by recursion on $k.$ $Y$ is called the second
+argument. We suppose that the mappings $A_0,$ $B$ and $b$ have already been defined. Their values are used as follows:
 
-**R3 (induction on everything).**
-$\bigwedge W\ (\mathrm{Simple}(W) \Rightarrow H(W)) \curlywedge \bigwedge k\ (H(k) \Rightarrow H(k\texttt{+1})) \curlywedge \bigwedge X\ \bigwedge L\ (H(X) \curlywedge H(L) \Rightarrow H(X :: L)) \Rightarrow \bigwedge X\ H(X).$
+- $A_0(Y)$ is the intended value of $D(0, Y).$
+- $B(k, Y, V)$ is the intended value of $D(k\texttt{+1}, Y)$ if $V \doteq D(k, b(k, Y)).$
 
-*Proof.* Suppose that
-$\bigwedge W\ (\mathrm{Simple}(W) \Rightarrow H(W)) \curlywedge \bigwedge k\ (H(k) \Rightarrow H(k\texttt{+1})) \curlywedge \bigwedge X\ \bigwedge L\ (H(X) \curlywedge H(L) \Rightarrow H(X :: L)).$
+So $D$ shall fulfill the following equations:
 
-1 *Numbers.*
+1. $D(0, Y) \doteq A_0(Y).$
+2. $D(k\texttt{+1}, Y) \doteq B(k, Y, D(k, b(k, Y))).$
 
-2 $0 \doteq 0$ [equality], so $0 \doteq 0 \curlyvee 0\text{ is a sign} \curlyvee 0 \doteq \varepsilon$ [by $\curlyvee$ introduction, twice], so $\mathrm{Simple}(0)$ [definition of $\mathrm{Simple}$].
+These equations are not a definition of $D,$ because $D$ stands on both sides. The idea is to write the calculation of a
+value down in a tuple.
 
-3 $\mathrm{Simple}(0) \Rightarrow H(0)$ [by $\curlywedge$ elimination on the supposition of the proof, then $\bigwedge$ elimination, with $0$ for $W$].
+**Example.** Let $A_0(Y)$ be $0,$ let $B(k, Y, V)$ be $V\texttt{+1}\texttt{+1},$ and let $b(k, Y)$ be $Y.$ Then
+$D(k\texttt{+1}, Y)$ is $D(k, Y),$ increased by 2. The calculation of $D(2, 0)$ is the following tuple of triples:
 
-4 $H(0)$ [by $\Rightarrow$ elimination, from 3 and 2].
+$$((2, 0, 4),\ (1, 0, 2),\ (0, 0, 0))$$
 
-5 $\bigwedge k\ (H(k) \Rightarrow H(k\texttt{+1}))$ [by $\curlywedge$ elimination, from the supposition of the proof].
+A triple $(k, Y, V)$ says that $V \doteq D(k, Y).$ For each triple in the tuple, the triple that is
+needed for it is in the tuple too: for $(2, 0, 4),$ this is $(1, 0, 2),$ and for $(1, 0, 2),$ it is $(0, 0, 0).$
+$(0, 0, 0)$ needs none. Such a tuple is called a *record*.
 
-6 $\bigwedge k\ H(k)$ [N2, from 4 and 5].
+### 2.2 Definitions
 
-7 *Signs.*
+The mark $\mathrm N$ in the following notations stands for *numbers*. In §3, there are similar notations for tuples, with
+$\mathrm T.$
 
-> 8 **Any** sign $X.$
+**Steps.** $\mathrm{Step_N}(\tau; W, Y, V)$ says that $V$ is obtained as the equations require, if the value that they use is taken from
+a triple in $\tau.$ It has one part for each of the two forms of a number, $0$ and $k\texttt{+1}$:
+
+- $\mathrm{Step^1_N}(\tau; W, Y, V)$ stands for: $W \doteq 0 \curlywedge V \doteq A_0(Y).$
+- $\mathrm{Step^2_N}(\tau; W, Y, V)$ stands for: $\bigvee k\ \bigvee V_1\ (W \doteq k\texttt{+1} \curlywedge (k, b(k, Y), V_1) \in \tau \curlywedge V \doteq B(k, Y, V_1)).$
+- $\mathrm{Step_N}(\tau; W, Y, V)$ stands for: $\mathrm{Step^1_N}(\tau; W, Y, V) \curlyvee \mathrm{Step^2_N}(\tau; W, Y, V).$
+
+**Records.** A tuple $\tau$ is called a ***record for numbers*** if
+$\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \tau \Rightarrow \mathrm{Step_N}(\tau; W, Y, V)).$ $\mathrm{Rec_N}(\tau)$ stands for this statement.
+A record can have components that are not triples. Nothing is said about them, and they do no harm.
+
+**Values.** $\mathrm{Val_N}(W, Y, V)$ stands for: $\bigvee\tau\ (\mathrm{Rec_N}(\tau) \curlywedge (W, Y, V) \in \tau).$
+
+### 2.3 Facts about records
+
+R3 says that a step remains possible if the tuple gets more components. R4 says how records are obtained, and that $\mathrm{Val_N}$ can
+be described by steps.
+
+**R3 (larger tuples, for numbers).**
+$\bigwedge U\ (U \in \sigma \Rightarrow U \in \tau) \Rightarrow (\mathrm{Step_N}(\sigma; W, Y, V) \Rightarrow \mathrm{Step_N}(\tau; W, Y, V)).$
+
+*Proof.* Let $W,$ $Y$ and $V$ be anything, and $\sigma$ and $\tau$ any tuples. Suppose that
+$\bigwedge U\ (U \in \sigma \Rightarrow U \in \tau).$ Suppose that $\mathrm{Step_N}(\sigma; W, Y, V).$
+
+1 $\mathrm{Step^1_N}(\sigma; W, Y, V) \curlyvee \mathrm{Step^2_N}(\sigma; W, Y, V)$ [definition of $\mathrm{Step_N},$ from the second supposition of the proof].
+
+> 2 **Case** $\mathrm{Step^1_N}(\sigma; W, Y, V).$
 >
-> 9 $X \doteq 0 \curlyvee X\text{ is a sign} \curlyvee X \doteq \varepsilon$ [by $\curlyvee$ introduction, twice, from above], so $\mathrm{Simple}(X)$ [definition of $\mathrm{Simple}$].
+> 3 $W \doteq 0 \curlywedge V \doteq A_0(Y)$ [definition of $\mathrm{Step^1_N},$ from the case 2].
 >
-> 10 $\mathrm{Simple}(X) \Rightarrow H(X)$ [by $\curlywedge$ elimination on the supposition of the proof, then $\bigwedge$ elimination, with $X$ for $W$].
+> 4 $\mathrm{Step^1_N}(\tau; W, Y, V)$ [definition of $\mathrm{Step^1_N},$ from above].
 >
-> 11 $H(X)$ [by $\Rightarrow$ elimination, from 10 and 9].
+> 5 $\mathrm{Step^1_N}(\tau; W, Y, V) \curlyvee \mathrm{Step^2_N}(\tau; W, Y, V)$ [by $\curlyvee$ introduction, from above].
 
-12 $H(X)$ for every sign $X$ [by $\bigwedge$ introduction, which ends 8].
-
-13 *Tuples.*
-
-14 $\varepsilon \doteq \varepsilon$ [equality], so $\varepsilon \doteq 0 \curlyvee \varepsilon\text{ is a sign} \curlyvee \varepsilon \doteq \varepsilon$ [by $\curlyvee$ introduction], so $\mathrm{Simple}(\varepsilon)$ [definition of $\mathrm{Simple}$].
-
-15 $\mathrm{Simple}(\varepsilon) \Rightarrow H(\varepsilon)$ [by $\curlywedge$ elimination on the supposition of the proof, then $\bigwedge$ elimination, with $\varepsilon$ for $W$].
-
-16 $H(\varepsilon)$ [by $\Rightarrow$ elimination, from 15 and 14].
-
-> 17 **Any** $X$ and any tuple $L.$
+> 6 **Case** $\mathrm{Step^2_N}(\sigma; W, Y, V).$
 >
-> > 18 **Suppose** $\sim\negthinspace (X\text{ is a tuple}) \curlywedge H(L).$
-> >
-> > 19 $X\text{ is a number} \curlyvee X\text{ is a sign} \curlyvee X\text{ is a tuple}$ [G1].
-> >
-> > > 20 **Case** $X$ is a number.
-> > >
-> > > 21 $H(X)$ [by $\bigwedge$ elimination, with $X$ for $k,$ from 6 and the case 20].
-> >
-> > > 22 **Case** $X$ is a sign.
-> > >
-> > > 23 $H(X)$ [by $\bigwedge$ elimination, from 12 and the case 22].
-> >
-> > > 24 **Case** $X$ is a tuple.
-> > >
-> > > 25 $\sharp$ [by $\curlywedge$ elimination on the supposition 18, then $\Rightarrow$ elimination, from the case 24].
-> > >
-> > > 26 $H(X)$ [by $\sharp$ elimination, from above].
-> >
-> > 27 $H(X)$ [by $\curlyvee$ elimination on 19, twice, which ends 20, 22 and 24].
-> >
-> > 28 $H(X) \curlywedge H(L)$ [by $\curlywedge$ elimination on the supposition 18, then $\curlywedge$ introduction, from above].
-> >
-> > 29 $H(X) \curlywedge H(L) \Rightarrow H(X :: L)$ [by $\curlywedge$ elimination on the supposition of the proof, then $\bigwedge$ elimination].
-> >
-> > 30 $H(X :: L)$ [by $\Rightarrow$ elimination, from 29 and 28].
+> 7 $\bigvee k\ \bigvee V_1\ (W \doteq k\texttt{+1} \curlywedge (k, b(k, Y), V_1) \in \sigma \curlywedge V \doteq B(k, Y, V_1))$ [definition of $\mathrm{Step^2_N},$ from the case 6].
 >
-> 31 $\sim\negthinspace (X\text{ is a tuple}) \curlywedge H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, which ends 18].
-
-32 $\bigwedge X\ \bigwedge L\ (\sim\negthinspace (X\text{ is a tuple}) \curlywedge H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, which ends 17].
-
-> 33 **Any** tuples $M$ and $L.$
->
-> 34 $H(M) \curlywedge H(L) \Rightarrow H(M :: L)$ [by $\curlywedge$ elimination on the supposition of the proof, then $\bigwedge$ elimination, with $M$ for $X$].
-
-35 $\bigwedge M\ \bigwedge L\ (H(M) \curlywedge H(L) \Rightarrow H(M :: L))$ [by $\bigwedge$ introduction, which ends 33].
-
-36 $\bigwedge L\ H(L)$ [T2, from 16, 32 and 35].
-
-> 37 **Any** $X.$
->
-> 38 $X\text{ is a number} \curlyvee X\text{ is a sign} \curlyvee X\text{ is a tuple}$ [G1].
->
-> > 39 **Case** $X$ is a number.
+> > 8 **Some** $k$ and $V_1$ such that $W \doteq k\texttt{+1} \curlywedge (k, b(k, Y), V_1) \in \sigma \curlywedge V \doteq B(k, Y, V_1).$
 > >
-> > 40 $H(X)$ [by $\bigwedge$ elimination, with $X$ for $k,$ from 6 and the case 39].
->
-> > 41 **Case** $X$ is a sign.
+> > 9 $(k, b(k, Y), V_1) \in \sigma \Rightarrow (k, b(k, Y), V_1) \in \tau$ [by $\bigwedge$ elimination, with $(k, b(k, Y), V_1)$ for $U,$ from the first supposition of the proof].
 > >
-> > 42 $H(X)$ [by $\bigwedge$ elimination, from 12 and the case 41].
->
-> > 43 **Case** $X$ is a tuple.
+> > 10 $(k, b(k, Y), V_1) \in \tau$ [by $\curlywedge$ elimination on the choice in 8, then $\Rightarrow$ elimination, from 9].
 > >
-> > 44 $H(X)$ [by $\bigwedge$ elimination, with $X$ for $L,$ from 36 and the case 43].
+> > 11 $W \doteq k\texttt{+1} \curlywedge (k, b(k, Y), V_1) \in \tau \curlywedge V \doteq B(k, Y, V_1)$ [by $\curlywedge$ elimination on the choice in 8, then $\curlywedge$ introduction, twice, from 10].
+> >
+> > 12 $\bigvee k\ \bigvee V_1\ (W \doteq k\texttt{+1} \curlywedge (k, b(k, Y), V_1) \in \tau \curlywedge V \doteq B(k, Y, V_1))$ [by $\bigvee$ introduction, twice, from above].
+> >
+> > 13 $\mathrm{Step^2_N}(\tau; W, Y, V)$ [definition of $\mathrm{Step^2_N},$ from above].
+> >
+> > 14 $\mathrm{Step^1_N}(\tau; W, Y, V) \curlyvee \mathrm{Step^2_N}(\tau; W, Y, V)$ [by $\curlyvee$ introduction, from above].
 >
-> 45 $H(X)$ [by $\curlyvee$ elimination on 38, twice, which ends 39, 41 and 43].
+> 15 $\mathrm{Step^1_N}(\tau; W, Y, V) \curlyvee \mathrm{Step^2_N}(\tau; W, Y, V)$ [by $\bigvee$ elimination on 7, twice, which ends 8. The letters $k$ and $V_1$ are not free in this statement].
 
-46 $\bigwedge X\ H(X)$ [by $\bigwedge$ introduction, which ends 37].
+16 $\mathrm{Step^1_N}(\tau; W, Y, V) \curlyvee \mathrm{Step^2_N}(\tau; W, Y, V)$ [by $\curlyvee$ elimination on 1, which ends 2 and 6].
 
-47 If the supposition of the proof is true, then 46 is true [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+17 $\mathrm{Step_N}(\tau; W, Y, V)$ [definition of $\mathrm{Step_N},$ from above].
+
+18 $\mathrm{Step_N}(\sigma; W, Y, V) \Rightarrow \mathrm{Step_N}(\tau; W, Y, V)$ [by $\Rightarrow$ introduction, which ends the second supposition of the proof].
+
+19 $\bigwedge U\ (U \in \sigma \Rightarrow U \in \tau) \Rightarrow (\mathrm{Step_N}(\sigma; W, Y, V) \Rightarrow \mathrm{Step_N}(\tau; W, Y, V))$ [by $\Rightarrow$ introduction, which ends the first supposition of the proof].
+
+20 This holds for all $W,$ $Y$ and $V,$ and all tuples $\sigma$ and $\tau$ [by $\bigwedge$ introduction, which ends the scope of $W,$ $Y,$ $V,$ $\sigma$ and $\tau$]. ∎
 
 ---
 
-**R4 (the forms exclude each other).**
+**R4 (records for numbers).**
 
-1. $\mathrm{Simple}(W) \Rightarrow W \mathrel{\sim\doteq} k\texttt{+1}.$
-2. $\mathrm{Simple}(W) \Rightarrow W \mathrel{\sim\doteq} X :: L.$
-3. $k\texttt{+1} \mathrel{\sim\doteq} X :: L.$
+1. $\mathrm{Rec_N}(\varepsilon).$
+2. $\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V) \Rightarrow \mathrm{Rec_N}((W, Y, V) :: \sigma).$
+3. $\mathrm{Val_N}(W, Y, V) \Leftrightarrow \bigvee\sigma\ (\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V)).$
 
-*Proof of part 1.* Let $W$ be anything and $k$ any number. Suppose that $\mathrm{Simple}(W).$
+*Proof of part 1.*
 
-1 $k\texttt{+1}$ is a number [N1].
-
-2 $W \doteq 0 \curlyvee W\text{ is a sign} \curlyvee W \doteq \varepsilon$ [definition of $\mathrm{Simple},$ from the supposition of the proof].
-
-> 3 **Case** $W \doteq 0.$
+> 1 **Any** $W,$ $Y$ and $V.$
 >
-> 4 $k\texttt{+1} \mathrel{\sim\doteq} 0$ [N4], so $0 \mathrel{\sim\doteq} k\texttt{+1}$ [C8, part 1].
+> > 2 **Suppose** $(W, Y, V) \in \varepsilon.$
+> >
+> > 3 $\sim\negthinspace ((W, Y, V) \in \varepsilon)$ [T6, part 1].
+> >
+> > 4 $\sharp$ [by $\Rightarrow$ elimination, from 3 and the supposition 2].
+> >
+> > 5 $\mathrm{Step_N}(\varepsilon; W, Y, V)$ [by $\sharp$ elimination, from above].
 >
-> 5 $W \mathrel{\sim\doteq} k\texttt{+1}$ [equality, from above and the case 3].
+> 6 $(W, Y, V) \in \varepsilon \Rightarrow \mathrm{Step_N}(\varepsilon; W, Y, V)$ [by $\Rightarrow$ introduction, which ends 2].
 
-> 6 **Case** $W$ is a sign.
+7 $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \varepsilon \Rightarrow \mathrm{Step_N}(\varepsilon; W, Y, V))$ [by $\bigwedge$ introduction, which ends 1].
+
+8 $\mathrm{Rec_N}(\varepsilon)$ [definition of $\mathrm{Rec_N},$ from above]. ∎
+
+*Proof of part 2.* Let $W,$ $Y$ and $V$ be anything, and $\sigma$ any tuple. Let $\tau$ be $(W, Y, V) :: \sigma.$
+Suppose that $\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V).$
+
+1 $\bigwedge W'\ \bigwedge Y'\ \bigwedge V'\ ((W', Y', V') \in \sigma \Rightarrow \mathrm{Step_N}(\sigma; W', Y', V'))$ [by $\curlywedge$ elimination on the supposition of the proof, then definition of $\mathrm{Rec_N}$].
+
+> 2 **Any** $U.$
 >
-> 7 $k\texttt{+1}\text{ is a number} \Rightarrow \sim\negthinspace (k\texttt{+1}\text{ is a sign})$ [G1].
+> > 3 **Suppose** $U \in \sigma.$
+> >
+> > 4 $U \doteq (W, Y, V) \curlyvee U \in \sigma$ [by $\curlyvee$ introduction, from above].
+> >
+> > 5 $U \in \tau$ [T6, part 2, from right to left, from above].
 >
-> 8 $\sim\negthinspace (k\texttt{+1}\text{ is a sign})$ [by $\Rightarrow$ elimination, from 7 and 1].
+> 6 $U \in \sigma \Rightarrow U \in \tau$ [by $\Rightarrow$ introduction, which ends 3].
+
+7 $\bigwedge U\ (U \in \sigma \Rightarrow U \in \tau)$ [by $\bigwedge$ introduction, which ends 2].
+
+> 8 **Any** $W',$ $Y'$ and $V'.$
 >
-> 9 $W \mathrel{\sim\doteq} k\texttt{+1}$ [C8, part 2, where $P(X)$ is: $X$ is a sign, from the case 6 and 8].
-
-> 10 **Case** $W \doteq \varepsilon.$
+> > 9 **Suppose** $(W', Y', V') \in \tau.$
+> >
+> > 10 $(W', Y', V') \doteq (W, Y, V) \curlyvee (W', Y', V') \in \sigma$ [T6, part 2, from left to right, from above].
+> >
+> > > 11 **Case** $(W', Y', V') \doteq (W, Y, V).$
+> > >
+> > > 12 $W' \doteq W \curlywedge Y' \doteq Y \curlywedge V' \doteq V$ [C7, part 3, from the case 11].
+> > >
+> > > 13 $\mathrm{Step_N}(\sigma; W', Y', V')$ [by $\curlywedge$ elimination on the supposition of the proof and on 12, then equality].
+> >
+> > > 14 **Case** $(W', Y', V') \in \sigma.$
+> > >
+> > > 15 $(W', Y', V') \in \sigma \Rightarrow \mathrm{Step_N}(\sigma; W', Y', V')$ [by $\bigwedge$ elimination, from 1].
+> > >
+> > > 16 $\mathrm{Step_N}(\sigma; W', Y', V')$ [by $\Rightarrow$ elimination, from 15 and the case 14].
+> >
+> > 17 $\mathrm{Step_N}(\sigma; W', Y', V')$ [by $\curlyvee$ elimination on 10, which ends 11 and 14].
+> >
+> > 18 $\mathrm{Step_N}(\sigma; W', Y', V') \Rightarrow \mathrm{Step_N}(\tau; W', Y', V')$ [R3, from 7].
+> >
+> > 19 $\mathrm{Step_N}(\tau; W', Y', V')$ [by $\Rightarrow$ elimination, from 18 and 17].
 >
-> 11 $k\texttt{+1}\text{ is a number} \Rightarrow \sim\negthinspace (k\texttt{+1}\text{ is a tuple})$ [G1].
+> 20 $(W', Y', V') \in \tau \Rightarrow \mathrm{Step_N}(\tau; W', Y', V')$ [by $\Rightarrow$ introduction, which ends 9].
+
+21 $\bigwedge W'\ \bigwedge Y'\ \bigwedge V'\ ((W', Y', V') \in \tau \Rightarrow \mathrm{Step_N}(\tau; W', Y', V'))$ [by $\bigwedge$ introduction, which ends 8].
+
+22 $\mathrm{Rec_N}(\tau)$ [definition of $\mathrm{Rec_N},$ from above].
+
+23 $\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V) \Rightarrow \mathrm{Rec_N}((W, Y, V) :: \sigma)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+
+24 This holds for all $W,$ $Y$ and $V,$ and every tuple $\sigma$ [by $\bigwedge$ introduction, which ends the scope of $W,$ $Y,$ $V$ and $\sigma$]. ∎
+
+*Proof of part 3.* Let $W,$ $Y$ and $V$ be anything.
+
+1 *From left to right.*
+
+> 2 **Suppose** $\mathrm{Val_N}(W, Y, V).$
 >
-> 12 $\sim\negthinspace (k\texttt{+1}\text{ is a tuple})$ [by $\Rightarrow$ elimination, from 11 and 1].
+> 3 $\bigvee\sigma\ (\mathrm{Rec_N}(\sigma) \curlywedge (W, Y, V) \in \sigma)$ [definition of $\mathrm{Val_N},$ from above].
 >
-> 13 $\varepsilon$ is a tuple [T1].
+> > 4 **Some** $\sigma$ such that $\mathrm{Rec_N}(\sigma) \curlywedge (W, Y, V) \in \sigma.$
+> >
+> > 5 $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \sigma \Rightarrow \mathrm{Step_N}(\sigma; W, Y, V))$ [by $\curlywedge$ elimination on the choice in 4, then definition of $\mathrm{Rec_N}$].
+> >
+> > 6 $(W, Y, V) \in \sigma \Rightarrow \mathrm{Step_N}(\sigma; W, Y, V)$ [by $\bigwedge$ elimination, from above].
+> >
+> > 7 $\mathrm{Step_N}(\sigma; W, Y, V)$ [by $\curlywedge$ elimination on the choice in 4, then $\Rightarrow$ elimination, from 6].
+> >
+> > 8 $\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V)$ [by $\curlywedge$ elimination on the choice in 4, then $\curlywedge$ introduction, from 7].
+> >
+> > 9 $\bigvee\sigma\ (\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V))$ [by $\bigvee$ introduction, from above].
 >
-> 14 $\varepsilon \mathrel{\sim\doteq} k\texttt{+1}$ [C8, part 2, where $P(X)$ is: $X$ is a tuple, from 13 and 12].
+> 10 $\bigvee\sigma\ (\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V))$ [by $\bigvee$ elimination on 3, which ends 4. The letter $\sigma$ is not free in this statement].
+
+11 $\mathrm{Val_N}(W, Y, V) \Rightarrow \bigvee\sigma\ (\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V))$ [by $\Rightarrow$ introduction, which ends 2].
+
+12 *From right to left.*
+
+> 13 **Suppose** $\bigvee\sigma\ (\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V)).$
 >
-> 15 $W \mathrel{\sim\doteq} k\texttt{+1}$ [equality, from above and the case 10].
-
-16 $W \mathrel{\sim\doteq} k\texttt{+1}$ [by $\curlyvee$ elimination on 2, twice, which ends 3, 6 and 10].
-
-17 $\mathrm{Simple}(W) \Rightarrow W \mathrel{\sim\doteq} k\texttt{+1}$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
-
-18 $\bigwedge W\ \bigwedge k\ (\mathrm{Simple}(W) \Rightarrow W \mathrel{\sim\doteq} k\texttt{+1})$ [by $\bigwedge$ introduction, which ends the scope of $W$ and $k$]. ∎
-
-*Proof of part 2.* Let $W$ and $X$ be anything and $L$ any tuple. Suppose that $\mathrm{Simple}(W).$
-
-1 $X :: L$ is a tuple [T1].
-
-2 $W \doteq 0 \curlyvee W\text{ is a sign} \curlyvee W \doteq \varepsilon$ [definition of $\mathrm{Simple},$ from the supposition of the proof].
-
-> 3 **Case** $W \doteq 0.$
+> > 14 **Some** $\sigma$ such that $\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V).$
+> >
+> > 15 $\mathrm{Rec_N}((W, Y, V) :: \sigma)$ [R4, part 2, from the choice in 14].
+> >
+> > 16 $(W, Y, V) \doteq (W, Y, V)$ [equality].
+> >
+> > 17 $(W, Y, V) \doteq (W, Y, V) \curlyvee (W, Y, V) \in \sigma$ [by $\curlyvee$ introduction, from above].
+> >
+> > 18 $(W, Y, V) \in (W, Y, V) :: \sigma$ [T6, part 2, from right to left, from above].
+> >
+> > 19 $\mathrm{Rec_N}((W, Y, V) :: \sigma) \curlywedge (W, Y, V) \in (W, Y, V) :: \sigma$ [by $\curlywedge$ introduction, from 15 and 18].
+> >
+> > 20 $\bigvee\tau\ (\mathrm{Rec_N}(\tau) \curlywedge (W, Y, V) \in \tau)$ [by $\bigvee$ introduction, with $(W, Y, V) :: \sigma$ for $\tau,$ from above and the introduction of $W,$ $Y$ and $V$].
+> >
+> > 21 $\mathrm{Val_N}(W, Y, V)$ [definition of $\mathrm{Val_N},$ from above].
 >
-> 4 $X :: L\text{ is a tuple} \Rightarrow \sim\negthinspace (X :: L\text{ is a number})$ [G1].
+> 22 $\mathrm{Val_N}(W, Y, V)$ [by $\bigvee$ elimination on the supposition 13, which ends 14. The letter $\sigma$ is not free in this statement].
+
+23 $\bigvee\sigma\ (\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V)) \Rightarrow \mathrm{Val_N}(W, Y, V)$ [by $\Rightarrow$ introduction, which ends 13].
+
+24 $\mathrm{Val_N}(W, Y, V) \Leftrightarrow \bigvee\sigma\ (\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V))$ [by $\curlywedge$ introduction, from 11 and 23].
+
+25 This holds for all $W,$ $Y$ and $V$ [by $\bigwedge$ introduction, which ends the scope of $W,$ $Y$ and $V$]. ∎
+
+### 2.4 Exactly one value
+
+R5 says that $\mathrm{Val_N}$ fulfills the equations of §2.1, written as statements about $V.$ R6 says that for every number $k$ and
+every $Y,$ there is exactly one $V$ with $\mathrm{Val_N}(k, Y, V).$
+
+**R5 (values for numbers).**
+
+1. $\mathrm{Val_N}(0, Y, V) \Leftrightarrow V \doteq A_0(Y).$
+2. $\mathrm{Val_N}(k\texttt{+1}, Y, V) \Leftrightarrow \bigvee V_1\ (\mathrm{Val_N}(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)).$
+
+*Proof of part 1.* Let $Y$ and $V$ be anything.
+
+1 *From left to right.*
+
+> 2 **Suppose** $\mathrm{Val_N}(0, Y, V).$
 >
-> 5 $\sim\negthinspace (X :: L\text{ is a number})$ [by $\Rightarrow$ elimination, from 4 and 1].
+> 3 $\bigvee\sigma\ (\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; 0, Y, V))$ [R4, part 3, from left to right, from above].
 >
-> 6 $0$ is a number [N1].
+> > 4 **Some** $\sigma$ such that $\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; 0, Y, V).$
+> >
+> > 5 $\mathrm{Step^1_N}(\sigma; 0, Y, V) \curlyvee \mathrm{Step^2_N}(\sigma; 0, Y, V)$ [by $\curlywedge$ elimination on the choice in 4, then definition of $\mathrm{Step_N}$].
+> >
+> > > 6 **Case** $\mathrm{Step^1_N}(\sigma; 0, Y, V).$
+> > >
+> > > 7 $0 \doteq 0 \curlywedge V \doteq A_0(Y)$ [definition of $\mathrm{Step^1_N},$ from the case 6].
+> > >
+> > > 8 $V \doteq A_0(Y)$ [by $\curlywedge$ elimination, from above].
+> >
+> > > 9 **Case** $\mathrm{Step^2_N}(\sigma; 0, Y, V).$
+> > >
+> > > 10 $\bigvee k\ \bigvee V_1\ (0 \doteq k\texttt{+1} \curlywedge (k, b(k, Y), V_1) \in \sigma \curlywedge V \doteq B(k, Y, V_1))$ [definition of $\mathrm{Step^2_N},$ from the case 9].
+> > >
+> > > > 11 **Some** $k$ and $V_1$ such that $0 \doteq k\texttt{+1} \curlywedge (k, b(k, Y), V_1) \in \sigma \curlywedge V \doteq B(k, Y, V_1).$
+> > > >
+> > > > 12 $k\texttt{+1} \mathrel{\sim\doteq} 0$ [N4].
+> > > >
+> > > > 13 $0 \mathrel{\sim\doteq} k\texttt{+1}$ [C8, part 1, from above].
+> > > >
+> > > > 14 $\sharp$ [by $\curlywedge$ elimination on the choice in 11, then $\Rightarrow$ elimination, from 13].
+> > > >
+> > > > 15 $V \doteq A_0(Y)$ [by $\sharp$ elimination, from above].
+> > >
+> > > 16 $V \doteq A_0(Y)$ [by $\bigvee$ elimination on 10, twice, which ends 11. The letters $k$ and $V_1$ are not free in this statement].
+> >
+> > 17 $V \doteq A_0(Y)$ [by $\curlyvee$ elimination on 5, which ends 6 and 9].
 >
-> 7 $0 \mathrel{\sim\doteq} X :: L$ [C8, part 2, where $P(X)$ is: $X$ is a number, from 6 and 5].
+> 18 $V \doteq A_0(Y)$ [by $\bigvee$ elimination on 3, which ends 4. The letter $\sigma$ is not free in this statement].
+
+19 $\mathrm{Val_N}(0, Y, V) \Rightarrow V \doteq A_0(Y)$ [by $\Rightarrow$ introduction, which ends 2].
+
+20 *From right to left.*
+
+> 21 **Suppose** $V \doteq A_0(Y).$
 >
-> 8 $W \mathrel{\sim\doteq} X :: L$ [equality, from above and the case 3].
-
-> 9 **Case** $W$ is a sign.
+> 22 $0 \doteq 0$ [equality].
 >
-> 10 $X :: L\text{ is a tuple} \Rightarrow \sim\negthinspace (X :: L\text{ is a sign})$ [G1].
+> 23 $0 \doteq 0 \curlywedge V \doteq A_0(Y)$ [by $\curlywedge$ introduction, from 22 and the supposition 21].
 >
-> 11 $\sim\negthinspace (X :: L\text{ is a sign})$ [by $\Rightarrow$ elimination, from 10 and 1].
+> 24 $\mathrm{Step^1_N}(\varepsilon; 0, Y, V)$ [definition of $\mathrm{Step^1_N},$ from above].
 >
-> 12 $W \mathrel{\sim\doteq} X :: L$ [C8, part 2, where $P(X)$ is: $X$ is a sign, from the case 9 and 11].
-
-> 13 **Case** $W \doteq \varepsilon.$
+> 25 $\mathrm{Step^1_N}(\varepsilon; 0, Y, V) \curlyvee \mathrm{Step^2_N}(\varepsilon; 0, Y, V)$ [by $\curlyvee$ introduction, from above].
 >
-> 14 $X :: L \mathrel{\sim\doteq} \varepsilon$ [T4], so $\varepsilon \mathrel{\sim\doteq} X :: L$ [C8, part 1].
+> 26 $\mathrm{Step_N}(\varepsilon; 0, Y, V)$ [definition of $\mathrm{Step_N},$ from above].
 >
-> 15 $W \mathrel{\sim\doteq} X :: L$ [equality, from above and the case 13].
+> 27 $\mathrm{Rec_N}(\varepsilon)$ [R4, part 1].
+>
+> 28 $\mathrm{Rec_N}(\varepsilon) \curlywedge \mathrm{Step_N}(\varepsilon; 0, Y, V)$ [by $\curlywedge$ introduction, from 27 and 26].
+>
+> 29 $\bigvee\sigma\ (\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; 0, Y, V))$ [by $\bigvee$ introduction, with $\varepsilon$ for $\sigma,$ from above].
+>
+> 30 $\mathrm{Val_N}(0, Y, V)$ [R4, part 3, from right to left, from above].
 
-16 $W \mathrel{\sim\doteq} X :: L$ [by $\curlyvee$ elimination on 2, twice, which ends 3, 9 and 13].
+31 $V \doteq A_0(Y) \Rightarrow \mathrm{Val_N}(0, Y, V)$ [by $\Rightarrow$ introduction, which ends 21].
 
-17 $\mathrm{Simple}(W) \Rightarrow W \mathrel{\sim\doteq} X :: L$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+32 $\mathrm{Val_N}(0, Y, V) \Leftrightarrow V \doteq A_0(Y)$ [by $\curlywedge$ introduction, from 19 and 31].
 
-18 $\bigwedge W\ \bigwedge X\ \bigwedge L\ (\mathrm{Simple}(W) \Rightarrow W \mathrel{\sim\doteq} X :: L)$ [by $\bigwedge$ introduction, which ends the scope of $W,$ $X$ and $L$]. ∎
+33 This holds for all $Y$ and $V$ [by $\bigwedge$ introduction, which ends the scope of $Y$ and $V$]. ∎
 
-*Proof of part 3.* Let $k$ be any number, $X$ anything, and $L$ any tuple.
+*Proof of part 2.* Let $k$ be any number, and let $Y$ and $V$ be anything. Let $Q(V)$ be the right side:
+$\bigvee V_1\ (\mathrm{Val_N}(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)).$
 
-1 $k\texttt{+1}$ is a number [N1].
+1 *From left to right.*
 
-2 $X :: L$ is a tuple [T1].
+> 2 **Suppose** $\mathrm{Val_N}(k\texttt{+1}, Y, V).$
+>
+> 3 $\bigvee\sigma\ (\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; k\texttt{+1}, Y, V))$ [R4, part 3, from left to right, from above].
+>
+> > 4 **Some** $\sigma$ such that $\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; k\texttt{+1}, Y, V).$
+> >
+> > 5 $\mathrm{Step^1_N}(\sigma; k\texttt{+1}, Y, V) \curlyvee \mathrm{Step^2_N}(\sigma; k\texttt{+1}, Y, V)$ [by $\curlywedge$ elimination on the choice in 4, then definition of $\mathrm{Step_N}$].
+> >
+> > > 6 **Case** $\mathrm{Step^1_N}(\sigma; k\texttt{+1}, Y, V).$
+> > >
+> > > 7 $k\texttt{+1} \doteq 0 \curlywedge V \doteq A_0(Y)$ [definition of $\mathrm{Step^1_N},$ from the case 6].
+> > >
+> > > 8 $k\texttt{+1} \mathrel{\sim\doteq} 0$ [N4].
+> > >
+> > > 9 $\sharp$ [by $\curlywedge$ elimination on 7, then $\Rightarrow$ elimination, from 8].
+> > >
+> > > 10 $Q(V)$ [by $\sharp$ elimination, from above].
+> >
+> > > 11 **Case** $\mathrm{Step^2_N}(\sigma; k\texttt{+1}, Y, V).$
+> > >
+> > > 12 $\bigvee j\ \bigvee V_1\ (k\texttt{+1} \doteq j\texttt{+1} \curlywedge (j, b(j, Y), V_1) \in \sigma \curlywedge V \doteq B(j, Y, V_1))$ [definition of $\mathrm{Step^2_N},$ from the case 11].
+> > >
+> > > > 13 **Some** $j$ and $V_1$ such that $k\texttt{+1} \doteq j\texttt{+1} \curlywedge (j, b(j, Y), V_1) \in \sigma \curlywedge V \doteq B(j, Y, V_1).$
+> > > >
+> > > > 14 $k \doteq j$ [by $\curlywedge$ elimination on the choice in 13, then N5].
+> > > >
+> > > > 15 $(k, b(k, Y), V_1) \in \sigma$ [by $\curlywedge$ elimination on the choice in 13, then equality, from 14].
+> > > >
+> > > > 16 $\mathrm{Rec_N}(\sigma) \curlywedge (k, b(k, Y), V_1) \in \sigma$ [by $\curlywedge$ elimination on the choice in 4, then $\curlywedge$ introduction, from 15].
+> > > >
+> > > > 17 $\bigvee\sigma\ (\mathrm{Rec_N}(\sigma) \curlywedge (k, b(k, Y), V_1) \in \sigma)$ [by $\bigvee$ introduction, from above].
+> > > >
+> > > > 18 $\mathrm{Val_N}(k, b(k, Y), V_1)$ [definition of $\mathrm{Val_N},$ from above].
+> > > >
+> > > > 19 $V \doteq B(k, Y, V_1)$ [by $\curlywedge$ elimination on the choice in 13, then equality, from 14].
+> > > >
+> > > > 20 $\mathrm{Val_N}(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)$ [by $\curlywedge$ introduction, from 18 and 19].
+> > > >
+> > > > 21 $Q(V)$ [by $\bigvee$ introduction, from above].
+> > >
+> > > 22 $Q(V)$ [by $\bigvee$ elimination on 12, twice, which ends 13. The letters $j$ and $V_1$ are not free in this statement].
+> >
+> > 23 $Q(V)$ [by $\curlyvee$ elimination on 5, which ends 6 and 11].
+>
+> 24 $Q(V)$ [by $\bigvee$ elimination on 3, which ends 4. The letter $\sigma$ is not free in this statement].
 
-3 $X :: L\text{ is a tuple} \Rightarrow \sim\negthinspace (X :: L\text{ is a number})$ [G1].
+25 $\mathrm{Val_N}(k\texttt{+1}, Y, V) \Rightarrow Q(V)$ [by $\Rightarrow$ introduction, which ends 2].
 
-4 $\sim\negthinspace (X :: L\text{ is a number})$ [by $\Rightarrow$ elimination, from 3 and 2].
+26 *From right to left.*
 
-5 $k\texttt{+1} \mathrel{\sim\doteq} X :: L$ [C8, part 2, where $P(X)$ is: $X$ is a number, from 1 and 4].
+> 27 **Suppose** $Q(V),$ that is, $\bigvee V_1\ (\mathrm{Val_N}(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)).$
+>
+> > 28 **Some** $V_1$ such that $\mathrm{Val_N}(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1).$
+> >
+> > 29 $\bigvee\sigma\ (\mathrm{Rec_N}(\sigma) \curlywedge (k, b(k, Y), V_1) \in \sigma)$ [by $\curlywedge$ elimination on the choice in 28, then definition of $\mathrm{Val_N}$].
+> >
+> > > 30 **Some** $\sigma$ such that $\mathrm{Rec_N}(\sigma) \curlywedge (k, b(k, Y), V_1) \in \sigma.$
+> > >
+> > > 31 $k\texttt{+1} \doteq k\texttt{+1}$ [equality].
+> > >
+> > > 32 $k\texttt{+1} \doteq k\texttt{+1} \curlywedge (k, b(k, Y), V_1) \in \sigma \curlywedge V \doteq B(k, Y, V_1)$ [by $\curlywedge$ elimination on the choice in 28 and on the choice in 30, then $\curlywedge$ introduction, twice, from 31].
+> > >
+> > > 33 $\bigvee j\ \bigvee V_1\ (k\texttt{+1} \doteq j\texttt{+1} \curlywedge (j, b(j, Y), V_1) \in \sigma \curlywedge V \doteq B(j, Y, V_1))$ [by $\bigvee$ introduction, twice, with $k$ for $j,$ from above and the introduction of $k$].
+> > >
+> > > 34 $\mathrm{Step^2_N}(\sigma; k\texttt{+1}, Y, V)$ [definition of $\mathrm{Step^2_N},$ from above].
+> > >
+> > > 35 $\mathrm{Step^1_N}(\sigma; k\texttt{+1}, Y, V) \curlyvee \mathrm{Step^2_N}(\sigma; k\texttt{+1}, Y, V)$ [by $\curlyvee$ introduction, from above].
+> > >
+> > > 36 $\mathrm{Step_N}(\sigma; k\texttt{+1}, Y, V)$ [definition of $\mathrm{Step_N},$ from above].
+> > >
+> > > 37 $\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; k\texttt{+1}, Y, V)$ [by $\curlywedge$ elimination on the choice in 30, then $\curlywedge$ introduction, from 36].
+> > >
+> > > 38 $\bigvee\sigma\ (\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; k\texttt{+1}, Y, V))$ [by $\bigvee$ introduction, from above].
+> > >
+> > > 39 $\mathrm{Val_N}(k\texttt{+1}, Y, V)$ [R4, part 3, from right to left, from above].
+> >
+> > 40 $\mathrm{Val_N}(k\texttt{+1}, Y, V)$ [by $\bigvee$ elimination on 29, which ends 30. The letter $\sigma$ is not free in this statement].
+>
+> 41 $\mathrm{Val_N}(k\texttt{+1}, Y, V)$ [by $\bigvee$ elimination on the supposition 27, which ends 28. The letter $V_1$ is not free in this statement].
 
-6 $\bigwedge k\ \bigwedge X\ \bigwedge L\ k\texttt{+1} \mathrel{\sim\doteq} X :: L$ [by $\bigwedge$ introduction, which ends the scope of $k,$ $X$ and $L$]. ∎
+42 $Q(V) \Rightarrow \mathrm{Val_N}(k\texttt{+1}, Y, V)$ [by $\Rightarrow$ introduction, which ends 27].
 
-## 3. Records
+43 $\mathrm{Val_N}(k\texttt{+1}, Y, V) \Leftrightarrow Q(V)$ [by $\curlywedge$ introduction, from 25 and 42].
+
+44 This holds for every number $k,$ and for all $Y$ and $V$ [by $\bigwedge$ introduction, which ends the scope of $k,$ $Y$ and $V$]. ∎
+
+---
+
+**R6** ($\mathrm{Val_N}$ **is functional**). $\bigvee V\ (\mathrm{Val_N}(k, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val_N}(k, Y, V') \Rightarrow V' \doteq V)).$
+
+*Proof.* By N2, where $H(k)$ is: $\bigwedge Y\ \bigvee V\ (\mathrm{Val_N}(k, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val_N}(k, Y, V') \Rightarrow V' \doteq V)).$
+
+1 *Base.*
+
+> 2 **Any** $Y.$
+>
+> 3 $\mathrm{Val_N}(0, Y, A_0(Y)) \Leftrightarrow A_0(Y) \doteq A_0(Y)$ [R5, part 1, with $A_0(Y)$ for $V$].
+>
+> 4 $A_0(Y) \doteq A_0(Y)$ [equality].
+>
+> 5 $\mathrm{Val_N}(0, Y, A_0(Y))$ [by $\curlywedge$ elimination on 3, then $\Rightarrow$ elimination, from 4].
+>
+> > 6 **Any** $V'.$
+> >
+> > 7 $\mathrm{Val_N}(0, Y, V') \Leftrightarrow V' \doteq A_0(Y)$ [R5, part 1, with $V'$ for $V$].
+> >
+> > 8 $\mathrm{Val_N}(0, Y, V') \Rightarrow V' \doteq A_0(Y)$ [by $\curlywedge$ elimination, from above].
+>
+> 9 $\bigwedge V'\ (\mathrm{Val_N}(0, Y, V') \Rightarrow V' \doteq A_0(Y))$ [by $\bigwedge$ introduction, which ends 6].
+>
+> 10 $\mathrm{Val_N}(0, Y, A_0(Y)) \curlywedge \bigwedge V'\ (\mathrm{Val_N}(0, Y, V') \Rightarrow V' \doteq A_0(Y))$ [by $\curlywedge$ introduction, from 5 and 9].
+>
+> 11 $\bigvee V\ (\mathrm{Val_N}(0, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val_N}(0, Y, V') \Rightarrow V' \doteq V))$ [by $\bigvee$ introduction, with $A_0(Y)$ for $V,$ from above].
+
+12 $H(0)$ [by $\bigwedge$ introduction, which ends 2].
+
+13 *Step.*
+
+> 14 **Any** number $k.$
+>
+> > 15 **Suppose** $H(k)$ (the induction hypothesis).
+> >
+> > > 16 **Any** $Y.$
+> > >
+> > > 17 $\bigvee V_1\ (\mathrm{Val_N}(k, b(k, Y), V_1) \curlywedge \bigwedge V'\ (\mathrm{Val_N}(k, b(k, Y), V') \Rightarrow V' \doteq V_1))$ [by $\bigwedge$ elimination, with $b(k, Y)$ for $Y,$ from the supposition 15].
+> > >
+> > > > 18 **Some** $V_1$ such that $\mathrm{Val_N}(k, b(k, Y), V_1) \curlywedge \bigwedge V'\ (\mathrm{Val_N}(k, b(k, Y), V') \Rightarrow V' \doteq V_1).$
+> > > >
+> > > > 19 *The value.*
+> > > >
+> > > > 20 $B(k, Y, V_1) \doteq B(k, Y, V_1)$ [equality].
+> > > >
+> > > > 21 $\mathrm{Val_N}(k, b(k, Y), V_1) \curlywedge B(k, Y, V_1) \doteq B(k, Y, V_1)$ [by $\curlywedge$ elimination on the choice in 18, then $\curlywedge$ introduction, from 20].
+> > > >
+> > > > 22 $\bigvee V_2\ (\mathrm{Val_N}(k, b(k, Y), V_2) \curlywedge B(k, Y, V_1) \doteq B(k, Y, V_2))$ [by $\bigvee$ introduction, with $V_1$ for $V_2,$ from above].
+> > > >
+> > > > 23 $\mathrm{Val_N}(k\texttt{+1}, Y, B(k, Y, V_1))$ [R5, part 2, from right to left, from above].
+> > > >
+> > > > 24 *No other value.*
+> > > >
+> > > > > 25 **Any** $V'.$
+> > > > >
+> > > > > > 26 **Suppose** $\mathrm{Val_N}(k\texttt{+1}, Y, V').$
+> > > > > >
+> > > > > > 27 $\bigvee V_2\ (\mathrm{Val_N}(k, b(k, Y), V_2) \curlywedge V' \doteq B(k, Y, V_2))$ [R5, part 2, from left to right, from above].
+> > > > > >
+> > > > > > > 28 **Some** $V_2$ such that $\mathrm{Val_N}(k, b(k, Y), V_2) \curlywedge V' \doteq B(k, Y, V_2).$
+> > > > > > >
+> > > > > > > 29 $\mathrm{Val_N}(k, b(k, Y), V_2) \Rightarrow V_2 \doteq V_1$ [by $\curlywedge$ elimination on the choice in 18, then $\bigwedge$ elimination, with $V_2$ for $V'$].
+> > > > > > >
+> > > > > > > 30 $V_2 \doteq V_1$ [by $\curlywedge$ elimination on the choice in 28, then $\Rightarrow$ elimination, from 29].
+> > > > > > >
+> > > > > > > 31 $V' \doteq B(k, Y, V_1)$ [by $\curlywedge$ elimination on the choice in 28, then equality, from 30].
+> > > > > >
+> > > > > > 32 $V' \doteq B(k, Y, V_1)$ [by $\bigvee$ elimination on 27, which ends 28. The letter $V_2$ is not free in this statement].
+> > > > >
+> > > > > 33 $\mathrm{Val_N}(k\texttt{+1}, Y, V') \Rightarrow V' \doteq B(k, Y, V_1)$ [by $\Rightarrow$ introduction, which ends 26].
+> > > >
+> > > > 34 $\bigwedge V'\ (\mathrm{Val_N}(k\texttt{+1}, Y, V') \Rightarrow V' \doteq B(k, Y, V_1))$ [by $\bigwedge$ introduction, which ends 25].
+> > > >
+> > > > 35 $\mathrm{Val_N}(k\texttt{+1}, Y, B(k, Y, V_1)) \curlywedge \bigwedge V'\ (\mathrm{Val_N}(k\texttt{+1}, Y, V') \Rightarrow V' \doteq B(k, Y, V_1))$ [by $\curlywedge$ introduction, from 23 and 34].
+> > > >
+> > > > 36 $\bigvee V\ (\mathrm{Val_N}(k\texttt{+1}, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val_N}(k\texttt{+1}, Y, V') \Rightarrow V' \doteq V))$ [by $\bigvee$ introduction, with $B(k, Y, V_1)$ for $V,$ from above].
+> > >
+> > > 37 $\bigvee V\ (\mathrm{Val_N}(k\texttt{+1}, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val_N}(k\texttt{+1}, Y, V') \Rightarrow V' \doteq V))$ [by $\bigvee$ elimination on 17, which ends 18. The letter $V_1$ is not free in this statement].
+> >
+> > 38 $H(k\texttt{+1})$ [by $\bigwedge$ introduction, which ends 16].
+>
+> 39 $H(k) \Rightarrow H(k\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 15].
+
+40 $\bigwedge k\ (H(k) \Rightarrow H(k\texttt{+1}))$ [by $\bigwedge$ introduction, which ends 14].
+
+41 $\bigwedge k\ H(k)$ [N2, from 12 and 40]. ∎
+
+### 2.5 The result
+
+**R7 (recursion on numbers).** Let $A_0,$ $B$ and $b$ be mappings, with the values $A_0(Y),$ $B(k, Y, V)$ and $b(k, Y).$ Then
+$D(k, Y)$ can be defined for every number $k$ and every $Y$ so that:
+
+1. $D(0, Y) \doteq A_0(Y).$
+2. $D(k\texttt{+1}, Y) \doteq B(k, Y, D(k, b(k, Y))).$
+
+By R6, $\mathrm{Val_N}(k, Y, V)$ is *functional*. $D$ is the mapping of $\mathrm{Val_N}.$ So the following two statements are cited as
+*definition of* $D$: $\mathrm{Val_N}(k, Y, D(k, Y)),$ and $\mathrm{Val_N}(k, Y, V) \Rightarrow V \doteq D(k, Y).$
+
+*Proof of part 1.* Let $Y$ be anything.
+
+1 $\mathrm{Val_N}(0, Y, D(0, Y))$ [definition of $D$].
+
+2 $D(0, Y) \doteq A_0(Y)$ [R5, part 1, from left to right, from above].
+
+3 $\bigwedge Y\ D(0, Y) \doteq A_0(Y)$ [by $\bigwedge$ introduction, which ends the scope of $Y$]. ∎
+
+*Proof of part 2.* Let $k$ be any number and $Y$ anything. Let $Z$ be $B(k, Y, D(k, b(k, Y))).$
+
+1 $\mathrm{Val_N}(k, b(k, Y), D(k, b(k, Y)))$ [definition of $D$].
+
+2 $Z \doteq B(k, Y, D(k, b(k, Y)))$ [definition of $Z$].
+
+3 $\mathrm{Val_N}(k, b(k, Y), D(k, b(k, Y))) \curlywedge Z \doteq B(k, Y, D(k, b(k, Y)))$ [by $\curlywedge$ introduction, from 1 and 2].
+
+4 $\bigvee V_1\ (\mathrm{Val_N}(k, b(k, Y), V_1) \curlywedge Z \doteq B(k, Y, V_1))$ [by $\bigvee$ introduction, with $D(k, b(k, Y))$ for $V_1,$ from above and the introduction of $k$ and $Y$].
+
+5 $\mathrm{Val_N}(k\texttt{+1}, Y, Z)$ [R5, part 2, from right to left, from above].
+
+6 $\mathrm{Val_N}(k\texttt{+1}, Y, Z) \Rightarrow Z \doteq D(k\texttt{+1}, Y)$ [definition of $D$].
+
+7 $Z \doteq D(k\texttt{+1}, Y)$ [by $\Rightarrow$ elimination, from 6 and 5].
+
+8 $D(k\texttt{+1}, Y) \doteq B(k, Y, D(k, b(k, Y)))$ [equality, from 7 and 2].
+
+9 $\bigwedge k\ \bigwedge Y\ D(k\texttt{+1}, Y) \doteq B(k, Y, D(k, b(k, Y)))$ [by $\bigwedge$ introduction, which ends the scope of $k$ and $Y$]. ∎
+
+---
+
+R7 gives N3, for the case that $D(k\texttt{+1}, Y)$ uses *one* value $D(k, Z).$ A $D$ without a second argument is obtained if $0$ is
+always taken for $Y.$
+
+## 3. Recursion on tuples
 
 ### 3.1 What is to be defined
 
-We want to define a mapping $D$ with two arguments $X$ and $Y,$ by recursion on $X.$ $Y$ is called the second argument. We
-suppose that the mappings $A,$ $B,$ $b,$ $C,$ $c$ and $d$ have already been defined. Their values are used as follows:
+We now want to define a mapping $D$ with two arguments $W$ and $Y,$ by recursion on $W.$ For $X :: L,$ it may use one value for
+$X$ and one for $L.$ $X$ can be any number, sign or tuple. So $D(W, Y)$ is defined for everything, and not only for tuples
+$W.$ There are two cases: $W$ is $X :: L,$ or it is *simple*.
+
+**Simple things.** $W$ is called ***simple*** if $W\text{ is a number} \curlyvee W\text{ is a sign} \curlyvee W \doteq \varepsilon.$
+$\mathrm{Simple}(W)$ stands for this statement.
+
+We suppose that the mappings $A,$ $C,$ $c$ and $d$ have already been defined. Their values are used as follows:
 
 - $A(W, Y)$ is the intended value of $D(W, Y)$ for a *simple* $W.$
-- $B(k, Y, V)$ is the intended value of $D(k\texttt{+1}, Y)$ if $V \doteq D(k, b(k, Y)).$
 - $C(X, L, Y, V_1, V_2)$ is the intended value of $D(X :: L, Y)$ if $V_1 \doteq D(X, c(X, L, Y))$ and $V_2 \doteq D(L, d(X, L, Y)).$
 
 So $D$ shall fulfill the following equations. In the first one, $W$ is *simple*:
 
 1. $D(W, Y) \doteq A(W, Y).$
-2. $D(k\texttt{+1}, Y) \doteq B(k, Y, D(k, b(k, Y))).$
-3. $D(X :: L, Y) \doteq C(X, L, Y, D(X, c(X, L, Y)), D(L, d(X, L, Y))).$
+2. $D(X :: L, Y) \doteq C(X, L, Y, D(X, c(X, L, Y)), D(L, d(X, L, Y))).$
 
-These equations are not a definition of $D,$ because $D$ stands on both sides. The idea is to write the calculation of a
-value down in a tuple.
+**Example.** Let $A(W, Y)$ be $W,$ let $C(X, L, Y, V_1, V_2)$ be the pair $(V_1, V_2),$ and let $c(X, L, Y)$ and $d(X, L, Y)$ be
+$Y.$ Then $D(X :: L, Y)$ is the pair $(D(X, Y), D(L, Y)),$ so every $X :: L$ in $W$ is replaced by a pair. The calculation of
+$D((0, \lambda), 0)$ is the following tuple of triples:
 
-**Example.** Let $A(W, Y)$ be $0,$ let $B(k, Y, V)$ be $V\texttt{+1}\texttt{+1},$ and let $b(k, Y)$ be $Y.$ Then
-$D(k\texttt{+1}, Y)$ is $D(k, Y),$ increased by 2. The calculation of $D(2, 0)$ is the following tuple of triples:
+$$(((0, \lambda), 0, (0, (\lambda, \varepsilon))),\ (0, 0, 0),\ ((\lambda), 0, (\lambda, \varepsilon)),\ (\lambda, 0, \lambda),\ (\varepsilon, 0, \varepsilon))$$
 
-$$((2, 0, 4),\ (1, 0, 2),\ (0, 0, 0))$$
+Here, a triple can need *two* others. $(0, \lambda)$ is $0 :: (\lambda),$ so the first triple needs the second and the third
+one. $(\lambda)$ is $\lambda :: \varepsilon,$ so the third one needs the fourth and the fifth one. The other three triples
+need none.
 
-A triple $(W, Y, V)$ says that $V \doteq D(W, Y).$ For each triple in the tuple, the triples that are
-needed for it are in the tuple too: for $(2, 0, 4),$ this is $(1, 0, 2),$ for $(1, 0, 2),$ it is $(0, 0, 0),$ and
-$(0, 0, 0)$ needs none. Such a tuple is called a *record*.
+The proof has the same form as for numbers. What is new is that two records have to be put together for $X :: L,$ one with a
+triple for $X,$ and one with a triple for $L$ (R10).
 
-### 3.2 Definitions
+### 3.2 Simple things
 
-**Steps.** Let $P(X, Y, V)$ be any statement about $X,$ $Y$ and $V.$ $\mathrm{Step}(P; W, Y, V)$ says that $V$ is
-obtained as the equations require, if the values that they use are those with $P.$ It has one part for each of the three forms
-of $W,$ which are: *simple*, $k\texttt{+1},$ and $X :: L.$
+R8 is induction for all numbers, signs and tuples together. R9 says that the two cases exclude each other.
 
-- $\mathrm{Step}^1(P; W, Y, V)$ stands for: $\mathrm{Simple}(W) \curlywedge V \doteq A(W, Y).$
-- $\mathrm{Step}^2(P; W, Y, V)$ stands for: $\bigvee k\ \bigvee V_1\ (W \doteq k\texttt{+1} \curlywedge P(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)).$
-- $\mathrm{Step}^3(P; W, Y, V)$ stands for: $\bigvee X\ \bigvee L\ \bigvee V_1\ \bigvee V_2\ (W \doteq X :: L \curlywedge P(X, c(X, L, Y), V_1) \curlywedge P(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2)).$
-- $\mathrm{Step}(P; W, Y, V)$ stands for: $\mathrm{Step}^1(P; W, Y, V) \curlyvee \mathrm{Step}^2(P; W, Y, V) \curlyvee \mathrm{Step}^3(P; W, Y, V).$
+**R8 (induction on everything).**
+$\bigwedge W\ (\mathrm{Simple}(W) \Rightarrow H(W)) \curlywedge \bigwedge X\ \bigwedge L\ (H(X) \curlywedge H(L) \Rightarrow H(X :: L)) \Rightarrow \bigwedge X\ H(X).$
 
-Two statements are used for $P$: one in the definition of records, and one in the definition of values.
+*Proof.* Suppose that
+$\bigwedge W\ (\mathrm{Simple}(W) \Rightarrow H(W)) \curlywedge \bigwedge X\ \bigwedge L\ (H(X) \curlywedge H(L) \Rightarrow H(X :: L)).$
 
-**Records.** If $P(X, Y, V)$ is $(X, Y, V) \in \tau,$ we write $\mathrm{Step}(\tau; W, Y, V)$ for $\mathrm{Step}(P; W, Y, V),$ and
-likewise for the three parts. A tuple $\tau$ is called a ***record*** if
-$\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \tau \Rightarrow \mathrm{Step}(\tau; W, Y, V)).$ $\mathrm{Rec}(\tau)$ stands for this statement.
-A record can have components that are not triples. Nothing is said about them, and they do no harm.
+1 *Tuples.*
 
-**Values.** $\mathrm{Val}(W, Y, V)$ stands for: $\bigvee \tau\ (\mathrm{Rec}(\tau) \curlywedge (W, Y, V) \in \tau).$ If $P$ is this statement, we
-write $\mathrm{Step}(\mathrm{Val}; W, Y, V).$
+2 $\varepsilon \doteq \varepsilon$ [equality], so $\varepsilon\text{ is a number} \curlyvee \varepsilon\text{ is a sign} \curlyvee \varepsilon \doteq \varepsilon$ [by $\curlyvee$ introduction], so $\mathrm{Simple}(\varepsilon)$ [definition of $\mathrm{Simple}$].
 
-### 3.3 Facts about steps
+3 $\mathrm{Simple}(\varepsilon) \Rightarrow H(\varepsilon)$ [by $\curlywedge$ elimination on the supposition of the proof, then $\bigwedge$ elimination, with $\varepsilon$ for $W$].
 
-R5 says what $\mathrm{Step}(P; W, Y, V)$ means if $W$ has one of the three forms. R6 says that $\mathrm{Step}(P; W, Y, V)$ remains true if $P$ is
-replaced by a statement $P'$ that is true whenever $P$ is.
+4 $H(\varepsilon)$ [by $\Rightarrow$ elimination, from 3 and 2].
 
-**R5 (steps for the three forms).** Let $P(X, Y, V)$ be any statement about $X,$ $Y$ and $V.$
-
-1. $\mathrm{Simple}(W) \Rightarrow (\mathrm{Step}(P; W, Y, V) \Leftrightarrow V \doteq A(W, Y)).$
-2. $\mathrm{Step}(P; k\texttt{+1}, Y, V) \Leftrightarrow \bigvee V_1\ (P(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)).$
-3. $\mathrm{Step}(P; X :: L, Y, V) \Leftrightarrow \bigvee V_1\ \bigvee V_2\ (P(X, c(X, L, Y), V_1) \curlywedge P(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2)).$
-
-*Proof of part 1.* Let $W,$ $Y$ and $V$ be anything. Suppose that $\mathrm{Simple}(W).$
-
-1 *From left to right.*
-
-> 2 **Suppose** $\mathrm{Step}(P; W, Y, V).$
+> 5 **Any** $X$ and any tuple $L.$
 >
-> 3 $\mathrm{Step}^1(P; W, Y, V) \curlyvee \mathrm{Step}^2(P; W, Y, V) \curlyvee \mathrm{Step}^3(P; W, Y, V)$ [definition of $\mathrm{Step},$ from above].
+> > 6 **Suppose** $\sim\negthinspace (X\text{ is a tuple}) \curlywedge H(L).$
+> >
+> > 7 $X\text{ is a number} \curlyvee X\text{ is a sign} \curlyvee X\text{ is a tuple}$ [G1].
+> >
+> > > 8 **Case** $X$ is a number.
+> > >
+> > > 9 $X\text{ is a number} \curlyvee X\text{ is a sign} \curlyvee X \doteq \varepsilon$ [by $\curlyvee$ introduction, twice, from the case 8].
+> >
+> > > 10 **Case** $X$ is a sign.
+> > >
+> > > 11 $X\text{ is a number} \curlyvee X\text{ is a sign} \curlyvee X \doteq \varepsilon$ [by $\curlyvee$ introduction, twice, from the case 10].
+> >
+> > > 12 **Case** $X$ is a tuple.
+> > >
+> > > 13 $\sharp$ [by $\curlywedge$ elimination on the supposition 6, then $\Rightarrow$ elimination, from the case 12].
+> > >
+> > > 14 $X\text{ is a number} \curlyvee X\text{ is a sign} \curlyvee X \doteq \varepsilon$ [by $\sharp$ elimination, from above].
+> >
+> > 15 $X\text{ is a number} \curlyvee X\text{ is a sign} \curlyvee X \doteq \varepsilon$ [by $\curlyvee$ elimination on 7, twice, which ends 8, 10 and 12].
+> >
+> > 16 $\mathrm{Simple}(X)$ [definition of $\mathrm{Simple},$ from above].
+> >
+> > 17 $\mathrm{Simple}(X) \Rightarrow H(X)$ [by $\curlywedge$ elimination on the supposition of the proof, then $\bigwedge$ elimination, with $X$ for $W$].
+> >
+> > 18 $H(X)$ [by $\Rightarrow$ elimination, from 17 and 16].
+> >
+> > 19 $H(X) \curlywedge H(L)$ [by $\curlywedge$ elimination on the supposition 6, then $\curlywedge$ introduction, from above].
+> >
+> > 20 $H(X) \curlywedge H(L) \Rightarrow H(X :: L)$ [by $\curlywedge$ elimination on the supposition of the proof, then $\bigwedge$ elimination].
+> >
+> > 21 $H(X :: L)$ [by $\Rightarrow$ elimination, from 20 and 19].
 >
-> > 4 **Case** $\mathrm{Step}^1(P; W, Y, V).$
-> >
-> > 5 $\mathrm{Simple}(W) \curlywedge V \doteq A(W, Y)$ [definition of $\mathrm{Step}^1,$ from the case 4].
-> >
-> > 6 $V \doteq A(W, Y)$ [by $\curlywedge$ elimination, from above].
+> 22 $\sim\negthinspace (X\text{ is a tuple}) \curlywedge H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, which ends 6].
+
+23 $\bigwedge X\ \bigwedge L\ (\sim\negthinspace (X\text{ is a tuple}) \curlywedge H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, which ends 5].
+
+> 24 **Any** tuples $M$ and $L.$
 >
-> > 7 **Case** $\mathrm{Step}^2(P; W, Y, V).$
-> >
-> > 8 $\bigvee k\ \bigvee V_1\ (W \doteq k\texttt{+1} \curlywedge P(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1))$ [definition of $\mathrm{Step}^2,$ from the case 7].
-> >
-> > > 9 **Some** $k$ and $V_1$ such that $W \doteq k\texttt{+1} \curlywedge P(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1).$
-> > >
-> > > 10 $\mathrm{Simple}(W) \Rightarrow W \mathrel{\sim\doteq} k\texttt{+1}$ [R4, part 1].
-> > >
-> > > 11 $W \mathrel{\sim\doteq} k\texttt{+1}$ [by $\Rightarrow$ elimination, from 10 and the supposition of the proof].
-> > >
-> > > 12 $\sharp$ [by $\curlywedge$ elimination on the choice in 9, then $\Rightarrow$ elimination, from 11].
-> > >
-> > > 13 $V \doteq A(W, Y)$ [by $\sharp$ elimination, from above].
-> >
-> > 14 $V \doteq A(W, Y)$ [by $\bigvee$ elimination on 8, twice, which ends 9. The letters $k$ and $V_1$ are not free in this statement].
+> 25 $H(M) \curlywedge H(L) \Rightarrow H(M :: L)$ [by $\curlywedge$ elimination on the supposition of the proof, then $\bigwedge$ elimination, with $M$ for $X$].
+
+26 $\bigwedge M\ \bigwedge L\ (H(M) \curlywedge H(L) \Rightarrow H(M :: L))$ [by $\bigwedge$ introduction, which ends 24].
+
+27 $\bigwedge L\ H(L)$ [T2, from 4, 23 and 26].
+
+28 *Everything.*
+
+> 29 **Any** $X.$
 >
-> > 15 **Case** $\mathrm{Step}^3(P; W, Y, V).$
-> >
-> > 16 $\bigvee X\ \bigvee L\ \bigvee V_1\ \bigvee V_2\ (W \doteq X :: L \curlywedge P(X, c(X, L, Y), V_1) \curlywedge P(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2))$ [definition of $\mathrm{Step}^3,$ from the case 15].
-> >
-> > > 17 **Some** $X,$ $L,$ $V_1$ and $V_2$ such that $W \doteq X :: L \curlywedge P(X, c(X, L, Y), V_1) \curlywedge P(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2).$
-> > >
-> > > 18 $\mathrm{Simple}(W) \Rightarrow W \mathrel{\sim\doteq} X :: L$ [R4, part 2].
-> > >
-> > > 19 $W \mathrel{\sim\doteq} X :: L$ [by $\Rightarrow$ elimination, from 18 and the supposition of the proof].
-> > >
-> > > 20 $\sharp$ [by $\curlywedge$ elimination on the choice in 17, then $\Rightarrow$ elimination, from 19].
-> > >
-> > > 21 $V \doteq A(W, Y)$ [by $\sharp$ elimination, from above].
-> >
-> > 22 $V \doteq A(W, Y)$ [by $\bigvee$ elimination on 16, four times, which ends 17. The letters $X,$ $L,$ $V_1$ and $V_2$ are not free in this statement].
+> 30 $\mathrm{Simple}(X) \Rightarrow H(X)$ [by $\curlywedge$ elimination on the supposition of the proof, then $\bigwedge$ elimination, with $X$ for $W$].
 >
-> 23 $V \doteq A(W, Y)$ [by $\curlyvee$ elimination on 3, twice, which ends 4, 7 and 15].
-
-24 $\mathrm{Step}(P; W, Y, V) \Rightarrow V \doteq A(W, Y)$ [by $\Rightarrow$ introduction, which ends 2].
-
-25 *From right to left.*
-
-> 26 **Suppose** $V \doteq A(W, Y).$
+> 31 $X\text{ is a number} \curlyvee X\text{ is a sign} \curlyvee X\text{ is a tuple}$ [G1].
 >
-> 27 $\mathrm{Simple}(W) \curlywedge V \doteq A(W, Y)$ [by $\curlywedge$ introduction, from the supposition of the proof and the supposition 26].
+> > 32 **Case** $X$ is a number.
+> >
+> > 33 $X\text{ is a number} \curlyvee X\text{ is a sign} \curlyvee X \doteq \varepsilon$ [by $\curlyvee$ introduction, twice, from the case 32], so $\mathrm{Simple}(X)$ [definition of $\mathrm{Simple}$].
+> >
+> > 34 $H(X)$ [by $\Rightarrow$ elimination, from 30 and 33].
 >
-> 28 $\mathrm{Step}^1(P; W, Y, V)$ [definition of $\mathrm{Step}^1,$ from above].
+> > 35 **Case** $X$ is a sign.
+> >
+> > 36 $X\text{ is a number} \curlyvee X\text{ is a sign} \curlyvee X \doteq \varepsilon$ [by $\curlyvee$ introduction, twice, from the case 35], so $\mathrm{Simple}(X)$ [definition of $\mathrm{Simple}$].
+> >
+> > 37 $H(X)$ [by $\Rightarrow$ elimination, from 30 and 36].
 >
-> 29 $\mathrm{Step}^1(P; W, Y, V) \curlyvee \mathrm{Step}^2(P; W, Y, V) \curlyvee \mathrm{Step}^3(P; W, Y, V)$ [by $\curlyvee$ introduction, twice, from above].
+> > 38 **Case** $X$ is a tuple.
+> >
+> > 39 $H(X)$ [by $\bigwedge$ elimination, with $X$ for $L,$ from 27 and the case 38].
 >
-> 30 $\mathrm{Step}(P; W, Y, V)$ [definition of $\mathrm{Step},$ from above].
+> 40 $H(X)$ [by $\curlyvee$ elimination on 31, twice, which ends 32, 35 and 38].
 
-31 $V \doteq A(W, Y) \Rightarrow \mathrm{Step}(P; W, Y, V)$ [by $\Rightarrow$ introduction, which ends 26].
+41 $\bigwedge X\ H(X)$ [by $\bigwedge$ introduction, which ends 29].
 
-32 $\mathrm{Step}(P; W, Y, V) \Leftrightarrow V \doteq A(W, Y)$ [by $\curlywedge$ introduction, from 24 and 31].
-
-33 $\mathrm{Simple}(W) \Rightarrow (\mathrm{Step}(P; W, Y, V) \Leftrightarrow V \doteq A(W, Y))$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
-
-34 This holds for all $W,$ $Y$ and $V$ [by $\bigwedge$ introduction, which ends the scope of $W,$ $Y$ and $V$]. ∎
-
-*Proof of part 2.* Let $k$ be any number, and let $Y$ and $V$ be anything. Let $Q(V)$ be the right side:
-$\bigvee V_1\ (P(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)).$
-
-1 *From left to right.*
-
-> 2 **Suppose** $\mathrm{Step}(P; k\texttt{+1}, Y, V).$
->
-> 3 $\mathrm{Step}^1(P; k\texttt{+1}, Y, V) \curlyvee \mathrm{Step}^2(P; k\texttt{+1}, Y, V) \curlyvee \mathrm{Step}^3(P; k\texttt{+1}, Y, V)$ [definition of $\mathrm{Step},$ from above].
->
-> > 4 **Case** $\mathrm{Step}^1(P; k\texttt{+1}, Y, V).$
-> >
-> > 5 $\mathrm{Simple}(k\texttt{+1}) \curlywedge V \doteq A(k\texttt{+1}, Y)$ [definition of $\mathrm{Step}^1,$ from the case 4].
-> >
-> > 6 $\mathrm{Simple}(k\texttt{+1})$ [by $\curlywedge$ elimination, from above].
-> >
-> > 7 $\mathrm{Simple}(k\texttt{+1}) \Rightarrow k\texttt{+1} \mathrel{\sim\doteq} k\texttt{+1}$ [R4, part 1, with $k\texttt{+1}$ for $W$].
-> >
-> > 8 $k\texttt{+1} \mathrel{\sim\doteq} k\texttt{+1}$ [by $\Rightarrow$ elimination, from 7 and 6].
-> >
-> > 9 $k\texttt{+1} \doteq k\texttt{+1}$ [equality].
-> >
-> > 10 $\sharp$ [by $\Rightarrow$ elimination, from 8 and 9].
-> >
-> > 11 $Q(V)$ [by $\sharp$ elimination, from above].
->
-> > 12 **Case** $\mathrm{Step}^2(P; k\texttt{+1}, Y, V).$
-> >
-> > 13 $\bigvee j\ \bigvee V_1\ (k\texttt{+1} \doteq j\texttt{+1} \curlywedge P(j, b(j, Y), V_1) \curlywedge V \doteq B(j, Y, V_1))$ [definition of $\mathrm{Step}^2,$ from the case 12].
-> >
-> > > 14 **Some** $j$ and $V_1$ such that $k\texttt{+1} \doteq j\texttt{+1} \curlywedge P(j, b(j, Y), V_1) \curlywedge V \doteq B(j, Y, V_1).$
-> > >
-> > > 15 $k \doteq j$ [by $\curlywedge$ elimination on the choice in 14, then N5].
-> > >
-> > > 16 $P(k, b(k, Y), V_1)$ [by $\curlywedge$ elimination on the choice in 14, then equality, from 15].
-> > >
-> > > 17 $V \doteq B(k, Y, V_1)$ [by $\curlywedge$ elimination on the choice in 14, then equality, from 15].
-> > >
-> > > 18 $P(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)$ [by $\curlywedge$ introduction, from 16 and 17].
-> > >
-> > > 19 $Q(V)$ [by $\bigvee$ introduction, from above].
-> >
-> > 20 $Q(V)$ [by $\bigvee$ elimination on 13, twice, which ends 14. The letters $j$ and $V_1$ are not free in this statement].
->
-> > 21 **Case** $\mathrm{Step}^3(P; k\texttt{+1}, Y, V).$
-> >
-> > 22 $\bigvee X\ \bigvee L\ \bigvee V_1\ \bigvee V_2\ (k\texttt{+1} \doteq X :: L \curlywedge P(X, c(X, L, Y), V_1) \curlywedge P(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2))$ [definition of $\mathrm{Step}^3,$ from the case 21].
-> >
-> > > 23 **Some** $X,$ $L,$ $V_1$ and $V_2$ such that $k\texttt{+1} \doteq X :: L \curlywedge P(X, c(X, L, Y), V_1) \curlywedge P(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2).$
-> > >
-> > > 24 $k\texttt{+1} \mathrel{\sim\doteq} X :: L$ [R4, part 3].
-> > >
-> > > 25 $\sharp$ [by $\curlywedge$ elimination on the choice in 23, then $\Rightarrow$ elimination, from 24].
-> > >
-> > > 26 $Q(V)$ [by $\sharp$ elimination, from above].
-> >
-> > 27 $Q(V)$ [by $\bigvee$ elimination on 22, four times, which ends 23. The letters $X,$ $L,$ $V_1$ and $V_2$ are not free in this statement].
->
-> 28 $Q(V)$ [by $\curlyvee$ elimination on 3, twice, which ends 4, 12 and 21].
-
-29 $\mathrm{Step}(P; k\texttt{+1}, Y, V) \Rightarrow Q(V)$ [by $\Rightarrow$ introduction, which ends 2].
-
-30 *From right to left.*
-
-> 31 **Suppose** $Q(V),$ that is, $\bigvee V_1\ (P(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)).$
->
-> > 32 **Some** $V_1$ such that $P(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1).$
-> >
-> > 33 $k\texttt{+1} \doteq k\texttt{+1}$ [equality].
-> >
-> > 34 $k\texttt{+1} \doteq k\texttt{+1} \curlywedge P(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)$ [by $\curlywedge$ elimination on the choice in 32, then $\curlywedge$ introduction, twice, from 33].
-> >
-> > 35 $\bigvee j\ \bigvee V_1\ (k\texttt{+1} \doteq j\texttt{+1} \curlywedge P(j, b(j, Y), V_1) \curlywedge V \doteq B(j, Y, V_1))$ [by $\bigvee$ introduction, twice, with $k$ for $j,$ from above and the introduction of $k$].
-> >
-> > 36 $\mathrm{Step}^2(P; k\texttt{+1}, Y, V)$ [definition of $\mathrm{Step}^2,$ from above].
-> >
-> > 37 $\mathrm{Step}^1(P; k\texttt{+1}, Y, V) \curlyvee \mathrm{Step}^2(P; k\texttt{+1}, Y, V) \curlyvee \mathrm{Step}^3(P; k\texttt{+1}, Y, V)$ [by $\curlyvee$ introduction, twice, from above].
-> >
-> > 38 $\mathrm{Step}(P; k\texttt{+1}, Y, V)$ [definition of $\mathrm{Step},$ from above].
->
-> 39 $\mathrm{Step}(P; k\texttt{+1}, Y, V)$ [by $\bigvee$ elimination on the supposition 31, which ends 32. The letter $V_1$ is not free in this statement].
-
-40 $Q(V) \Rightarrow \mathrm{Step}(P; k\texttt{+1}, Y, V)$ [by $\Rightarrow$ introduction, which ends 31].
-
-41 $\mathrm{Step}(P; k\texttt{+1}, Y, V) \Leftrightarrow Q(V)$ [by $\curlywedge$ introduction, from 29 and 40].
-
-42 This holds for every number $k,$ and for all $Y$ and $V$ [by $\bigwedge$ introduction, which ends the scope of $k,$ $Y$ and $V$]. ∎
-
-*Proof of part 3.* Let $X,$ $Y$ and $V$ be anything, and $L$ any tuple. Let $Q(V)$ be the right side:
-$\bigvee V_1\ \bigvee V_2\ (P(X, c(X, L, Y), V_1) \curlywedge P(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2)).$
-
-1 *From left to right.*
-
-> 2 **Suppose** $\mathrm{Step}(P; X :: L, Y, V).$
->
-> 3 $\mathrm{Step}^1(P; X :: L, Y, V) \curlyvee \mathrm{Step}^2(P; X :: L, Y, V) \curlyvee \mathrm{Step}^3(P; X :: L, Y, V)$ [definition of $\mathrm{Step},$ from above].
->
-> > 4 **Case** $\mathrm{Step}^1(P; X :: L, Y, V).$
-> >
-> > 5 $\mathrm{Simple}(X :: L) \curlywedge V \doteq A(X :: L, Y)$ [definition of $\mathrm{Step}^1,$ from the case 4].
-> >
-> > 6 $\mathrm{Simple}(X :: L)$ [by $\curlywedge$ elimination, from above].
-> >
-> > 7 $\mathrm{Simple}(X :: L) \Rightarrow X :: L \mathrel{\sim\doteq} X :: L$ [R4, part 2, with $X :: L$ for $W$].
-> >
-> > 8 $X :: L \mathrel{\sim\doteq} X :: L$ [by $\Rightarrow$ elimination, from 7 and 6].
-> >
-> > 9 $X :: L \doteq X :: L$ [equality].
-> >
-> > 10 $\sharp$ [by $\Rightarrow$ elimination, from 8 and 9].
-> >
-> > 11 $Q(V)$ [by $\sharp$ elimination, from above].
->
-> > 12 **Case** $\mathrm{Step}^2(P; X :: L, Y, V).$
-> >
-> > 13 $\bigvee k\ \bigvee V_1\ (X :: L \doteq k\texttt{+1} \curlywedge P(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1))$ [definition of $\mathrm{Step}^2,$ from the case 12].
-> >
-> > > 14 **Some** $k$ and $V_1$ such that $X :: L \doteq k\texttt{+1} \curlywedge P(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1).$
-> > >
-> > > 15 $k\texttt{+1} \mathrel{\sim\doteq} X :: L$ [R4, part 3].
-> > >
-> > > 16 $X :: L \mathrel{\sim\doteq} k\texttt{+1}$ [C8, part 1, from above].
-> > >
-> > > 17 $\sharp$ [by $\curlywedge$ elimination on the choice in 14, then $\Rightarrow$ elimination, from 16].
-> > >
-> > > 18 $Q(V)$ [by $\sharp$ elimination, from above].
-> >
-> > 19 $Q(V)$ [by $\bigvee$ elimination on 13, twice, which ends 14. The letters $k$ and $V_1$ are not free in this statement].
->
-> > 20 **Case** $\mathrm{Step}^3(P; X :: L, Y, V).$
-> >
-> > 21 $\bigvee Z\ \bigvee M\ \bigvee V_1\ \bigvee V_2\ (X :: L \doteq Z :: M \curlywedge P(Z, c(Z, M, Y), V_1) \curlywedge P(M, d(Z, M, Y), V_2) \curlywedge V \doteq C(Z, M, Y, V_1, V_2))$ [definition of $\mathrm{Step}^3,$ from the case 20].
-> >
-> > > 22 **Some** $Z,$ $M,$ $V_1$ and $V_2$ such that $X :: L \doteq Z :: M \curlywedge P(Z, c(Z, M, Y), V_1) \curlywedge P(M, d(Z, M, Y), V_2) \curlywedge V \doteq C(Z, M, Y, V_1, V_2).$
-> > >
-> > > 23 $X \doteq Z \curlywedge L \doteq M$ [by $\curlywedge$ elimination on the choice in 22, then T5].
-> > >
-> > > 24 $P(X, c(X, L, Y), V_1)$ [by $\curlywedge$ elimination on the choice in 22 and on 23, then equality].
-> > >
-> > > 25 $P(L, d(X, L, Y), V_2)$ [by $\curlywedge$ elimination on the choice in 22 and on 23, then equality].
-> > >
-> > > 26 $V \doteq C(X, L, Y, V_1, V_2)$ [by $\curlywedge$ elimination on the choice in 22 and on 23, then equality].
-> > >
-> > > 27 $P(X, c(X, L, Y), V_1) \curlywedge P(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2)$ [by $\curlywedge$ introduction, twice, from 24, 25 and 26].
-> > >
-> > > 28 $Q(V)$ [by $\bigvee$ introduction, twice, from above].
-> >
-> > 29 $Q(V)$ [by $\bigvee$ elimination on 21, four times, which ends 22. The letters $Z,$ $M,$ $V_1$ and $V_2$ are not free in this statement].
->
-> 30 $Q(V)$ [by $\curlyvee$ elimination on 3, twice, which ends 4, 12 and 20].
-
-31 $\mathrm{Step}(P; X :: L, Y, V) \Rightarrow Q(V)$ [by $\Rightarrow$ introduction, which ends 2].
-
-32 *From right to left.*
-
-> 33 **Suppose** $Q(V),$ that is, $\bigvee V_1\ \bigvee V_2\ (P(X, c(X, L, Y), V_1) \curlywedge P(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2)).$
->
-> > 34 **Some** $V_1$ and $V_2$ such that $P(X, c(X, L, Y), V_1) \curlywedge P(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2).$
-> >
-> > 35 $X :: L \doteq X :: L$ [equality].
-> >
-> > 36 $X :: L \doteq X :: L \curlywedge P(X, c(X, L, Y), V_1) \curlywedge P(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2)$ [by $\curlywedge$ elimination on the choice in 34, then $\curlywedge$ introduction, three times, from 35].
-> >
-> > 37 $\bigvee Z\ \bigvee M\ \bigvee V_1\ \bigvee V_2\ (X :: L \doteq Z :: M \curlywedge P(Z, c(Z, M, Y), V_1) \curlywedge P(M, d(Z, M, Y), V_2) \curlywedge V \doteq C(Z, M, Y, V_1, V_2))$ [by $\bigvee$ introduction, four times, with $X$ for $Z$ and $L$ for $M,$ from above and the introduction of $X$ and $L$].
-> >
-> > 38 $\mathrm{Step}^3(P; X :: L, Y, V)$ [definition of $\mathrm{Step}^3,$ from above].
-> >
-> > 39 $\mathrm{Step}^1(P; X :: L, Y, V) \curlyvee \mathrm{Step}^2(P; X :: L, Y, V) \curlyvee \mathrm{Step}^3(P; X :: L, Y, V)$ [by $\curlyvee$ introduction, from above].
-> >
-> > 40 $\mathrm{Step}(P; X :: L, Y, V)$ [definition of $\mathrm{Step},$ from above].
->
-> 41 $\mathrm{Step}(P; X :: L, Y, V)$ [by $\bigvee$ elimination on the supposition 33, twice, which ends 34. The letters $V_1$ and $V_2$ are not free in this statement].
-
-42 $Q(V) \Rightarrow \mathrm{Step}(P; X :: L, Y, V)$ [by $\Rightarrow$ introduction, which ends 33].
-
-43 $\mathrm{Step}(P; X :: L, Y, V) \Leftrightarrow Q(V)$ [by $\curlywedge$ introduction, from 31 and 42].
-
-44 This holds for all $X,$ $Y$ and $V,$ and every tuple $L$ [by $\bigwedge$ introduction, which ends the scope of $X,$ $Y,$ $V$ and $L$]. ∎
+42 If the supposition of the proof is true, then 41 is true [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
 
 ---
 
-**R6 (from** $P$ **to** $P'$**).** Let $P(X, Y, V)$ and $P'(X, Y, V)$ be any statements about $X,$ $Y$ and $V.$
+**R9 (the two cases exclude each other).** $\mathrm{Simple}(W) \Rightarrow W \mathrel{\sim\doteq} X :: L.$
 
-$\bigwedge X\ \bigwedge Y\ \bigwedge V\ (P(X, Y, V) \Rightarrow P'(X, Y, V)) \Rightarrow (\mathrm{Step}(P; W, Y, V) \Rightarrow \mathrm{Step}(P'; W, Y, V)).$
+*Proof.* Let $W$ and $X$ be anything and $L$ any tuple. Suppose that $\mathrm{Simple}(W).$
 
-*Proof.* Let $W,$ $Y$ and $V$ be anything. Suppose that
-$\bigwedge X\ \bigwedge Y\ \bigwedge V\ (P(X, Y, V) \Rightarrow P'(X, Y, V)).$ Suppose that
-$\mathrm{Step}(P; W, Y, V).$
+1 $X :: L$ is a tuple [T1].
 
-1 $\mathrm{Step}^1(P; W, Y, V) \curlyvee \mathrm{Step}^2(P; W, Y, V) \curlyvee \mathrm{Step}^3(P; W, Y, V)$ [definition of $\mathrm{Step},$ from the second supposition of the proof].
+2 $W\text{ is a number} \curlyvee W\text{ is a sign} \curlyvee W \doteq \varepsilon$ [definition of $\mathrm{Simple},$ from the supposition of the proof].
 
-> 2 **Case** $\mathrm{Step}^1(P; W, Y, V).$
+> 3 **Case** $W$ is a number.
 >
-> 3 $\mathrm{Simple}(W) \curlywedge V \doteq A(W, Y)$ [definition of $\mathrm{Step}^1,$ from the case 2].
+> 4 $X :: L\text{ is a tuple} \Rightarrow \sim\negthinspace (X :: L\text{ is a number})$ [G1].
 >
-> 4 $\mathrm{Step}^1(P'; W, Y, V)$ [definition of $\mathrm{Step}^1,$ from above].
+> 5 $\sim\negthinspace (X :: L\text{ is a number})$ [by $\Rightarrow$ elimination, from 4 and 1].
 >
-> 5 $\mathrm{Step}^1(P'; W, Y, V) \curlyvee \mathrm{Step}^2(P'; W, Y, V) \curlyvee \mathrm{Step}^3(P'; W, Y, V)$ [by $\curlyvee$ introduction, twice, from above].
+> 6 $W \mathrel{\sim\doteq} X :: L$ [C8, part 2, where $P(X)$ is: $X$ is a number, from the case 3 and 5].
 
-> 6 **Case** $\mathrm{Step}^2(P; W, Y, V).$
+> 7 **Case** $W$ is a sign.
 >
-> 7 $\bigvee k\ \bigvee V_1\ (W \doteq k\texttt{+1} \curlywedge P(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1))$ [definition of $\mathrm{Step}^2,$ from the case 6].
+> 8 $X :: L\text{ is a tuple} \Rightarrow \sim\negthinspace (X :: L\text{ is a sign})$ [G1].
 >
-> > 8 **Some** $k$ and $V_1$ such that $W \doteq k\texttt{+1} \curlywedge P(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1).$
-> >
-> > 9 $P(k, b(k, Y), V_1) \Rightarrow P'(k, b(k, Y), V_1)$ [by $\bigwedge$ elimination, with $k$ for $X,$ $b(k, Y)$ for $Y,$ and $V_1$ for $V,$ from the first supposition of the proof].
-> >
-> > 10 $P'(k, b(k, Y), V_1)$ [by $\curlywedge$ elimination on the choice in 8, then $\Rightarrow$ elimination, from 9].
-> >
-> > 11 $W \doteq k\texttt{+1} \curlywedge P'(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)$ [by $\curlywedge$ elimination on the choice in 8, then $\curlywedge$ introduction, twice, from 10].
-> >
-> > 12 $\bigvee k\ \bigvee V_1\ (W \doteq k\texttt{+1} \curlywedge P'(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1))$ [by $\bigvee$ introduction, twice, from above].
-> >
-> > 13 $\mathrm{Step}^2(P'; W, Y, V)$ [definition of $\mathrm{Step}^2,$ from above].
-> >
-> > 14 $\mathrm{Step}^1(P'; W, Y, V) \curlyvee \mathrm{Step}^2(P'; W, Y, V) \curlyvee \mathrm{Step}^3(P'; W, Y, V)$ [by $\curlyvee$ introduction, twice, from above].
+> 9 $\sim\negthinspace (X :: L\text{ is a sign})$ [by $\Rightarrow$ elimination, from 8 and 1].
 >
-> 15 $\mathrm{Step}^1(P'; W, Y, V) \curlyvee \mathrm{Step}^2(P'; W, Y, V) \curlyvee \mathrm{Step}^3(P'; W, Y, V)$ [by $\bigvee$ elimination on 7, twice, which ends 8. The letters $k$ and $V_1$ are not free in this statement].
+> 10 $W \mathrel{\sim\doteq} X :: L$ [C8, part 2, where $P(X)$ is: $X$ is a sign, from the case 7 and 9].
 
-> 16 **Case** $\mathrm{Step}^3(P; W, Y, V).$
+> 11 **Case** $W \doteq \varepsilon.$
 >
-> 17 $\bigvee X\ \bigvee L\ \bigvee V_1\ \bigvee V_2\ (W \doteq X :: L \curlywedge P(X, c(X, L, Y), V_1) \curlywedge P(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2))$ [definition of $\mathrm{Step}^3,$ from the case 16].
+> 12 $X :: L \mathrel{\sim\doteq} \varepsilon$ [T4], so $\varepsilon \mathrel{\sim\doteq} X :: L$ [C8, part 1].
 >
-> > 18 **Some** $X,$ $L,$ $V_1$ and $V_2$ such that $W \doteq X :: L \curlywedge P(X, c(X, L, Y), V_1) \curlywedge P(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2).$
-> >
-> > 19 $P(X, c(X, L, Y), V_1) \Rightarrow P'(X, c(X, L, Y), V_1)$ [by $\bigwedge$ elimination, with $c(X, L, Y)$ for $Y,$ and $V_1$ for $V,$ from the first supposition of the proof].
-> >
-> > 20 $P'(X, c(X, L, Y), V_1)$ [by $\curlywedge$ elimination on the choice in 18, then $\Rightarrow$ elimination, from 19].
-> >
-> > 21 $P(L, d(X, L, Y), V_2) \Rightarrow P'(L, d(X, L, Y), V_2)$ [by $\bigwedge$ elimination, with $L$ for $X,$ $d(X, L, Y)$ for $Y,$ and $V_2$ for $V,$ from the first supposition of the proof].
-> >
-> > 22 $P'(L, d(X, L, Y), V_2)$ [by $\curlywedge$ elimination on the choice in 18, then $\Rightarrow$ elimination, from 21].
-> >
-> > 23 $W \doteq X :: L \curlywedge P'(X, c(X, L, Y), V_1) \curlywedge P'(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2)$ [by $\curlywedge$ elimination on the choice in 18, then $\curlywedge$ introduction, three times, from 20 and 22].
-> >
-> > 24 $\bigvee X\ \bigvee L\ \bigvee V_1\ \bigvee V_2\ (W \doteq X :: L \curlywedge P'(X, c(X, L, Y), V_1) \curlywedge P'(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2))$ [by $\bigvee$ introduction, four times, from above].
-> >
-> > 25 $\mathrm{Step}^3(P'; W, Y, V)$ [definition of $\mathrm{Step}^3,$ from above].
-> >
-> > 26 $\mathrm{Step}^1(P'; W, Y, V) \curlyvee \mathrm{Step}^2(P'; W, Y, V) \curlyvee \mathrm{Step}^3(P'; W, Y, V)$ [by $\curlyvee$ introduction, from above].
->
-> 27 $\mathrm{Step}^1(P'; W, Y, V) \curlyvee \mathrm{Step}^2(P'; W, Y, V) \curlyvee \mathrm{Step}^3(P'; W, Y, V)$ [by $\bigvee$ elimination on 17, four times, which ends 18. The letters $X,$ $L,$ $V_1$ and $V_2$ are not free in this statement].
+> 13 $W \mathrel{\sim\doteq} X :: L$ [equality, from above and the case 11].
 
-28 $\mathrm{Step}^1(P'; W, Y, V) \curlyvee \mathrm{Step}^2(P'; W, Y, V) \curlyvee \mathrm{Step}^3(P'; W, Y, V)$ [by $\curlyvee$ elimination on 1, twice, which ends 2, 6 and 16].
+14 $W \mathrel{\sim\doteq} X :: L$ [by $\curlyvee$ elimination on 2, twice, which ends 3, 7 and 11].
 
-29 $\mathrm{Step}(P'; W, Y, V)$ [definition of $\mathrm{Step},$ from above].
+15 $\mathrm{Simple}(W) \Rightarrow W \mathrel{\sim\doteq} X :: L$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
-30 $\mathrm{Step}(P; W, Y, V) \Rightarrow \mathrm{Step}(P'; W, Y, V)$ [by $\Rightarrow$ introduction, which ends the second supposition of the proof].
+16 $\bigwedge W\ \bigwedge X\ \bigwedge L\ (\mathrm{Simple}(W) \Rightarrow W \mathrel{\sim\doteq} X :: L)$ [by $\bigwedge$ introduction, which ends the scope of $W,$ $X$ and $L$]. ∎
 
-31 $\bigwedge X\ \bigwedge Y\ \bigwedge V\ (P(X, Y, V) \Rightarrow P'(X, Y, V)) \Rightarrow (\mathrm{Step}(P; W, Y, V) \Rightarrow \mathrm{Step}(P'; W, Y, V))$ [by $\Rightarrow$ introduction, which ends the first supposition of the proof].
+### 3.3 Definitions
 
-32 This holds for all $W,$ $Y$ and $V$ [by $\bigwedge$ introduction, which ends the scope of $W,$ $Y$ and $V$]. ∎
+The definitions are those of §2.2, with the two cases for tuples:
+
+- **Steps**
+  - $\mathrm{Step^1_T}(\tau; W, Y, V)$ stands for: $\mathrm{Simple}(W) \curlywedge V \doteq A(W, Y).$
+  - $\mathrm{Step^2_T}(\tau; W, Y, V)$ stands for: $\bigvee X\ \bigvee L\ \bigvee V_1\ \bigvee V_2\ (W \doteq X :: L \curlywedge (X, c(X, L, Y), V_1) \in \tau \curlywedge (L, d(X, L, Y), V_2) \in \tau \curlywedge V \doteq C(X, L, Y, V_1, V_2)).$
+  - $\mathrm{Step_T}(\tau; W, Y, V)$ stands for: $\mathrm{Step^1_T}(\tau; W, Y, V) \curlyvee \mathrm{Step^2_T}(\tau; W, Y, V).$
+- **Records.** A tuple $\tau$ is called a ***record for tuples*** if $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \tau \Rightarrow \mathrm{Step_T}(\tau; W, Y, V)).$ $\mathrm{Rec_T}(\tau)$ stands for this statement.
+- **Values.** $\mathrm{Val_T}(W, Y, V)$ stands for: $\bigvee\tau\ (\mathrm{Rec_T}(\tau) \curlywedge (W, Y, V) \in \tau).$
 
 ### 3.4 Facts about records
 
-To obtain a triple $(X :: L, Y, V),$ we need one record with a triple for $X,$ and one with a triple for $L.$
-R7 is used to put both into one tuple. Joined tuples (§1.1.3.6) cannot be used for this, because they are defined by recursion.
+R10 puts two tuples into one. Joined tuples (§1.1.3.6) cannot be used for this, because they are defined by recursion. R11
+and R12 correspond to R3 and R4. New is R12, part 4, which puts two records together.
 
-**R7 (putting two tuples together).** $\bigvee \rho\ \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau).$
+**R10 (putting two tuples together).** $\bigvee \rho\ \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau).$
 
 *Proof.* Let $\tau$ be any tuple. By C4, where $H(\sigma)$ is: $\bigvee \rho\ \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau).$
 
@@ -954,348 +1068,362 @@ R7 is used to put both into one tuple. Joined tuples (§1.1.3.6) cannot be used 
 
 ---
 
-**R8 (records).**
+**R11 (larger tuples, for tuples).**
+$\bigwedge U\ (U \in \sigma \Rightarrow U \in \tau) \Rightarrow (\mathrm{Step_T}(\sigma; W, Y, V) \Rightarrow \mathrm{Step_T}(\tau; W, Y, V)).$
 
-1. $\mathrm{Rec}(\varepsilon).$
-2. $\mathrm{Rec}(\sigma) \curlywedge \mathrm{Step}(\sigma; W, Y, V) \Rightarrow \mathrm{Rec}((W, Y, V) :: \sigma).$
-3. $\mathrm{Rec}(\sigma) \curlywedge \mathrm{Rec}(\tau) \curlywedge \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau) \Rightarrow \mathrm{Rec}(\rho).$
+*Proof.* Let $W,$ $Y$ and $V$ be anything, and $\sigma$ and $\tau$ any tuples. Suppose that
+$\bigwedge U\ (U \in \sigma \Rightarrow U \in \tau).$ Suppose that $\mathrm{Step_T}(\sigma; W, Y, V).$
 
-*Proof of part 1.*
+1 $\mathrm{Step^1_T}(\sigma; W, Y, V) \curlyvee \mathrm{Step^2_T}(\sigma; W, Y, V)$ [definition of $\mathrm{Step_T},$ from the second supposition of the proof].
 
-> 1 **Any** $W,$ $Y$ and $V.$
+> 2 **Case** $\mathrm{Step^1_T}(\sigma; W, Y, V).$
 >
-> > 2 **Suppose** $(W, Y, V) \in \varepsilon.$
-> >
-> > 3 $\sim\negthinspace ((W, Y, V) \in \varepsilon)$ [T6, part 1].
-> >
-> > 4 $\sharp$ [by $\Rightarrow$ elimination, from 3 and the supposition 2].
-> >
-> > 5 $\mathrm{Step}(\varepsilon; W, Y, V)$ [by $\sharp$ elimination, from above].
+> 3 $\mathrm{Simple}(W) \curlywedge V \doteq A(W, Y)$ [definition of $\mathrm{Step^1_T},$ from the case 2].
 >
-> 6 $(W, Y, V) \in \varepsilon \Rightarrow \mathrm{Step}(\varepsilon; W, Y, V)$ [by $\Rightarrow$ introduction, which ends 2].
-
-7 $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \varepsilon \Rightarrow \mathrm{Step}(\varepsilon; W, Y, V))$ [by $\bigwedge$ introduction, which ends 1].
-
-8 $\mathrm{Rec}(\varepsilon)$ [definition of $\mathrm{Rec},$ from above]. ∎
-
-*Proof of part 2.* Let $W,$ $Y$ and $V$ be anything, and $\sigma$ any tuple. Let $\tau$ be $(W, Y, V) :: \sigma.$
-Suppose that $\mathrm{Rec}(\sigma) \curlywedge \mathrm{Step}(\sigma; W, Y, V).$
-
-1 $\bigwedge W'\ \bigwedge Y'\ \bigwedge V'\ ((W', Y', V') \in \sigma \Rightarrow \mathrm{Step}(\sigma; W', Y', V'))$ [by $\curlywedge$ elimination on the supposition of the proof, then definition of $\mathrm{Rec}$].
-
-> 2 **Any** $X,$ $Z$ and $U.$
+> 4 $\mathrm{Step^1_T}(\tau; W, Y, V)$ [definition of $\mathrm{Step^1_T},$ from above].
 >
-> > 3 **Suppose** $(X, Z, U) \in \sigma.$
-> >
-> > 4 $(X, Z, U) \doteq (W, Y, V) \curlyvee (X, Z, U) \in \sigma$ [by $\curlyvee$ introduction, from above].
-> >
-> > 5 $(X, Z, U) \in \tau$ [T6, part 2, from right to left, from above].
+> 5 $\mathrm{Step^1_T}(\tau; W, Y, V) \curlyvee \mathrm{Step^2_T}(\tau; W, Y, V)$ [by $\curlyvee$ introduction, from above].
+
+> 6 **Case** $\mathrm{Step^2_T}(\sigma; W, Y, V).$
 >
-> 6 $(X, Z, U) \in \sigma \Rightarrow (X, Z, U) \in \tau$ [by $\Rightarrow$ introduction, which ends 3].
-
-7 $\bigwedge X\ \bigwedge Z\ \bigwedge U\ ((X, Z, U) \in \sigma \Rightarrow (X, Z, U) \in \tau)$ [by $\bigwedge$ introduction, which ends 2].
-
-> 8 **Any** $W',$ $Y'$ and $V'.$
+> 7 $\bigvee X\ \bigvee L\ \bigvee V_1\ \bigvee V_2\ (W \doteq X :: L \curlywedge (X, c(X, L, Y), V_1) \in \sigma \curlywedge (L, d(X, L, Y), V_2) \in \sigma \curlywedge V \doteq C(X, L, Y, V_1, V_2))$ [definition of $\mathrm{Step^2_T},$ from the case 6].
 >
-> > 9 **Suppose** $(W', Y', V') \in \tau.$
+> > 8 **Some** $X,$ $L,$ $V_1$ and $V_2$ such that $W \doteq X :: L \curlywedge (X, c(X, L, Y), V_1) \in \sigma \curlywedge (L, d(X, L, Y), V_2) \in \sigma \curlywedge V \doteq C(X, L, Y, V_1, V_2).$
 > >
-> > 10 $(W', Y', V') \doteq (W, Y, V) \curlyvee (W', Y', V') \in \sigma$ [T6, part 2, from left to right, from above].
+> > 9 $(X, c(X, L, Y), V_1) \in \sigma \Rightarrow (X, c(X, L, Y), V_1) \in \tau$ [by $\bigwedge$ elimination, with $(X, c(X, L, Y), V_1)$ for $U,$ from the first supposition of the proof].
 > >
-> > > 11 **Case** $(W', Y', V') \doteq (W, Y, V).$
-> > >
-> > > 12 $W' \doteq W \curlywedge Y' \doteq Y \curlywedge V' \doteq V$ [C7, part 3, from the case 11].
-> > >
-> > > 13 $\mathrm{Step}(\sigma; W', Y', V')$ [by $\curlywedge$ elimination on the supposition of the proof and on 12, then equality].
+> > 10 $(X, c(X, L, Y), V_1) \in \tau$ [by $\curlywedge$ elimination on the choice in 8, then $\Rightarrow$ elimination, from 9].
 > >
-> > > 14 **Case** $(W', Y', V') \in \sigma.$
-> > >
-> > > 15 $(W', Y', V') \in \sigma \Rightarrow \mathrm{Step}(\sigma; W', Y', V')$ [by $\bigwedge$ elimination, from 1].
-> > >
-> > > 16 $\mathrm{Step}(\sigma; W', Y', V')$ [by $\Rightarrow$ elimination, from 15 and the case 14].
+> > 11 $(L, d(X, L, Y), V_2) \in \sigma \Rightarrow (L, d(X, L, Y), V_2) \in \tau$ [by $\bigwedge$ elimination, with $(L, d(X, L, Y), V_2)$ for $U,$ from the first supposition of the proof].
 > >
-> > 17 $\mathrm{Step}(\sigma; W', Y', V')$ [by $\curlyvee$ elimination on 10, which ends 11 and 14].
+> > 12 $(L, d(X, L, Y), V_2) \in \tau$ [by $\curlywedge$ elimination on the choice in 8, then $\Rightarrow$ elimination, from 11].
 > >
-> > 18 $\mathrm{Step}(\sigma; W', Y', V') \Rightarrow \mathrm{Step}(\tau; W', Y', V')$ [R6, from 7].
+> > 13 $W \doteq X :: L \curlywedge (X, c(X, L, Y), V_1) \in \tau \curlywedge (L, d(X, L, Y), V_2) \in \tau \curlywedge V \doteq C(X, L, Y, V_1, V_2)$ [by $\curlywedge$ elimination on the choice in 8, then $\curlywedge$ introduction, three times, from 10 and 12].
 > >
-> > 19 $\mathrm{Step}(\tau; W', Y', V')$ [by $\Rightarrow$ elimination, from 18 and 17].
+> > 14 $\bigvee X\ \bigvee L\ \bigvee V_1\ \bigvee V_2\ (W \doteq X :: L \curlywedge (X, c(X, L, Y), V_1) \in \tau \curlywedge (L, d(X, L, Y), V_2) \in \tau \curlywedge V \doteq C(X, L, Y, V_1, V_2))$ [by $\bigvee$ introduction, four times, from above].
+> >
+> > 15 $\mathrm{Step^2_T}(\tau; W, Y, V)$ [definition of $\mathrm{Step^2_T},$ from above].
+> >
+> > 16 $\mathrm{Step^1_T}(\tau; W, Y, V) \curlyvee \mathrm{Step^2_T}(\tau; W, Y, V)$ [by $\curlyvee$ introduction, from above].
 >
-> 20 $(W', Y', V') \in \tau \Rightarrow \mathrm{Step}(\tau; W', Y', V')$ [by $\Rightarrow$ introduction, which ends 9].
+> 17 $\mathrm{Step^1_T}(\tau; W, Y, V) \curlyvee \mathrm{Step^2_T}(\tau; W, Y, V)$ [by $\bigvee$ elimination on 7, four times, which ends 8. The letters $X,$ $L,$ $V_1$ and $V_2$ are not free in this statement].
 
-21 $\bigwedge W'\ \bigwedge Y'\ \bigwedge V'\ ((W', Y', V') \in \tau \Rightarrow \mathrm{Step}(\tau; W', Y', V'))$ [by $\bigwedge$ introduction, which ends 8].
+18 $\mathrm{Step^1_T}(\tau; W, Y, V) \curlyvee \mathrm{Step^2_T}(\tau; W, Y, V)$ [by $\curlyvee$ elimination on 1, which ends 2 and 6].
 
-22 $\mathrm{Rec}(\tau)$ [definition of $\mathrm{Rec},$ from above].
+19 $\mathrm{Step_T}(\tau; W, Y, V)$ [definition of $\mathrm{Step_T},$ from above].
 
-23 $\mathrm{Rec}(\sigma) \curlywedge \mathrm{Step}(\sigma; W, Y, V) \Rightarrow \mathrm{Rec}((W, Y, V) :: \sigma)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+20 $\mathrm{Step_T}(\sigma; W, Y, V) \Rightarrow \mathrm{Step_T}(\tau; W, Y, V)$ [by $\Rightarrow$ introduction, which ends the second supposition of the proof].
 
-24 This holds for all $W,$ $Y$ and $V,$ and every tuple $\sigma$ [by $\bigwedge$ introduction, which ends the scope of $W,$ $Y,$ $V$ and $\sigma$]. ∎
+21 $\bigwedge U\ (U \in \sigma \Rightarrow U \in \tau) \Rightarrow (\mathrm{Step_T}(\sigma; W, Y, V) \Rightarrow \mathrm{Step_T}(\tau; W, Y, V))$ [by $\Rightarrow$ introduction, which ends the first supposition of the proof].
 
-*Proof of part 3.* Let $\sigma,$ $\tau$ and $\rho$ be any tuples. Suppose that
-$\mathrm{Rec}(\sigma) \curlywedge \mathrm{Rec}(\tau) \curlywedge \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau).$
-
-1 $\bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau)$ [by $\curlywedge$ elimination on the supposition of the proof].
-
-2 *More values.*
-
-> 3 **Any** $X,$ $Z$ and $U.$
->
-> > 4 **Suppose** $(X, Z, U) \in \sigma.$
-> >
-> > 5 $(X, Z, U) \in \sigma \curlyvee (X, Z, U) \in \tau$ [by $\curlyvee$ introduction, from above].
-> >
-> > 6 $(X, Z, U) \in \rho \Leftrightarrow (X, Z, U) \in \sigma \curlyvee (X, Z, U) \in \tau$ [by $\bigwedge$ elimination, with $(X, Z, U)$ for $U,$ from 1].
-> >
-> > 7 $(X, Z, U) \in \rho$ [by $\curlywedge$ elimination on 6, then $\Rightarrow$ elimination, from 5].
->
-> 8 $(X, Z, U) \in \sigma \Rightarrow (X, Z, U) \in \rho$ [by $\Rightarrow$ introduction, which ends 4].
-
-9 $\bigwedge X\ \bigwedge Z\ \bigwedge U\ ((X, Z, U) \in \sigma \Rightarrow (X, Z, U) \in \rho)$ [by $\bigwedge$ introduction, which ends 3].
-
-> 10 **Any** $X,$ $Z$ and $U.$
->
-> > 11 **Suppose** $(X, Z, U) \in \tau.$
-> >
-> > 12 $(X, Z, U) \in \sigma \curlyvee (X, Z, U) \in \tau$ [by $\curlyvee$ introduction, from above].
-> >
-> > 13 $(X, Z, U) \in \rho \Leftrightarrow (X, Z, U) \in \sigma \curlyvee (X, Z, U) \in \tau$ [by $\bigwedge$ elimination, with $(X, Z, U)$ for $U,$ from 1].
-> >
-> > 14 $(X, Z, U) \in \rho$ [by $\curlywedge$ elimination on 13, then $\Rightarrow$ elimination, from 12].
->
-> 15 $(X, Z, U) \in \tau \Rightarrow (X, Z, U) \in \rho$ [by $\Rightarrow$ introduction, which ends 11].
-
-16 $\bigwedge X\ \bigwedge Z\ \bigwedge U\ ((X, Z, U) \in \tau \Rightarrow (X, Z, U) \in \rho)$ [by $\bigwedge$ introduction, which ends 10].
-
-> 17 **Any** $W,$ $Y$ and $V.$
->
-> > 18 **Suppose** $(W, Y, V) \in \rho.$
-> >
-> > 19 $(W, Y, V) \in \rho \Leftrightarrow (W, Y, V) \in \sigma \curlyvee (W, Y, V) \in \tau$ [by $\bigwedge$ elimination, with $(W, Y, V)$ for $U,$ from 1].
-> >
-> > 20 $(W, Y, V) \in \sigma \curlyvee (W, Y, V) \in \tau$ [by $\curlywedge$ elimination on 19, then $\Rightarrow$ elimination, from the supposition 18].
-> >
-> > > 21 **Case** $(W, Y, V) \in \sigma.$
-> > >
-> > > 22 $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \sigma \Rightarrow \mathrm{Step}(\sigma; W, Y, V))$ [by $\curlywedge$ elimination on the supposition of the proof, then definition of $\mathrm{Rec}$].
-> > >
-> > > 23 $(W, Y, V) \in \sigma \Rightarrow \mathrm{Step}(\sigma; W, Y, V)$ [by $\bigwedge$ elimination, from above].
-> > >
-> > > 24 $\mathrm{Step}(\sigma; W, Y, V)$ [by $\Rightarrow$ elimination, from 23 and the case 21].
-> > >
-> > > 25 $\mathrm{Step}(\sigma; W, Y, V) \Rightarrow \mathrm{Step}(\rho; W, Y, V)$ [R6, from 9].
-> > >
-> > > 26 $\mathrm{Step}(\rho; W, Y, V)$ [by $\Rightarrow$ elimination, from 25 and 24].
-> >
-> > > 27 **Case** $(W, Y, V) \in \tau.$
-> > >
-> > > 28 $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \tau \Rightarrow \mathrm{Step}(\tau; W, Y, V))$ [by $\curlywedge$ elimination on the supposition of the proof, then definition of $\mathrm{Rec}$].
-> > >
-> > > 29 $(W, Y, V) \in \tau \Rightarrow \mathrm{Step}(\tau; W, Y, V)$ [by $\bigwedge$ elimination, from above].
-> > >
-> > > 30 $\mathrm{Step}(\tau; W, Y, V)$ [by $\Rightarrow$ elimination, from 29 and the case 27].
-> > >
-> > > 31 $\mathrm{Step}(\tau; W, Y, V) \Rightarrow \mathrm{Step}(\rho; W, Y, V)$ [R6, from 16].
-> > >
-> > > 32 $\mathrm{Step}(\rho; W, Y, V)$ [by $\Rightarrow$ elimination, from 31 and 30].
-> >
-> > 33 $\mathrm{Step}(\rho; W, Y, V)$ [by $\curlyvee$ elimination on 20, which ends 21 and 27].
->
-> 34 $(W, Y, V) \in \rho \Rightarrow \mathrm{Step}(\rho; W, Y, V)$ [by $\Rightarrow$ introduction, which ends 18].
-
-35 $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \rho \Rightarrow \mathrm{Step}(\rho; W, Y, V))$ [by $\bigwedge$ introduction, which ends 17].
-
-36 $\mathrm{Rec}(\rho)$ [definition of $\mathrm{Rec},$ from above].
-
-37 $\mathrm{Rec}(\sigma) \curlywedge \mathrm{Rec}(\tau) \curlywedge \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau) \Rightarrow \mathrm{Rec}(\rho)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
-
-38 This holds for all tuples $\sigma,$ $\tau$ and $\rho$ [by $\bigwedge$ introduction, which ends the scope of $\sigma,$ $\tau$ and $\rho$]. ∎
-
-## 4. Exactly one value
-
-$\mathrm{Val}(W, Y, V)$ says that there is a record with the triple $(W, Y, V).$ R9 says that these $V$ are
-obtained as the equations of §3.1 require, and R10 that for all $W$ and $Y,$ there is exactly one such $V.$
-
-**R9 (values and steps).** $\mathrm{Val}(W, Y, V) \Leftrightarrow \mathrm{Step}(\mathrm{Val}; W, Y, V).$
-
-*Proof.* Let $W,$ $Y$ and $V$ be anything.
-
-1 *From left to right.*
-
-> 2 **Suppose** $\mathrm{Val}(W, Y, V).$
->
-> 3 $\bigvee \tau\ (\mathrm{Rec}(\tau) \curlywedge (W, Y, V) \in \tau)$ [definition of $\mathrm{Val},$ from above].
->
-> > 4 **Some** $\tau$ such that $\mathrm{Rec}(\tau) \curlywedge (W, Y, V) \in \tau.$
-> >
-> > > 5 **Any** $X,$ $Z$ and $U.$
-> > >
-> > > > 6 **Suppose** $(X, Z, U) \in \tau.$
-> > > >
-> > > > 7 $\mathrm{Rec}(\tau) \curlywedge (X, Z, U) \in \tau$ [by $\curlywedge$ elimination on the choice in 4, then $\curlywedge$ introduction, from the supposition 6].
-> > > >
-> > > > 8 $\bigvee \tau\ (\mathrm{Rec}(\tau) \curlywedge (X, Z, U) \in \tau)$ [by $\bigvee$ introduction, from above].
-> > > >
-> > > > 9 $\mathrm{Val}(X, Z, U)$ [definition of $\mathrm{Val},$ from above].
-> > >
-> > > 10 $(X, Z, U) \in \tau \Rightarrow \mathrm{Val}(X, Z, U)$ [by $\Rightarrow$ introduction, which ends 6].
-> >
-> > 11 $\bigwedge X\ \bigwedge Z\ \bigwedge U\ ((X, Z, U) \in \tau \Rightarrow \mathrm{Val}(X, Z, U))$ [by $\bigwedge$ introduction, which ends 5].
-> >
-> > 12 $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \tau \Rightarrow \mathrm{Step}(\tau; W, Y, V))$ [by $\curlywedge$ elimination on the choice in 4, then definition of $\mathrm{Rec}$].
-> >
-> > 13 $(W, Y, V) \in \tau \Rightarrow \mathrm{Step}(\tau; W, Y, V)$ [by $\bigwedge$ elimination, from above].
-> >
-> > 14 $\mathrm{Step}(\tau; W, Y, V)$ [by $\curlywedge$ elimination on the choice in 4, then $\Rightarrow$ elimination, from 13].
-> >
-> > 15 $\mathrm{Step}(\tau; W, Y, V) \Rightarrow \mathrm{Step}(\mathrm{Val}; W, Y, V)$ [R6, from 11].
-> >
-> > 16 $\mathrm{Step}(\mathrm{Val}; W, Y, V)$ [by $\Rightarrow$ elimination, from 15 and 14].
->
-> 17 $\mathrm{Step}(\mathrm{Val}; W, Y, V)$ [by $\bigvee$ elimination on 3, which ends 4. The letter $\tau$ is not free in this statement].
-
-18 $\mathrm{Val}(W, Y, V) \Rightarrow \mathrm{Step}(\mathrm{Val}; W, Y, V)$ [by $\Rightarrow$ introduction, which ends 2].
-
-19 *From right to left.*
-
-> 20 **Suppose** $\mathrm{Step}(\mathrm{Val}; W, Y, V).$
->
-> 21 $\mathrm{Step}^1(\mathrm{Val}; W, Y, V) \curlyvee \mathrm{Step}^2(\mathrm{Val}; W, Y, V) \curlyvee \mathrm{Step}^3(\mathrm{Val}; W, Y, V)$ [definition of $\mathrm{Step},$ from above].
->
-> > 22 **Case** $\mathrm{Step}^1(\mathrm{Val}; W, Y, V).$
-> >
-> > 23 $\mathrm{Simple}(W) \curlywedge V \doteq A(W, Y)$ [definition of $\mathrm{Step}^1,$ from the case 22].
-> >
-> > 24 $\mathrm{Step}^1(\varepsilon; W, Y, V)$ [definition of $\mathrm{Step}^1,$ from above].
-> >
-> > 25 $\mathrm{Step}^1(\varepsilon; W, Y, V) \curlyvee \mathrm{Step}^2(\varepsilon; W, Y, V) \curlyvee \mathrm{Step}^3(\varepsilon; W, Y, V)$ [by $\curlyvee$ introduction, twice, from above].
-> >
-> > 26 $\mathrm{Step}(\varepsilon; W, Y, V)$ [definition of $\mathrm{Step},$ from above].
-> >
-> > 27 $\mathrm{Rec}(\varepsilon)$ [R8, part 1].
-> >
-> > 28 $\mathrm{Rec}(\varepsilon) \curlywedge \mathrm{Step}(\varepsilon; W, Y, V)$ [by $\curlywedge$ introduction, from 27 and 26].
-> >
-> > 29 $\bigvee \sigma\ (\mathrm{Rec}(\sigma) \curlywedge \mathrm{Step}(\sigma; W, Y, V))$ [by $\bigvee$ introduction, with $\varepsilon$ for $\sigma,$ from above].
->
-> > 30 **Case** $\mathrm{Step}^2(\mathrm{Val}; W, Y, V).$
-> >
-> > 31 $\bigvee k\ \bigvee V_1\ (W \doteq k\texttt{+1} \curlywedge \mathrm{Val}(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1))$ [definition of $\mathrm{Step}^2,$ from the case 30].
-> >
-> > > 32 **Some** $k$ and $V_1$ such that $W \doteq k\texttt{+1} \curlywedge \mathrm{Val}(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1).$
-> > >
-> > > 33 $\mathrm{Val}(k, b(k, Y), V_1)$ [by $\curlywedge$ elimination, from the choice in 32].
-> > >
-> > > 34 $\bigvee \sigma\ (\mathrm{Rec}(\sigma) \curlywedge (k, b(k, Y), V_1) \in \sigma)$ [definition of $\mathrm{Val},$ from above].
-> > >
-> > > > 35 **Some** $\sigma$ such that $\mathrm{Rec}(\sigma) \curlywedge (k, b(k, Y), V_1) \in \sigma.$
-> > > >
-> > > > 36 $W \doteq k\texttt{+1} \curlywedge (k, b(k, Y), V_1) \in \sigma \curlywedge V \doteq B(k, Y, V_1)$ [by $\curlywedge$ elimination on the choice in 32 and on the choice in 35, then $\curlywedge$ introduction, twice].
-> > > >
-> > > > 37 $\bigvee k\ \bigvee V_1\ (W \doteq k\texttt{+1} \curlywedge (k, b(k, Y), V_1) \in \sigma \curlywedge V \doteq B(k, Y, V_1))$ [by $\bigvee$ introduction, twice, from above].
-> > > >
-> > > > 38 $\mathrm{Step}^2(\sigma; W, Y, V)$ [definition of $\mathrm{Step}^2,$ from above].
-> > > >
-> > > > 39 $\mathrm{Step}^1(\sigma; W, Y, V) \curlyvee \mathrm{Step}^2(\sigma; W, Y, V) \curlyvee \mathrm{Step}^3(\sigma; W, Y, V)$ [by $\curlyvee$ introduction, twice, from above].
-> > > >
-> > > > 40 $\mathrm{Step}(\sigma; W, Y, V)$ [definition of $\mathrm{Step},$ from above].
-> > > >
-> > > > 41 $\mathrm{Rec}(\sigma) \curlywedge \mathrm{Step}(\sigma; W, Y, V)$ [by $\curlywedge$ elimination on the choice in 35, then $\curlywedge$ introduction, from 40].
-> > > >
-> > > > 42 $\bigvee \sigma\ (\mathrm{Rec}(\sigma) \curlywedge \mathrm{Step}(\sigma; W, Y, V))$ [by $\bigvee$ introduction, from above].
-> > >
-> > > 43 $\bigvee \sigma\ (\mathrm{Rec}(\sigma) \curlywedge \mathrm{Step}(\sigma; W, Y, V))$ [by $\bigvee$ elimination on 34, which ends 35. The letter $\sigma$ is not free in this statement].
-> >
-> > 44 $\bigvee \sigma\ (\mathrm{Rec}(\sigma) \curlywedge \mathrm{Step}(\sigma; W, Y, V))$ [by $\bigvee$ elimination on 31, twice, which ends 32. The letters $k$ and $V_1$ are not free in this statement].
->
-> > 45 **Case** $\mathrm{Step}^3(\mathrm{Val}; W, Y, V).$
-> >
-> > 46 $\bigvee X\ \bigvee L\ \bigvee V_1\ \bigvee V_2\ (W \doteq X :: L \curlywedge \mathrm{Val}(X, c(X, L, Y), V_1) \curlywedge \mathrm{Val}(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2))$ [definition of $\mathrm{Step}^3,$ from the case 45].
-> >
-> > > 47 **Some** $X,$ $L,$ $V_1$ and $V_2$ such that $W \doteq X :: L \curlywedge \mathrm{Val}(X, c(X, L, Y), V_1) \curlywedge \mathrm{Val}(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2).$
-> > >
-> > > 48 $\mathrm{Val}(X, c(X, L, Y), V_1)$ [by $\curlywedge$ elimination, from the choice in 47].
-> > >
-> > > 49 $\bigvee \sigma\ (\mathrm{Rec}(\sigma) \curlywedge (X, c(X, L, Y), V_1) \in \sigma)$ [definition of $\mathrm{Val},$ from above].
-> > >
-> > > > 50 **Some** $\sigma$ such that $\mathrm{Rec}(\sigma) \curlywedge (X, c(X, L, Y), V_1) \in \sigma.$
-> > > >
-> > > > 51 $\mathrm{Val}(L, d(X, L, Y), V_2)$ [by $\curlywedge$ elimination, from the choice in 47].
-> > > >
-> > > > 52 $\bigvee \tau\ (\mathrm{Rec}(\tau) \curlywedge (L, d(X, L, Y), V_2) \in \tau)$ [definition of $\mathrm{Val},$ from above].
-> > > >
-> > > > > 53 **Some** $\tau$ such that $\mathrm{Rec}(\tau) \curlywedge (L, d(X, L, Y), V_2) \in \tau.$
-> > > > >
-> > > > > 54 $\bigvee \rho\ \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau)$ [R7].
-> > > > >
-> > > > > > 55 **Some** $\rho$ such that $\bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau).$
-> > > > > >
-> > > > > > 56 $\mathrm{Rec}(\sigma) \curlywedge \mathrm{Rec}(\tau) \curlywedge \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau)$ [by $\curlywedge$ elimination on the choice in 50 and on the choice in 53, then $\curlywedge$ introduction, twice, from the choice in 55].
-> > > > > >
-> > > > > > 57 $\mathrm{Rec}(\rho)$ [R8, part 3, from above].
-> > > > > >
-> > > > > > 58 $(X, c(X, L, Y), V_1) \in \sigma \curlyvee (X, c(X, L, Y), V_1) \in \tau$ [by $\curlywedge$ elimination on the choice in 50, then $\curlyvee$ introduction].
-> > > > > >
-> > > > > > 59 $(X, c(X, L, Y), V_1) \in \rho \Leftrightarrow (X, c(X, L, Y), V_1) \in \sigma \curlyvee (X, c(X, L, Y), V_1) \in \tau$ [by $\bigwedge$ elimination, with $(X, c(X, L, Y), V_1)$ for $U,$ from the choice in 55].
-> > > > > >
-> > > > > > 60 $(X, c(X, L, Y), V_1) \in \rho$ [by $\curlywedge$ elimination on 59, then $\Rightarrow$ elimination, from 58].
-> > > > > >
-> > > > > > 61 $(L, d(X, L, Y), V_2) \in \sigma \curlyvee (L, d(X, L, Y), V_2) \in \tau$ [by $\curlywedge$ elimination on the choice in 53, then $\curlyvee$ introduction].
-> > > > > >
-> > > > > > 62 $(L, d(X, L, Y), V_2) \in \rho \Leftrightarrow (L, d(X, L, Y), V_2) \in \sigma \curlyvee (L, d(X, L, Y), V_2) \in \tau$ [by $\bigwedge$ elimination, with $(L, d(X, L, Y), V_2)$ for $U,$ from the choice in 55].
-> > > > > >
-> > > > > > 63 $(L, d(X, L, Y), V_2) \in \rho$ [by $\curlywedge$ elimination on 62, then $\Rightarrow$ elimination, from 61].
-> > > > > >
-> > > > > > 64 $W \doteq X :: L \curlywedge (X, c(X, L, Y), V_1) \in \rho \curlywedge (L, d(X, L, Y), V_2) \in \rho \curlywedge V \doteq C(X, L, Y, V_1, V_2)$ [by $\curlywedge$ elimination on the choice in 47, then $\curlywedge$ introduction, three times, from 60 and 63].
-> > > > > >
-> > > > > > 65 $\bigvee X\ \bigvee L\ \bigvee V_1\ \bigvee V_2\ (W \doteq X :: L \curlywedge (X, c(X, L, Y), V_1) \in \rho \curlywedge (L, d(X, L, Y), V_2) \in \rho \curlywedge V \doteq C(X, L, Y, V_1, V_2))$ [by $\bigvee$ introduction, four times, from above].
-> > > > > >
-> > > > > > 66 $\mathrm{Step}^3(\rho; W, Y, V)$ [definition of $\mathrm{Step}^3,$ from above].
-> > > > > >
-> > > > > > 67 $\mathrm{Step}^1(\rho; W, Y, V) \curlyvee \mathrm{Step}^2(\rho; W, Y, V) \curlyvee \mathrm{Step}^3(\rho; W, Y, V)$ [by $\curlyvee$ introduction, from above].
-> > > > > >
-> > > > > > 68 $\mathrm{Step}(\rho; W, Y, V)$ [definition of $\mathrm{Step},$ from above].
-> > > > > >
-> > > > > > 69 $\mathrm{Rec}(\rho) \curlywedge \mathrm{Step}(\rho; W, Y, V)$ [by $\curlywedge$ introduction, from 57 and 68].
-> > > > > >
-> > > > > > 70 $\bigvee \sigma\ (\mathrm{Rec}(\sigma) \curlywedge \mathrm{Step}(\sigma; W, Y, V))$ [by $\bigvee$ introduction, with $\rho$ for $\sigma,$ from above].
-> > > > >
-> > > > > 71 $\bigvee \sigma\ (\mathrm{Rec}(\sigma) \curlywedge \mathrm{Step}(\sigma; W, Y, V))$ [by $\bigvee$ elimination on 54, which ends 55. The letter $\rho$ is not free in this statement].
-> > > >
-> > > > 72 $\bigvee \sigma\ (\mathrm{Rec}(\sigma) \curlywedge \mathrm{Step}(\sigma; W, Y, V))$ [by $\bigvee$ elimination on 52, which ends 53. The letter $\tau$ is not free in this statement].
-> > >
-> > > 73 $\bigvee \sigma\ (\mathrm{Rec}(\sigma) \curlywedge \mathrm{Step}(\sigma; W, Y, V))$ [by $\bigvee$ elimination on 49, which ends 50. The letter $\sigma$ is not free in this statement].
-> >
-> > 74 $\bigvee \sigma\ (\mathrm{Rec}(\sigma) \curlywedge \mathrm{Step}(\sigma; W, Y, V))$ [by $\bigvee$ elimination on 46, four times, which ends 47. The letters $X,$ $L,$ $V_1$ and $V_2$ are not free in this statement].
->
-> 75 $\bigvee \sigma\ (\mathrm{Rec}(\sigma) \curlywedge \mathrm{Step}(\sigma; W, Y, V))$ [by $\curlyvee$ elimination on 21, twice, which ends 22, 30 and 45].
->
-> > 76 **Some** $\sigma$ such that $\mathrm{Rec}(\sigma) \curlywedge \mathrm{Step}(\sigma; W, Y, V).$
-> >
-> > 77 $\mathrm{Rec}((W, Y, V) :: \sigma)$ [R8, part 2, from the choice in 76].
-> >
-> > 78 $(W, Y, V) \doteq (W, Y, V)$ [equality].
-> >
-> > 79 $(W, Y, V) \doteq (W, Y, V) \curlyvee (W, Y, V) \in \sigma$ [by $\curlyvee$ introduction, from above].
-> >
-> > 80 $(W, Y, V) \in (W, Y, V) :: \sigma$ [T6, part 2, from right to left, from above].
-> >
-> > 81 $\mathrm{Rec}((W, Y, V) :: \sigma) \curlywedge (W, Y, V) \in (W, Y, V) :: \sigma$ [by $\curlywedge$ introduction, from 77 and 80].
-> >
-> > 82 $\bigvee \tau\ (\mathrm{Rec}(\tau) \curlywedge (W, Y, V) \in \tau)$ [by $\bigvee$ introduction, with $(W, Y, V) :: \sigma$ for $\tau,$ from above and the introduction of $W,$ $Y$ and $V$].
-> >
-> > 83 $\mathrm{Val}(W, Y, V)$ [definition of $\mathrm{Val},$ from above].
->
-> 84 $\mathrm{Val}(W, Y, V)$ [by $\bigvee$ elimination on 75, which ends 76. The letter $\sigma$ is not free in this statement].
-
-85 $\mathrm{Step}(\mathrm{Val}; W, Y, V) \Rightarrow \mathrm{Val}(W, Y, V)$ [by $\Rightarrow$ introduction, which ends 20].
-
-86 $\mathrm{Val}(W, Y, V) \Leftrightarrow \mathrm{Step}(\mathrm{Val}; W, Y, V)$ [by $\curlywedge$ introduction, from 18 and 85].
-
-87 This holds for all $W,$ $Y$ and $V$ [by $\bigwedge$ introduction, which ends the scope of $W,$ $Y$ and $V$]. ∎
+22 This holds for all $W,$ $Y$ and $V,$ and all tuples $\sigma$ and $\tau$ [by $\bigwedge$ introduction, which ends the scope of $W,$ $Y,$ $V,$ $\sigma$ and $\tau$]. ∎
 
 ---
 
-**R10** ($\mathrm{Val}$ **is functional**). $\bigvee V\ (\mathrm{Val}(X, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val}(X, Y, V') \Rightarrow V' \doteq V)).$
+**R12 (records for tuples).**
 
-*Proof.* By R3, where $H(X)$ is: $\bigwedge Y\ \bigvee V\ (\mathrm{Val}(X, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val}(X, Y, V') \Rightarrow V' \doteq V)).$
+1. $\mathrm{Rec_T}(\varepsilon).$
+2. $\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Step_T}(\sigma; W, Y, V) \Rightarrow \mathrm{Rec_T}((W, Y, V) :: \sigma).$
+3. $\mathrm{Val_T}(W, Y, V) \Leftrightarrow \bigvee\sigma\ (\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Step_T}(\sigma; W, Y, V)).$
+4. $\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Rec_T}(\tau) \curlywedge \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau) \Rightarrow \mathrm{Rec_T}(\rho).$
+
+*Proof of parts 1 to 3.* The steps are those of R4, parts 1 to 3, with $\mathrm{Step_T},$ $\mathrm{Rec_T}$ and $\mathrm{Val_T}$ in place of $\mathrm{Step_N},$ $\mathrm{Rec_N}$ and
+$\mathrm{Val_N},$ with R11 in place of R3, and R12, part 2, in place of R4, part 2. This is possible because the proof of R4 does not
+use what $\mathrm{Step_N}$ stands for. It uses only R3 and the definitions of $\mathrm{Rec_N}$ and $\mathrm{Val_N},$ and those of $\mathrm{Rec_T}$ and $\mathrm{Val_T}$ have the
+same form. ∎
+
+*Proof of part 4.* Let $\sigma,$ $\tau$ and $\rho$ be any tuples. Suppose that
+$\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Rec_T}(\tau) \curlywedge \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau).$
+
+1 $\bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau)$ [by $\curlywedge$ elimination on the supposition of the proof].
+
+> 2 **Any** $U.$
+>
+> 3 $U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau$ [by $\bigwedge$ elimination, from 1].
+>
+> > 4 **Suppose** $U \in \sigma.$
+> >
+> > 5 $U \in \sigma \curlyvee U \in \tau$ [by $\curlyvee$ introduction, from above].
+> >
+> > 6 $U \in \rho$ [by $\curlywedge$ elimination on 3, then $\Rightarrow$ elimination, from 5].
+>
+> 7 $U \in \sigma \Rightarrow U \in \rho$ [by $\Rightarrow$ introduction, which ends 4].
+
+8 $\bigwedge U\ (U \in \sigma \Rightarrow U \in \rho)$ [by $\bigwedge$ introduction, which ends 2].
+
+> 9 **Any** $U.$
+>
+> 10 $U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau$ [by $\bigwedge$ elimination, from 1].
+>
+> > 11 **Suppose** $U \in \tau.$
+> >
+> > 12 $U \in \sigma \curlyvee U \in \tau$ [by $\curlyvee$ introduction, from above].
+> >
+> > 13 $U \in \rho$ [by $\curlywedge$ elimination on 10, then $\Rightarrow$ elimination, from 12].
+>
+> 14 $U \in \tau \Rightarrow U \in \rho$ [by $\Rightarrow$ introduction, which ends 11].
+
+15 $\bigwedge U\ (U \in \tau \Rightarrow U \in \rho)$ [by $\bigwedge$ introduction, which ends 9].
+
+> 16 **Any** $W,$ $Y$ and $V.$
+>
+> > 17 **Suppose** $(W, Y, V) \in \rho.$
+> >
+> > 18 $(W, Y, V) \in \rho \Leftrightarrow (W, Y, V) \in \sigma \curlyvee (W, Y, V) \in \tau$ [by $\bigwedge$ elimination, with $(W, Y, V)$ for $U,$ from 1].
+> >
+> > 19 $(W, Y, V) \in \sigma \curlyvee (W, Y, V) \in \tau$ [by $\curlywedge$ elimination on 18, then $\Rightarrow$ elimination, from the supposition 17].
+> >
+> > > 20 **Case** $(W, Y, V) \in \sigma.$
+> > >
+> > > 21 $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \sigma \Rightarrow \mathrm{Step_T}(\sigma; W, Y, V))$ [by $\curlywedge$ elimination on the supposition of the proof, then definition of $\mathrm{Rec_T}$].
+> > >
+> > > 22 $(W, Y, V) \in \sigma \Rightarrow \mathrm{Step_T}(\sigma; W, Y, V)$ [by $\bigwedge$ elimination, from above].
+> > >
+> > > 23 $\mathrm{Step_T}(\sigma; W, Y, V)$ [by $\Rightarrow$ elimination, from 22 and the case 20].
+> > >
+> > > 24 $\mathrm{Step_T}(\sigma; W, Y, V) \Rightarrow \mathrm{Step_T}(\rho; W, Y, V)$ [R11, from 8].
+> > >
+> > > 25 $\mathrm{Step_T}(\rho; W, Y, V)$ [by $\Rightarrow$ elimination, from 24 and 23].
+> >
+> > > 26 **Case** $(W, Y, V) \in \tau.$
+> > >
+> > > 27 $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \tau \Rightarrow \mathrm{Step_T}(\tau; W, Y, V))$ [by $\curlywedge$ elimination on the supposition of the proof, then definition of $\mathrm{Rec_T}$].
+> > >
+> > > 28 $(W, Y, V) \in \tau \Rightarrow \mathrm{Step_T}(\tau; W, Y, V)$ [by $\bigwedge$ elimination, from above].
+> > >
+> > > 29 $\mathrm{Step_T}(\tau; W, Y, V)$ [by $\Rightarrow$ elimination, from 28 and the case 26].
+> > >
+> > > 30 $\mathrm{Step_T}(\tau; W, Y, V) \Rightarrow \mathrm{Step_T}(\rho; W, Y, V)$ [R11, from 15].
+> > >
+> > > 31 $\mathrm{Step_T}(\rho; W, Y, V)$ [by $\Rightarrow$ elimination, from 30 and 29].
+> >
+> > 32 $\mathrm{Step_T}(\rho; W, Y, V)$ [by $\curlyvee$ elimination on 19, which ends 20 and 26].
+>
+> 33 $(W, Y, V) \in \rho \Rightarrow \mathrm{Step_T}(\rho; W, Y, V)$ [by $\Rightarrow$ introduction, which ends 17].
+
+34 $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \rho \Rightarrow \mathrm{Step_T}(\rho; W, Y, V))$ [by $\bigwedge$ introduction, which ends 16].
+
+35 $\mathrm{Rec_T}(\rho)$ [definition of $\mathrm{Rec_T},$ from above].
+
+36 $\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Rec_T}(\tau) \curlywedge \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau) \Rightarrow \mathrm{Rec_T}(\rho)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+
+37 This holds for all tuples $\sigma,$ $\tau$ and $\rho$ [by $\bigwedge$ introduction, which ends the scope of $\sigma,$ $\tau$ and $\rho$]. ∎
+
+### 3.5 Exactly one value
+
+R13 and R14 correspond to R5 and R6.
+
+**R13 (values for tuples).**
+
+1. $\mathrm{Simple}(W) \Rightarrow (\mathrm{Val_T}(W, Y, V) \Leftrightarrow V \doteq A(W, Y)).$
+2. $\mathrm{Val_T}(X :: L, Y, V) \Leftrightarrow \bigvee V_1\ \bigvee V_2\ (\mathrm{Val_T}(X, c(X, L, Y), V_1) \curlywedge \mathrm{Val_T}(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2)).$
+
+*Proof of part 1.* Let $W,$ $Y$ and $V$ be anything. Suppose that $\mathrm{Simple}(W).$
+
+1 *From left to right.*
+
+> 2 **Suppose** $\mathrm{Val_T}(W, Y, V).$
+>
+> 3 $\bigvee\sigma\ (\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Step_T}(\sigma; W, Y, V))$ [R12, part 3, from left to right, from above].
+>
+> > 4 **Some** $\sigma$ such that $\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Step_T}(\sigma; W, Y, V).$
+> >
+> > 5 $\mathrm{Step^1_T}(\sigma; W, Y, V) \curlyvee \mathrm{Step^2_T}(\sigma; W, Y, V)$ [by $\curlywedge$ elimination on the choice in 4, then definition of $\mathrm{Step_T}$].
+> >
+> > > 6 **Case** $\mathrm{Step^1_T}(\sigma; W, Y, V).$
+> > >
+> > > 7 $\mathrm{Simple}(W) \curlywedge V \doteq A(W, Y)$ [definition of $\mathrm{Step^1_T},$ from the case 6].
+> > >
+> > > 8 $V \doteq A(W, Y)$ [by $\curlywedge$ elimination, from above].
+> >
+> > > 9 **Case** $\mathrm{Step^2_T}(\sigma; W, Y, V).$
+> > >
+> > > 10 $\bigvee X\ \bigvee L\ \bigvee V_1\ \bigvee V_2\ (W \doteq X :: L \curlywedge (X, c(X, L, Y), V_1) \in \sigma \curlywedge (L, d(X, L, Y), V_2) \in \sigma \curlywedge V \doteq C(X, L, Y, V_1, V_2))$ [definition of $\mathrm{Step^2_T},$ from the case 9].
+> > >
+> > > > 11 **Some** $X,$ $L,$ $V_1$ and $V_2$ such that $W \doteq X :: L \curlywedge (X, c(X, L, Y), V_1) \in \sigma \curlywedge (L, d(X, L, Y), V_2) \in \sigma \curlywedge V \doteq C(X, L, Y, V_1, V_2).$
+> > > >
+> > > > 12 $\mathrm{Simple}(W) \Rightarrow W \mathrel{\sim\doteq} X :: L$ [R9].
+> > > >
+> > > > 13 $W \mathrel{\sim\doteq} X :: L$ [by $\Rightarrow$ elimination, from 12 and the supposition of the proof].
+> > > >
+> > > > 14 $\sharp$ [by $\curlywedge$ elimination on the choice in 11, then $\Rightarrow$ elimination, from 13].
+> > > >
+> > > > 15 $V \doteq A(W, Y)$ [by $\sharp$ elimination, from above].
+> > >
+> > > 16 $V \doteq A(W, Y)$ [by $\bigvee$ elimination on 10, four times, which ends 11. The letters $X,$ $L,$ $V_1$ and $V_2$ are not free in this statement].
+> >
+> > 17 $V \doteq A(W, Y)$ [by $\curlyvee$ elimination on 5, which ends 6 and 9].
+>
+> 18 $V \doteq A(W, Y)$ [by $\bigvee$ elimination on 3, which ends 4. The letter $\sigma$ is not free in this statement].
+
+19 $\mathrm{Val_T}(W, Y, V) \Rightarrow V \doteq A(W, Y)$ [by $\Rightarrow$ introduction, which ends 2].
+
+20 *From right to left.*
+
+> 21 **Suppose** $V \doteq A(W, Y).$
+>
+> 22 $\mathrm{Simple}(W) \curlywedge V \doteq A(W, Y)$ [by $\curlywedge$ introduction, from the supposition of the proof and the supposition 21].
+>
+> 23 $\mathrm{Step^1_T}(\varepsilon; W, Y, V)$ [definition of $\mathrm{Step^1_T},$ from above].
+>
+> 24 $\mathrm{Step^1_T}(\varepsilon; W, Y, V) \curlyvee \mathrm{Step^2_T}(\varepsilon; W, Y, V)$ [by $\curlyvee$ introduction, from above].
+>
+> 25 $\mathrm{Step_T}(\varepsilon; W, Y, V)$ [definition of $\mathrm{Step_T},$ from above].
+>
+> 26 $\mathrm{Rec_T}(\varepsilon)$ [R12, part 1].
+>
+> 27 $\mathrm{Rec_T}(\varepsilon) \curlywedge \mathrm{Step_T}(\varepsilon; W, Y, V)$ [by $\curlywedge$ introduction, from 26 and 25].
+>
+> 28 $\bigvee\sigma\ (\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Step_T}(\sigma; W, Y, V))$ [by $\bigvee$ introduction, with $\varepsilon$ for $\sigma,$ from above].
+>
+> 29 $\mathrm{Val_T}(W, Y, V)$ [R12, part 3, from right to left, from above].
+
+30 $V \doteq A(W, Y) \Rightarrow \mathrm{Val_T}(W, Y, V)$ [by $\Rightarrow$ introduction, which ends 21].
+
+31 $\mathrm{Val_T}(W, Y, V) \Leftrightarrow V \doteq A(W, Y)$ [by $\curlywedge$ introduction, from 19 and 30].
+
+32 $\mathrm{Simple}(W) \Rightarrow (\mathrm{Val_T}(W, Y, V) \Leftrightarrow V \doteq A(W, Y))$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+
+33 This holds for all $W,$ $Y$ and $V$ [by $\bigwedge$ introduction, which ends the scope of $W,$ $Y$ and $V$]. ∎
+
+*Proof of part 2.* Let $X,$ $Y$ and $V$ be anything, and $L$ any tuple. Let $Q(V)$ be the right side:
+$\bigvee V_1\ \bigvee V_2\ (\mathrm{Val_T}(X, c(X, L, Y), V_1) \curlywedge \mathrm{Val_T}(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2)).$
+
+1 *From left to right.*
+
+> 2 **Suppose** $\mathrm{Val_T}(X :: L, Y, V).$
+>
+> 3 $\bigvee\sigma\ (\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Step_T}(\sigma; X :: L, Y, V))$ [R12, part 3, from left to right, from above].
+>
+> > 4 **Some** $\sigma$ such that $\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Step_T}(\sigma; X :: L, Y, V).$
+> >
+> > 5 $\mathrm{Step^1_T}(\sigma; X :: L, Y, V) \curlyvee \mathrm{Step^2_T}(\sigma; X :: L, Y, V)$ [by $\curlywedge$ elimination on the choice in 4, then definition of $\mathrm{Step_T}$].
+> >
+> > > 6 **Case** $\mathrm{Step^1_T}(\sigma; X :: L, Y, V).$
+> > >
+> > > 7 $\mathrm{Simple}(X :: L) \curlywedge V \doteq A(X :: L, Y)$ [definition of $\mathrm{Step^1_T},$ from the case 6].
+> > >
+> > > 8 $\mathrm{Simple}(X :: L)$ [by $\curlywedge$ elimination, from above].
+> > >
+> > > 9 $\mathrm{Simple}(X :: L) \Rightarrow X :: L \mathrel{\sim\doteq} X :: L$ [R9, with $X :: L$ for $W$].
+> > >
+> > > 10 $X :: L \mathrel{\sim\doteq} X :: L$ [by $\Rightarrow$ elimination, from 9 and 8].
+> > >
+> > > 11 $X :: L \doteq X :: L$ [equality].
+> > >
+> > > 12 $\sharp$ [by $\Rightarrow$ elimination, from 10 and 11].
+> > >
+> > > 13 $Q(V)$ [by $\sharp$ elimination, from above].
+> >
+> > > 14 **Case** $\mathrm{Step^2_T}(\sigma; X :: L, Y, V).$
+> > >
+> > > 15 $\bigvee Z\ \bigvee M\ \bigvee V_1\ \bigvee V_2\ (X :: L \doteq Z :: M \curlywedge (Z, c(Z, M, Y), V_1) \in \sigma \curlywedge (M, d(Z, M, Y), V_2) \in \sigma \curlywedge V \doteq C(Z, M, Y, V_1, V_2))$ [definition of $\mathrm{Step^2_T},$ from the case 14].
+> > >
+> > > > 16 **Some** $Z,$ $M,$ $V_1$ and $V_2$ such that $X :: L \doteq Z :: M \curlywedge (Z, c(Z, M, Y), V_1) \in \sigma \curlywedge (M, d(Z, M, Y), V_2) \in \sigma \curlywedge V \doteq C(Z, M, Y, V_1, V_2).$
+> > > >
+> > > > 17 $X \doteq Z \curlywedge L \doteq M$ [by $\curlywedge$ elimination on the choice in 16, then T5].
+> > > >
+> > > > 18 $(X, c(X, L, Y), V_1) \in \sigma$ [by $\curlywedge$ elimination on the choice in 16 and on 17, then equality].
+> > > >
+> > > > 19 $\mathrm{Rec_T}(\sigma) \curlywedge (X, c(X, L, Y), V_1) \in \sigma$ [by $\curlywedge$ elimination on the choice in 4, then $\curlywedge$ introduction, from 18].
+> > > >
+> > > > 20 $\bigvee\sigma\ (\mathrm{Rec_T}(\sigma) \curlywedge (X, c(X, L, Y), V_1) \in \sigma)$ [by $\bigvee$ introduction, from above].
+> > > >
+> > > > 21 $\mathrm{Val_T}(X, c(X, L, Y), V_1)$ [definition of $\mathrm{Val_T},$ from above].
+> > > >
+> > > > 22 $(L, d(X, L, Y), V_2) \in \sigma$ [by $\curlywedge$ elimination on the choice in 16 and on 17, then equality].
+> > > >
+> > > > 23 $\mathrm{Rec_T}(\sigma) \curlywedge (L, d(X, L, Y), V_2) \in \sigma$ [by $\curlywedge$ elimination on the choice in 4, then $\curlywedge$ introduction, from 22].
+> > > >
+> > > > 24 $\bigvee\sigma\ (\mathrm{Rec_T}(\sigma) \curlywedge (L, d(X, L, Y), V_2) \in \sigma)$ [by $\bigvee$ introduction, from above].
+> > > >
+> > > > 25 $\mathrm{Val_T}(L, d(X, L, Y), V_2)$ [definition of $\mathrm{Val_T},$ from above].
+> > > >
+> > > > 26 $V \doteq C(X, L, Y, V_1, V_2)$ [by $\curlywedge$ elimination on the choice in 16 and on 17, then equality].
+> > > >
+> > > > 27 $\mathrm{Val_T}(X, c(X, L, Y), V_1) \curlywedge \mathrm{Val_T}(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2)$ [by $\curlywedge$ introduction, twice, from 21, 25 and 26].
+> > > >
+> > > > 28 $Q(V)$ [by $\bigvee$ introduction, twice, from above].
+> > >
+> > > 29 $Q(V)$ [by $\bigvee$ elimination on 15, four times, which ends 16. The letters $Z,$ $M,$ $V_1$ and $V_2$ are not free in this statement].
+> >
+> > 30 $Q(V)$ [by $\curlyvee$ elimination on 5, which ends 6 and 14].
+>
+> 31 $Q(V)$ [by $\bigvee$ elimination on 3, which ends 4. The letter $\sigma$ is not free in this statement].
+
+32 $\mathrm{Val_T}(X :: L, Y, V) \Rightarrow Q(V)$ [by $\Rightarrow$ introduction, which ends 2].
+
+33 *From right to left.*
+
+> 34 **Suppose** $Q(V),$ that is, $\bigvee V_1\ \bigvee V_2\ (\mathrm{Val_T}(X, c(X, L, Y), V_1) \curlywedge \mathrm{Val_T}(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2)).$
+>
+> > 35 **Some** $V_1$ and $V_2$ such that $\mathrm{Val_T}(X, c(X, L, Y), V_1) \curlywedge \mathrm{Val_T}(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2).$
+> >
+> > 36 $\bigvee\sigma\ (\mathrm{Rec_T}(\sigma) \curlywedge (X, c(X, L, Y), V_1) \in \sigma)$ [by $\curlywedge$ elimination on the choice in 35, then definition of $\mathrm{Val_T}$].
+> >
+> > > 37 **Some** $\sigma$ such that $\mathrm{Rec_T}(\sigma) \curlywedge (X, c(X, L, Y), V_1) \in \sigma.$
+> > >
+> > > 38 $\bigvee\tau\ (\mathrm{Rec_T}(\tau) \curlywedge (L, d(X, L, Y), V_2) \in \tau)$ [by $\curlywedge$ elimination on the choice in 35, then definition of $\mathrm{Val_T}$].
+> > >
+> > > > 39 **Some** $\tau$ such that $\mathrm{Rec_T}(\tau) \curlywedge (L, d(X, L, Y), V_2) \in \tau.$
+> > > >
+> > > > 40 $\bigvee\rho\ \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau)$ [R10].
+> > > >
+> > > > > 41 **Some** $\rho$ such that $\bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau).$
+> > > > >
+> > > > > 42 $\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Rec_T}(\tau) \curlywedge \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau)$ [by $\curlywedge$ elimination on the choice in 37 and on the choice in 39, then $\curlywedge$ introduction, twice, from the choice in 41].
+> > > > >
+> > > > > 43 $\mathrm{Rec_T}(\rho)$ [R12, part 4, from above].
+> > > > >
+> > > > > 44 $(X, c(X, L, Y), V_1) \in \sigma \curlyvee (X, c(X, L, Y), V_1) \in \tau$ [by $\curlywedge$ elimination on the choice in 37, then $\curlyvee$ introduction].
+> > > > >
+> > > > > 45 $(X, c(X, L, Y), V_1) \in \rho \Leftrightarrow (X, c(X, L, Y), V_1) \in \sigma \curlyvee (X, c(X, L, Y), V_1) \in \tau$ [by $\bigwedge$ elimination, with $(X, c(X, L, Y), V_1)$ for $U,$ from the choice in 41].
+> > > > >
+> > > > > 46 $(X, c(X, L, Y), V_1) \in \rho$ [by $\curlywedge$ elimination on 45, then $\Rightarrow$ elimination, from 44].
+> > > > >
+> > > > > 47 $(L, d(X, L, Y), V_2) \in \sigma \curlyvee (L, d(X, L, Y), V_2) \in \tau$ [by $\curlywedge$ elimination on the choice in 39, then $\curlyvee$ introduction].
+> > > > >
+> > > > > 48 $(L, d(X, L, Y), V_2) \in \rho \Leftrightarrow (L, d(X, L, Y), V_2) \in \sigma \curlyvee (L, d(X, L, Y), V_2) \in \tau$ [by $\bigwedge$ elimination, with $(L, d(X, L, Y), V_2)$ for $U,$ from the choice in 41].
+> > > > >
+> > > > > 49 $(L, d(X, L, Y), V_2) \in \rho$ [by $\curlywedge$ elimination on 48, then $\Rightarrow$ elimination, from 47].
+> > > > >
+> > > > > 50 $X :: L \doteq X :: L$ [equality].
+> > > > >
+> > > > > 51 $X :: L \doteq X :: L \curlywedge (X, c(X, L, Y), V_1) \in \rho \curlywedge (L, d(X, L, Y), V_2) \in \rho \curlywedge V \doteq C(X, L, Y, V_1, V_2)$ [by $\curlywedge$ elimination on the choice in 35, then $\curlywedge$ introduction, three times, from 50, 46 and 49].
+> > > > >
+> > > > > 52 $\bigvee Z\ \bigvee M\ \bigvee V_1\ \bigvee V_2\ (X :: L \doteq Z :: M \curlywedge (Z, c(Z, M, Y), V_1) \in \rho \curlywedge (M, d(Z, M, Y), V_2) \in \rho \curlywedge V \doteq C(Z, M, Y, V_1, V_2))$ [by $\bigvee$ introduction, four times, with $X$ for $Z$ and $L$ for $M,$ from above and the introduction of $X$ and $L$].
+> > > > >
+> > > > > 53 $\mathrm{Step^2_T}(\rho; X :: L, Y, V)$ [definition of $\mathrm{Step^2_T},$ from above].
+> > > > >
+> > > > > 54 $\mathrm{Step^1_T}(\rho; X :: L, Y, V) \curlyvee \mathrm{Step^2_T}(\rho; X :: L, Y, V)$ [by $\curlyvee$ introduction, from above].
+> > > > >
+> > > > > 55 $\mathrm{Step_T}(\rho; X :: L, Y, V)$ [definition of $\mathrm{Step_T},$ from above].
+> > > > >
+> > > > > 56 $\mathrm{Rec_T}(\rho) \curlywedge \mathrm{Step_T}(\rho; X :: L, Y, V)$ [by $\curlywedge$ introduction, from 43 and 55].
+> > > > >
+> > > > > 57 $\bigvee\sigma\ (\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Step_T}(\sigma; X :: L, Y, V))$ [by $\bigvee$ introduction, with $\rho$ for $\sigma,$ from above].
+> > > > >
+> > > > > 58 $\mathrm{Val_T}(X :: L, Y, V)$ [R12, part 3, from right to left, from above].
+> > > >
+> > > > 59 $\mathrm{Val_T}(X :: L, Y, V)$ [by $\bigvee$ elimination on 40, which ends 41. The letter $\rho$ is not free in this statement].
+> > >
+> > > 60 $\mathrm{Val_T}(X :: L, Y, V)$ [by $\bigvee$ elimination on 38, which ends 39. The letter $\tau$ is not free in this statement].
+> >
+> > 61 $\mathrm{Val_T}(X :: L, Y, V)$ [by $\bigvee$ elimination on 36, which ends 37. The letter $\sigma$ is not free in this statement].
+>
+> 62 $\mathrm{Val_T}(X :: L, Y, V)$ [by $\bigvee$ elimination on the supposition 34, twice, which ends 35. The letters $V_1$ and $V_2$ are not free in this statement].
+
+63 $Q(V) \Rightarrow \mathrm{Val_T}(X :: L, Y, V)$ [by $\Rightarrow$ introduction, which ends 34].
+
+64 $\mathrm{Val_T}(X :: L, Y, V) \Leftrightarrow Q(V)$ [by $\curlywedge$ introduction, from 32 and 63].
+
+65 This holds for all $X,$ $Y$ and $V,$ and every tuple $L$ [by $\bigwedge$ introduction, which ends the scope of $X,$ $Y,$ $V$ and $L$]. ∎
+
+---
+
+**R14** ($\mathrm{Val_T}$ **is functional**). $\bigvee V\ (\mathrm{Val_T}(X, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val_T}(X, Y, V') \Rightarrow V' \doteq V)).$
+
+*Proof.* By R8, where $H(X)$ is: $\bigwedge Y\ \bigvee V\ (\mathrm{Val_T}(X, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val_T}(X, Y, V') \Rightarrow V' \doteq V)).$
 
 1 *Simple.*
 
@@ -1305,322 +1433,170 @@ obtained as the equations of §3.1 require, and R10 that for all $W$ and $Y,$ th
 > >
 > > > 4 **Any** $Y.$
 > > >
-> > > > 5 **Any** $V'.$
+> > > 5 $\mathrm{Simple}(W) \Rightarrow (\mathrm{Val_T}(W, Y, A(W, Y)) \Leftrightarrow A(W, Y) \doteq A(W, Y))$ [R13, part 1, with $A(W, Y)$ for $V$].
+> > >
+> > > 6 $\mathrm{Val_T}(W, Y, A(W, Y)) \Leftrightarrow A(W, Y) \doteq A(W, Y)$ [by $\Rightarrow$ elimination, from 5 and the supposition 3].
+> > >
+> > > 7 $A(W, Y) \doteq A(W, Y)$ [equality].
+> > >
+> > > 8 $\mathrm{Val_T}(W, Y, A(W, Y))$ [by $\curlywedge$ elimination on 6, then $\Rightarrow$ elimination, from 7].
+> > >
+> > > > 9 **Any** $V'.$
 > > > >
-> > > > 6 $\mathrm{Simple}(W) \Rightarrow (\mathrm{Step}(\mathrm{Val}; W, Y, V') \Leftrightarrow V' \doteq A(W, Y))$ [R5, part 1, with $V'$ for $V$].
+> > > > 10 $\mathrm{Simple}(W) \Rightarrow (\mathrm{Val_T}(W, Y, V') \Leftrightarrow V' \doteq A(W, Y))$ [R13, part 1, with $V'$ for $V$].
 > > > >
-> > > > 7 $\mathrm{Step}(\mathrm{Val}; W, Y, V') \Leftrightarrow V' \doteq A(W, Y)$ [by $\Rightarrow$ elimination, from 6 and the supposition 3].
+> > > > 11 $\mathrm{Val_T}(W, Y, V') \Leftrightarrow V' \doteq A(W, Y)$ [by $\Rightarrow$ elimination, from 10 and the supposition 3].
 > > > >
-> > > > 8 $\mathrm{Val}(W, Y, V') \Leftrightarrow \mathrm{Step}(\mathrm{Val}; W, Y, V')$ [R9, with $V'$ for $V$].
-> > > >
-> > > > 9 $\mathrm{Val}(W, Y, V') \Leftrightarrow V' \doteq A(W, Y)$ [equivalence, from 8 and 7].
+> > > > 12 $\mathrm{Val_T}(W, Y, V') \Rightarrow V' \doteq A(W, Y)$ [by $\curlywedge$ elimination, from above].
 > > >
-> > > 10 $\bigwedge V'\ (\mathrm{Val}(W, Y, V') \Leftrightarrow V' \doteq A(W, Y))$ [by $\bigwedge$ introduction, which ends 5].
+> > > 13 $\bigwedge V'\ (\mathrm{Val_T}(W, Y, V') \Rightarrow V' \doteq A(W, Y))$ [by $\bigwedge$ introduction, which ends 9].
 > > >
-> > > 11 $\mathrm{Val}(W, Y, A(W, Y)) \Leftrightarrow A(W, Y) \doteq A(W, Y)$ [by $\bigwedge$ elimination, with $A(W, Y)$ for $V',$ from above].
+> > > 14 $\mathrm{Val_T}(W, Y, A(W, Y)) \curlywedge \bigwedge V'\ (\mathrm{Val_T}(W, Y, V') \Rightarrow V' \doteq A(W, Y))$ [by $\curlywedge$ introduction, from 8 and 13].
 > > >
-> > > 12 $A(W, Y) \doteq A(W, Y)$ [equality].
-> > >
-> > > 13 $\mathrm{Val}(W, Y, A(W, Y))$ [by $\curlywedge$ elimination on 11, then $\Rightarrow$ elimination, from 12].
-> > >
-> > > > 14 **Any** $V'.$
-> > > >
-> > > > 15 $\mathrm{Val}(W, Y, V') \Leftrightarrow V' \doteq A(W, Y)$ [by $\bigwedge$ elimination, from 10].
-> > > >
-> > > > 16 $\mathrm{Val}(W, Y, V') \Rightarrow V' \doteq A(W, Y)$ [by $\curlywedge$ elimination, from above].
-> > >
-> > > 17 $\bigwedge V'\ (\mathrm{Val}(W, Y, V') \Rightarrow V' \doteq A(W, Y))$ [by $\bigwedge$ introduction, which ends 14].
-> > >
-> > > 18 $\mathrm{Val}(W, Y, A(W, Y)) \curlywedge \bigwedge V'\ (\mathrm{Val}(W, Y, V') \Rightarrow V' \doteq A(W, Y))$ [by $\curlywedge$ introduction, from 13 and 17].
-> > >
-> > > 19 $\bigvee V\ (\mathrm{Val}(W, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val}(W, Y, V') \Rightarrow V' \doteq V))$ [by $\bigvee$ introduction, with $A(W, Y)$ for $V,$ from above].
+> > > 15 $\bigvee V\ (\mathrm{Val_T}(W, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val_T}(W, Y, V') \Rightarrow V' \doteq V))$ [by $\bigvee$ introduction, with $A(W, Y)$ for $V,$ from above].
 > >
-> > 20 $H(W)$ [by $\bigwedge$ introduction, which ends 4].
+> > 16 $H(W)$ [by $\bigwedge$ introduction, which ends 4].
 >
-> 21 $\mathrm{Simple}(W) \Rightarrow H(W)$ [by $\Rightarrow$ introduction, which ends 3].
+> 17 $\mathrm{Simple}(W) \Rightarrow H(W)$ [by $\Rightarrow$ introduction, which ends 3].
 
-22 $\bigwedge W\ (\mathrm{Simple}(W) \Rightarrow H(W))$ [by $\bigwedge$ introduction, which ends 2].
+18 $\bigwedge W\ (\mathrm{Simple}(W) \Rightarrow H(W))$ [by $\bigwedge$ introduction, which ends 2].
 
-23 *Numbers.*
+19 *Tuples.*
 
-> 24 **Any** number $k.$
+> 20 **Any** $X$ and any tuple $L.$
 >
-> > 25 **Suppose** $H(k)$ (the induction hypothesis).
+> > 21 **Suppose** $H(X) \curlywedge H(L)$ (the induction hypothesis).
 > >
-> > > 26 **Any** $Y.$
+> > > 22 **Any** $Y.$
 > > >
-> > > 27 $\bigvee V_1\ (\mathrm{Val}(k, b(k, Y), V_1) \curlywedge \bigwedge V'\ (\mathrm{Val}(k, b(k, Y), V') \Rightarrow V' \doteq V_1))$ [by $\bigwedge$ elimination, with $b(k, Y)$ for $Y,$ from the supposition 25].
+> > > 23 $\bigvee V_1\ (\mathrm{Val_T}(X, c(X, L, Y), V_1) \curlywedge \bigwedge V'\ (\mathrm{Val_T}(X, c(X, L, Y), V') \Rightarrow V' \doteq V_1))$ [by $\curlywedge$ elimination on the supposition 21, then $\bigwedge$ elimination, with $c(X, L, Y)$ for $Y$].
 > > >
-> > > > 28 **Some** $V_1$ such that $\mathrm{Val}(k, b(k, Y), V_1) \curlywedge \bigwedge V'\ (\mathrm{Val}(k, b(k, Y), V') \Rightarrow V' \doteq V_1).$
+> > > > 24 **Some** $V_1$ such that $\mathrm{Val_T}(X, c(X, L, Y), V_1) \curlywedge \bigwedge V'\ (\mathrm{Val_T}(X, c(X, L, Y), V') \Rightarrow V' \doteq V_1).$
 > > > >
-> > > > 29 *The value.*
+> > > > 25 $\bigvee V_2\ (\mathrm{Val_T}(L, d(X, L, Y), V_2) \curlywedge \bigwedge V'\ (\mathrm{Val_T}(L, d(X, L, Y), V') \Rightarrow V' \doteq V_2))$ [by $\curlywedge$ elimination on the supposition 21, then $\bigwedge$ elimination, with $d(X, L, Y)$ for $Y$].
 > > > >
-> > > > 30 $B(k, Y, V_1) \doteq B(k, Y, V_1)$ [equality].
-> > > >
-> > > > 31 $\mathrm{Val}(k, b(k, Y), V_1) \curlywedge B(k, Y, V_1) \doteq B(k, Y, V_1)$ [by $\curlywedge$ elimination on the choice in 28, then $\curlywedge$ introduction, from 30].
-> > > >
-> > > > 32 $\bigvee V_2\ (\mathrm{Val}(k, b(k, Y), V_2) \curlywedge B(k, Y, V_1) \doteq B(k, Y, V_2))$ [by $\bigvee$ introduction, with $V_1$ for $V_2,$ from above].
-> > > >
-> > > > 33 $\mathrm{Step}(\mathrm{Val}; k\texttt{+1}, Y, B(k, Y, V_1))$ [R5, part 2, from right to left, from above].
-> > > >
-> > > > 34 $\mathrm{Val}(k\texttt{+1}, Y, B(k, Y, V_1))$ [R9, from right to left, from above].
-> > > >
-> > > > 35 *No other value.*
-> > > >
-> > > > > 36 **Any** $V'.$
+> > > > > 26 **Some** $V_2$ such that $\mathrm{Val_T}(L, d(X, L, Y), V_2) \curlywedge \bigwedge V'\ (\mathrm{Val_T}(L, d(X, L, Y), V') \Rightarrow V' \doteq V_2).$
 > > > > >
-> > > > > > 37 **Suppose** $\mathrm{Val}(k\texttt{+1}, Y, V').$
-> > > > > >
-> > > > > > 38 $\mathrm{Step}(\mathrm{Val}; k\texttt{+1}, Y, V')$ [R9, from left to right, from above].
-> > > > > >
-> > > > > > 39 $\bigvee V_2\ (\mathrm{Val}(k, b(k, Y), V_2) \curlywedge V' \doteq B(k, Y, V_2))$ [R5, part 2, from left to right, from above].
-> > > > > >
-> > > > > > > 40 **Some** $V_2$ such that $\mathrm{Val}(k, b(k, Y), V_2) \curlywedge V' \doteq B(k, Y, V_2).$
-> > > > > > >
-> > > > > > > 41 $\mathrm{Val}(k, b(k, Y), V_2) \Rightarrow V_2 \doteq V_1$ [by $\curlywedge$ elimination on the choice in 28, then $\bigwedge$ elimination, with $V_2$ for $V'$].
-> > > > > > >
-> > > > > > > 42 $V_2 \doteq V_1$ [by $\curlywedge$ elimination on the choice in 40, then $\Rightarrow$ elimination, from 41].
-> > > > > > >
-> > > > > > > 43 $V' \doteq B(k, Y, V_1)$ [by $\curlywedge$ elimination on the choice in 40, then equality, from 42].
-> > > > > >
-> > > > > > 44 $V' \doteq B(k, Y, V_1)$ [by $\bigvee$ elimination on 39, which ends 40. The letter $V_2$ is not free in this statement].
+> > > > > 27 *The value.* $Z$ stands for $C(X, L, Y, V_1, V_2).$
 > > > > >
-> > > > > 45 $\mathrm{Val}(k\texttt{+1}, Y, V') \Rightarrow V' \doteq B(k, Y, V_1)$ [by $\Rightarrow$ introduction, which ends 37].
+> > > > > 28 $Z \doteq C(X, L, Y, V_1, V_2)$ [definition of $Z$].
+> > > > >
+> > > > > 29 $\mathrm{Val_T}(X, c(X, L, Y), V_1) \curlywedge \mathrm{Val_T}(L, d(X, L, Y), V_2) \curlywedge Z \doteq C(X, L, Y, V_1, V_2)$ [by $\curlywedge$ elimination on the choice in 24 and on the choice in 26, then $\curlywedge$ introduction, twice, from 28].
+> > > > >
+> > > > > 30 $\bigvee V_1\ \bigvee V_2\ (\mathrm{Val_T}(X, c(X, L, Y), V_1) \curlywedge \mathrm{Val_T}(L, d(X, L, Y), V_2) \curlywedge Z \doteq C(X, L, Y, V_1, V_2))$ [by $\bigvee$ introduction, twice, from above].
+> > > > >
+> > > > > 31 $\mathrm{Val_T}(X :: L, Y, Z)$ [R13, part 2, from right to left, from above].
+> > > > >
+> > > > > 32 *No other value.*
+> > > > >
+> > > > > > 33 **Any** $V'.$
+> > > > > >
+> > > > > > > 34 **Suppose** $\mathrm{Val_T}(X :: L, Y, V').$
+> > > > > > >
+> > > > > > > 35 $\bigvee U_1\ \bigvee U_2\ (\mathrm{Val_T}(X, c(X, L, Y), U_1) \curlywedge \mathrm{Val_T}(L, d(X, L, Y), U_2) \curlywedge V' \doteq C(X, L, Y, U_1, U_2))$ [R13, part 2, from left to right, from above].
+> > > > > > >
+> > > > > > > > 36 **Some** $U_1$ and $U_2$ such that $\mathrm{Val_T}(X, c(X, L, Y), U_1) \curlywedge \mathrm{Val_T}(L, d(X, L, Y), U_2) \curlywedge V' \doteq C(X, L, Y, U_1, U_2).$
+> > > > > > > >
+> > > > > > > > 37 $\mathrm{Val_T}(X, c(X, L, Y), U_1) \Rightarrow U_1 \doteq V_1$ [by $\curlywedge$ elimination on the choice in 24, then $\bigwedge$ elimination, with $U_1$ for $V'$].
+> > > > > > > >
+> > > > > > > > 38 $U_1 \doteq V_1$ [by $\curlywedge$ elimination on the choice in 36, then $\Rightarrow$ elimination, from 37].
+> > > > > > > >
+> > > > > > > > 39 $\mathrm{Val_T}(L, d(X, L, Y), U_2) \Rightarrow U_2 \doteq V_2$ [by $\curlywedge$ elimination on the choice in 26, then $\bigwedge$ elimination, with $U_2$ for $V'$].
+> > > > > > > >
+> > > > > > > > 40 $U_2 \doteq V_2$ [by $\curlywedge$ elimination on the choice in 36, then $\Rightarrow$ elimination, from 39].
+> > > > > > > >
+> > > > > > > > 41 $V' \doteq Z$ [by $\curlywedge$ elimination on the choice in 36, then equality, from 38, 40 and 28].
+> > > > > > >
+> > > > > > > 42 $V' \doteq Z$ [by $\bigvee$ elimination on 35, twice, which ends 36. The letters $U_1$ and $U_2$ are not free in this statement].
+> > > > > >
+> > > > > > 43 $\mathrm{Val_T}(X :: L, Y, V') \Rightarrow V' \doteq Z$ [by $\Rightarrow$ introduction, which ends 34].
+> > > > >
+> > > > > 44 $\bigwedge V'\ (\mathrm{Val_T}(X :: L, Y, V') \Rightarrow V' \doteq Z)$ [by $\bigwedge$ introduction, which ends 33].
+> > > > >
+> > > > > 45 $\mathrm{Val_T}(X :: L, Y, Z) \curlywedge \bigwedge V'\ (\mathrm{Val_T}(X :: L, Y, V') \Rightarrow V' \doteq Z)$ [by $\curlywedge$ introduction, from 31 and 44].
+> > > > >
+> > > > > 46 $\bigvee V\ (\mathrm{Val_T}(X :: L, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val_T}(X :: L, Y, V') \Rightarrow V' \doteq V))$ [by $\bigvee$ introduction, with $Z$ for $V,$ from above].
 > > > >
-> > > > 46 $\bigwedge V'\ (\mathrm{Val}(k\texttt{+1}, Y, V') \Rightarrow V' \doteq B(k, Y, V_1))$ [by $\bigwedge$ introduction, which ends 36].
-> > > >
-> > > > 47 $\mathrm{Val}(k\texttt{+1}, Y, B(k, Y, V_1)) \curlywedge \bigwedge V'\ (\mathrm{Val}(k\texttt{+1}, Y, V') \Rightarrow V' \doteq B(k, Y, V_1))$ [by $\curlywedge$ introduction, from 34 and 46].
-> > > >
-> > > > 48 $\bigvee V\ (\mathrm{Val}(k\texttt{+1}, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val}(k\texttt{+1}, Y, V') \Rightarrow V' \doteq V))$ [by $\bigvee$ introduction, with $B(k, Y, V_1)$ for $V,$ from above].
+> > > > 47 $\bigvee V\ (\mathrm{Val_T}(X :: L, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val_T}(X :: L, Y, V') \Rightarrow V' \doteq V))$ [by $\bigvee$ elimination on 25, which ends 26. The letter $V_2$ is not free in this statement].
 > > >
-> > > 49 $\bigvee V\ (\mathrm{Val}(k\texttt{+1}, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val}(k\texttt{+1}, Y, V') \Rightarrow V' \doteq V))$ [by $\bigvee$ elimination on 27, which ends 28. The letter $V_1$ is not free in this statement].
+> > > 48 $\bigvee V\ (\mathrm{Val_T}(X :: L, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val_T}(X :: L, Y, V') \Rightarrow V' \doteq V))$ [by $\bigvee$ elimination on 23, which ends 24. The letter $V_1$ is not free in this statement].
 > >
-> > 50 $H(k\texttt{+1})$ [by $\bigwedge$ introduction, which ends 26].
+> > 49 $H(X :: L)$ [by $\bigwedge$ introduction, which ends 22].
 >
-> 51 $H(k) \Rightarrow H(k\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 25].
+> 50 $H(X) \curlywedge H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, which ends 21].
 
-52 $\bigwedge k\ (H(k) \Rightarrow H(k\texttt{+1}))$ [by $\bigwedge$ introduction, which ends 24].
+51 $\bigwedge X\ \bigwedge L\ (H(X) \curlywedge H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, which ends 20].
 
-53 *Tuples.*
+52 $\bigwedge X\ H(X)$ [R8, from 18 and 51]. ∎
 
-> 54 **Any** $X$ and any tuple $L.$
->
-> > 55 **Suppose** $H(X) \curlywedge H(L)$ (the induction hypothesis).
-> >
-> > > 56 **Any** $Y.$
-> > >
-> > > 57 $\bigvee V_1\ (\mathrm{Val}(X, c(X, L, Y), V_1) \curlywedge \bigwedge V'\ (\mathrm{Val}(X, c(X, L, Y), V') \Rightarrow V' \doteq V_1))$ [by $\curlywedge$ elimination on the supposition 55, then $\bigwedge$ elimination, with $c(X, L, Y)$ for $Y$].
-> > >
-> > > > 58 **Some** $V_1$ such that $\mathrm{Val}(X, c(X, L, Y), V_1) \curlywedge \bigwedge V'\ (\mathrm{Val}(X, c(X, L, Y), V') \Rightarrow V' \doteq V_1).$
-> > > >
-> > > > 59 $\bigvee V_2\ (\mathrm{Val}(L, d(X, L, Y), V_2) \curlywedge \bigwedge V'\ (\mathrm{Val}(L, d(X, L, Y), V') \Rightarrow V' \doteq V_2))$ [by $\curlywedge$ elimination on the supposition 55, then $\bigwedge$ elimination, with $d(X, L, Y)$ for $Y$].
-> > > >
-> > > > > 60 **Some** $V_2$ such that $\mathrm{Val}(L, d(X, L, Y), V_2) \curlywedge \bigwedge V'\ (\mathrm{Val}(L, d(X, L, Y), V') \Rightarrow V' \doteq V_2).$
-> > > > >
-> > > > > 61 *The value.* $Z$ stands for $C(X, L, Y, V_1, V_2).$
-> > > > >
-> > > > > 62 $Z \doteq C(X, L, Y, V_1, V_2)$ [definition of $Z$].
-> > > > >
-> > > > > 63 $\mathrm{Val}(X, c(X, L, Y), V_1) \curlywedge \mathrm{Val}(L, d(X, L, Y), V_2) \curlywedge Z \doteq C(X, L, Y, V_1, V_2)$ [by $\curlywedge$ elimination on the choice in 58 and on the choice in 60, then $\curlywedge$ introduction, twice, from 62].
-> > > > >
-> > > > > 64 $\bigvee V_1\ \bigvee V_2\ (\mathrm{Val}(X, c(X, L, Y), V_1) \curlywedge \mathrm{Val}(L, d(X, L, Y), V_2) \curlywedge Z \doteq C(X, L, Y, V_1, V_2))$ [by $\bigvee$ introduction, twice, from above].
-> > > > >
-> > > > > 65 $\mathrm{Step}(\mathrm{Val}; X :: L, Y, Z)$ [R5, part 3, from right to left, from above].
-> > > > >
-> > > > > 66 $\mathrm{Val}(X :: L, Y, Z)$ [R9, from right to left, from above].
-> > > > >
-> > > > > 67 *No other value.*
-> > > > >
-> > > > > > 68 **Any** $V'.$
-> > > > > >
-> > > > > > > 69 **Suppose** $\mathrm{Val}(X :: L, Y, V').$
-> > > > > > >
-> > > > > > > 70 $\mathrm{Step}(\mathrm{Val}; X :: L, Y, V')$ [R9, from left to right, from above].
-> > > > > > >
-> > > > > > > 71 $\bigvee U_1\ \bigvee U_2\ (\mathrm{Val}(X, c(X, L, Y), U_1) \curlywedge \mathrm{Val}(L, d(X, L, Y), U_2) \curlywedge V' \doteq C(X, L, Y, U_1, U_2))$ [R5, part 3, from left to right, from above].
-> > > > > > >
-> > > > > > > > 72 **Some** $U_1$ and $U_2$ such that $\mathrm{Val}(X, c(X, L, Y), U_1) \curlywedge \mathrm{Val}(L, d(X, L, Y), U_2) \curlywedge V' \doteq C(X, L, Y, U_1, U_2).$
-> > > > > > > >
-> > > > > > > > 73 $\mathrm{Val}(X, c(X, L, Y), U_1) \Rightarrow U_1 \doteq V_1$ [by $\curlywedge$ elimination on the choice in 58, then $\bigwedge$ elimination, with $U_1$ for $V'$].
-> > > > > > > >
-> > > > > > > > 74 $U_1 \doteq V_1$ [by $\curlywedge$ elimination on the choice in 72, then $\Rightarrow$ elimination, from 73].
-> > > > > > > >
-> > > > > > > > 75 $\mathrm{Val}(L, d(X, L, Y), U_2) \Rightarrow U_2 \doteq V_2$ [by $\curlywedge$ elimination on the choice in 60, then $\bigwedge$ elimination, with $U_2$ for $V'$].
-> > > > > > > >
-> > > > > > > > 76 $U_2 \doteq V_2$ [by $\curlywedge$ elimination on the choice in 72, then $\Rightarrow$ elimination, from 75].
-> > > > > > > >
-> > > > > > > > 77 $V' \doteq Z$ [by $\curlywedge$ elimination on the choice in 72, then equality, from 74, 76 and 62].
-> > > > > > >
-> > > > > > > 78 $V' \doteq Z$ [by $\bigvee$ elimination on 71, twice, which ends 72. The letters $U_1$ and $U_2$ are not free in this statement].
-> > > > > >
-> > > > > > 79 $\mathrm{Val}(X :: L, Y, V') \Rightarrow V' \doteq Z$ [by $\Rightarrow$ introduction, which ends 69].
-> > > > >
-> > > > > 80 $\bigwedge V'\ (\mathrm{Val}(X :: L, Y, V') \Rightarrow V' \doteq Z)$ [by $\bigwedge$ introduction, which ends 68].
-> > > > >
-> > > > > 81 $\mathrm{Val}(X :: L, Y, Z) \curlywedge \bigwedge V'\ (\mathrm{Val}(X :: L, Y, V') \Rightarrow V' \doteq Z)$ [by $\curlywedge$ introduction, from 66 and 80].
-> > > > >
-> > > > > 82 $\bigvee V\ (\mathrm{Val}(X :: L, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val}(X :: L, Y, V') \Rightarrow V' \doteq V))$ [by $\bigvee$ introduction, with $Z$ for $V,$ from above].
-> > > >
-> > > > 83 $\bigvee V\ (\mathrm{Val}(X :: L, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val}(X :: L, Y, V') \Rightarrow V' \doteq V))$ [by $\bigvee$ elimination on 59, which ends 60. The letter $V_2$ is not free in this statement].
-> > >
-> > > 84 $\bigvee V\ (\mathrm{Val}(X :: L, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val}(X :: L, Y, V') \Rightarrow V' \doteq V))$ [by $\bigvee$ elimination on 57, which ends 58. The letter $V_1$ is not free in this statement].
-> >
-> > 85 $H(X :: L)$ [by $\bigwedge$ introduction, which ends 56].
->
-> 86 $H(X) \curlywedge H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, which ends 55].
+### 3.6 The result
 
-87 $\bigwedge X\ \bigwedge L\ (H(X) \curlywedge H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, which ends 54].
-
-88 $\bigwedge X\ H(X)$ [R3, from 22, 52 and 87]. ∎
-
-## 5. Recursion
-
-By R10, $\mathrm{Val}(X, Y, V)$ is *functional*. $D$ is the mapping of $\mathrm{Val}.$ So the following two statements are cited as
-*definition of* $D$: $\mathrm{Val}(X, Y, D(X, Y)),$ and $\mathrm{Val}(X, Y, V) \Rightarrow V \doteq D(X, Y).$
-
-**R11 (recursion on everything).** $D$ fulfills the equations of §3.1:
+**R15 (recursion on tuples).** Let $A,$ $C,$ $c$ and $d$ be mappings, with the values $A(W, Y),$ $C(X, L, Y, V_1, V_2),$
+$c(X, L, Y)$ and $d(X, L, Y).$ Then $D(W, Y)$ can be defined for all $W$ and $Y$ so that:
 
 1. $\mathrm{Simple}(W) \Rightarrow D(W, Y) \doteq A(W, Y).$
-2. $D(k\texttt{+1}, Y) \doteq B(k, Y, D(k, b(k, Y))).$
-3. $D(X :: L, Y) \doteq C(X, L, Y, D(X, c(X, L, Y)), D(L, d(X, L, Y))).$
+2. $D(X :: L, Y) \doteq C(X, L, Y, D(X, c(X, L, Y)), D(L, d(X, L, Y))).$
+
+By R14, $\mathrm{Val_T}(X, Y, V)$ is *functional*. $D$ is the mapping of $\mathrm{Val_T}.$ So the following two statements are cited as
+*definition of* $D$: $\mathrm{Val_T}(X, Y, D(X, Y)),$ and $\mathrm{Val_T}(X, Y, V) \Rightarrow V \doteq D(X, Y).$
 
 *Proof of part 1.* Let $W$ and $Y$ be anything. Suppose that $\mathrm{Simple}(W).$
 
-1 $\mathrm{Val}(W, Y, D(W, Y))$ [definition of $D$].
+1 $\mathrm{Val_T}(W, Y, D(W, Y))$ [definition of $D$].
 
-2 $\mathrm{Step}(\mathrm{Val}; W, Y, D(W, Y))$ [R9, from left to right, from above].
+2 $\mathrm{Simple}(W) \Rightarrow (\mathrm{Val_T}(W, Y, D(W, Y)) \Leftrightarrow D(W, Y) \doteq A(W, Y))$ [R13, part 1, with $D(W, Y)$ for $V$].
 
-3 $\mathrm{Simple}(W) \Rightarrow (\mathrm{Step}(\mathrm{Val}; W, Y, D(W, Y)) \Leftrightarrow D(W, Y) \doteq A(W, Y))$ [R5, part 1, with $D(W, Y)$ for $V$].
+3 $\mathrm{Val_T}(W, Y, D(W, Y)) \Leftrightarrow D(W, Y) \doteq A(W, Y)$ [by $\Rightarrow$ elimination, from 2 and the supposition of the proof].
 
-4 $\mathrm{Step}(\mathrm{Val}; W, Y, D(W, Y)) \Leftrightarrow D(W, Y) \doteq A(W, Y)$ [by $\Rightarrow$ elimination, from 3 and the supposition of the proof].
+4 $D(W, Y) \doteq A(W, Y)$ [by $\curlywedge$ elimination on 3, then $\Rightarrow$ elimination, from 1].
 
-5 $D(W, Y) \doteq A(W, Y)$ [by $\curlywedge$ elimination on 4, then $\Rightarrow$ elimination, from 2].
+5 $\mathrm{Simple}(W) \Rightarrow D(W, Y) \doteq A(W, Y)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
-6 $\mathrm{Simple}(W) \Rightarrow D(W, Y) \doteq A(W, Y)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+6 $\bigwedge W\ \bigwedge Y\ (\mathrm{Simple}(W) \Rightarrow D(W, Y) \doteq A(W, Y))$ [by $\bigwedge$ introduction, which ends the scope of $W$ and $Y$]. ∎
 
-7 $\bigwedge W\ \bigwedge Y\ (\mathrm{Simple}(W) \Rightarrow D(W, Y) \doteq A(W, Y))$ [by $\bigwedge$ introduction, which ends the scope of $W$ and $Y$]. ∎
-
-*Proof of part 2.* Let $k$ be any number and $Y$ anything. Let $Z$ be $B(k, Y, D(k, b(k, Y))).$
-
-1 $\mathrm{Val}(k, b(k, Y), D(k, b(k, Y)))$ [definition of $D$].
-
-2 $Z \doteq B(k, Y, D(k, b(k, Y)))$ [definition of $Z$].
-
-3 $\mathrm{Val}(k, b(k, Y), D(k, b(k, Y))) \curlywedge Z \doteq B(k, Y, D(k, b(k, Y)))$ [by $\curlywedge$ introduction, from 1 and 2].
-
-4 $\bigvee V_1\ (\mathrm{Val}(k, b(k, Y), V_1) \curlywedge Z \doteq B(k, Y, V_1))$ [by $\bigvee$ introduction, with $D(k, b(k, Y))$ for $V_1,$ from above and the introduction of $k$ and $Y$].
-
-5 $\mathrm{Step}(\mathrm{Val}; k\texttt{+1}, Y, Z)$ [R5, part 2, from right to left, from above].
-
-6 $\mathrm{Val}(k\texttt{+1}, Y, Z)$ [R9, from right to left, from above].
-
-7 $\mathrm{Val}(k\texttt{+1}, Y, Z) \Rightarrow Z \doteq D(k\texttt{+1}, Y)$ [definition of $D$].
-
-8 $Z \doteq D(k\texttt{+1}, Y)$ [by $\Rightarrow$ elimination, from 7 and 6].
-
-9 $D(k\texttt{+1}, Y) \doteq B(k, Y, D(k, b(k, Y)))$ [equality, from 8 and 2].
-
-10 $\bigwedge k\ \bigwedge Y\ D(k\texttt{+1}, Y) \doteq B(k, Y, D(k, b(k, Y)))$ [by $\bigwedge$ introduction, which ends the scope of $k$ and $Y$]. ∎
-
-*Proof of part 3.* Let $X$ and $Y$ be anything, and $L$ any tuple. Let $V_1$ be $D(X, c(X, L, Y)),$ let $V_2$ be
+*Proof of part 2.* Let $X$ and $Y$ be anything, and $L$ any tuple. Let $V_1$ be $D(X, c(X, L, Y)),$ let $V_2$ be
 $D(L, d(X, L, Y)),$ and let $Z$ be $C(X, L, Y, V_1, V_2).$
 
-1 $\mathrm{Val}(X, c(X, L, Y), V_1)$ [definition of $D$].
+1 $\mathrm{Val_T}(X, c(X, L, Y), V_1)$ [definition of $D$].
 
-2 $\mathrm{Val}(L, d(X, L, Y), V_2)$ [definition of $D$].
+2 $\mathrm{Val_T}(L, d(X, L, Y), V_2)$ [definition of $D$].
 
 3 $Z \doteq C(X, L, Y, V_1, V_2)$ [definition of $Z$].
 
-4 $\mathrm{Val}(X, c(X, L, Y), V_1) \curlywedge \mathrm{Val}(L, d(X, L, Y), V_2) \curlywedge Z \doteq C(X, L, Y, V_1, V_2)$ [by $\curlywedge$ introduction, twice, from 1, 2 and 3].
+4 $\mathrm{Val_T}(X, c(X, L, Y), V_1) \curlywedge \mathrm{Val_T}(L, d(X, L, Y), V_2) \curlywedge Z \doteq C(X, L, Y, V_1, V_2)$ [by $\curlywedge$ introduction, twice, from 1, 2 and 3].
 
-5 $\bigvee U_1\ \bigvee U_2\ (\mathrm{Val}(X, c(X, L, Y), U_1) \curlywedge \mathrm{Val}(L, d(X, L, Y), U_2) \curlywedge Z \doteq C(X, L, Y, U_1, U_2))$ [by $\bigvee$ introduction, twice, with $V_1$ for $U_1$ and $V_2$ for $U_2,$ from above and the introduction of $X,$ $Y$ and $L$].
+5 $\bigvee U_1\ \bigvee U_2\ (\mathrm{Val_T}(X, c(X, L, Y), U_1) \curlywedge \mathrm{Val_T}(L, d(X, L, Y), U_2) \curlywedge Z \doteq C(X, L, Y, U_1, U_2))$ [by $\bigvee$ introduction, twice, with $V_1$ for $U_1$ and $V_2$ for $U_2,$ from above and the introduction of $X,$ $Y$ and $L$].
 
-6 $\mathrm{Step}(\mathrm{Val}; X :: L, Y, Z)$ [R5, part 3, from right to left, from above].
+6 $\mathrm{Val_T}(X :: L, Y, Z)$ [R13, part 2, from right to left, from above].
 
-7 $\mathrm{Val}(X :: L, Y, Z)$ [R9, from right to left, from above].
+7 $\mathrm{Val_T}(X :: L, Y, Z) \Rightarrow Z \doteq D(X :: L, Y)$ [definition of $D$].
 
-8 $\mathrm{Val}(X :: L, Y, Z) \Rightarrow Z \doteq D(X :: L, Y)$ [definition of $D$].
+8 $Z \doteq D(X :: L, Y)$ [by $\Rightarrow$ elimination, from 7 and 6].
 
-9 $Z \doteq D(X :: L, Y)$ [by $\Rightarrow$ elimination, from 8 and 7].
+9 $D(X :: L, Y) \doteq C(X, L, Y, V_1, V_2)$ [equality, from 8 and 3].
 
-10 $D(X :: L, Y) \doteq C(X, L, Y, V_1, V_2)$ [equality, from 9 and 3].
-
-11 This holds for all $X$ and $Y,$ and every tuple $L$ [by $\bigwedge$ introduction, which ends the scope of $X,$ $Y$ and $L$]. ∎
+10 This holds for all $X$ and $Y,$ and every tuple $L$ [by $\bigwedge$ introduction, which ends the scope of $X,$ $Y$ and $L$]. ∎
 
 ---
 
-R12 gives N3 and T3, for the case that $D(k\texttt{+1}, Y)$ uses *one* value $D(k, Z),$ and $D(X :: L, Y)$ one value $D(X, Z)$
-and one value $D(L, Z').$ A $D$ without a second argument is obtained if $0$ is always taken for $Y.$
+R15 gives T3, for the case that $D(X :: L, Y)$ uses *one* value $D(X, Z)$ and *one* value $D(L, Z').$ The three cases of T3 are
+obtained as follows:
 
-**R12 (recursion on numbers and on tuples).**
+- $D(\varepsilon, Y)$ is $A(\varepsilon, Y),$ because $\varepsilon$ is *simple*.
+- For $D(X :: L, Y),$ where $X$ is not a tuple, T3 allows only the value $D(L, Z').$ Then $C(X, L, Y, V_1, V_2)$ is defined without $V_1.$
+- For $D(X :: L, Y),$ where $X$ is a tuple, $V_1$ and $V_2$ may be used.
 
-1. Let $A_0,$ $B$ and $b$ be mappings, with the values $A_0(Y),$ $B(k, Y, V)$ and $b(k, Y).$ Then $D(k, Y)$ can be defined for every number $k$ and every $Y$ so that $D(0, Y) \doteq A_0(Y),$ and $D(k\texttt{+1}, Y) \doteq B(k, Y, D(k, b(k, Y))).$
-2. Let $A_0,$ $C_1,$ $C_2,$ $c$ and $d$ be mappings, with the values $A_0(Y),$ $C_1(X, L, Y, V_2),$ $C_2(X, L, Y, V_1, V_2),$ $c(X, L, Y)$ and $d(X, L, Y).$ Then $D(L, Y)$ can be defined for every tuple $L$ and every $Y$ so that:
-   - $D(\varepsilon, Y) \doteq A_0(Y).$
-   - $D(X :: L, Y) \doteq C_1(X, L, Y, D(L, d(X, L, Y))),$ if $X$ is not a tuple.
-   - $D(X :: L, Y) \doteq C_2(X, L, Y, D(X, c(X, L, Y)), D(L, d(X, L, Y))),$ if $X$ is a tuple.
+$C$ is defined by R2, where $Q$ is: $X$ is a tuple. This is possible because $X\text{ is a tuple} \curlyvee \sim\negthinspace (X\text{ is a tuple})$ by G1. As with
+numbers, a $D$ without a second argument is obtained if $0$ is always taken for $Y.$
 
-*Proof of part 1.* Let $A(W, Y)$ be $A_0(Y),$ and let $C(X, L, Y, V_1, V_2),$ $c(X, L, Y)$ and $d(X, L, Y)$ be $0.$ $D$ is
-defined from these as in R11.
+## 4. Several recursive calls
 
-1 $0 \doteq 0$ [equality], so $0 \doteq 0 \curlyvee 0\text{ is a sign} \curlyvee 0 \doteq \varepsilon$ [by $\curlyvee$ introduction, twice], so $\mathrm{Simple}(0)$ [definition of $\mathrm{Simple}$].
+### 4.1 Where they are needed
 
-> 2 **Any** $Y.$
->
-> 3 $\mathrm{Simple}(0) \Rightarrow D(0, Y) \doteq A(0, Y)$ [R11, part 1, with $0$ for $W$].
->
-> 4 $D(0, Y) \doteq A(0, Y)$ [by $\Rightarrow$ elimination, from 3 and 1].
->
-> 5 $D(0, Y) \doteq A_0(Y)$ [definition of $A,$ from above].
-
-6 $\bigwedge Y\ D(0, Y) \doteq A_0(Y)$ [by $\bigwedge$ introduction, which ends 2].
-
-7 $\bigwedge k\ \bigwedge Y\ D(k\texttt{+1}, Y) \doteq B(k, Y, D(k, b(k, Y)))$ [R11, part 2]. ∎
-
-*Proof of part 2.* Let $A(W, Y)$ be $A_0(Y),$ and let $B(k, Y, V)$ and $b(k, Y)$ be $0.$ Let $C(X, L, Y, V_1, V_2)$ be
-$C_2(X, L, Y, V_1, V_2)$ if $X$ is a tuple, and $C_1(X, L, Y, V_2)$ otherwise [R2, because $X\text{ is a tuple} \curlyvee \sim\negthinspace (X\text{ is a tuple})$ by
-G1]. $D$ is defined from these as in R11.
-
-1 $\varepsilon \doteq \varepsilon$ [equality], so $\varepsilon \doteq 0 \curlyvee \varepsilon\text{ is a sign} \curlyvee \varepsilon \doteq \varepsilon$ [by $\curlyvee$ introduction], so $\mathrm{Simple}(\varepsilon)$ [definition of $\mathrm{Simple}$].
-
-> 2 **Any** $Y.$
->
-> 3 $\mathrm{Simple}(\varepsilon) \Rightarrow D(\varepsilon, Y) \doteq A(\varepsilon, Y)$ [R11, part 1, with $\varepsilon$ for $W$].
->
-> 4 $D(\varepsilon, Y) \doteq A(\varepsilon, Y)$ [by $\Rightarrow$ elimination, from 3 and 1].
->
-> 5 $D(\varepsilon, Y) \doteq A_0(Y)$ [definition of $A,$ from above].
-
-6 $\bigwedge Y\ D(\varepsilon, Y) \doteq A_0(Y)$ [by $\bigwedge$ introduction, which ends 2].
-
-> 7 **Any** $X$ and $Y,$ and any tuple $L.$ $V_1$ is $D(X, c(X, L, Y)),$ and $V_2$ is $D(L, d(X, L, Y)).$
->
-> 8 $D(X :: L, Y) \doteq C(X, L, Y, V_1, V_2)$ [R11, part 3].
->
-> > 9 **Suppose** $\sim\negthinspace (X\text{ is a tuple}).$
-> >
-> > 10 $D(X :: L, Y) \doteq C_1(X, L, Y, V_2)$ [definition of $C,$ from 8 and the supposition 9].
->
-> 11 $\sim\negthinspace (X\text{ is a tuple}) \Rightarrow D(X :: L, Y) \doteq C_1(X, L, Y, V_2)$ [by $\Rightarrow$ introduction, which ends 9].
->
-> > 12 **Suppose** $X$ is a tuple.
-> >
-> > 13 $D(X :: L, Y) \doteq C_2(X, L, Y, V_1, V_2)$ [definition of $C,$ from 8 and the supposition 12].
->
-> 14 $X\text{ is a tuple} \Rightarrow D(X :: L, Y) \doteq C_2(X, L, Y, V_1, V_2)$ [by $\Rightarrow$ introduction, which ends 12].
->
-> 15 $(\sim\negthinspace (X\text{ is a tuple}) \Rightarrow D(X :: L, Y) \doteq C_1(X, L, Y, V_2)) \curlywedge (X\text{ is a tuple} \Rightarrow D(X :: L, Y) \doteq C_2(X, L, Y, V_1, V_2))$ [by $\curlywedge$ introduction, from 11 and 14].
-
-16 This holds for all $X$ and $Y,$ and every tuple $L$ [by $\bigwedge$ introduction, which ends 7]. ∎
-
-## 6. Several recursive calls
-
-### 6.1 Where they are needed
-
-N3 allows "the values $D(k, Z)$ for one or more $Z$". R12 allows only one. With one exception, this is enough for all
-recursions of the draft: C12, C13, C20, joined tuples, $\mathrm{lookup},$ split, inside, sums, and the smallest number. The
-exception is the value of a function (§1.1.6.6). There, a defining equation can contain any number of recursive calls, as
-in the following example:
+N3 allows "the values $D(k, Z)$ for one or more $Z$", and T3 something similar. R7 allows only one value $D(k, Z),$ and R15
+only one value $D(X, Z)$ and one value $D(L, Z').$ With one exception, this is enough for all recursions of the draft:
+C12, C13, C20, joined tuples, $\mathrm{lookup},$ split, inside, sums, and the smallest number. The exception is the value of a
+function (§1.1.6.6). There, a defining equation can contain any number of recursive calls, as in the following example:
 
 $$F(0, j) = j \qquad\qquad F(k\texttt{+1}, j) = \mathrm{sum}(F(k, j), F(k, j\texttt{+1}))$$
 
@@ -1630,22 +1606,22 @@ for $Y,$ they are $j$ and $j\texttt{+1}.$
 
 **Idea.** The questions form a tuple. Instead of $D(k, Y)$ for one $Y,$ we define a table for a whole tuple $L$ of second
 arguments. It contains the pair $(Y, D(k, Y))$ for each component $Y$ of $L.$ The table for $k\texttt{+1}$ and $L$ needs only
-*one* table for $k,$ namely the one for the questions of all components of $L,$ joined into one tuple. So R12 is enough
-to define the tables.
+*one* table for $k,$ namely the one for the questions of all components of $L,$ joined into one tuple. So R7 is enough
+to define the tables. For tuples, R15 is enough in the same way.
 
 This part comes after C13 and C14, because it uses component-by-component tuples, joined tuples and $\mathrm{lookup}.$ These can
-be defined by R12. For everything that is not a tuple, the mappings of this part have the value $0,$ which is never
+be defined by R15. For everything that is not a tuple, the mappings of this part have the value $0,$ which is never
 used.
 
-### 6.2 Tables and questions
+### 4.2 Tables and questions
 
 Let $D$ be a mapping, and let $E(Z)$ be the pair $(Z, D(Z)).$ Then $\bar E(L)$ (C13) is the tuple of these pairs
 for the components $Z$ of $L.$ It is called the ***table*** of $D$ for $L.$
 
-**R13 (tables and questions).**
+**R16 (tables and questions).**
 
 1. $Z \in L \Rightarrow \mathrm{lookup}(Z, \bar E(L)) \doteq (Z, D(Z)).$
-2. Let $Q$ be a mapping, and let $Q(Y)$ be a tuple for every $Y.$ Let $Q^+(L)$ be defined by R12, part 2: $Q^+(\varepsilon) \doteq \varepsilon,$ and $Q^+(Y :: L) \doteq Q(Y) \frown Q^+(L).$ Then $Y \in L \curlywedge Z \in Q(Y) \Rightarrow Z \in Q^+(L).$
+2. Let $Q$ be a mapping, and let $Q(Y)$ be a tuple for every $Y.$ Let $Q^+(L)$ be defined by R15: $Q^+(\varepsilon) \doteq \varepsilon,$ and $Q^+(Y :: L) \doteq Q(Y) \frown Q^+(L).$ Then $Y \in L \curlywedge Z \in Q(Y) \Rightarrow Z \in Q^+(L).$
 
 *Proof of part 1.* By C4, where $H(L)$ is: $\bigwedge Z\ (Z \in L \Rightarrow \mathrm{lookup}(Z, \bar E(L)) \doteq (Z, D(Z))).$
 
@@ -1785,21 +1761,21 @@ for the components $Z$ of $L.$ It is called the ***table*** of $D$ for $L.$
 
 30 $\bigwedge L\ H(L)$ [C4, from 8 and 29]. ∎
 
-### 6.3 Recursion with several calls
+### 4.3 Recursion with several calls
 
-**R14 (recursion with several calls).**
+**R17 (recursion with several calls).**
 
 1. Let $A_0,$ $R$ and $Q$ be mappings, with the values $A_0(Y),$ $R(k, Y, \tau)$ and $Q(k, Y),$ and let $Q(k, Y)$ be a tuple for all $k$ and $Y.$ Then $D(k, Y)$ can be defined for every number $k$ and every $Y$ so that $D(0, Y) \doteq A_0(Y),$ and $D(k\texttt{+1}, Y) \doteq R(k, Y, \bar E_k(Q(k, Y))).$ Here, $E_k(Z)$ is the pair $(Z, D(k, Z)).$
 2. Let $A_0,$ $R$ and $Q$ be mappings, with the values $A_0(Y),$ $R(X, L, Y, \tau)$ and $Q(X, L, Y),$ and let $Q(X, L, Y)$ be a tuple for all $X,$ $L$ and $Y.$ Then $D(L, Y)$ can be defined for every tuple $L$ and every $Y$ so that $D(\varepsilon, Y) \doteq A_0(Y),$ and $D(X :: L, Y) \doteq R(X, L, Y, \bar E_L(Q(X, L, Y))).$ Here, $E_L(Z)$ is the pair $(Z, D(L, Z)).$
 
-So for $k\texttt{+1}$ and $Y,$ the table of the values $D(k, Z)$ for all questions $Z$ may be used. By R13, part 1, each of these
+So for $k\texttt{+1}$ and $Y,$ the table of the values $D(k, Z)$ for all questions $Z$ may be used. By R16, part 1, each of these
 values can be looked up in it.
 
-*Definitions for part 1.* $L$ stands for the tuples of second arguments. The tables $J(k, L)$ are defined by R12, part 1,
+*Definitions for part 1.* $L$ stands for the tuples of second arguments. The tables $J(k, L)$ are defined by R7,
 with $L$ as the second argument:
 
 - $A'(Y)$ is $(Y, A_0(Y)).$ $J(0, L)$ is $\bar A'(L).$
-- $Q^+(k, L)$ is defined as in R13, part 2, with $Q(k, Y)$ for $Q(Y).$
+- $Q^+(k, L)$ is defined as in R16, part 2, with $Q(k, Y)$ for $Q(Y).$
 - For every tuple $\tau,$ $M_\tau(Z)$ is $\mathrm{lookup}(Z, \tau),$ and $G_{k, \tau}(Y)$ is $(Y, R(k, Y, \bar M_\tau(Q(k, Y)))).$
 - $J(k\texttt{+1}, L)$ is $\bar G_{k, \tau}(L),$ where $\tau$ is $J(k, Q^+(k, L)).$
 
@@ -1861,9 +1837,9 @@ equation that has to be proved for $k\texttt{+1}$ says that $E_{k\texttt{+1}}(Y)
 > > > > >
 > > > > > 26 $Y \in L \curlywedge Z \in Q(k, Y)$ [by $\curlywedge$ introduction, from 24 and 25].
 > > > > >
-> > > > > 27 $Z \in Q^+(k, L)$ [R13, part 2, from above].
+> > > > > 27 $Z \in Q^+(k, L)$ [R16, part 2, from above].
 > > > > >
-> > > > > 28 $\mathrm{lookup}(Z, \bar E_k(Q^+(k, L))) \doteq (Z, D(k, Z))$ [R13, part 1, from above].
+> > > > > 28 $\mathrm{lookup}(Z, \bar E_k(Q^+(k, L))) \doteq (Z, D(k, Z))$ [R16, part 1, from above].
 > > > > >
 > > > > > 29 $\mathrm{lookup}(Z, \tau) \doteq (Z, D(k, Z))$ [equality, from 28 and 23].
 > > > > >
@@ -1963,12 +1939,11 @@ equation that has to be proved for $k\texttt{+1}$ says that $E_{k\texttt{+1}}(Y)
 
 *Proof of part 2.* The definitions and the steps are those of part 1, with the following exchanges. First, $N$ is written for
 the tuples $L$ of second arguments, because $L$ is needed for the recursion. Then $\varepsilon$ takes the place of $0,$ $X :: L$
-that of $k\texttt{+1},$ and $L$ that of $k.$ $Q,$ $Q^+,$ $R,$ $G$ and $G_\tau$ also depend on $X.$ R12, part 2, takes the place of
-R12, part 1, and C4 that of N2. In the use of R12, part 2, $J(X :: L, N)$ is defined in the same way whether $X$ is a tuple or
-not, and uses a value $J(L, N'),$ but no value $J(X, N').$ Where part 1 says "**Any** number $k$", we have "**Any** $X$ and any
-tuple $L$". ∎
+that of $k\texttt{+1},$ and $L$ that of $k.$ $Q,$ $Q^+,$ $R,$ $G$ and $G_\tau$ also depend on $X.$ R15 takes the place of R7, and C4
+that of N2. In the use of R15, $J(X :: L, N)$ is defined in the same way whether $X$ is a tuple or not, and uses a value
+$J(L, N'),$ but no value $J(X, N').$ Where part 1 says "**Any** number $k$", we have "**Any** $X$ and any tuple $L$". ∎
 
-## 7. What would change in the draft
+## 5. What would change in the draft
 
 | Place | Change |
 |---|---|
@@ -1977,11 +1952,11 @@ tuple $L$". ∎
 | §1.1.2 | *Functional statements* and *mappings* are introduced, as in §1.2, with R1. |
 | §1.1.3.1 to §1.1.3.3 | C2, C3 and C6 are dropped with their proofs, and C7, part 1, from left to right, becomes T5. The remark after C6, on why nothing is *given* about difference, is dropped. |
 | §1.1.3.5 | The definition of *component* is dropped, because T6 takes its place. |
-| New, after C9 | R2 to R12 are added. C10 to C16 follow. |
-| New, after C14 | R13 and R14 are added. |
+| New, after C9 | R2 to R15 are added. C10 to C16 follow. |
+| New, after C14 | R16 and R17 are added. |
 | §1.1.3.4 and §1.1.3.7 | *Component* is no longer a condition that is defined by recursion. So it has to be proved that $Y \in L \curlyvee \sim\negthinspace (Y \in L).$ This is an induction with C4, C9 and T6. |
-| C12, C13, C20, and the definitions that cite N3 or T3 | They cite R12. |
-| §1.1.6.6 | The values of a function that is defined by recursion are obtained by R14. The questions are the tuples of the values of the other arguments of the recursive calls. |
+| C12, C13, C20, and the definitions that cite N3 or T3 | They cite R7 or R15. |
+| §1.1.6.6 | The values of a function that is defined by recursion are obtained by R17. The questions are the tuples of the values of the other arguments of the recursive calls. |
 | §1.1.8.8 | The last item is replaced: recursion could be *given* instead, but N4, N5 and T4 to T6 are more elementary. |
 
 Nothing changes for the formal language and its rules (§1.1.6.4, §1.1.8). There, defining equations remain *given*
@@ -1991,18 +1966,19 @@ statements, and their truth is proved as before [C24].
 
 - What is *given* is simpler, and can be seen from what numbers and tuples are. That recursion defines something is a claim that needs a reason, and now it has one.
 - §1.1.8.8 already says that the elementary facts are "already behind N3 and T3".
-- N3 and T3 allow "the values $D(k, Z)$ for one or more $Z$". What this allows is not exact, and §1.1.6.6 has to argue that the value of a function has the required form. R12 and R14 say exactly what is allowed.
+- N3 and T3 allow "the values $D(k, Z)$ for one or more $Z$". What this allows is not exact, and §1.1.6.6 has to argue that the value of a function has the required form. R7, R15 and R17 say exactly what is allowed.
 
 **Reasons against it.**
 
-- The proof of recursion comes early, and it is the longest one up to there. A reader who accepts recursion could be told to skip it.
+- The proofs of recursion come early, and they are the longest ones up to there. The one for tuples partly repeats the one for numbers. A reader who accepts recursion could be told to skip both.
 - T6 is a new *given*, while *component* is now defined.
-- The notation $\mathrm{Step}(P; W, Y, V),$ with a statement $P$ as an argument, is used only here.
+- The notations $\mathrm{Step},$ $\mathrm{Rec}$ and $\mathrm{Val}$ are used only here, and there are two versions of each.
 
 **What has been checked.** A program (Lean 4) has checked that these facts follow, without the law of excluded middle:
 
 - R1 follows from the two statements that define a mapping (§1.2).
-- R3 to R11 follow from G1, N1, N2, N4, N5, T1, T2 and T4 to T6. Of these facts, only R11 uses a mapping. There, the two statements that define $D$ were suppositions.
-- R2, R12, part 2, R13 and R14 follow too. The equations of the definitions, C9, C13, part 1, C14, part 1, and the facts that are cited from this document were suppositions there. R12, part 1, was not checked separately. It is a special case of R11.
+- R3 to R15 follow from G1, N1, N2, N4, N5, T1, T2 and T4 to T6. Of these facts, only R7 and R15 use the mapping $D.$ There, the two statements that define $D$ were suppositions.
+- R3 to R7 do not need G1, T2 and T4. So recursion on numbers needs no induction on tuples, although its records are tuples.
+- R2, R16 and R17 follow too. The equations of the definitions, C9, C13, part 1, C14, part 1, and the facts that are cited from this document were suppositions there.
 
 The program followed the same ideas, but has not checked the steps above one by one.

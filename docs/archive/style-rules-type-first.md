@@ -222,6 +222,10 @@ keep a sentence that says nothing.
   the book). It gives a reason only for what is not obvious, such as the use of an expression
   that is not a part of the given one.
 
+**No form that is too general.** A definition or a fact is not stated more generally than it is used. If each use needs
+only one half of a general form, each half gets its own definition or fact, and the easier half comes first. An example
+shows everything that is new in its part.
+
 ### 3.4 Wording of definitions
 
 - **The standard notion first.** Before a definition is written, the text of the usual definition in
@@ -817,6 +821,7 @@ and the rule is made general enough to cover similar passages.
 | "It is simple", after the definition of *simple* in the same proposal | *Simple* should be in italics, for the same reason. | §4.2 (ordinary words with a special meaning) |
 | "$A(W, Y)$ is the value for a simple $W$", in the same proposal | It does not say which mapping is meant. "The value of $D$ for a simple $W$" is not enough either, because $D$ has two arguments: the value is written $D(W, Y).$ | §3.4 (arguments and values) |
 | R0 to R12, in the proposal to prove recursion, and a fact with a proof but no label before R0 | "Why did you start numbering from 0, while all other consequences are numbered starting from 1?" The 0 had no meaning. They are now R1 to R14. | §1.3 (labels of facts) |
+| One form of recursion for numbers, signs and tuples together, in the proposal to prove recursion, with an example that had no mapping $C$ | "Do we need the general recursive form for anything?" It was used only for its two halves, and is now split into recursion on numbers and recursion on tuples. | §3.3 (no form that is too general) |
 | R6, directly after the last step of the proof of R5, in the same proposal | It is hard to separate visually from that step. | §6.1 (the end of a fact) |
 
 ## 10. Decisions for the later chapters
