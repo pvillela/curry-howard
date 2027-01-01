@@ -559,9 +559,9 @@ which of the two has been done, because this can be seen from the step.
 
 #### 1.1.2.5 Brackets that stand for two rules
 
-In §1.1, there are only four exceptions, in which a bracket stands for two different rules. Each of them is shown with a
+There are only four exceptions, in which a bracket stands for two different rules. Each of them is shown with a
 small example, whose steps are numbered as in a proof. Any other conclusion that needs several rules is divided into
-several steps. From §1.3 on, this is less strict (§1.2.3).
+several steps. From §1.3 on, there are also *routine steps* (§1.2.3).
 
 **Exception 1.** The bracket names $\curlywedge$ elimination and then one other rule. A step can use a part of a
 conjunction that an earlier step has proved. The bracket cites the earlier step, and names $\curlywedge$ elimination
@@ -2330,7 +2330,7 @@ over to $\rho,$ because $\rho$ contains all components of both.
 *Proof of part 4.* Let $\sigma,$ $\tau$ and $\rho$ be any tuples. Suppose that
 $\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Rec_T}(\tau) \curlywedge \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau).$
 
-1 $\bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau)$ [by $\curlywedge$ elimination on the supposition of the proof].
+1 $\bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau)$ [by $\curlywedge$ elimination, from the supposition of the proof].
 
 > 2 **Any** $U.$
 >
@@ -5247,7 +5247,7 @@ and that for every $p$ and $s,$ if $H(s),$ then $H(p :: s).$
 
 1 *Base.*
 
-2 $H(\varepsilon)$ [by $\curlywedge$ elimination on the supposition of the proof], so $H'(\varepsilon)$ [by $\Rightarrow$ introduction].
+2 $H(\varepsilon)$ [by $\curlywedge$ elimination, from the supposition of the proof], so $H'(\varepsilon)$ [by $\Rightarrow$ introduction].
 
 3 *Step.*
 
@@ -9820,30 +9820,15 @@ $P(s),$ the induction hypothesis, and proves $P(p :: s).$
 
 ### 1.2.3 Brackets and routine steps
 
-**Several rules in one bracket.** In §1.1, a bracket names two different rules only in the four exceptions of §1.1.2.5. From §1.3 on,
-the proofs are much longer, and a bracket may name several rules, definitions and lemmas. This is allowed under these conditions:
-
-- they are named in the order in which they are used, and *then* stands before the last one, as in [Definition 1.10, then equality, from 5], or *and*, if they are all definitions, lemmas or *given*;
-- the claims between them can be seen from the step;
-- at most one of them ends a block.
-
-Such a step stands for several steps, one for each rule. For example, let the steps 1 and 2 claim $k = 0$ and
-$j = l,$ and let step 3 be:
-
-3 $j = l \curlywedge k\texttt{+1} = 0\texttt{+1}$ [equality, then $\curlywedge$ introduction, from 1 and 2].
-
-It stands for these two steps:
-
-3 $k\texttt{+1} = 0\texttt{+1}$ [equality, from 1].
-
-4 $j = l \curlywedge k\texttt{+1} = 0\texttt{+1}$ [by $\curlywedge$ introduction, from 2 and 3].
+**One rule in each bracket.** From §1.3 on, the brackets follow the same rules as in §1.1 (§1.1.2.4). A bracket names two
+different rules only in the four exceptions of §1.1.2.5. Any other conclusion that needs several rules is divided into
+several steps.
 
 **Routine steps.** Some kinds of steps of the formal proof are so common that they are not written as steps of their
-own. They are called ***routine steps***. The first three kinds are not named in the bracket:
+own. They are called ***routine steps***. The first two kinds are not named in the bracket:
 
 - *Suppositions.* A statement in force may be used without naming the rule Supposition. What has been
   proved may still be used when further statements are in force, by Weakening.
-- *Parts of a conjunction.* If $P \curlywedge Q$ is in force or has been proved, it may be cited for $P$ or for $Q,$ without naming $\curlywedge$ elimination.
 - *Using a statement with* $\bigwedge$ *or* $\Rightarrow.$ The statement may be something that is
   *given*, a definition or a lemma. The bracket names the statement
   that is used. The step stands for $\bigwedge$ elimination, with the terms that the bracket names,
@@ -10044,7 +10029,7 @@ with $n$ for $k.$
 
 1 $\mathrm{pred}(j\texttt{+1}) = \mathrm{pred}(k\texttt{+1})$ [equality, from the supposition of the proof].
 
-2 $\mathrm{pred}(j\texttt{+1}) = j \curlywedge \mathrm{pred}(k\texttt{+1}) = k$ [definition of $\mathrm{pred}$ (§1.1.8.3), twice].
+2 $\mathrm{pred}(j\texttt{+1}) = j$ and $\mathrm{pred}(k\texttt{+1}) = k$ [definition of $\mathrm{pred}$ (§1.1.8.3), twice].
 
 3 $j = k$ [equality, from 1 and 2].
 
@@ -10228,7 +10213,7 @@ $j + l = k + l \Rightarrow j = k.$
 
 > 2 **Suppose** $j + 0 = k + 0.$
 >
-> 3 $j + 0 = j \curlywedge k + 0 = k$ [Definition 1.9, twice].
+> 3 $j + 0 = j$ and $k + 0 = k$ [Definition 1.9, twice].
 >
 > 4 $j = k$ [equality, from 3 and the supposition 2].
 
@@ -10242,7 +10227,7 @@ $j + l = k + l \Rightarrow j = k.$
 > >
 > > > 9 **Suppose** $j + (l + 1) = k + (l + 1).$
 > > >
-> > > 10 $j + (l + 1) = (j + l) + 1 \curlywedge k + (l + 1) = (k + l) + 1$ [Definition 1.9, twice].
+> > > 10 $j + (l + 1) = (j + l) + 1$ and $k + (l + 1) = (k + l) + 1$ [Definition 1.9, twice].
 > > >
 > > > 11 $(j + l) + 1 = (k + l) + 1$ [equality, from 10 and the supposition 9].
 > > >
@@ -10270,13 +10255,13 @@ $\bigvee i\ k = j + i.$ $j$ is ***smaller*** than $k,$ written $j < k,$ if $j + 
 
 **Lemma 1.3 (how numbers are ordered).**
 
-1. $0$ *is at most every number, and every number is at most itself and smaller than the next one:* $0 \le k \curlywedge k \le k \curlywedge k \le k + 1 \curlywedge k < k + 1.$
+1. $0$ *is at most every number, and every number is at most itself and smaller than the next one:* $0 \le k,$ $k \le k,$ $k \le k + 1$ and $k < k + 1.$
 2. *Comparisons can be chained:* $j \le k \curlywedge k \le l \Rightarrow j \le l.$
 3. *The next numbers are ordered like the numbers:* $j + 1 \le k + 1 \Leftrightarrow j \le k.$
 4. *Two numbers can always be compared:* $j \le k \curlyvee k < j.$
 5. *Not both comparisons are true:* $\sim\negthinspace (j \le k \curlywedge k < j).$
 6. *A number that is at most another one is smaller or the same:* $j \le k \Rightarrow j < k \curlyvee j = k.$
-7. *No number is smaller than* $0$ *or smaller than itself:* $\sim\negthinspace (k < 0) \curlywedge \sim\negthinspace (k < k).$
+7. *No number is smaller than* $0$ *or smaller than itself:* $\sim\negthinspace (k < 0)$ and $\sim\negthinspace (k < k).$
 8. *Smaller than the next number means at most the number:* $j < k + 1 \Leftrightarrow j \le k.$
 
 *Approach.* For each comparison, a suitable $i$ is named in Definition 1.10.
@@ -10291,19 +10276,17 @@ $\bigvee i\ k = j + i.$ $j$ is ***smaller*** than $k,$ written $j < k,$ if $j + 
 
 4 $k + 1 = (k + 1) + 0$ [Definition 1.9], so $k + 1 \le k + 1$ [Definition 1.10, with $0$ for $i$], so $k < k + 1$ [Definition 1.10].
 
-5 $0 \le k \curlywedge k \le k \curlywedge k \le k + 1 \curlywedge k < k + 1$ [by $\curlywedge$ introduction, from 1, 2, 3 and 4].
-
-6 $\bigwedge k\ (0 \le k \curlywedge k \le k \curlywedge k \le k + 1 \curlywedge k < k + 1)$ [by $\bigwedge$ introduction, which ends the scope of $k$]. ∎
+5 $\bigwedge k\ 0 \le k,$ $\bigwedge k\ k \le k,$ $\bigwedge k\ k \le k + 1$ and $\bigwedge k\ k < k + 1$ [by $\bigwedge$ introduction, which ends the scope of $k,$ from 1, 2, 3 and 4]. ∎
 
 *Approach.* The two numbers that are added to $j$ and to $k$ are added to each other.
 
 *Proof of part 2.* Let $j,$ $k$ and $l$ be any numbers. Suppose that $j \le k \curlywedge k \le l.$
 
-1 $\bigvee i\ k = j + i$ [Definition 1.10, from the supposition of the proof].
+1 $\bigvee i\ k = j + i$ [by $\curlywedge$ elimination on the supposition of the proof, then Definition 1.10].
 
 > 2 **Some** $i$ such that $k = j + i.$
 >
-> 3 $\bigvee i'\ l = k + i'$ [Definition 1.10, from the supposition of the proof].
+> 3 $\bigvee i'\ l = k + i'$ [by $\curlywedge$ elimination on the supposition of the proof, then Definition 1.10].
 >
 > > 4 **Some** $i'$ such that $l = k + i'.$
 > >
@@ -10445,11 +10428,11 @@ $j \le k \curlyvee k < j.$
 
 *Proof of part 5.* Let $j$ and $k$ be any numbers. Suppose that $j \le k \curlywedge k < j.$
 
-1 $\bigvee i\ k = j + i$ [Definition 1.10, from the supposition of the proof].
+1 $\bigvee i\ k = j + i$ [by $\curlywedge$ elimination on the supposition of the proof, then Definition 1.10].
 
 > 2 **Some** $i$ such that $k = j + i.$
 >
-> 3 $k + 1 \le j$ [Definition 1.10, from the supposition of the proof].
+> 3 $k + 1 \le j$ [by $\curlywedge$ elimination on the supposition of the proof, then Definition 1.10].
 >
 > 4 $\bigvee i'\ j = (k + 1) + i'$ [Definition 1.10, from 3].
 >
@@ -10523,7 +10506,7 @@ $j \le k \curlyvee k < j.$
 
 *Proof of part 7.* Let $k$ be any number.
 
-1 $0 \le k \curlywedge k \le k$ [part 1].
+1 $0 \le k$ and $k \le k$ [part 1].
 
 2 We show that $\sim\negthinspace (k < 0).$
 
@@ -10541,9 +10524,7 @@ $j \le k \curlyvee k < j.$
 
 9 $\sim\negthinspace (k < k)$ [by $\Rightarrow$ introduction, which ends 7].
 
-10 $\sim\negthinspace (k < 0) \curlywedge \sim\negthinspace (k < k)$ [by $\curlywedge$ introduction, from 5 and 9].
-
-11 $\bigwedge k\ (\sim\negthinspace (k < 0) \curlywedge \sim\negthinspace (k < k))$ [by $\bigwedge$ introduction, which ends the scope of $k$]. ∎
+10 $\bigwedge k\ \sim\negthinspace (k < 0)$ and $\bigwedge k\ \sim\negthinspace (k < k)$ [by $\bigwedge$ introduction, which ends the scope of $k,$ from 5 and 9]. ∎
 
 *Approach.* By Definition 1.10, this is part 3.
 
@@ -10587,8 +10568,8 @@ $k = 0 \curlyvee k \ne 0.$
 *Statement:*
 
 1. *Every object has the property or not:* $P(r) \curlyvee \sim\negthinspace P(r).$
-2. *If the property is true, the test selects the first value:* $P(r) \Rightarrow F(r) = 1 \curlywedge \mathrm{cond}(F(r), p, q) = p.$
-3. *If it is false, the test selects the second value:* $\sim\negthinspace P(r) \Rightarrow F(r) = 0 \curlywedge \mathrm{cond}(F(r), p, q) = q.$
+2. *If the property is true, the test selects the first value:* $P(r) \Rightarrow F(r) = 1$ and $P(r) \Rightarrow \mathrm{cond}(F(r), p, q) = p.$
+3. *If it is false, the test selects the second value:* $\sim\negthinspace P(r) \Rightarrow F(r) = 0$ and $\sim\negthinspace P(r) \Rightarrow \mathrm{cond}(F(r), p, q) = q.$
 
 *Approach.* The two alternatives of Definition 1.11 are considered.
 
@@ -10598,11 +10579,11 @@ $k = 0 \curlyvee k \ne 0.$
 
 > 2 **Case** $F(r) = 1 \curlywedge P(r).$
 >
-> 3 $P(r) \curlyvee \sim\negthinspace P(r)$ [by $\curlyvee$ introduction, from the case 2].
+> 3 $P(r) \curlyvee \sim\negthinspace P(r)$ [by $\curlywedge$ elimination on the case 2, then $\curlyvee$ introduction].
 
 > 4 **Case** $F(r) = 0 \curlywedge \sim\negthinspace P(r).$
 >
-> 5 $P(r) \curlyvee \sim\negthinspace P(r)$ [by $\curlyvee$ introduction, from the case 4].
+> 5 $P(r) \curlyvee \sim\negthinspace P(r)$ [by $\curlywedge$ elimination on the case 4, then $\curlyvee$ introduction].
 
 6 $P(r) \curlyvee \sim\negthinspace P(r)$ [by $\curlyvee$ elimination on 1, which ends 2 and 4].
 
@@ -10621,7 +10602,7 @@ $\mathrm{cond}$ gives its second argument.
 
 > 4 **Case** $F(r) = 0 \curlywedge \sim\negthinspace P(r).$
 >
-> 5 $\sharp$ [by $\Rightarrow$ elimination, from the case 4 and the supposition of the proof].
+> 5 $\sharp$ [by $\curlywedge$ elimination on the case 4, then $\Rightarrow$ elimination, from the supposition of the proof].
 >
 > 6 $F(r) = 1$ [by $\sharp$ elimination, from 5].
 
@@ -10631,11 +10612,9 @@ $\mathrm{cond}$ gives its second argument.
 
 9 $\mathrm{cond}(F(r), p, q) = p$ [equality, from 7 and 8].
 
-10 $F(r) = 1 \curlywedge \mathrm{cond}(F(r), p, q) = p$ [by $\curlywedge$ introduction, from 7 and 9].
+10 $P(r) \Rightarrow F(r) = 1$ and $P(r) \Rightarrow \mathrm{cond}(F(r), p, q) = p$ [by $\Rightarrow$ introduction, which ends the supposition of the proof, from 7 and 9].
 
-11 $P(r) \Rightarrow F(r) = 1 \curlywedge \mathrm{cond}(F(r), p, q) = p$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
-
-12 $\bigwedge r \bigwedge p \bigwedge q\ (P(r) \Rightarrow F(r) = 1 \curlywedge \mathrm{cond}(F(r), p, q) = p)$ [by $\bigwedge$ introduction, which ends the scope of $r,$ $p$ and $q$]. ∎
+11 $\bigwedge r \bigwedge p \bigwedge q\ (P(r) \Rightarrow F(r) = 1)$ and $\bigwedge r \bigwedge p \bigwedge q\ (P(r) \Rightarrow \mathrm{cond}(F(r), p, q) = p)$ [by $\bigwedge$ introduction, which ends the scope of $r,$ $p$ and $q$]. ∎
 
 *Approach.* As for part 2, with the other alternative.
 
@@ -10645,7 +10624,7 @@ $\mathrm{cond}$ gives its second argument.
 
 > 2 **Case** $F(r) = 1 \curlywedge P(r).$
 >
-> 3 $\sharp$ [by $\Rightarrow$ elimination, from the supposition of the proof and the case 2].
+> 3 $\sharp$ [by $\curlywedge$ elimination on the case 2, then $\Rightarrow$ elimination, from the supposition of the proof].
 >
 > 4 $F(r) = 0$ [by $\sharp$ elimination, from 3].
 
@@ -10659,11 +10638,9 @@ $\mathrm{cond}$ gives its second argument.
 
 9 $\mathrm{cond}(F(r), p, q) = q$ [equality, from 7 and 8].
 
-10 $F(r) = 0 \curlywedge \mathrm{cond}(F(r), p, q) = q$ [by $\curlywedge$ introduction, from 7 and 9].
+10 $\sim\negthinspace P(r) \Rightarrow F(r) = 0$ and $\sim\negthinspace P(r) \Rightarrow \mathrm{cond}(F(r), p, q) = q$ [by $\Rightarrow$ introduction, which ends the supposition of the proof, from 7 and 9].
 
-11 $\sim\negthinspace P(r) \Rightarrow F(r) = 0 \curlywedge \mathrm{cond}(F(r), p, q) = q$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
-
-12 $\bigwedge r \bigwedge p \bigwedge q\ (\sim\negthinspace P(r) \Rightarrow F(r) = 0 \curlywedge \mathrm{cond}(F(r), p, q) = q)$ [by $\bigwedge$ introduction, which ends the scope of $r,$ $p$ and $q$]. ∎
+11 $\bigwedge r \bigwedge p \bigwedge q\ (\sim\negthinspace P(r) \Rightarrow F(r) = 0)$ and $\bigwedge r \bigwedge p \bigwedge q\ (\sim\negthinspace P(r) \Rightarrow \mathrm{cond}(F(r), p, q) = q)$ [by $\bigwedge$ introduction, which ends the scope of $r,$ $p$ and $q$]. ∎
 
 By part 1, a proof may be based on the alternatives $P(r)$ and $\sim\negthinspace P(r)$ if $P(r)$ is
 decidable.
@@ -10708,17 +10685,21 @@ Let $r$ be any object.
 >
 > 6 $\sim\negthinspace (\sim\negthinspace P(r))$ [by $\Rightarrow$ introduction, which ends 4].
 >
-> 7 $R(r)$ [by $\curlywedge$ introduction, then $\curlyvee$ introduction, from 3 and 6].
-
-> 8 **Case** $\sim\negthinspace P(r).$
+> 7 $H_1(r) = 0 \curlywedge \sim\negthinspace (\sim\negthinspace P(r))$ [by $\curlywedge$ introduction, from 3 and 6].
 >
-> 9 $H_1(r) = 1$ [definition of $H_1$ and Lemma 1.4, part 3, from the case 8].
+> 8 $R(r)$ [by $\curlyvee$ introduction, from 7].
+
+> 9 **Case** $\sim\negthinspace P(r).$
 >
-> 10 $R(r)$ [by $\curlywedge$ introduction, then $\curlyvee$ introduction, from 9 and the case 8].
+> 10 $H_1(r) = 1$ [definition of $H_1$ and Lemma 1.4, part 3, from the case 9].
+>
+> 11 $H_1(r) = 1 \curlywedge \sim\negthinspace P(r)$ [by $\curlywedge$ introduction, from 10 and the case 9].
+>
+> 12 $R(r)$ [by $\curlyvee$ introduction, from 11].
 
-11 $R(r)$ [by $\curlyvee$ elimination on 1, which ends 2 and 8].
+13 $R(r)$ [by $\curlyvee$ elimination on 1, which ends 2 and 9].
 
-12 $\bigwedge r\ R(r)$ [by $\bigwedge$ introduction, which ends the scope of $r$]. ∎
+14 $\bigwedge r\ R(r)$ [by $\bigwedge$ introduction, which ends the scope of $r$]. ∎
 
 *Approach.* As for part 1. If $P(r)$ is true, the value of $H_2$ is that of $G,$ so the two alternatives for $Q(r)$
 are considered too.
@@ -10737,39 +10718,45 @@ Let $r$ be any object.
 >
 > > 5 **Case** $G(r) = 1 \curlywedge Q(r).$
 > >
-> > 6 $H_2(r) = 1$ [equality, from 3 and the case 5].
+> > 6 $H_2(r) = 1$ [by $\curlywedge$ elimination on the case 5, then equality, from 3].
 > >
-> > 7 $R(r)$ [by $\curlywedge$ introduction, then $\curlyvee$ introduction, from 6, the case 2 and the case 5].
+> > 7 $H_2(r) = 1 \curlywedge (P(r) \curlywedge Q(r))$ [by $\curlywedge$ elimination on the case 5, then $\curlywedge$ introduction, twice, from 6 and the case 2].
+> >
+> > 8 $R(r)$ [by $\curlyvee$ introduction, from 7].
 >
-> > 8 **Case** $G(r) = 0 \curlywedge \sim\negthinspace Q(r).$
+> > 9 **Case** $G(r) = 0 \curlywedge \sim\negthinspace Q(r).$
 > >
-> > 9 $H_2(r) = 0$ [equality, from 3 and the case 8].
+> > 10 $H_2(r) = 0$ [by $\curlywedge$ elimination on the case 9, then equality, from 3].
 > >
-> > > 10 **Suppose** $P(r) \curlywedge Q(r).$
+> > > 11 **Suppose** $P(r) \curlywedge Q(r).$
 > > >
-> > > 11 $\sharp$ [by $\Rightarrow$ elimination, from the case 8 and the supposition 10].
+> > > 12 $\sharp$ [by $\curlywedge$ elimination on the case 9 and the supposition 11, then $\Rightarrow$ elimination].
 > >
-> > 12 $\sim\negthinspace (P(r) \curlywedge Q(r))$ [by $\Rightarrow$ introduction, which ends 10].
+> > 13 $\sim\negthinspace (P(r) \curlywedge Q(r))$ [by $\Rightarrow$ introduction, which ends 11].
 > >
-> > 13 $R(r)$ [by $\curlywedge$ introduction, then $\curlyvee$ introduction, from 9 and 12].
->
-> 14 $R(r)$ [by $\curlyvee$ elimination on 4, which ends 5 and 8].
-
-> 15 **Case** $\sim\negthinspace P(r).$
->
-> 16 $H_2(r) = 0$ [definition of $H_2$ and Lemma 1.4, part 3, from the case 15].
->
-> > 17 **Suppose** $P(r) \curlywedge Q(r).$
+> > 14 $H_2(r) = 0 \curlywedge \sim\negthinspace (P(r) \curlywedge Q(r))$ [by $\curlywedge$ introduction, from 10 and 13].
 > >
-> > 18 $\sharp$ [by $\Rightarrow$ elimination, from the case 15 and the supposition 17].
+> > 15 $R(r)$ [by $\curlyvee$ introduction, from 14].
 >
-> 19 $\sim\negthinspace (P(r) \curlywedge Q(r))$ [by $\Rightarrow$ introduction, which ends 17].
+> 16 $R(r)$ [by $\curlyvee$ elimination on 4, which ends 5 and 9].
+
+> 17 **Case** $\sim\negthinspace P(r).$
 >
-> 20 $R(r)$ [by $\curlywedge$ introduction, then $\curlyvee$ introduction, from 16 and 19].
+> 18 $H_2(r) = 0$ [definition of $H_2$ and Lemma 1.4, part 3, from the case 17].
+>
+> > 19 **Suppose** $P(r) \curlywedge Q(r).$
+> >
+> > 20 $\sharp$ [by $\curlywedge$ elimination on the supposition 19, then $\Rightarrow$ elimination, from the case 17].
+>
+> 21 $\sim\negthinspace (P(r) \curlywedge Q(r))$ [by $\Rightarrow$ introduction, which ends 19].
+>
+> 22 $H_2(r) = 0 \curlywedge \sim\negthinspace (P(r) \curlywedge Q(r))$ [by $\curlywedge$ introduction, from 18 and 21].
+>
+> 23 $R(r)$ [by $\curlyvee$ introduction, from 22].
 
-21 $R(r)$ [by $\curlyvee$ elimination on 1, which ends 2 and 15].
+24 $R(r)$ [by $\curlyvee$ elimination on 1, which ends 2 and 17].
 
-22 $\bigwedge r\ R(r)$ [by $\bigwedge$ introduction, which ends the scope of $r$]. ∎
+25 $\bigwedge r\ R(r)$ [by $\bigwedge$ introduction, which ends the scope of $r$]. ∎
 
 *Approach.* As for part 2. Here, the value of $H_3$ is that of $G$ if $P(r)$ is false.
 
@@ -10785,47 +10772,53 @@ Let $r$ be any object.
 >
 > 4 $P(r) \curlyvee Q(r)$ [by $\curlyvee$ introduction, from the case 2].
 >
-> 5 $R(r)$ [by $\curlywedge$ introduction, then $\curlyvee$ introduction, from 3 and 4].
+> 5 $H_3(r) = 1 \curlywedge (P(r) \curlyvee Q(r))$ [by $\curlywedge$ introduction, from 3 and 4].
+>
+> 6 $R(r)$ [by $\curlyvee$ introduction, from 5].
 
-> 6 **Case** $\sim\negthinspace P(r).$
+> 7 **Case** $\sim\negthinspace P(r).$
 >
-> 7 $H_3(r) = G(r)$ [definition of $H_3$ and Lemma 1.4, part 3, from the case 6].
+> 8 $H_3(r) = G(r)$ [definition of $H_3$ and Lemma 1.4, part 3, from the case 7].
 >
-> 8 $G(r) = 1 \curlywedge Q(r) \curlyvee G(r) = 0 \curlywedge \sim\negthinspace Q(r)$ [Definition 1.11].
+> 9 $G(r) = 1 \curlywedge Q(r) \curlyvee G(r) = 0 \curlywedge \sim\negthinspace Q(r)$ [Definition 1.11].
 >
-> > 9 **Case** $G(r) = 1 \curlywedge Q(r).$
+> > 10 **Case** $G(r) = 1 \curlywedge Q(r).$
 > >
-> > 10 $H_3(r) = 1$ [equality, from 7 and the case 9].
+> > 11 $H_3(r) = 1$ [by $\curlywedge$ elimination on the case 10, then equality, from 8].
 > >
-> > 11 $P(r) \curlyvee Q(r)$ [by $\curlyvee$ introduction, from the case 9].
+> > 12 $P(r) \curlyvee Q(r)$ [by $\curlywedge$ elimination on the case 10, then $\curlyvee$ introduction].
 > >
-> > 12 $R(r)$ [by $\curlywedge$ introduction, then $\curlyvee$ introduction, from 10 and 11].
+> > 13 $H_3(r) = 1 \curlywedge (P(r) \curlyvee Q(r))$ [by $\curlywedge$ introduction, from 11 and 12].
+> >
+> > 14 $R(r)$ [by $\curlyvee$ introduction, from 13].
 >
-> > 13 **Case** $G(r) = 0 \curlywedge \sim\negthinspace Q(r).$
+> > 15 **Case** $G(r) = 0 \curlywedge \sim\negthinspace Q(r).$
 > >
-> > 14 $H_3(r) = 0$ [equality, from 7 and the case 13].
+> > 16 $H_3(r) = 0$ [by $\curlywedge$ elimination on the case 15, then equality, from 8].
 > >
-> > > 15 **Suppose** $P(r) \curlyvee Q(r).$
+> > > 17 **Suppose** $P(r) \curlyvee Q(r).$
 > > >
-> > > > 16 **Case** $P(r).$
+> > > > 18 **Case** $P(r).$
 > > > >
-> > > > 17 $\sharp$ [by $\Rightarrow$ elimination, from the case 6 and the case 16].
+> > > > 19 $\sharp$ [by $\Rightarrow$ elimination, from the case 7 and the case 18].
 > > >
-> > > > 18 **Case** $Q(r).$
+> > > > 20 **Case** $Q(r).$
 > > > >
-> > > > 19 $\sharp$ [by $\Rightarrow$ elimination, from the case 13 and the case 18].
+> > > > 21 $\sharp$ [by $\curlywedge$ elimination on the case 15, then $\Rightarrow$ elimination, from the case 20].
 > > >
-> > > 20 $\sharp$ [by $\curlyvee$ elimination on the supposition 15, which ends 16 and 18].
+> > > 22 $\sharp$ [by $\curlyvee$ elimination on the supposition 17, which ends 18 and 20].
 > >
-> > 21 $\sim\negthinspace (P(r) \curlyvee Q(r))$ [by $\Rightarrow$ introduction, which ends 15].
+> > 23 $\sim\negthinspace (P(r) \curlyvee Q(r))$ [by $\Rightarrow$ introduction, which ends 17].
 > >
-> > 22 $R(r)$ [by $\curlywedge$ introduction, then $\curlyvee$ introduction, from 14 and 21].
+> > 24 $H_3(r) = 0 \curlywedge \sim\negthinspace (P(r) \curlyvee Q(r))$ [by $\curlywedge$ introduction, from 16 and 23].
+> >
+> > 25 $R(r)$ [by $\curlyvee$ introduction, from 24].
 >
-> 23 $R(r)$ [by $\curlyvee$ elimination on 8, which ends 9 and 13].
+> 26 $R(r)$ [by $\curlyvee$ elimination on 9, which ends 10 and 15].
 
-24 $R(r)$ [by $\curlyvee$ elimination on 1, which ends 2 and 6].
+27 $R(r)$ [by $\curlyvee$ elimination on 1, which ends 2 and 7].
 
-25 $\bigwedge r\ R(r)$ [by $\bigwedge$ introduction, which ends the scope of $r$]. ∎
+28 $\bigwedge r\ R(r)$ [by $\bigwedge$ introduction, which ends the scope of $r$]. ∎
 
 **The functions for comparing numbers.** The value of $\mathrm{le}(j, k)$ is $1$ if $j \le k,$ and
 $0$ otherwise. Lemma 1.6 proves that the function has these values. It is defined by recursion on
@@ -10870,65 +10863,73 @@ By Induction on $j,$ where $P(j)$ is: $\bigwedge k\ R(j, k).$
 >
 > 4 $0 \le k$ [Lemma 1.3, part 1].
 >
-> 5 $R(0, k)$ [by $\curlywedge$ introduction, then $\curlyvee$ introduction, from 3 and 4].
-
-6 $P(0)$ [by $\bigwedge$ introduction, which ends 2].
-
-7 *Step.*
-
-> 8 **Any** number $j.$
+> 5 $\mathrm{le}(0, k) = 1 \curlywedge 0 \le k$ [by $\curlywedge$ introduction, from 3 and 4].
 >
-> > 9 **Suppose** $P(j)$ (the induction hypothesis).
-> >
-> > > 10 **Any** number $k.$
-> > >
-> > > 11 $k = 0 \curlyvee \bigvee k'\ k = k' + 1$ [Lemma 1.1, part 1, with $k$ for $n$ and $k'$ for $k$].
-> > >
-> > > > 12 **Case** $k = 0.$
-> > > >
-> > > > 13 $\mathrm{le}(j + 1, 0) = \mathrm{cond}(0, \mathrm{le}(j, \mathrm{pred}(0)), 0)$ [definition of $\mathrm{le}$].
-> > > >
-> > > > 14 $\mathrm{le}(j + 1, 0) = 0$ [Definition 1.12, then equality, from 13].
-> > > >
-> > > > 15 $\sim\negthinspace (j < 0)$ [Lemma 1.3, part 7, with $j$ for $k$], so $\sim\negthinspace (j + 1 \le 0)$ [Definition 1.10].
-> > > >
-> > > > 16 $R(j + 1, 0)$ [by $\curlywedge$ introduction, then $\curlyvee$ introduction, from 14 and 15].
-> > > >
-> > > > 17 $R(j + 1, k)$ [equality, from 16 and the case 12].
-> > >
-> > > > 18 **Case** $\bigvee k'\ k = k' + 1.$
-> > > >
-> > > > > 19 **Some** $k'$ such that $k = k' + 1.$
-> > > > >
-> > > > > 20 $\mathrm{le}(j + 1, k' + 1) = \mathrm{cond}(k' + 1, \mathrm{le}(j, \mathrm{pred}(k' + 1)), 0)$ [definition of $\mathrm{le}$].
-> > > > >
-> > > > > 21 $\mathrm{le}(j + 1, k' + 1) = \mathrm{le}(j, \mathrm{pred}(k' + 1))$ [Definition 1.12, then equality, from 20].
-> > > > >
-> > > > > 22 $\mathrm{pred}(k' + 1) = k'$ [definition of $\mathrm{pred}$ (§1.1.8.3)].
-> > > > >
-> > > > > 23 $\mathrm{le}(j + 1, k' + 1) = \mathrm{le}(j, k')$ [equality, from 21 and 22].
-> > > > >
-> > > > > 24 $j + 1 \le k' + 1 \Leftrightarrow j \le k'$ [Lemma 1.3, part 3, with $k'$ for $k$].
-> > > > >
-> > > > > 25 $R(j, k')$ [by $\bigwedge$ elimination, with $k'$ for $k,$ from the supposition 9].
-> > > > >
-> > > > > 26 $\mathrm{le}(j + 1, k' + 1) = 1 \curlywedge j \le k' \curlyvee \mathrm{le}(j + 1, k' + 1) = 0 \curlywedge \sim\negthinspace (j \le k')$ [equality, from 23 and 25].
-> > > > >
-> > > > > 27 $R(j + 1, k' + 1)$ [equivalence, from 24 and 26].
-> > > > >
-> > > > > 28 $R(j + 1, k)$ [equality, from 27 and the choice in 19].
-> > > >
-> > > > 29 $R(j + 1, k)$ [by $\bigvee$ elimination on the case 18, which ends 19. The letter $k'$ is not free in this statement].
-> > >
-> > > 30 $R(j + 1, k)$ [by $\curlyvee$ elimination on 11, which ends 12 and 18].
-> >
-> > 31 $P(j + 1)$ [by $\bigwedge$ introduction, which ends 10].
+> 6 $R(0, k)$ [by $\curlyvee$ introduction, from 5].
+
+7 $P(0)$ [by $\bigwedge$ introduction, which ends 2].
+
+8 *Step.*
+
+> 9 **Any** number $j.$
 >
-> 32 $P(j) \Rightarrow P(j + 1)$ [by $\Rightarrow$ introduction, which ends 9].
+> > 10 **Suppose** $P(j)$ (the induction hypothesis).
+> >
+> > > 11 **Any** number $k.$
+> > >
+> > > 12 $k = 0 \curlyvee \bigvee k'\ k = k' + 1$ [Lemma 1.1, part 1, with $k$ for $n$ and $k'$ for $k$].
+> > >
+> > > > 13 **Case** $k = 0.$
+> > > >
+> > > > 14 $\mathrm{le}(j + 1, 0) = \mathrm{cond}(0, \mathrm{le}(j, \mathrm{pred}(0)), 0)$ [definition of $\mathrm{le}$].
+> > > >
+> > > > 15 $\mathrm{cond}(0, \mathrm{le}(j, \mathrm{pred}(0)), 0) = 0$ [Definition 1.12].
+> > > >
+> > > > 16 $\mathrm{le}(j + 1, 0) = 0$ [equality, from 14 and 15].
+> > > >
+> > > > 17 $\sim\negthinspace (j < 0)$ [Lemma 1.3, part 7, with $j$ for $k$], so $\sim\negthinspace (j + 1 \le 0)$ [Definition 1.10].
+> > > >
+> > > > 18 $\mathrm{le}(j + 1, 0) = 0 \curlywedge \sim\negthinspace (j + 1 \le 0)$ [by $\curlywedge$ introduction, from 16 and 17].
+> > > >
+> > > > 19 $R(j + 1, 0)$ [by $\curlyvee$ introduction, from 18].
+> > > >
+> > > > 20 $R(j + 1, k)$ [equality, from 19 and the case 13].
+> > >
+> > > > 21 **Case** $\bigvee k'\ k = k' + 1.$
+> > > >
+> > > > > 22 **Some** $k'$ such that $k = k' + 1.$
+> > > > >
+> > > > > 23 $\mathrm{le}(j + 1, k' + 1) = \mathrm{cond}(k' + 1, \mathrm{le}(j, \mathrm{pred}(k' + 1)), 0)$ [definition of $\mathrm{le}$].
+> > > > >
+> > > > > 24 $\mathrm{cond}(k' + 1, \mathrm{le}(j, \mathrm{pred}(k' + 1)), 0) = \mathrm{le}(j, \mathrm{pred}(k' + 1))$ [Definition 1.12].
+> > > > >
+> > > > > 25 $\mathrm{le}(j + 1, k' + 1) = \mathrm{le}(j, \mathrm{pred}(k' + 1))$ [equality, from 23 and 24].
+> > > > >
+> > > > > 26 $\mathrm{pred}(k' + 1) = k'$ [definition of $\mathrm{pred}$ (§1.1.8.3)].
+> > > > >
+> > > > > 27 $\mathrm{le}(j + 1, k' + 1) = \mathrm{le}(j, k')$ [equality, from 25 and 26].
+> > > > >
+> > > > > 28 $j + 1 \le k' + 1 \Leftrightarrow j \le k'$ [Lemma 1.3, part 3, with $k'$ for $k$].
+> > > > >
+> > > > > 29 $R(j, k')$ [by $\bigwedge$ elimination, with $k'$ for $k,$ from the supposition 10].
+> > > > >
+> > > > > 30 $\mathrm{le}(j + 1, k' + 1) = 1 \curlywedge j \le k' \curlyvee \mathrm{le}(j + 1, k' + 1) = 0 \curlywedge \sim\negthinspace (j \le k')$ [equality, from 27 and 29].
+> > > > >
+> > > > > 31 $R(j + 1, k' + 1)$ [equivalence, from 28 and 30].
+> > > > >
+> > > > > 32 $R(j + 1, k)$ [equality, from 31 and the choice in 22].
+> > > >
+> > > > 33 $R(j + 1, k)$ [by $\bigvee$ elimination on the case 21, which ends 22. The letter $k'$ is not free in this statement].
+> > >
+> > > 34 $R(j + 1, k)$ [by $\curlyvee$ elimination on 12, which ends 13 and 21].
+> >
+> > 35 $P(j + 1)$ [by $\bigwedge$ introduction, which ends 11].
+>
+> 36 $P(j) \Rightarrow P(j + 1)$ [by $\Rightarrow$ introduction, which ends 10].
 
-33 $\bigwedge j\ (P(j) \Rightarrow P(j + 1))$ [by $\bigwedge$ introduction, which ends 8].
+37 $\bigwedge j\ (P(j) \Rightarrow P(j + 1))$ [by $\bigwedge$ introduction, which ends 9].
 
-34 $\bigwedge j\ P(j)$ [Induction on numbers (§1.1), from 6 and 33]. ∎
+38 $\bigwedge j\ P(j)$ [Induction on numbers (§1.1), from 7 and 37]. ∎
 
 *Approach.* This is part 1 for $j + 1,$ because $j < k$ stands for $j + 1 \le k.$
 
@@ -10936,9 +10937,13 @@ By Induction on $j,$ where $P(j)$ is: $\bigwedge k\ R(j, k).$
 
 1 $\mathrm{le}(j + 1, k) = 1 \curlywedge j + 1 \le k \curlyvee \mathrm{le}(j + 1, k) = 0 \curlywedge \sim\negthinspace (j + 1 \le k)$ [part 1, with $j + 1$ for $j$].
 
-2 $\mathrm{lt}(j, k) = 1 \curlywedge j < k \curlyvee \mathrm{lt}(j, k) = 0 \curlywedge \sim\negthinspace (j < k)$ [definition of $\mathrm{lt},$ Definition 1.10, then equality, from 1].
+2 $\mathrm{lt}(j, k) = \mathrm{le}(j + 1, k)$ [definition of $\mathrm{lt}$].
 
-3 $\bigwedge j \bigwedge k\ (\mathrm{lt}(j, k) = 1 \curlywedge j < k \curlyvee \mathrm{lt}(j, k) = 0 \curlywedge \sim\negthinspace (j < k))$ [by $\bigwedge$ introduction, which ends the scope of $j$ and $k$]. ∎
+3 $\mathrm{lt}(j, k) = 1 \curlywedge j + 1 \le k \curlyvee \mathrm{lt}(j, k) = 0 \curlywedge \sim\negthinspace (j + 1 \le k)$ [equality, from 1 and 2].
+
+4 $\mathrm{lt}(j, k) = 1 \curlywedge j < k \curlyvee \mathrm{lt}(j, k) = 0 \curlywedge \sim\negthinspace (j < k)$ [Definition 1.10, from 3].
+
+5 $\bigwedge j \bigwedge k\ (\mathrm{lt}(j, k) = 1 \curlywedge j < k \curlyvee \mathrm{lt}(j, k) = 0 \curlywedge \sim\negthinspace (j < k))$ [by $\bigwedge$ introduction, which ends the scope of $j$ and $k$]. ∎
 
 *Approach.* $j = k$ is equivalent to $j \le k \curlywedge \sim\negthinspace (j < k).$ For this property, Lemma 1.5
 gives a test.
@@ -10950,29 +10955,31 @@ gives with the tests $\mathrm{le}$ and $\mathrm{lt}.$ Let $j$ and $k$ be any num
 
 > 2 **Suppose** $j = k.$
 >
-> 3 $k \le k \curlywedge \sim\negthinspace (k < k)$ [Lemma 1.3, parts 1 and 7].
+> 3 $k \le k$ and $\sim\negthinspace (k < k)$ [Lemma 1.3, parts 1 and 7].
 >
-> 4 $j \le k \curlywedge \sim\negthinspace (j < k)$ [equality, from 3 and the supposition 2].
-
-5 $j = k \Rightarrow j \le k \curlywedge \sim\negthinspace (j < k)$ [by $\Rightarrow$ introduction, which ends 2].
-
-6 *From right to left.*
-
-> 7 **Suppose** $j \le k \curlywedge \sim\negthinspace (j < k).$
+> 4 $k \le k \curlywedge \sim\negthinspace (k < k)$ [by $\curlywedge$ introduction, from 3].
 >
-> 8 $j < k \curlyvee j = k$ [Lemma 1.3, part 6, from the supposition 7].
+> 5 $j \le k \curlywedge \sim\negthinspace (j < k)$ [equality, from 4 and the supposition 2].
+
+6 $j = k \Rightarrow j \le k \curlywedge \sim\negthinspace (j < k)$ [by $\Rightarrow$ introduction, which ends 2].
+
+7 *From right to left.*
+
+> 8 **Suppose** $j \le k \curlywedge \sim\negthinspace (j < k).$
 >
-> 9 $j = k$ [equivalence, from 8 and the supposition 7].
+> 9 $j < k \curlyvee j = k$ [by $\curlywedge$ elimination on the supposition 8, then Lemma 1.3, part 6].
+>
+> 10 $j = k$ [by $\curlywedge$ elimination on the supposition 8, then equivalence, from 9].
 
-10 $j \le k \curlywedge \sim\negthinspace (j < k) \Rightarrow j = k$ [by $\Rightarrow$ introduction, which ends 7].
+11 $j \le k \curlywedge \sim\negthinspace (j < k) \Rightarrow j = k$ [by $\Rightarrow$ introduction, which ends 8].
 
-11 $j \le k \curlywedge \sim\negthinspace (j < k) \Leftrightarrow j = k$ [by $\curlywedge$ introduction, from 5 and 10].
+12 $j \le k \curlywedge \sim\negthinspace (j < k) \Leftrightarrow j = k$ [by $\curlywedge$ introduction, from 6 and 11].
 
-12 $H(j, k) = 1 \curlywedge (j \le k \curlywedge \sim\negthinspace (j < k)) \curlyvee H(j, k) = 0 \curlywedge \sim\negthinspace (j \le k \curlywedge \sim\negthinspace (j < k))$ [Lemma 1.5, parts 1 and 2, with parts 1 and 2 of this lemma].
+13 $H(j, k) = 1 \curlywedge (j \le k \curlywedge \sim\negthinspace (j < k)) \curlyvee H(j, k) = 0 \curlywedge \sim\negthinspace (j \le k \curlywedge \sim\negthinspace (j < k))$ [Lemma 1.5, parts 1 and 2, with parts 1 and 2 of this lemma].
 
-13 $H(j, k) = 1 \curlywedge j = k \curlyvee H(j, k) = 0 \curlywedge j \ne k$ [equivalence, from 11 and 12].
+14 $H(j, k) = 1 \curlywedge j = k \curlyvee H(j, k) = 0 \curlywedge j \ne k$ [equivalence, from 12 and 13].
 
-14 $\bigwedge j \bigwedge k\ (H(j, k) = 1 \curlywedge j = k \curlyvee H(j, k) = 0 \curlywedge j \ne k)$ [by $\bigwedge$ introduction, which ends the scope of $j$ and $k$]. ∎
+15 $\bigwedge j \bigwedge k\ (H(j, k) = 1 \curlywedge j = k \curlyvee H(j, k) = 0 \curlywedge j \ne k)$ [by $\bigwedge$ introduction, which ends the scope of $j$ and $k$]. ∎
 
 We call the test $H$ of part 3 $\mathrm{eq}.$
 
@@ -10999,7 +11006,7 @@ conditions are decidable [part 3].
 > >
 > > > 7 **Some** $k$ such that $p = \mathsf v_k.$
 > > >
-> > > 8 $\mathrm{class}(p) = 9 \curlywedge \mathrm{index}(p) = k$ [definitions of $\mathrm{class}$ and $\mathrm{index},$ from the choice in 7].
+> > > 8 $\mathrm{class}(p) = 9$ and $\mathrm{index}(p) = k$ [definitions of $\mathrm{class}$ and $\mathrm{index},$ from the choice in 7].
 > > >
 > > > 9 $\mathrm{sgn}(9, k) = \mathsf v_k$ [definition of $\mathrm{sgn},$ Lemma 1.4, Numbers (§1.1) and Lemma 1.1, part 2].
 > > >
@@ -11011,7 +11018,7 @@ conditions are decidable [part 3].
 > >
 > > > 13 **Some** $k$ such that $p = \mathsf U_k.$
 > > >
-> > > 14 $\mathrm{class}(p) = 10 \curlywedge \mathrm{index}(p) = k$ [definitions of $\mathrm{class}$ and $\mathrm{index},$ from the choice in 13].
+> > > 14 $\mathrm{class}(p) = 10$ and $\mathrm{index}(p) = k$ [definitions of $\mathrm{class}$ and $\mathrm{index},$ from the choice in 13].
 > > >
 > > > 15 $\mathrm{sgn}(10, k) = \mathsf U_k$ [definition of $\mathrm{sgn},$ Lemma 1.4, Numbers (§1.1) and Lemma 1.1, part 2].
 > > >
@@ -11023,7 +11030,7 @@ conditions are decidable [part 3].
 > >
 > > > 19 **Some** $k$ such that $p = \mathsf c_k.$
 > > >
-> > > 20 $\mathrm{class}(p) = 14 \curlywedge \mathrm{index}(p) = k$ [definitions of $\mathrm{class}$ and $\mathrm{index},$ from the choice in 19].
+> > > 20 $\mathrm{class}(p) = 14$ and $\mathrm{index}(p) = k$ [definitions of $\mathrm{class}$ and $\mathrm{index},$ from the choice in 19].
 > > >
 > > > 21 $\mathrm{sgn}(14, k) = \mathsf c_k$ [definition of $\mathrm{sgn},$ Lemma 1.4, Numbers (§1.1) and Lemma 1.1, part 2].
 > > >
@@ -11035,7 +11042,7 @@ conditions are decidable [part 3].
 > >
 > > > 25 **Some** $k$ such that $p = \mathsf r_k.$
 > > >
-> > > 26 $\mathrm{class}(p) = 15 \curlywedge \mathrm{index}(p) = k$ [definitions of $\mathrm{class}$ and $\mathrm{index},$ from the choice in 25].
+> > > 26 $\mathrm{class}(p) = 15$ and $\mathrm{index}(p) = k$ [definitions of $\mathrm{class}$ and $\mathrm{index},$ from the choice in 25].
 > > >
 > > > 27 $\mathrm{sgn}(15, k) = \mathsf r_k$ [definition of $\mathrm{sgn},$ Lemma 1.4, Numbers (§1.1) and Lemma 1.1, part 2].
 > > >
@@ -11053,25 +11060,27 @@ conditions are decidable [part 3].
 >
 > > 34 **Suppose** $p = q.$
 > >
-> > 35 $\mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q)$ [equality, from the supposition 34].
->
-> 36 $p = q \Rightarrow \mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q)$ [by $\Rightarrow$ introduction, which ends 34].
->
-> 37 *From right to left.*
->
-> > 38 **Suppose** $\mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q).$
+> > 35 $\mathrm{class}(p) = \mathrm{class}(q)$ and $\mathrm{index}(p) = \mathrm{index}(q)$ [equality, from the supposition 34].
 > >
-> > 39 $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = \mathrm{sgn}(\mathrm{class}(q), \mathrm{index}(q))$ [equality, from the supposition 38].
-> >
-> > 40 $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p \curlywedge \mathrm{sgn}(\mathrm{class}(q), \mathrm{index}(q)) = q$ [by $\bigwedge$ elimination, from 31].
-> >
-> > 41 $p = q$ [equality, from 39 and 40].
+> > 36 $\mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q)$ [by $\curlywedge$ introduction, from 35].
 >
-> 42 $\mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q) \Rightarrow p = q$ [by $\Rightarrow$ introduction, which ends 38].
+> 37 $p = q \Rightarrow \mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q)$ [by $\Rightarrow$ introduction, which ends 34].
 >
-> 43 $p = q \Leftrightarrow \mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q)$ [by $\curlywedge$ introduction, from 36 and 42].
+> 38 *From right to left.*
+>
+> > 39 **Suppose** $\mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q).$
+> >
+> > 40 $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = \mathrm{sgn}(\mathrm{class}(q), \mathrm{index}(q))$ [by $\curlywedge$ elimination on the supposition 39, then equality].
+> >
+> > 41 $\mathrm{sgn}(\mathrm{class}(p), \mathrm{index}(p)) = p$ and $\mathrm{sgn}(\mathrm{class}(q), \mathrm{index}(q)) = q$ [by $\bigwedge$ elimination, twice, from 31].
+> >
+> > 42 $p = q$ [equality, from 40 and 41].
+>
+> 43 $\mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q) \Rightarrow p = q$ [by $\Rightarrow$ introduction, which ends 39].
+>
+> 44 $p = q \Leftrightarrow \mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q)$ [by $\curlywedge$ introduction, from 37 and 43].
 
-44 $\bigwedge p \bigwedge q\ (p = q \Leftrightarrow \mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q))$ [by $\bigwedge$ introduction, which ends 32]. ∎
+45 $\bigwedge p \bigwedge q\ (p = q \Leftrightarrow \mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q))$ [by $\bigwedge$ introduction, which ends 32]. ∎
 
 *Approach.* By part 4, it is enough to compare the two numbers of the symbols, and for this we have tests.
 
@@ -11092,7 +11101,7 @@ $\mathrm{max}$: $\mathrm{max}(j, k)$ is $k$ if $j \le k,$ and $j$ otherwise.
 **Example.** $\mathrm{max}(3, 5)$ is $5,$ because $3 \le 5.$ $\mathrm{max}(5, 3)$ is $5,$ because
 $5 \le 3$ is false.
 
-**Lemma 1.7 (the larger number is at least both numbers).** $j \le \mathrm{max}(j, k) \curlywedge k \le \mathrm{max}(j, k).$
+**Lemma 1.7 (the larger number is at least both numbers).** $j \le \mathrm{max}(j, k)$ and $k \le \mathrm{max}(j, k).$
 
 *Approach.* The two cases of Definition 1.13 are considered. In the second one, $k < j$ by Lemma 1.3, part 4.
 
@@ -11106,7 +11115,7 @@ $5 \le 3$ is false.
 >
 > 4 $k \le k$ [Lemma 1.3, part 1].
 >
-> 5 $j \le \mathrm{max}(j, k) \curlywedge k \le \mathrm{max}(j, k)$ [equality, then $\curlywedge$ introduction, from 3, 4 and the case 2].
+> 5 $j \le \mathrm{max}(j, k)$ and $k \le \mathrm{max}(j, k)$ [equality, from 3, 4 and the case 2].
 
 > 6 **Case** $\sim\negthinspace (j \le k).$
 >
@@ -11124,11 +11133,11 @@ $5 \le 3$ is false.
 >
 > 13 $j \le j$ [Lemma 1.3, part 1, with $j$ for $k$].
 >
-> 14 $j \le \mathrm{max}(j, k) \curlywedge k \le \mathrm{max}(j, k)$ [equality, then $\curlywedge$ introduction, from 7, 12 and 13].
+> 14 $j \le \mathrm{max}(j, k)$ and $k \le \mathrm{max}(j, k)$ [equality, from 7, 12 and 13].
 
-15 $j \le \mathrm{max}(j, k) \curlywedge k \le \mathrm{max}(j, k)$ [by $\curlyvee$ elimination on 1, which ends 2 and 6].
+15 $j \le \mathrm{max}(j, k)$ and $k \le \mathrm{max}(j, k)$ [by $\curlyvee$ elimination on 1, which ends 2 and 6].
 
-16 $\bigwedge j \bigwedge k\ (j \le \mathrm{max}(j, k) \curlywedge k \le \mathrm{max}(j, k))$ [by $\bigwedge$ introduction, which ends the scope of $j$ and $k$]. ∎
+16 $\bigwedge j \bigwedge k\ j \le \mathrm{max}(j, k)$ and $\bigwedge j \bigwedge k\ k \le \mathrm{max}(j, k)$ [by $\bigwedge$ introduction, which ends the scope of $j$ and $k$]. ∎
 
 ## 1.4 Lists
 
@@ -11197,7 +11206,7 @@ $s = \varepsilon \curlyvee \bigvee p \bigvee t\ s = p :: t.$
 
 1 $|p :: s| = |\varepsilon|$ [equality, from the supposition of the proof].
 
-2 $|p :: s| = |s| + 1 \curlywedge |\varepsilon| = 0$ [Definition 1.14, twice].
+2 $|p :: s| = |s| + 1$ and $|\varepsilon| = 0$ [Definition 1.14, twice].
 
 3 $|s| + 1 = 0$ [equality, from 1 and 2].
 
@@ -11218,27 +11227,29 @@ other direction is an equality step.
 
 > 2 **Suppose** $p :: s = q :: t.$
 >
-> 3 $\mathrm{first}(p :: s, p) = \mathrm{first}(q :: t, p) \curlywedge \mathrm{tail}(p :: s) = \mathrm{tail}(q :: t)$ [equality, then $\curlywedge$ introduction, from the supposition 2].
+> 3 $\mathrm{first}(p :: s, p) = \mathrm{first}(q :: t, p)$ and $\mathrm{tail}(p :: s) = \mathrm{tail}(q :: t)$ [equality, from the supposition 2].
 >
-> 4 $\mathrm{first}(p :: s, p) = p \curlywedge \mathrm{first}(q :: t, p) = q$ [Definition 1.15, twice].
+> 4 $\mathrm{first}(p :: s, p) = p$ and $\mathrm{first}(q :: t, p) = q$ [Definition 1.15, twice].
 >
-> 5 $\mathrm{tail}(p :: s) = s \curlywedge \mathrm{tail}(q :: t) = t$ [Definition 1.15, twice].
+> 5 $\mathrm{tail}(p :: s) = s$ and $\mathrm{tail}(q :: t) = t$ [Definition 1.15, twice].
 >
-> 6 $p = q \curlywedge s = t$ [equality, then $\curlywedge$ introduction, from 3, 4 and 5].
-
-7 $p :: s = q :: t \Rightarrow p = q \curlywedge s = t$ [by $\Rightarrow$ introduction, which ends 2].
-
-8 *From right to left.*
-
-> 9 **Suppose** $p = q \curlywedge s = t.$
+> 6 $p = q$ and $s = t$ [equality, from 3, 4 and 5].
 >
-> 10 $p :: s = q :: t$ [equality, from the supposition 9].
+> 7 $p = q \curlywedge s = t$ [by $\curlywedge$ introduction, from 6].
 
-11 $p = q \curlywedge s = t \Rightarrow p :: s = q :: t$ [by $\Rightarrow$ introduction, which ends 9].
+8 $p :: s = q :: t \Rightarrow p = q \curlywedge s = t$ [by $\Rightarrow$ introduction, which ends 2].
 
-12 $p :: s = q :: t \Leftrightarrow p = q \curlywedge s = t$ [by $\curlywedge$ introduction, from 7 and 11].
+9 *From right to left.*
 
-13 $\bigwedge p \bigwedge q \bigwedge s \bigwedge t\ (p :: s = q :: t \Leftrightarrow p = q \curlywedge s = t)$ [by $\bigwedge$ introduction, which ends the scope of $p,$ $q,$ $s$ and $t$]. ∎
+> 10 **Suppose** $p = q \curlywedge s = t.$
+>
+> 11 $p :: s = q :: t$ [by $\curlywedge$ elimination on the supposition 10, then equality].
+
+12 $p = q \curlywedge s = t \Rightarrow p :: s = q :: t$ [by $\Rightarrow$ introduction, which ends 10].
+
+13 $p :: s = q :: t \Leftrightarrow p = q \curlywedge s = t$ [by $\curlywedge$ introduction, from 8 and 12].
+
+14 $\bigwedge p \bigwedge q \bigwedge s \bigwedge t\ (p :: s = q :: t \Leftrightarrow p = q \curlywedge s = t)$ [by $\bigwedge$ introduction, which ends the scope of $p,$ $q,$ $s$ and $t$]. ∎
 
 This lemma is used very often. The terms for which its letters stand can always be seen from the
 step itself, or from the step that the bracket cites. So brackets do not name them.
@@ -11476,7 +11487,7 @@ $s \ne \varepsilon \Rightarrow \bigvee t \bigvee p\ s = t\ p.$
 > > >
 > > > 12 $q\ s = q\ \varepsilon$ [equality, from the case 11].
 > > >
-> > > 13 $q\ \varepsilon = q \curlywedge \varepsilon\ q = q$ [part 1 of Lemma 1.9, and Definition 1.16].
+> > > 13 $q\ \varepsilon = q$ and $\varepsilon\ q = q$ [part 1 of Lemma 1.9, and Definition 1.16].
 > > >
 > > > 14 $q\ s = \varepsilon\ q$ [equality, from 12 and 13].
 > > >
@@ -11496,23 +11507,25 @@ $s \ne \varepsilon \Rightarrow \bigvee t \bigvee p\ s = t\ p.$
 > > > >
 > > > > > 22 **Some** $t$ and $p$ such that $s = t\ p.$
 > > > > >
-> > > > > 23 $q\ s = (q\ t)\ p$ [equality, then grouping, from the choice in 22].
+> > > > > 23 $q\ s = q\ (t\ p)$ [equality, from the choice in 22].
 > > > > >
-> > > > > 24 $\bigvee t \bigvee p\ q\ s = t\ p$ [by $\bigvee$ introduction, twice, with $q\ t$ for $t,$ from 23].
+> > > > > 24 $q\ s = (q\ t)\ p$ [grouping, from 23].
 > > > > >
-> > > > > 25 $P(q\ s)$ [by $\Rightarrow$ introduction, from 24].
+> > > > > 25 $\bigvee t \bigvee p\ q\ s = t\ p$ [by $\bigvee$ introduction, twice, with $q\ t$ for $t,$ from 24].
+> > > > >
+> > > > > 26 $P(q\ s)$ [by $\Rightarrow$ introduction, from 25].
 > > > >
-> > > > 26 $P(q\ s)$ [by $\bigvee$ elimination on 21, twice, which ends 22. The letters $q',$ $u,$ $t$ and $p$ are not free in this statement].
+> > > > 27 $P(q\ s)$ [by $\bigvee$ elimination on 21, twice, which ends 22. The letters $q',$ $u,$ $t$ and $p$ are not free in this statement].
 > > >
-> > > 27 $P(q\ s)$ [by $\bigvee$ elimination on the case 17, twice, which ends 18. The letters $q',$ $u,$ $t$ and $p$ are not free in this statement].
+> > > 28 $P(q\ s)$ [by $\bigvee$ elimination on the case 17, twice, which ends 18. The letters $q',$ $u,$ $t$ and $p$ are not free in this statement].
 > >
-> > 28 $P(q\ s)$ [by $\curlyvee$ elimination on 10, which ends 11 and 17].
+> > 29 $P(q\ s)$ [by $\curlyvee$ elimination on 10, which ends 11 and 17].
 >
-> 29 $P(s) \Rightarrow P(q\ s)$ [by $\Rightarrow$ introduction, which ends 9].
+> 30 $P(s) \Rightarrow P(q\ s)$ [by $\Rightarrow$ introduction, which ends 9].
 
-30 $\bigwedge q \bigwedge s\ (P(s) \Rightarrow P(q\ s))$ [by $\bigwedge$ introduction, which ends 8].
+31 $\bigwedge q \bigwedge s\ (P(s) \Rightarrow P(q\ s))$ [by $\bigwedge$ introduction, which ends 8].
 
-31 $\bigwedge s\ P(s)$ [Induction on lists (§1.1), from 6 and 30]. ∎
+32 $\bigwedge s\ P(s)$ [Induction on lists (§1.1), from 6 and 31]. ∎
 
 *Approach.* Induction on $t,$ for all $t',$ $p$ and $p'$ at once. $t'$ is empty or has a first entry. If only one of $t$ and
 $t'$ is empty, then Lemma 1.8, part 3, shows that $t\ p$ or $u\ p'$ is empty, where $u$ is the tail of $t'.$ By Lemma
@@ -11531,93 +11544,103 @@ $\bigwedge t' \bigwedge p \bigwedge p'\ (t\ p = t'\ p' \Rightarrow t = t' \curly
 > >
 > > > 5 **Case** $t' = \varepsilon.$
 > > >
-> > > 6 $\varepsilon\ p = p :: \varepsilon \curlywedge \varepsilon\ p' = p' :: \varepsilon$ [Definition 1.16].
+> > > 6 $\varepsilon\ p = p :: \varepsilon$ and $\varepsilon\ p' = p' :: \varepsilon$ [Definition 1.16].
 > > >
 > > > 7 $p :: \varepsilon = p' :: \varepsilon$ [equality, from 6, the case 5 and the supposition 3].
 > > >
-> > > 8 $p = p'$ [Lemma 1.8, part 3, from left to right, from 7].
+> > > 8 $p = p' \curlywedge \varepsilon = \varepsilon$ [Lemma 1.8, part 3, from left to right, from 7].
 > > >
-> > > 9 $\varepsilon = t' \curlywedge p = p'$ [equality, then $\curlywedge$ introduction, from the case 5 and 8].
+> > > 9 $\varepsilon = t'$ [equality, from the case 5].
+> > >
+> > > 10 $\varepsilon = t' \curlywedge p = p'$ [by $\curlywedge$ elimination on 8, then $\curlywedge$ introduction, from 9].
 > >
-> > > 10 **Case** $\bigvee q \bigvee u\ t' = q\ u.$
+> > > 11 **Case** $\bigvee q \bigvee u\ t' = q\ u.$
 > > >
-> > > > 11 **Some** $q$ and $u$ such that $t' = q\ u.$
+> > > > 12 **Some** $q$ and $u$ such that $t' = q\ u.$
 > > > >
-> > > > 12 $\varepsilon\ p = p :: \varepsilon \curlywedge (q\ u)\ p' = q :: (u\ p')$ [Definition 1.16].
+> > > > 13 $\varepsilon\ p = p :: \varepsilon$ and $(q\ u)\ p' = q :: (u\ p')$ [Definition 1.16].
 > > > >
-> > > > 13 $p :: \varepsilon = q :: (u\ p')$ [equality, from 12, the choice in 11 and the supposition 3].
+> > > > 14 $p :: \varepsilon = q :: (u\ p')$ [equality, from 13, the choice in 12 and the supposition 3].
 > > > >
-> > > > 14 $u\ p' = \varepsilon$ [Lemma 1.8, part 3, from left to right, then equality, from 13].
+> > > > 15 $p = q \curlywedge \varepsilon = u\ p'$ [Lemma 1.8, part 3, from left to right, from 14].
 > > > >
-> > > > 15 $p' :: \varepsilon = \varepsilon$ [Lemma 1.9, part 4, with $u$ and $p'$ for $s$ and $t,$ from 14].
+> > > > 16 $u\ p' = \varepsilon$ [by $\curlywedge$ elimination on 15, then equality].
 > > > >
-> > > > 16 $p' :: \varepsilon \ne \varepsilon$ [Lemma 1.8, part 2].
+> > > > 17 $u = \varepsilon \curlywedge p' :: \varepsilon = \varepsilon$ [Lemma 1.9, part 4, with $u$ and $p'$ for $s$ and $t,$ from 16].
 > > > >
-> > > > 17 $\sharp$ [by $\Rightarrow$ elimination, from 16 and 15].
+> > > > 18 $p' :: \varepsilon \ne \varepsilon$ [Lemma 1.8, part 2].
 > > > >
-> > > > 18 $\varepsilon = t' \curlywedge p = p'$ [by $\sharp$ elimination, from 17].
+> > > > 19 $\sharp$ [by $\curlywedge$ elimination on 17, then $\Rightarrow$ elimination, from 18].
+> > > >
+> > > > 20 $\varepsilon = t' \curlywedge p = p'$ [by $\sharp$ elimination, from 19].
 > > >
-> > > 19 $\varepsilon = t' \curlywedge p = p'$ [by $\bigvee$ elimination on the case 10, twice, which ends 11. The letters $q$ and $u$ are not free in this statement].
+> > > 21 $\varepsilon = t' \curlywedge p = p'$ [by $\bigvee$ elimination on the case 11, twice, which ends 12. The letters $q$ and $u$ are not free in this statement].
 > >
-> > 20 $\varepsilon = t' \curlywedge p = p'$ [by $\curlyvee$ elimination on 4, which ends 5 and 10].
+> > 22 $\varepsilon = t' \curlywedge p = p'$ [by $\curlyvee$ elimination on 4, which ends 5 and 11].
 >
-> 21 $\varepsilon\ p = t'\ p' \Rightarrow \varepsilon = t' \curlywedge p = p'$ [by $\Rightarrow$ introduction, which ends 3].
+> 23 $\varepsilon\ p = t'\ p' \Rightarrow \varepsilon = t' \curlywedge p = p'$ [by $\Rightarrow$ introduction, which ends 3].
 
-22 $P(\varepsilon)$ [by $\bigwedge$ introduction, which ends 2].
+24 $P(\varepsilon)$ [by $\bigwedge$ introduction, which ends 2].
 
-23 *Step.*
+25 *Step.*
 
-> 24 **Any** object $q$ and any list $t.$
+> 26 **Any** object $q$ and any list $t.$
 >
-> > 25 **Suppose** $P(t)$ (the induction hypothesis).
+> > 27 **Suppose** $P(t)$ (the induction hypothesis).
 > >
-> > > 26 **Any** list $t'$ and any objects $p$ and $p'.$
+> > > 28 **Any** list $t'$ and any objects $p$ and $p'.$
 > > >
-> > > > 27 **Suppose** $(q\ t)\ p = t'\ p'.$
+> > > > 29 **Suppose** $(q\ t)\ p = t'\ p'.$
 > > > >
-> > > > 28 $t' = \varepsilon \curlyvee \bigvee q' \bigvee u\ t' = q'\ u$ [Lemma 1.8, part 1].
+> > > > 30 $t' = \varepsilon \curlyvee \bigvee q' \bigvee u\ t' = q'\ u$ [Lemma 1.8, part 1].
 > > > >
-> > > > > 29 **Case** $t' = \varepsilon.$
+> > > > > 31 **Case** $t' = \varepsilon.$
 > > > > >
-> > > > > 30 $\varepsilon\ p' = p' :: \varepsilon$ [Definition 1.16].
+> > > > > 32 $\varepsilon\ p' = p' :: \varepsilon$ [Definition 1.16].
 > > > > >
-> > > > > 31 $q :: (t\ p) = p' :: \varepsilon$ [equality, then grouping, from 30, the case 29 and the supposition 27].
+> > > > > 33 $(q\ t)\ p = p' :: \varepsilon$ [equality, from 32, the case 31 and the supposition 29].
 > > > > >
-> > > > > 32 $t\ p = \varepsilon$ [Lemma 1.8, part 3, from left to right, from 31].
+> > > > > 34 $q :: (t\ p) = p' :: \varepsilon$ [grouping, from 33].
 > > > > >
-> > > > > 33 $p :: \varepsilon = \varepsilon$ [Lemma 1.9, part 4, with $t$ and $p$ for $s$ and $t,$ from 32].
+> > > > > 35 $q = p' \curlywedge t\ p = \varepsilon$ [Lemma 1.8, part 3, from left to right, from 34].
 > > > > >
-> > > > > 34 $p :: \varepsilon \ne \varepsilon$ [Lemma 1.8, part 2].
+> > > > > 36 $t = \varepsilon \curlywedge p :: \varepsilon = \varepsilon$ [by $\curlywedge$ elimination on 35, then Lemma 1.9, part 4, with $t$ and $p$ for $s$ and $t$].
 > > > > >
-> > > > > 35 $\sharp$ [by $\Rightarrow$ elimination, from 34 and 33].
+> > > > > 37 $p :: \varepsilon \ne \varepsilon$ [Lemma 1.8, part 2].
 > > > > >
-> > > > > 36 $q\ t = t' \curlywedge p = p'$ [by $\sharp$ elimination, from 35].
+> > > > > 38 $\sharp$ [by $\curlywedge$ elimination on 36, then $\Rightarrow$ elimination, from 37].
+> > > > >
+> > > > > 39 $q\ t = t' \curlywedge p = p'$ [by $\sharp$ elimination, from 38].
 > > > >
-> > > > > 37 **Case** $\bigvee q' \bigvee u\ t' = q'\ u.$
+> > > > > 40 **Case** $\bigvee q' \bigvee u\ t' = q'\ u.$
 > > > > >
-> > > > > > 38 **Some** $q'$ and $u$ such that $t' = q'\ u.$
+> > > > > > 41 **Some** $q'$ and $u$ such that $t' = q'\ u.$
 > > > > > >
-> > > > > > 39 $q :: (t\ p) = q' :: (u\ p')$ [equality, then grouping, from the choice in 38 and the supposition 27].
+> > > > > > 42 $(q\ t)\ p = (q'\ u)\ p'$ [equality, from the choice in 41 and the supposition 29].
 > > > > > >
-> > > > > > 40 $q = q' \curlywedge t\ p = u\ p'$ [Lemma 1.8, part 3, from left to right, from 39].
+> > > > > > 43 $q :: (t\ p) = q' :: (u\ p')$ [grouping, from 42].
 > > > > > >
-> > > > > > 41 $t = u \curlywedge p = p'$ [by $\bigwedge$ elimination, with $u$ for $t',$ from the supposition 25 and 40].
+> > > > > > 44 $q = q' \curlywedge t\ p = u\ p'$ [Lemma 1.8, part 3, from left to right, from 43].
 > > > > > >
-> > > > > > 42 $q\ t = t' \curlywedge p = p'$ [equality, then $\curlywedge$ introduction, from 40, 41 and the choice in 38].
+> > > > > > 45 $t = u \curlywedge p = p'$ [by $\curlywedge$ elimination on 44, then $\bigwedge$ elimination, with $u$ for $t',$ from the supposition 27].
+> > > > > >
+> > > > > > 46 $q\ t = t'$ [by $\curlywedge$ elimination on 44 and 45, then equality, from the choice in 41].
+> > > > > >
+> > > > > > 47 $q\ t = t' \curlywedge p = p'$ [by $\curlywedge$ elimination on 45, then $\curlywedge$ introduction, from 46].
 > > > > >
-> > > > > 43 $q\ t = t' \curlywedge p = p'$ [by $\bigvee$ elimination on the case 37, twice, which ends 38. The letters $q'$ and $u$ are not free in this statement].
+> > > > > 48 $q\ t = t' \curlywedge p = p'$ [by $\bigvee$ elimination on the case 40, twice, which ends 41. The letters $q'$ and $u$ are not free in this statement].
 > > > >
-> > > > 44 $q\ t = t' \curlywedge p = p'$ [by $\curlyvee$ elimination on 28, which ends 29 and 37].
+> > > > 49 $q\ t = t' \curlywedge p = p'$ [by $\curlyvee$ elimination on 30, which ends 31 and 40].
 > > >
-> > > 45 $(q\ t)\ p = t'\ p' \Rightarrow q\ t = t' \curlywedge p = p'$ [by $\Rightarrow$ introduction, which ends 27].
+> > > 50 $(q\ t)\ p = t'\ p' \Rightarrow q\ t = t' \curlywedge p = p'$ [by $\Rightarrow$ introduction, which ends 29].
 > >
-> > 46 $P(q\ t)$ [by $\bigwedge$ introduction, which ends 26].
+> > 51 $P(q\ t)$ [by $\bigwedge$ introduction, which ends 28].
 >
-> 47 $P(t) \Rightarrow P(q\ t)$ [by $\Rightarrow$ introduction, which ends 25].
+> 52 $P(t) \Rightarrow P(q\ t)$ [by $\Rightarrow$ introduction, which ends 27].
 
-48 $\bigwedge q \bigwedge t\ (P(t) \Rightarrow P(q\ t))$ [by $\bigwedge$ introduction, which ends 24].
+53 $\bigwedge q \bigwedge t\ (P(t) \Rightarrow P(q\ t))$ [by $\bigwedge$ introduction, which ends 26].
 
-49 $\bigwedge t\ P(t)$ [Induction on lists (§1.1), from 22 and 48]. ∎
+54 $\bigwedge t\ P(t)$ [Induction on lists (§1.1), from 24 and 53]. ∎
 
 **Lemma 1.11 (induction from the end: a list may grow at its end).**
 
@@ -11662,7 +11685,7 @@ for the property $Q(t).$
 > > >
 > > > > 12 **Suppose** $P(u).$
 > > > >
-> > > > 13 $P(u\ p)$ [by $\bigwedge$ elimination, with $u$ for $s,$ from the supposition of the proof and the supposition 12].
+> > > > 13 $P(u\ p)$ [by $\curlywedge$ elimination on the supposition of the proof, then $\bigwedge$ elimination, with $u$ for $s,$ from the supposition 12].
 > > > >
 > > > > 14 $P((u\ p)\ t)$ [by $\bigwedge$ elimination, with $u\ p$ for $u,$ from the supposition 10 and 13].
 > > > >
@@ -11680,7 +11703,7 @@ for the property $Q(t).$
 
 > 21 **Any** list $s.$
 >
-> 22 $P(\varepsilon\ s)$ [by $\bigwedge$ elimination, from 20, with $s$ for $t$ and $\varepsilon$ for $u,$ and from the supposition of the proof].
+> 22 $P(\varepsilon\ s)$ [by $\curlywedge$ elimination on the supposition of the proof, then $\bigwedge$ elimination, with $s$ for $t$ and $\varepsilon$ for $u,$ from 20].
 >
 > 23 $\varepsilon\ s = s$ [Definition 1.16].
 >
@@ -11726,119 +11749,145 @@ lists, where $P(s)$ is: $\bigwedge t\ R(s, t).$
 >
 > > 4 **Case** $t = \varepsilon.$
 > >
-> > 5 $\mathrm{same}(\varepsilon, \varepsilon) = \mathrm{empty}(\varepsilon) \curlywedge \mathrm{empty}(\varepsilon) = 1$ [definitions of $\mathrm{same}$ and $\mathrm{empty}$].
+> > 5 $\mathrm{same}(\varepsilon, \varepsilon) = \mathrm{empty}(\varepsilon)$ and $\mathrm{empty}(\varepsilon) = 1$ [definitions of $\mathrm{same}$ and $\mathrm{empty}$].
 > >
-> > 6 $\mathrm{same}(\varepsilon, t) = 1 \curlywedge \varepsilon = t$ [equality, from 5 and the case 4].
+> > 6 $\mathrm{same}(\varepsilon, t) = 1$ and $\varepsilon = t$ [equality, from 5 and the case 4].
 > >
-> > 7 $R(\varepsilon, t)$ [by $\curlyvee$ introduction, from 6].
+> > 7 $\mathrm{same}(\varepsilon, t) = 1 \curlywedge \varepsilon = t$ [by $\curlywedge$ introduction, from 6].
+> >
+> > 8 $R(\varepsilon, t)$ [by $\curlyvee$ introduction, from 7].
 >
-> > 8 **Case** $\bigvee q \bigvee t'\ t = q\ t'.$
+> > 9 **Case** $\bigvee q \bigvee t'\ t = q\ t'.$
 > >
-> > > 9 **Some** $q$ and $t'$ such that $t = q\ t'.$
+> > > 10 **Some** $q$ and $t'$ such that $t = q\ t'.$
 > > >
-> > > 10 $\mathrm{same}(\varepsilon, q\ t') = \mathrm{empty}(q\ t') \curlywedge \mathrm{empty}(q\ t') = 0$ [definitions of $\mathrm{same}$ and $\mathrm{empty}$].
+> > > 11 $\mathrm{same}(\varepsilon, q\ t') = \mathrm{empty}(q\ t')$ and $\mathrm{empty}(q\ t') = 0$ [definitions of $\mathrm{same}$ and $\mathrm{empty}$].
 > > >
-> > > 11 $q\ t' \ne \varepsilon$ [Lemma 1.8, part 2].
+> > > 12 $q\ t' \ne \varepsilon$ [Lemma 1.8, part 2].
 > > >
-> > > 12 $\mathrm{same}(\varepsilon, t) = 0 \curlywedge \varepsilon \ne t$ [equality, from 10, 11 and the choice in 9].
+> > > 13 $\mathrm{same}(\varepsilon, t) = 0$ and $\varepsilon \ne t$ [equality, from 11, 12 and the choice in 10].
 > > >
-> > > 13 $R(\varepsilon, t)$ [by $\curlyvee$ introduction, from 12].
+> > > 14 $\mathrm{same}(\varepsilon, t) = 0 \curlywedge \varepsilon \ne t$ [by $\curlywedge$ introduction, from 13].
+> > >
+> > > 15 $R(\varepsilon, t)$ [by $\curlyvee$ introduction, from 14].
 > >
-> > 14 $R(\varepsilon, t)$ [by $\bigvee$ elimination on the case 8, twice, which ends 9. The letters $q$ and $t'$ are not free in this statement].
+> > 16 $R(\varepsilon, t)$ [by $\bigvee$ elimination on the case 9, twice, which ends 10. The letters $q$ and $t'$ are not free in this statement].
 >
-> 15 $R(\varepsilon, t)$ [by $\curlyvee$ elimination on 3, which ends 4 and 8].
+> 17 $R(\varepsilon, t)$ [by $\curlyvee$ elimination on 3, which ends 4 and 9].
 
-16 $P(\varepsilon)$ [by $\bigwedge$ introduction, which ends 2].
+18 $P(\varepsilon)$ [by $\bigwedge$ introduction, which ends 2].
 
-17 *Step.*
+19 *Step.*
 
-> 18 **Any** object $p$ and any list $s.$
+> 20 **Any** object $p$ and any list $s.$
 >
-> > 19 **Suppose** $P(s)$ (the induction hypothesis).
+> > 21 **Suppose** $P(s)$ (the induction hypothesis).
 > >
-> > > 20 **Any** list $t.$
+> > > 22 **Any** list $t.$
 > > >
-> > > 21 $t = \varepsilon \curlyvee \bigvee q \bigvee t'\ t = q\ t'$ [Lemma 1.8, part 1].
+> > > 23 $t = \varepsilon \curlyvee \bigvee q \bigvee t'\ t = q\ t'$ [Lemma 1.8, part 1].
 > > >
-> > > > 22 **Case** $t = \varepsilon.$
+> > > > 24 **Case** $t = \varepsilon.$
 > > > >
-> > > > 23 $\mathrm{empty}(\varepsilon) = 1$ [definition of $\mathrm{empty}$].
+> > > > 25 $\mathrm{empty}(\varepsilon) = 1$ [definition of $\mathrm{empty}$].
 > > > >
-> > > > 24 $\mathrm{same}(p\ s, \varepsilon) = 0$ [definition of $\mathrm{same},$ Definition 1.12, then equality, from 23].
+> > > > 26 $\mathrm{same}(p\ s, \varepsilon) = \mathrm{cond}(\mathrm{empty}(\varepsilon), 0, \mathrm{cond}(F(p, \mathrm{first}(\varepsilon, p)), \mathrm{same}(s, \mathrm{tail}(\varepsilon)), 0))$ [definition of $\mathrm{same}$].
 > > > >
-> > > > 25 $p\ s \ne \varepsilon$ [Lemma 1.8, part 2].
+> > > > 27 $\mathrm{cond}(1, 0, \mathrm{cond}(F(p, \mathrm{first}(\varepsilon, p)), \mathrm{same}(s, \mathrm{tail}(\varepsilon)), 0)) = 0$ [Definition 1.12].
 > > > >
-> > > > 26 $R(p\ s, \varepsilon)$ [by $\curlywedge$ introduction, then $\curlyvee$ introduction, from 24 and 25].
+> > > > 28 $\mathrm{same}(p\ s, \varepsilon) = 0$ [equality, from 25, 26 and 27].
 > > > >
-> > > > 27 $R(p\ s, t)$ [equality, from 26 and the case 22].
+> > > > 29 $p\ s \ne \varepsilon$ [Lemma 1.8, part 2].
+> > > >
+> > > > 30 $\mathrm{same}(p\ s, \varepsilon) = 0 \curlywedge p\ s \ne \varepsilon$ [by $\curlywedge$ introduction, from 28 and 29].
+> > > >
+> > > > 31 $R(p\ s, \varepsilon)$ [by $\curlyvee$ introduction, from 30].
+> > > >
+> > > > 32 $R(p\ s, t)$ [equality, from 31 and the case 24].
 > > >
-> > > > 28 **Case** $\bigvee q \bigvee t'\ t = q\ t'.$
+> > > > 33 **Case** $\bigvee q \bigvee t'\ t = q\ t'.$
 > > > >
-> > > > > 29 **Some** $q$ and $t'$ such that $t = q\ t'.$
+> > > > > 34 **Some** $q$ and $t'$ such that $t = q\ t'.$
 > > > > >
-> > > > > 30 $\mathrm{empty}(q\ t') = 0 \curlywedge \mathrm{first}(q\ t', p) = q \curlywedge \mathrm{tail}(q\ t') = t'$ [definition of $\mathrm{empty},$ and Definition 1.15].
+> > > > > 35 $\mathrm{empty}(q\ t') = 0,$ $\mathrm{first}(q\ t', p) = q$ and $\mathrm{tail}(q\ t') = t'$ [definition of $\mathrm{empty},$ and Definition 1.15].
 > > > > >
-> > > > > 31 $\mathrm{same}(p\ s, q\ t') = \mathrm{cond}(F(p, q), \mathrm{same}(s, t'), 0)$ [definition of $\mathrm{same},$ Definition 1.12, then equality, from 30].
+> > > > > 36 $\mathrm{same}(p\ s, q\ t') = \mathrm{cond}(\mathrm{empty}(q\ t'), 0, \mathrm{cond}(F(p, \mathrm{first}(q\ t', p)), \mathrm{same}(s, \mathrm{tail}(q\ t')), 0))$ [definition of $\mathrm{same}$].
 > > > > >
-> > > > > 32 $F(p, q) = 1 \curlywedge p = q \curlyvee F(p, q) = 0 \curlywedge p \ne q$ [Definition 1.11].
+> > > > > 37 $\mathrm{same}(p\ s, q\ t') = \mathrm{cond}(0, 0, \mathrm{cond}(F(p, q), \mathrm{same}(s, t'), 0))$ [equality, from 35 and 36].
 > > > > >
-> > > > > > 33 **Case** $F(p, q) = 1 \curlywedge p = q.$
+> > > > > 38 $\mathrm{cond}(0, 0, \mathrm{cond}(F(p, q), \mathrm{same}(s, t'), 0)) = \mathrm{cond}(F(p, q), \mathrm{same}(s, t'), 0)$ [Definition 1.12].
+> > > > >
+> > > > > 39 $\mathrm{same}(p\ s, q\ t') = \mathrm{cond}(F(p, q), \mathrm{same}(s, t'), 0)$ [equality, from 37 and 38].
+> > > > >
+> > > > > 40 $F(p, q) = 1 \curlywedge p = q \curlyvee F(p, q) = 0 \curlywedge p \ne q$ [Definition 1.11].
+> > > > >
+> > > > > > 41 **Case** $F(p, q) = 1 \curlywedge p = q.$
 > > > > > >
-> > > > > > 34 $\mathrm{same}(p\ s, q\ t') = \mathrm{same}(s, t')$ [Definition 1.12, then equality, from 31 and the case 33].
+> > > > > > 42 $\mathrm{cond}(1, \mathrm{same}(s, t'), 0) = \mathrm{same}(s, t')$ [Definition 1.12].
 > > > > > >
-> > > > > > 35 $R(s, t')$ [by $\bigwedge$ elimination, with $t'$ for $t,$ from the supposition 19].
+> > > > > > 43 $\mathrm{same}(p\ s, q\ t') = \mathrm{same}(s, t')$ [by $\curlywedge$ elimination on the case 41, then equality, from 39 and 42].
 > > > > > >
-> > > > > > > 36 **Case** $\mathrm{same}(s, t') = 1 \curlywedge s = t'.$
-> > > > > > >
-> > > > > > > 37 $\mathrm{same}(p\ s, q\ t') = 1 \curlywedge p\ s = q\ t'$ [equality, from 34, the case 33 and the case 36].
-> > > > > > >
-> > > > > > > 38 $R(p\ s, q\ t')$ [by $\curlyvee$ introduction, from 37].
+> > > > > > 44 $R(s, t')$ [by $\bigwedge$ elimination, with $t'$ for $t,$ from the supposition 21].
 > > > > > >
-> > > > > > > 39 **Case** $\mathrm{same}(s, t') = 0 \curlywedge s \ne t'.$
+> > > > > > > 45 **Case** $\mathrm{same}(s, t') = 1 \curlywedge s = t'.$
 > > > > > > >
-> > > > > > > 40 $\mathrm{same}(p\ s, q\ t') = 0$ [equality, from 34 and the case 39].
+> > > > > > > 46 $\mathrm{same}(p\ s, q\ t') = 1$ and $p\ s = q\ t'$ [by $\curlywedge$ elimination on the case 41 and the case 45, then equality, from 43].
 > > > > > > >
-> > > > > > > > 41 **Suppose** $p\ s = q\ t'.$
+> > > > > > > 47 $\mathrm{same}(p\ s, q\ t') = 1 \curlywedge p\ s = q\ t'$ [by $\curlywedge$ introduction, from 46].
+> > > > > > >
+> > > > > > > 48 $R(p\ s, q\ t')$ [by $\curlyvee$ introduction, from 47].
+> > > > > >
+> > > > > > > 49 **Case** $\mathrm{same}(s, t') = 0 \curlywedge s \ne t'.$
+> > > > > > >
+> > > > > > > 50 $\mathrm{same}(p\ s, q\ t') = 0$ [by $\curlywedge$ elimination on the case 49, then equality, from 43].
+> > > > > > >
+> > > > > > > > 51 **Suppose** $p\ s = q\ t'.$
 > > > > > > > >
-> > > > > > > > 42 $s = t'$ [Lemma 1.8, part 3, from left to right, from the supposition 41].
+> > > > > > > > 52 $p = q \curlywedge s = t'$ [Lemma 1.8, part 3, from left to right, from the supposition 51].
 > > > > > > > >
-> > > > > > > > 43 $\sharp$ [by $\Rightarrow$ elimination, from the case 39 and 42].
+> > > > > > > > 53 $\sharp$ [by $\curlywedge$ elimination on the case 49 and 52, then $\Rightarrow$ elimination].
 > > > > > > >
-> > > > > > > 44 $p\ s \ne q\ t'$ [by $\Rightarrow$ introduction, which ends 41].
+> > > > > > > 54 $p\ s \ne q\ t'$ [by $\Rightarrow$ introduction, which ends 51].
 > > > > > > >
-> > > > > > > 45 $R(p\ s, q\ t')$ [by $\curlywedge$ introduction, then $\curlyvee$ introduction, from 40 and 44].
+> > > > > > > 55 $\mathrm{same}(p\ s, q\ t') = 0 \curlywedge p\ s \ne q\ t'$ [by $\curlywedge$ introduction, from 50 and 54].
+> > > > > > >
+> > > > > > > 56 $R(p\ s, q\ t')$ [by $\curlyvee$ introduction, from 55].
 > > > > > >
-> > > > > > 46 $R(p\ s, q\ t')$ [by $\curlyvee$ elimination on 35, which ends 36 and 39].
+> > > > > > 57 $R(p\ s, q\ t')$ [by $\curlyvee$ elimination on 44, which ends 45 and 49].
 > > > > >
-> > > > > > 47 **Case** $F(p, q) = 0 \curlywedge p \ne q.$
+> > > > > > 58 **Case** $F(p, q) = 0 \curlywedge p \ne q.$
 > > > > > >
-> > > > > > 48 $\mathrm{same}(p\ s, q\ t') = 0$ [Definition 1.12, then equality, from 31 and the case 47].
+> > > > > > 59 $\mathrm{cond}(0, \mathrm{same}(s, t'), 0) = 0$ [Definition 1.12].
 > > > > > >
-> > > > > > > 49 **Suppose** $p\ s = q\ t'.$
+> > > > > > 60 $\mathrm{same}(p\ s, q\ t') = 0$ [by $\curlywedge$ elimination on the case 58, then equality, from 39 and 59].
+> > > > > >
+> > > > > > > 61 **Suppose** $p\ s = q\ t'.$
 > > > > > > >
-> > > > > > > 50 $p = q$ [Lemma 1.8, part 3, from left to right, from the supposition 49].
+> > > > > > > 62 $p = q \curlywedge s = t'$ [Lemma 1.8, part 3, from left to right, from the supposition 61].
 > > > > > > >
-> > > > > > > 51 $\sharp$ [by $\Rightarrow$ elimination, from the case 47 and 50].
+> > > > > > > 63 $\sharp$ [by $\curlywedge$ elimination on the case 58 and 62, then $\Rightarrow$ elimination].
 > > > > > >
-> > > > > > 52 $p\ s \ne q\ t'$ [by $\Rightarrow$ introduction, which ends 49].
+> > > > > > 64 $p\ s \ne q\ t'$ [by $\Rightarrow$ introduction, which ends 61].
 > > > > > >
-> > > > > > 53 $R(p\ s, q\ t')$ [by $\curlywedge$ introduction, then $\curlyvee$ introduction, from 48 and 52].
+> > > > > > 65 $\mathrm{same}(p\ s, q\ t') = 0 \curlywedge p\ s \ne q\ t'$ [by $\curlywedge$ introduction, from 60 and 64].
+> > > > > >
+> > > > > > 66 $R(p\ s, q\ t')$ [by $\curlyvee$ introduction, from 65].
 > > > > >
-> > > > > 54 $R(p\ s, q\ t')$ [by $\curlyvee$ elimination on 32, which ends 33 and 47].
+> > > > > 67 $R(p\ s, q\ t')$ [by $\curlyvee$ elimination on 40, which ends 41 and 58].
 > > > > >
-> > > > > 55 $R(p\ s, t)$ [equality, from 54 and the choice in 29].
+> > > > > 68 $R(p\ s, t)$ [equality, from 67 and the choice in 34].
 > > > >
-> > > > 56 $R(p\ s, t)$ [by $\bigvee$ elimination on the case 28, twice, which ends 29. The letters $q$ and $t'$ are not free in this statement].
+> > > > 69 $R(p\ s, t)$ [by $\bigvee$ elimination on the case 33, twice, which ends 34. The letters $q$ and $t'$ are not free in this statement].
 > > >
-> > > 57 $R(p\ s, t)$ [by $\curlyvee$ elimination on 21, which ends 22 and 28].
+> > > 70 $R(p\ s, t)$ [by $\curlyvee$ elimination on 23, which ends 24 and 33].
 > >
-> > 58 $P(p\ s)$ [by $\bigwedge$ introduction, which ends 20].
+> > 71 $P(p\ s)$ [by $\bigwedge$ introduction, which ends 22].
 >
-> 59 $P(s) \Rightarrow P(p\ s)$ [by $\Rightarrow$ introduction, which ends 19].
+> 72 $P(s) \Rightarrow P(p\ s)$ [by $\Rightarrow$ introduction, which ends 21].
 
-60 $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p\ s))$ [by $\bigwedge$ introduction, which ends 18].
+73 $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p\ s))$ [by $\bigwedge$ introduction, which ends 20].
 
-61 $\bigwedge s\ P(s)$ [Induction on lists (§1.1), from 16 and 60]. ∎
+74 $\bigwedge s\ P(s)$ [Induction on lists (§1.1), from 18 and 73]. ∎
 
 So it is decidable whether two objects of the same kind are the same. For numbers and symbols, this is
 Lemma 1.6. From a test for a kind $K,$ Lemma 1.12 gives a test for the kind list of $K.$
@@ -11872,17 +11921,19 @@ because $2$ is $2.$
 
 > 2 **Some** $t$ and $u$ such that $\varepsilon = t\ q\ u.$
 >
-> 3 $q\ u = \varepsilon$ [equality and Lemma 1.9, part 4, with $t$ and $q\ u$ for $s$ and $t,$ from the choice in 2].
+> 3 $t\ q\ u = \varepsilon$ [equality, from the choice in 2].
 >
-> 4 $q\ u \ne \varepsilon$ [Lemma 1.8, part 2].
+> 4 $t = \varepsilon \curlywedge q\ u = \varepsilon$ [Lemma 1.9, part 4, with $t$ and $q\ u$ for $s$ and $t,$ from 3].
 >
-> 5 $\sharp$ [by $\Rightarrow$ elimination, from 4 and 3].
+> 5 $q\ u \ne \varepsilon$ [Lemma 1.8, part 2].
+>
+> 6 $\sharp$ [by $\curlywedge$ elimination on 4, then $\Rightarrow$ elimination, from 5].
 
-6 $\sharp$ [by $\bigvee$ elimination on 1, twice, which ends 2. The letters $t$ and $u$ are not free in this statement].
+7 $\sharp$ [by $\bigvee$ elimination on 1, twice, which ends 2. The letters $t$ and $u$ are not free in this statement].
 
-7 $\sim\negthinspace \mathrm{Occurs}(q, \varepsilon)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+8 $\sim\negthinspace \mathrm{Occurs}(q, \varepsilon)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
-8 $\bigwedge q\ \sim\negthinspace \mathrm{Occurs}(q, \varepsilon)$ [by $\bigwedge$ introduction, which ends the scope of $q$]. ∎
+9 $\bigwedge q\ \sim\negthinspace \mathrm{Occurs}(q, \varepsilon)$ [by $\bigwedge$ introduction, which ends the scope of $q$]. ∎
 
 *Approach.* An entry of $p\ s$ has a list $t$ before it. If $t$ is empty, the entry is $p.$ Otherwise, it is an entry
 of $s.$ The other direction names the list before the entry.
@@ -11905,61 +11956,65 @@ of $s.$ The other direction names the list before the entry.
 > > >
 > > > 8 $p\ s = q\ u$ [equality, from the choice in 4, 7 and the case 6].
 > > >
-> > > 9 $p = q$ [Lemma 1.8, part 3, from left to right, from 8].
+> > > 9 $p = q \curlywedge s = u$ [Lemma 1.8, part 3, from left to right, from 8].
 > > >
-> > > 10 $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\curlyvee$ introduction, from 9].
+> > > 10 $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\curlywedge$ elimination on 9, then $\curlyvee$ introduction].
 > >
 > > > 11 **Case** $\bigvee p' \bigvee t'\ t = p'\ t'.$
 > > >
 > > > > 12 **Some** $p'$ and $t'$ such that $t = p'\ t'.$
 > > > >
-> > > > 13 $p\ s = p'\ t'\ q\ u$ [equality, then grouping, from the choice in 4 and the choice in 12].
+> > > > 13 $p\ s = (p'\ t')\ q\ u$ [equality, from the choice in 4 and the choice in 12].
 > > > >
-> > > > 14 $s = t'\ q\ u$ [Lemma 1.8, part 3, from left to right, from 13].
+> > > > 14 $p\ s = p'\ t'\ q\ u$ [grouping, from 13].
 > > > >
-> > > > 15 $\mathrm{Occurs}(q, s)$ [Definition 1.17, with $t'$ for $t,$ from 14].
+> > > > 15 $p = p' \curlywedge s = t'\ q\ u$ [Lemma 1.8, part 3, from left to right, from 14].
 > > > >
-> > > > 16 $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\curlyvee$ introduction, from 15].
+> > > > 16 $\mathrm{Occurs}(q, s)$ [by $\curlywedge$ elimination on 15, then Definition 1.17, with $t'$ for $t$].
+> > > >
+> > > > 17 $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\curlyvee$ introduction, from 16].
 > > >
-> > > 17 $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\bigvee$ elimination on the case 11, twice, which ends 12. The letters $p'$ and $t'$ are not free in this statement].
+> > > 18 $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\bigvee$ elimination on the case 11, twice, which ends 12. The letters $p'$ and $t'$ are not free in this statement].
 > >
-> > 18 $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\curlyvee$ elimination on 5, which ends 6 and 11].
+> > 19 $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\curlyvee$ elimination on 5, which ends 6 and 11].
 >
-> 19 $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\bigvee$ elimination on 3, twice, which ends 4. The letters $t$ and $u$ are not free in this statement].
+> 20 $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\bigvee$ elimination on 3, twice, which ends 4. The letters $t$ and $u$ are not free in this statement].
 
-20 $\mathrm{Occurs}(q, p\ s) \Rightarrow p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\Rightarrow$ introduction, which ends 2].
+21 $\mathrm{Occurs}(q, p\ s) \Rightarrow p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\Rightarrow$ introduction, which ends 2].
 
-21 *From right to left.*
+22 *From right to left.*
 
-> 22 **Suppose** $p = q \curlyvee \mathrm{Occurs}(q, s).$
+> 23 **Suppose** $p = q \curlyvee \mathrm{Occurs}(q, s).$
 >
-> > 23 **Case** $p = q.$
+> > 24 **Case** $p = q.$
 > >
-> > 24 $\varepsilon\ q\ s = q\ s$ [Definition 1.16].
+> > 25 $\varepsilon\ q\ s = q\ s$ [Definition 1.16].
 > >
-> > 25 $p\ s = \varepsilon\ q\ s$ [equality, from 24 and the case 23].
+> > 26 $p\ s = \varepsilon\ q\ s$ [equality, from 25 and the case 24].
 > >
-> > 26 $\mathrm{Occurs}(q, p\ s)$ [Definition 1.17, with $\varepsilon$ for $t$ and $s$ for $u,$ from 25].
+> > 27 $\mathrm{Occurs}(q, p\ s)$ [Definition 1.17, with $\varepsilon$ for $t$ and $s$ for $u,$ from 26].
 >
-> > 27 **Case** $\mathrm{Occurs}(q, s).$
+> > 28 **Case** $\mathrm{Occurs}(q, s).$
 > >
-> > 28 $\bigvee t \bigvee u\ s = t\ q\ u$ [Definition 1.17, from the case 27].
+> > 29 $\bigvee t \bigvee u\ s = t\ q\ u$ [Definition 1.17, from the case 28].
 > >
-> > > 29 **Some** $t$ and $u$ such that $s = t\ q\ u.$
+> > > 30 **Some** $t$ and $u$ such that $s = t\ q\ u.$
 > > >
-> > > 30 $p\ s = (p\ t)\ q\ u$ [equality, then grouping, from the choice in 29].
+> > > 31 $p\ s = p\ (t\ q\ u)$ [equality, from the choice in 30].
 > > >
-> > > 31 $\mathrm{Occurs}(q, p\ s)$ [Definition 1.17, with $p\ t$ for $t,$ from 30].
+> > > 32 $p\ s = (p\ t)\ q\ u$ [grouping, from 31].
+> > >
+> > > 33 $\mathrm{Occurs}(q, p\ s)$ [Definition 1.17, with $p\ t$ for $t,$ from 32].
 > >
-> > 32 $\mathrm{Occurs}(q, p\ s)$ [by $\bigvee$ elimination on 28, twice, which ends 29. The letters $t$ and $u$ are not free in this statement].
+> > 34 $\mathrm{Occurs}(q, p\ s)$ [by $\bigvee$ elimination on 29, twice, which ends 30. The letters $t$ and $u$ are not free in this statement].
 >
-> 33 $\mathrm{Occurs}(q, p\ s)$ [by $\curlyvee$ elimination on the supposition 22, which ends 23 and 27].
+> 35 $\mathrm{Occurs}(q, p\ s)$ [by $\curlyvee$ elimination on the supposition 23, which ends 24 and 28].
 
-34 $p = q \curlyvee \mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, p\ s)$ [by $\Rightarrow$ introduction, which ends 22].
+36 $p = q \curlyvee \mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, p\ s)$ [by $\Rightarrow$ introduction, which ends 23].
 
-35 $\mathrm{Occurs}(q, p\ s) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\curlywedge$ introduction, from 20 and 34].
+37 $\mathrm{Occurs}(q, p\ s) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\curlywedge$ introduction, from 21 and 36].
 
-36 $\bigwedge p \bigwedge q \bigwedge s\ (\mathrm{Occurs}(q, p\ s) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s))$ [by $\bigwedge$ introduction, which ends the scope of $p,$ $q$ and $s$]. ∎
+38 $\bigwedge p \bigwedge q \bigwedge s\ (\mathrm{Occurs}(q, p\ s) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s))$ [by $\bigwedge$ introduction, which ends the scope of $p,$ $q$ and $s$]. ∎
 
 *Approach.* Induction on $s,$ with part 2 in the step.
 
@@ -11986,19 +12041,21 @@ $\mathrm{Occurs}(q, s\ t) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee \mathr
 > >
 > > 10 $\mathrm{Occurs}(q, p\ s\ t) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s\ t)$ [part 2, with $s\ t$ for $s$].
 > >
-> > 11 $\mathrm{Occurs}(q, (p\ s)\ t) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s) \curlyvee \mathrm{Occurs}(q, t)$ [equality, then equivalence, from 9, 10 and the supposition 8].
+> > 11 $\mathrm{Occurs}(q, (p\ s)\ t) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s\ t)$ [equality, from 9 and 10].
 > >
-> > 12 $\mathrm{Occurs}(q, p\ s) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s)$ [part 2].
+> > 12 $\mathrm{Occurs}(q, (p\ s)\ t) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s) \curlyvee \mathrm{Occurs}(q, t)$ [equivalence, from 11 and the supposition 8].
 > >
-> > 13 $P(p\ s)$ [equivalence, from 11 and 12].
+> > 13 $\mathrm{Occurs}(q, p\ s) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s)$ [part 2].
+> >
+> > 14 $P(p\ s)$ [equivalence, from 12 and 13].
 >
-> 14 $P(s) \Rightarrow P(p\ s)$ [by $\Rightarrow$ introduction, which ends 8].
+> 15 $P(s) \Rightarrow P(p\ s)$ [by $\Rightarrow$ introduction, which ends 8].
 
-15 $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p\ s))$ [by $\bigwedge$ introduction, which ends 7].
+16 $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p\ s))$ [by $\bigwedge$ introduction, which ends 7].
 
-16 $\bigwedge s\ P(s)$ [Induction on lists (§1.1), from 5 and 15].
+17 $\bigwedge s\ P(s)$ [Induction on lists (§1.1), from 5 and 16].
 
-17 $\bigwedge q \bigwedge t \bigwedge s\ P(s)$ [by $\bigwedge$ introduction, which ends the scope of $q$ and $t$]. ∎
+18 $\bigwedge q \bigwedge t \bigwedge s\ P(s)$ [by $\bigwedge$ introduction, which ends the scope of $q$ and $t$]. ∎
 
 *Approach.* This is part 3 for the list $p,$ whose only entry is $p$ by parts 1 and 2.
 
@@ -12012,11 +12069,13 @@ $\mathrm{Occurs}(q, s\ t) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee \mathr
 
 4 $\sim\negthinspace \mathrm{Occurs}(q, \varepsilon)$ [part 1].
 
-5 $\mathrm{Occurs}(q, p) \Leftrightarrow p = q$ [equality, then equivalence, from 2, 3 and 4].
+5 $\mathrm{Occurs}(q, p) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, \varepsilon)$ [equality, from 2 and 3].
 
-6 $\mathrm{Occurs}(q, s\ p) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee p = q$ [equivalence, from 1 and 5].
+6 $\mathrm{Occurs}(q, p) \Leftrightarrow p = q$ [equivalence, from 4 and 5].
 
-7 $\bigwedge p \bigwedge q \bigwedge s\ (\mathrm{Occurs}(q, s\ p) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee p = q)$ [by $\bigwedge$ introduction, which ends the scope of $p,$ $q$ and $s$]. ∎
+7 $\mathrm{Occurs}(q, s\ p) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee p = q$ [equivalence, from 1 and 6].
+
+8 $\bigwedge p \bigwedge q \bigwedge s\ (\mathrm{Occurs}(q, s\ p) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee p = q)$ [by $\bigwedge$ introduction, which ends the scope of $p,$ $q$ and $s$]. ∎
 
 *Approach.* Induction on $s.$ In the step, $F$ compares the first entry with $q,$ and part 2 says what this means for
 the whole list.
@@ -12031,47 +12090,57 @@ Let $q$ be any object. The proof is by Induction on lists, for the property $R(s
 
 3 $\sim\negthinspace \mathrm{Occurs}(q, \varepsilon)$ [part 1].
 
-4 $R(\varepsilon)$ [by $\curlywedge$ introduction, then $\curlyvee$ introduction, from 2 and 3].
+4 $\mathrm{occ}(q, \varepsilon) = 0 \curlywedge \sim\negthinspace \mathrm{Occurs}(q, \varepsilon)$ [by $\curlywedge$ introduction, from 2 and 3].
 
-5 *Step.*
+5 $R(\varepsilon)$ [by $\curlyvee$ introduction, from 4].
 
-> 6 **Any** object $p$ and any list $s.$
+6 *Step.*
+
+> 7 **Any** object $p$ and any list $s.$
 >
-> > 7 **Suppose** $R(s)$ (the induction hypothesis).
+> > 8 **Suppose** $R(s)$ (the induction hypothesis).
 > >
-> > 8 $\mathrm{occ}(q, p\ s) = \mathrm{cond}(F(p, q), 1, \mathrm{occ}(q, s))$ [definition of $\mathrm{occ}$].
+> > 9 $\mathrm{occ}(q, p\ s) = \mathrm{cond}(F(p, q), 1, \mathrm{occ}(q, s))$ [definition of $\mathrm{occ}$].
 > >
-> > 9 $F(p, q) = 1 \curlywedge p = q \curlyvee F(p, q) = 0 \curlywedge p \ne q$ [Definition 1.11].
+> > 10 $F(p, q) = 1 \curlywedge p = q \curlyvee F(p, q) = 0 \curlywedge p \ne q$ [Definition 1.11].
 > >
-> > > 10 **Case** $F(p, q) = 1 \curlywedge p = q.$
+> > > 11 **Case** $F(p, q) = 1 \curlywedge p = q.$
 > > >
-> > > 11 $\mathrm{occ}(q, p\ s) = 1$ [Definition 1.12, then equality, from 8 and the case 10].
+> > > 12 $\mathrm{cond}(1, 1, \mathrm{occ}(q, s)) = 1$ [Definition 1.12].
 > > >
-> > > 12 $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\curlyvee$ introduction, from the case 10].
+> > > 13 $\mathrm{occ}(q, p\ s) = 1$ [by $\curlywedge$ elimination on the case 11, then equality, from 9 and 12].
 > > >
-> > > 13 $\mathrm{Occurs}(q, p\ s)$ [part 2, from right to left, from 12].
+> > > 14 $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\curlywedge$ elimination on the case 11, then $\curlyvee$ introduction].
 > > >
-> > > 14 $R(p\ s)$ [by $\curlywedge$ introduction, then $\curlyvee$ introduction, from 11 and 13].
+> > > 15 $\mathrm{Occurs}(q, p\ s)$ [part 2, from right to left, from 14].
+> > >
+> > > 16 $\mathrm{occ}(q, p\ s) = 1 \curlywedge \mathrm{Occurs}(q, p\ s)$ [by $\curlywedge$ introduction, from 13 and 15].
+> > >
+> > > 17 $R(p\ s)$ [by $\curlyvee$ introduction, from 16].
 > >
-> > > 15 **Case** $F(p, q) = 0 \curlywedge p \ne q.$
+> > > 18 **Case** $F(p, q) = 0 \curlywedge p \ne q.$
 > > >
-> > > 16 $\mathrm{occ}(q, p\ s) = \mathrm{occ}(q, s)$ [Definition 1.12, then equality, from 8 and the case 15].
+> > > 19 $\mathrm{cond}(0, 1, \mathrm{occ}(q, s)) = \mathrm{occ}(q, s)$ [Definition 1.12].
 > > >
-> > > 17 $\mathrm{Occurs}(q, p\ s) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s)$ [part 2].
+> > > 20 $\mathrm{occ}(q, p\ s) = \mathrm{occ}(q, s)$ [by $\curlywedge$ elimination on the case 18, then equality, from 9 and 19].
 > > >
-> > > 18 $\mathrm{Occurs}(q, p\ s) \Leftrightarrow \mathrm{Occurs}(q, s)$ [equivalence, from 17 and the case 15].
+> > > 21 $\mathrm{Occurs}(q, p\ s) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s)$ [part 2].
 > > >
-> > > 19 $R(p\ s)$ [equality, then equivalence, from 16, 18 and the supposition 7].
+> > > 22 $\mathrm{Occurs}(q, p\ s) \Leftrightarrow \mathrm{Occurs}(q, s)$ [by $\curlywedge$ elimination on the case 18, then equivalence, from 21].
+> > >
+> > > 23 $\mathrm{occ}(q, p\ s) = 1 \curlywedge \mathrm{Occurs}(q, s) \curlyvee \mathrm{occ}(q, p\ s) = 0 \curlywedge \sim\negthinspace \mathrm{Occurs}(q, s)$ [equality, from 20 and the supposition 8].
+> > >
+> > > 24 $R(p\ s)$ [equivalence, from 22 and 23].
 > >
-> > 20 $R(p\ s)$ [by $\curlyvee$ elimination on 9, which ends 10 and 15].
+> > 25 $R(p\ s)$ [by $\curlyvee$ elimination on 10, which ends 11 and 18].
 >
-> 21 $R(s) \Rightarrow R(p\ s)$ [by $\Rightarrow$ introduction, which ends 7].
+> 26 $R(s) \Rightarrow R(p\ s)$ [by $\Rightarrow$ introduction, which ends 8].
 
-22 $\bigwedge p \bigwedge s\ (R(s) \Rightarrow R(p\ s))$ [by $\bigwedge$ introduction, which ends 6].
+27 $\bigwedge p \bigwedge s\ (R(s) \Rightarrow R(p\ s))$ [by $\bigwedge$ introduction, which ends 7].
 
-23 $\bigwedge s\ R(s)$ [Induction on lists (§1.1), from 4 and 22].
+28 $\bigwedge s\ R(s)$ [Induction on lists (§1.1), from 5 and 27].
 
-24 $\bigwedge q \bigwedge s\ R(s)$ [by $\bigwedge$ introduction, which ends the scope of $q$]. ∎
+29 $\bigwedge q \bigwedge s\ R(s)$ [by $\bigwedge$ introduction, which ends the scope of $q$]. ∎
 
 ## 1.5 Inductive definitions
 
@@ -12146,31 +12215,35 @@ the same reason.
 
 *Proof of part 1.* Let $w$ be any list and $p$ any object. Suppose that $\mathrm{Constr}(w\ p).$
 
-1 $w\ p = w\ p\ \varepsilon$ [Lemma 1.9, part 1, then equality].
+1 $p\ \varepsilon = p$ [Lemma 1.9, part 1, with $p$ for $s$].
 
-2 $\mathrm{Follows}(p, w)$ [Definition 1.19, with $w$ for $s$ and $\varepsilon$ for $t,$ from the supposition of the proof and 1].
+2 $w\ p = w\ p\ \varepsilon$ [equality, from 1].
 
-3 We show that $\mathrm{Constr}(w).$
+3 $\mathrm{Follows}(p, w)$ [Definition 1.19, with $w$ for $s$ and $\varepsilon$ for $t,$ from the supposition of the proof and 2].
 
-> 4 **Any** lists $s$ and $t$ and any object $q.$
+4 We show that $\mathrm{Constr}(w).$
+
+> 5 **Any** lists $s$ and $t$ and any object $q.$
 >
-> > 5 **Suppose** $w = s\ q\ t.$
+> > 6 **Suppose** $w = s\ q\ t.$
 > >
-> > 6 $w\ p = s\ q\ (t\ p)$ [equality, then grouping, from the supposition 5].
+> > 7 $w\ p = (s\ q\ t)\ p$ [equality, from the supposition 6].
 > >
-> > 7 $\mathrm{Follows}(q, s)$ [Definition 1.19, with $q$ for $p$ and $t\ p$ for $t,$ from the supposition of the proof and 6].
+> > 8 $w\ p = s\ q\ (t\ p)$ [grouping, from 7].
+> >
+> > 9 $\mathrm{Follows}(q, s)$ [Definition 1.19, with $q$ for $p$ and $t\ p$ for $t,$ from the supposition of the proof and 8].
 >
-> 8 $w = s\ q\ t \Rightarrow \mathrm{Follows}(q, s)$ [by $\Rightarrow$ introduction, which ends 5].
+> 10 $w = s\ q\ t \Rightarrow \mathrm{Follows}(q, s)$ [by $\Rightarrow$ introduction, which ends 6].
 
-9 $\bigwedge s \bigwedge q \bigwedge t\ (w = s\ q\ t \Rightarrow \mathrm{Follows}(q, s))$ [by $\bigwedge$ introduction, which ends 4].
+11 $\bigwedge s \bigwedge q \bigwedge t\ (w = s\ q\ t \Rightarrow \mathrm{Follows}(q, s))$ [by $\bigwedge$ introduction, which ends 5].
 
-10 $\mathrm{Constr}(w)$ [Definition 1.19, from 9].
+12 $\mathrm{Constr}(w)$ [Definition 1.19, from 11].
 
-11 $\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w)$ [by $\curlywedge$ introduction, from 2 and 10].
+13 $\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w)$ [by $\curlywedge$ introduction, from 3 and 12].
 
-12 $\mathrm{Constr}(w\ p) \Rightarrow \mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+14 $\mathrm{Constr}(w\ p) \Rightarrow \mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
-13 $\bigwedge w \bigwedge p\ (\mathrm{Constr}(w\ p) \Rightarrow \mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w))$ [by $\bigwedge$ introduction, which ends the scope of $w$ and $p$]. ∎
+15 $\bigwedge w \bigwedge p\ (\mathrm{Constr}(w\ p) \Rightarrow \mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w))$ [by $\bigwedge$ introduction, which ends the scope of $w$ and $p$]. ∎
 
 *Approach.* Let $w\ p$ be divided at an entry. If no entry stands behind it, the entry is $p.$ Otherwise, it is an
 entry of $w,$ with the same entries before it.
@@ -12186,45 +12259,49 @@ $\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w).$
 > >
 > > > 4 **Case** $t = \varepsilon.$
 > > >
-> > > 5 $w\ p = s\ q$ [Lemma 1.9, part 1, then equality, from the supposition 2 and the case 4].
+> > > 5 $q\ \varepsilon = q$ [Lemma 1.9, part 1, with $q$ for $s$].
 > > >
-> > > 6 $w = s \curlywedge p = q$ [Lemma 1.10, part 2, with $w,$ $s$ and $q$ for $t,$ $t'$ and $p',$ from 5].
+> > > 6 $w\ p = s\ q$ [equality, from 5, the supposition 2 and the case 4].
 > > >
-> > > 7 $\mathrm{Follows}(q, s)$ [equality, from 6 and the supposition of the proof].
+> > > 7 $w = s \curlywedge p = q$ [Lemma 1.10, part 2, with $w,$ $s$ and $q$ for $t,$ $t'$ and $p',$ from 6].
+> > >
+> > > 8 $\mathrm{Follows}(q, s)$ [by $\curlywedge$ elimination on 7 and the supposition of the proof, then equality].
 > >
-> > > 8 **Case** $\bigvee p' \bigvee u\ t = p'\ u.$
+> > > 9 **Case** $\bigvee p' \bigvee u\ t = p'\ u.$
 > > >
-> > > > 9 **Some** $p'$ and $u$ such that $t = p'\ u.$
+> > > > 10 **Some** $p'$ and $u$ such that $t = p'\ u.$
 > > > >
-> > > > 10 $p'\ u \ne \varepsilon$ [Lemma 1.8, part 2].
+> > > > 11 $p'\ u \ne \varepsilon$ [Lemma 1.8, part 2].
 > > > >
-> > > > 11 $t \ne \varepsilon$ [equality, from 10 and the choice in 9].
+> > > > 12 $t \ne \varepsilon$ [equality, from 11 and the choice in 10].
 > > > >
-> > > > 12 $\bigvee t' \bigvee q'\ t = t'\ q'$ [Lemma 1.10, part 1, with $t$ for $s,$ from 11].
+> > > > 13 $\bigvee t' \bigvee q'\ t = t'\ q'$ [Lemma 1.10, part 1, with $t$ for $s,$ from 12].
 > > > >
-> > > > > 13 **Some** $t'$ and $q'$ such that $t = t'\ q'.$
+> > > > > 14 **Some** $t'$ and $q'$ such that $t = t'\ q'.$
 > > > > >
-> > > > > 14 $w\ p = (s\ q\ t')\ q'$ [equality, then grouping, from the choice in 13 and the supposition 2].
+> > > > > 15 $w\ p = s\ q\ (t'\ q')$ [equality, from the choice in 14 and the supposition 2].
 > > > > >
-> > > > > 15 $w = s\ q\ t'$ [Lemma 1.10, part 2, with $w$ and $s\ q\ t'$ for $t$ and $t',$ and $q'$ for $p',$ from 14].
+> > > > > 16 $w\ p = (s\ q\ t')\ q'$ [grouping, from 15].
 > > > > >
-> > > > > 16 $\mathrm{Follows}(q, s)$ [Definition 1.19, with $q$ for $p$ and $t'$ for $t,$ from 15 and the supposition of the proof].
+> > > > > 17 $w = s\ q\ t' \curlywedge p = q'$ [Lemma 1.10, part 2, with $w$ and $s\ q\ t'$ for $t$ and $t',$ and $q'$ for $p',$ from 16].
+> > > > >
+> > > > > 18 $\mathrm{Follows}(q, s)$ [by $\curlywedge$ elimination on 17 and the supposition of the proof, then Definition 1.19, with $q$ for $p$ and $t'$ for $t$].
 > > > >
-> > > > 17 $\mathrm{Follows}(q, s)$ [by $\bigvee$ elimination on 12, twice, which ends 13. The letters $p',$ $u,$ $t'$ and $q'$ are not free in this statement].
+> > > > 19 $\mathrm{Follows}(q, s)$ [by $\bigvee$ elimination on 13, twice, which ends 14. The letters $p',$ $u,$ $t'$ and $q'$ are not free in this statement].
 > > >
-> > > 18 $\mathrm{Follows}(q, s)$ [by $\bigvee$ elimination on the case 8, twice, which ends 9. The letters $p',$ $u,$ $t'$ and $q'$ are not free in this statement].
+> > > 20 $\mathrm{Follows}(q, s)$ [by $\bigvee$ elimination on the case 9, twice, which ends 10. The letters $p',$ $u,$ $t'$ and $q'$ are not free in this statement].
 > >
-> > 19 $\mathrm{Follows}(q, s)$ [by $\curlyvee$ elimination on 3, which ends 4 and 8].
+> > 21 $\mathrm{Follows}(q, s)$ [by $\curlyvee$ elimination on 3, which ends 4 and 9].
 >
-> 20 $w\ p = s\ q\ t \Rightarrow \mathrm{Follows}(q, s)$ [by $\Rightarrow$ introduction, which ends 2].
+> 22 $w\ p = s\ q\ t \Rightarrow \mathrm{Follows}(q, s)$ [by $\Rightarrow$ introduction, which ends 2].
 
-21 $\bigwedge s \bigwedge q \bigwedge t\ (w\ p = s\ q\ t \Rightarrow \mathrm{Follows}(q, s))$ [by $\bigwedge$ introduction, which ends 1].
+23 $\bigwedge s \bigwedge q \bigwedge t\ (w\ p = s\ q\ t \Rightarrow \mathrm{Follows}(q, s))$ [by $\bigwedge$ introduction, which ends 1].
 
-22 $\mathrm{Constr}(w\ p)$ [Definition 1.19, from 21].
+24 $\mathrm{Constr}(w\ p)$ [Definition 1.19, from 23].
 
-23 $\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w) \Rightarrow \mathrm{Constr}(w\ p)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+25 $\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w) \Rightarrow \mathrm{Constr}(w\ p)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
-24 $\bigwedge w \bigwedge p\ (\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w) \Rightarrow \mathrm{Constr}(w\ p))$ [by $\bigwedge$ introduction, which ends the scope of $w$ and $p$]. ∎
+26 $\bigwedge w \bigwedge p\ (\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w) \Rightarrow \mathrm{Constr}(w\ p))$ [by $\bigwedge$ introduction, which ends the scope of $w$ and $p$]. ∎
 
 *Approach.* Induction from the end, on $w'.$ Each entry of $w'$ also follows from the longer list $w\ w',$ by the
 condition in Definition 1.18. So it can be added at the end by part 2.
@@ -12253,7 +12330,7 @@ condition in Definition 1.18. So it can be added at the end by part 2.
 > > > > >
 > > > > > 11 $\mathrm{Constr}(w') \curlywedge \mathrm{Follows}(p, w')$ [part 1, with $w'$ for $w,$ from the supposition 10].
 > > > > >
-> > > > > 12 $\mathrm{Constr}(w\ w')$ [by $\Rightarrow$ elimination, from the supposition 9 and 11].
+> > > > > 12 $\mathrm{Constr}(w\ w')$ [by $\curlywedge$ elimination on 11, then $\Rightarrow$ elimination, from the supposition 9].
 > > > > >
 > > > > > 13 We show that $\bigwedge q\ (\mathrm{Occurs}(q, w') \Rightarrow \mathrm{Occurs}(q, w\ w')).$
 > > > > >
@@ -12269,7 +12346,7 @@ condition in Definition 1.18. So it can be added at the end by part 2.
 > > > > >
 > > > > > 19 $\bigwedge q\ (\mathrm{Occurs}(q, w') \Rightarrow \mathrm{Occurs}(q, w\ w'))$ [by $\bigwedge$ introduction, which ends 14].
 > > > > >
-> > > > > 20 $\mathrm{Follows}(p, w\ w')$ [condition in Definition 1.18, with $w'$ for $s$ and $w\ w'$ for $t,$ from 11 and 19].
+> > > > > 20 $\mathrm{Follows}(p, w\ w')$ [by $\curlywedge$ elimination on 11, then condition in Definition 1.18, with $w'$ for $s$ and $w\ w'$ for $t,$ from 19].
 > > > > >
 > > > > > 21 $\mathrm{Constr}((w\ w')\ p)$ [part 2, with $w\ w'$ for $w,$ from 12 and 20].
 > > > > >
@@ -12291,7 +12368,7 @@ condition in Definition 1.18. So it can be added at the end by part 2.
 >
 > > 30 **Suppose** $\mathrm{Constr}(w) \curlywedge \mathrm{Constr}(w').$
 > >
-> > 31 $\mathrm{Constr}(w\ w')$ [by $\bigwedge$ elimination, from 28 and the supposition 30].
+> > 31 $\mathrm{Constr}(w\ w')$ [by $\curlywedge$ elimination on the supposition 30, then $\bigwedge$ elimination, from 28].
 >
 > 32 $\mathrm{Constr}(w) \curlywedge \mathrm{Constr}(w') \Rightarrow \mathrm{Constr}(w\ w')$ [by $\Rightarrow$ introduction, which ends 30].
 
@@ -12335,89 +12412,93 @@ $\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)) \Rightarrow \b
 
 16 $\bigwedge q\ (\mathrm{Occurs}(q, \varepsilon) \Rightarrow \mathrm{Occurs}(q, \varepsilon))$ [by $\bigwedge$ introduction, which ends 13].
 
-17 $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, \varepsilon) \Rightarrow \mathrm{Occurs}(q, w)))$ [by $\curlywedge$ introduction, then $\bigvee$ introduction, with $\varepsilon$ for $w,$ from 11 and 16].
+17 $\mathrm{Constr}(\varepsilon) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, \varepsilon) \Rightarrow \mathrm{Occurs}(q, \varepsilon))$ [by $\curlywedge$ introduction, from 11 and 16].
 
-18 $R(\varepsilon)$ [by $\Rightarrow$ introduction, from 17].
+18 $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, \varepsilon) \Rightarrow \mathrm{Occurs}(q, w)))$ [by $\bigvee$ introduction, with $\varepsilon$ for $w,$ from 17].
 
-19 *Step.*
+19 $R(\varepsilon)$ [by $\Rightarrow$ introduction, from 18].
 
-> 20 **Any** object $p$ and any list $s.$
+20 *Step.*
+
+> 21 **Any** object $p$ and any list $s.$
 >
-> > 21 **Suppose** $R(s)$ (the induction hypothesis).
+> > 22 **Suppose** $R(s)$ (the induction hypothesis).
 > >
-> > > 22 **Suppose** $\bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Ind}(q)).$
+> > > 23 **Suppose** $\bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Ind}(q)).$
 > > >
-> > > 23 We show that $\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)).$
+> > > 24 We show that $\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)).$
 > > >
-> > > > 24 **Any** object $q.$
+> > > > 25 **Any** object $q.$
 > > > >
-> > > > > 25 **Suppose** $\mathrm{Occurs}(q, s).$
+> > > > > 26 **Suppose** $\mathrm{Occurs}(q, s).$
 > > > > >
-> > > > > 26 $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\curlyvee$ introduction, from the supposition 25].
+> > > > > 27 $p = q \curlyvee \mathrm{Occurs}(q, s)$ [by $\curlyvee$ introduction, from the supposition 26].
 > > > > >
-> > > > > 27 $\mathrm{Occurs}(q, p\ s)$ [Lemma 1.13, part 2, from right to left, from 26].
+> > > > > 28 $\mathrm{Occurs}(q, p\ s)$ [Lemma 1.13, part 2, from right to left, from 27].
 > > > > >
-> > > > > 28 $\mathrm{Ind}(q)$ [by $\bigwedge$ elimination, from the supposition 22 and 27].
+> > > > > 29 $\mathrm{Ind}(q)$ [by $\bigwedge$ elimination, from the supposition 23 and 28].
 > > > >
-> > > > 29 $\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)$ [by $\Rightarrow$ introduction, which ends 25].
+> > > > 30 $\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)$ [by $\Rightarrow$ introduction, which ends 26].
 > > >
-> > > 30 $\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q))$ [by $\bigwedge$ introduction, which ends 24].
+> > > 31 $\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q))$ [by $\bigwedge$ introduction, which ends 25].
 > > >
-> > > 31 $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, w)))$ [by $\Rightarrow$ elimination, from the supposition 21 and 30].
+> > > 32 $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, w)))$ [by $\Rightarrow$ elimination, from the supposition 22 and 31].
 > > >
-> > > > 32 **Some** $w$ such that $\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, w)).$
+> > > > 33 **Some** $w$ such that $\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, w)).$
 > > > >
-> > > > 33 $p = p$ [equality], so $p = p \curlyvee \mathrm{Occurs}(p, s)$ [by $\curlyvee$ introduction], so $\mathrm{Occurs}(p, p\ s)$ [Lemma 1.13, part 2, from right to left, with $p$ for $q$].
+> > > > 34 $p = p$ [equality], so $p = p \curlyvee \mathrm{Occurs}(p, s)$ [by $\curlyvee$ introduction], so $\mathrm{Occurs}(p, p\ s)$ [Lemma 1.13, part 2, from right to left, with $p$ for $q$].
 > > > >
-> > > > 34 $\mathrm{Ind}(p)$ [by $\bigwedge$ elimination, from the supposition 22 and 33].
+> > > > 35 $\mathrm{Ind}(p)$ [by $\bigwedge$ elimination, from the supposition 23 and 34].
 > > > >
-> > > > 35 $\bigvee w'\ (\mathrm{Constr}(w') \curlywedge \mathrm{Occurs}(p, w'))$ [Definition 1.19, from 34].
+> > > > 36 $\bigvee w'\ (\mathrm{Constr}(w') \curlywedge \mathrm{Occurs}(p, w'))$ [Definition 1.19, from 35].
 > > > >
-> > > > > 36 **Some** $w'$ such that $\mathrm{Constr}(w') \curlywedge \mathrm{Occurs}(p, w').$
+> > > > > 37 **Some** $w'$ such that $\mathrm{Constr}(w') \curlywedge \mathrm{Occurs}(p, w').$
 > > > > >
-> > > > > 37 $\mathrm{Constr}(w\ w')$ [part 3, from the choice in 32 and the choice in 36].
+> > > > > 38 $\mathrm{Constr}(w\ w')$ [by $\curlywedge$ elimination on the choice in 33 and the choice in 37, then part 3].
 > > > > >
-> > > > > 38 We show that $\bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w\ w')).$
+> > > > > 39 We show that $\bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w\ w')).$
 > > > > >
-> > > > > > 39 **Any** object $q.$
+> > > > > > 40 **Any** object $q.$
 > > > > > >
-> > > > > > > 40 **Suppose** $\mathrm{Occurs}(q, p\ s).$
+> > > > > > > 41 **Suppose** $\mathrm{Occurs}(q, p\ s).$
 > > > > > > >
-> > > > > > > 41 $p = q \curlyvee \mathrm{Occurs}(q, s)$ [Lemma 1.13, part 2, from left to right, from the supposition 40].
+> > > > > > > 42 $p = q \curlyvee \mathrm{Occurs}(q, s)$ [Lemma 1.13, part 2, from left to right, from the supposition 41].
 > > > > > > >
-> > > > > > > > 42 **Case** $p = q.$
+> > > > > > > > 43 **Case** $p = q.$
 > > > > > > > >
-> > > > > > > > 43 $\mathrm{Occurs}(q, w')$ [equality, from the choice in 36 and the case 42].
+> > > > > > > > 44 $\mathrm{Occurs}(q, w')$ [by $\curlywedge$ elimination on the choice in 37, then equality, from the case 43].
 > > > > > > > >
-> > > > > > > > 44 $\mathrm{Occurs}(q, w) \curlyvee \mathrm{Occurs}(q, w')$ [by $\curlyvee$ introduction, from 43].
+> > > > > > > > 45 $\mathrm{Occurs}(q, w) \curlyvee \mathrm{Occurs}(q, w')$ [by $\curlyvee$ introduction, from 44].
 > > > > > > >
-> > > > > > > > 45 **Case** $\mathrm{Occurs}(q, s).$
+> > > > > > > > 46 **Case** $\mathrm{Occurs}(q, s).$
 > > > > > > > >
-> > > > > > > > 46 $\mathrm{Occurs}(q, w)$ [by $\bigwedge$ elimination, from the choice in 32 and the case 45].
+> > > > > > > > 47 $\mathrm{Occurs}(q, w)$ [by $\curlywedge$ elimination on the choice in 33, then $\bigwedge$ elimination, from the case 46].
 > > > > > > > >
-> > > > > > > > 47 $\mathrm{Occurs}(q, w) \curlyvee \mathrm{Occurs}(q, w')$ [by $\curlyvee$ introduction, from 46].
+> > > > > > > > 48 $\mathrm{Occurs}(q, w) \curlyvee \mathrm{Occurs}(q, w')$ [by $\curlyvee$ introduction, from 47].
 > > > > > > >
-> > > > > > > 48 $\mathrm{Occurs}(q, w) \curlyvee \mathrm{Occurs}(q, w')$ [by $\curlyvee$ elimination on 41, which ends 42 and 45].
+> > > > > > > 49 $\mathrm{Occurs}(q, w) \curlyvee \mathrm{Occurs}(q, w')$ [by $\curlyvee$ elimination on 42, which ends 43 and 46].
 > > > > > > >
-> > > > > > > 49 $\mathrm{Occurs}(q, w\ w')$ [Lemma 1.13, part 3, from right to left, with $w$ and $w'$ for $s$ and $t,$ from 48].
+> > > > > > > 50 $\mathrm{Occurs}(q, w\ w')$ [Lemma 1.13, part 3, from right to left, with $w$ and $w'$ for $s$ and $t,$ from 49].
 > > > > > >
-> > > > > > 50 $\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w\ w')$ [by $\Rightarrow$ introduction, which ends 40].
+> > > > > > 51 $\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w\ w')$ [by $\Rightarrow$ introduction, which ends 41].
 > > > > >
-> > > > > 51 $\bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w\ w'))$ [by $\bigwedge$ introduction, which ends 39].
+> > > > > 52 $\bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w\ w'))$ [by $\bigwedge$ introduction, which ends 40].
 > > > > >
-> > > > > 52 $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w)))$ [by $\curlywedge$ introduction, then $\bigvee$ introduction, with $w\ w'$ for $w,$ from 37 and 51].
+> > > > > 53 $\mathrm{Constr}(w\ w') \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w\ w'))$ [by $\curlywedge$ introduction, from 38 and 52].
+> > > > >
+> > > > > 54 $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w)))$ [by $\bigvee$ introduction, with $w\ w'$ for $w,$ from 53].
 > > > >
-> > > > 53 $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w)))$ [by $\bigvee$ elimination on 35, which ends 36. The letters $w$ and $w'$ are not free in this statement].
+> > > > 55 $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w)))$ [by $\bigvee$ elimination on 36, which ends 37. The letters $w$ and $w'$ are not free in this statement].
 > > >
-> > > 54 $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w)))$ [by $\bigvee$ elimination on 31, which ends 32. The letters $w$ and $w'$ are not free in this statement].
+> > > 56 $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, p\ s) \Rightarrow \mathrm{Occurs}(q, w)))$ [by $\bigvee$ elimination on 32, which ends 33. The letters $w$ and $w'$ are not free in this statement].
 > >
-> > 55 $R(p\ s)$ [by $\Rightarrow$ introduction, which ends 22].
+> > 57 $R(p\ s)$ [by $\Rightarrow$ introduction, which ends 23].
 >
-> 56 $R(s) \Rightarrow R(p\ s)$ [by $\Rightarrow$ introduction, which ends 21].
+> 58 $R(s) \Rightarrow R(p\ s)$ [by $\Rightarrow$ introduction, which ends 22].
 
-57 $\bigwedge p \bigwedge s\ (R(s) \Rightarrow R(p\ s))$ [by $\bigwedge$ introduction, which ends 20].
+59 $\bigwedge p \bigwedge s\ (R(s) \Rightarrow R(p\ s))$ [by $\bigwedge$ introduction, which ends 21].
 
-58 $\bigwedge s\ R(s)$ [Induction on lists (§1.1), from 18 and 57]. ∎
+60 $\bigwedge s\ R(s)$ [Induction on lists (§1.1), from 19 and 59]. ∎
 
 *Approach.* An entry of $s$ is also an entry of $w,$ with the same entries before it.
 
@@ -12428,19 +12509,21 @@ $\mathrm{Constr}(w) \curlywedge w = s\ p\ t.$
 >
 > > 2 **Suppose** $s = s'\ q\ t'.$
 > >
-> > 3 $w = s'\ q\ (t'\ p\ t)$ [equality, then grouping, from the supposition of the proof and the supposition 2].
+> > 3 $w = (s'\ q\ t')\ p\ t$ [by $\curlywedge$ elimination on the supposition of the proof, then equality, from the supposition 2].
 > >
-> > 4 $\mathrm{Follows}(q, s')$ [Definition 1.19, with $s',$ $q$ and $t'\ p\ t$ for $s,$ $p$ and $t,$ from 3 and the supposition of the proof].
+> > 4 $w = s'\ q\ (t'\ p\ t)$ [grouping, from 3].
+> >
+> > 5 $\mathrm{Follows}(q, s')$ [by $\curlywedge$ elimination on the supposition of the proof, then Definition 1.19, with $s',$ $q$ and $t'\ p\ t$ for $s,$ $p$ and $t,$ from 4].
 >
-> 5 $s = s'\ q\ t' \Rightarrow \mathrm{Follows}(q, s')$ [by $\Rightarrow$ introduction, which ends 2].
+> 6 $s = s'\ q\ t' \Rightarrow \mathrm{Follows}(q, s')$ [by $\Rightarrow$ introduction, which ends 2].
 
-6 $\bigwedge s' \bigwedge q \bigwedge t'\ (s = s'\ q\ t' \Rightarrow \mathrm{Follows}(q, s'))$ [by $\bigwedge$ introduction, which ends 1].
+7 $\bigwedge s' \bigwedge q \bigwedge t'\ (s = s'\ q\ t' \Rightarrow \mathrm{Follows}(q, s'))$ [by $\bigwedge$ introduction, which ends 1].
 
-7 $\mathrm{Constr}(s)$ [Definition 1.19, from 6].
+8 $\mathrm{Constr}(s)$ [Definition 1.19, from 7].
 
-8 $\mathrm{Constr}(w) \curlywedge w = s\ p\ t \Rightarrow \mathrm{Constr}(s)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+9 $\mathrm{Constr}(w) \curlywedge w = s\ p\ t \Rightarrow \mathrm{Constr}(s)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
-9 $\bigwedge w \bigwedge s \bigwedge p \bigwedge t\ (\mathrm{Constr}(w) \curlywedge w = s\ p\ t \Rightarrow \mathrm{Constr}(s))$ [by $\bigwedge$ introduction, which ends the scope of $w,$ $s,$ $t$ and $p$]. ∎
+10 $\bigwedge w \bigwedge s \bigwedge p \bigwedge t\ (\mathrm{Constr}(w) \curlywedge w = s\ p\ t \Rightarrow \mathrm{Constr}(s))$ [by $\bigwedge$ introduction, which ends the scope of $w,$ $s,$ $t$ and $p$]. ∎
 
 **Lemma 1.15 (what an inductive definition allows us to conclude).** Let an inductive definition be given.
 
@@ -12459,13 +12542,13 @@ $\mathrm{Constr}(w) \curlywedge w = s\ p\ t.$
 *Proof of part 1.* Let $p$ be any object and $s$ any list. Suppose that
 $\mathrm{Follows}(p, s) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)).$
 
-1 $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, w)))$ [Lemma 1.14, part 4, from the supposition of the proof].
+1 $\bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, w)))$ [by $\curlywedge$ elimination on the supposition of the proof, then Lemma 1.14, part 4].
 
 > 2 **Some** $w$ such that $\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, w)).$
 >
-> 3 $\mathrm{Follows}(p, w)$ [condition in Definition 1.18, with $w$ for $t,$ from the choice in 2 and the supposition of the proof].
+> 3 $\mathrm{Follows}(p, w)$ [by $\curlywedge$ elimination on the choice in 2 and the supposition of the proof, then condition in Definition 1.18, with $w$ for $t,$].
 >
-> 4 $\mathrm{Constr}(w\ p)$ [Lemma 1.14, part 2, from the choice in 2 and 3].
+> 4 $\mathrm{Constr}(w\ p)$ [by $\curlywedge$ elimination on the choice in 2, then Lemma 1.14, part 2, from 3].
 >
 > 5 $p = p$ [equality], so $\mathrm{Occurs}(p, w) \curlyvee p = p$ [by $\curlyvee$ introduction], so $\mathrm{Occurs}(p, w\ p)$ [Lemma 1.13, part 4, from right to left, with $w$ for $s$ and $p$ for $q$].
 >
@@ -12488,13 +12571,13 @@ Let $p$ be any object. Suppose that $\mathrm{Ind}(p).$
 
 > 2 **Some** $w$ such that $\mathrm{Constr}(w) \curlywedge \mathrm{Occurs}(p, w).$
 >
-> 3 $\bigvee s \bigvee t\ w = s\ p\ t$ [Definition 1.17, from the choice in 2].
+> 3 $\bigvee s \bigvee t\ w = s\ p\ t$ [by $\curlywedge$ elimination on the choice in 2, then Definition 1.17].
 >
 > > 4 **Some** $s$ and $t$ such that $w = s\ p\ t.$
 > >
-> > 5 $\mathrm{Follows}(p, s)$ [Definition 1.19, from the choice in 2 and the choice in 4].
+> > 5 $\mathrm{Follows}(p, s)$ [by $\curlywedge$ elimination on the choice in 2, then Definition 1.19, from the choice in 4].
 > >
-> > 6 $\mathrm{Constr}(s)$ [Lemma 1.14, part 5, from the choice in 2 and the choice in 4].
+> > 6 $\mathrm{Constr}(s)$ [by $\curlywedge$ elimination on the choice in 2, then Lemma 1.14, part 5, from the choice in 4].
 > >
 > > 7 We show that $\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)).$
 > >
@@ -12508,15 +12591,17 @@ Let $p$ be any object. Suppose that $\mathrm{Ind}(p).$
 > >
 > > 12 $\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q))$ [by $\bigwedge$ introduction, which ends 8].
 > >
-> > 13 $R$ [by $\curlywedge$ introduction, then $\bigvee$ introduction, from 5 and 12].
+> > 13 $\mathrm{Follows}(p, s) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q))$ [by $\curlywedge$ introduction, from 5 and 12].
+> >
+> > 14 $R$ [by $\bigvee$ introduction, from 13].
 >
-> 14 $R$ [by $\bigvee$ elimination on 3, twice, which ends 4. The letters $w,$ $s$ and $t$ are not free in this statement].
+> 15 $R$ [by $\bigvee$ elimination on 3, twice, which ends 4. The letters $w,$ $s$ and $t$ are not free in this statement].
 
-15 $R$ [by $\bigvee$ elimination on 1, which ends 2. The letters $w,$ $s$ and $t$ are not free in this statement].
+16 $R$ [by $\bigvee$ elimination on 1, which ends 2. The letters $w,$ $s$ and $t$ are not free in this statement].
 
-16 $\mathrm{Ind}(p) \Rightarrow R$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+17 $\mathrm{Ind}(p) \Rightarrow R$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
-17 $\bigwedge p\ (\mathrm{Ind}(p) \Rightarrow R)$ [by $\bigwedge$ introduction, which ends the scope of $p$]. ∎
+18 $\bigwedge p\ (\mathrm{Ind}(p) \Rightarrow R)$ [by $\bigwedge$ introduction, which ends the scope of $p$]. ∎
 
 *Approach.* We prove by induction from the end that all entries of a construction have the property $Q.$ The last
 entry follows from the entries before it, which have the property by the induction hypothesis.
@@ -12552,7 +12637,7 @@ Suppose that $P.$ The proof is by induction from the end (Lemma 1.11) for the pr
 > > >
 > > > 14 $\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w)$ [Lemma 1.14, part 1, from the supposition 13].
 > > >
-> > > 15 $\bigwedge q\ (\mathrm{Occurs}(q, w) \Rightarrow Q(q))$ [by $\Rightarrow$ elimination, from the supposition 12 and 14].
+> > > 15 $\bigwedge q\ (\mathrm{Occurs}(q, w) \Rightarrow Q(q))$ [by $\curlywedge$ elimination on 14, then $\Rightarrow$ elimination, from the supposition 12].
 > > >
 > > > 16 We show that $\bigwedge q\ (\mathrm{Occurs}(q, w) \Rightarrow \mathrm{Ind}(q) \curlywedge Q(q)).$
 > > >
@@ -12560,7 +12645,7 @@ Suppose that $P.$ The proof is by induction from the end (Lemma 1.11) for the pr
 > > > >
 > > > > > 18 **Suppose** $\mathrm{Occurs}(q, w).$
 > > > > >
-> > > > > 19 $\mathrm{Ind}(q)$ [Definition 1.19, with the construction $w,$ from 14 and the supposition 18].
+> > > > > 19 $\mathrm{Ind}(q)$ [by $\curlywedge$ elimination on 14, then Definition 1.19, with the construction $w,$ from the supposition 18].
 > > > > >
 > > > > > 20 $Q(q)$ [by $\bigwedge$ elimination, from 15 and the supposition 18].
 > > > > >
@@ -12570,7 +12655,7 @@ Suppose that $P.$ The proof is by induction from the end (Lemma 1.11) for the pr
 > > >
 > > > 23 $\bigwedge q\ (\mathrm{Occurs}(q, w) \Rightarrow \mathrm{Ind}(q) \curlywedge Q(q))$ [by $\bigwedge$ introduction, which ends 17].
 > > >
-> > > 24 $Q(p)$ [by $\bigwedge$ elimination, with $w$ for $s,$ from the supposition of the proof, 14 and 23].
+> > > 24 $Q(p)$ [by $\curlywedge$ elimination on 14, then $\bigwedge$ elimination, with $w$ for $s,$ from the supposition of the proof and 23].
 > > >
 > > > 25 We show that $\bigwedge q\ (\mathrm{Occurs}(q, w\ p) \Rightarrow Q(q)).$
 > > >
@@ -12610,9 +12695,9 @@ Suppose that $P.$ The proof is by induction from the end (Lemma 1.11) for the pr
 > >
 > > > 43 **Some** $w$ such that $\mathrm{Constr}(w) \curlywedge \mathrm{Occurs}(p, w).$
 > > >
-> > > 44 $\bigwedge q\ (\mathrm{Occurs}(q, w) \Rightarrow Q(q))$ [by $\bigwedge$ elimination, from 39 and the choice in 43].
+> > > 44 $\bigwedge q\ (\mathrm{Occurs}(q, w) \Rightarrow Q(q))$ [by $\curlywedge$ elimination on the choice in 43, then $\bigwedge$ elimination, from 39].
 > > >
-> > > 45 $Q(p)$ [by $\bigwedge$ elimination, from 44 and the choice in 43].
+> > > 45 $Q(p)$ [by $\curlywedge$ elimination on the choice in 43, then $\bigwedge$ elimination, from 44].
 > >
 > > 46 $Q(p)$ [by $\bigvee$ elimination on 42, which ends 43. The letter $w$ is not free in this statement].
 >

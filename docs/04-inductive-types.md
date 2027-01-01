@@ -563,37 +563,45 @@ $\bigwedge e \bigwedge a\ \mathrm{app}(e, w\ a) = (\mathrm{app}(e, w)\ a).$
 
 > 2 **Any** expressions $e$ and $a.$
 >
-> 3 $\mathrm{app}(e, \varepsilon\ a) = \mathrm{app}((e\ a), \varepsilon)$ [Definition 1.16, definition of $\mathrm{app},$ then equality].
+> 3 $\varepsilon\ a = a :: \varepsilon$ [Definition 1.16].
 >
-> 4 $\mathrm{app}((e\ a), \varepsilon) = (e\ a) \curlywedge \mathrm{app}(e, \varepsilon) = e$ [definition of $\mathrm{app},$ twice].
+> 4 $\mathrm{app}(e, a :: \varepsilon) = \mathrm{app}((e\ a), \varepsilon)$ [definition of $\mathrm{app}$].
 >
-> 5 $\mathrm{app}(e, \varepsilon\ a) = (\mathrm{app}(e, \varepsilon)\ a)$ [equality, from 3 and 4].
-
-6 $Q(\varepsilon)$ [by $\bigwedge$ introduction, which ends 2].
-
-7 *Step.*
-
-> 8 **Any** expression $b$ and any list of expressions $w.$
+> 5 $\mathrm{app}(e, \varepsilon\ a) = \mathrm{app}((e\ a), \varepsilon)$ [equality, from 3 and 4].
 >
-> > 9 **Suppose** $Q(w)$ (the induction hypothesis).
+> 6 $\mathrm{app}((e\ a), \varepsilon) = (e\ a)$ and $\mathrm{app}(e, \varepsilon) = e$ [definition of $\mathrm{app},$ twice].
+>
+> 7 $\mathrm{app}(e, \varepsilon\ a) = (\mathrm{app}(e, \varepsilon)\ a)$ [equality, from 5 and 6].
+
+8 $Q(\varepsilon)$ [by $\bigwedge$ introduction, which ends 2].
+
+9 *Step.*
+
+> 10 **Any** expression $b$ and any list of expressions $w.$
+>
+> > 11 **Suppose** $Q(w)$ (the induction hypothesis).
 > >
-> > > 10 **Any** expressions $e$ and $a.$
+> > > 12 **Any** expressions $e$ and $a.$
 > > >
-> > > 11 $\mathrm{app}(e, (b :: w)\ a) = \mathrm{app}((e\ b), w\ a)$ [Definition 1.16, definition of $\mathrm{app},$ then equality].
+> > > 13 $(b :: w)\ a = b :: (w\ a)$ [Definition 1.16].
 > > >
-> > > 12 $\mathrm{app}((e\ b), w\ a) = (\mathrm{app}((e\ b), w)\ a)$ [by $\bigwedge$ elimination, with $(e\ b)$ for $e,$ from the supposition 9].
+> > > 14 $\mathrm{app}(e, b :: (w\ a)) = \mathrm{app}((e\ b), w\ a)$ [definition of $\mathrm{app}$].
 > > >
-> > > 13 $\mathrm{app}(e, b :: w) = \mathrm{app}((e\ b), w)$ [definition of $\mathrm{app}$].
+> > > 15 $\mathrm{app}(e, (b :: w)\ a) = \mathrm{app}((e\ b), w\ a)$ [equality, from 13 and 14].
 > > >
-> > > 14 $\mathrm{app}(e, (b :: w)\ a) = (\mathrm{app}(e, b :: w)\ a)$ [equality, from 11, 12 and 13].
+> > > 16 $\mathrm{app}((e\ b), w\ a) = (\mathrm{app}((e\ b), w)\ a)$ [by $\bigwedge$ elimination, with $(e\ b)$ for $e,$ from the supposition 11].
+> > >
+> > > 17 $\mathrm{app}(e, b :: w) = \mathrm{app}((e\ b), w)$ [definition of $\mathrm{app}$].
+> > >
+> > > 18 $\mathrm{app}(e, (b :: w)\ a) = (\mathrm{app}(e, b :: w)\ a)$ [equality, from 15, 16 and 17].
 > >
-> > 15 $Q(b :: w)$ [by $\bigwedge$ introduction, which ends 10].
+> > 19 $Q(b :: w)$ [by $\bigwedge$ introduction, which ends 12].
 >
-> 16 $Q(w) \Rightarrow Q(b :: w)$ [by $\Rightarrow$ introduction, which ends 9].
+> 20 $Q(w) \Rightarrow Q(b :: w)$ [by $\Rightarrow$ introduction, which ends 11].
 
-17 $\bigwedge b \bigwedge w\ (Q(w) \Rightarrow Q(b :: w))$ [by $\bigwedge$ introduction, which ends 8].
+21 $\bigwedge b \bigwedge w\ (Q(w) \Rightarrow Q(b :: w))$ [by $\bigwedge$ introduction, which ends 10].
 
-18 $\bigwedge w\ Q(w)$ [Induction on lists (§1.1), from 6 and 17]. ∎
+22 $\bigwedge w\ Q(w)$ [Induction on lists (§1.1), from 8 and 21]. ∎
 
 *Approach.* Induction from the end, because part 1 separates the last argument. If one list is empty and the other one
 is not, a constructor symbol would be an application. If both have a last argument, it is removed from both sides.
@@ -607,99 +615,163 @@ for the property $Q(w).$
 
 2 $\bigwedge a \bigwedge b\ (\mathsf c_j \ne (a\ b) \curlywedge \mathsf c_l \ne (a\ b))$ [Lemma 2.2, parts 2 and 3].
 
-3 *Base.*
+3 *An application to a list of arguments is an application.*
 
-> 4 **Any** list of expressions $w'.$
+> 4 **Any** expressions $f$ and $g$ and any list of expressions $t.$
 >
-> > 5 **Suppose** $\mathrm{app}(e, \varepsilon) = \mathrm{app}(e', w').$
-> >
-> > 6 $e = \mathrm{app}(e', w')$ [definition of $\mathrm{app},$ then equality, from the supposition 5].
-> >
-> > 7 $w' = \varepsilon \curlyvee \bigvee t \bigvee a\ w' = t\ a$ [Lemma 1.8, part 1, and Lemma 1.10, part 1].
-> >
-> > > 8 **Case** $w' = \varepsilon.$
-> > >
-> > > 9 $e = e'$ [definition of $\mathrm{app},$ then equality, from 6 and the case 8].
-> > >
-> > > 10 $\mathsf c_j = \mathsf c_l \curlywedge M = M'$ [Lemma 2.2, part 4, from 9].
-> > >
-> > > 11 $j = l \curlywedge M = M' \curlywedge \varepsilon = w'$ [Symbols (§1.1), equality, then $\curlywedge$ introduction, from 10 and the case 8].
-> >
-> > > 12 **Case** $\bigvee t \bigvee a\ w' = t\ a.$
-> > >
-> > > > 13 **Some** $t$ and $a$ such that $w' = t\ a.$
-> > > >
-> > > > 14 $e = (\mathrm{app}(e', t)\ a)$ [part 1, then equality, from 6 and the choice in 13].
-> > > >
-> > > > 15 $\mathsf c_j = \mathrm{app}(e', t)$ [Lemma 2.2, part 4, from 14].
-> > > >
-> > > > 16 $\bigvee b \bigvee d\ \mathrm{app}(e', t) = (b\ d)$ [definition of $\mathrm{app}$ if $t$ is $\varepsilon,$ and Lemma 1.10, part 1, and part 1 of this lemma otherwise].
-> > > >
-> > > > 17 $\sharp$ [by $\Rightarrow$ elimination, from 2, 15 and 16].
-> > > >
-> > > > 18 $j = l \curlywedge M = M' \curlywedge \varepsilon = w'$ [by $\sharp$ elimination, from 17].
-> > >
-> > > 19 $j = l \curlywedge M = M' \curlywedge \varepsilon = w'$ [by $\bigvee$ elimination on the case 12, twice, which ends 13. The letters $t$ and $a$ are not free in this statement].
-> >
-> > 20 $j = l \curlywedge M = M' \curlywedge \varepsilon = w'$ [by $\curlyvee$ elimination on 7, which ends 8 and 12].
+> 5 $t = \varepsilon \curlyvee \bigvee u \bigvee a\ t = u\ a$ [Lemma 1.8, part 1, and Lemma 1.10, part 1].
 >
-> 21 $\mathrm{app}(e, \varepsilon) = \mathrm{app}(e', w') \Rightarrow j = l \curlywedge M = M' \curlywedge \varepsilon = w'$ [by $\Rightarrow$ introduction, which ends 5].
-
-22 $Q(\varepsilon)$ [by $\bigwedge$ introduction, which ends 4].
-
-23 *Step.*
-
-> 24 **Any** list of expressions $w$ and any expression $a.$
->
-> > 25 **Suppose** $Q(w)$ (the induction hypothesis).
+> > 6 **Case** $t = \varepsilon.$
 > >
-> > > 26 **Any** list of expressions $w'.$
-> > >
-> > > > 27 **Suppose** $\mathrm{app}(e, w\ a) = \mathrm{app}(e', w').$
-> > > >
-> > > > 28 $(\mathrm{app}(e, w)\ a) = \mathrm{app}(e', w')$ [part 1, then equality, from the supposition 27].
-> > > >
-> > > > 29 $w' = \varepsilon \curlyvee \bigvee t \bigvee b\ w' = t\ b$ [Lemma 1.8, part 1, and Lemma 1.10, part 1].
-> > > >
-> > > > > 30 **Case** $w' = \varepsilon.$
-> > > > >
-> > > > > 31 $(\mathrm{app}(e, w)\ a) = e'$ [definition of $\mathrm{app},$ then equality, from 28 and the case 30].
-> > > > >
-> > > > > 32 $\mathrm{app}(e, w) = \mathsf c_l$ [Lemma 2.2, part 4, from 31].
-> > > > >
-> > > > > 33 $\bigvee b \bigvee d\ \mathrm{app}(e, w) = (b\ d)$ [definition of $\mathrm{app}$ if $w$ is $\varepsilon,$ and Lemma 1.10, part 1, and part 1 of this lemma otherwise].
-> > > > >
-> > > > > 34 $\sharp$ [by $\Rightarrow$ elimination, from 2, 32 and 33].
-> > > > >
-> > > > > 35 $j = l \curlywedge M = M' \curlywedge w\ a = w'$ [by $\sharp$ elimination, from 34].
-> > > >
-> > > > > 36 **Case** $\bigvee t \bigvee b\ w' = t\ b.$
-> > > > >
-> > > > > > 37 **Some** $t$ and $b$ such that $w' = t\ b.$
-> > > > > >
-> > > > > > 38 $(\mathrm{app}(e, w)\ a) = (\mathrm{app}(e', t)\ b)$ [part 1, then equality, from 28 and the choice in 37].
-> > > > > >
-> > > > > > 39 $\mathrm{app}(e, w) = \mathrm{app}(e', t) \curlywedge a = b$ [Lemma 2.2, part 4, from 38].
-> > > > > >
-> > > > > > 40 $j = l \curlywedge M = M' \curlywedge w = t$ [by $\bigwedge$ elimination, with $t$ for $w',$ from the supposition 25 and 39].
-> > > > > >
-> > > > > > 41 $j = l \curlywedge M = M' \curlywedge w\ a = w'$ [equality, then $\curlywedge$ introduction, from 39, 40 and the choice in 37].
-> > > > >
-> > > > > 42 $j = l \curlywedge M = M' \curlywedge w\ a = w'$ [by $\bigvee$ elimination on the case 36, twice, which ends 37. The letters $t$ and $b$ are not free in this statement].
-> > > >
-> > > > 43 $j = l \curlywedge M = M' \curlywedge w\ a = w'$ [by $\curlyvee$ elimination on 29, which ends 30 and 36].
-> > >
-> > > 44 $\mathrm{app}(e, w\ a) = \mathrm{app}(e', w') \Rightarrow j = l \curlywedge M = M' \curlywedge w\ a = w'$ [by $\Rightarrow$ introduction, which ends 27].
+> > 7 $\mathrm{app}((f\ g), \varepsilon) = (f\ g)$ [definition of $\mathrm{app}$].
 > >
-> > 45 $Q(w\ a)$ [by $\bigwedge$ introduction, which ends 26].
+> > 8 $\mathrm{app}((f\ g), t) = (f\ g)$ [equality, from 7 and the case 6].
+> >
+> > 9 $\bigvee b \bigvee d\ \mathrm{app}((f\ g), t) = (b\ d)$ [by $\bigvee$ introduction, twice, with $f$ for $b$ and $g$ for $d,$ from 8].
 >
-> 46 $Q(w) \Rightarrow Q(w\ a)$ [by $\Rightarrow$ introduction, which ends 25].
+> > 10 **Case** $\bigvee u \bigvee a\ t = u\ a.$
+> >
+> > > 11 **Some** $u$ and $a$ such that $t = u\ a.$
+> > >
+> > > 12 $\mathrm{app}((f\ g), u\ a) = (\mathrm{app}((f\ g), u)\ a)$ [part 1, with $(f\ g)$ for $e$ and $u$ for $w$].
+> > >
+> > > 13 $\mathrm{app}((f\ g), t) = (\mathrm{app}((f\ g), u)\ a)$ [equality, from 12 and the choice in 11].
+> > >
+> > > 14 $\bigvee b \bigvee d\ \mathrm{app}((f\ g), t) = (b\ d)$ [by $\bigvee$ introduction, twice, with $\mathrm{app}((f\ g), u)$ for $b$ and $a$ for $d,$ from 13].
+> >
+> > 15 $\bigvee b \bigvee d\ \mathrm{app}((f\ g), t) = (b\ d)$ [by $\bigvee$ elimination on the case 10, twice, which ends 11. The letters $u$ and $a$ are not free in this statement].
+>
+> 16 $\bigvee b \bigvee d\ \mathrm{app}((f\ g), t) = (b\ d)$ [by $\curlyvee$ elimination on 5, which ends 6 and 10].
 
-47 $\bigwedge w \bigwedge a\ (Q(w) \Rightarrow Q(w\ a))$ [by $\bigwedge$ introduction, which ends 24].
+17 $\bigwedge f \bigwedge g \bigwedge t \bigvee b \bigvee d\ \mathrm{app}((f\ g), t) = (b\ d)$ [by $\bigwedge$ introduction, which ends 4].
 
-48 $\bigwedge w\ Q(w)$ [Lemma 1.11, from 22 and 47].
+18 *Base.*
 
-49 $\bigwedge j \bigwedge l \bigwedge M \bigwedge M' \bigwedge w\ Q(w)$ [by $\bigwedge$ introduction, which ends the scope of $j,$ $l,$ $M$ and $M'$]. ∎
+> 19 **Any** list of expressions $w'.$
+>
+> > 20 **Suppose** $\mathrm{app}(e, \varepsilon) = \mathrm{app}(e', w').$
+> >
+> > 21 $\mathrm{app}(e, \varepsilon) = e$ [definition of $\mathrm{app}$].
+> >
+> > 22 $e = \mathrm{app}(e', w')$ [equality, from 21 and the supposition 20].
+> >
+> > 23 $w' = \varepsilon \curlyvee \bigvee t \bigvee a\ w' = t\ a$ [Lemma 1.8, part 1, and Lemma 1.10, part 1].
+> >
+> > > 24 **Case** $w' = \varepsilon.$
+> > >
+> > > 25 $\mathrm{app}(e', \varepsilon) = e'$ [definition of $\mathrm{app}$].
+> > >
+> > > 26 $e = e'$ [equality, from 22, 25 and the case 24].
+> > >
+> > > 27 $\mathsf c_j = \mathsf c_l \curlywedge M = M'$ [Lemma 2.2, part 4, from 26].
+> > >
+> > > 28 $j = l$ [by $\curlywedge$ elimination on 27, then Symbols (§1.1)].
+> > >
+> > > 29 $\varepsilon = w'$ [equality, from the case 24].
+> > >
+> > > 30 $j = l \curlywedge M = M' \curlywedge \varepsilon = w'$ [by $\curlywedge$ elimination on 27, then $\curlywedge$ introduction, twice, from 28 and 29].
+> >
+> > > 31 **Case** $\bigvee t \bigvee a\ w' = t\ a.$
+> > >
+> > > > 32 **Some** $t$ and $a$ such that $w' = t\ a.$
+> > > >
+> > > > 33 $\mathrm{app}(e', t\ a) = (\mathrm{app}(e', t)\ a)$ [part 1, with $e'$ for $e$ and $t$ for $w$].
+> > > >
+> > > > 34 $e = (\mathrm{app}(e', t)\ a)$ [equality, from 22, 33 and the choice in 32].
+> > > >
+> > > > 35 $\mathsf c_j = \mathrm{app}(e', t) \curlywedge M = a$ [Lemma 2.2, part 4, from 34].
+> > > >
+> > > > 36 $\bigvee b \bigvee d\ \mathrm{app}(e', t) = (b\ d)$ [by $\bigwedge$ elimination, with $\mathsf c_l$ for $f$ and $M'$ for $g,$ from 17].
+> > > >
+> > > > > 37 **Some** $b$ and $d$ such that $\mathrm{app}(e', t) = (b\ d).$
+> > > > >
+> > > > > 38 $\mathsf c_j = (b\ d)$ [by $\curlywedge$ elimination on 35, then equality, from the choice in 37].
+> > > > >
+> > > > > 39 $\mathsf c_j \ne (b\ d) \curlywedge \mathsf c_l \ne (b\ d)$ [by $\bigwedge$ elimination, twice, with $b$ for $a$ and $d$ for $b,$ from 2].
+> > > > >
+> > > > > 40 $\sharp$ [by $\curlywedge$ elimination on 39, then $\Rightarrow$ elimination, from 38].
+> > > >
+> > > > 41 $\sharp$ [by $\bigvee$ elimination on 36, twice, which ends 37].
+> > > >
+> > > > 42 $j = l \curlywedge M = M' \curlywedge \varepsilon = w'$ [by $\sharp$ elimination, from 41].
+> > >
+> > > 43 $j = l \curlywedge M = M' \curlywedge \varepsilon = w'$ [by $\bigvee$ elimination on the case 31, twice, which ends 32. The letters $t$ and $a$ are not free in this statement].
+> >
+> > 44 $j = l \curlywedge M = M' \curlywedge \varepsilon = w'$ [by $\curlyvee$ elimination on 23, which ends 24 and 31].
+>
+> 45 $\mathrm{app}(e, \varepsilon) = \mathrm{app}(e', w') \Rightarrow j = l \curlywedge M = M' \curlywedge \varepsilon = w'$ [by $\Rightarrow$ introduction, which ends 20].
+
+46 $Q(\varepsilon)$ [by $\bigwedge$ introduction, which ends 19].
+
+47 *Step.*
+
+> 48 **Any** list of expressions $w$ and any expression $a.$
+>
+> > 49 **Suppose** $Q(w)$ (the induction hypothesis).
+> >
+> > > 50 **Any** list of expressions $w'.$
+> > >
+> > > > 51 **Suppose** $\mathrm{app}(e, w\ a) = \mathrm{app}(e', w').$
+> > > >
+> > > > 52 $\mathrm{app}(e, w\ a) = (\mathrm{app}(e, w)\ a)$ [part 1].
+> > > >
+> > > > 53 $(\mathrm{app}(e, w)\ a) = \mathrm{app}(e', w')$ [equality, from 52 and the supposition 51].
+> > > >
+> > > > 54 $w' = \varepsilon \curlyvee \bigvee t \bigvee b\ w' = t\ b$ [Lemma 1.8, part 1, and Lemma 1.10, part 1].
+> > > >
+> > > > > 55 **Case** $w' = \varepsilon.$
+> > > > >
+> > > > > 56 $\mathrm{app}(e', \varepsilon) = e'$ [definition of $\mathrm{app}$].
+> > > > >
+> > > > > 57 $(\mathrm{app}(e, w)\ a) = e'$ [equality, from 53, 56 and the case 55].
+> > > > >
+> > > > > 58 $\mathrm{app}(e, w) = \mathsf c_l \curlywedge a = M'$ [Lemma 2.2, part 4, from 57].
+> > > > >
+> > > > > 59 $\bigvee b \bigvee d\ \mathrm{app}(e, w) = (b\ d)$ [by $\bigwedge$ elimination, with $\mathsf c_j$ for $f,$ $M$ for $g$ and $w$ for $t,$ from 17].
+> > > > >
+> > > > > > 60 **Some** $b$ and $d$ such that $\mathrm{app}(e, w) = (b\ d).$
+> > > > > >
+> > > > > > 61 $\mathsf c_l = (b\ d)$ [by $\curlywedge$ elimination on 58, then equality, from the choice in 60].
+> > > > > >
+> > > > > > 62 $\mathsf c_j \ne (b\ d) \curlywedge \mathsf c_l \ne (b\ d)$ [by $\bigwedge$ elimination, twice, with $b$ for $a$ and $d$ for $b,$ from 2].
+> > > > > >
+> > > > > > 63 $\sharp$ [by $\curlywedge$ elimination on 62, then $\Rightarrow$ elimination, from 61].
+> > > > >
+> > > > > 64 $\sharp$ [by $\bigvee$ elimination on 59, twice, which ends 60].
+> > > > >
+> > > > > 65 $j = l \curlywedge M = M' \curlywedge w\ a = w'$ [by $\sharp$ elimination, from 64].
+> > > >
+> > > > > 66 **Case** $\bigvee t \bigvee b\ w' = t\ b.$
+> > > > >
+> > > > > > 67 **Some** $t$ and $b$ such that $w' = t\ b.$
+> > > > > >
+> > > > > > 68 $\mathrm{app}(e', t\ b) = (\mathrm{app}(e', t)\ b)$ [part 1, with $e',$ $t$ and $b$ for $e,$ $w$ and $a$].
+> > > > > >
+> > > > > > 69 $(\mathrm{app}(e, w)\ a) = (\mathrm{app}(e', t)\ b)$ [equality, from 53, 68 and the choice in 67].
+> > > > > >
+> > > > > > 70 $\mathrm{app}(e, w) = \mathrm{app}(e', t) \curlywedge a = b$ [Lemma 2.2, part 4, from 69].
+> > > > > >
+> > > > > > 71 $j = l \curlywedge M = M' \curlywedge w = t$ [by $\curlywedge$ elimination on 70, then $\bigwedge$ elimination, with $t$ for $w',$ from the supposition 49].
+> > > > > >
+> > > > > > 72 $w\ a = w'$ [by $\curlywedge$ elimination on 70 and 71, then equality, from the choice in 67].
+> > > > > >
+> > > > > > 73 $j = l \curlywedge M = M' \curlywedge w\ a = w'$ [by $\curlywedge$ elimination on 71, then $\curlywedge$ introduction, twice, from 72].
+> > > > >
+> > > > > 74 $j = l \curlywedge M = M' \curlywedge w\ a = w'$ [by $\bigvee$ elimination on the case 66, twice, which ends 67. The letters $t$ and $b$ are not free in this statement].
+> > > >
+> > > > 75 $j = l \curlywedge M = M' \curlywedge w\ a = w'$ [by $\curlyvee$ elimination on 54, which ends 55 and 66].
+> > >
+> > > 76 $\mathrm{app}(e, w\ a) = \mathrm{app}(e', w') \Rightarrow j = l \curlywedge M = M' \curlywedge w\ a = w'$ [by $\Rightarrow$ introduction, which ends 51].
+> >
+> > 77 $Q(w\ a)$ [by $\bigwedge$ introduction, which ends 50].
+>
+> 78 $Q(w) \Rightarrow Q(w\ a)$ [by $\Rightarrow$ introduction, which ends 49].
+
+79 $\bigwedge w \bigwedge a\ (Q(w) \Rightarrow Q(w\ a))$ [by $\bigwedge$ introduction, which ends 48].
+
+80 $\bigwedge w\ Q(w)$ [Lemma 1.11, from 46 and 79].
+
+81 $\bigwedge j \bigwedge l \bigwedge M \bigwedge M' \bigwedge w\ Q(w)$ [by $\bigwedge$ introduction, which ends the scope of $j,$ $l,$ $M$ and $M'$]. ∎
 
 So the built elements of every inductive type are freely generated, in this sense:
 
@@ -738,7 +810,7 @@ $\mathrm{Der}(\Gamma\ \mathsf{ctx}).$
 
 1 $\mathrm{Der}(\Gamma \vdash \mathsf{zero} : \mathsf N) \curlywedge \mathrm{Der}(\Gamma \vdash \mathsf{succ} : (\Pi \mathsf v_1 : \mathsf N.\ \mathsf N))$ [rule *Weakening*, twice, from the supposition of the proof and the derivation in §4.4, in which these two judgments are derived for the empty context].
 
-2 $Q(0)$ [Definition 4.6, then equality, from 1].
+2 $Q(0)$ [by $\curlywedge$ elimination on 1, then Definition 4.6].
 
 3 *Step.*
 
@@ -746,19 +818,21 @@ $\mathrm{Der}(\Gamma\ \mathsf{ctx}).$
 >
 > > 5 **Suppose** $Q(n)$ (the induction hypothesis).
 > >
-> > 6 $\mathrm{Der}(\Gamma \vdash (\mathsf{succ}\ \mathrm{num}(n)) : \mathsf N[\mathrm{num}(n)/\mathsf v_1])$ [rule *Elimination*, from 1 and the supposition 5].
+> > 6 $\mathrm{Der}(\Gamma \vdash (\mathsf{succ}\ \mathrm{num}(n)) : \mathsf N[\mathrm{num}(n)/\mathsf v_1])$ [by $\curlywedge$ elimination on 1, then rule *Elimination*, from the supposition 5].
 > >
 > > 7 $\mathsf N[\mathrm{num}(n)/\mathsf v_1] = \mathsf N$ [Definition 2.6, because $\mathsf v_1$ is not free in $\mathsf N$ (Definition 2.4)].
 > >
-> > 8 $Q(n + 1)$ [Definition 4.6, then equality, from 6 and 7].
+> > 8 $\mathrm{Der}(\Gamma \vdash (\mathsf{succ}\ \mathrm{num}(n)) : \mathsf N)$ [equality, from 6 and 7].
+> >
+> > 9 $Q(n + 1)$ [Definition 4.6, from 8].
 >
-> 9 $Q(n) \Rightarrow Q(n + 1)$ [by $\Rightarrow$ introduction, which ends 5].
+> 10 $Q(n) \Rightarrow Q(n + 1)$ [by $\Rightarrow$ introduction, which ends 5].
 
-10 $\bigwedge n\ (Q(n) \Rightarrow Q(n + 1))$ [by $\bigwedge$ introduction, which ends 4].
+11 $\bigwedge n\ (Q(n) \Rightarrow Q(n + 1))$ [by $\bigwedge$ introduction, which ends 4].
 
-11 $\bigwedge n\ Q(n)$ [Induction on numbers (§1.1), from 2 and 10].
+12 $\bigwedge n\ Q(n)$ [Induction on numbers (§1.1), from 2 and 11].
 
-12 $\mathrm{Der}(\Gamma\ \mathsf{ctx}) \Rightarrow \bigwedge n\ Q(n)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+13 $\mathrm{Der}(\Gamma\ \mathsf{ctx}) \Rightarrow \bigwedge n\ Q(n)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
 
 *Approach.* We first write out what Definition 4.5 says for $\mathsf N.$ Then each direction is an induction: from
 left to right on the construction of $e,$ and from right to left on $n.$
@@ -777,73 +851,103 @@ $(\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0).$
 >
 > 4 $\bigwedge j\ (j < 2 \Leftrightarrow j = 0 \curlyvee j = 1)$ [Lemma 1.3, parts 1, 6, 7 and 8].
 >
-> 5 If $j$ is $0,$ there is a list $w$ for which the six statements are true if and only if $e = \mathsf{zero}$ [by $\bigwedge$ elimination, from 3. By the second statement, $w$ has no entries, and is $\varepsilon$ (Definition 1.14). Then the third statement is $e = \mathsf{zero}.$ The first one is true, and the last three are true because $\varepsilon$ has no entries (Lemma 1.13, part 1)].
+> 5 If $j$ is $0,$ there is a list $w$ for which the six statements are true if and only if $e = \mathsf{zero}$ [by $\curlywedge$ elimination on 3. By the second statement, $w$ has no entries, and is $\varepsilon$ (Definition 1.14). Then the third statement is $e = \mathsf{zero}.$ The first one is true, and the last three are true because $\varepsilon$ has no entries (Lemma 1.13, part 1)].
 >
-> 6 If $j$ is $1,$ there is a list $w$ for which the six statements are true if and only if $\bigvee a\ (\mathrm{Occurs}(a, s) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, a) \curlywedge e = (\mathsf{succ}\ a))$ [by $\bigwedge$ elimination, from 3. By the second statement, $w$ is $a :: \varepsilon$ for some expression $a$ (Definition 1.14). Its only entry is $a$ (Lemma 1.13, parts 1 and 2). Then the third statement is $e = (\mathsf{succ}\ a),$ and the fourth one is $\sim\negthinspace \mathrm{Free}(\mathsf v_0, a).$ $\mathrm{inner}$ gives $a :: \varepsilon,$ and the fifth statement is $\mathrm{Occurs}(a, s).$ $\mathrm{outer}$ gives $\varepsilon,$ and the sixth statement is true. The first one is true too].
+> 6 If $j$ is $1,$ there is a list $w$ for which the six statements are true if and only if $\bigvee a\ (\mathrm{Occurs}(a, s) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, a) \curlywedge e = (\mathsf{succ}\ a))$ [by $\curlywedge$ elimination on 3. By the second statement, $w$ is $a :: \varepsilon$ for some expression $a$ (Definition 1.14). Its only entry is $a$ (Lemma 1.13, parts 1 and 2). Then the third statement is $e = (\mathsf{succ}\ a),$ and the fourth one is $\sim\negthinspace \mathrm{Free}(\mathsf v_0, a).$ $\mathrm{inner}$ gives $a :: \varepsilon,$ and the fifth statement is $\mathrm{Occurs}(a, s).$ $\mathrm{outer}$ gives $\varepsilon,$ and the sixth statement is true. The first one is true too].
 >
-> 7 $\mathrm{Follows}(e, s) \Leftrightarrow P(e, s)$ [Definition 4.5, then equivalence, from 3, 4, 5 and 6].
-
-8 $\bigwedge e \bigwedge s\ (\mathrm{Follows}(e, s) \Leftrightarrow P(e, s))$ [by $\bigwedge$ introduction, which ends 2].
-
-9 *From left to right.* We use Lemma 1.15, part 3, where the property is $\mathrm{Num}(e).$
-
-> 10 **Any** expression $e$ and any list of expressions $s.$
+> 7 $\mathrm{Follows}(e, s)$ if and only if there are a number $j$ and a list $w$ for which the six statements are true [Definition 4.5].
 >
-> > 11 **Suppose** $\mathrm{Follows}(e, s) \curlywedge \bigwedge a\ (\mathrm{Occurs}(a, s) \Rightarrow \mathrm{Built}(a) \curlywedge \mathrm{Num}(a)).$
+> 8 $\mathrm{Follows}(e, s) \Leftrightarrow P(e, s)$ [by $\curlywedge$ elimination on 3, then equivalence, from 4, 5, 6 and 7].
+
+9 $\bigwedge e \bigwedge s\ (\mathrm{Follows}(e, s) \Leftrightarrow P(e, s))$ [by $\bigwedge$ introduction, which ends 2].
+
+10 *From left to right.* We use Lemma 1.15, part 3, where the property is $\mathrm{Num}(e).$
+
+> 11 **Any** expression $e$ and any list of expressions $s.$
+>
+> > 12 **Suppose** $\mathrm{Follows}(e, s) \curlywedge \bigwedge a\ (\mathrm{Occurs}(a, s) \Rightarrow \mathrm{Built}(a) \curlywedge \mathrm{Num}(a)).$
 > >
-> > 12 $P(e, s)$ [equivalence, from 8 and the supposition 11].
+> > 13 $P(e, s)$ [by $\curlywedge$ elimination on the supposition 12, then equivalence, from 9].
 > >
-> > > 13 **Case** $e = \mathsf{zero}.$
+> > > 14 **Case** $e = \mathsf{zero}.$
 > > >
-> > > 14 $\mathrm{Num}(e)$ [by $\bigvee$ introduction, with $0$ for $n,$ from Definition 4.6 and the case 13].
-> >
-> > > 15 **Case** $\bigvee a\ (\mathrm{Occurs}(a, s) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, a) \curlywedge e = (\mathsf{succ}\ a)).$
+> > > 15 $e = \mathrm{num}(0)$ [Definition 4.6, from the case 14].
 > > >
-> > > > 16 **Some** $a$ such that $\mathrm{Occurs}(a, s) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, a) \curlywedge e = (\mathsf{succ}\ a).$
+> > > 16 $\mathrm{Num}(e)$ [by $\bigvee$ introduction, with $0$ for $n,$ from 15].
+> >
+> > > 17 **Case** $\bigvee a\ (\mathrm{Occurs}(a, s) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, a) \curlywedge e = (\mathsf{succ}\ a)).$
+> > >
+> > > > 18 **Some** $a$ such that $\mathrm{Occurs}(a, s) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, a) \curlywedge e = (\mathsf{succ}\ a).$
 > > > >
-> > > > 17 $\bigvee n\ a = \mathrm{num}(n)$ [by $\bigwedge$ elimination, from the supposition 11 and the choice in 16].
+> > > > 19 $\mathrm{Built}(a) \curlywedge \mathrm{Num}(a)$ [by $\curlywedge$ elimination on the supposition 12 and the choice in 18, then $\bigwedge$ elimination].
 > > > >
-> > > > > 18 **Some** $n$ such that $a = \mathrm{num}(n).$
+> > > > 20 $\bigvee n\ a = \mathrm{num}(n)$ [by $\curlywedge$ elimination, from 19].
+> > > >
+> > > > > 21 **Some** $n$ such that $a = \mathrm{num}(n).$
 > > > > >
-> > > > > 19 $e = \mathrm{num}(n + 1)$ [Definition 4.6, then equality, from the choice in 18 and the choice in 16].
+> > > > > 22 $e = (\mathsf{succ}\ \mathrm{num}(n))$ [by $\curlywedge$ elimination on the choice in 18, then equality, from the choice in 21].
 > > > > >
-> > > > > 20 $\mathrm{Num}(e)$ [by $\bigvee$ introduction, with $n + 1$ for $n,$ from 19].
+> > > > > 23 $e = \mathrm{num}(n + 1)$ [Definition 4.6, from 22].
+> > > > >
+> > > > > 24 $\mathrm{Num}(e)$ [by $\bigvee$ introduction, with $n + 1$ for $n,$ from 23].
 > > > >
-> > > > 21 $\mathrm{Num}(e)$ [by $\bigvee$ elimination on 17, which ends 18. The letters $a$ and $n$ are not free in this statement].
+> > > > 25 $\mathrm{Num}(e)$ [by $\bigvee$ elimination on 20, which ends 21. The letters $a$ and $n$ are not free in this statement].
 > > >
-> > > 22 $\mathrm{Num}(e)$ [by $\bigvee$ elimination on the case 15, which ends 16. The letters $a$ and $n$ are not free in this statement].
+> > > 26 $\mathrm{Num}(e)$ [by $\bigvee$ elimination on the case 17, which ends 18. The letters $a$ and $n$ are not free in this statement].
 > >
-> > 23 $\mathrm{Num}(e)$ [by $\curlyvee$ elimination on 12, which ends 13 and 15].
+> > 27 $\mathrm{Num}(e)$ [by $\curlyvee$ elimination on 13, which ends 14 and 17].
 >
-> 24 $\mathrm{Follows}(e, s) \curlywedge \bigwedge a\ (\mathrm{Occurs}(a, s) \Rightarrow \mathrm{Built}(a) \curlywedge \mathrm{Num}(a)) \Rightarrow \mathrm{Num}(e)$ [by $\Rightarrow$ introduction, which ends 11].
+> 28 $\mathrm{Follows}(e, s) \curlywedge \bigwedge a\ (\mathrm{Occurs}(a, s) \Rightarrow \mathrm{Built}(a) \curlywedge \mathrm{Num}(a)) \Rightarrow \mathrm{Num}(e)$ [by $\Rightarrow$ introduction, which ends 12].
 
-25 $\bigwedge e \bigwedge s\ (\mathrm{Follows}(e, s) \curlywedge \bigwedge a\ (\mathrm{Occurs}(a, s) \Rightarrow \mathrm{Built}(a) \curlywedge \mathrm{Num}(a)) \Rightarrow \mathrm{Num}(e))$ [by $\bigwedge$ introduction, which ends 10].
+29 $\bigwedge e \bigwedge s\ (\mathrm{Follows}(e, s) \curlywedge \bigwedge a\ (\mathrm{Occurs}(a, s) \Rightarrow \mathrm{Built}(a) \curlywedge \mathrm{Num}(a)) \Rightarrow \mathrm{Num}(e))$ [by $\bigwedge$ introduction, which ends 11].
 
-26 $\bigwedge e\ (\mathrm{Built}(e) \Rightarrow \mathrm{Num}(e))$ [Lemma 1.15, part 3, from 25].
+30 $\bigwedge e\ (\mathrm{Built}(e) \Rightarrow \mathrm{Num}(e))$ [Lemma 1.15, part 3, from 29].
 
-27 *From right to left.* We use Induction on $n,$ where $P'(n)$ is $\mathrm{Built}(\mathrm{num}(n)) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, \mathrm{num}(n)).$
+31 *From right to left.* We use Induction on $n,$ where $P'(n)$ is $\mathrm{Built}(\mathrm{num}(n)) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, \mathrm{num}(n)).$
 
-28 $\mathrm{Built}(\mathsf{zero}) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, \mathsf{zero})$ [Lemma 1.15, part 1, with $\varepsilon$ for $s,$ from 8 and Lemma 1.13, part 1; and Definition 2.4].
+32 $\mathrm{Built}(\mathsf{zero})$ [Lemma 1.15, part 1, with $\varepsilon$ for $s,$ from 9 and Lemma 1.13, part 1].
 
-29 $P'(0)$ [Definition 4.6, then equality, from 28].
+33 $\sim\negthinspace \mathrm{Free}(\mathsf v_0, \mathsf{zero})$ [Definition 2.4].
 
-> 30 **Any** number $n.$
+34 $\mathrm{Built}(\mathsf{zero}) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, \mathsf{zero})$ [by $\curlywedge$ introduction, from 32 and 33].
+
+35 $P'(0)$ [Definition 4.6, from 34].
+
+> 36 **Any** number $n.$
 >
-> > 31 **Suppose** $\mathrm{Built}(\mathrm{num}(n)) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, \mathrm{num}(n))$ (the induction hypothesis).
+> > 37 **Suppose** $\mathrm{Built}(\mathrm{num}(n)) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, \mathrm{num}(n))$ (the induction hypothesis).
 > >
-> > 32 $\mathrm{Built}(\mathrm{num}(n + 1))$ [Lemma 1.15, part 1, with $\mathrm{num}(n) :: \varepsilon$ for $s,$ from 8, Definition 4.6, Lemma 1.13, parts 1 and 2, and the supposition 31].
+> > 38 $\mathrm{Built}(\mathrm{num}(n + 1))$ [by $\curlywedge$ elimination on the supposition 37, then Lemma 1.15, part 1, with $\mathrm{num}(n) :: \varepsilon$ for $s,$ from 9, Definition 4.6 and Lemma 1.13, parts 1 and 2].
 > >
-> > 33 $\sim\negthinspace \mathrm{Free}(\mathsf v_0, \mathrm{num}(n + 1))$ [Definition 2.4 and Definition 4.6, from the supposition 31].
+> > 39 $\sim\negthinspace \mathrm{Free}(\mathsf v_0, \mathrm{num}(n + 1))$ [by $\curlywedge$ elimination on the supposition 37, then Definition 2.4 and Definition 4.6].
 > >
-> > 34 $P'(n + 1)$ [by $\curlywedge$ introduction, from 32 and 33].
+> > 40 $P'(n + 1)$ [by $\curlywedge$ introduction, from 38 and 39].
 >
-> 35 $P'(n) \Rightarrow P'(n + 1)$ [by $\Rightarrow$ introduction, which ends 31].
+> 41 $P'(n) \Rightarrow P'(n + 1)$ [by $\Rightarrow$ introduction, which ends 37].
 
-36 $\bigwedge n\ (P'(n) \Rightarrow P'(n + 1))$ [by $\bigwedge$ introduction, which ends 30].
+42 $\bigwedge n\ (P'(n) \Rightarrow P'(n + 1))$ [by $\bigwedge$ introduction, which ends 36].
 
-37 $\bigwedge n\ P'(n)$ [Induction on numbers (§1.1), from 29 and 36].
+43 $\bigwedge n\ P'(n)$ [Induction on numbers (§1.1), from 35 and 42].
 
-38 $\bigwedge e\ (\mathrm{Built}(e) \Leftrightarrow \mathrm{Num}(e))$ [equivalence, then equality, from 26 and 37]. ∎
+> 44 **Any** expression $e.$
+>
+> > 45 **Suppose** $\mathrm{Num}(e).$
+> >
+> > > 46 **Some** $n$ such that $e = \mathrm{num}(n).$
+> > >
+> > > 47 $\mathrm{Built}(\mathrm{num}(n)) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, \mathrm{num}(n))$ [by $\bigwedge$ elimination, from 43].
+> > >
+> > > 48 $\mathrm{Built}(e)$ [by $\curlywedge$ elimination on 47, then equality, from the choice in 46].
+> >
+> > 49 $\mathrm{Built}(e)$ [by $\bigvee$ elimination on the supposition 45, which ends 46. The letter $n$ is not free in this statement].
+>
+> 50 $\mathrm{Num}(e) \Rightarrow \mathrm{Built}(e)$ [by $\Rightarrow$ introduction, which ends 45].
+>
+> 51 $\mathrm{Built}(e) \Rightarrow \mathrm{Num}(e)$ [by $\bigwedge$ elimination, from 30].
+>
+> 52 $\mathrm{Built}(e) \Leftrightarrow \mathrm{Num}(e)$ [by $\curlywedge$ introduction, from 51 and 50].
+
+53 $\bigwedge e\ (\mathrm{Built}(e) \Leftrightarrow \mathrm{Num}(e))$ [by $\bigwedge$ introduction, which ends 44]. ∎
 
 *Approach.* Induction on $j,$ for all $k$ at once. A numeral for $0$ is not an application of $\mathsf{succ},$ and
 from two such applications, $\mathsf{succ}$ can be removed.
@@ -857,49 +961,119 @@ $\bigwedge k\ (\mathrm{num}(j) = \mathrm{num}(k) \Rightarrow j = k).$
 >
 > > 3 **Suppose** $\mathsf{zero} = (\mathsf{succ}\ \mathrm{num}(n)).$
 > >
-> > 4 $0 = 1$ [Lemma 4.1, part 2, with $\varepsilon$ and $\mathrm{num}(n) :: \varepsilon$ for $w$ and $w',$ from the supposition 3].
+> > 4 $0 = 1 \curlywedge \mathsf N = \mathsf N \curlywedge \varepsilon = \mathrm{num}(n) :: \varepsilon$ [Lemma 4.1, part 2, with $\varepsilon$ and $\mathrm{num}(n) :: \varepsilon$ for $w$ and $w',$ from the supposition 3].
 > >
-> > 5 $\sharp$ [by $\Rightarrow$ elimination, from Numbers (§1.1) and 4].
+> > 5 $\sharp$ [by $\curlywedge$ elimination on 4, then $\Rightarrow$ elimination, from Numbers (§1.1)].
 >
 > 6 $\mathsf{zero} \ne (\mathsf{succ}\ \mathrm{num}(n))$ [by $\Rightarrow$ introduction, which ends 3].
 
 7 $\bigwedge n\ \mathsf{zero} \ne (\mathsf{succ}\ \mathrm{num}(n))$ [by $\bigwedge$ introduction, which ends 2].
 
-8 *Base.* We use that $k$ is $0,$ or $n + 1$ for some $n$ (Lemma 1.1, part 1).
+8 *Base.*
 
-9 $\mathrm{num}(0) = \mathrm{num}(0) \Rightarrow 0 = 0$ [equality, then $\Rightarrow$ introduction].
+9 $0 = 0$ [equality].
 
-10 $\bigwedge n\ (\mathrm{num}(0) = \mathrm{num}(n + 1) \Rightarrow 0 = n + 1)$ [by $\sharp$ elimination, then $\Rightarrow$ introduction, from 7 and Definition 4.6].
+10 $\mathrm{num}(0) = \mathrm{num}(0) \Rightarrow 0 = 0$ [by $\Rightarrow$ introduction, from 9].
 
-11 $Q(0)$ [Lemma 1.1, part 1, from 9 and 10].
-
-12 *Step.*
-
-> 13 **Any** number $j.$
+> 11 **Any** number $n.$
 >
-> > 14 **Suppose** $Q(j)$ (the induction hypothesis).
+> > 12 **Suppose** $\mathrm{num}(0) = \mathrm{num}(n + 1).$
 > >
-> > 15 $\mathrm{num}(j + 1) = \mathrm{num}(0) \Rightarrow j + 1 = 0$ [by $\sharp$ elimination, then $\Rightarrow$ introduction, from 7 and Definition 4.6].
+> > 13 $\mathsf{zero} = (\mathsf{succ}\ \mathrm{num}(n))$ [Definition 4.6, from the supposition 12].
 > >
-> > > 16 **Any** number $n.$
-> > >
-> > > > 17 **Suppose** $\mathrm{num}(j + 1) = \mathrm{num}(n + 1).$
-> > > >
-> > > > 18 $\mathrm{num}(j) = \mathrm{num}(n)$ [Definition 4.6 and Lemma 2.2, part 4, from the supposition 17].
-> > > >
-> > > > 19 $j + 1 = n + 1$ [by $\bigwedge$ elimination, with $n$ for $k,$ from the supposition 14, 18, then equality].
-> > >
-> > > 20 $\mathrm{num}(j + 1) = \mathrm{num}(n + 1) \Rightarrow j + 1 = n + 1$ [by $\Rightarrow$ introduction, which ends 17].
+> > 14 $\mathsf{zero} \ne (\mathsf{succ}\ \mathrm{num}(n))$ [by $\bigwedge$ elimination, from 7].
 > >
-> > 21 $\bigwedge n\ (\mathrm{num}(j + 1) = \mathrm{num}(n + 1) \Rightarrow j + 1 = n + 1)$ [by $\bigwedge$ introduction, which ends 16].
+> > 15 $\sharp$ [by $\Rightarrow$ elimination, from 14 and 13].
 > >
-> > 22 $Q(j + 1)$ [Lemma 1.1, part 1, from 15 and 21].
+> > 16 $0 = n + 1$ [by $\sharp$ elimination, from 15].
 >
-> 23 $Q(j) \Rightarrow Q(j + 1)$ [by $\Rightarrow$ introduction, which ends 14].
+> 17 $\mathrm{num}(0) = \mathrm{num}(n + 1) \Rightarrow 0 = n + 1$ [by $\Rightarrow$ introduction, which ends 12].
 
-24 $\bigwedge j\ (Q(j) \Rightarrow Q(j + 1))$ [by $\bigwedge$ introduction, which ends 13].
+18 $\bigwedge n\ (\mathrm{num}(0) = \mathrm{num}(n + 1) \Rightarrow 0 = n + 1)$ [by $\bigwedge$ introduction, which ends 11].
 
-25 $\bigwedge j\ Q(j)$ [Induction on numbers (§1.1), from 11 and 24]. ∎
+> 19 **Any** number $k.$
+>
+> 20 $k = 0 \curlyvee \bigvee n\ k = n + 1$ [Lemma 1.1, part 1, with $k$ for $n$ and $n$ for $k$].
+>
+> > 21 **Case** $k = 0.$
+> >
+> > 22 $\mathrm{num}(0) = \mathrm{num}(k) \Rightarrow 0 = k$ [equality, from 10 and the case 21].
+>
+> > 23 **Case** $\bigvee n\ k = n + 1.$
+> >
+> > > 24 **Some** $n$ such that $k = n + 1.$
+> > >
+> > > 25 $\mathrm{num}(0) = \mathrm{num}(n + 1) \Rightarrow 0 = n + 1$ [by $\bigwedge$ elimination, from 18].
+> > >
+> > > 26 $\mathrm{num}(0) = \mathrm{num}(k) \Rightarrow 0 = k$ [equality, from 25 and the choice in 24].
+> >
+> > 27 $\mathrm{num}(0) = \mathrm{num}(k) \Rightarrow 0 = k$ [by $\bigvee$ elimination on the case 23, which ends 24. The letter $n$ is not free in this statement].
+>
+> 28 $\mathrm{num}(0) = \mathrm{num}(k) \Rightarrow 0 = k$ [by $\curlyvee$ elimination on 20, which ends 21 and 23].
+
+29 $Q(0)$ [by $\bigwedge$ introduction, which ends 19].
+
+30 *Step.*
+
+> 31 **Any** number $j.$
+>
+> > 32 **Suppose** $Q(j)$ (the induction hypothesis).
+> >
+> > > 33 **Suppose** $\mathrm{num}(j + 1) = \mathrm{num}(0).$
+> > >
+> > > 34 $(\mathsf{succ}\ \mathrm{num}(j)) = \mathsf{zero}$ [Definition 4.6, from the supposition 33].
+> > >
+> > > 35 $\mathsf{zero} = (\mathsf{succ}\ \mathrm{num}(j))$ [equality, from 34].
+> > >
+> > > 36 $\mathsf{zero} \ne (\mathsf{succ}\ \mathrm{num}(j))$ [by $\bigwedge$ elimination, with $j$ for $n,$ from 7].
+> > >
+> > > 37 $\sharp$ [by $\Rightarrow$ elimination, from 36 and 35].
+> > >
+> > > 38 $j + 1 = 0$ [by $\sharp$ elimination, from 37].
+> >
+> > 39 $\mathrm{num}(j + 1) = \mathrm{num}(0) \Rightarrow j + 1 = 0$ [by $\Rightarrow$ introduction, which ends 33].
+> >
+> > > 40 **Any** number $n.$
+> > >
+> > > > 41 **Suppose** $\mathrm{num}(j + 1) = \mathrm{num}(n + 1).$
+> > > >
+> > > > 42 $\mathsf{succ} = \mathsf{succ} \curlywedge \mathrm{num}(j) = \mathrm{num}(n)$ [Definition 4.6 and Lemma 2.2, part 4, from the supposition 41].
+> > > >
+> > > > 43 $j = n$ [by $\curlywedge$ elimination on 42, then $\bigwedge$ elimination, with $n$ for $k,$ from the supposition 32].
+> > > >
+> > > > 44 $j + 1 = n + 1$ [equality, from 43].
+> > >
+> > > 45 $\mathrm{num}(j + 1) = \mathrm{num}(n + 1) \Rightarrow j + 1 = n + 1$ [by $\Rightarrow$ introduction, which ends 41].
+> >
+> > 46 $\bigwedge n\ (\mathrm{num}(j + 1) = \mathrm{num}(n + 1) \Rightarrow j + 1 = n + 1)$ [by $\bigwedge$ introduction, which ends 40].
+> >
+> > > 47 **Any** number $k.$
+> > >
+> > > 48 $k = 0 \curlyvee \bigvee n\ k = n + 1$ [Lemma 1.1, part 1, with $k$ for $n$ and $n$ for $k$].
+> > >
+> > > > 49 **Case** $k = 0.$
+> > > >
+> > > > 50 $\mathrm{num}(j + 1) = \mathrm{num}(k) \Rightarrow j + 1 = k$ [equality, from 39 and the case 49].
+> > >
+> > > > 51 **Case** $\bigvee n\ k = n + 1.$
+> > > >
+> > > > > 52 **Some** $n$ such that $k = n + 1.$
+> > > > >
+> > > > > 53 $\mathrm{num}(j + 1) = \mathrm{num}(n + 1) \Rightarrow j + 1 = n + 1$ [by $\bigwedge$ elimination, from 46].
+> > > > >
+> > > > > 54 $\mathrm{num}(j + 1) = \mathrm{num}(k) \Rightarrow j + 1 = k$ [equality, from 53 and the choice in 52].
+> > > >
+> > > > 55 $\mathrm{num}(j + 1) = \mathrm{num}(k) \Rightarrow j + 1 = k$ [by $\bigvee$ elimination on the case 51, which ends 52. The letter $n$ is not free in this statement].
+> > >
+> > > 56 $\mathrm{num}(j + 1) = \mathrm{num}(k) \Rightarrow j + 1 = k$ [by $\curlyvee$ elimination on 48, which ends 49 and 51].
+> >
+> > 57 $Q(j + 1)$ [by $\bigwedge$ introduction, which ends 47].
+>
+> 58 $Q(j) \Rightarrow Q(j + 1)$ [by $\Rightarrow$ introduction, which ends 32].
+
+59 $\bigwedge j\ (Q(j) \Rightarrow Q(j + 1))$ [by $\bigwedge$ introduction, which ends 31].
+
+60 $\bigwedge j\ Q(j)$ [Induction on numbers (§1.1), from 29 and 59]. ∎
 
 **Calculating values.** Let $b$ and $g$ be what is given for $\mathsf{zero}$ and $\mathsf{succ}.$
 $\mathrm{val}(n)$ is an expression in which the recursor is no longer applied to a numeral. It is
@@ -938,7 +1112,7 @@ variable for $(V\ (\mathsf{succ}\ \mathsf v_n))$ (§2.5).
 
 3 $\bigwedge x\ (\sim\negthinspace \mathrm{Free}(x, \mathsf N) \curlywedge \sim\negthinspace \mathrm{Free}(x, a)),$ for every $m$ [Definition 2.4 for $\mathsf N,$ and, for $a,$ Induction on numbers (§1.1) on $m,$ from Definition 2.4 and Definition 4.6].
 
-4 $\sim\negthinspace \mathrm{Occurs}(\mathsf v_l, V) \curlywedge \mathsf v_l \ne \mathsf v_n$ [Lemma 2.4, part 2, and Lemma 1.13, parts 2 and 3].
+4 $\sim\negthinspace \mathrm{Occurs}(\mathsf v_l, V)$ and $\mathsf v_l \ne \mathsf v_n$ [Lemma 2.4, part 2, and Lemma 1.13, parts 2 and 3].
 
 5 The substitution $[a/\mathsf v_n]$ does not change $V,$ $\mathsf N$ and $\mathsf{succ},$ and no substitution for $\mathsf v_l$ changes $(V\ (\mathsf{succ}\ a))$ [Definition 2.6, from 2, 3 and 4, because $\mathsf v_n$ does not occur in $V$].
 
