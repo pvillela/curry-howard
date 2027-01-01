@@ -104,6 +104,8 @@ keep a sentence that says nothing.
 
 - **Define before use.** No claim, argument, example or table uses a term, sign, letter or notation
   before the place that introduces it. A reference to a later place does not excuse this.
+- **After a definition,** no sentence says as something new what the definition already contains, or suggests that the
+  term also applies elsewhere. Words such as *too* and *also* are checked for this.
 - **Mentions.** Only an introduction may name a later term, to say what is coming. An introduction
   opens a chapter, a section or a subsection, and stands before its first part or labeled block. It
   sets the term in plain italics, gives a pointer to its definition in the same sentence, and says
@@ -850,6 +852,7 @@ and the rule is made general enough to cover similar passages.
 | "We suppose that the mappings $A_0,$ $B$ and $b$ have already been defined", in the running text of the same proposal | Notation that is used throughout a section should be highlighted as such. | §1.3 (notation for a whole section) |
 | "It is proved in §2.4 that for every number $k$ and every $Y,$ there is exactly one $V$ with $\mathrm{Val_N}(k, Y, V).$ This $V$ will be $D(k, Y)$", directly after the definition of $\mathrm{Val_N}$ in the same proposal | It sounds odd, because context is missing: the text did not say that $D$ is to be the mapping of $\mathrm{Val_N},$ and that this needs exactly one value. | §2 (an announced result has a purpose) |
 | The same claim in its next version: "$\mathrm{Val_N}(k, Y, V)$ is *functional*: for every number $k$ and every $Y,$ there is exactly one such $V$" | "Is not true." It holds only for fixed mappings $A_0,$ $b$ and $B,$ on which $\mathrm{Val_N}$ depends. Neither the claim nor the notation showed this. | §1.3 (what is not written in a notation) |
+| "The metalanguage has marks too", in §0.2 of the book, directly after marks were defined as the signs of the metalanguage | It does not make sense, because marks are only in the metalanguage. | §2 (after a definition) |
 
 ## 10. Decisions for the later chapters
 
