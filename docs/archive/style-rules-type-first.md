@@ -62,6 +62,12 @@ keep a sentence that says nothing.
 - **Labels of facts.** Facts that are labeled with a letter and a number, such as C1, are numbered from
   1, in the order of the text. Every fact with a proof has such a label. If a fact is inserted, the
   later ones are renumbered. A fact does not get the number 0 in order to avoid this.
+- **Headlines.** The label of a *given* or a fact contains a headline in parentheses, which says very briefly what is
+  claimed, such as: **T5 (a tuple determines its first component and its rest).** A headline that only names the subject,
+  such as "when two tuples are the same", is not enough. The following points also apply:
+  - Standard names, such as *induction* and *recursion*, are kept. If a claim is added, it follows after a colon.
+  - If the parts of a fact claim different things, the label may name what they have in common. Then each part begins with a headline of its own, in italics.
+  - A headline can be less exact than the statement, but not wrong. It is never cited, and no step relies on it.
 - An example that is only part of a paragraph begins with "For example", and has no label.
 - A notion that proofs rely on gets a numbered definition block. A term that one sentence defines
   fully may be defined in that sentence.
@@ -375,6 +381,13 @@ This is the form of the draft of section 1.1. The chapters in `docs/` still have
 *Proof of part 3.* Each part of a lemma has its own proof. Between the label and the first step
 stand only abbreviations, such as that $Q$ stands for a certain statement, the kind of
 induction, and what holds for the whole proof.
+
+**The approach.** Directly before each proof stands a paragraph with the label *Approach.* In one to three sentences, it
+names the method, such as induction on $k,$ and the decisive idea.
+
+- It does not retell the steps, and it is not a part of the proof: no step relies on it, and it is never cited. It can name facts in parentheses, such as (N4), where the idea depends on them.
+- A routine proof gets one short sentence. If a proof works like an earlier one, the approach says so, and says what is new: "As for R3. A step now uses at most two triples."
+- If the parts of a fact are proved in one proof, they have one approach. Otherwise, each proof has its own.
 
 **The end of a fact.** The steps are ordinary paragraphs, so the fact after a proof could be taken for another step. If
 a fact or a text follows the last proof of a fact, a horizontal line (`---`) stands between them. There is no line before
@@ -823,6 +836,8 @@ and the rule is made general enough to cover similar passages.
 | R0 to R12, in the proposal to prove recursion, and a fact with a proof but no label before R0 | "Why did you start numbering from 0, while all other consequences are numbered starting from 1?" The 0 had no meaning. They are now R1 to R14. | §1.3 (labels of facts) |
 | One form of recursion for numbers, signs and tuples together, in the proposal to prove recursion, with an example that had no mapping $C$ | "Do we need the general recursive form for anything?" It was used only for its two halves, and is now split into recursion on numbers and recursion on tuples. | §3.3 (no form that is too general) |
 | R6, directly after the last step of the proof of R5, in the same proposal | It is hard to separate visually from that step. | §6.1 (the end of a fact) |
+| "N5 (the number before)", and other labels in the same proposal that only name a subject | Each *given* and each consequence should have a headline that says very succinctly what the statement says. | §1.3 (headlines) |
+| The proofs in the same proposal, which began without saying how they work | Each proof should have a very brief description of its approach or strategy. | §6.1 (the approach) |
 
 ## 10. Decisions for the later chapters
 
