@@ -1,7 +1,9 @@
-/* Numbers nested lists in full (2.5.1, not 1), because proofs cite their steps in this way.
+/* The form of proofs: numbers of nested steps, and blocks.
 
-   `main` is the page of the book. `#write` is the page in Typora: to number the steps there too,
+   `main` is the page of the book. `#write` is the page in Typora: to have the same form there,
    copy this file into the themes folder of Typora as `base.user.css`, or append it to that file. */
+
+/* Numbers nested lists in full (2.5.1, not 1), because proofs cite their steps in this way. */
 main ol,
 #write ol {
   list-style: none;
@@ -19,4 +21,16 @@ main ol > li::before,
   right: 100%;
   margin-right: 0.5em;
   white-space: nowrap;
+}
+
+/* A block of a proof is a quote. It has a vertical line on the left, and the normal text color. Without
+   these rules, mdBook draws lines above and below instead, and Typora prints the text in grey. */
+main blockquote,
+#write blockquote {
+  margin: 0.8em 0;
+  padding: 0 0 0 1em;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-inline-start: 2px solid #999;
 }

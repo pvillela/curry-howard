@@ -306,6 +306,11 @@ where they differ. The rendering rules below are constraints that those rules re
     chapters: they are published with mdBook on GitHub Pages, which has no such
     limit. GitHub's own view of a longer file is incomplete. *(Changed
     2026-12-19; before, each file had to stay below 1,900.)*
+- The blocks of proofs (style-rules-type-first.md §6.1) are Markdown quotes. `theme/steps.css` gives them
+  a vertical line on the left and the normal text color, in mdBook and in Typora. mdBook alone would draw
+  lines above and below, and Typora would print the text in grey. In Typora, the file has to be copied into
+  the themes folder, as its header says. GitHub ignores it, so the text of the blocks stays grey there.
+  mdBook comes first, and Typora second. *(Added 2027-01-01.)*
 - `tools/check.mjs` checks a chapter against these rules and prints its cost.
   Run it after every change to a formula, from the project root:
   `node tools/check.mjs docs/<chapter>.md`. Its header gives the one-time
