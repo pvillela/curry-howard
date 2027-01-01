@@ -26,8 +26,8 @@ and *Theories of types* (§0.1.3).
 
 ### 0.1.1 What a theory consists of
 
-A ***formal language*** has certain written signs, and exact rules that say which finite lists of
-these signs belong to the language. Whether a list of signs belongs to it depends only on how it is
+A ***formal language*** has certain written signs, which are called its ***symbols***, and exact rules that say which finite lists of
+these symbols belong to the language. Whether a list of symbols belongs to it depends only on how it is
 written, and not on what it means.
 
 A ***theory*** consists of two things:
@@ -41,17 +41,17 @@ A ***proof in a theory*** is a finite list of statements of the theory. Each of 
 a rule from statements that stand before it. A statement is a ***theorem*** of the theory if it is
 the last statement of a proof in the theory.
 
-So whether a given list is a proof in a theory can be checked by comparing signs. The check needs no
+So whether a given list is a proof in a theory can be checked by comparing symbols. The check needs no
 understanding of the statements, and a computer can do it. This is why the language and the rules of
 a theory have to be given exactly.
 
 ### 0.1.2 Theories with axioms
 
-The statements of many theories are called *formulas*. Formulas are built with signs for "and",
+The statements of many theories are called *formulas*. Formulas are built with symbols for "and",
 "or", "if … then", "not", "for every" and "there is". The rules of inference of these theories are
 of two kinds:
 
-- *Rules of logic.* They say how formulas that contain the signs for "and", "or" and so on are used
+- *Rules of logic.* They say how formulas that contain the symbols for "and", "or" and so on are used
   and proved. Many theories have the same rules of logic.
 - *Axioms.* These are formulas that may be written down in a proof without any other formulas before
   them. The axioms say what the theory assumes about its subject.
@@ -59,8 +59,8 @@ of two kinds:
 **Example.** Peano arithmetic is a theory about natural numbers. One of its axioms says that $0$ is
 not of the form $n + 1.$ Zermelo–Fraenkel set theory is a theory about sets. One of its axioms says
 that two sets with the same elements are equal. The two theories have the same rules of logic. They
-differ in their axioms, and in the signs for their subjects. For example, arithmetic has the sign
-$+,$ and set theory has the sign $\in.$
+differ in their axioms, and in the symbols for their subjects. For example, arithmetic has the symbol
+$+,$ and set theory has the symbol $\in.$
 
 ### 0.1.3 Theories of types
 
@@ -71,17 +71,17 @@ type, or that two elements of a type are equal. For example, there can be a type
 numbers, whose elements are the numbers, and a type of the functions from numbers to numbers. A
 theory whose statements say which things are elements of which types is called a ***type theory***.
 
-The table compares it with set theory:
+The following table compares it with set theory:
 
 | Question | Set theory | $\mathbf T$ |
 |---|---|---|
 | What are the statements of the theory called? | formulas | judgments |
 | What does the theory speak about? | sets | types and their elements |
 | What is its simplest kind of statement? | that $a$ is an element of the set $A$ | that $a$ is an element of the type $A$ |
-| Can the statement that $a$ is an element of $A$ be a part of a longer statement, for example of one that says: if $a$ is an element of $A,$ then $a$ is an element of $B$? | Yes. Longer formulas are built from shorter ones with the signs of logic. | No. $\mathbf T$ has no signs that join judgments or negate them. |
+| Can the statement that $a$ is an element of $A$ be a part of a longer statement, for example of one that says: if $a$ is an element of $A,$ then $a$ is an element of $B$? | Yes. Longer formulas are built from shorter ones with the symbols of logic. | No. $\mathbf T$ has no symbols that join judgments or negate them. |
 | What has to be written down to say exactly which theory it is? | its language, the rules of logic, and the axioms about sets | its language and its rules of inference; there are no axioms |
 | What is a function? | a set of a certain kind | an element of a type of functions; its values are calculated by the rules |
-| Is logic part of the theory from the beginning? | Yes. The axioms about sets are written with the signs of logic. | No. |
+| Is logic part of the theory from the beginning? | Yes. The axioms about sets are written with the symbols of logic. | No. |
 
 - *Negation.* Set theory has a formula that says that $a$ is an element of $A,$ and another one that
   says that $a$ is not an element of $A.$ $\mathbf T$ has a judgment that says that $a$ is an
@@ -121,25 +121,31 @@ To describe a theory, we need a language in which we speak about it. So two lang
 - The ***metalanguage*** is the language in which we speak about it. Here, this is English with some
   mathematical notation.
 
-**Example.** Consider a theory of arithmetic. Its formal language has, among others, the signs $1,$
+**Example.** Consider a theory of arithmetic. Its formal language has, among others, the symbols $1,$
 $2,$ $+$ and $=.$
 
 - *A statement in the object language* is the formula $1 + 1 = 2.$ It is about numbers: it says that
   the sum of $1$ and $1$ is $2.$
 - *Two statements in the metalanguage* are the English sentences "The formula $1 + 1 = 2$ consists of
-  five signs" and "The formula $1 + 1 = 2$ is a theorem of this theory". They are about the formula,
+  five symbols" and "The formula $1 + 1 = 2$ is a theorem of this theory". They are about the formula,
   and not about numbers.
 
-**Equal and the same.** In the example, $1 + 1$ and $2$ are different lists of signs: one has three
-signs, and the other has one. But they stand for the same number. These two facts are stated in
+**Equal and the same.** In the example, $1 + 1$ and $2$ are different lists of symbols: one has three
+symbols, and the other has one. But they stand for the same number. These two facts are stated in
 different languages:
 
-- That $1 + 1$ and $2$ are *different lists of signs* is said in the metalanguage.
+- That $1 + 1$ and $2$ are *different lists of symbols* is said in the metalanguage.
 - That the numbers they stand for are *equal* is said in the object language, by the formula
   $1 + 1 = 2.$
 
+**Symbols and marks.** The signs of the object language are its *symbols* (§0.1.1). The signs of the metalanguage are called
+***marks***. In the example, $+$ is a symbol of arithmetic. The metalanguage has marks too, because exact statements about a
+theory are written with them. For example, $\curlywedge$ is a mark that is read "and" (§1.1.1.2). Symbols and marks can look
+alike. If nothing else is said, *symbol* means a symbol of the theory $\mathbf T$ of this book.
+
 **Metatheory.** To speak about a theory is one thing, and to prove something about it is another. To
-prove something about a theory, we need to say what we take as given, and how we reason. The
+prove something about a theory, we need to say what we take as *given*, that is, what we accept without a
+definition or a proof, and how we reason. The
 metalanguage together with these means of proof is called a ***metatheory*** of the theory that is
 studied. A fact about a theory that is proved in a metatheory is called a ***metatheorem***. For
 example, it is a metatheorem that every expression of $\mathbf T$ can be read in only one way (Lemma
@@ -158,7 +164,7 @@ and *How a system is introduced* (§0.3.3).
 
 | Level | What it is about | How something is proved there |
 |---|---|---|
-| 1. The ***Description*** | numbers, signs and lists of signs | in English, from what chapter 1 takes as given |
+| 1. The ***Description*** | numbers, symbols and lists of symbols | in English, from what chapter 1 takes as *given* |
 | 2. $\mathbf T$ | types and their elements | by the rules of $\mathbf T$ |
 | 3. The ***systems studied in*** $\mathbf T$ | whatever the system is meant to speak about | by the rules of the system |
 
@@ -168,13 +174,13 @@ The Description is written with a capital D, to distinguish it from the ordinary
 On the third level are, for example, logics, other type systems, and set theory.
 
 **How** $\mathbf T$ **and the systems are described.** $\mathbf T$ is described on the first level,
-in English. The systems are described on the second level, in $\mathbf T.$ The table says what the
+in English. The systems are described on the second level, in $\mathbf T.$ The following table says what the
 statements, proofs and rules of $\mathbf T$ are in the Description, and what the statements, proofs
 and rules of a system are in $\mathbf T$:
 
 | Part of a theory | For $\mathbf T,$ expressed in the Description | For a system, expressed in $\mathbf T$ |
 |---|---|---|
-| A statement | is a judgment, which is a list of signs. | is an element of a type, the type of the statements of the system. |
+| A statement | is a judgment, which is a list of symbols. | is an element of a type, the type of the statements of the system. |
 | A proof of a statement | is a list of judgments. Each of them is concluded by a rule from judgments before it, and the last one is the statement. | is an element of another type, the type of the proofs of this statement. There is one such type for each statement. |
 | A rule | is a statement of the Description. It has the form: if judgments of certain forms are theorems of $\mathbf T,$ then a judgment of a certain form is a theorem of $\mathbf T.$ | is a function between types of proofs. Its arguments are proofs of the statements from which the rule concludes. Its value is a proof of the statement that is concluded. |
 
@@ -209,7 +215,7 @@ systems on the third level:
 **Example (one proof on three levels).** Take a logic, and let $a$ be one of its formulas. $a \to a$
 is a formula too, and is read as: if $a,$ then $a.$ In this logic, a proof can begin with a
 supposition. So each statement of the logic says which formula is proved, and from which
-suppositions. Such a statement is called a *sequent* (§1.1.5.2). A formula is *proved* if there is a
+suppositions. Such a statement is called a *sequent* (§1.1.10.3). A formula is *proved* if there is a
 proof whose last sequent says that the formula follows from the empty list of suppositions. The
 following proof of $a \to a$ appears on all three levels:
 
@@ -224,7 +230,7 @@ following proof of $a \to a$ appears on all three levels:
    list. The proof of item 1 is written as an expression $d$ of $\mathbf T.$ A proof in $\mathbf T$
    shows that $d$ is an element of this type.
 3. In the Description, we can check that the proof in $\mathbf T$ of item 2 follows the rules of
-   $\mathbf T.$ For this check, $d$ is only a list of signs, and the meaning of $d$ does not matter.
+   $\mathbf T.$ For this check, $d$ is only a list of symbols, and the meaning of $d$ does not matter.
    The appendix to this chapter compares such a check with what Lean does.
 
 **Inside and outside.** That something is proved *in* $\mathbf T$ means that there is a proof by the
@@ -234,11 +240,11 @@ that it is proved in the Description. In chapters 1 to 3, all lemmas are proved 
 ### 0.3.2 Why there is a level in the middle
 
 The logics and type systems of later chapters could also be studied directly in the Description,
-since their formulas and proofs are lists of signs too. There are two reasons for using
+since their formulas and proofs are lists of symbols too. There are two reasons for using
 $\mathbf T$ instead:
 
-- *More can be said in* $\mathbf T.$ In the Description, "for every" can only refer to numbers, signs
-  and lists, and not to properties or functions of numbers, signs and lists. A language that is
+- *More can be said in* $\mathbf T.$ In the Description, "for every" can only refer to numbers, symbols
+  and lists, and not to properties or functions of numbers, symbols and lists. A language that is
   limited in this way is called ***first-order***. So a lemma about every property of numbers is not
   a single statement in the Description, but a pattern, with one lemma for each property (§1.2.6).
   In $\mathbf T,$ functions are elements of types. By the correspondence of §0.1.3, a property of
@@ -258,7 +264,7 @@ The word *definition* means different things on the first two levels:
 
 | Definition | What it introduces | Where it is explained |
 |---|---|---|
-| a definition in the Description | a word, a notation, a function on numbers, signs and lists, or a property of numbers, signs and lists | §1.1.3, §1.1.4 and §1.5 |
+| a definition in the Description | a word, a notation, a function on numbers, symbols and lists, or a property of numbers, symbols and lists | §1.1.8, §1.1.9 and §1.5 |
 | the definition of a name in $\mathbf T$ | a short name for a longer expression. The name can always be replaced by the expression. | §2.5 |
 | the definition of a type in $\mathbf T$ | a type, by saying how its elements are formed | in chapter 4 |
 
@@ -281,7 +287,7 @@ variables* (§0.4.2), and *Words that are used on several levels* (§0.4.3).
 
 ### 0.4.1 Expressions and what they stand for
 
-What $\mathbf T$ speaks about is written with strings of signs, which are called *expressions*
+What $\mathbf T$ speaks about is written with strings of symbols, which are called *expressions*
 (Definition 2.1). An expression ***stands for*** a type or an element of a type. What an expression
 stands for helps the reader, but it is never a reason in a proof.
 
@@ -290,7 +296,7 @@ say "the type $A$". Whether the expression or the type is meant can be seen from
 
 | Sentence | Speaks about |
 |---|---|
-| $A$ has eight signs. | the expression |
+| $A$ has eight symbols. | the expression |
 | $A$ has no elements. | the type for which $A$ stands |
 
 ### 0.4.2 Schematic letters and variables
@@ -298,17 +304,17 @@ say "the type $A$". Whether the expression or the type is meant can be seen from
 Two kinds of letters look alike, but belong to different levels:
 
 - A ***schematic letter***, such as $a$ or $k,$ belongs to the Description. It stands for any
-  number, any expression, or any other thing of a kind that the text names. It is not a sign of
-  $\mathbf T.$ Schematic letters are also known as *metavariables*. The table in §1.1.1.2 lists them.
-- A *variable* of $\mathbf T$ (§2.2) is one of the signs of $\mathbf T.$ It occurs in expressions,
+  number, any expression, or any other thing of a kind that the text names. It is not a symbol of
+  $\mathbf T.$ Schematic letters are also known as *metavariables*. The table in §1.1.1.3 lists them.
+- A *variable* of $\mathbf T$ (§2.2) is one of the symbols of $\mathbf T.$ It occurs in expressions,
   and stands for any element of a type.
 
 A rule or a form that is written with schematic letters is a pattern. For each choice of what the
 letters stand for, there is one particular case of it.
 
 **Example.** For a logic, we may say: if $a$ and $b$ are formulas, then $(a \to b)$ is a formula.
-Here, $a$ and $b$ are schematic letters, and the arrow and the parentheses are signs of the logic.
-Let $\mathsf p$ and $\mathsf q$ be two more signs of the logic, each of which is a formula by
+Here, $a$ and $b$ are schematic letters, and the arrow and the parentheses are symbols of the logic.
+Let $\mathsf p$ and $\mathsf q$ be two more symbols of the logic, each of which is a formula by
 itself. If $a$ stands for the formula $\mathsf p,$ and $b$ for the formula
 $(\mathsf q \to \mathsf p),$ then the particular case is:
 $(\mathsf p \to (\mathsf q \to \mathsf p))$ is a formula.
@@ -320,30 +326,30 @@ says which level is meant, unless this is clear.
 
 | Word | In the Description | In $\mathbf T$ |
 |---|---|---|
-| function | It consists of a function symbol and the equations that define it (§1.1.3). Its arguments and values are numbers, signs and lists. A function is none of these. So it cannot be the argument or the value of a function, and no statement says something for every function. | It is an element of a type (§2.1). It can be the argument or the value of another function. |
-| equal | Two objects, that is, numbers, signs or lists, are equal if they are the same object. The statement that $p$ and $q$ are equal is written $p = q,$ and read: $p$ is $q$ (§1.1.2.3). | The judgment that $a$ and $b$ stand for equal elements of the type $A$ is written $a \equiv b : A$ (§3.1). Here, $: A$ belongs to both $a$ and $b.$ The judgment does not say that $a \equiv b$ is an element of $A.$ The expressions $a$ and $b$ can be different lists of signs. |
-| and, or, if … then, for every, for some | In exact statements, they are written $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$ $\bigwedge$ and $\bigvee$ (§1.1.4). They form statements from statements. | They are ways to form types. Since propositions are understood as types (§0.1.3), a proposition that is formed with one of these words is a type that is formed from other types. For example, "if … then" forms the type of the functions from $A$ to $B$ from the types $A$ and $B.$ The types for the other words are explained in a later chapter. |
-| number | It is taken as given (§1.1.1). | It is an element of a type of numbers, which is defined in chapter 4. |
-| rule | The rules of logic are used to prove statements about lists of signs (§1.1.5.2). | The rules of $\mathbf T$ are used to conclude which expressions stand for elements of which types (§3.2). |
-| proof | It is a list of *sequents* (§1.1.5.2). A sequent consists of a statement and a list of statements from which it follows, the suppositions. Each sequent is added to the list by a rule of logic (Definition 1.8). The text writes such a list in English (§1.2). | It is a list of judgments, called a *derivation*. Each judgment is concluded by a rule of $\mathbf T$ from judgments before it (Definition 3.3). |
-| induction | It is taken as given for numbers and for lists (§1.1.5.1). | The type of the numbers has a rule of induction, which is one of the rules of $\mathbf T.$ The rule is used to prove that every number has a certain property. Other types, such as types of lists, have rules of induction of their own. These rules are introduced in later chapters, together with the types. |
+| function | It consists of a function symbol and the equations that define it (§1.1.8). Its arguments and values are numbers, symbols and lists. A function is none of these. So it cannot be the argument or the value of a function, and no statement says something for every function. | It is an element of a type (§2.1). It can be the argument or the value of another function. |
+| equal | Two objects, that is, numbers, symbols or lists, are equal if they are the same object. The statement that $p$ and $q$ are equal is written $p = q,$ and read: $p$ is $q$ (§1.1.7.7). That any two numbers, signs or tuples $X$ and $Y$ are the same is written $X \doteq Y$ (§1.1.1.1). | The judgment that $a$ and $b$ stand for equal elements of the type $A$ is written $a \equiv b : A$ (§3.1). Here, $: A$ belongs to both $a$ and $b.$ The judgment does not say that $a \equiv b$ is an element of $A.$ The expressions $a$ and $b$ can be different lists of symbols. |
+| and, or, if … then, for every, for some | In exact statements, they are written $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$ $\bigwedge$ and $\bigvee$ (§1.1.9). They form statements from statements. | They are ways to form types. Since propositions are understood as types (§0.1.3), a proposition that is formed with one of these words is a type that is formed from other types. For example, "if … then" forms the type of the functions from $A$ to $B$ from the types $A$ and $B.$ The types for the other words are explained in a later chapter. |
+| number | It is taken as *given* (§1.1.1). | It is an element of a type of numbers, which is defined in chapter 4. |
+| rule | The rules of logic are used to prove statements about lists of symbols (§1.1.10.4). | The rules of $\mathbf T$ are used to conclude which expressions stand for elements of which types (§3.2). |
+| proof | It is a tuple of *sequents* (§1.1.10.3). A sequent consists of a statement and a tuple of other statements, the suppositions from which it is proved. Each sequent is added by a rule of logic (Definition 1.8). The text writes such a list in English (§1.2). | It is a list of judgments, called a *derivation*. Each judgment is concluded by a rule of $\mathbf T$ from judgments before it (Definition 3.3). |
+| induction | It is taken as *given* for numbers and for tuples (§1.1.1.1). From this, it is proved for lists [C34]. | The type of the numbers has a rule of induction, which is one of the rules of $\mathbf T.$ The rule is used to prove that every number has a certain property. Other types, such as types of lists, have rules of induction of their own. These rules are introduced in later chapters, together with the types. |
 
 **Systems on the third level.** Some of the words in the table have one more meaning in a system
 that is studied in $\mathbf T.$ For example, a logic has its own rules and its own proofs (§0.3.1).
 
-**Signs that are used on several levels.** Signs, too, can have different meanings on
+**Symbols that are used on several levels.** Symbols, too, can have different meanings on
 different levels. For example, the arrow is used in $\mathbf T$ and in many logics:
 
 - In $\mathbf T,$ $A \to B$ is the type of the functions from $A$ to $B.$
 - In a logic, $a \to b$ is a formula, which is read as: if $a,$ then $b.$
 
-The two arrows look the same, but they are different signs with different meanings. The text says
+The two arrows look the same, but they are different symbols with different meanings. The text says
 which one is meant, unless this is clear.
 
 ## 0.5 Where the Description begins
 
 This section has three parts: *Why something must be taken as given* (§0.5.1), *Why we begin with
-signs* (§0.5.2), and *What is taken as given* (§0.5.3).
+symbols* (§0.5.2), and *What is taken as given* (§0.5.3).
 
 ### 0.5.1 Why something must be taken as given
 
@@ -353,26 +359,26 @@ Such a chain of descriptions cannot go on forever. So every description of a the
 something that is not itself described, but understood and used. The only question is what this is.
 
 It does not help to begin with set theory. The formulas and proofs of set theory are lists of
-written signs. To say what the axioms of set theory are, we already need to know what a list of
-signs is. Later, copies of these formulas can be built from sets, inside set theory. But before set
-theory can be used, its axioms must be stated, and for this we need the formulas as lists of signs.
+written symbols. To say what the axioms of set theory are, we already need to know what a list of
+symbols is. Later, copies of these formulas can be built from sets, inside set theory. But before set
+theory can be used, its axioms must be stated, and for this we need the formulas as lists of symbols.
 
 It does not help to begin with $\mathbf T$ either. The expressions and rules of $\mathbf T$ must be
 given before anything can be proved in $\mathbf T.$ So $\mathbf T$ cannot be used to describe
 $\mathbf T$ in the first place.
 
-### 0.5.2 Why we begin with signs
+### 0.5.2 Why we begin with symbols
 
-Lists of signs are needed in any case, as §0.5.1 shows. Lists of signs are also enough. To describe
+Lists of symbols are needed in any case, as §0.5.1 shows. Lists of symbols are also enough. To describe
 $\mathbf T,$ and to check a proof in it, we have to do only the following:
 
-- recognize signs, and see whether two of them are the same;
-- form lists, and compare them entry by entry;
+- recognize symbols, and see whether two of them are the same;
+- form tuples, that is, things in a fixed order, and compare them component by component;
 - count;
 - calculate step by step, following exact instructions.
 
 A way of reasoning is called ***finitary*** if it speaks only of things that can be written down
-completely, such as numbers and lists, and never of an infinite collection as a finished whole. A
+completely, such as numbers and tuples, and never of an infinite collection as a finished whole. A
 finitary statement can still be about every number. It then says something about any number that is
 given, and does not speak about the collection of all numbers. The Description is finitary in this
 sense: it does not speak about sets, neither finite nor infinite ones.
@@ -385,16 +391,17 @@ every" and "for some". So the Description is not finitary in Tait's sense.
 
 ### 0.5.3 What is taken as given
 
-Chapter 1 says exactly what the Description takes as given: numbers, signs, lists, functions that
-are defined by certain kinds of equations, the rules of logic, and induction. Everything else that
-the Description uses is defined or proved from what is taken as given.
+Chapter 1 says exactly what the Description takes as *given*: a few simple statements about numbers, signs and tuples,
+among them induction, and the rules of logic (§1.1.1). Everything else that the Description uses is defined or proved from
+this. For example, a list is a special tuple, and it is proved that mappings can be defined by recursion (§1.1.4).
 
-- *The Description is written in English, but it is exact.* §1.1 lists the forms of its statements and
+- *The Description is written in English, but it is exact.* The language of its exact statements consists of
+  tuples. §1.1 describes it with the help of what is *given*, and lists the forms of its statements and
   the rules for its proofs. So the Description could itself be written as a theory in the sense of
   §0.1.1. But then this theory would have to be described too, and we would again need something
-  that is taken as given. In this book, we do not study the Description, but use it.
+  that is taken as *given*. In this book, we do not study the Description, but use it.
 - *The logic of the Description is intuitionistic.* The Description does not assume that every
-  statement is true or not true (§1.1.5.4). No rule of $\mathbf T$ assumes this either.
+  statement is true or not true (§1.1.1.2). No rule of $\mathbf T$ assumes this either.
 
 ## 0.6 What is not proved about $\mathbf T$
 
@@ -455,7 +462,7 @@ The kernel is the part of Lean that corresponds to the Description:
 
 | Question | The Description | Lean's kernel |
 |---|---|---|
-| What does it fix? | which strings of signs are expressions of $\mathbf T,$ and what the rules of $\mathbf T$ are | which terms belong to Lean's theory, and what the rules of this theory are |
+| What does it fix? | which strings of symbols are expressions of $\mathbf T,$ and what the rules of $\mathbf T$ are | which terms belong to Lean's theory, and what the rules of this theory are |
 | In which form does it fix this? | as definitions in English and in the notation of chapter 1 | as a program |
 | What is checked? | a derivation, in which every step is written down and names its rule | a term and its type. The kernel itself finds the type of each part, and finds out by computation whether two types are equal. |
 | Does the check use what an expression stands for? | no | no |

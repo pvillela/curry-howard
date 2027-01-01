@@ -3,20 +3,20 @@
 Chapters 2 to 4 describe the theory $\mathbf T.$ Like every theory, it has a formal language and
 rules of inference (§0.1.1). So two things have to be described:
 
-- *What can be written.* Whatever $\mathbf T$ speaks about is written as a string of signs of a
+- *What can be written.* Whatever $\mathbf T$ speaks about is written as a string of symbols of a
   certain kind, an *expression* (Definition 2.1). This is the subject of chapter 2.
 - *What can be concluded.* The rules of $\mathbf T$ say what may be concluded from what. For
   example, one rule says: if we have concluded that $a$ is equal to $b,$ then we may also conclude
   that $b$ is equal to $a.$ The rules of $\mathbf T$ are the subject of chapters 3 and 4. They are
-  different from the rules of logic of §1.1.5.2, by which we prove statements about $\mathbf T.$
+  different from the rules of logic of §1.1.10.4, by which we prove statements about $\mathbf T.$
 
-To state the rules, we need two functions on strings of signs: *renaming* (Definition 2.5) and
+To state the rules, we need two functions on strings of symbols: *renaming* (Definition 2.5) and
 *substitution* (Definition 2.6). So they are defined in this chapter. It has seven sections:
 
 - *What the theory speaks about* (§2.1);
-- *The signs* (§2.2);
+- *The symbols* (§2.2);
 - *The forms of expressions* (§2.3);
-- *Unique reading* (§2.4), on why a string of signs can have only one of these forms, and on how to
+- *Unique reading* (§2.4), on why a string of symbols can have only one of these forms, and on how to
   define a function by one equation for each form;
 - *Abbreviations* (§2.5);
 - *Free and bound variables* (§2.6);
@@ -36,9 +36,9 @@ is the subject of chapter 4.
 $\mathsf U_2$ and so on. Each of them is an element of the next: $\mathsf U_0$ is an element of
 $\mathsf U_1,$ and so on.
 
-**Functions.** $\mathbf T$ also speaks about functions. These are not the functions of §1.1.3, which
+**Functions.** $\mathbf T$ also speaks about functions. These are not the functions of §1.1.8, which
 belong to the Description. From here on, a *function of the Description* is one in the sense of
-§1.1.3. The word *function* alone means a function that $\mathbf T$ speaks about.
+§1.1.8. The word *function* alone means a function that $\mathbf T$ speaks about.
 
 Let $A$ and $B$ be types. A function from $A$ to $B$ gives an element of $B$ for each element of
 $A.$ As for the functions of the Description, the element of $A$ is called the argument, and what
@@ -51,61 +51,61 @@ $A$ whose value is always its argument. Its value for $A$ is a function from $A$
 of the value depends on $A.$ A function for which the type of the value depends on the argument is
 called a ***dependent function***. Dependent functions, too, are the elements of function types.
 
-## 2.2 The signs
+## 2.2 The symbols
 
-The table shows the signs that are used in this chapter. Each of them, with its number if it has
-one, is a single sign (§1.1.1). The three other signs of §1.1.1, $\vdash,$ $\equiv$ and
-$\mathsf{ctx},$ are used only in chapter 3. The comma is not a sign of $\mathbf T,$ but only a part
+The following table shows the symbols that are used in this chapter. Each of them, with its number if it has
+one, is a single symbol [S2]. The three other symbols that are listed in S2 (§1.1.1.1), $\vdash,$ $\equiv$ and
+$\mathsf{ctx},$ are used only in chapter 3. The comma is not a symbol of $\mathbf T,$ but only a part
 of our way of writing lists (§1.4.2).
 
-| Signs | Name | Used for |
+| Symbols | Name | Used for |
 |---|---|---|
 | $\mathsf v_0, \mathsf v_1, \mathsf v_2, \dots$ | ***variables*** | They stand for any element of a type. |
-| $\mathsf U_0, \mathsf U_1, \mathsf U_2, \dots$ | ***universe signs*** | They stand for the universes. |
+| $\mathsf U_0, \mathsf U_1, \mathsf U_2, \dots$ | ***universe symbols*** | They stand for the universes. |
 | $\lambda$ | lambda | It is used to write functions. |
 | $\Pi$ | pi | It is used to write function types. |
 | $\mu,$ $\mid$ and $\mathsf{end}$ | mu, bar and end | They are used from chapter 4 on, to write types such as the type of the numbers. |
-| $\mathsf c_0, \mathsf c_1, \mathsf c_2, \dots$ | ***constructor signs*** | They are used from chapter 4 on, to write elements of these types. |
-| $\mathsf r_0, \mathsf r_1, \mathsf r_2, \dots$ | ***recursor signs*** | They are used from chapter 4 on, to write functions on these types. |
+| $\mathsf c_0, \mathsf c_1, \mathsf c_2, \dots$ | ***constructor symbols*** | They are used from chapter 4 on, to write elements of these types. |
+| $\mathsf r_0, \mathsf r_1, \mathsf r_2, \dots$ | ***recursor symbols*** | They are used from chapter 4 on, to write functions on these types. |
 | $\ulcorner$ and $\urcorner,$ the colon, and the dot | ***punctuation*** | They show what belongs together. |
 
 ## 2.3 The forms of expressions
 
 **Definition 2.1 (expression).** The ***expressions*** are defined inductively (Definition 1.18). A
-string of signs is an expression if it has one of the ten forms in the table. Here $x$ is any
+string of symbols is an expression if it has one of the ten forms in the following table. Here $x$ is any
 variable, $i$ and $j$ are any numbers, and $a,$ $b,$ $A,$ $B$ and $C$ are expressions.
 
 | Form | Name | Stands for |
 |---|---|---|
 | $x$ | variable | any element of a type |
-| $\mathsf U_i$ | universe sign | the universe with the number $i$ |
-| $\mathsf c_j$ | constructor sign | see §4.1.4 |
-| $\mathsf r_j$ | recursor sign | see §4.1.4 |
-| $\mathsf{end}$ | end sign | see §4.1.4 |
+| $\mathsf U_i$ | universe symbol | the universe with the number $i$ |
+| $\mathsf c_j$ | constructor symbol | see §4.1.4 |
+| $\mathsf r_j$ | recursor symbol | see §4.1.4 |
+| $\mathsf{end}$ | end symbol | see §4.1.4 |
 | $(a\ b)$ | ***application*** | the value of the function $a$ for the argument $b$ |
 | $(C \mid B)$ | bar form | see §4.1.4 |
 | $(\lambda x : A.\ b)$ | ***abstraction*** | the function whose value for each element $x$ of $A$ is $b$ |
 | $(\Pi x : A.\ B)$ | function type | the type of the functions whose value for each element $x$ of $A$ is an element of $B$ |
 | $(\mu x : A.\ B)$ | $\mu$-***expression*** | see §4.1.4 |
 
-The first five forms are single signs. The forms that refer to §4.1.4 are not used before chapter 4.
+The first five forms are single symbols. The forms that refer to §4.1.4 are not used before chapter 4.
 They belong to this definition, so that the lemmas of this chapter are proved for all expressions.
 
-**Parentheses.** The parentheses in the last five forms are signs of $\mathbf T.$ So $(a\ b)$ is
+**Parentheses.** The parentheses in the last five forms are symbols of $\mathbf T.$ So $(a\ b)$ is
 the string $\ulcorner\ a\ b\ \urcorner$ (§1.1.1). Around other terms, parentheses only show the
 grouping, as in $(s\ t)\ u.$
 
 **The bar.** $(C \mid B)$ is the string $\ulcorner\ {\mid}\ C\ B\ \urcorner.$ In this string, the
-bar stands in front of $C,$ so that the first two signs of an expression always show which form it
+bar stands in front of $C,$ so that the first two symbols of an expression always show which form it
 has (§2.4). We write it between $C$ and $B,$ because this is easier to read.
 
 The expressions $a$ and $b,$ $C$ and $B,$ $A$ and $b,$ and $A$ and $B$ in the last five forms are
-called the ***direct parts*** of the whole expression. The spaces are not signs. They only make
+called the ***direct parts*** of the whole expression. The spaces are not symbols. They only make
 expressions easier to read.
 
 **Schematic letters.** From here on, the letters for variables and for expressions in the table of
-§1.1.1.2 are used too. As that section says, $s,$ $t$ and $u$ now stand for strings of signs, and $p$
-and $q$ for signs. $w$ still stands for lists of any kind.
+§1.1.1.3 are used too. As that section says, $s,$ $t$ and $u$ now stand for strings of symbols, and $p$
+and $q$ for symbols. $w$ still stands for lists of any kind.
 
 A small letter and its capital, such as $a$ and $A,$ are two different letters. We use $A,$ $B,$
 $C,$ $D$ and $E$ where something is meant to stand for a type, and $f,$ $g$ and $h$ where something
@@ -114,21 +114,21 @@ reader. In the definitions and rules, each letter may stand for any expression, 
 stand for a type, and $A$ for something that is not a type. Why there are no separate letters for
 types is explained at the end of this section.
 
-Different letters may stand for the same thing (§1.1.1.2). In particular, $x$ and $y$ may be the same
+Different letters may stand for the same thing (§1.1.1.3). In particular, $x$ and $y$ may be the same
 variable.
 
 **Statements about expressions.** $\mathrm{Expr}(s)$ says that $s$ is an expression. It is the
 statement $\mathrm{Ind}(s)$ of Definition 1.19 for the inductive definition above. In that
 definition, $\mathrm{Follows}(u, w)$ is the disjunction of the ten statements in this table, where
-$u,$ $s$ and $t$ are any strings of signs, and $w$ is a list of such strings:
+$u,$ $s$ and $t$ are any strings of symbols, and $w$ is a list of such strings:
 
 | Form | Statement |
 |---|---|
 | variable | $\bigvee k\ u = \mathsf v_k$ |
-| universe sign | $\bigvee i\ u = \mathsf U_i$ |
-| constructor sign | $\bigvee j\ u = \mathsf c_j$ |
-| recursor sign | $\bigvee j\ u = \mathsf r_j$ |
-| end sign | $u = \mathsf{end}$ |
+| universe symbol | $\bigvee i\ u = \mathsf U_i$ |
+| constructor symbol | $\bigvee j\ u = \mathsf c_j$ |
+| recursor symbol | $\bigvee j\ u = \mathsf r_j$ |
+| end symbol | $u = \mathsf{end}$ |
 | application | $\bigvee s \bigvee t\ (\mathrm{Occurs}(s, w) \curlywedge \mathrm{Occurs}(t, w) \curlywedge u = \ulcorner\ s\ t\ \urcorner)$ |
 | bar form | $\bigvee s \bigvee t\ (\mathrm{Occurs}(s, w) \curlywedge \mathrm{Occurs}(t, w) \curlywedge u = \ulcorner\ {\mid}\ s\ t\ \urcorner)$ |
 | abstraction | $\bigvee k \bigvee s \bigvee t\ (\mathrm{Occurs}(s, w) \curlywedge \mathrm{Occurs}(t, w) \curlywedge u = \ulcorner\ \lambda\ \mathsf v_k\ {:}\ s\ {.}\ t\ \urcorner)$ |
@@ -151,11 +151,11 @@ $\bigwedge$ introduction. And after "Take such an $a$", $\mathrm{Expr}(a)$ is in
 
 **Example.** $(\lambda \mathsf v_0 : \mathsf U_0.\ \mathsf v_0)$ is an expression:
 
-1. $\mathsf U_0$ is an expression, because it is a universe sign.
+1. $\mathsf U_0$ is an expression, because it is a universe symbol.
 2. $\mathsf v_0$ is an expression, because it is a variable.
 3. So $(\lambda \mathsf v_0 : \mathsf U_0.\ \mathsf v_0)$ has the form $(\lambda x : A.\ b),$ where $x$ is $\mathsf v_0,$ $A$ is the expression of step 1, and $b$ is the expression of step 2.
 
-This expression is an abstraction, and consists of eight signs. It stands for the function that
+This expression is an abstraction, and consists of eight symbols. It stands for the function that
 gives each type in $\mathsf U_0$ itself as its value.
 
 **Example.** The expression in the last row of this table is built with the five forms that chapter
@@ -171,7 +171,7 @@ gives each type in $\mathsf U_0$ itself as its value.
 | 6 | $(\Pi \mathsf v_0 : \mathsf U_0.\ ((\lambda \mathsf v_1 : \mathsf U_0.\ \mathsf v_1)\ \mathsf v_0))$ | $(\Pi x : A.\ B),$ where $x$ is $\mathsf v_0$ | rows 1 and 5 |
 
 **Example.** The expression in the last row of this table uses the other forms, except the recursor
-signs. What such an expression stands for is explained in §4.1.4:
+symbols. What such an expression stands for is explained in §4.1.4:
 
 | Row | Expression | Form | Direct parts |
 |---|---|---|---|
@@ -183,15 +183,15 @@ signs. What such an expression stands for is explained in §4.1.4:
 | 6 | $\mathsf c_0$ | $\mathsf c_j,$ where $j$ is $0$ | none |
 | 7 | $(\mathsf c_0\ (\mu \mathsf v_0 : \mathsf U_0.\ (\mathsf v_0 \mid \mathsf{end})))$ | $(a\ b)$ | rows 6 and 5 |
 
-**Example.** $\mathsf v_0\ \mathsf v_1$ is not an expression. It has two signs, but the first five
-forms are single signs. And it does not begin with a parenthesis, as the other five forms do.
+**Example.** $\mathsf v_0\ \mathsf v_1$ is not an expression. It has two symbols, but the first five
+forms are single symbols. And it does not begin with a parenthesis, as the other five forms do.
 
 **Example.** $(\mathsf v_0)$ is not an expression either. It begins with a parenthesis, so only the
-last five forms are possible. The second sign is none of the signs $\mid,$ $\lambda,$ $\Pi$ and
+last five forms are possible. The second symbol is none of the symbols $\mid,$ $\lambda,$ $\Pi$ and
 $\mu,$ so it would have to be an application. But an application has two expressions between its
-parentheses, and here there is only one sign.
+parentheses, and here there is only one symbol.
 
-**Types are written as expressions.** There is no separate kind of strings of signs for types. Some
+**Types are written as expressions.** There is no separate kind of strings of symbols for types. Some
 expressions stand for types, such as $\mathsf U_0.$ Others stand for elements that are not types,
 such as the function in the first example. The form of an expression does not always show whether
 the expression stands for a type. For example, a variable can stand for a type or for a function.
@@ -210,7 +210,7 @@ This section shows two things. An expression has only one form, and only one cho
 2.3).
 
 **Induction on expressions.** Expressions are defined inductively. So by part 3 of Lemma 1.15,
-$\bigwedge a\ P(a)$ is proved for a property $P$ of strings of signs if these statements are proved:
+$\bigwedge a\ P(a)$ is proved for a property $P$ of strings of symbols if these statements are proved:
 
 1. $\bigwedge x\ P(x) \curlywedge \bigwedge i\ P(\mathsf U_i) \curlywedge \bigwedge j\ (P(\mathsf c_j) \curlywedge P(\mathsf r_j)) \curlywedge P(\mathsf{end})$
 2. $\bigwedge a \bigwedge b\ (P(a) \curlywedge P(b) \Rightarrow P((a\ b)))$
@@ -220,12 +220,12 @@ $\bigwedge a\ P(a)$ is proved for a property $P$ of strings of signs if these st
 6. $\bigwedge x \bigwedge A \bigwedge B\ (P(A) \curlywedge P(B) \Rightarrow P((\mu x : A.\ B)))$
 
 A proof of this kind is called a proof by ***induction on expressions***. It has one part for the
-single signs and one for each other form, in place of the parts *Base* and *Step*.
+single symbols and one for each other form, in place of the parts *Base* and *Step*.
 
-**The idea.** Take the string of signs of an application $(a\ b).$ To find its direct parts, we have
+**The idea.** Take the string of symbols of an application $(a\ b).$ To find its direct parts, we have
 to find out where $a$ ends and $b$ begins. For $(C \mid B),$ we have the same problem with $C,$ and
 for the last three forms with $A.$ To find the end of a direct part, we go through the string of
-signs from its first sign on, and count how many parentheses are open. The direct part ends as soon
+symbols from its first symbol on, and count how many parentheses are open. The direct part ends as soon
 as this number is $0.$ For example, take the string
 $\ulcorner\ \mathsf v_0\ \mathsf v_1\ \urcorner\ \mathsf v_2\ \urcorner.$ It begins with the
 expression $(\mathsf v_0\ \mathsf v_1)$:
@@ -234,22 +234,22 @@ expression $(\mathsf v_0\ \mathsf v_1)$:
 |---|---|---|---|---|
 | Parentheses open after it | $1$ | $1$ | $1$ | $0$ |
 
-The number $0$ is reached after four signs. These four signs are the expression
+The number $0$ is reached after four symbols. These four symbols are the expression
 $(\mathsf v_0\ \mathsf v_1).$ The rest of the string is $\mathsf v_2\ \urcorner.$
 
-**Definition 2.2 (part and rest).** Suppose that $k$ parentheses are open before the sign $p.$ The
+**Definition 2.2 (part and rest).** Suppose that $k$ parentheses are open before the symbol $p.$ The
 number of parentheses that are open after $p$ is the value $\mathrm{open}(p, k).$ The function
 $\mathrm{open}$ is defined by cases on $p$:
 
 | $p$ | $\mathrm{open}(p, k)$ |
 |---|---|
 | $\ulcorner$ | $k + 1$ |
-| $\urcorner$ | $\mathrm{pred}(k),$ that is, the number before $k$ (§1.1.3.3) |
-| any other sign | $k$ |
+| $\urcorner$ | $\mathrm{pred}(k),$ that is, the number before $k$ (§1.1.8.3) |
+| any other symbol | $k$ |
 
 Suppose that $k$ parentheses are open before the string $s.$ The value $\mathrm{part}(s, k)$ is the
-beginning of $s$ up to the first sign after which no parenthesis is open, and $\mathrm{rest}(s, k)$
-is what follows in $s.$ If there is no such sign, the values are $s$ and $\varepsilon.$ The
+beginning of $s$ up to the first symbol after which no parenthesis is open, and $\mathrm{rest}(s, k)$
+is what follows in $s.$ If there is no such symbol, the values are $s$ and $\varepsilon.$ The
 functions $\mathrm{part}$ and $\mathrm{rest}$ are defined by recursion on their first argument. For
 $\varepsilon,$ both values are $\varepsilon.$ For $p\ s,$ let $m$ be $\mathrm{open}(p, k)$:
 
@@ -272,16 +272,16 @@ if $k + 1$ parentheses are open before $s$:
 
 **Lemma 2.1 (reading a direct part).**
 
-1. $p \ne \ulcorner \curlywedge p \ne \urcorner \Rightarrow Q_0(p) \curlywedge Q_1(p),$ for signs $p.$
+1. $p \ne \ulcorner \curlywedge p \ne \urcorner \Rightarrow Q_0(p) \curlywedge Q_1(p),$ for symbols $p.$
 2. $Q_1(s) \curlywedge Q_1(s') \Rightarrow Q_1(s\ s').$
 3. $Q_1(s) \Rightarrow Q_0(\ulcorner\ s\ \urcorner) \curlywedge Q_1(\ulcorner\ s\ \urcorner).$
 4. $Q_0(a) \curlywedge Q_1(a),$ for expressions $a.$
 
 *Proof of part 1.*
 
-1. Let $p$ be any sign, and suppose that $p \ne \ulcorner \curlywedge p \ne \urcorner.$
-2. Let $t$ be any string of signs and $k$ any number.
-3. $\mathrm{open}(p, 0) = 0 \curlywedge \mathrm{open}(p, k + 1) = k + 1$ [Definition 2.2 and Signs (§1.1), from the supposition 1].
+1. Let $p$ be any symbol, and suppose that $p \ne \ulcorner \curlywedge p \ne \urcorner.$
+2. Let $t$ be any string of symbols and $k$ any number.
+3. $\mathrm{open}(p, 0) = 0 \curlywedge \mathrm{open}(p, k + 1) = k + 1$ [Definition 2.2 and Symbols (§1.1), from the supposition 1].
 4. $\mathrm{part}(p\ t, 0) = p \curlywedge \mathrm{rest}(p\ t, 0) = t$ [Definition 2.2 and Lemma 1.4, part 2, from 3].
 5. $k + 1 \ne 0$ [Numbers (§1.1)].
 6. $\mathrm{part}(p\ t, k + 1) = p\ \mathrm{part}(t, k + 1) \curlywedge \mathrm{rest}(p\ t, k + 1) = \mathrm{rest}(t, k + 1)$ [Definition 2.2 and Lemma 1.4, part 3, from 3 and 5].
@@ -291,8 +291,8 @@ if $k + 1$ parentheses are open before $s$:
 
 *Proof of part 2.*
 
-1. Let $s$ and $s'$ be any strings of signs, and suppose that $Q_1(s) \curlywedge Q_1(s').$
-2. Let $t$ be any string of signs and $k$ any number.
+1. Let $s$ and $s'$ be any strings of symbols, and suppose that $Q_1(s) \curlywedge Q_1(s').$
+2. Let $t$ be any string of symbols and $k$ any number.
 3. $\mathrm{part}(s\ s'\ t, k + 1) = s\ \mathrm{part}(s'\ t, k + 1) \curlywedge \mathrm{rest}(s\ s'\ t, k + 1) = \mathrm{rest}(s'\ t, k + 1)$ [the supposition 1 for $s,$ with $s'\ t$ for $t$].
 4. $\mathrm{part}(s'\ t, k + 1) = s'\ \mathrm{part}(t, k + 1) \curlywedge \mathrm{rest}(s'\ t, k + 1) = \mathrm{rest}(t, k + 1)$ [the supposition 1 for $s'$].
 5. $\mathrm{part}((s\ s')\ t, k + 1) = (s\ s')\ \mathrm{part}(t, k + 1) \curlywedge \mathrm{rest}((s\ s')\ t, k + 1) = \mathrm{rest}(t, k + 1)$ [equality and grouping, from 3 and 4].
@@ -303,22 +303,22 @@ if $k + 1$ parentheses are open before $s$:
 *Proof of part 3.* $w$ is the string $\ulcorner\ s\ \urcorner.$ So $w\ t$ is
 $\ulcorner\ (s\ \urcorner\ t).$
 
-1. Let $s$ be any string of signs, and suppose that $Q_1(s).$
+1. Let $s$ be any string of symbols, and suppose that $Q_1(s).$
 2. We show that $Q_0(w).$
-   1. Let $t$ be any string of signs.
+   1. Let $t$ be any string of symbols.
    2. $\mathrm{open}(\ulcorner, 0) = 1 \curlywedge 1 \ne 0$ [Definition 2.2, Numbers (§1.1) and conjunctions].
    3. $\mathrm{part}(w\ t, 0) = \ulcorner\ \mathrm{part}(s\ \urcorner\ t, 1) \curlywedge \mathrm{rest}(w\ t, 0) = \mathrm{rest}(s\ \urcorner\ t, 1)$ [Definition 2.2 and Lemma 1.4, part 3, from 2.2].
    4. $\mathrm{part}(s\ \urcorner\ t, 1) = s\ \mathrm{part}(\urcorner\ t, 1) \curlywedge \mathrm{rest}(s\ \urcorner\ t, 1) = \mathrm{rest}(\urcorner\ t, 1)$ [the supposition 1, with $\urcorner\ t$ for $t$ and $0$ for $k$].
-   5. $\mathrm{open}(\urcorner, 1) = 0$ [Definition 2.2, definition of $\mathrm{pred}$ (§1.1.3.3) and equality].
+   5. $\mathrm{open}(\urcorner, 1) = 0$ [Definition 2.2, definition of $\mathrm{pred}$ (§1.1.8.3) and equality].
    6. $\mathrm{part}(\urcorner\ t, 1) = \urcorner \curlywedge \mathrm{rest}(\urcorner\ t, 1) = t$ [Definition 2.2 and Lemma 1.4, part 2, from 2.5].
    7. $\mathrm{part}(w\ t, 0) = w \curlywedge \mathrm{rest}(w\ t, 0) = t$ [equality, from 2.3, 2.4 and 2.6].
    8. $Q_0(w)$ [by $\bigwedge$ introduction, announced in 2.1, from 2.7].
 3. We show that $Q_1(w).$
-   1. Let $t$ be any string of signs and $k$ any number.
+   1. Let $t$ be any string of symbols and $k$ any number.
    2. $\mathrm{open}(\ulcorner, k + 1) = k + 2 \curlywedge k + 2 \ne 0$ [Definition 2.2, Numbers (§1.1) and conjunctions].
    3. $\mathrm{part}(w\ t, k + 1) = \ulcorner\ \mathrm{part}(s\ \urcorner\ t, k + 2) \curlywedge \mathrm{rest}(w\ t, k + 1) = \mathrm{rest}(s\ \urcorner\ t, k + 2)$ [Definition 2.2 and Lemma 1.4, part 3, from 3.2].
    4. $\mathrm{part}(s\ \urcorner\ t, k + 2) = s\ \mathrm{part}(\urcorner\ t, k + 2) \curlywedge \mathrm{rest}(s\ \urcorner\ t, k + 2) = \mathrm{rest}(\urcorner\ t, k + 2)$ [the supposition 1, with $\urcorner\ t$ for $t$ and $k + 1$ for $k$].
-   5. $\mathrm{open}(\urcorner, k + 2) = k + 1 \curlywedge k + 1 \ne 0$ [Definition 2.2, definition of $\mathrm{pred}$ (§1.1.3.3), Numbers (§1.1), equality and conjunctions].
+   5. $\mathrm{open}(\urcorner, k + 2) = k + 1 \curlywedge k + 1 \ne 0$ [Definition 2.2, definition of $\mathrm{pred}$ (§1.1.8.3), Numbers (§1.1), equality and conjunctions].
    6. $\mathrm{part}(\urcorner\ t, k + 2) = \urcorner\ \mathrm{part}(t, k + 1) \curlywedge \mathrm{rest}(\urcorner\ t, k + 2) = \mathrm{rest}(t, k + 1)$ [Definition 2.2 and Lemma 1.4, part 3, from 3.5].
    7. $\mathrm{part}(w\ t, k + 1) = w\ \mathrm{part}(t, k + 1) \curlywedge \mathrm{rest}(w\ t, k + 1) = \mathrm{rest}(t, k + 1)$ [equality and grouping, from 3.3, 3.4 and 3.6].
    8. $Q_1(w)$ [by $\bigwedge$ introduction, announced in 3.1, from 3.7].
@@ -328,13 +328,13 @@ $\ulcorner\ (s\ \urcorner\ t).$
 
 *Proof of part 4.* By induction on expressions, where $P(a)$ is $Q_0(a) \curlywedge Q_1(a).$
 
-1. *Single signs.*
+1. *Single symbols.*
    1. Let $x$ be any variable, and $i$ and $j$ any numbers.
-   2. $x \ne \ulcorner \curlywedge x \ne \urcorner$ [Signs (§1.1)], so $P(x)$ [part 1, with $x$ for $p$].
-   3. $\mathsf U_i \ne \ulcorner \curlywedge \mathsf U_i \ne \urcorner$ [Signs (§1.1)], so $P(\mathsf U_i)$ [part 1, with $\mathsf U_i$ for $p$].
-   4. $\mathsf c_j \ne \ulcorner \curlywedge \mathsf c_j \ne \urcorner$ [Signs (§1.1)], so $P(\mathsf c_j)$ [part 1, with $\mathsf c_j$ for $p$].
-   5. $\mathsf r_j \ne \ulcorner \curlywedge \mathsf r_j \ne \urcorner$ [Signs (§1.1)], so $P(\mathsf r_j)$ [part 1, with $\mathsf r_j$ for $p$].
-   6. $\mathsf{end} \ne \ulcorner \curlywedge \mathsf{end} \ne \urcorner$ [Signs (§1.1)], so $P(\mathsf{end})$ [part 1, with $\mathsf{end}$ for $p$].
+   2. $x \ne \ulcorner \curlywedge x \ne \urcorner$ [Symbols (§1.1)], so $P(x)$ [part 1, with $x$ for $p$].
+   3. $\mathsf U_i \ne \ulcorner \curlywedge \mathsf U_i \ne \urcorner$ [Symbols (§1.1)], so $P(\mathsf U_i)$ [part 1, with $\mathsf U_i$ for $p$].
+   4. $\mathsf c_j \ne \ulcorner \curlywedge \mathsf c_j \ne \urcorner$ [Symbols (§1.1)], so $P(\mathsf c_j)$ [part 1, with $\mathsf c_j$ for $p$].
+   5. $\mathsf r_j \ne \ulcorner \curlywedge \mathsf r_j \ne \urcorner$ [Symbols (§1.1)], so $P(\mathsf r_j)$ [part 1, with $\mathsf r_j$ for $p$].
+   6. $\mathsf{end} \ne \ulcorner \curlywedge \mathsf{end} \ne \urcorner$ [Symbols (§1.1)], so $P(\mathsf{end})$ [part 1, with $\mathsf{end}$ for $p$].
    7. $\bigwedge x\ P(x) \curlywedge \bigwedge i\ P(\mathsf U_i) \curlywedge \bigwedge j\ (P(\mathsf c_j) \curlywedge P(\mathsf r_j)) \curlywedge P(\mathsf{end})$ [by $\bigwedge$ introduction, announced in 1.1, and conjunctions, from 1.2 to 1.6].
 2. *Applications.*
    1. Let $a$ and $b$ be any expressions, and suppose that $P(a) \curlywedge P(b)$ (the induction hypothesis).
@@ -344,17 +344,17 @@ $\ulcorner\ (s\ \urcorner\ t).$
    5. $\bigwedge a \bigwedge b\ (P(a) \curlywedge P(b) \Rightarrow P((a\ b)))$ [by $\bigwedge$ introduction, announced in 2.1].
 3. *Bar forms.*
    1. Let $C$ and $B$ be any expressions, and suppose that $P(C) \curlywedge P(B)$ (the induction hypothesis).
-   2. ${\mid} \ne \ulcorner \curlywedge {\mid} \ne \urcorner$ [Signs (§1.1)], so $Q_1({\mid})$ [part 1, with ${\mid}$ for $p$].
+   2. ${\mid} \ne \ulcorner \curlywedge {\mid} \ne \urcorner$ [Symbols (§1.1)], so $Q_1({\mid})$ [part 1, with ${\mid}$ for $p$].
    3. $Q_1({\mid}\ C\ B)$ [part 2, twice, for the strings ${\mid},$ $C$ and $B$ in this order, from 3.2 and the supposition 3.1].
    4. $P((C \mid B))$ [part 3, with ${\mid}\ C\ B$ for $s,$ from 3.3].
    5. $P(C) \curlywedge P(B) \Rightarrow P((C \mid B))$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
    6. $\bigwedge C \bigwedge B\ (P(C) \curlywedge P(B) \Rightarrow P((C \mid B)))$ [by $\bigwedge$ introduction, announced in 3.1].
 4. *Abstractions.*
    1. Let $x$ be any variable, and $A$ and $b$ any expressions, and suppose that $P(A) \curlywedge P(b)$ (the induction hypothesis).
-   2. $\lambda \ne \ulcorner \curlywedge \lambda \ne \urcorner$ [Signs (§1.1)], so $Q_1(\lambda)$ [part 1, with $\lambda$ for $p$].
-   3. $x \ne \ulcorner \curlywedge x \ne \urcorner$ [Signs (§1.1)], so $Q_1(x)$ [part 1, with $x$ for $p$].
-   4. ${:} \ne \ulcorner \curlywedge {:} \ne \urcorner$ [Signs (§1.1)], so $Q_1({:})$ [part 1, with ${:}$ for $p$].
-   5. ${.} \ne \ulcorner \curlywedge {.} \ne \urcorner$ [Signs (§1.1)], so $Q_1({.})$ [part 1, with ${.}$ for $p$].
+   2. $\lambda \ne \ulcorner \curlywedge \lambda \ne \urcorner$ [Symbols (§1.1)], so $Q_1(\lambda)$ [part 1, with $\lambda$ for $p$].
+   3. $x \ne \ulcorner \curlywedge x \ne \urcorner$ [Symbols (§1.1)], so $Q_1(x)$ [part 1, with $x$ for $p$].
+   4. ${:} \ne \ulcorner \curlywedge {:} \ne \urcorner$ [Symbols (§1.1)], so $Q_1({:})$ [part 1, with ${:}$ for $p$].
+   5. ${.} \ne \ulcorner \curlywedge {.} \ne \urcorner$ [Symbols (§1.1)], so $Q_1({.})$ [part 1, with ${.}$ for $p$].
    6. $Q_1(\lambda x : A.\ b)$ [part 2, five times, for the strings $\lambda,$ $x,$ ${:},$ $A,$ ${.}$ and $b$ in this order, from 4.2, 4.3, 4.4, 4.5 and the supposition 4.1].
    7. $P((\lambda x : A.\ b))$ [part 3, with $\lambda x : A.\ b$ for $s,$ from 4.6].
    8. $P(A) \curlywedge P(b) \Rightarrow P((\lambda x : A.\ b))$ [by $\Rightarrow$ introduction, which ends the supposition 4.1].
@@ -365,16 +365,16 @@ $\ulcorner\ (s\ \urcorner\ t).$
    1. $\bigwedge x \bigwedge A \bigwedge B\ (P(A) \curlywedge P(B) \Rightarrow P((\mu x : A.\ B)))$ [the steps 4.1 to 4.9, with $\mu$ for $\lambda$ and $B$ for $b$].
 7. $\bigwedge a\ P(a)$ [induction on expressions, from 1.7, 2.5, 3.6, 4.9, 5.1 and 6.1]. ∎
 
-**The first two signs.** For a string of signs $s,$ we write $\mathrm{first}(s)$ for
-$\mathrm{first}(s, \mathsf{ctx}).$ The first two signs of a string $u$ are $\mathrm{first}(u)$ and
-$\mathrm{first}(\mathrm{tail}(u)).$ These two signs show which form an expression has. The table
+**The first two symbols.** For a string of symbols $s,$ we write $\mathrm{first}(s)$ for
+$\mathrm{first}(s, \mathsf{ctx}).$ The first two symbols of a string $u$ are $\mathrm{first}(u)$ and
+$\mathrm{first}(\mathrm{tail}(u)).$ These two symbols show which form an expression has. The following table
 gives a property for each form, by the numbers of the function $\mathrm{class}$ (§1.3.3). In the
 property for applications, $\mathrm{Begins}(p)$ is the following statement:
 
 $$\mathrm{class}(p) = 9 \curlyvee \mathrm{class}(p) = 10 \curlyvee \mathrm{class}(p) = 14 \curlyvee \mathrm{class}(p) = 15 \curlyvee \mathrm{class}(p) = 13 \curlyvee \mathrm{class}(p) = 2$$
 
-So $\mathrm{Begins}(p)$ says that $p$ is a variable, a universe sign, a constructor sign, a recursor
-sign, $\mathsf{end}$ or $\ulcorner.$ These are the signs with which an expression can begin.
+So $\mathrm{Begins}(p)$ says that $p$ is a variable, a universe symbol, a constructor symbol, a recursor
+symbol, $\mathsf{end}$ or $\ulcorner.$ These are the symbols with which an expression can begin.
 
 | Form | Property of $u$ | Its meaning |
 |---|---|---|
@@ -389,11 +389,11 @@ sign, $\mathsf{end}$ or $\ulcorner.$ These are the signs with which an expressio
 | $(\Pi x : A.\ B)$ | $R_9(u)$ | $\mathrm{class}(\mathrm{first}(u)) = 2 \curlywedge \mathrm{class}(\mathrm{first}(\mathrm{tail}(u))) = 1$ |
 | $(\mu x : A.\ B)$ | $R_{10}(u)$ | $\mathrm{class}(\mathrm{first}(u)) = 2 \curlywedge \mathrm{class}(\mathrm{first}(\mathrm{tail}(u))) = 11$ |
 
-**Lemma 2.2 (unique reading).** The letters $t$ and $t'$ stand for strings of signs.
+**Lemma 2.2 (unique reading).** The letters $t$ and $t'$ stand for strings of symbols.
 
 1. $a\ t = a'\ t' \Rightarrow a = a' \curlywedge t = t'.$
 2. $R_1(x) \curlywedge R_2(\mathsf U_i) \curlywedge R_3(\mathsf c_j) \curlywedge R_4(\mathsf r_j) \curlywedge R_5(\mathsf{end}) \curlywedge R_6((a\ b)) \curlywedge R_7((C \mid B)) \curlywedge R_8((\lambda x : A.\ b)) \curlywedge R_9((\Pi x : A.\ B)) \curlywedge R_{10}((\mu x : A.\ B)).$
-3. $\sim\negthinspace (P(u) \curlywedge Q(u)),$ for every string of signs $u,$ if $P$ and $Q$ are two different ones of the ten properties in the table.
+3. $\sim\negthinspace (P(u) \curlywedge Q(u)),$ for every string of symbols $u,$ if $P$ and $Q$ are two different ones of the ten properties in the table.
 4. $(a\ b) = (a'\ b') \Rightarrow a = a' \curlywedge b = b'.$
 5. $(\lambda x : A.\ b) = (\lambda x' : A'.\ b') \Rightarrow x = x' \curlywedge A = A' \curlywedge b = b'.$
 6. $(\Pi x : A.\ B) = (\Pi x' : A'.\ B') \Rightarrow x = x' \curlywedge A = A' \curlywedge B = B'.$
@@ -402,12 +402,12 @@ sign, $\mathsf{end}$ or $\ulcorner.$ These are the signs with which an expressio
 
 So every expression has only one form: the property for its form is true [part 2], and none of the
 others is [part 3]. There is also only one choice of the variable $x$ and of the direct parts [parts
-4 to 8]. For the forms that are single signs, that there is only one choice of the variable or
-number is given [Signs (§1.1)].
+4 to 8]. For the forms that are single symbols, that there is only one choice of the variable or
+number is given [Symbols (§1.1)].
 
 *Proof of part 1.*
 
-1. Let $a$ and $a'$ be any expressions, and $t$ and $t'$ any strings of signs, and suppose that $a\ t = a'\ t'.$
+1. Let $a$ and $a'$ be any expressions, and $t$ and $t'$ any strings of symbols, and suppose that $a\ t = a'\ t'.$
 2. $\mathrm{part}(a\ t, 0) = a \curlywedge \mathrm{rest}(a\ t, 0) = t$ [Lemma 2.1, part 4].
 3. $\mathrm{part}(a'\ t', 0) = a' \curlywedge \mathrm{rest}(a'\ t', 0) = t'$ [Lemma 2.1, part 4, with $a'$ and $t'$ for $a$ and $t$].
 4. $a = a' \curlywedge t = t'$ [equality, from 2, 3 and the supposition 1].
@@ -417,7 +417,7 @@ number is given [Signs (§1.1)].
 *Proof of part 2.*
 
 1. We show that $\bigwedge a \bigwedge t\ \mathrm{Begins}(\mathrm{first}(a\ t)).$
-   1. Let $a$ be any expression and $t$ any string of signs.
+   1. Let $a$ be any expression and $t$ any string of symbols.
    2. $\bigvee x\ a = x \curlyvee \bigvee i\ a = \mathsf U_i \curlyvee \bigvee j\ a = \mathsf c_j \curlyvee \bigvee j\ a = \mathsf r_j \curlyvee a = \mathsf{end} \curlyvee \bigvee s\ a = \ulcorner\ s$ [Lemma 1.15, part 2, and Definition 2.1].
    3. Case: $\bigvee x\ a = x.$ Take such an $x.$
       1. $\mathrm{first}(a\ t) = x$ [Definition 1.15 and equality, from the case 1.3].
@@ -451,12 +451,12 @@ number is given [Signs (§1.1)].
    9. $\mathrm{Begins}(\mathrm{first}(a\ t))$ [by $\curlyvee$ elimination on 1.2. All cases end with this statement: 1.3.4, 1.4.4, 1.5.4, 1.6.4, 1.7.3 and 1.8.4].
    10. $\bigwedge a \bigwedge t\ \mathrm{Begins}(\mathrm{first}(a\ t))$ [by $\bigwedge$ introduction, announced in 1.1].
 2. Let $x$ be any variable, $i$ and $j$ any numbers, and $a,$ $b,$ $A,$ $B$ and $C$ any expressions.
-3. $R_1(x) \curlywedge R_2(\mathsf U_i) \curlywedge R_3(\mathsf c_j) \curlywedge R_4(\mathsf r_j) \curlywedge R_5(\mathsf{end})$ [Definition 1.15 and definition of $\mathrm{class},$ for each of the five signs, and conjunctions].
+3. $R_1(x) \curlywedge R_2(\mathsf U_i) \curlywedge R_3(\mathsf c_j) \curlywedge R_4(\mathsf r_j) \curlywedge R_5(\mathsf{end})$ [Definition 1.15 and definition of $\mathrm{class},$ for each of the five symbols, and conjunctions].
 4. $\mathrm{class}(\mathrm{first}((a\ b))) = 2$ [Definition 1.15 and definition of $\mathrm{class}$].
 5. $\mathrm{tail}((a\ b)) = a\ b\ \urcorner$ [Definition 1.15].
 6. $\mathrm{Begins}(\mathrm{first}(a\ b\ \urcorner))$ [from 1.10, with $b\ \urcorner$ for $t$].
 7. $R_6((a\ b))$ [equality and conjunctions, from 4, 5 and 6].
-8. $R_7((C \mid B)) \curlywedge R_8((\lambda x : A.\ b)) \curlywedge R_9((\Pi x : A.\ B)) \curlywedge R_{10}((\mu x : A.\ B))$ [Definition 1.15 and definition of $\mathrm{class},$ for the first two signs of each of the four strings, and conjunctions].
+8. $R_7((C \mid B)) \curlywedge R_8((\lambda x : A.\ b)) \curlywedge R_9((\Pi x : A.\ B)) \curlywedge R_{10}((\mu x : A.\ B))$ [Definition 1.15 and definition of $\mathrm{class},$ for the first two symbols of each of the four strings, and conjunctions].
 9. $R_1(x) \curlywedge R_2(\mathsf U_i) \curlywedge R_3(\mathsf c_j) \curlywedge R_4(\mathsf r_j) \curlywedge R_5(\mathsf{end}) \curlywedge R_6((a\ b)) \curlywedge R_7((C \mid B)) \curlywedge R_8((\lambda x : A.\ b)) \curlywedge R_9((\Pi x : A.\ B)) \curlywedge R_{10}((\mu x : A.\ B))$ [conjunctions, from 3, 7 and 8].
 10. $\bigwedge x \bigwedge i \bigwedge j \bigwedge a \bigwedge b \bigwedge A \bigwedge B \bigwedge C\ (R_1(x) \curlywedge R_2(\mathsf U_i) \curlywedge R_3(\mathsf c_j) \curlywedge R_4(\mathsf r_j) \curlywedge R_5(\mathsf{end}) \curlywedge R_6((a\ b)) \curlywedge R_7((C \mid B)) \curlywedge R_8((\lambda x : A.\ b)) \curlywedge R_9((\Pi x : A.\ B)) \curlywedge R_{10}((\mu x : A.\ B)))$ [by $\bigwedge$ introduction, announced in 2]. ∎
 
@@ -472,7 +472,7 @@ $X = m,$ and $Q(u)$ contains $X = n.$ In each row, $m$ and $n$ are different:
 
 If $P$ and $Q$ are exchanged in a row, $m$ and $n$ are exchanged too, and the proof is the same.
 
-1. Let $u$ be any string of signs, and suppose that $P(u) \curlywedge Q(u).$
+1. Let $u$ be any string of symbols, and suppose that $P(u) \curlywedge Q(u).$
 2. $X = m \curlywedge X = n$ [conjunctions, from the supposition 1].
 3. $m = n \curlywedge m \ne n$ [equality, Numbers (§1.1), Lemma 1.1, part 2, and conjunctions, from 2].
 4. $\sharp$ [by $\Rightarrow$ elimination, from 3].
@@ -480,11 +480,11 @@ If $P$ and $Q$ are exchanged in a row, $m$ and $n$ are exchanged too, and the pr
 6. $\bigwedge u\ \sim\negthinspace (P(u) \curlywedge Q(u))$ [by $\bigwedge$ introduction, announced in 1]. ∎
 
 The remaining pairs are $R_6$ with one of $R_7$ to $R_{10}.$ Let $Q$ be one of these four, $m$ its
-number $12,$ $0,$ $1$ or $11,$ and $q$ the sign $\mathrm{first}(\mathrm{tail}(u)).$
+number $12,$ $0,$ $1$ or $11,$ and $q$ the symbol $\mathrm{first}(\mathrm{tail}(u)).$
 
 *Proof for the remaining pairs.*
 
-1. Let $u$ be any string of signs, and suppose that $R_6(u) \curlywedge Q(u).$
+1. Let $u$ be any string of symbols, and suppose that $R_6(u) \curlywedge Q(u).$
 2. $\mathrm{class}(q) = m$ [conjunctions, from the supposition 1].
 3. $\mathrm{Begins}(q)$ [conjunctions, from the supposition 1]. This is a disjunction of six statements $\mathrm{class}(q) = n,$ where $n$ is $9,$ $10,$ $14,$ $15,$ $13$ or $2.$
 4. Case: $\mathrm{class}(q) = n,$ for one of these six numbers. The steps are the same in all six cases.
@@ -539,7 +539,7 @@ It is natural to define $\mathrm{lam}$ as follows:
 
 | Form of $c$ | $\mathrm{lam}(c)$ |
 |---|---|
-| a single sign | $0$ |
+| a single symbol | $0$ |
 | $(a\ b)$ | $\mathrm{lam}(a) + \mathrm{lam}(b)$ |
 | $(C \mid B)$ | $\mathrm{lam}(C) + \mathrm{lam}(B)$ |
 | $(\lambda x : A.\ b)$ | $\mathrm{lam}(A) + \mathrm{lam}(b) + 1$ |
@@ -549,7 +549,7 @@ It is natural to define $\mathrm{lam}$ as follows:
 For example, let $c$ be $((\lambda \mathsf v_1 : \mathsf U_0.\ \mathsf v_1)\ \mathsf v_0).$ The
 value for the abstraction is $0 + 0 + 1,$ so the value for $c$ is $1 + 0,$ which is $1.$
 
-But an expression is a list of signs, and §1.1.3.4 allows recursion only from $p :: s$ to $s,$ and
+But an expression is a list of symbols, and §1.1.8.4 allows recursion only from $p :: s$ to $s,$ and
 not to the direct parts. The next lemma shows that a definition by one equation for each form gives
 a function nevertheless.
 
@@ -560,7 +560,7 @@ $X$ is one of these terms:
 
 $$x \qquad \mathsf U_i \qquad \mathsf c_j \qquad \mathsf r_j \qquad \mathsf{end} \qquad (a\ b) \qquad (C \mid B) \qquad (\lambda x : A.\ b) \qquad (\Pi x : A.\ B) \qquad (\mu x : A.\ B)$$
 
-The letter $r$ stands for the other arguments of $F,$ and can stand for several objects (§1.1.4.4).
+The letter $r$ stands for the other arguments of $F,$ and can stand for several objects (§1.1.9.8).
 There may also be no other arguments. Then $F(X, r)$ is $F(X),$ and $r$ is omitted everywhere. The
 ten terms $W$ are of the same kind. Each letter in $W$ is one of the letters of $r,$ or occurs in
 the term $X$ of the same equation. The terms $W$ may contain earlier function symbols, and also $F$
@@ -588,8 +588,8 @@ for any choice of the ten equations. For a particular choice, a step about "each
 for one step for each term of this form in the ten terms $W,$ and a step about "each of the ten
 equations" stands for ten steps.
 
-*The letters.* Let $s$ be a string of signs, and let $t$ be $\mathrm{tail}(s)$ and $u$ be
-$\mathrm{tail}(\mathrm{tail}(\mathrm{tail}(t))).$ The table gives a term for each letter in $X.$
+*The letters.* Let $s$ be a string of symbols, and let $t$ be $\mathrm{tail}(s)$ and $u$ be
+$\mathrm{tail}(\mathrm{tail}(\mathrm{tail}(t))).$ The following table gives a term for each letter in $X.$
 
 | $X$ | Letters |
 |---|---|
@@ -605,7 +605,7 @@ $\mathrm{tail}(\mathrm{tail}(\mathrm{tail}(t))).$ The table gives a term for eac
 *The function* $G.$ For each of the ten equations, $W_k$ is the term $W$ with $G(k, Z, L)$ in place
 of each $F(Z, L).$ The function $G$ is defined by recursion on its first argument:
 
-- $G(0, s, r)$ is $0$ if the values are numbers, $\lambda$ if they are signs, and $\varepsilon$ if
+- $G(0, s, r)$ is $0$ if the values are numbers, $\lambda$ if they are symbols, and $\varepsilon$ if
   they are lists. Which object is taken does not matter.
 - $G(k + 1, s, r)$ is defined by cases. The conditions are $R_1(s)$ to $R_{10}(s)$ without $R_6(s),$
   in this order (§2.4), and they are decidable [Lemmas 1.5 and 1.6]. If one of them is true, the
@@ -712,8 +712,8 @@ larger by $1$ than the largest number of a variable in $B,$ and $\mathsf v_0$ if
 variable in $B.$
 
 **Definition 2.3 (new variable).** The function $\mathrm{next}$ is defined by cases. Its value for
-$\mathsf v_k$ is $k + 1,$ and its value for any other sign is $0.$ The function $\mathrm{new}$ is
-defined by recursion on the string of signs $t$:
+$\mathsf v_k$ is $k + 1,$ and its value for any other symbol is $0.$ The function $\mathrm{new}$ is
+defined by recursion on the string of symbols $t$:
 
 $$\mathrm{new}(\varepsilon) = 0 \qquad\qquad \mathrm{new}(p\ t) = \mathrm{max}(\mathrm{next}(p), \mathrm{new}(t))$$
 
@@ -738,7 +738,7 @@ $\mathsf U_5,$ it is $\mathsf v_0.$
    4. $k + 1 \le \mathrm{new}(\varepsilon)$ [by $\sharp$ elimination, from 2.3].
    5. $P(\varepsilon)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
 3. *Step.*
-   1. Let $p$ be any sign and $t$ any string of signs, and suppose that $P(t)$ (the induction hypothesis).
+   1. Let $p$ be any symbol and $t$ any string of symbols, and suppose that $P(t)$ (the induction hypothesis).
    2. Suppose that $\mathrm{Occurs}(\mathsf v_k, p\ t).$
    3. $\mathrm{new}(p\ t) = \mathrm{max}(\mathrm{next}(p), \mathrm{new}(t))$ [Definition 2.3].
    4. $p = \mathsf v_k \curlyvee \mathrm{Occurs}(\mathsf v_k, t)$ [Lemma 1.13, part 2, from the supposition 3.2].
@@ -760,7 +760,7 @@ $\mathsf U_5,$ it is $\mathsf v_0.$
 
 *Proof of part 2.* $n$ is $\mathrm{new}(t).$ So $\mathsf v_n$ is the new variable for $t.$
 
-1. Let $t$ be any string of signs, and suppose that $\mathrm{Occurs}(\mathsf v_n, t).$
+1. Let $t$ be any string of symbols, and suppose that $\mathrm{Occurs}(\mathsf v_n, t).$
 2. $n + 1 \le n$ [part 1, with $n$ for $k,$ from the supposition 1].
 3. $n < n$ [Definition 1.10, from 2].
 4. $\sim\negthinspace (n < n)$ [Lemma 1.3, part 7, with $n$ for $k$].
@@ -775,7 +775,7 @@ the parentheses of applications are omitted, and $A \to B \to C$ stands for $(A 
 right as possible: to the end, or to the closing parenthesis whose opening one stands before the
 dot.
 
-**Example.** The table shows how abbreviated expressions are read:
+**Example.** The following table shows how abbreviated expressions are read:
 
 | Written | Stands for | Does not stand for |
 |---|---|---|
@@ -785,7 +785,7 @@ dot.
 | $\Pi \mathsf v_0 : \mathsf U_0.\ \mathsf v_0 \to \mathsf v_0$ | $(\Pi \mathsf v_0 : \mathsf U_0.\ (\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0))$ | $((\Pi \mathsf v_0 : \mathsf U_0.\ \mathsf v_0) \to \mathsf v_0)$ |
 
 **Use of the arrow.** In $A \to B,$ the type of the value does not depend on the argument, because
-$x$ is not one of the signs of $B.$ So $A \to B$ stands for the type of the functions from $A$ to
+$x$ is not one of the symbols of $B.$ So $A \to B$ stands for the type of the functions from $A$ to
 $B.$
 
 ## 2.6 Free and bound variables
@@ -798,7 +798,7 @@ otherwise:
 | $e$ | Statement |
 |---|---|
 | a variable $y$ | $y = x$ |
-| any other single sign | $\sharp$ |
+| any other single symbol | $\sharp$ |
 | $(a\ b)$ | $\mathrm{Free}(x, a) \curlyvee \mathrm{Free}(x, b)$ |
 | $(C \mid B)$ | $\mathrm{Free}(x, C) \curlyvee \mathrm{Free}(x, B)$ |
 | $(\lambda y : A.\ b)$ | $\mathrm{Free}(x, A) \curlyvee y \ne x \curlywedge \mathrm{Free}(x, b)$ |
@@ -829,7 +829,7 @@ applies only to the expression directly before it.
 | $b$ | $b\langle z/y \rangle$ |
 |---|---|
 | a variable $x$ | $z$ if $x = y,$ and $x$ otherwise |
-| any other single sign | the same sign |
+| any other single symbol | the same symbol |
 | $(d\ e)$ | $(d\langle z/y \rangle\ e\langle z/y \rangle)$ |
 | $(C \mid B)$ | $(C\langle z/y \rangle \mid B\langle z/y \rangle)$ |
 | $(\lambda x : A.\ d)$ | $(\lambda x : A\langle z/y \rangle.\ d)$ if $x = y,$ and $(\lambda x : A\langle z/y \rangle.\ d\langle z/y \rangle)$ otherwise |
@@ -866,12 +866,12 @@ $\mathrm{Expr}(b\langle z/y\rangle) \curlywedge |b\langle z/y\rangle | = |b|,$ f
       3. $P(x)$ [equality and conjunctions, from 2.4.1 and 2.4.2].
    5. $P(x)$ [by $\curlyvee$ elimination on 2.2. Both cases end with this statement: 2.3.4 and 2.4.3].
    6. $\bigwedge x\ P(x)$ [by $\bigwedge$ introduction, announced in 2.1].
-3. *Other single signs.*
-   1. Let $i$ be any number, and let $q$ be any of the signs $\mathsf U_i,$ $\mathsf c_i,$ $\mathsf r_i$ and $\mathsf{end}.$
+3. *Other single symbols.*
+   1. Let $i$ be any number, and let $q$ be any of the symbols $\mathsf U_i,$ $\mathsf c_i,$ $\mathsf r_i$ and $\mathsf{end}.$
    2. $q\langle z/y\rangle = q$ [Definition 2.5].
    3. $\mathrm{Expr}(q)$ [Lemma 1.15, part 1, and Definition 2.1].
    4. $P(q)$ [equality and conjunctions, from 3.2 and 3.3].
-   5. $\bigwedge i\ (P(\mathsf U_i) \curlywedge P(\mathsf c_i) \curlywedge P(\mathsf r_i)) \curlywedge P(\mathsf{end})$ [by $\bigwedge$ introduction, announced in 3.1, and conjunctions, from 3.4 for each of the four signs].
+   5. $\bigwedge i\ (P(\mathsf U_i) \curlywedge P(\mathsf c_i) \curlywedge P(\mathsf r_i)) \curlywedge P(\mathsf{end})$ [by $\bigwedge$ introduction, announced in 3.1, and conjunctions, from 3.4 for each of the four symbols].
 4. *Applications.*
    1. Let $d$ and $e$ be any expressions, and suppose that $P(d) \curlywedge P(e)$ (the induction hypothesis).
    2. $(d\ e)\langle z/y\rangle = (d\langle z/y\rangle\ e\langle z/y\rangle)$ [Definition 2.5].
@@ -947,7 +947,7 @@ Definition 2.6 is allowed by Lemma 2.3:
 
 In condition 3, $z$ occurs neither in $b$ nor in $c$ [Lemma 2.4, and Lemma 1.13, part 3].
 
-**Example.** The table shows one substitution for each of the three conditions. The last row is the
+**Example.** The following table shows one substitution for each of the three conditions. The last row is the
 example given before the definition. The new variable for the string $\mathsf v_0\ \mathsf v_1$ is
 $\mathsf v_2.$
 

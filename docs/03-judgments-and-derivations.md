@@ -13,7 +13,7 @@ has four sections:
 
 ## 3.1 Contexts and judgments
 
-**Definition 3.1 (context).** A ***declaration*** is a string of signs $x : A,$ where $x$ is a
+**Definition 3.1 (context).** A ***declaration*** is a string of symbols $x : A,$ where $x$ is a
 variable and $A$ an expression. A variable $x$ is ***declared*** in a list of declarations if
 $x : A$ is an entry of the list for some $A.$ A ***context*** is a list of declarations in which no
 variable is declared twice. That is, if the context is $s, x : A, t,$ then $x$ is declared neither
@@ -29,7 +29,7 @@ variables that are declared earlier in the context. For example, in the context
 $\mathsf v_0 : \mathsf U_0, \mathsf v_1 : \mathsf v_0,$ the variable $\mathsf v_0$ stands for any
 type in $\mathsf U_0,$ and $\mathsf v_1$ for any element of this type.
 
-**Definition 3.2 (judgment).** A ***judgment*** has one of the three forms in the table. If $\Gamma$
+**Definition 3.2 (judgment).** A ***judgment*** has one of the three forms in the following table. If $\Gamma$
 is empty, nothing is written before $\vdash.$
 
 | Judgment | Says that |
@@ -38,9 +38,9 @@ is empty, nothing is written before $\vdash.$
 | $\Gamma \vdash a : A$ | $a$ is an element of the type $A$ |
 | $\Gamma \vdash a \equiv b : A$ | $a$ and $b$ are elements of the type $A,$ and are equal |
 
-A judgment is a list of strings of signs: the declarations of $\Gamma,$ and then one more entry.
+A judgment is a list of strings of symbols: the declarations of $\Gamma,$ and then one more entry.
 This last entry is $\mathsf{ctx},$ $\vdash a : A$ or $\vdash a \equiv b : A.$ We do not write a
-comma before it. The signs $\mathsf{ctx},$ $\vdash$ and $\equiv$ are used only to write judgments.
+comma before it. The symbols $\mathsf{ctx},$ $\vdash$ and $\equiv$ are used only to write judgments.
 
 Judgments of the last two forms speak about all elements for which the variables declared in
 $\Gamma$ can stand. What a judgment says helps the reader to understand the rules, but the rules do
@@ -231,13 +231,13 @@ To check one step of a derivation, we do the following:
 
 1. We replace all abbreviations by the expressions for which they stand.
 2. We find what each letter of the rule stands for. For this, we compare the premises and the conclusion of the rule with the earlier steps that are named and with the step itself. By Lemma 2.2, there is only one way to split an expression into its direct parts. By Lemma 1.10, there is only one way to split a judgment into its context and its last entry, and a context into its last declaration and the rest.
-3. We carry out the substitutions and renamings that the rule contains. We see whether the results are the same strings of signs as those in the step (Lemma 1.12).
+3. We carry out the substitutions and renamings that the rule contains. We see whether the results are the same strings of symbols as those in the step (Lemma 1.12).
 4. We check the other conditions of the rule, for example that a variable is not declared in $\Gamma.$
 
 All of this is done by calculating values of functions of the Description and comparing strings of
-signs. What the expressions stand for is never used.
+symbols. What the expressions stand for is never used.
 
-**Example.** The table shows what the letters stand for in two steps of §3.3:
+**Example.** The following table shows what the letters stand for in two steps of §3.3:
 
 | | Step 8, by Introduction | Step 20, by Computation |
 |---|---|---|

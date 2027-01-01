@@ -8,7 +8,7 @@ define many types, but they add no rule.
 The chapter keeps three things apart:
 
 - *The rules.* They say which judgments can be derived about each of these types. They are calculated
-  from a finite string of signs, the expression for the type.
+  from a finite string of symbols, the expression for the type.
 - *What the Description proves about the rules.* Certain elements of the type, the *built elements*
   (Definition 4.5), are obtained in finitely many steps, and each of them in only one way.
 - *What* $\mathbf T$ *proves about all elements of the type.* This includes elements that are given
@@ -28,7 +28,7 @@ It has nine sections:
 - *What is proved, and what is not* (§4.8);
 - *In Lean 4* (§4.9).
 
-**Letters.** The letters are those of the table in §1.1.1.2. $M$ is used for the new types, $V$ for
+**Letters.** The letters are those of the table in §1.1.1.3. $M$ is used for the new types, $V$ for
 functions whose values are types, and $h$ for functions that are described by equations. $s,$ $t,$
 $u$ and $w$ stand for lists of expressions. $\mathsf N$ is the name of the type of the numbers.
 
@@ -67,7 +67,7 @@ For the function that doubles a number, $V$ is $\lambda y : \mathsf N.\ \mathsf 
 $\mathsf{zero},$ and $g$ is
 $\lambda y : \mathsf N.\ \lambda z : \mathsf N.\ \mathsf{succ}\ (\mathsf{succ}\ z).$
 
-**The recursor.** A new sign $\mathsf r_k$ is used to write $h$ as an expression. $h$ is
+**The recursor.** A new symbol $\mathsf r_k$ is used to write $h$ as an expression. $h$ is
 $\mathsf r_k\ \mathsf N\ V\ b\ g,$ and $\mathsf r_k\ \mathsf N$ is called a ***recursor*** of
 $\mathsf N.$ It is a function whose arguments are $V,$ $b,$ $g$ and the number for which the value
 is wanted. So its type is:
@@ -100,7 +100,7 @@ The recursor excludes both:
 
 A type is often said to be *freely generated* by its constructors if every element is obtained with
 them, and in only one way. In this chapter, this is not a part of a definition. It is proved, in two
-forms: for strings of signs in §4.5, and in $\mathbf T$ in §4.7.
+forms: for strings of symbols in §4.5, and in $\mathbf T$ in §4.7.
 
 ### 4.1.3 The formulas of a small logic
 
@@ -149,7 +149,7 @@ type together with the list of its constructors.
 | $\mathsf{Form}$ | $\mathsf N \to x,$ and $x \to x \to x$ | $\mu x : \mathsf U_0.\ \mathsf N \to x \mid x \to x \to x \mid \mathsf{end}$ |
 
 The expression for $\mathsf N$ is read: the type $x$ in $\mathsf U_0$ that has an element of $x$ and
-a function from $x$ to $x$ as its constructors. The sign $\mu$ binds the variable $x,$ as $\lambda$
+a function from $x$ to $x$ as its constructors. The symbol $\mu$ binds the variable $x,$ as $\lambda$
 and $\Pi$ do. The constructors are numbered, beginning with $0$: $\mathsf{zero}$ is written
 $\mathsf c_0\ \mathsf N,$ and $\mathsf{succ}$ is written $\mathsf c_1\ \mathsf N.$
 
@@ -165,7 +165,7 @@ table says what they are for:
 | $\mathsf r_k$ | nothing by itself. $(\mathsf r_k\ M)$ stands for the recursor of $M$ for values in types of $\mathsf U_k.$ |
 
 An expression of one of the first two forms is called a ***constructor list***. It is an expression,
-and not a list in the sense of §1.1.1. The reason is that it has to be a part of a longer
+and not a list in the sense of §1.1.6.2. The reason is that it has to be a part of a longer
 expression.
 
 $(\mathsf c_j\ M)$ and $(\mathsf r_k\ M)$ are applications. So they need no forms of their own.
@@ -207,7 +207,7 @@ An argument of a constructor is of one of two kinds:
   of the new type;
 - an ***ordinary argument*** has a type in which the new type is not mentioned.
 
-The next definition states this for strings of signs. $D$ is the type of an argument, and $C$ is the
+The next definition states this for strings of symbols. $D$ is the type of an argument, and $C$ is the
 type of a constructor. Both are written with the variable $x$ for the new type.
 
 **Definition 4.1 (allowed constructor list).** The statements $\mathrm{Rec}(D, x),$
@@ -233,11 +233,11 @@ In words:
   recursive one.
 
 All three statements are decidable, by Lemmas 1.5, 1.6 and 1.12. So it can be found out by comparing
-signs whether a constructor list is allowed.
+symbols whether a constructor list is allowed.
 
 ### 4.2.2 Examples
 
-In the table, $A$ is a type in $\mathsf U_0,$ and $f$ is a function from $A$ to $\mathsf U_0.$ In
+In the following table, $A$ is a type in $\mathsf U_0,$ and $f$ is a function from $A$ to $\mathsf U_0.$ In
 all rows, the constructor list is allowed:
 
 | Type | Expression | Constructors |
@@ -346,7 +346,7 @@ written $y$:
 3. $\mathrm{case}(x, x, \mathsf N, V, \mathsf{succ}\ y) = V\ (\mathsf{succ}\ y)$ [first row of $\mathrm{case}$].
 4. $\mathrm{case}(x \to x, x, \mathsf N, V, \mathsf{succ}) = \Pi y : \mathsf N.\ V\ y \to V\ (\mathsf{succ}\ y)$ [from 1, 2 and 3].
 
-**Example (cases).** The table shows the cases of the constructors of §4.1 and of the trees
+**Example (cases).** The following table shows the cases of the constructors of §4.1 and of the trees
 (§4.2.2). $\mathsf{Tree}$ is the type of the trees, and $\mathsf{node}$ is its second constructor.
 The bound variables are renamed, to make the types easier to read:
 
@@ -360,7 +360,7 @@ The bound variables are renamed, to make the types easier to read:
 
 ### 4.3.2 The equations
 
-**Lists of expressions.** A list $w$ of strings of signs is a list of expressions if
+**Lists of expressions.** A list $w$ of strings of symbols is a list of expressions if
 $\bigwedge r\ (\mathrm{Occurs}(r, w) \Rightarrow \mathrm{Expr}(r)).$ In this chapter, $\bigwedge w$
 and $\bigvee w$ are abbreviations, as $\bigwedge a$ and $\bigvee a$ are in §2.3: they speak only
 about lists of expressions. By Lemma 1.13, $\varepsilon$ is such a list. $a :: w$ and $w\ a$ are such
@@ -402,7 +402,7 @@ the constructor. $\mathrm{result}$ is defined by recursion on $w$:
 | $a :: w'$ | $(\Pi y : D.\ E),$ where $\sim\negthinspace \mathrm{Free}(x, D)$ | $\mathrm{result}(E[a/y], x, h, (g\ a), w')$ |
 | $a :: w'$ | $(\Pi y : D.\ E),$ where $\mathrm{Free}(x, D)$ | $\mathrm{result}(E, x, h, ((g\ a)\ \mathrm{call}(D, x, h, a)), w')$ |
 
-**Example.** The table shows the values of $\mathrm{result}$ for four constructors. $g$ is what is
+**Example.** The following table shows the values of $\mathrm{result}$ for four constructors. $g$ is what is
 given for the constructor:
 
 | Element | $w$ | $\mathrm{result}$ |
@@ -417,8 +417,8 @@ These are the right sides of the equations in §4.1.
 ## 4.4 The rules
 
 There are eight new rules. The names of three of them contain the words *inductive type*, which are
-defined after the table (Definition 4.4). In the table, $M$ is $(\mu x : \mathsf U_i.\ B),$ and $M'$
-is $(\mu x : \mathsf U_i.\ B').$ The conditions on strings of signs and numbers come last in the
+defined after the following table (Definition 4.4). In the table, $M$ is $(\mu x : \mathsf U_i.\ B),$ and $M'$
+is $(\mu x : \mathsf U_i.\ B').$ The conditions on strings of symbols and numbers come last in the
 second column, after "where":
 
 | Rule | Premises | Conclusion |
@@ -444,8 +444,8 @@ are:
 is $(\mu x : \mathsf U_i.\ B)$ for some $x,$ $i$ and $B,$ and $\Gamma \vdash M : \mathsf U_i$ is
 derivable.
 
-**Why this is finitary.** An inductive type is a string of signs together with a derivation, and a
-derivation is a list. To check it, one compares signs, and calculates values of the functions of
+**Why this is finitary.** An inductive type is a string of symbols together with a derivation, and a
+derivation is a list. To check it, one compares symbols, and calculates values of the functions of
 §4.2 and §4.3. Nothing is said about a totality of types or of elements. What the elements are like
 is not a part of the definition. It is proved in §4.5 and §4.7.
 
@@ -579,7 +579,7 @@ $(\mathsf c_l\ M').$ $Q(w)$ is
 $\bigwedge w'\ (\mathrm{app}(e, w) = \mathrm{app}(e', w') \Rightarrow j = l \curlywedge M = M' \curlywedge w = w').$
 
 1. Let $j$ and $l$ be any numbers, and $M$ and $M'$ any expressions. We use induction from the end (Lemma 1.11) for the property $Q(w).$
-2. *A constructor sign is not an application.*
+2. *A constructor symbol is not an application.*
    1. $\bigwedge a \bigwedge b\ (\mathsf c_j \ne (a\ b) \curlywedge \mathsf c_l \ne (a\ b))$ [Lemma 2.2, parts 2 and 3].
 3. *Base.*
    1. Let $w'$ be any list of expressions, and suppose that $\mathrm{app}(e, \varepsilon) = \mathrm{app}(e', w').$
@@ -588,7 +588,7 @@ $\bigwedge w'\ (\mathrm{app}(e, w) = \mathrm{app}(e', w') \Rightarrow j = l \cur
    4. Case: $w' = \varepsilon.$
       1. $e = e'$ [definition of $\mathrm{app}$ and equality, from 3.2 and the case 3.4].
       2. $\mathsf c_j = \mathsf c_l \curlywedge M = M'$ [Lemma 2.2, part 4, from 3.4.1].
-      3. $j = l \curlywedge M = M' \curlywedge \varepsilon = w'$ [Signs (§1.1), equality and conjunctions, from 3.4.2 and the case 3.4].
+      3. $j = l \curlywedge M = M' \curlywedge \varepsilon = w'$ [Symbols (§1.1), equality and conjunctions, from 3.4.2 and the case 3.4].
    5. Case: $\bigvee t \bigvee a\ w' = t\ a.$ Take such $t$ and $a.$
       1. $e = (\mathrm{app}(e', t)\ a)$ [part 1 and equality, from 3.2 and the case 3.5].
       2. $\mathsf c_j = \mathrm{app}(e', t)$ [Lemma 2.2, part 4, from 3.5.1].
@@ -629,7 +629,7 @@ So the built elements of every inductive type are freely generated, in this sens
 - *It is reached in only one way.* Its last constructor and the arguments are determined [Lemma 4.1,
   part 2].
 
-Both are facts about strings of signs. The rules of $\mathbf T$ were used only to say which other
+Both are facts about strings of symbols. The rules of $\mathbf T$ were used only to say which other
 arguments are allowed.
 
 ### 4.5.3 The numerals
@@ -753,7 +753,7 @@ $(\Pi \mathsf v_l : (V\ \mathsf v_n).\ (V\ (\mathsf{succ}\ \mathsf v_n))),$ wher
 the new variable for $(V\ (\mathsf{succ}\ \mathsf v_n))$ (§2.5).
 
 1. *Variables.*
-   1. $\bigwedge x \bigwedge e\ (\mathrm{Free}(x, e) \Rightarrow \mathrm{Occurs}(x, e))$ [induction on expressions, from Definition 2.4 and Lemma 1.13, parts 2 and 3. If $x$ is free in a single sign, this sign is $x.$ If $x$ is free in an expression of another form, it is free in a direct part, and all signs of the direct part occur in the expression].
+   1. $\bigwedge x \bigwedge e\ (\mathrm{Free}(x, e) \Rightarrow \mathrm{Occurs}(x, e))$ [induction on expressions, from Definition 2.4 and Lemma 1.13, parts 2 and 3. If $x$ is free in a single symbol, this symbol is $x.$ If $x$ is free in an expression of another form, it is free in a direct part, and all symbols of the direct part occur in the expression].
    2. $\bigwedge x\ (\sim\negthinspace \mathrm{Free}(x, \mathsf N) \curlywedge \sim\negthinspace \mathrm{Free}(x, a)),$ for every $m$ [Definition 2.4 for $\mathsf N,$ and, for $a,$ Induction on numbers (§1.1) on $m,$ from Definition 2.4 and Definition 4.6].
    3. $\sim\negthinspace \mathrm{Occurs}(\mathsf v_l, V) \curlywedge \mathsf v_l \ne \mathsf v_n$ [Lemma 2.4, part 2, and Lemma 1.13, parts 2 and 3].
    4. The substitution $[a/\mathsf v_n]$ does not change $V,$ $\mathsf N$ and $\mathsf{succ},$ and no substitution for $\mathsf v_l$ changes $(V\ (\mathsf{succ}\ a))$ [Definition 2.6, from 1.1, 1.2 and 1.3, because $\mathsf v_n$ does not occur in $V$].
@@ -872,7 +872,7 @@ $\Gamma \vdash \mathsf U_i : \mathsf U_{i + 1}$ follows from $\Gamma\ \mathsf{ct
 *Universe*. So the number of rules stays 30.
 
 **Definition 4.8 (inductive family).** $M$ is an ***inductive family*** in the context $\Gamma$ if
-$M$ is $(\mu x : A.\ B)$ for some $x,$ $A$ and $B,$ $A$ is not a universe sign, and
+$M$ is $(\mu x : A.\ B)$ for some $x,$ $A$ and $B,$ $A$ is not a universe symbol, and
 $\Gamma \vdash M : A$ is derivable by these rules.
 
 **The rules of** $\mathbf T$ **are complete.** They are the 22 rules of chapter 3 and the eight
@@ -886,7 +886,7 @@ $x$ is the new variable for $A\ a.$ An element of $\mathrm{Eq}(A, a)\ b$ is call
 is equal to $b.$ The constructor $(\mathsf c_0\ \mathrm{Eq}(A, a)),$ written $\mathrm{refl}(A, a),$
 is an element of $\mathrm{Eq}(A, a)\ a.$
 
-This equality is a type, and it can be used in statements of $\mathbf T.$ The sign $\equiv$ is used
+This equality is a type, and it can be used in statements of $\mathbf T.$ The symbol $\equiv$ is used
 only to write judgments. If $\Gamma \vdash a \equiv b : A$ is derivable, then $\mathrm{refl}(A, a)$
 is also an element of $\mathrm{Eq}(A, a)\ b$ [rules *Reflexivity*, *Equal applications* and
 *Conversion*].
@@ -917,7 +917,7 @@ proof of equality.
 This section has three parts: *The numbers* (§4.7.1), *The formulas* (§4.7.2), and *Functions
 defined by recursion* (§4.7.3).
 
-§4.5 speaks about strings of signs from the outside. This section proves in $\mathbf T$ that
+§4.5 speaks about strings of symbols from the outside. This section proves in $\mathbf T$ that
 $\mathsf N$ and $\mathsf{Form}$ are freely generated by their constructors. The proofs hold for all
 elements of these types, also for a variable or for a value that has not been calculated.
 
@@ -949,7 +949,7 @@ has the type in the third column:
 | $\mathsf{zero}$ is not equal to a successor. | $\lambda x : \mathsf N.\ \lambda e : \mathrm{Eq}(\mathsf N, \mathsf{zero})\ (\mathsf{succ}\ x).\ \mathsf r_0\ \mathrm{Eq}(\mathsf N, \mathsf{zero})\ (\lambda y : \mathsf N.\ \lambda z : \mathrm{Eq}(\mathsf N, \mathsf{zero})\ y.\ \mathsf F\ y)\ \mathsf{star}\ (\mathsf{succ}\ x)\ e$ | $\Pi x : \mathsf N.\ \mathrm{Eq}(\mathsf N, \mathsf{zero})\ (\mathsf{succ}\ x) \to \emptyset$ |
 | Numbers with equal successors are equal. | $\lambda x : \mathsf N.\ \lambda y : \mathsf N.\ \lambda e : \mathrm{Eq}(\mathsf N, \mathsf{succ}\ x)\ (\mathsf{succ}\ y).\ \mathrm{cong}(\mathsf N, \mathsf N, \mathsf{pred}, \mathsf{succ}\ x, \mathsf{succ}\ y, e)$ | $\Pi x : \mathsf N.\ \Pi y : \mathsf N.\ \mathrm{Eq}(\mathsf N, \mathsf{succ}\ x)\ (\mathsf{succ}\ y) \to \mathrm{Eq}(\mathsf N, x)\ y$ |
 
-In the table, $e$ is a variable.
+In the following table, $e$ is a variable.
 
 *Proof.*
 
@@ -964,8 +964,8 @@ In the table, $e$ is a variable.
 
 The three rows say what "freely generated" means (§4.1.2). The first row says that every number is
 reached: if $z\ y$ is any property that all numbers reached by the constructors have, then every
-number has it. The other two rows say that no number is reached in two ways. The Description takes
-the same three facts as given for its own numbers (§1.1.1 and §1.1.5). In $\mathbf T,$ they follow
+number has it. The other two rows say that no number is reached in two ways. In the Description,
+the same three facts about its own numbers are *given* [N2, N3 and N4]. In $\mathbf T,$ they follow
 from the general rules.
 
 ### 4.7.2 The formulas
@@ -990,7 +990,7 @@ $\mathsf{Form}$ and $c$ of type $\mathsf N$:
 | value of $\mathsf{left}$ | $\mathsf{atom}\ c$ | $a$ |
 | value of $\mathsf{right}$ | $\mathsf{atom}\ c$ | $b$ |
 
-**Theorem 4.5 (the formulas are freely generated).** In the table, $x,$ $x',$ $y$ and $y'$ are
+**Theorem 4.5 (the formulas are freely generated).** In the following table, $x,$ $x',$ $y$ and $y'$ are
 variables of the type $\mathsf{Form},$ and $z$ and $z'$ are variables of the type $\mathsf N.$ $e$
 is a variable whose type is given in the first column. In each row, the expression in the second
 column has the type in the third column:
@@ -1026,7 +1026,7 @@ $\mathsf U_0$:
 Then the type $\Pi y : \mathsf N.\ \mathrm{Eq}(A, f\ y)\ (f'\ y)$ has an element.
 
 *Proof.* The element is $\mathsf r_0\ \mathsf N\ V\ a_1\ a_5,$ where $V,$ $a_1$ and $a_5$ are the
-expressions in the table. $a_2,$ $a_3$ and $a_4$ are abbreviations for expressions too, and $z$ is
+expressions in the following table. $a_2,$ $a_3$ and $a_4$ are abbreviations for expressions too, and $z$ is
 the induction hypothesis:
 
 | Expression | is | Its type |
@@ -1055,7 +1055,7 @@ That $\mathsf N$ is freely generated has been proved twice, about different thin
 
 | | Built elements (§4.5) | All elements (§4.7) |
 |---|---|---|
-| What is spoken about | strings of signs, such as $\mathsf{succ}\ \mathsf{zero}$ | elements of $\mathsf N,$ also a variable of the type $\mathsf N$ |
+| What is spoken about | strings of symbols, such as $\mathsf{succ}\ \mathsf{zero}$ | elements of $\mathsf N,$ also a variable of the type $\mathsf N$ |
 | Where it is proved | in the Description | in $\mathbf T$ |
 | Why everything is reached | because of what "built" means: there is a construction | because of the recursor |
 | Why nothing is reached in two ways | because expressions can be read in only one way | because of the recursor, applied to $\mathsf F$ and $\mathsf{pred}$ |
@@ -1074,7 +1074,7 @@ table shows how far the proofs reach for other types:
 
 **Why the general version is a different kind of theorem.** A judgment of $\mathbf T$ speaks about
 the elements of types that are written in it. The general version speaks about all constructor
-lists, and these are strings of signs. So it is a theorem of the Description. For example, the
+lists, and these are strings of symbols. So it is a theorem of the Description. For example, the
 second statement becomes: for every inductive type $M$ and any two different constructors of $M,$
 there is an expression for which it is derivable that it takes each proof that their values are
 equal to an element of $\emptyset.$
@@ -1107,16 +1107,16 @@ $\mathbf T$ is consistent, and the Description cannot be expected to prove it.
 
 ### 4.8.4 What rests on what
 
-The table shows what each kind of statement about inductive types depends on:
+The following table shows what each kind of statement about inductive types depends on:
 
 | Statement | What it depends on |
 |---|---|
-| Whether a string of signs is an allowed constructor list; what the type of the recursor and the equations are | the calculation with signs of §4.2 and §4.3 |
-| Lemma 4.1, and Theorems 4.2 and 4.3 on numerals | what §1.1 takes as given |
+| Whether a string of symbols is an allowed constructor list; what the type of the recursor and the equations are | the calculation with symbols of §4.2 and §4.3 |
+| Lemma 4.1, and Theorems 4.2 and 4.3 on numerals | what §1.1 takes as *given* |
 | Theorems 4.4 to 4.6 on all elements | the rules of $\mathbf T$: each of them is a derivable judgment |
 | Free generation for all types at once, canonicity and consistency | not proved here |
 
-So nothing in the description of $\mathbf T$ rests on more than numbers, signs and lists. What is
+So nothing in the description of $\mathbf T$ rests on more than numbers, symbols and lists. What is
 assumed when we work in $\mathbf T$ is that its 30 rules are right.
 
 ## 4.9 In Lean 4
@@ -1126,7 +1126,7 @@ different in Lean* (§4.9.3).
 
 It shows how the definitions and proofs of §4.1, §4.6.3 and §4.7 are written in Lean. Lean checks
 the file `lean/CurryHoward/Ch04.lean`, from which all code in the first two parts is taken. §4.5 is
-not in this file, because it is about strings of signs, and not about elements of types.
+not in this file, because it is about strings of symbols, and not about elements of types.
 
 ### 4.9.1 Types
 

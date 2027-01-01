@@ -383,7 +383,7 @@ for (const f of fs.readdirSync(dir))
       elsewhere.set(m[1].replace(/\s+/g, " ").toLowerCase(), f);
 // Uses of a term before its definition, in the pages of the chapter in the order of SUMMARY.md.
 const ordinaryWords = new Set(
-  "element,value,condition,name,given,term,true,domain,earlier,holds for,belong,free,bound,depth,true for,recursion on".split(
+  "element,value,condition,name,given,term,true,domain,earlier,holds for,belong,free,bound,depth,true for,recursion on,statement,proof,proved,proved from,rule,table,right side,at most,choice,smaller,clause,argument,object,match,fit,stands in,free in,implication,conjunction,negation,absurdity,simple,matche,plain,added at the end".split(
     ",",
   ),
 );
@@ -451,6 +451,9 @@ const checkOrder = () => {
       .map((x) => x.replace(/[^\w ]/g, "\\$&").replace(/ /g, "\\s+"))
       .join("|");
     const longer = [...terms.keys()].filter((x) => x != w && x.includes(w));
+    // In chapter 1, words such as "statement" have a simple meaning first, and an exact one later. So once a word has
+    // been mentioned in italics with a pointer to its definition, it may be used.
+    let pointed = false;
     blocks.slice(0, at + 1).forEach((b, k) => {
       if (b.f != file) return;
       for (const m of b.text.matchAll(new RegExp(`(?<![\\w-])(?:${forms})(?![\\w-])`, "gi"))) {
@@ -463,6 +466,9 @@ const checkOrder = () => {
         if (w == "string" && /^strings?\s+of\b/i.test(b.text.slice(m.index))) continue;
         // "Set theory" is the name of another theory, and "to set out" has nothing to do with sets.
         if (w == "set" && /^set\s+(theory|out|in)\b/i.test(b.text.slice(m.index))) continue;
+        // "Proof" as a label is not a mention of the term.
+        if (w == "proof" && /^\*?Proofs?( of |\.\*)/.test(b.text.slice(m.index - 1).replace(/^[^*]/, ""))) continue;
+        if (pointed) continue;
         const line = b.lines[b.text.slice(0, m.index).split("\n").length - 1].n;
         const italic = b.text[m.index - 1] == "*" && b.text[m.index + m[0].length] == "*";
         const rest = b.text.slice(m.index).split(/(?<!Lemma|Theorem)[.:]\s+(?=[A-Z*])|\n\s*\n/)[0];
@@ -471,6 +477,7 @@ const checkOrder = () => {
           continue;
         }
         const leads = [...rest.matchAll(/§([\d.A-Z]*\w)/g)].some((p) => `${section}.`.startsWith(`${p[1]}.`));
+        if (italic && /§|Definition/.test(rest) && (label ? rest.includes(label) : leads)) pointed = true;
         if (!b.intro) say(line, `"${m[0]}" is used before its definition`);
         else if (!italic || !/§|Definition/.test(rest))
           say(line, `"${m[0]}" is mentioned without italics or pointer`);
@@ -483,7 +490,7 @@ const checkOrder = () => {
 checkOrder();
 // A section with parts opens with a list of them, by their full headings (style-rules-type-first.md, 1.2).
 const headings = [...src.matchAll(/^(#+) (\d+(?:\.(?:\d+|[A-Z]))+) (.*)$/gm)];
-const counts = "zero one two three four five six seven eight nine ten".split(" ");
+const counts = "zero one two three four five six seven eight nine ten eleven twelve thirteen".split(" ");
 headings.forEach((h, k) => {
   const parts = [];
   for (const g of headings.slice(k + 1)) {
