@@ -5,6 +5,10 @@ Written on 2026-12-31. This is a proposal for section 1.1, and nothing has been 
 G1, and C1 to C32, and the numbers of sections, are those of this draft. New *givens* have the labels N4, N5, and T4 to
 T6. New facts have the labels R1 to R17.
 
+The words in parentheses after a label are its *headline*: they say briefly what is claimed. Before each proof, a paragraph
+with the label *Approach* says how the proof works. Neither of them is a part of the statement or of the proof. So they are
+not cited, and no step relies on them.
+
 **In short.** In the draft, recursion is *given* [N3, T3], and the elementary facts about numbers and tuples are proved
 from it [C2, C3, C6, C7]. Here it is the other way round: the elementary facts are *given*, and recursion is proved [R7,
 R15]. This also needs a *given* on components [T6], and the notion of a *mapping* (§1.2).
@@ -19,12 +23,12 @@ recursive calls* (§4), and *What would change in the draft* (§5).
 N3 and T3 are replaced by the following *givens*. G1, N1, N2, S1 to S3, T1 and T2 stay as they are.
 
 - **Numbers**
-  - **N4 (zero and the other numbers).** $k\texttt{+1} \mathrel{\sim\doteq} 0.$
-  - **N5 (the number before).** $j\texttt{+1} \doteq k\texttt{+1} \Rightarrow j \doteq k.$
+  - **N4** ($k\texttt{+1}$ **is never** $0$). $k\texttt{+1} \mathrel{\sim\doteq} 0.$
+  - **N5** ($k\texttt{+1}$ **determines** $k$). $j\texttt{+1} \doteq k\texttt{+1} \Rightarrow j \doteq k.$
 - **Tuples**
-  - **T4 (empty and other tuples).** $X :: L \mathrel{\sim\doteq} \varepsilon.$
-  - **T5 (when two tuples are the same).** $X :: L \doteq Y :: M \Rightarrow X \doteq Y \curlywedge L \doteq M.$
-  - **T6 (components).** We write $Y \in L$ for: $Y$ is a ***component*** of $L.$
+  - **T4** ($X :: L$ **is never empty**). $X :: L \mathrel{\sim\doteq} \varepsilon.$
+  - **T5 (a tuple determines its first component and its rest).** $X :: L \doteq Y :: M \Rightarrow X \doteq Y \curlywedge L \doteq M.$
+  - **T6 (components: the first one, and those of the rest).** We write $Y \in L$ for: $Y$ is a ***component*** of $L.$
     1. $\sim\negthinspace (Y \in \varepsilon).$
     2. $Y \in X :: L \Leftrightarrow Y \doteq X \curlyvee Y \in L.$
 
@@ -87,13 +91,16 @@ They are introduced by function symbols, which are tuples.
 **What this has to do with recursion.** N3 and T3 now introduce mappings without a *functional* statement. Here, every mapping
 is the mapping of a *functional* statement. For recursion, R6 and R14 prove that there is such a statement.
 
-**R1 (writing a statement without the mapping).** Let $P$ be *functional*, let $D$ be its mapping, and let $Q(V)$ be any
+**R1** (**a statement about** $D(X)$ **can be written without** $D$). Let $P$ be *functional*, let $D$ be its mapping, and let $Q(V)$ be any
 statement about $V.$ Then:
 
 $Q(D(X)) \Leftrightarrow \bigvee V\ (P(X, V) \curlywedge Q(V)).$
 
 So $D$ can be removed from a statement, one place after the other, and nothing new is *given* with mappings. The direction
 from right to left is true only because there is *only one* $V$ with $P(X, V).$
+
+*Approach.* Each direction uses one of the two statements that define $D.$ From left to right, $D(X)$ itself is a $V$ as
+required. From right to left, the $V$ with $P(X, V)$ is $D(X),$ because there is only one.
 
 *Proof.* Let $X$ be anything.
 
@@ -131,11 +138,14 @@ from right to left is true only because there is *only one* $V$ with $P(X, V).$
 
 ---
 
-**R2 (values by cases).** Suppose that $Q \curlyvee \sim\negthinspace Q.$ Then there is exactly one $V$ for which
+**R2 (a definition by cases gives exactly one value).** Suppose that $Q \curlyvee \sim\negthinspace Q.$ Then there is exactly one $V$ for which
 $(Q \curlywedge V \doteq X) \curlyvee (\sim\negthinspace Q \curlywedge V \doteq Y).$
 
 If $Q \curlyvee \sim\negthinspace Q$ for all things of which $Q$ speaks, then this statement about $V$ is *functional*. So a mapping may be
 defined by cases, with the value $X$ if $Q,$ and the value $Y$ otherwise, whenever it can be determined whether $Q.$
+
+*Approach.* In each of the two cases, the value is known: it is $X$ if $Q,$ and $Y$ if $\sim\negthinspace Q.$ There is no other
+value, because the case excludes the other alternative.
 
 *Proof.* Let $X$ and $Y$ be anything. Let $P(V)$ be: $(Q \curlywedge V \doteq X) \curlyvee (\sim\negthinspace Q \curlywedge V \doteq Y).$ Suppose
 that $Q \curlyvee \sim\negthinspace Q.$
@@ -225,10 +235,13 @@ stands for $(P \curlywedge Q) \curlywedge R$ if $P,$ $Q$ and $R$ are statements,
 ### 2.1 What is to be defined
 
 We want to define a mapping $D$ with two arguments, a number $k$ and any $Y,$ by recursion on $k.$ $Y$ is called the second
-argument. We suppose that the mappings $A_0,$ $B$ and $b$ have already been defined. Their values are used as follows:
+argument. We suppose that the mappings $A_0,$ $B$ and $b$ have already been defined. They stay the same in the whole of §2,
+and the notations of §2.2 depend on them. Their values are used as follows:
 
 - $A_0(Y)$ is the intended value of $D(0, Y).$
 - $B(k, Y, V)$ is the intended value of $D(k\texttt{+1}, Y)$ if $V \doteq D(k, b(k, Y)).$
+
+As mappings, they have a value for every number $k$ and all $Y$ and $V,$ also where this value is not needed for $D.$
 
 So $D$ shall fulfill the following equations:
 
@@ -238,8 +251,10 @@ So $D$ shall fulfill the following equations:
 These equations are not a definition of $D,$ because $D$ stands on both sides. The idea is to write the calculation of a
 value down in a tuple.
 
-**Example.** Let $A_0(Y)$ be $0,$ let $B(k, Y, V)$ be $V\texttt{+1}\texttt{+1},$ and let $b(k, Y)$ be $Y.$ Then
-$D(k\texttt{+1}, Y)$ is $D(k, Y),$ increased by 2. The calculation of $D(2, 0)$ is the following tuple of triples:
+**Example.** Let $A_0(Y)$ be $0,$ and let $b(k, Y)$ be $Y.$ Let $B(k, Y, V)$ be $V\texttt{+1}\texttt{+1}$ if $V$ is a number,
+and $0$ otherwise. The second case is needed only because $V\texttt{+1}$ has no meaning if $V$ is not a number. It does not
+occur in the calculation of $D,$ because all values of $D$ are numbers. So $D(k\texttt{+1}, Y)$ is $D(k, Y),$ increased by 2.
+The calculation of $D(2, 0)$ is the following tuple of triples:
 
 $$((2, 0, 4),\ (1, 0, 2),\ (0, 0, 0))$$
 
@@ -259,19 +274,26 @@ a triple in $\tau.$ It has one part for each of the two forms of a number, $0$ a
 - $\mathrm{Step^2_N}(\tau; W, Y, V)$ stands for: $\bigvee k\ \bigvee V_1\ (W \doteq k\texttt{+1} \curlywedge (k, b(k, Y), V_1) \in \tau \curlywedge V \doteq B(k, Y, V_1)).$
 - $\mathrm{Step_N}(\tau; W, Y, V)$ stands for: $\mathrm{Step^1_N}(\tau; W, Y, V) \curlyvee \mathrm{Step^2_N}(\tau; W, Y, V).$
 
+Here, $W$ can be anything, because a triple in $\tau$ can begin with anything. But if $W$ is not a number, then
+$\mathrm{Step_N}(\tau; W, Y, V)$ is not true, because $0$ and $k\texttt{+1}$ are numbers [N1].
+
 **Records.** A tuple $\tau$ is called a ***record for numbers*** if
 $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \tau \Rightarrow \mathrm{Step_N}(\tau; W, Y, V)).$ $\mathrm{Rec_N}(\tau)$ stands for this statement.
 A record can have components that are not triples. Nothing is said about them, and they do no harm.
 
-**Values.** $\mathrm{Val_N}(W, Y, V)$ stands for: $\bigvee\tau\ (\mathrm{Rec_N}(\tau) \curlywedge (W, Y, V) \in \tau).$
+**Values.** $\mathrm{Val_N}(W, Y, V)$ says that some record contains the triple $(W, Y, V).$ It stands for:
+$\bigvee\tau\ (\mathrm{Rec_N}(\tau) \curlywedge (W, Y, V) \in \tau).$ It is proved in §2.4 that for every number $k$ and every $Y,$
+there is exactly one $V$ with $\mathrm{Val_N}(k, Y, V).$ This $V$ will be $D(k, Y).$
 
 ### 2.3 Facts about records
 
 R3 says that a step remains possible if the tuple gets more components. R4 says how records are obtained, and that $\mathrm{Val_N}$ can
 be described by steps.
 
-**R3 (larger tuples, for numbers).**
+**R3 (for numbers, a step remains possible in a larger tuple).**
 $\bigwedge U\ (U \in \sigma \Rightarrow U \in \tau) \Rightarrow (\mathrm{Step_N}(\sigma; W, Y, V) \Rightarrow \mathrm{Step_N}(\tau; W, Y, V)).$
+
+*Approach.* A step uses at most one triple of $\sigma,$ and this triple is also in $\tau.$ So the same step is possible in $\tau.$
 
 *Proof.* Let $W,$ $Y$ and $V$ be anything, and $\sigma$ and $\tau$ any tuples. Suppose that
 $\bigwedge U\ (U \in \sigma \Rightarrow U \in \tau).$ Suppose that $\mathrm{Step_N}(\sigma; W, Y, V).$
@@ -318,11 +340,13 @@ $\bigwedge U\ (U \in \sigma \Rightarrow U \in \tau).$ Suppose that $\mathrm{Step
 
 ---
 
-**R4 (records for numbers).**
+**R4 (how records for numbers are obtained).**
 
-1. $\mathrm{Rec_N}(\varepsilon).$
-2. $\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V) \Rightarrow \mathrm{Rec_N}((W, Y, V) :: \sigma).$
-3. $\mathrm{Val_N}(W, Y, V) \Leftrightarrow \bigvee\sigma\ (\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V)).$
+1. *The empty tuple is a record:* $\mathrm{Rec_N}(\varepsilon).$
+2. *A record can be extended by a possible step:* $\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V) \Rightarrow \mathrm{Rec_N}((W, Y, V) :: \sigma).$
+3. *A value is what a step from a record gives:* $\mathrm{Val_N}(W, Y, V) \Leftrightarrow \bigvee\sigma\ (\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V)).$
+
+*Approach.* The definition of a record speaks only about components, and $\varepsilon$ has none.
 
 *Proof of part 1.*
 
@@ -341,6 +365,9 @@ $\bigwedge U\ (U \in \sigma \Rightarrow U \in \tau).$ Suppose that $\mathrm{Step
 7 $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \varepsilon \Rightarrow \mathrm{Step_N}(\varepsilon; W, Y, V))$ [by $\bigwedge$ introduction, which ends 1].
 
 8 $\mathrm{Rec_N}(\varepsilon)$ [definition of $\mathrm{Rec_N},$ from above]. ∎
+
+*Approach.* A triple in the longer tuple is either the new one, whose step is supposed, or one from $\sigma,$ whose step is
+possible because $\sigma$ is a record. R3 carries both steps over to the longer tuple.
 
 *Proof of part 2.* Let $W,$ $Y$ and $V$ be anything, and $\sigma$ any tuple. Let $\tau$ be $(W, Y, V) :: \sigma.$
 Suppose that $\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V).$
@@ -393,6 +420,9 @@ Suppose that $\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V
 
 24 This holds for all $W,$ $Y$ and $V,$ and every tuple $\sigma$ [by $\bigwedge$ introduction, which ends the scope of $W,$ $Y,$ $V$ and $\sigma$]. ∎
 
+*Approach.* From left to right, a triple in a record has a possible step, by the definition of a record. From right to left,
+the triple is put in front of the record, and the result is a record by part 2.
+
 *Proof of part 3.* Let $W,$ $Y$ and $V$ be anything.
 
 1 *From left to right.*
@@ -403,9 +433,9 @@ Suppose that $\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V
 >
 > > 4 **Some** $\sigma$ such that $\mathrm{Rec_N}(\sigma) \curlywedge (W, Y, V) \in \sigma.$
 > >
-> > 5 $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \sigma \Rightarrow \mathrm{Step_N}(\sigma; W, Y, V))$ [by $\curlywedge$ elimination on the choice in 4, then definition of $\mathrm{Rec_N}$].
+> > 5 $\bigwedge W'\ \bigwedge Y'\ \bigwedge V'\ ((W', Y', V') \in \sigma \Rightarrow \mathrm{Step_N}(\sigma; W', Y', V'))$ [by $\curlywedge$ elimination on the choice in 4, then definition of $\mathrm{Rec_N}$].
 > >
-> > 6 $(W, Y, V) \in \sigma \Rightarrow \mathrm{Step_N}(\sigma; W, Y, V)$ [by $\bigwedge$ elimination, from above].
+> > 6 $(W, Y, V) \in \sigma \Rightarrow \mathrm{Step_N}(\sigma; W, Y, V)$ [by $\bigwedge$ elimination, with $W$ for $W',$ $Y$ for $Y'$ and $V$ for $V',$ from above].
 > >
 > > 7 $\mathrm{Step_N}(\sigma; W, Y, V)$ [by $\curlywedge$ elimination on the choice in 4, then $\Rightarrow$ elimination, from 6].
 > >
@@ -450,10 +480,13 @@ Suppose that $\mathrm{Rec_N}(\sigma) \curlywedge \mathrm{Step_N}(\sigma; W, Y, V
 R5 says that $\mathrm{Val_N}$ fulfills the equations of §2.1, written as statements about $V.$ R6 says that for every number $k$ and
 every $Y,$ there is exactly one $V$ with $\mathrm{Val_N}(k, Y, V).$
 
-**R5 (values for numbers).**
+**R5** ($\mathrm{Val_N}$ **fulfills the equations of recursion**).
 
 1. $\mathrm{Val_N}(0, Y, V) \Leftrightarrow V \doteq A_0(Y).$
 2. $\mathrm{Val_N}(k\texttt{+1}, Y, V) \Leftrightarrow \bigvee V_1\ (\mathrm{Val_N}(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)).$
+
+*Approach.* By R4, part 3, a value is what a step from a record gives. For $0,$ only the first form of a step is possible (N4),
+and it gives $A_0(Y).$ It needs no triple, so the record $\varepsilon$ is enough for the other direction.
 
 *Proof of part 1.* Let $Y$ and $V$ be anything.
 
@@ -522,6 +555,10 @@ every $Y,$ there is exactly one $V$ with $\mathrm{Val_N}(k, Y, V).$
 32 $\mathrm{Val_N}(0, Y, V) \Leftrightarrow V \doteq A_0(Y)$ [by $\curlywedge$ introduction, from 19 and 31].
 
 33 This holds for all $Y$ and $V$ [by $\bigwedge$ introduction, which ends the scope of $Y$ and $V$]. ∎
+
+*Approach.* By R4, part 3, a value is what a step from a record gives. For $k\texttt{+1},$ only the second form of a step is
+possible (N4), and the number before $k\texttt{+1}$ is $k$ (N5). So the step uses a triple for $k$ and $b(k, Y)$ in the record,
+and such a triple contains a value. For the other direction, the same record is used.
 
 *Proof of part 2.* Let $k$ be any number, and let $Y$ and $V$ be anything. Let $Q(V)$ be the right side:
 $\bigvee V_1\ (\mathrm{Val_N}(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)).$
@@ -616,7 +653,10 @@ $\bigvee V_1\ (\mathrm{Val_N}(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)
 
 ---
 
-**R6** ($\mathrm{Val_N}$ **is functional**). $\bigvee V\ (\mathrm{Val_N}(k, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val_N}(k, Y, V') \Rightarrow V' \doteq V)).$
+**R6** (**for all** $k$ **and** $Y,$ **there is exactly one value**). $\bigvee V\ (\mathrm{Val_N}(k, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val_N}(k, Y, V') \Rightarrow V' \doteq V)).$
+
+*Approach.* Induction on $k,$ for all $Y$ at once. By the induction hypothesis, there is exactly one value for $k$ and
+$b(k, Y).$ R5, part 2, makes a value for $k\texttt{+1}$ and $Y$ from it, and shows that there is no other.
 
 *Proof.* By N2, where $H(k)$ is: $\bigwedge Y\ \bigvee V\ (\mathrm{Val_N}(k, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val_N}(k, Y, V') \Rightarrow V' \doteq V)).$
 
@@ -704,7 +744,7 @@ $\bigvee V_1\ (\mathrm{Val_N}(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)
 
 ### 2.5 The result
 
-**R7 (recursion on numbers).** Let $A_0,$ $B$ and $b$ be mappings, with the values $A_0(Y),$ $B(k, Y, V)$ and $b(k, Y).$ Then
+**R7 (recursion on numbers: there is a mapping that fulfills the equations).** Let $A_0,$ $B$ and $b$ be mappings, with the values $A_0(Y),$ $B(k, Y, V)$ and $b(k, Y).$ Then
 $D(k, Y)$ can be defined for every number $k$ and every $Y$ so that:
 
 1. $D(0, Y) \doteq A_0(Y).$
@@ -713,6 +753,8 @@ $D(k, Y)$ can be defined for every number $k$ and every $Y$ so that:
 By R6, $\mathrm{Val_N}(k, Y, V)$ is *functional*. $D$ is the mapping of $\mathrm{Val_N}.$ So the following two statements are cited as
 *definition of* $D$: $\mathrm{Val_N}(k, Y, D(k, Y)),$ and $\mathrm{Val_N}(k, Y, V) \Rightarrow V \doteq D(k, Y).$
 
+*Approach.* $D(0, Y)$ is a value for $0$ and $Y,$ and R5, part 1, says which one.
+
 *Proof of part 1.* Let $Y$ be anything.
 
 1 $\mathrm{Val_N}(0, Y, D(0, Y))$ [definition of $D$].
@@ -720,6 +762,8 @@ By R6, $\mathrm{Val_N}(k, Y, V)$ is *functional*. $D$ is the mapping of $\mathrm
 2 $D(0, Y) \doteq A_0(Y)$ [R5, part 1, from left to right, from above].
 
 3 $\bigwedge Y\ D(0, Y) \doteq A_0(Y)$ [by $\bigwedge$ introduction, which ends the scope of $Y$]. ∎
+
+*Approach.* By R5, part 2, the right side is a value for $k\texttt{+1}$ and $Y.$ By the definition of $D,$ it is $D(k\texttt{+1}, Y).$
 
 *Proof of part 2.* Let $k$ be any number and $Y$ anything. Let $Z$ be $B(k, Y, D(k, b(k, Y))).$
 
@@ -743,8 +787,14 @@ By R6, $\mathrm{Val_N}(k, Y, V)$ is *functional*. $D$ is the mapping of $\mathrm
 
 ---
 
-R7 gives N3, for the case that $D(k\texttt{+1}, Y)$ uses *one* value $D(k, Z).$ A $D$ without a second argument is obtained if $0$ is
-always taken for $Y.$
+R7 gives N3, for the case that $D(k\texttt{+1}, Y)$ uses *one* value $D(k, Z).$ The case of several values follows in §4.
+
+**Without a second argument.** Let $E$ be a mapping. We want to define $G(k)$ for every number $k$ so that
+$G(0) \doteq X$ and $G(k\texttt{+1}) \doteq E(k, G(k)).$ Let $A_0(Y)$ be $X,$ let $B(k, Y, V)$ be $E(k, V),$ and let $b(k, Y)$ be $0.$
+Let $D$ be the mapping that R7 gives for them, and let $G(k)$ be $D(k, 0).$ Then:
+
+- $G(0)$ is $D(0, 0),$ and $D(0, 0) \doteq X$ [R7, part 1].
+- $G(k\texttt{+1})$ is $D(k\texttt{+1}, 0),$ and $D(k\texttt{+1}, 0) \doteq E(k, D(k, 0))$ [R7, part 2]. The right side is $E(k, G(k)).$
 
 ## 3. Recursion on tuples
 
@@ -784,8 +834,12 @@ triple for $X,$ and one with a triple for $L$ (R10).
 
 R8 is induction for all numbers, signs and tuples together. R9 says that the two cases exclude each other.
 
-**R8 (induction on everything).**
+**R8 (induction on numbers, signs and tuples together).**
 $\bigwedge W\ (\mathrm{Simple}(W) \Rightarrow H(W)) \curlywedge \bigwedge X\ \bigwedge L\ (H(X) \curlywedge H(L) \Rightarrow H(X :: L)) \Rightarrow \bigwedge X\ H(X).$
+
+*Approach.* First, $H(L)$ is proved for every tuple $L$ by T2. Its conditions follow from the supposition, because $\varepsilon$ and
+everything that is not a tuple are *simple*. Then everything is a number, a sign or a tuple (G1), and numbers and signs
+are *simple*.
 
 *Proof.* Suppose that
 $\bigwedge W\ (\mathrm{Simple}(W) \Rightarrow H(W)) \curlywedge \bigwedge X\ \bigwedge L\ (H(X) \curlywedge H(L) \Rightarrow H(X :: L)).$
@@ -876,7 +930,10 @@ $\bigwedge W\ (\mathrm{Simple}(W) \Rightarrow H(W)) \curlywedge \bigwedge X\ \bi
 
 ---
 
-**R9 (the two cases exclude each other).** $\mathrm{Simple}(W) \Rightarrow W \mathrel{\sim\doteq} X :: L.$
+**R9** (**nothing simple has the form** $X :: L$). $\mathrm{Simple}(W) \Rightarrow W \mathrel{\sim\doteq} X :: L.$
+
+*Approach.* A *simple* $W$ is a number, a sign or $\varepsilon.$ The tuple $X :: L$ is not a number and not a sign (G1), and it is not
+$\varepsilon$ (T4).
 
 *Proof.* Let $W$ and $X$ be anything and $L$ any tuple. Suppose that $\mathrm{Simple}(W).$
 
@@ -928,7 +985,10 @@ The definitions are those of §2.2, with the two cases for tuples:
 R10 puts two tuples into one. Joined tuples (§1.1.3.6) cannot be used for this, because they are defined by recursion. R11
 and R12 correspond to R3 and R4. New is R12, part 4, which puts two records together.
 
-**R10 (putting two tuples together).** $\bigvee \rho\ \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau).$
+**R10 (some tuple has exactly the components of two given tuples).** $\bigvee \rho\ \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau).$
+
+*Approach.* Induction on $\sigma$ with C4, where $\tau$ stays the same. For $\varepsilon,$ $\tau$ itself is the tuple that is needed.
+For $X :: \sigma,$ $X$ is put in front of the tuple that the induction hypothesis gives for $\sigma.$
 
 *Proof.* Let $\tau$ be any tuple. By C4, where $H(\sigma)$ is: $\bigvee \rho\ \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau).$
 
@@ -1068,8 +1128,10 @@ and R12 correspond to R3 and R4. New is R12, part 4, which puts two records toge
 
 ---
 
-**R11 (larger tuples, for tuples).**
+**R11 (for tuples, a step remains possible in a larger tuple).**
 $\bigwedge U\ (U \in \sigma \Rightarrow U \in \tau) \Rightarrow (\mathrm{Step_T}(\sigma; W, Y, V) \Rightarrow \mathrm{Step_T}(\tau; W, Y, V)).$
+
+*Approach.* As for R3. A step now uses at most two triples of $\sigma,$ and both are also in $\tau.$
 
 *Proof.* Let $W,$ $Y$ and $V$ be anything, and $\sigma$ and $\tau$ any tuples. Suppose that
 $\bigwedge U\ (U \in \sigma \Rightarrow U \in \tau).$ Suppose that $\mathrm{Step_T}(\sigma; W, Y, V).$
@@ -1120,17 +1182,22 @@ $\bigwedge U\ (U \in \sigma \Rightarrow U \in \tau).$ Suppose that $\mathrm{Step
 
 ---
 
-**R12 (records for tuples).**
+**R12 (how records for tuples are obtained).**
 
-1. $\mathrm{Rec_T}(\varepsilon).$
-2. $\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Step_T}(\sigma; W, Y, V) \Rightarrow \mathrm{Rec_T}((W, Y, V) :: \sigma).$
-3. $\mathrm{Val_T}(W, Y, V) \Leftrightarrow \bigvee\sigma\ (\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Step_T}(\sigma; W, Y, V)).$
-4. $\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Rec_T}(\tau) \curlywedge \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau) \Rightarrow \mathrm{Rec_T}(\rho).$
+1. *The empty tuple is a record:* $\mathrm{Rec_T}(\varepsilon).$
+2. *A record can be extended by a possible step:* $\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Step_T}(\sigma; W, Y, V) \Rightarrow \mathrm{Rec_T}((W, Y, V) :: \sigma).$
+3. *A value is what a step from a record gives:* $\mathrm{Val_T}(W, Y, V) \Leftrightarrow \bigvee\sigma\ (\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Step_T}(\sigma; W, Y, V)).$
+4. *Two records together are a record:* $\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Rec_T}(\tau) \curlywedge \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau) \Rightarrow \mathrm{Rec_T}(\rho).$
+
+*Approach.* As for R4.
 
 *Proof of parts 1 to 3.* The steps are those of R4, parts 1 to 3, with $\mathrm{Step_T},$ $\mathrm{Rec_T}$ and $\mathrm{Val_T}$ in place of $\mathrm{Step_N},$ $\mathrm{Rec_N}$ and
 $\mathrm{Val_N},$ with R11 in place of R3, and R12, part 2, in place of R4, part 2. This is possible because the proof of R4 does not
-use what $\mathrm{Step_N}$ stands for. It uses only R3 and the definitions of $\mathrm{Rec_N}$ and $\mathrm{Val_N},$ and those of $\mathrm{Rec_T}$ and $\mathrm{Val_T}$ have the
+use what $\mathrm{Step_N}$ stands for. Besides T6 and C7, it uses only R3 and the definitions of $\mathrm{Rec_N}$ and $\mathrm{Val_N},$ and those of $\mathrm{Rec_T}$ and $\mathrm{Val_T}$ have the
 same form. ∎
+
+*Approach.* A triple in $\rho$ is in $\sigma$ or in $\tau,$ so its step is possible in one of these two records. R11 carries the step
+over to $\rho,$ because $\rho$ contains all components of both.
 
 *Proof of part 4.* Let $\sigma,$ $\tau$ and $\rho$ be any tuples. Suppose that
 $\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Rec_T}(\tau) \curlywedge \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau).$
@@ -1175,9 +1242,9 @@ $\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Rec_T}(\tau) \curlywedge \bigwedge U
 > >
 > > > 20 **Case** $(W, Y, V) \in \sigma.$
 > > >
-> > > 21 $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \sigma \Rightarrow \mathrm{Step_T}(\sigma; W, Y, V))$ [by $\curlywedge$ elimination on the supposition of the proof, then definition of $\mathrm{Rec_T}$].
+> > > 21 $\bigwedge W'\ \bigwedge Y'\ \bigwedge V'\ ((W', Y', V') \in \sigma \Rightarrow \mathrm{Step_T}(\sigma; W', Y', V'))$ [by $\curlywedge$ elimination on the supposition of the proof, then definition of $\mathrm{Rec_T}$].
 > > >
-> > > 22 $(W, Y, V) \in \sigma \Rightarrow \mathrm{Step_T}(\sigma; W, Y, V)$ [by $\bigwedge$ elimination, from above].
+> > > 22 $(W, Y, V) \in \sigma \Rightarrow \mathrm{Step_T}(\sigma; W, Y, V)$ [by $\bigwedge$ elimination, with $W$ for $W',$ $Y$ for $Y'$ and $V$ for $V',$ from above].
 > > >
 > > > 23 $\mathrm{Step_T}(\sigma; W, Y, V)$ [by $\Rightarrow$ elimination, from 22 and the case 20].
 > > >
@@ -1187,9 +1254,9 @@ $\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Rec_T}(\tau) \curlywedge \bigwedge U
 > >
 > > > 26 **Case** $(W, Y, V) \in \tau.$
 > > >
-> > > 27 $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \tau \Rightarrow \mathrm{Step_T}(\tau; W, Y, V))$ [by $\curlywedge$ elimination on the supposition of the proof, then definition of $\mathrm{Rec_T}$].
+> > > 27 $\bigwedge W'\ \bigwedge Y'\ \bigwedge V'\ ((W', Y', V') \in \tau \Rightarrow \mathrm{Step_T}(\tau; W', Y', V'))$ [by $\curlywedge$ elimination on the supposition of the proof, then definition of $\mathrm{Rec_T}$].
 > > >
-> > > 28 $(W, Y, V) \in \tau \Rightarrow \mathrm{Step_T}(\tau; W, Y, V)$ [by $\bigwedge$ elimination, from above].
+> > > 28 $(W, Y, V) \in \tau \Rightarrow \mathrm{Step_T}(\tau; W, Y, V)$ [by $\bigwedge$ elimination, with $W$ for $W',$ $Y$ for $Y'$ and $V$ for $V',$ from above].
 > > >
 > > > 29 $\mathrm{Step_T}(\tau; W, Y, V)$ [by $\Rightarrow$ elimination, from 28 and the case 26].
 > > >
@@ -1213,10 +1280,12 @@ $\mathrm{Rec_T}(\sigma) \curlywedge \mathrm{Rec_T}(\tau) \curlywedge \bigwedge U
 
 R13 and R14 correspond to R5 and R6.
 
-**R13 (values for tuples).**
+**R13** ($\mathrm{Val_T}$ **fulfills the equations of recursion**).
 
 1. $\mathrm{Simple}(W) \Rightarrow (\mathrm{Val_T}(W, Y, V) \Leftrightarrow V \doteq A(W, Y)).$
 2. $\mathrm{Val_T}(X :: L, Y, V) \Leftrightarrow \bigvee V_1\ \bigvee V_2\ (\mathrm{Val_T}(X, c(X, L, Y), V_1) \curlywedge \mathrm{Val_T}(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2)).$
+
+*Approach.* As for R5, part 1. Here, R9 excludes the second form of a step.
 
 *Proof of part 1.* Let $W,$ $Y$ and $V$ be anything. Suppose that $\mathrm{Simple}(W).$
 
@@ -1285,6 +1354,9 @@ R13 and R14 correspond to R5 and R6.
 32 $\mathrm{Simple}(W) \Rightarrow (\mathrm{Val_T}(W, Y, V) \Leftrightarrow V \doteq A(W, Y))$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 33 This holds for all $W,$ $Y$ and $V$ [by $\bigwedge$ introduction, which ends the scope of $W,$ $Y$ and $V$]. ∎
+
+*Approach.* As for R5, part 2, with R9 in place of N4, and T5 in place of N5. New is that from right to left, there are two
+records, one with a triple for $X,$ and one with a triple for $L.$ R10 and R12, part 4, put them together into one.
 
 *Proof of part 2.* Let $X,$ $Y$ and $V$ be anything, and $L$ any tuple. Let $Q(V)$ be the right side:
 $\bigvee V_1\ \bigvee V_2\ (\mathrm{Val_T}(X, c(X, L, Y), V_1) \curlywedge \mathrm{Val_T}(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2)).$
@@ -1421,7 +1493,10 @@ $\bigvee V_1\ \bigvee V_2\ (\mathrm{Val_T}(X, c(X, L, Y), V_1) \curlywedge \math
 
 ---
 
-**R14** ($\mathrm{Val_T}$ **is functional**). $\bigvee V\ (\mathrm{Val_T}(X, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val_T}(X, Y, V') \Rightarrow V' \doteq V)).$
+**R14** (**for all** $X$ **and** $Y,$ **there is exactly one value**). $\bigvee V\ (\mathrm{Val_T}(X, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val_T}(X, Y, V') \Rightarrow V' \doteq V)).$
+
+*Approach.* As for R6, but by R8. The induction hypothesis says that there is exactly one value for $X$ and $c(X, L, Y),$ and
+exactly one for $L$ and $d(X, L, Y).$ R13, part 2, makes the only value for $X :: L$ and $Y$ from them.
 
 *Proof.* By R8, where $H(X)$ is: $\bigwedge Y\ \bigvee V\ (\mathrm{Val_T}(X, Y, V) \curlywedge \bigwedge V'\ (\mathrm{Val_T}(X, Y, V') \Rightarrow V' \doteq V)).$
 
@@ -1531,7 +1606,7 @@ $\bigvee V_1\ \bigvee V_2\ (\mathrm{Val_T}(X, c(X, L, Y), V_1) \curlywedge \math
 
 ### 3.6 The result
 
-**R15 (recursion on tuples).** Let $A,$ $C,$ $c$ and $d$ be mappings, with the values $A(W, Y),$ $C(X, L, Y, V_1, V_2),$
+**R15 (recursion on tuples: there is a mapping that fulfills the equations).** Let $A,$ $C,$ $c$ and $d$ be mappings, with the values $A(W, Y),$ $C(X, L, Y, V_1, V_2),$
 $c(X, L, Y)$ and $d(X, L, Y).$ Then $D(W, Y)$ can be defined for all $W$ and $Y$ so that:
 
 1. $\mathrm{Simple}(W) \Rightarrow D(W, Y) \doteq A(W, Y).$
@@ -1539,6 +1614,8 @@ $c(X, L, Y)$ and $d(X, L, Y).$ Then $D(W, Y)$ can be defined for all $W$ and $Y$
 
 By R14, $\mathrm{Val_T}(X, Y, V)$ is *functional*. $D$ is the mapping of $\mathrm{Val_T}.$ So the following two statements are cited as
 *definition of* $D$: $\mathrm{Val_T}(X, Y, D(X, Y)),$ and $\mathrm{Val_T}(X, Y, V) \Rightarrow V \doteq D(X, Y).$
+
+*Approach.* $D(W, Y)$ is a value for $W$ and $Y,$ and R13, part 1, says which one.
 
 *Proof of part 1.* Let $W$ and $Y$ be anything. Suppose that $\mathrm{Simple}(W).$
 
@@ -1553,6 +1630,8 @@ By R14, $\mathrm{Val_T}(X, Y, V)$ is *functional*. $D$ is the mapping of $\mathr
 5 $\mathrm{Simple}(W) \Rightarrow D(W, Y) \doteq A(W, Y)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 6 $\bigwedge W\ \bigwedge Y\ (\mathrm{Simple}(W) \Rightarrow D(W, Y) \doteq A(W, Y))$ [by $\bigwedge$ introduction, which ends the scope of $W$ and $Y$]. ∎
+
+*Approach.* By R13, part 2, the right side is a value for $X :: L$ and $Y.$ By the definition of $D,$ it is $D(X :: L, Y).$
 
 *Proof of part 2.* Let $X$ and $Y$ be anything, and $L$ any tuple. Let $V_1$ be $D(X, c(X, L, Y)),$ let $V_2$ be
 $D(L, d(X, L, Y)),$ and let $Z$ be $C(X, L, Y, V_1, V_2).$
@@ -1620,8 +1699,11 @@ for the components $Z$ of $L.$ It is called the ***table*** of $D$ for $L.$
 
 **R16 (tables and questions).**
 
-1. $Z \in L \Rightarrow \mathrm{lookup}(Z, \bar E(L)) \doteq (Z, D(Z)).$
-2. Let $Q$ be a mapping, and let $Q(Y)$ be a tuple for every $Y.$ Let $Q^+(L)$ be defined by R15: $Q^+(\varepsilon) \doteq \varepsilon,$ and $Q^+(Y :: L) \doteq Q(Y) \frown Q^+(L).$ Then $Y \in L \curlywedge Z \in Q(Y) \Rightarrow Z \in Q^+(L).$
+1. *Every value can be looked up in the table:* $Z \in L \Rightarrow \mathrm{lookup}(Z, \bar E(L)) \doteq (Z, D(Z)).$
+2. *The joined tuple contains the questions of every component.* Let $Q$ be a mapping, and let $Q(Y)$ be a tuple for every $Y.$ Let $Q^+(L)$ be defined by R15: $Q^+(\varepsilon) \doteq \varepsilon,$ and $Q^+(Y :: L) \doteq Q(Y) \frown Q^+(L).$ Then $Y \in L \curlywedge Z \in Q(Y) \Rightarrow Z \in Q^+(L).$
+
+*Approach.* Induction on $L$ with C4. The table for $X :: L$ begins with the pair for $X.$ If $Z$ is $X,$ then $\mathrm{lookup}$
+gives this pair. If not, then $Z \in L,$ and $\mathrm{lookup}$ goes on with the table for $L.$
 
 *Proof of part 1.* By C4, where $H(L)$ is: $\bigwedge Z\ (Z \in L \Rightarrow \mathrm{lookup}(Z, \bar E(L)) \doteq (Z, D(Z))).$
 
@@ -1699,6 +1781,9 @@ for the components $Z$ of $L.$ It is called the ***table*** of $D$ for $L.$
 
 37 $\bigwedge L\ H(L)$ [C4, from 8 and 36]. ∎
 
+*Approach.* Induction on $L$ with C4. $Q^+(X :: L)$ is $Q(X)$ and $Q^+(L),$ joined. If $Y$ is $X,$ then $Z$ is in the first of these
+tuples. If $Y \in L,$ then $Z$ is in the second one, by the induction hypothesis.
+
 *Proof of part 2.* By C4, where $H(L)$ is: $\bigwedge Y\ \bigwedge Z\ (Y \in L \curlywedge Z \in Q(Y) \Rightarrow Z \in Q^+(L)).$
 
 1 *Base.*
@@ -1763,10 +1848,10 @@ for the components $Z$ of $L.$ It is called the ***table*** of $D$ for $L.$
 
 ### 4.3 Recursion with several calls
 
-**R17 (recursion with several calls).**
+**R17 (recursion with several calls: all values that are asked for may be used).**
 
-1. Let $A_0,$ $R$ and $Q$ be mappings, with the values $A_0(Y),$ $R(k, Y, \tau)$ and $Q(k, Y),$ and let $Q(k, Y)$ be a tuple for all $k$ and $Y.$ Then $D(k, Y)$ can be defined for every number $k$ and every $Y$ so that $D(0, Y) \doteq A_0(Y),$ and $D(k\texttt{+1}, Y) \doteq R(k, Y, \bar E_k(Q(k, Y))).$ Here, $E_k(Z)$ is the pair $(Z, D(k, Z)).$
-2. Let $A_0,$ $R$ and $Q$ be mappings, with the values $A_0(Y),$ $R(X, L, Y, \tau)$ and $Q(X, L, Y),$ and let $Q(X, L, Y)$ be a tuple for all $X,$ $L$ and $Y.$ Then $D(L, Y)$ can be defined for every tuple $L$ and every $Y$ so that $D(\varepsilon, Y) \doteq A_0(Y),$ and $D(X :: L, Y) \doteq R(X, L, Y, \bar E_L(Q(X, L, Y))).$ Here, $E_L(Z)$ is the pair $(Z, D(L, Z)).$
+1. *Numbers.* Let $A_0,$ $R$ and $Q$ be mappings, with the values $A_0(Y),$ $R(k, Y, \tau)$ and $Q(k, Y),$ and let $Q(k, Y)$ be a tuple for all $k$ and $Y.$ Then $D(k, Y)$ can be defined for every number $k$ and every $Y$ so that $D(0, Y) \doteq A_0(Y),$ and $D(k\texttt{+1}, Y) \doteq R(k, Y, \bar E_k(Q(k, Y))).$ Here, $E_k(Z)$ is the pair $(Z, D(k, Z)).$
+2. *Tuples.* Let $A_0,$ $R$ and $Q$ be mappings, with the values $A_0(Y),$ $R(X, L, Y, \tau)$ and $Q(X, L, Y),$ and let $Q(X, L, Y)$ be a tuple for all $X,$ $L$ and $Y.$ Then $D(L, Y)$ can be defined for every tuple $L$ and every $Y$ so that $D(\varepsilon, Y) \doteq A_0(Y),$ and $D(X :: L, Y) \doteq R(X, L, Y, \bar E_L(Q(X, L, Y))).$ Here, $E_L(Z)$ is the pair $(Z, D(L, Z)).$
 
 So for $k\texttt{+1}$ and $Y,$ the table of the values $D(k, Z)$ for all questions $Z$ may be used. By R16, part 1, each of these
 values can be looked up in it.
@@ -1782,6 +1867,10 @@ with $L$ as the second argument:
 For the only component $Y$ of the tuple $(Y),$ the table $J(k, (Y))$ has one pair. $D(k, Y)$ is the second component of this
 pair, that is, of the first component of $J(k, (Y)).$ Finally, $G_k(Y)$ is $(Y, R(k, Y, \bar E_k(Q(k, Y)))).$ So the
 equation that has to be proved for $k\texttt{+1}$ says that $E_{k\texttt{+1}}(Y) \doteq G_k(Y).$
+
+*Approach.* Induction on $k$ with N2. We prove that $J(k, L)$ is the table of the values $D(k, Y)$ for all components $Y$ of
+$L.$ For $k\texttt{+1},$ the table $\tau$ contains the values for $k$ and all questions (R16), so the pairs of $J(k\texttt{+1}, L)$ are
+the right ones. The equations for $D$ follow from the tables for $(Y).$
 
 *Proof of part 1.* $H(k)$ stands for: $\bigwedge L\ J(k, L) \doteq \bar E_k(L).$
 
@@ -1936,6 +2025,8 @@ equation that has to be proved for $k\texttt{+1}$ says that $E_{k\texttt{+1}}(Y)
 75 $\bigwedge k\ \bigwedge Y\ D(k\texttt{+1}, Y) \doteq R(k, Y, \bar E_k(Q(k, Y)))$ [by $\bigwedge$ introduction, which ends 70].
 
 76 $\bigwedge Y\ D(0, Y) \doteq A_0(Y) \curlywedge \bigwedge k\ \bigwedge Y\ D(k\texttt{+1}, Y) \doteq R(k, Y, \bar E_k(Q(k, Y)))$ [by $\curlywedge$ introduction, from 7 and 75]. ∎
+
+*Approach.* As for part 1, with R15 in place of R7, and C4 in place of N2.
 
 *Proof of part 2.* The definitions and the steps are those of part 1, with the following exchanges. First, $N$ is written for
 the tuples $L$ of second arguments, because $L$ is needed for the recursion. Then $\varepsilon$ takes the place of $0,$ $X :: L$
