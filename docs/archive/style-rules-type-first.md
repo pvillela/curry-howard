@@ -73,6 +73,9 @@ keep a sentence that says nothing.
   name of a rule.
 - A term is set in bold italics once, at its definition, which must be complete. It is not set in
   bold italics in a preview or in an example.
+- A notation that is a word, such as $\mathrm{Simple}(W),$ is introduced in a paragraph with a bold run-in heading,
+  such as **Simple things.** If there is a word for it in the text, such as *simple*, this word is defined there, in
+  bold italics.
 
 ### 1.4 Text of the earlier book
 
@@ -804,7 +807,9 @@ and the rule is made general enough to cover similar passages.
 | The first letter of a proof as a block of its own, in the plan for the new layout | Then every number would begin with 1, "which doesn't help much". | §6.1 (what holds for the whole proof) |
 | The proof of R2, which used $X$ in $\bigvee$ introduction without having introduced it | "What is missing to me is the proper introduction of $X$ and that step 14 depends on $X.$" The same gap was in the rules: $S$ contained only suppositions, and not the letters. | §6.1 (every letter is introduced), and §1.1.1.2 of the draft |
 | "If $X$ is a sign, then $0$ is a number", and other steps in words, as examples in §1.1.2.3 to §1.1.2.5 of the draft | "The examples are using words instead of logical marks." | §6.1 (examples of proofs) |
+| "$\mathrm{Simple}(W)$ stands for: …", as the first words of a section of the proposal to prove recursion | "Simple" should be highlighted somehow when it is defined. | §1.3 (notations that are words) |
 | "This statement is functional", in the proposal to prove recursion | *Functional* should be in italics. It is an ordinary word with a special meaning, like *given*. | §4.2 (ordinary words with a special meaning) |
+| "It is simple", after the definition of *simple* in the same proposal | *Simple* should be in italics, for the same reason. | §4.2 (ordinary words with a special meaning) |
 | R0 to R12, in the proposal to prove recursion, and a fact with a proof but no label before R0 | "Why did you start numbering from 0, while all other consequences are numbered starting from 1?" The 0 had no meaning. They are now R1 to R14. | §1.3 (labels of facts) |
 
 ## 10. Decisions for the later chapters

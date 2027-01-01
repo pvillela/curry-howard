@@ -6909,7 +6909,8 @@ with $\bigwedge$ for each of these letters. For example, the first one is $\bigw
 Formation (N1, T1) is not in the table, because it is contained in the definition of terms. C1 and C3, and C6
 and C7 for lists, are not in the table either, because they can be proved from it (Lemmas 1.1 and 1.8).
 
-Here, $\mathrm{Plain}(p)$ says that $p$ is one of the twelve symbols without a number. It stands for:
+**Plain symbols.** A symbol $p$ is called ***plain*** if it is one of the twelve symbols without a number.
+$\mathrm{Plain}(p),$ which is used in the table, says this. It stands for:
 
 $$p = \lambda \curlyvee p = \Pi \curlyvee p = \ulcorner \curlyvee p = \urcorner \curlyvee p = {:} \curlyvee p = {.} \curlyvee p = {\vdash} \curlyvee p = {\equiv} \curlyvee p = \mathsf{ctx} \curlyvee p = \mu \curlyvee p = {\mid} \curlyvee p = \mathsf{end}$$
 

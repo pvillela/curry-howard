@@ -220,9 +220,11 @@ stands for $(P \curlywedge Q) \curlywedge R$ if $P,$ $Q$ and $R$ are statements,
 
 ## 2. The forms of numbers, signs and tuples
 
-$\mathrm{Simple}(W)$ stands for: $W \doteq 0 \curlyvee W\text{ is a sign} \curlyvee W \doteq \varepsilon.$ So everything is of exactly one of three forms: it is simple,
-or it is $k\texttt{+1},$ or it is $X :: L.$ R3 is induction for all numbers, signs and tuples together. R4 says that the three
-forms exclude each other.
+**Simple things.** $W$ is called ***simple*** if $W \doteq 0 \curlyvee W\text{ is a sign} \curlyvee W \doteq \varepsilon.$
+$\mathrm{Simple}(W)$ stands for this statement.
+
+So everything is of exactly one of three forms: it is *simple*, or it is $k\texttt{+1},$ or it is $X :: L.$
+R3 is induction for all numbers, signs and tuples together. R4 says that the three forms exclude each other.
 
 **R3 (induction on everything).**
 $\bigwedge W\ (\mathrm{Simple}(W) \Rightarrow H(W)) \curlywedge \bigwedge k\ (H(k) \Rightarrow H(k\texttt{+1})) \curlywedge \bigwedge X\ \bigwedge L\ (H(X) \curlywedge H(L) \Rightarrow H(X :: L)) \Rightarrow \bigwedge X\ H(X).$
@@ -427,11 +429,11 @@ $\bigwedge W\ (\mathrm{Simple}(W) \Rightarrow H(W)) \curlywedge \bigwedge k\ (H(
 We want to define a mapping $D$ with two arguments $X$ and $Y,$ by recursion on $X.$ $Y$ is called the second argument. We
 suppose that the mappings $A,$ $B,$ $b,$ $C,$ $c$ and $d$ have already been defined. Their values are used as follows:
 
-- $A(W, Y)$ is the value for a simple $W.$
+- $A(W, Y)$ is the value for a *simple* $W.$
 - $B(k, Y, V)$ is the value for $k\texttt{+1}$ if $V$ is the value for $k$ with $b(k, Y)$ as the second argument.
 - $C(X, L, Y, V_1, V_2)$ is the value for $X :: L$ if $V_1$ is the value for $X$ with $c(X, L, Y)$ as the second argument, and $V_2$ is the value for $L$ with $d(X, L, Y)$ as the second argument.
 
-So $D$ shall fulfill the following equations. In the first one, $W$ is simple:
+So $D$ shall fulfill the following equations. In the first one, $W$ is *simple*:
 
 1. $D(W, Y) \doteq A(W, Y).$
 2. $D(k\texttt{+1}, Y) \doteq B(k, Y, D(k, b(k, Y))).$
@@ -452,21 +454,24 @@ $(0, 0, 0)$ needs none. Such a tuple is called a *record*.
 
 ### 3.2 Definitions
 
-Let $P(X, Y, V)$ be any statement about $X,$ $Y$ and $V.$ The following says that $V$ is obtained as the equations
-require, if the values that they use are those with $P$:
+**Steps.** Let $P(X, Y, V)$ be any statement about $X,$ $Y$ and $V.$ $\mathrm{Step}(P; W, Y, V)$ says that $V$ is
+obtained as the equations require, if the values that they use are those with $P.$ It has one part for each of the three forms
+of $W,$ which are: *simple*, $k\texttt{+1},$ and $X :: L.$
 
 - $\mathrm{Step}^1(P; W, Y, V)$ stands for: $\mathrm{Simple}(W) \curlywedge V \doteq A(W, Y).$
 - $\mathrm{Step}^2(P; W, Y, V)$ stands for: $\bigvee k\ \bigvee V_1\ (W \doteq k\texttt{+1} \curlywedge P(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)).$
 - $\mathrm{Step}^3(P; W, Y, V)$ stands for: $\bigvee X\ \bigvee L\ \bigvee V_1\ \bigvee V_2\ (W \doteq X :: L \curlywedge P(X, c(X, L, Y), V_1) \curlywedge P(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2)).$
 - $\mathrm{Step}(P; W, Y, V)$ stands for: $\mathrm{Step}^1(P; W, Y, V) \curlyvee \mathrm{Step}^2(P; W, Y, V) \curlyvee \mathrm{Step}^3(P; W, Y, V).$
 
-Two such statements $P$ are used:
+Two statements are used for $P$: one in the definition of records, and one in the definition of values.
 
-- If $P(X, Y, V)$ is $(X, Y, V) \in \tau,$ we write $\mathrm{Step}(\tau; W, Y, V)$ for $\mathrm{Step}(P; W, Y, V),$ and likewise for the three parts.
-- $\mathrm{Rec}(\tau)$ stands for: $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \tau \Rightarrow \mathrm{Step}(\tau; W, Y, V)).$ Then $\tau$ is called a ***record***.
-- $\mathrm{Val}(W, Y, V)$ stands for: $\bigvee \tau\ (\mathrm{Rec}(\tau) \curlywedge (W, Y, V) \in \tau).$ This is the second $P$ that is used. Then we write $\mathrm{Step}(\mathrm{Val}; W, Y, V).$
-
+**Records.** If $P(X, Y, V)$ is $(X, Y, V) \in \tau,$ we write $\mathrm{Step}(\tau; W, Y, V)$ for $\mathrm{Step}(P; W, Y, V),$ and
+likewise for the three parts. A tuple $\tau$ is called a ***record*** if
+$\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \tau \Rightarrow \mathrm{Step}(\tau; W, Y, V)).$ $\mathrm{Rec}(\tau)$ stands for this statement.
 A record can have components that are not triples. Nothing is said about them, and they do no harm.
+
+**Values.** $\mathrm{Val}(W, Y, V)$ stands for: $\bigvee \tau\ (\mathrm{Rec}(\tau) \curlywedge (W, Y, V) \in \tau).$ If $P$ is this statement, we
+write $\mathrm{Step}(\mathrm{Val}; W, Y, V).$
 
 ### 3.3 Facts about steps
 
