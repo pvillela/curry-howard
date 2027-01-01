@@ -412,9 +412,8 @@ in bold type:
 **The end of a block.** The step directly after a block ends it, and says so in its bracket: *which ends* 2 means that it
 ends the block that begins with step 2. This step uses the last step of the block, and does not cite it. If there are
 several cases, their blocks follow each other, and the step directly after the last one ends all of them. So each block is
-ended exactly once. If the claim of this step would be long, it can name the steps instead, as in: *if the supposition* 2 *is
-true, then* 9 *is true*. After the end of a block, no other step cites a step of the block, and $Z$ no longer stands for the
-thing that was chosen.
+ended exactly once. After the end of a block, no other step cites a step of the block, and $Z$ no longer stands for the thing
+that was chosen.
 
 **An example.** We show that for every $X,$ if $\bigvee k\ X \doteq k\texttt{+1},$ then $X$ is a number:
 
@@ -520,18 +519,15 @@ An example:
 Step 3 stands for $0 \text{ is a number} \Rightarrow \sharp.$ This is the implication that step 5 uses. No $\Rightarrow$
 introduction has led to it, because it comes from a *given*. Step 6 stands for $0 \text{ is a tuple} \Rightarrow \sharp.$
 
-**Negations in words.** In $\sim\negthinspace P,$ the implication is easy to see. It is less easy to see behind the words
-*is not* and *different*. If a proof uses these words, the bracket contains the word *definitional*. It says that a
-statement with these words is meant as the implication for which it stands by definition:
-
-- For $\Rightarrow$ elimination, the word stands after the step that contains *is not* or *different*. If step 3 of the example said that $0$ is not a number, then the bracket of step 5 would be: [by $\Rightarrow$ elimination, from 3 (definitional) and 4].
-- For $\Rightarrow$ introduction, the word stands before the rule, because the conclusion contains *is not* or *different*. If step 6 said that $0$ is not a tuple, then its bracket would be: [by definitional $\Rightarrow$ introduction, which ends 1].
+**The notation** $X \mathrel{\sim\doteq} Y.$ It stands for $\sim\negthinspace (X \doteq Y),$ and so for
+$X \doteq Y \Rightarrow \sharp.$ So the two rules are used for it in the same way. This also holds for negations in words, such as
+$j$ *does not stand in* $Y.$
 
 #### 1.1.2.4 What a bracket can name
 
 A bracket names one of the following:
 
-- one rule of logic (if it is used several times in a row, the bracket says how often, and for *is not* and *different*, it contains the word *definitional*, as described in §1.1.2.3);
+- one rule of logic (if it is used several times in a row, the bracket says how often);
 - one or more *givens*, definitions or facts;
 - one of the two simple steps [equality] and [equivalence], which are described below;
 - steps that are repeated with other letters;
@@ -632,6 +628,9 @@ bracket says what $P(X)$ is.
 
 **C1 (the forms of numbers).** $k \doteq 0 \curlyvee \bigvee l\ k \doteq l\texttt{+1}.$
 
+*Approach.* Induction on numbers, in which the induction hypothesis is not needed: $k\texttt{+1}$ has the second form,
+with $k$ for $l.$
+
 *Proof.* By N2, where $H(k)$ is: $k \doteq 0 \curlyvee \bigvee l\ k \doteq l\texttt{+1}.$
 
 1 *Base.*
@@ -656,6 +655,9 @@ bracket says what $P(X)$ is.
 
 **C2 (simple induction on tuples).**
 $H(\varepsilon) \curlywedge \bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L)) \Rightarrow \bigwedge L\ H(L).$
+
+*Approach.* T2 gives the same conclusion, but its step has the supposition $H(X) \curlywedge H(L).$ A step that needs
+only $H(L)$ can be used there.
 
 *Proof.* By T2, where $H(L)$ is the same statement as in C2. Suppose that
 $H(\varepsilon) \curlywedge \bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L)).$
@@ -704,6 +706,8 @@ $H(\varepsilon) \curlywedge \bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L
 
 **C3 (the forms of tuples).** $M \doteq \varepsilon \curlyvee \bigvee X\ \bigvee L\ M \doteq X :: L.$
 
+*Approach.* As for C1, with C2 in place of N2.
+
 *Proof.* By C2, where $H(M)$ is: $M \doteq \varepsilon \curlyvee \bigvee X\ \bigvee L\ M \doteq X :: L.$
 
 1 *Base.*
@@ -748,6 +752,8 @@ $H(\varepsilon) \curlywedge \bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L
 
 6 This holds for all $X,$ $Y,$ $L$ and $M$ [by $\bigwedge$ introduction, which ends the scope of $X,$ $Y,$ $L$ and $M$]. ∎
 
+*Approach.* A pair is $X :: (Y),$ and $(Y)$ is $Y :: \varepsilon.$ So part 1 is used twice.
+
 *Proof of part 2.* Let $X,$ $Y,$ $X'$ and $Y'$ be anything. Suppose that $(X, Y) \doteq (X', Y').$
 
 1 $X \doteq X' \curlywedge (Y) \doteq (Y')$ [part 1, from left to right, from the supposition of the proof, because $(X, Y) \doteq X :: (Y)$].
@@ -761,6 +767,8 @@ $H(\varepsilon) \curlywedge \bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L
 5 $(X, Y) \doteq (X', Y') \Rightarrow X \doteq X' \curlywedge Y \doteq Y'$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 6 This holds for all $X,$ $Y,$ $X'$ and $Y'$ [by $\bigwedge$ introduction, which ends the scope of $X,$ $Y,$ $X'$ and $Y'$]. ∎
+
+*Approach.* $(X, Y, Z)$ is $X :: (Y, Z).$ So part 1 is used first, and then part 2.
 
 *Proof of part 3.* Let $X,$ $Y,$ $Z,$ $X',$ $Y'$ and $Z'$ be anything. Suppose that $(X, Y, Z) \doteq (X', Y', Z').$
 
@@ -777,6 +785,8 @@ $H(\varepsilon) \curlywedge \bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L
 ---
 
 **Example.** $((0, \lambda), 0) \mathrel{\sim\doteq} (0, \lambda, 0).$
+
+*Approach.* The first components would be the same. So a tuple would be the number $0,$ which G1 excludes.
 
 *Proof.* Suppose that $((0, \lambda), 0) \doteq (0, \lambda, 0).$
 
@@ -806,6 +816,8 @@ $H(\varepsilon) \curlywedge \bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L
 2. $P(X) \curlywedge \sim\negthinspace P(Y) \Rightarrow X \mathrel{\sim\doteq} Y.$
 3. $L \mathrel{\sim\doteq} 0.$
 
+*Approach.* Equality can be read in both directions.
+
 *Proof of part 1.* Let $X$ and $Y$ be anything. Suppose that $X \mathrel{\sim\doteq} Y.$ Suppose that $Y \doteq X.$
 
 1 $X \doteq Y$ [equality, from the second supposition of the proof].
@@ -817,6 +829,8 @@ $H(\varepsilon) \curlywedge \bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L
 4 $X \mathrel{\sim\doteq} Y \Rightarrow Y \mathrel{\sim\doteq} X$ [by $\Rightarrow$ introduction, which ends the first supposition of the proof].
 
 5 $\bigwedge X\ \bigwedge Y\ (X \mathrel{\sim\doteq} Y \Rightarrow Y \mathrel{\sim\doteq} X)$ [by $\bigwedge$ introduction, which ends the scope of $X$ and $Y$]. ∎
+
+*Approach.* If $X$ and $Y$ were the same, then $P(Y)$ would follow from $P(X).$
 
 *Proof of part 2.* Let $X$ and $Y$ be anything. Suppose that $P(X) \curlywedge \sim\negthinspace P(Y).$ Suppose that
 $X \doteq Y.$
@@ -830,6 +844,8 @@ $X \doteq Y.$
 4 $P(X) \curlywedge \sim\negthinspace P(Y) \Rightarrow X \mathrel{\sim\doteq} Y$ [by $\Rightarrow$ introduction, which ends the first supposition of the proof].
 
 5 $\bigwedge X\ \bigwedge Y\ (P(X) \curlywedge \sim\negthinspace P(Y) \Rightarrow X \mathrel{\sim\doteq} Y)$ [by $\bigwedge$ introduction, which ends the scope of $X$ and $Y$]. ∎
+
+*Approach.* By part 2, because $L$ is a tuple, and $0$ is not.
 
 *Proof of part 3.* Let $L$ be any tuple.
 
@@ -853,6 +869,10 @@ The proof has four parts, where $H(X)$ is: $\bigwedge Y\ (X \doteq Y \curlyvee X
 2. $\sim\negthinspace (X \text{ is a tuple}) \Rightarrow H(X).$
 3. $H(X) \curlywedge H(L) \Rightarrow H(X :: L).$
 4. $\bigwedge X\ H(X).$
+
+*Approach.* Induction on $j,$ for all $k$ at once. For each of the two numbers, C1 says whether it is $0$ or comes
+from another number. Two numbers of the form $i\texttt{+1}$ and $l\texttt{+1}$ are compared by means of $i$ and $l$
+(N4).
 
 *Proof of part 1.* By N2, where $H'(j)$ is: $\bigwedge k\ (j \doteq k \curlyvee j \mathrel{\sim\doteq} k).$
 
@@ -930,6 +950,9 @@ The proof has four parts, where $H(X)$ is: $\bigwedge Y\ (X \doteq Y \curlyvee X
 
 37 $\bigwedge j\ H'(j)$ [N2, from 11 and 36]. ∎
 
+*Approach.* The cases are: number, sign or tuple. Two numbers are compared by part 1, and two signs by S1. If $X$ and
+$Y$ are not of the same sort, they are different by G1 and C5.
+
 *Proof of part 2.* Let $X$ be anything. Suppose that $\sim\negthinspace (X \text{ is a tuple}).$ Let $Y$ be anything.
 
 1 $X \text{ is a number} \curlyvee X \text{ is a sign} \curlyvee X \text{ is a tuple}$ [G1].
@@ -979,6 +1002,9 @@ The proof has four parts, where $H(X)$ is: $\bigwedge Y\ (X \doteq Y \curlyvee X
 23 $\sim\negthinspace (X \text{ is a tuple}) \Rightarrow H(X)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 24 $\bigwedge X\ (\sim\negthinspace (X \text{ is a tuple}) \Rightarrow H(X))$ [by $\bigwedge$ introduction, which ends the scope of $X$]. ∎
+
+*Approach.* By C3, $Y$ is $\varepsilon,$ or it has a first component $Z$ and a rest $M.$ In the second case, $X$ is
+compared with $Z,$ and $L$ with $M,$ by the two suppositions, and T4 gives the answer.
 
 *Proof of part 3.* Let $X$ be anything and $L$ any tuple. Suppose that $H(X) \curlywedge H(L).$ Let $Y$ be anything.
 
@@ -1059,6 +1085,8 @@ The proof has four parts, where $H(X)$ is: $\bigwedge Y\ (X \doteq Y \curlyvee X
 38 $H(X) \curlywedge H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 39 $\bigwedge X\ \bigwedge L\ (H(X) \curlywedge H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, which ends the scope of $X$ and $L$]. ∎
+
+*Approach.* The parts 2 and 3 contain the conditions of C14, except for $\varepsilon.$ This case is proved with C3.
 
 *Proof of part 4.*
 
@@ -2025,7 +2053,7 @@ $\bigwedge W\ (\mathrm{Simple}(W) \Rightarrow H(W)) \curlywedge \bigwedge X\ \bi
 
 41 $\bigwedge X\ H(X)$ [by $\bigwedge$ introduction, which ends 29].
 
-42 If the supposition of the proof is true, then 41 is true [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+42 $\bigwedge W\ (\mathrm{Simple}(W) \Rightarrow H(W)) \curlywedge \bigwedge X\ \bigwedge L\ (H(X) \curlywedge H(L) \Rightarrow H(X :: L)) \Rightarrow \bigwedge X\ H(X)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
 
 ---
 
@@ -2894,25 +2922,29 @@ components in the same order.
 
 ---
 
-**C23 (every component and some component).**
+**C23** (**every component and some component of** $\varepsilon$ **and of** $X :: L$).
 
-1. $P(X)$ for every component $X$ of $\varepsilon.$
-2. $P(X)$ for every component $X$ of $Y :: L$ if and only if $P(Y),$ and $P(X)$ for every component $X$ of $L.$
-3. It is not true that $P(X)$ for some component $X$ of $\varepsilon.$
-4. $P(X)$ for some component $X$ of $Y :: L$ if and only if $P(Y),$ or $P(X)$ for some component $X$ of $L.$
-5. It is not true that $P(X)$ for some component $X$ of $L$ if and only if $\sim\negthinspace P(X)$ for every component $X$ of $L.$
+1. $\varepsilon$ *fulfills every condition:* $P(X)$ for every component $X$ of $\varepsilon.$
+2. *Every component means the first one and every other one:* $P(X)$ for every component $X$ of $Y :: L$ if and only if $P(Y),$ and $P(X)$ for every component $X$ of $L.$
+3. $\varepsilon$ *has no component with a property:* It is not true that $P(X)$ for some component $X$ of $\varepsilon.$
+4. *Some component means the first one or another one:* $P(X)$ for some component $X$ of $Y :: L$ if and only if $P(Y),$ or $P(X)$ for some component $X$ of $L.$
+5. *No component has a property if every component lacks it, and conversely:* It is not true that $P(X)$ for some component $X$ of $L$ if and only if $\sim\negthinspace P(X)$ for every component $X$ of $L.$
 
-*Proof of part 1.* Let $X$ be anything. Suppose that $X$ is a component of $\varepsilon.$
+*Approach.* By T5, part 1, $\varepsilon$ has no components. So nothing has to be shown for any.
 
-1 $X$ is not a component of $\varepsilon$ [T5, part 1].
+*Proof of part 1.* Let $X$ be anything. Suppose that $X \in \varepsilon.$
 
-2 $\sharp$ [by $\Rightarrow$ elimination, from 1 (definitional) and the supposition of the proof].
+1 $\sim\negthinspace (X \in \varepsilon)$ [T5, part 1].
+
+2 $\sharp$ [by $\Rightarrow$ elimination, from 1 and the supposition of the proof].
 
 3 $P(X)$ [by $\sharp$ elimination, from above].
 
-4 If $X$ is a component of $\varepsilon,$ then $P(X)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+4 $X \in \varepsilon \Rightarrow P(X)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 5 $P(X)$ for every component $X$ of $\varepsilon$ [by $\bigwedge$ introduction, which ends the scope of $X$]. ∎
+
+*Approach.* By C22, a component of $Y :: L$ is $Y$ or a component of $L.$ So each direction treats these two cases.
 
 *Proof of part 2.* Let $Y$ be anything and $L$ any tuple.
 
@@ -2920,13 +2952,13 @@ components in the same order.
 
 > 2 **Suppose** $P(X)$ for every component $X$ of $Y :: L.$
 >
-> 3 $Y$ is a component of $Y :: L$ [C22, part 1].
+> 3 $Y \in Y :: L$ [C22, part 1].
 >
 > 4 $P(Y)$ [by $\bigwedge$ elimination, with $Y$ for $X,$ from the supposition 2 and 3].
 >
 > > 5 **Any** component $X$ of $L.$
 > >
-> > 6 $X$ is a component of $Y :: L$ [C22, part 2, from above].
+> > 6 $X \in Y :: L$ [C22, part 2, from above].
 > >
 > > 7 $P(X)$ [by $\bigwedge$ elimination, from the supposition 2 and 6].
 >
@@ -2934,7 +2966,7 @@ components in the same order.
 >
 > 9 $P(Y),$ and $P(X)$ for every component $X$ of $L$ [by $\curlywedge$ introduction, from 4 and 8].
 
-10 If the supposition 2 is true, then 9 is true [by $\Rightarrow$ introduction, which ends 2].
+10 If $P(X)$ for every component $X$ of $Y :: L,$ then $P(Y),$ and $P(X)$ for every component $X$ of $L$ [by $\Rightarrow$ introduction, which ends 2].
 
 11 *From right to left.*
 
@@ -2942,13 +2974,13 @@ components in the same order.
 >
 > > 13 **Any** component $X$ of $Y :: L.$
 > >
-> > 14 $X$ is $Y,$ or $X$ is a component of $L$ [T5, part 2, from left to right, from above].
+> > 14 $X \doteq Y \curlyvee X \in L$ [T5, part 2, from left to right, from above].
 > >
-> > > 15 **Case** $X$ is $Y.$
+> > > 15 **Case** $X \doteq Y.$
 > > >
 > > > 16 $P(X)$ [by $\curlywedge$ elimination on the supposition 12, then equality, from the case 15].
 > >
-> > > 17 **Case** $X$ is a component of $L.$
+> > > 17 **Case** $X \in L.$
 > > >
 > > > 18 $P(X)$ [by $\curlywedge$ elimination on the supposition 12, then $\bigwedge$ elimination, from the case 17].
 > >
@@ -2956,23 +2988,27 @@ components in the same order.
 >
 > 20 $P(X)$ for every component $X$ of $Y :: L$ [by $\bigwedge$ introduction, which ends 13].
 
-21 If the supposition 12 is true, then 20 is true [by $\Rightarrow$ introduction, which ends 12].
+21 If $P(Y),$ and $P(X)$ for every component $X$ of $L,$ then $P(X)$ for every component $X$ of $Y :: L$ [by $\Rightarrow$ introduction, which ends 12].
 
 22 $P(X)$ for every component $X$ of $Y :: L$ if and only if $P(Y),$ and $P(X)$ for every component $X$ of $L$ [by $\curlywedge$ introduction, from 10 and 21].
 
 23 This holds for every $Y$ and every tuple $L$ [by $\bigwedge$ introduction, which ends the scope of $Y$ and $L$]. ∎
 
+*Approach.* As for part 1: a component of $\varepsilon$ would contradict T5, part 1.
+
 *Proof of part 3.* Suppose that $P(X)$ for some component $X$ of $\varepsilon.$
 
 > 1 **Some** component $X$ of $\varepsilon$ such that $P(X).$
 >
-> 2 $X$ is not a component of $\varepsilon$ [T5, part 1].
+> 2 $\sim\negthinspace (X \in \varepsilon)$ [T5, part 1].
 >
-> 3 $\sharp$ [by $\curlywedge$ elimination on the choice in 1, then $\Rightarrow$ elimination, from 2 (definitional)].
+> 3 $\sharp$ [by $\curlywedge$ elimination on the choice in 1, then $\Rightarrow$ elimination, from 2].
 
 4 $\sharp$ [by $\bigvee$ elimination on the supposition of the proof, which ends 1. The letter $X$ is not free in this statement].
 
 5 It is not true that $P(X)$ for some component $X$ of $\varepsilon$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+
+*Approach.* As for part 2, with one component in place of all.
 
 *Proof of part 4.* Let $Y$ be anything and $L$ any tuple.
 
@@ -2982,15 +3018,15 @@ components in the same order.
 >
 > > 3 **Some** component $X$ of $Y :: L$ such that $P(X).$
 > >
-> > 4 $X$ is $Y,$ or $X$ is a component of $L$ [by $\curlywedge$ elimination on the choice in 3, then T5, part 2, from left to right].
+> > 4 $X \doteq Y \curlyvee X \in L$ [by $\curlywedge$ elimination on the choice in 3, then T5, part 2, from left to right].
 > >
-> > > 5 **Case** $X$ is $Y.$
+> > > 5 **Case** $X \doteq Y.$
 > > >
 > > > 6 $P(Y)$ [by $\curlywedge$ elimination on the choice in 3, then equality, from the case 5].
 > > >
 > > > 7 $P(Y),$ or $P(X)$ for some component $X$ of $L$ [by $\curlyvee$ introduction, from above].
 > >
-> > > 8 **Case** $X$ is a component of $L.$
+> > > 8 **Case** $X \in L.$
 > > >
 > > > 9 $P(X)$ for some component $X$ of $L$ [by $\curlywedge$ elimination on the choice in 3, then $\bigvee$ introduction, from the case 8].
 > > >
@@ -3000,7 +3036,7 @@ components in the same order.
 >
 > 12 $P(Y),$ or $P(X)$ for some component $X$ of $L$ [by $\bigvee$ elimination on the supposition 2, which ends 3. The letter $X$ is not free in this statement].
 
-13 If the supposition 2 is true, then 12 is true [by $\Rightarrow$ introduction, which ends 2].
+13 If $P(X)$ for some component $X$ of $Y :: L,$ then $P(Y),$ or $P(X)$ for some component $X$ of $L$ [by $\Rightarrow$ introduction, which ends 2].
 
 14 *From right to left.*
 
@@ -3008,7 +3044,7 @@ components in the same order.
 >
 > > 16 **Case** $P(Y).$
 > >
-> > 17 $Y$ is a component of $Y :: L$ [C22, part 1].
+> > 17 $Y \in Y :: L$ [C22, part 1].
 > >
 > > 18 $P(X)$ for some component $X$ of $Y :: L$ [by $\bigvee$ introduction, with $Y$ for $X,$ from the case 16, 17 and the introduction of $Y$].
 >
@@ -3016,7 +3052,7 @@ components in the same order.
 > >
 > > > 20 **Some** component $X$ of $L$ such that $P(X).$
 > > >
-> > > 21 $X$ is a component of $Y :: L$ [by $\curlywedge$ elimination on the choice in 20, then C22, part 2].
+> > > 21 $X \in Y :: L$ [by $\curlywedge$ elimination on the choice in 20, then C22, part 2].
 > > >
 > > > 22 $P(X)$ for some component $X$ of $Y :: L$ [by $\curlywedge$ elimination on the choice in 20, then $\bigvee$ introduction, from 21].
 > >
@@ -3024,11 +3060,14 @@ components in the same order.
 >
 > 24 $P(X)$ for some component $X$ of $Y :: L$ [by $\curlyvee$ elimination on the supposition 15, which ends 16 and 19].
 
-25 If the supposition 15 is true, then 24 is true [by $\Rightarrow$ introduction, which ends 15].
+25 If $P(Y),$ or $P(X)$ for some component $X$ of $L,$ then $P(X)$ for some component $X$ of $Y :: L$ [by $\Rightarrow$ introduction, which ends 15].
 
 26 $P(X)$ for some component $X$ of $Y :: L$ if and only if $P(Y),$ or $P(X)$ for some component $X$ of $L$ [by $\curlywedge$ introduction, from 13 and 25].
 
 27 This holds for every $Y$ and every tuple $L$ [by $\bigwedge$ introduction, which ends the scope of $Y$ and $L$]. ∎
+
+*Approach.* Directly from the rules for *some* and *every*: a component with the property would contradict the other
+side.
 
 *Proof of part 5.* Let $L$ be any tuple.
 
@@ -3048,7 +3087,7 @@ components in the same order.
 >
 > 8 $\sim\negthinspace P(X)$ for every component $X$ of $L$ [by $\bigwedge$ introduction, which ends 3].
 
-9 If the supposition 2 is true, then 8 is true [by $\Rightarrow$ introduction, which ends 2].
+9 If it is not true that $P(X)$ for some component $X$ of $L,$ then $\sim\negthinspace P(X)$ for every component $X$ of $L$ [by $\Rightarrow$ introduction, which ends 2].
 
 10 *From right to left.*
 
@@ -3066,7 +3105,7 @@ components in the same order.
 >
 > 17 It is not true that $P(X)$ for some component $X$ of $L$ [by $\Rightarrow$ introduction, which ends 12].
 
-18 If the supposition 11 is true, then 17 is true [by $\Rightarrow$ introduction, which ends 11].
+18 If $\sim\negthinspace P(X)$ for every component $X$ of $L,$ then it is not true that $P(X)$ for some component $X$ of $L$ [by $\Rightarrow$ introduction, which ends 11].
 
 19 It is not true that $P(X)$ for some component $X$ of $L$ if and only if $\sim\negthinspace P(X)$ for every component $X$ of $L$ [by $\curlywedge$ introduction, from 9 and 18].
 
@@ -3074,25 +3113,27 @@ components in the same order.
 
 ---
 
-**C24 (induction on components).** Suppose that for every tuple $L,$ if $H(X)$ for every component $X$ of $L$
-that is a tuple, then $H(L).$ Then $H(L)$ for every tuple $L.$
+**C24 (induction on components: each tuple may use its components).** Suppose that for every tuple $L,$ if $H(X)$ for
+every component $X$ of $L$ that is a tuple, then $H(L).$ Then $\bigwedge L\ H(L).$
 
-*Proof.* Let $H'(L)$ be: $H(X)$ for every component $X$ of $L$ that is a tuple. Suppose that for every tuple $L,$ if
-$H'(L),$ then $H(L).$
+*Approach.* Let $H'(L)$ be: $H(X)$ for every component $X$ of $L$ that is a tuple. This is proved for every $L$ by T2,
+and the supposition then gives $H(L).$
+
+*Proof.* Let $H'(L)$ be: $H(X)$ for every component $X$ of $L$ that is a tuple. Suppose that $\bigwedge L\ (H'(L) \Rightarrow H(L)).$
 
 1 *The empty tuple.*
 
 > 2 **Any** tuple $Y.$
 >
-> > 3 **Suppose** $Y$ is a component of $\varepsilon.$
+> > 3 **Suppose** $Y \in \varepsilon.$
 > >
-> > 4 $Y$ is not a component of $\varepsilon$ [T5, part 1].
+> > 4 $\sim\negthinspace (Y \in \varepsilon)$ [T5, part 1].
 > >
-> > 5 $\sharp$ [by $\Rightarrow$ elimination, from 4 (definitional) and the supposition 3].
+> > 5 $\sharp$ [by $\Rightarrow$ elimination, from 4 and the supposition 3].
 > >
 > > 6 $H(Y)$ [by $\sharp$ elimination, from above].
 >
-> 7 If $Y$ is a component of $\varepsilon,$ then $H(Y)$ [by $\Rightarrow$ introduction, which ends 3].
+> 7 $Y \in \varepsilon \Rightarrow H(Y)$ [by $\Rightarrow$ introduction, which ends 3].
 
 8 $H'(\varepsilon)$ [by $\bigwedge$ introduction, which ends 2].
 
@@ -3100,43 +3141,43 @@ $H'(L),$ then $H(L).$
 
 > 10 **Any** $X$ and any tuple $L.$
 >
-> > 11 **Suppose** $X$ is not a tuple, and that $H'(L).$
+> > 11 **Suppose** $\sim\negthinspace (X\text{ is a tuple}) \curlywedge H'(L).$
 > >
 > > > 12 **Any** tuple $Y.$
 > > >
-> > > > 13 **Suppose** $Y$ is a component of $X :: L.$
+> > > > 13 **Suppose** $Y \in X :: L.$
 > > > >
-> > > > 14 $Y$ is $X,$ or $Y$ is a component of $L$ [T5, part 2, from left to right, from the supposition 13].
+> > > > 14 $Y \doteq X \curlyvee Y \in L$ [T5, part 2, from left to right, from the supposition 13].
 > > > >
-> > > > > 15 **Case** $Y$ is $X.$
+> > > > > 15 **Case** $Y \doteq X.$
 > > > > >
-> > > > > 16 $Y$ is not a tuple [by $\curlywedge$ elimination on the supposition 11, then equality, from the case 15].
+> > > > > 16 $\sim\negthinspace (Y\text{ is a tuple})$ [by $\curlywedge$ elimination on the supposition 11, then equality, from the case 15].
 > > > > >
-> > > > > 17 $\sharp$ [by $\Rightarrow$ elimination, from 16 (definitional), because $Y$ is a tuple by 12].
+> > > > > 17 $\sharp$ [by $\Rightarrow$ elimination, from 16, because $Y$ is a tuple by 12].
 > > > > >
 > > > > > 18 $H(Y)$ [by $\sharp$ elimination, from above].
 > > > >
-> > > > > 19 **Case** $Y$ is a component of $L.$
+> > > > > 19 **Case** $Y \in L.$
 > > > > >
 > > > > > 20 $H(Y)$ [by $\curlywedge$ elimination on the supposition 11, then $\bigwedge$ elimination, from 12 and the case 19].
 > > > >
 > > > > 21 $H(Y)$ [by $\curlyvee$ elimination on 14, which ends 15 and 19].
 > > >
-> > > 22 If $Y$ is a component of $X :: L,$ then $H(Y)$ [by $\Rightarrow$ introduction, which ends 13].
+> > > 22 $Y \in X :: L \Rightarrow H(Y)$ [by $\Rightarrow$ introduction, which ends 13].
 > >
 > > 23 $H'(X :: L)$ [by $\bigwedge$ introduction, which ends 12].
 >
-> 24 If $X$ is not a tuple, and $H'(L),$ then $H'(X :: L)$ [by $\Rightarrow$ introduction, which ends 11].
+> 24 $\sim\negthinspace (X\text{ is a tuple}) \curlywedge H'(L) \Rightarrow H'(X :: L)$ [by $\Rightarrow$ introduction, which ends 11].
 
-25 For every $X$ and every tuple $L,$ if $X$ is not a tuple, and $H'(L),$ then $H'(X :: L)$ [by $\bigwedge$ introduction, which ends 10].
+25 $\bigwedge X\ \bigwedge L\ (\sim\negthinspace (X\text{ is a tuple}) \curlywedge H'(L) \Rightarrow H'(X :: L))$ [by $\bigwedge$ introduction, which ends 10].
 
 26 *First components that are tuples.*
 
 > 27 **Any** tuples $X$ and $L.$
 >
-> > 28 **Suppose** $H'(X)$ and $H'(L).$
+> > 28 **Suppose** $H'(X) \curlywedge H'(L).$
 > >
-> > 29 If $H'(X),$ then $H(X)$ [by $\bigwedge$ elimination, with $X$ for $L,$ from the supposition of the proof].
+> > 29 $H'(X) \Rightarrow H(X)$ [by $\bigwedge$ elimination, with $X$ for $L,$ from the supposition of the proof].
 > >
 > > 30 $H'(X)$ [by $\curlywedge$ elimination, from the supposition 28].
 > >
@@ -3144,41 +3185,41 @@ $H'(L),$ then $H(L).$
 > >
 > > > 32 **Any** tuple $Y.$
 > > >
-> > > > 33 **Suppose** $Y$ is a component of $X :: L.$
+> > > > 33 **Suppose** $Y \in X :: L.$
 > > > >
-> > > > 34 $Y$ is $X,$ or $Y$ is a component of $L$ [T5, part 2, from left to right, from the supposition 33].
+> > > > 34 $Y \doteq X \curlyvee Y \in L$ [T5, part 2, from left to right, from the supposition 33].
 > > > >
-> > > > > 35 **Case** $Y$ is $X.$
+> > > > > 35 **Case** $Y \doteq X.$
 > > > > >
 > > > > > 36 $H(Y)$ [equality, from 31 and the case 35].
 > > > >
-> > > > > 37 **Case** $Y$ is a component of $L.$
+> > > > > 37 **Case** $Y \in L.$
 > > > > >
 > > > > > 38 $H(Y)$ [by $\curlywedge$ elimination on the supposition 28, then $\bigwedge$ elimination, from 32 and the case 37].
 > > > >
 > > > > 39 $H(Y)$ [by $\curlyvee$ elimination on 34, which ends 35 and 37].
 > > >
-> > > 40 If $Y$ is a component of $X :: L,$ then $H(Y)$ [by $\Rightarrow$ introduction, which ends 33].
+> > > 40 $Y \in X :: L \Rightarrow H(Y)$ [by $\Rightarrow$ introduction, which ends 33].
 > >
 > > 41 $H'(X :: L)$ [by $\bigwedge$ introduction, which ends 32].
 >
-> 42 If $H'(X)$ and $H'(L),$ then $H'(X :: L)$ [by $\Rightarrow$ introduction, which ends 28].
+> 42 $H'(X) \curlywedge H'(L) \Rightarrow H'(X :: L)$ [by $\Rightarrow$ introduction, which ends 28].
 
 43 For all tuples $X$ and $L,$ if $H'(X)$ and $H'(L),$ then $H'(X :: L)$ [by $\bigwedge$ introduction, which ends 27].
 
-44 $H'(L)$ for every tuple $L$ [T2, from 8, 25 and 43].
+44 $\bigwedge L\ H'(L)$ [T2, from 8, 25 and 43].
 
 > 45 **Any** tuple $L.$
 >
 > 46 $H'(L)$ [by $\bigwedge$ elimination, from 44].
 >
-> 47 If $H'(L),$ then $H(L)$ [by $\bigwedge$ elimination, from the supposition of the proof].
+> 47 $H'(L) \Rightarrow H(L)$ [by $\bigwedge$ elimination, from the supposition of the proof].
 >
 > 48 $H(L)$ [by $\Rightarrow$ elimination, from 47 and 46].
 
-49 $H(L)$ for every tuple $L$ [by $\bigwedge$ introduction, which ends 45].
+49 $\bigwedge L\ H(L)$ [by $\bigwedge$ introduction, which ends 45].
 
-50 If the supposition of the proof is true, then $H(L)$ for every tuple $L$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+50 If $\bigwedge L\ (H'(L) \Rightarrow H(L)),$ then $H(L)$ for every tuple $L$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
 
 ---
 
@@ -3224,24 +3265,26 @@ $R(X, Y, D(X, b(X, Y))) :: D(L, Y)$ if $X$ is a tuple. Let $E(L, Y)$ be $R(L, Y,
 
 ---
 
-**C26 (component by component).** Let $D$ and $E$ be mappings, with the values $D(X)$ and $E(X).$ $\bar D(L)$ is the tuple with
-$D(Z)$ in place of each component $Z$ of $L.$ It is defined by C21: $\bar D(\varepsilon)$ is $\varepsilon,$ and
-$\bar D(X :: L)$ is $D(X) :: \bar D(L).$ The same holds for $\bar E.$
+**C26 (a mapping can be applied component by component).** Let $D$ and $E$ be mappings, with the values $D(X)$ and
+$E(X).$ $\bar D(L)$ is the tuple with $D(Z)$ in place of each component $Z$ of $L.$ It is defined by C21:
+$\bar D(\varepsilon) \doteq \varepsilon,$ and $\bar D(X :: L) \doteq D(X) :: \bar D(L).$ The same holds for $\bar E.$
 
-1. If $D(Z)$ is $E(Z)$ for every component $Z$ of $L,$ then $\bar D(L)$ is $\bar E(L).$
-2. If $D(Z)$ is $Z$ for every component $Z$ of $L,$ then $\bar D(L)$ is $L.$
-3. If $E(D(Z))$ is $Z$ for every component $Z$ of $L,$ then $\bar E(\bar D(L))$ is $L.$
-4. If $Y$ is a component of $\bar D(L),$ then $Y$ is $D(Z)$ for some component $Z$ of $L.$
+1. *Mappings that agree on the components give the same tuple:* If $D(Z) \doteq E(Z)$ for every component $Z$ of $L,$ then $\bar D(L) \doteq \bar E(L).$
+2. *A mapping that changes no component does not change the tuple:* If $D(Z) \doteq Z$ for every component $Z$ of $L,$ then $\bar D(L) \doteq L.$
+3. *What is undone for every component is undone for the tuple:* If $E(D(Z)) \doteq Z$ for every component $Z$ of $L,$ then $\bar E(\bar D(L)) \doteq L.$
+4. *Every component of* $\bar D(L)$ *is the value for a component of* $L$: If $Y \in \bar D(L),$ then $Y \doteq D(Z)$ for some component $Z$ of $L.$
+
+*Approach.* Induction on $L$ with C2. By C23, part 2, the condition holds for the first component and for the rest.
 
 *Proof of part 1.* By C2, where $H(L)$ is the statement of part 1 for $L.$
 
 1 *Base.*
 
-2 $\bar D(\varepsilon)$ is $\varepsilon$ [definition of $\bar D$].
+2 $\bar D(\varepsilon) \doteq \varepsilon$ [definition of $\bar D$].
 
-3 $\bar E(\varepsilon)$ is $\varepsilon$ [definition of $\bar E$].
+3 $\bar E(\varepsilon) \doteq \varepsilon$ [definition of $\bar E$].
 
-4 $\bar D(\varepsilon)$ is $\bar E(\varepsilon)$ [equality, from 2 and 3].
+4 $\bar D(\varepsilon) \doteq \bar E(\varepsilon)$ [equality, from 2 and 3].
 
 5 $H(\varepsilon)$ [by $\Rightarrow$ introduction, from above].
 
@@ -3251,39 +3294,41 @@ $\bar D(X :: L)$ is $D(X) :: \bar D(L).$ The same holds for $\bar E.$
 >
 > > 8 **Suppose** $H(L)$ (the induction hypothesis).
 > >
-> > > 9 **Suppose** $D(Z)$ is $E(Z)$ for every component $Z$ of $X :: L.$
+> > > 9 **Suppose** $D(Z) \doteq E(Z)$ for every component $Z$ of $X :: L.$
 > > >
-> > > 10 $X$ is a component of $X :: L$ [C22, part 1].
+> > > 10 $X \in X :: L$ [C22, part 1].
 > > >
-> > > 11 $D(X)$ is $E(X)$ [by $\bigwedge$ elimination, with $X$ for $Z,$ from the supposition 9 and 10].
+> > > 11 $D(X) \doteq E(X)$ [by $\bigwedge$ elimination, with $X$ for $Z,$ from the supposition 9 and 10].
 > > >
 > > > > 12 **Any** component $Z$ of $L.$
 > > > >
-> > > > 13 $Z$ is a component of $X :: L$ [C22, part 2, from above].
+> > > > 13 $Z \in X :: L$ [C22, part 2, from above].
 > > > >
-> > > > 14 $D(Z)$ is $E(Z)$ [by $\bigwedge$ elimination, from the supposition 9 and 13].
+> > > > 14 $D(Z) \doteq E(Z)$ [by $\bigwedge$ elimination, from the supposition 9 and 13].
 > > >
-> > > 15 $D(Z)$ is $E(Z)$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, which ends 12].
+> > > 15 $D(Z) \doteq E(Z)$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, which ends 12].
 > > >
-> > > 16 $\bar D(L)$ is $\bar E(L)$ [by $\Rightarrow$ elimination, from the supposition 8 and 15].
+> > > 16 $\bar D(L) \doteq \bar E(L)$ [by $\Rightarrow$ elimination, from the supposition 8 and 15].
 > > >
-> > > 17 $D(X) :: \bar D(L)$ is $E(X) :: \bar E(L)$ [equality, from 11 and 16].
+> > > 17 $D(X) :: \bar D(L) \doteq E(X) :: \bar E(L)$ [equality, from 11 and 16].
 > > >
-> > > 18 $\bar D(X :: L)$ is $\bar E(X :: L)$ [definition of $\bar D$ and $\bar E,$ from above].
+> > > 18 $\bar D(X :: L) \doteq \bar E(X :: L)$ [definition of $\bar D$ and $\bar E,$ from above].
 > >
 > > 19 $H(X :: L)$ [by $\Rightarrow$ introduction, which ends 9].
 >
-> 20 If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, which ends 8].
+> 20 $H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, which ends 8].
 
-21 For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, which ends 7].
+21 $\bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, which ends 7].
 
-22 $H(L)$ for every tuple $L$ [C2, from 5 and 21]. ∎
+22 $\bigwedge L\ H(L)$ [C2, from 5 and 21]. ∎
+
+*Approach.* As for part 1.
 
 *Proof of part 2.* By C2, where $H(L)$ is the statement of part 2 for $L.$
 
 1 *Base.*
 
-2 $\bar D(\varepsilon)$ is $\varepsilon$ [definition of $\bar D$].
+2 $\bar D(\varepsilon) \doteq \varepsilon$ [definition of $\bar D$].
 
 3 $H(\varepsilon)$ [by $\Rightarrow$ introduction, from above].
 
@@ -3293,43 +3338,45 @@ $\bar D(X :: L)$ is $D(X) :: \bar D(L).$ The same holds for $\bar E.$
 >
 > > 6 **Suppose** $H(L)$ (the induction hypothesis).
 > >
-> > > 7 **Suppose** $D(Z)$ is $Z$ for every component $Z$ of $X :: L.$
+> > > 7 **Suppose** $D(Z) \doteq Z$ for every component $Z$ of $X :: L.$
 > > >
-> > > 8 $X$ is a component of $X :: L$ [C22, part 1].
+> > > 8 $X \in X :: L$ [C22, part 1].
 > > >
-> > > 9 $D(X)$ is $X$ [by $\bigwedge$ elimination, with $X$ for $Z,$ from the supposition 7 and 8].
+> > > 9 $D(X) \doteq X$ [by $\bigwedge$ elimination, with $X$ for $Z,$ from the supposition 7 and 8].
 > > >
 > > > > 10 **Any** component $Z$ of $L.$
 > > > >
-> > > > 11 $Z$ is a component of $X :: L$ [C22, part 2, from above].
+> > > > 11 $Z \in X :: L$ [C22, part 2, from above].
 > > > >
-> > > > 12 $D(Z)$ is $Z$ [by $\bigwedge$ elimination, from the supposition 7 and 11].
+> > > > 12 $D(Z) \doteq Z$ [by $\bigwedge$ elimination, from the supposition 7 and 11].
 > > >
-> > > 13 $D(Z)$ is $Z$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, which ends 10].
+> > > 13 $D(Z) \doteq Z$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, which ends 10].
 > > >
-> > > 14 $\bar D(L)$ is $L$ [by $\Rightarrow$ elimination, from the supposition 6 and 13].
+> > > 14 $\bar D(L) \doteq L$ [by $\Rightarrow$ elimination, from the supposition 6 and 13].
 > > >
-> > > 15 $\bar D(X :: L)$ is $D(X) :: \bar D(L)$ [definition of $\bar D$].
+> > > 15 $\bar D(X :: L) \doteq D(X) :: \bar D(L)$ [definition of $\bar D$].
 > > >
-> > > 16 $\bar D(X :: L)$ is $X :: L$ [equality, from 9, 14 and 15].
+> > > 16 $\bar D(X :: L) \doteq X :: L$ [equality, from 9, 14 and 15].
 > >
 > > 17 $H(X :: L)$ [by $\Rightarrow$ introduction, which ends 7].
 >
-> 18 If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, which ends 6].
+> 18 $H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, which ends 6].
 
-19 For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, which ends 5].
+19 $\bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, which ends 5].
 
-20 $H(L)$ for every tuple $L$ [C2, from 3 and 19]. ∎
+20 $\bigwedge L\ H(L)$ [C2, from 3 and 19]. ∎
+
+*Approach.* As for part 1. Both mappings are carried out for the first component and for the rest.
 
 *Proof of part 3.* By C2, where $H(L)$ is the statement of part 3 for $L.$
 
 1 *Base.*
 
-2 $\bar D(\varepsilon)$ is $\varepsilon$ [definition of $\bar D$].
+2 $\bar D(\varepsilon) \doteq \varepsilon$ [definition of $\bar D$].
 
-3 $\bar E(\varepsilon)$ is $\varepsilon$ [definition of $\bar E$].
+3 $\bar E(\varepsilon) \doteq \varepsilon$ [definition of $\bar E$].
 
-4 $\bar E(\bar D(\varepsilon))$ is $\varepsilon$ [equality, from 2 and 3].
+4 $\bar E(\bar D(\varepsilon)) \doteq \varepsilon$ [equality, from 2 and 3].
 
 5 $H(\varepsilon)$ [by $\Rightarrow$ introduction, from above].
 
@@ -3339,35 +3386,37 @@ $\bar D(X :: L)$ is $D(X) :: \bar D(L).$ The same holds for $\bar E.$
 >
 > > 8 **Suppose** $H(L)$ (the induction hypothesis).
 > >
-> > > 9 **Suppose** $E(D(Z))$ is $Z$ for every component $Z$ of $X :: L.$
+> > > 9 **Suppose** $E(D(Z)) \doteq Z$ for every component $Z$ of $X :: L.$
 > > >
-> > > 10 $X$ is a component of $X :: L$ [C22, part 1].
+> > > 10 $X \in X :: L$ [C22, part 1].
 > > >
-> > > 11 $E(D(X))$ is $X$ [by $\bigwedge$ elimination, with $X$ for $Z,$ from the supposition 9 and 10].
+> > > 11 $E(D(X)) \doteq X$ [by $\bigwedge$ elimination, with $X$ for $Z,$ from the supposition 9 and 10].
 > > >
 > > > > 12 **Any** component $Z$ of $L.$
 > > > >
-> > > > 13 $Z$ is a component of $X :: L$ [C22, part 2, from above].
+> > > > 13 $Z \in X :: L$ [C22, part 2, from above].
 > > > >
-> > > > 14 $E(D(Z))$ is $Z$ [by $\bigwedge$ elimination, from the supposition 9 and 13].
+> > > > 14 $E(D(Z)) \doteq Z$ [by $\bigwedge$ elimination, from the supposition 9 and 13].
 > > >
-> > > 15 $E(D(Z))$ is $Z$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, which ends 12].
+> > > 15 $E(D(Z)) \doteq Z$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, which ends 12].
 > > >
-> > > 16 $\bar E(\bar D(L))$ is $L$ [by $\Rightarrow$ elimination, from the supposition 8 and 15].
+> > > 16 $\bar E(\bar D(L)) \doteq L$ [by $\Rightarrow$ elimination, from the supposition 8 and 15].
 > > >
-> > > 17 $\bar D(X :: L)$ is $D(X) :: \bar D(L)$ [definition of $\bar D$].
+> > > 17 $\bar D(X :: L) \doteq D(X) :: \bar D(L)$ [definition of $\bar D$].
 > > >
-> > > 18 $\bar E(D(X) :: \bar D(L))$ is $E(D(X)) :: \bar E(\bar D(L))$ [definition of $\bar E$].
+> > > 18 $\bar E(D(X) :: \bar D(L)) \doteq E(D(X)) :: \bar E(\bar D(L))$ [definition of $\bar E$].
 > > >
-> > > 19 $\bar E(\bar D(X :: L))$ is $X :: L$ [equality, from 11, 16, 17 and 18].
+> > > 19 $\bar E(\bar D(X :: L)) \doteq X :: L$ [equality, from 11, 16, 17 and 18].
 > >
 > > 20 $H(X :: L)$ [by $\Rightarrow$ introduction, which ends 9].
 >
-> 21 If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, which ends 8].
+> 21 $H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, which ends 8].
 
-22 For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, which ends 7].
+22 $\bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, which ends 7].
 
-23 $H(L)$ for every tuple $L$ [C2, from 5 and 22]. ∎
+23 $\bigwedge L\ H(L)$ [C2, from 5 and 22]. ∎
+
+*Approach.* Induction on $L$ with C2. A component of $\bar D(X :: L)$ is $D(X),$ or it is a component of $\bar D(L).$
 
 *Proof of part 4.* By C2, where $H(L)$ is: every component $Y$ of $\bar D(L)$ is $D(Z)$ for some component $Z$
 of $L.$
@@ -3376,17 +3425,17 @@ of $L.$
 
 > 2 **Any** $Y.$
 >
-> > 3 **Suppose** $Y$ is a component of $\bar D(\varepsilon).$
+> > 3 **Suppose** $Y \in \bar D(\varepsilon).$
 > >
-> > 4 $Y$ is a component of $\varepsilon$ [definition of $\bar D,$ from the supposition 3].
+> > 4 $Y \in \varepsilon$ [definition of $\bar D,$ from the supposition 3].
 > >
-> > 5 $Y$ is not a component of $\varepsilon$ [T5, part 1].
+> > 5 $\sim\negthinspace (Y \in \varepsilon)$ [T5, part 1].
 > >
-> > 6 $\sharp$ [by $\Rightarrow$ elimination, from 5 (definitional) and 4].
+> > 6 $\sharp$ [by $\Rightarrow$ elimination, from 5 and 4].
 > >
-> > 7 $Y$ is $D(Z)$ for some component $Z$ of $\varepsilon$ [by $\sharp$ elimination, from above].
+> > 7 $Y \doteq D(Z)$ for some component $Z$ of $\varepsilon$ [by $\sharp$ elimination, from above].
 >
-> 8 If $Y$ is a component of $\bar D(\varepsilon),$ then $Y$ is $D(Z)$ for some component $Z$ of $\varepsilon$ [by $\Rightarrow$ introduction, which ends 3].
+> 8 If $Y \in \bar D(\varepsilon),$ then $Y \doteq D(Z)$ for some component $Z$ of $\varepsilon$ [by $\Rightarrow$ introduction, which ends 3].
 
 9 $H(\varepsilon)$ [by $\bigwedge$ introduction, which ends 2].
 
@@ -3398,46 +3447,46 @@ of $L.$
 > >
 > > > 13 **Any** $Y.$
 > > >
-> > > > 14 **Suppose** $Y$ is a component of $\bar D(X :: L).$
+> > > > 14 **Suppose** $Y \in \bar D(X :: L).$
 > > > >
-> > > > 15 $Y$ is a component of $D(X) :: \bar D(L)$ [definition of $\bar D,$ from the supposition 14].
+> > > > 15 $Y \in D(X) :: \bar D(L)$ [definition of $\bar D,$ from the supposition 14].
 > > > >
-> > > > 16 $Y$ is $D(X),$ or $Y$ is a component of $\bar D(L)$ [T5, part 2, from left to right, from above].
+> > > > 16 $Y \doteq D(X) \curlyvee Y \in \bar D(L)$ [T5, part 2, from left to right, from above].
 > > > >
-> > > > > 17 **Case** $Y$ is $D(X).$
+> > > > > 17 **Case** $Y \doteq D(X).$
 > > > > >
-> > > > > 18 $X$ is a component of $X :: L$ [C22, part 1].
+> > > > > 18 $X \in X :: L$ [C22, part 1].
 > > > > >
-> > > > > 19 $Y$ is $D(Z)$ for some component $Z$ of $X :: L$ [by $\bigvee$ introduction, with $X$ for $Z,$ from the case 17 and 18].
+> > > > > 19 $Y \doteq D(Z)$ for some component $Z$ of $X :: L$ [by $\bigvee$ introduction, with $X$ for $Z,$ from the case 17 and 18].
 > > > >
-> > > > > 20 **Case** $Y$ is a component of $\bar D(L).$
+> > > > > 20 **Case** $Y \in \bar D(L).$
 > > > > >
-> > > > > 21 $Y$ is $D(Z)$ for some component $Z$ of $L$ [by $\bigwedge$ elimination, from the supposition 12 and the case 20].
+> > > > > 21 $Y \doteq D(Z)$ for some component $Z$ of $L$ [by $\bigwedge$ elimination, from the supposition 12 and the case 20].
 > > > > >
-> > > > > > 22 **Some** component $Z$ of $L$ such that $Y$ is $D(Z).$
+> > > > > > 22 **Some** component $Z$ of $L$ such that $Y \doteq D(Z).$
 > > > > > >
-> > > > > > 23 $Z$ is a component of $X :: L$ [by $\curlywedge$ elimination on the choice in 22, then C22, part 2].
+> > > > > > 23 $Z \in X :: L$ [by $\curlywedge$ elimination on the choice in 22, then C22, part 2].
 > > > > > >
-> > > > > > 24 $Y$ is $D(Z)$ for some component $Z$ of $X :: L$ [by $\curlywedge$ elimination on the choice in 22, then $\bigvee$ introduction, from 23].
+> > > > > > 24 $Y \doteq D(Z)$ for some component $Z$ of $X :: L$ [by $\curlywedge$ elimination on the choice in 22, then $\bigvee$ introduction, from 23].
 > > > > >
-> > > > > 25 $Y$ is $D(Z)$ for some component $Z$ of $X :: L$ [by $\bigvee$ elimination on 21, which ends 22. The letter $Z$ is not free in this statement].
+> > > > > 25 $Y \doteq D(Z)$ for some component $Z$ of $X :: L$ [by $\bigvee$ elimination on 21, which ends 22. The letter $Z$ is not free in this statement].
 > > > >
-> > > > 26 $Y$ is $D(Z)$ for some component $Z$ of $X :: L$ [by $\curlyvee$ elimination on 16, which ends 17 and 20].
+> > > > 26 $Y \doteq D(Z)$ for some component $Z$ of $X :: L$ [by $\curlyvee$ elimination on 16, which ends 17 and 20].
 > > >
-> > > 27 If $Y$ is a component of $\bar D(X :: L),$ then $Y$ is $D(Z)$ for some component $Z$ of $X :: L$ [by $\Rightarrow$ introduction, which ends 14].
+> > > 27 If $Y \in \bar D(X :: L),$ then $Y \doteq D(Z)$ for some component $Z$ of $X :: L$ [by $\Rightarrow$ introduction, which ends 14].
 > >
 > > 28 $H(X :: L)$ [by $\bigwedge$ introduction, which ends 13].
 >
-> 29 If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, which ends 12].
+> 29 $H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, which ends 12].
 
-30 For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, which ends 11].
+30 $\bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, which ends 11].
 
-31 $H(L)$ for every tuple $L$ [C2, from 9 and 30]. ∎
+31 $\bigwedge L\ H(L)$ [C2, from 9 and 30]. ∎
 
 #### 1.1.5.3 Joined tuples and tuples of pairs
 
 **Joining tuples.** $L \frown M$ is the tuple with the components of $L,$ followed by those of $M.$ It is
-defined by C21, with $M$ as the second argument: $\varepsilon \frown M$ is $M,$ and $(X :: L) \frown M$ is $X :: (L \frown M).$
+defined by C21, with $M$ as the second argument: $\varepsilon \frown M \doteq M,$ and $(X :: L) \frown M \doteq X :: (L \frown M).$
 
 **Tuples of pairs.** A ***tuple of pairs*** is a tuple of which every component is a pair.
 
@@ -3450,76 +3499,78 @@ $\varepsilon$ and of everything that is not a tuple be $0,$ and likewise the sec
 the pairs in $\sigma$ whose first component is $X,$ or $0$ if there is no such pair. The definition uses C21, and has
 a value for every tuple $\sigma$:
 
-- $\mathrm{lookup}(X, \varepsilon)$ is $0.$
-- $\mathrm{lookup}(X, W :: \sigma)$ is $W$ if the first component of $W$ is $X.$ Otherwise, it is $\mathrm{lookup}(X, \sigma).$ It can be determined which of these is the case [C6].
+- $\mathrm{lookup}(X, \varepsilon) \doteq 0.$
+- $\mathrm{lookup}(X, W :: \sigma) \doteq W$ if the first component of $W$ is $X.$ Otherwise, it is $\mathrm{lookup}(X, \sigma).$ It can be determined which of these is the case [C6].
 
-If $\mathrm{lookup}(X, \sigma)$ is $(X, Y),$ then $(X, Y)$ is called the ***first pair for*** $X$ in $\sigma.$ That there
-is no first pair for $X$ in $\sigma$ means that $\mathrm{lookup}(X, \sigma)$ is $0.$ The number $0$ is not a pair
+If $\mathrm{lookup}(X, \sigma) \doteq (X, Y),$ then $(X, Y)$ is called the ***first pair for*** $X$ in $\sigma.$ That there
+is no first pair for $X$ in $\sigma$ means that $\mathrm{lookup}(X, \sigma) \doteq 0.$ The number $0$ is not a pair
 [C5, part 3].
 
-**Example.** Let $\sigma$ be $((1, 5), (2, 6), (1, 7)).$ Then $\mathrm{lookup}(1, \sigma)$ is $(1, 5),$
-$\mathrm{lookup}(2, \sigma)$ is $(2, 6),$ and $\mathrm{lookup}(3, \sigma)$ is $0.$
+**Example.** Let $\sigma$ be $((1, 5), (2, 6), (1, 7)).$ Then $\mathrm{lookup}(1, \sigma) \doteq (1, 5),$
+$\mathrm{lookup}(2, \sigma) \doteq (2, 6),$ and $\mathrm{lookup}(3, \sigma) \doteq 0.$
 
 **Changing the second components.** Let $D$ be a mapping, with the values $D(X).$ $\sigma^D$ is the tuple with
 $(Z, D(Y))$ in place of each pair $(Z, Y)$ in $\sigma.$ It is defined as in C26: in place of each component $W$ of
 $\sigma,$ it has the pair $(Z, D(Y)),$ where $Z$ and $Y$ are the first and the second component of $W.$ So
-$\varepsilon^D$ is $\varepsilon,$ and $((Z, Y) :: \sigma)^D$ is $(Z, D(Y)) :: \sigma^D.$
+$\varepsilon^D \doteq \varepsilon,$ and $((Z, Y) :: \sigma)^D \doteq (Z, D(Y)) :: \sigma^D.$
 
 **Taking out a component.** $\mathrm{split}(L, M)$ is the pair of a component of $M$ and the tuple of the others. The
 component is the one that stands in $M$ after as many components as $L$ has. If there is none, $\mathrm{split}(L, M)$
 is $0.$ The definition uses C21, with $M$ as the second argument:
 
-- $\mathrm{split}(\varepsilon, Y :: M)$ is $(Y, M),$ and $\mathrm{split}(\varepsilon, \varepsilon)$ is $0.$
-- $\mathrm{split}(X :: L, W :: M)$ is $(Y, W :: N)$ if $\mathrm{split}(L, M)$ is $(Y, N).$ If $\mathrm{split}(L, M)$ is $0,$ then so is $\mathrm{split}(X :: L, W :: M),$ and $\mathrm{split}(X :: L, \varepsilon)$ is $0.$
+- $\mathrm{split}(\varepsilon, Y :: M) \doteq (Y, M),$ and $\mathrm{split}(\varepsilon, \varepsilon) \doteq 0.$
+- $\mathrm{split}(X :: L, W :: M) \doteq (Y, W :: N)$ if $\mathrm{split}(L, M) \doteq (Y, N).$ If $\mathrm{split}(L, M) \doteq 0,$ then so is $\mathrm{split}(X :: L, W :: M),$ and $\mathrm{split}(X :: L, \varepsilon) \doteq 0.$
 
-For example, $\mathrm{split}((1), (5, 6, 7))$ is $(6, (5, 7)).$
+For example, $\mathrm{split}((1), (5, 6, 7)) \doteq (6, (5, 7)).$
 
-**C27 (joined tuples and tuples of pairs).**
+**C27 (how joined tuples and tuples of pairs behave).**
 
-1. $Y$ is a component of $L \frown M$ if and only if $Y$ is a component of $L$ or of $M.$
-2. If $W :: \sigma$ is a tuple of pairs, then $W$ is a pair, and $\sigma$ is a tuple of pairs.
-3. If $\sigma$ is a tuple of pairs, then $\mathrm{lookup}(X, \sigma)$ is $0,$ or for some $Y,$ $\mathrm{lookup}(X, \sigma)$ is $(X, Y),$ and $(X, Y)$ is a component of $\sigma.$
-4. Let $\sigma$ be a tuple of pairs, and $\tau$ any tuple. If $\mathrm{lookup}(X, \sigma)$ is not $0,$ then $\mathrm{lookup}(X, \sigma \frown \tau)$ is $\mathrm{lookup}(X, \sigma).$ If $\mathrm{lookup}(X, \sigma)$ is $0,$ then $\mathrm{lookup}(X, \sigma \frown \tau)$ is $\mathrm{lookup}(X, \tau).$
-5. $\sigma^D$ is a tuple of pairs, for every tuple $\sigma.$
-6. Let $\sigma$ be a tuple of pairs. For every $Y,$ if $\mathrm{lookup}(X, \sigma)$ is $(X, Y),$ then $\mathrm{lookup}(X, \sigma^D)$ is $(X, D(Y)).$ If $\mathrm{lookup}(X, \sigma)$ is $0,$ then $\mathrm{lookup}(X, \sigma^D)$ is $0.$
-7. $\bar D(L \frown M)$ is $\bar D(L) \frown \bar D(M)$ (C26).
-8. $\mathrm{split}(L, L \frown (Y :: M))$ is $(Y, L \frown M).$
-9. If $\mathrm{split}(L, M)$ is $(Y, N),$ then $\mathrm{split}(L, \bar D(M))$ is $(D(Y), \bar D(N)).$
+1. *A joined tuple has exactly the components of both tuples:* $Y \in L \frown M \Leftrightarrow Y \in L \curlyvee Y \in M.$
+2. *Without its first component, a tuple of pairs is still one:* If $W :: \sigma$ is a tuple of pairs, then $W$ is a pair, and $\sigma$ is a tuple of pairs.
+3. *A lookup gives* $0$ *or a pair that is in the tuple:* If $\sigma$ is a tuple of pairs, then $\mathrm{lookup}(X, \sigma) \doteq 0 \curlyvee \bigvee Y\ (\mathrm{lookup}(X, \sigma) \doteq (X, Y) \curlywedge (X, Y) \in \sigma).$
+4. *In a joined tuple, the lookup takes the first tuple first:* Let $\sigma$ be a tuple of pairs, and $\tau$ any tuple. Then $\mathrm{lookup}(X, \sigma) \mathrel{\sim\doteq} 0 \Rightarrow \mathrm{lookup}(X, \sigma \frown \tau) \doteq \mathrm{lookup}(X, \sigma),$ and $\mathrm{lookup}(X, \sigma) \doteq 0 \Rightarrow \mathrm{lookup}(X, \sigma \frown \tau) \doteq \mathrm{lookup}(X, \tau).$
+5. *A mapping of the second components gives a tuple of pairs:* $\sigma^D$ is a tuple of pairs, for every tuple $\sigma.$
+6. *A lookup after this mapping gives the value of the mapping:* Let $\sigma$ be a tuple of pairs. Then $\mathrm{lookup}(X, \sigma) \doteq (X, Y) \Rightarrow \mathrm{lookup}(X, \sigma^D) \doteq (X, D(Y)),$ and $\mathrm{lookup}(X, \sigma) \doteq 0 \Rightarrow \mathrm{lookup}(X, \sigma^D) \doteq 0.$
+7. *A mapping can be applied before or after joining:* $\bar D(L \frown M) \doteq \bar D(L) \frown \bar D(M)$ (C26).
+8. *A split takes out the component after* $L$: $\mathrm{split}(L, L \frown (Y :: M)) \doteq (Y, L \frown M).$
+9. *A mapping can be applied before or after a split:* $\mathrm{split}(L, M) \doteq (Y, N) \Rightarrow \mathrm{split}(L, \bar D(M)) \doteq (D(Y), \bar D(N)).$
 
-*Proof of part 1.* Let $M$ be any tuple. By C2, where $H(L)$ is: for every $Y,$ $Y$ is a component of $L \frown M$ if
-and only if $Y$ is a component of $L$ or of $M.$
+*Approach.* Induction on $L$ with C2, where $M$ stays the same. Both sides treat the first component of $L$ in the
+same way.
+
+*Proof of part 1.* Let $M$ be any tuple. By C2, where $H(L)$ is: $\bigwedge Y\ (Y \in L \frown M \Leftrightarrow Y \in L \curlyvee Y \in M).$
 
 1 *Base.*
 
 > 2 **Any** $Y.$
 >
-> > 3 **Suppose** $Y$ is a component of $\varepsilon \frown M.$
+> > 3 **Suppose** $Y \in \varepsilon \frown M.$
 > >
-> > 4 $Y$ is a component of $M$ [definition of $L \frown M,$ from the supposition 3].
+> > 4 $Y \in M$ [definition of $L \frown M,$ from the supposition 3].
 > >
-> > 5 $Y$ is a component of $\varepsilon$ or of $M$ [by $\curlyvee$ introduction, from above].
+> > 5 $Y \in \varepsilon \curlyvee Y \in M$ [by $\curlyvee$ introduction, from above].
 >
-> 6 If $Y$ is a component of $\varepsilon \frown M,$ then $Y$ is a component of $\varepsilon$ or of $M$ [by $\Rightarrow$ introduction, which ends 3].
+> 6 $Y \in \varepsilon \frown M \Rightarrow Y \in \varepsilon \curlyvee Y \in M$ [by $\Rightarrow$ introduction, which ends 3].
 >
-> > 7 **Suppose** $Y$ is a component of $\varepsilon$ or of $M.$
+> > 7 **Suppose** $Y \in \varepsilon \curlyvee Y \in M.$
 > >
-> > > 8 **Case** $Y$ is a component of $\varepsilon.$
+> > > 8 **Case** $Y \in \varepsilon.$
 > > >
-> > > 9 $Y$ is not a component of $\varepsilon$ [T5, part 1].
+> > > 9 $\sim\negthinspace (Y \in \varepsilon)$ [T5, part 1].
 > > >
-> > > 10 $\sharp$ [by $\Rightarrow$ elimination, from 9 (definitional) and the case 8].
+> > > 10 $\sharp$ [by $\Rightarrow$ elimination, from 9 and the case 8].
 > > >
-> > > 11 $Y$ is a component of $\varepsilon \frown M$ [by $\sharp$ elimination, from above].
+> > > 11 $Y \in \varepsilon \frown M$ [by $\sharp$ elimination, from above].
 > >
-> > > 12 **Case** $Y$ is a component of $M.$
+> > > 12 **Case** $Y \in M.$
 > > >
-> > > 13 $Y$ is a component of $\varepsilon \frown M$ [definition of $L \frown M,$ from the case 12].
+> > > 13 $Y \in \varepsilon \frown M$ [definition of $L \frown M,$ from the case 12].
 > >
-> > 14 $Y$ is a component of $\varepsilon \frown M$ [by $\curlyvee$ elimination on the supposition 7, which ends 8 and 12].
+> > 14 $Y \in \varepsilon \frown M$ [by $\curlyvee$ elimination on the supposition 7, which ends 8 and 12].
 >
-> 15 If $Y$ is a component of $\varepsilon$ or of $M,$ then $Y$ is a component of $\varepsilon \frown M$ [by $\Rightarrow$ introduction, which ends 7].
+> 15 $Y \in \varepsilon \curlyvee Y \in M \Rightarrow Y \in \varepsilon \frown M$ [by $\Rightarrow$ introduction, which ends 7].
 >
-> 16 $Y$ is a component of $\varepsilon \frown M$ if and only if $Y$ is a component of $\varepsilon$ or of $M$ [by $\curlywedge$ introduction, from 6 and 15].
+> 16 $Y \in \varepsilon \frown M \Leftrightarrow Y \in \varepsilon \curlyvee Y \in M$ [by $\curlywedge$ introduction, from 6 and 15].
 
 17 $H(\varepsilon)$ [by $\bigwedge$ introduction, which ends 2].
 
@@ -3531,101 +3582,103 @@ and only if $Y$ is a component of $L$ or of $M.$
 > >
 > > > 21 **Any** $Y.$
 > > >
-> > > 22 $Y$ is a component of $L \frown M$ if and only if $Y$ is a component of $L$ or of $M$ [by $\bigwedge$ elimination, from the supposition 20].
+> > > 22 $Y \in L \frown M \Leftrightarrow Y \in L \curlyvee Y \in M$ [by $\bigwedge$ elimination, from the supposition 20].
 > > >
 > > > 23 *From left to right.*
 > > >
-> > > > 24 **Suppose** $Y$ is a component of $(X :: L) \frown M.$
+> > > > 24 **Suppose** $Y \in (X :: L) \frown M.$
 > > > >
-> > > > 25 $Y$ is a component of $X :: (L \frown M)$ [definition of $L \frown M,$ from the supposition 24].
+> > > > 25 $Y \in X :: (L \frown M)$ [definition of $L \frown M,$ from the supposition 24].
 > > > >
-> > > > 26 $Y$ is $X,$ or $Y$ is a component of $L \frown M$ [T5, part 2, from left to right, from above].
+> > > > 26 $Y \doteq X \curlyvee Y \in L \frown M$ [T5, part 2, from left to right, from above].
 > > > >
-> > > > > 27 **Case** $Y$ is $X.$
+> > > > > 27 **Case** $Y \doteq X.$
 > > > > >
-> > > > > 28 $X$ is a component of $X :: L$ [C22, part 1], so $Y$ is a component of $X :: L$ [equality, from the case 27].
+> > > > > 28 $X \in X :: L$ [C22, part 1], so $Y \in X :: L$ [equality, from the case 27].
 > > > > >
-> > > > > 29 $Y$ is a component of $X :: L$ or of $M$ [by $\curlyvee$ introduction, from above].
+> > > > > 29 $Y \in X :: L \curlyvee Y \in M$ [by $\curlyvee$ introduction, from above].
 > > > >
-> > > > > 30 **Case** $Y$ is a component of $L \frown M.$
+> > > > > 30 **Case** $Y \in L \frown M.$
 > > > > >
-> > > > > 31 $Y$ is a component of $L$ or of $M$ [by $\curlywedge$ elimination on 22, then $\Rightarrow$ elimination, from the case 30].
+> > > > > 31 $Y \in L \curlyvee Y \in M$ [by $\curlywedge$ elimination on 22, then $\Rightarrow$ elimination, from the case 30].
 > > > > >
-> > > > > > 32 **Case** $Y$ is a component of $L.$
+> > > > > > 32 **Case** $Y \in L.$
 > > > > > >
-> > > > > > 33 $Y$ is a component of $X :: L$ [C22, part 2, from the case 32].
+> > > > > > 33 $Y \in X :: L$ [C22, part 2, from the case 32].
 > > > > > >
-> > > > > > 34 $Y$ is a component of $X :: L$ or of $M$ [by $\curlyvee$ introduction, from above].
+> > > > > > 34 $Y \in X :: L \curlyvee Y \in M$ [by $\curlyvee$ introduction, from above].
 > > > > >
-> > > > > > 35 **Case** $Y$ is a component of $M.$
+> > > > > > 35 **Case** $Y \in M.$
 > > > > > >
-> > > > > > 36 $Y$ is a component of $X :: L$ or of $M$ [by $\curlyvee$ introduction, from the case 35].
+> > > > > > 36 $Y \in X :: L \curlyvee Y \in M$ [by $\curlyvee$ introduction, from the case 35].
 > > > > >
-> > > > > 37 $Y$ is a component of $X :: L$ or of $M$ [by $\curlyvee$ elimination on 31, which ends 32 and 35].
+> > > > > 37 $Y \in X :: L \curlyvee Y \in M$ [by $\curlyvee$ elimination on 31, which ends 32 and 35].
 > > > >
-> > > > 38 $Y$ is a component of $X :: L$ or of $M$ [by $\curlyvee$ elimination on 26, which ends 27 and 30].
+> > > > 38 $Y \in X :: L \curlyvee Y \in M$ [by $\curlyvee$ elimination on 26, which ends 27 and 30].
 > > >
-> > > 39 If $Y$ is a component of $(X :: L) \frown M,$ then $Y$ is a component of $X :: L$ or of $M$ [by $\Rightarrow$ introduction, which ends 24].
+> > > 39 $Y \in (X :: L) \frown M \Rightarrow Y \in X :: L \curlyvee Y \in M$ [by $\Rightarrow$ introduction, which ends 24].
 > > >
 > > > 40 *From right to left.*
 > > >
-> > > > 41 **Suppose** $Y$ is a component of $X :: L$ or of $M.$
+> > > > 41 **Suppose** $Y \in X :: L \curlyvee Y \in M.$
 > > > >
-> > > > > 42 **Case** $Y$ is a component of $X :: L.$
+> > > > > 42 **Case** $Y \in X :: L.$
 > > > > >
-> > > > > 43 $Y$ is $X,$ or $Y$ is a component of $L$ [T5, part 2, from left to right, from the case 42].
+> > > > > 43 $Y \doteq X \curlyvee Y \in L$ [T5, part 2, from left to right, from the case 42].
 > > > > >
-> > > > > > 44 **Case** $Y$ is $X.$
+> > > > > > 44 **Case** $Y \doteq X.$
 > > > > > >
-> > > > > > 45 $X$ is a component of $X :: (L \frown M)$ [C22, part 1], so $Y$ is a component of $X :: (L \frown M)$ [equality, from the case 44].
+> > > > > > 45 $X \in X :: (L \frown M)$ [C22, part 1], so $Y \in X :: (L \frown M)$ [equality, from the case 44].
 > > > > >
-> > > > > > 46 **Case** $Y$ is a component of $L.$
+> > > > > > 46 **Case** $Y \in L.$
 > > > > > >
-> > > > > > 47 $Y$ is a component of $L$ or of $M$ [by $\curlyvee$ introduction, from the case 46].
+> > > > > > 47 $Y \in L \curlyvee Y \in M$ [by $\curlyvee$ introduction, from the case 46].
 > > > > > >
-> > > > > > 48 $Y$ is a component of $L \frown M$ [by $\curlywedge$ elimination on 22, then $\Rightarrow$ elimination, from 47].
+> > > > > > 48 $Y \in L \frown M$ [by $\curlywedge$ elimination on 22, then $\Rightarrow$ elimination, from 47].
 > > > > > >
-> > > > > > 49 $Y$ is a component of $X :: (L \frown M)$ [C22, part 2, from above].
+> > > > > > 49 $Y \in X :: (L \frown M)$ [C22, part 2, from above].
 > > > > >
-> > > > > 50 $Y$ is a component of $X :: (L \frown M)$ [by $\curlyvee$ elimination on 43, which ends 44 and 46].
+> > > > > 50 $Y \in X :: (L \frown M)$ [by $\curlyvee$ elimination on 43, which ends 44 and 46].
 > > > >
-> > > > > 51 **Case** $Y$ is a component of $M.$
+> > > > > 51 **Case** $Y \in M.$
 > > > > >
-> > > > > 52 $Y$ is a component of $L$ or of $M$ [by $\curlyvee$ introduction, from the case 51].
+> > > > > 52 $Y \in L \curlyvee Y \in M$ [by $\curlyvee$ introduction, from the case 51].
 > > > > >
-> > > > > 53 $Y$ is a component of $L \frown M$ [by $\curlywedge$ elimination on 22, then $\Rightarrow$ elimination, from 52].
+> > > > > 53 $Y \in L \frown M$ [by $\curlywedge$ elimination on 22, then $\Rightarrow$ elimination, from 52].
 > > > > >
-> > > > > 54 $Y$ is a component of $X :: (L \frown M)$ [C22, part 2, from above].
+> > > > > 54 $Y \in X :: (L \frown M)$ [C22, part 2, from above].
 > > > >
-> > > > 55 $Y$ is a component of $X :: (L \frown M)$ [by $\curlyvee$ elimination on the supposition 41, which ends 42 and 51].
+> > > > 55 $Y \in X :: (L \frown M)$ [by $\curlyvee$ elimination on the supposition 41, which ends 42 and 51].
 > > > >
-> > > > 56 $Y$ is a component of $(X :: L) \frown M$ [definition of $L \frown M,$ from above].
+> > > > 56 $Y \in (X :: L) \frown M$ [definition of $L \frown M,$ from above].
 > > >
-> > > 57 If $Y$ is a component of $X :: L$ or of $M,$ then $Y$ is a component of $(X :: L) \frown M$ [by $\Rightarrow$ introduction, which ends 41].
+> > > 57 $Y \in X :: L \curlyvee Y \in M \Rightarrow Y \in (X :: L) \frown M$ [by $\Rightarrow$ introduction, which ends 41].
 > > >
-> > > 58 $Y$ is a component of $(X :: L) \frown M$ if and only if $Y$ is a component of $X :: L$ or of $M$ [by $\curlywedge$ introduction, from 39 and 57].
+> > > 58 $Y \in (X :: L) \frown M \Leftrightarrow Y \in X :: L \curlyvee Y \in M$ [by $\curlywedge$ introduction, from 39 and 57].
 > >
 > > 59 $H(X :: L)$ [by $\bigwedge$ introduction, which ends 21].
 >
-> 60 If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, which ends 20].
+> 60 $H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, which ends 20].
 
-61 For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, which ends 19].
+61 $\bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, which ends 19].
 
-62 $H(L)$ for every tuple $L$ [C2, from 17 and 61].
+62 $\bigwedge L\ H(L)$ [C2, from 17 and 61].
 
 63 This holds for every tuple $M$ [by $\bigwedge$ introduction, which ends the scope of $M$]. ∎
+
+*Approach.* Directly from C23, part 2, because *tuple of pairs* is a statement about every component.
 
 *Proof of part 2.* Let $W$ be anything and $\sigma$ any tuple. Suppose that $W :: \sigma$ is a tuple of pairs.
 
 1 Every component of $W :: \sigma$ is a pair [definition of *tuple of pairs*, from the supposition of the proof].
 
-2 $W$ is a component of $W :: \sigma$ [C22, part 1].
+2 $W \in W :: \sigma$ [C22, part 1].
 
 3 $W$ is a pair [by $\bigwedge$ elimination, from 1 and 2].
 
 > 4 **Any** component $Z$ of $\sigma.$
 >
-> 5 $Z$ is a component of $W :: \sigma$ [C22, part 2, from above].
+> 5 $Z \in W :: \sigma$ [C22, part 2, from above].
 >
 > 6 $Z$ is a pair [by $\bigwedge$ elimination, from 1 and 5].
 
@@ -3633,19 +3686,22 @@ and only if $Y$ is a component of $L$ or of $M.$
 
 8 $\sigma$ is a tuple of pairs [definition of *tuple of pairs*, from above].
 
-9 $W$ is a pair, and $\sigma$ is a tuple of pairs [by $\curlywedge$ introduction, from 3 and 8].
+9 $W\text{ is a pair} \curlywedge \sigma\text{ is a tuple of pairs}$ [by $\curlywedge$ introduction, from 3 and 8].
 
-10 If $W :: \sigma$ is a tuple of pairs, then $W$ is a pair, and $\sigma$ is a tuple of pairs [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+10 $W :: \sigma\text{ is a tuple of pairs} \Rightarrow W\text{ is a pair} \curlywedge \sigma\text{ is a tuple of pairs}$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 11 This holds for every $W$ and every tuple $\sigma$ [by $\bigwedge$ introduction, which ends the scope of $W$ and $\sigma$]. ∎
 
-*Proof of part 3.* Let $X$ be anything. "The assertion for $\sigma$" means: $\mathrm{lookup}(X, \sigma)$ is $0,$ or
-for some $Y,$ $\mathrm{lookup}(X, \sigma)$ is $(X, Y),$ and $(X, Y)$ is a component of $\sigma.$ The proof is by C2,
+*Approach.* Induction on $\sigma$ with C2. The lookup takes the first pair if it begins with $X,$ and otherwise goes
+on to the rest.
+
+*Proof of part 3.* Let $X$ be anything. "The assertion for $\sigma$" means: $\mathrm{lookup}(X, \sigma) \doteq 0,$ or
+for some $Y,$ $\mathrm{lookup}(X, \sigma) \doteq (X, Y),$ and $(X, Y)$ is a component of $\sigma.$ The proof is by C2,
 where $H(\sigma)$ is: if $\sigma$ is a tuple of pairs, then the assertion for $\sigma.$
 
 1 *Base.*
 
-2 $\mathrm{lookup}(X, \varepsilon)$ is $0$ [definition of $\mathrm{lookup}$].
+2 $\mathrm{lookup}(X, \varepsilon) \doteq 0$ [definition of $\mathrm{lookup}$].
 
 3 The assertion for $\varepsilon$ [by $\curlyvee$ introduction, from above].
 
@@ -3659,61 +3715,61 @@ where $H(\sigma)$ is: if $\sigma$ is a tuple of pairs, then the assertion for $\
 > >
 > > > 8 **Suppose** $W :: \sigma$ is a tuple of pairs.
 > > >
-> > > 9 $W$ is a pair, and $\sigma$ is a tuple of pairs [part 2, from the supposition 8].
+> > > 9 $W\text{ is a pair} \curlywedge \sigma\text{ is a tuple of pairs}$ [part 2, from the supposition 8].
 > > >
-> > > 10 $W$ is $(Z, Y)$ for some $Z$ and $Y$ [by $\curlywedge$ elimination on 9, then definition of *pair*].
+> > > 10 $\bigvee Z\ \bigvee Y\ W \doteq (Z, Y)$ [by $\curlywedge$ elimination on 9, then definition of *pair*].
 > > >
-> > > > 11 **Some** $Z$ and $Y$ such that $W$ is $(Z, Y).$
+> > > > 11 **Some** $Z$ and $Y$ such that $W \doteq (Z, Y).$
 > > > >
 > > > > 12 The first component of $W$ is $Z$ [definition of *first component*, from the choice in 11].
 > > > >
-> > > > 13 $Z$ is $X,$ or $Z$ is not $X$ [C6].
+> > > > 13 $Z \doteq X \curlyvee Z \mathrel{\sim\doteq} X$ [C6].
 > > > >
-> > > > > 14 **Case** $Z$ is $X.$
+> > > > > 14 **Case** $Z \doteq X.$
 > > > > >
 > > > > > 15 The first component of $W$ is $X$ [equality, from 12 and the case 14].
 > > > > >
-> > > > > 16 $\mathrm{lookup}(X, W :: \sigma)$ is $W$ [definition of $\mathrm{lookup},$ from above].
+> > > > > 16 $\mathrm{lookup}(X, W :: \sigma) \doteq W$ [definition of $\mathrm{lookup},$ from above].
 > > > > >
-> > > > > 17 $W$ is $(X, Y)$ [equality, from the choice in 11 and the case 14].
+> > > > > 17 $W \doteq (X, Y)$ [equality, from the choice in 11 and the case 14].
 > > > > >
-> > > > > 18 $\mathrm{lookup}(X, W :: \sigma)$ is $(X, Y)$ [equality, from 16 and 17].
+> > > > > 18 $\mathrm{lookup}(X, W :: \sigma) \doteq (X, Y)$ [equality, from 16 and 17].
 > > > > >
-> > > > > 19 $W$ is a component of $W :: \sigma$ [C22, part 1].
+> > > > > 19 $W \in W :: \sigma$ [C22, part 1].
 > > > > >
-> > > > > 20 $(X, Y)$ is a component of $W :: \sigma$ [equality, from 17 and 19].
+> > > > > 20 $(X, Y) \in W :: \sigma$ [equality, from 17 and 19].
 > > > > >
-> > > > > 21 $\mathrm{lookup}(X, W :: \sigma)$ is $(X, Y),$ and $(X, Y)$ is a component of $W :: \sigma$ [by $\curlywedge$ introduction, from 18 and 20].
+> > > > > 21 $\mathrm{lookup}(X, W :: \sigma) \doteq (X, Y) \curlywedge (X, Y) \in W :: \sigma$ [by $\curlywedge$ introduction, from 18 and 20].
 > > > > >
-> > > > > 22 For some $Y,$ $\mathrm{lookup}(X, W :: \sigma)$ is $(X, Y),$ and $(X, Y)$ is a component of $W :: \sigma$ [by $\bigvee$ introduction, from above].
+> > > > > 22 $\bigvee Y\ (\mathrm{lookup}(X, W :: \sigma) \doteq (X, Y) \curlywedge (X, Y) \in W :: \sigma)$ [by $\bigvee$ introduction, from above].
 > > > > >
 > > > > > 23 The assertion for $W :: \sigma$ [by $\curlyvee$ introduction, from above].
 > > > >
-> > > > > 24 **Case** $Z$ is not $X.$
+> > > > > 24 **Case** $Z \mathrel{\sim\doteq} X.$
 > > > > >
 > > > > > 25 The first component of $W$ is not $X$ [equality, from 12 and the case 24].
 > > > > >
-> > > > > 26 $\mathrm{lookup}(X, W :: \sigma)$ is $\mathrm{lookup}(X, \sigma)$ [definition of $\mathrm{lookup},$ from above].
+> > > > > 26 $\mathrm{lookup}(X, W :: \sigma) \doteq \mathrm{lookup}(X, \sigma)$ [definition of $\mathrm{lookup},$ from above].
 > > > > >
 > > > > > 27 The assertion for $\sigma$ [by $\curlywedge$ elimination on 9, then $\Rightarrow$ elimination, from the supposition 7].
 > > > > >
-> > > > > > 28 **Case** $\mathrm{lookup}(X, \sigma)$ is $0.$
+> > > > > > 28 **Case** $\mathrm{lookup}(X, \sigma) \doteq 0.$
 > > > > > >
-> > > > > > 29 $\mathrm{lookup}(X, W :: \sigma)$ is $0$ [equality, from 26 and the case 28].
+> > > > > > 29 $\mathrm{lookup}(X, W :: \sigma) \doteq 0$ [equality, from 26 and the case 28].
 > > > > > >
 > > > > > > 30 The assertion for $W :: \sigma$ [by $\curlyvee$ introduction, from above].
 > > > > >
-> > > > > > 31 **Case** for some $Y',$ $\mathrm{lookup}(X, \sigma)$ is $(X, Y'),$ and $(X, Y')$ is a component of $\sigma.$
+> > > > > > 31 **Case** $\bigvee Y'\ (\mathrm{lookup}(X, \sigma) \doteq (X, Y') \curlywedge (X, Y') \in \sigma).$
 > > > > > >
-> > > > > > > 32 **Some** $Y'$ such that $\mathrm{lookup}(X, \sigma)$ is $(X, Y'),$ and $(X, Y')$ is a component of $\sigma.$
+> > > > > > > 32 **Some** $Y'$ such that $\mathrm{lookup}(X, \sigma) \doteq (X, Y') \curlywedge (X, Y') \in \sigma.$
 > > > > > > >
-> > > > > > > 33 $\mathrm{lookup}(X, W :: \sigma)$ is $(X, Y')$ [by $\curlywedge$ elimination on the choice in 32, then equality, from 26].
+> > > > > > > 33 $\mathrm{lookup}(X, W :: \sigma) \doteq (X, Y')$ [by $\curlywedge$ elimination on the choice in 32, then equality, from 26].
 > > > > > > >
-> > > > > > > 34 $(X, Y')$ is a component of $W :: \sigma$ [by $\curlywedge$ elimination on the choice in 32, then C22, part 2].
+> > > > > > > 34 $(X, Y') \in W :: \sigma$ [by $\curlywedge$ elimination on the choice in 32, then C22, part 2].
 > > > > > > >
-> > > > > > > 35 $\mathrm{lookup}(X, W :: \sigma)$ is $(X, Y'),$ and $(X, Y')$ is a component of $W :: \sigma$ [by $\curlywedge$ introduction, from 33 and 34].
+> > > > > > > 35 $\mathrm{lookup}(X, W :: \sigma) \doteq (X, Y') \curlywedge (X, Y') \in W :: \sigma$ [by $\curlywedge$ introduction, from 33 and 34].
 > > > > > > >
-> > > > > > > 36 For some $Y,$ $\mathrm{lookup}(X, W :: \sigma)$ is $(X, Y),$ and $(X, Y)$ is a component of $W :: \sigma$ [by $\bigvee$ introduction, with $Y'$ for $Y,$ from above].
+> > > > > > > 36 $\bigvee Y\ (\mathrm{lookup}(X, W :: \sigma) \doteq (X, Y) \curlywedge (X, Y) \in W :: \sigma)$ [by $\bigvee$ introduction, with $Y'$ for $Y,$ from above].
 > > > > > > >
 > > > > > > > 37 The assertion for $W :: \sigma$ [by $\curlyvee$ introduction, from above].
 > > > > > >
@@ -3727,37 +3783,40 @@ where $H(\sigma)$ is: if $\sigma$ is a tuple of pairs, then the assertion for $\
 > >
 > > 42 $H(W :: \sigma)$ [by $\Rightarrow$ introduction, which ends 8].
 >
-> 43 If $H(\sigma),$ then $H(W :: \sigma)$ [by $\Rightarrow$ introduction, which ends 7].
+> 43 $H(\sigma) \Rightarrow H(W :: \sigma)$ [by $\Rightarrow$ introduction, which ends 7].
 
-44 For every $W$ and every tuple $\sigma,$ if $H(\sigma),$ then $H(W :: \sigma)$ [by $\bigwedge$ introduction, which ends 6].
+44 $\bigwedge W\ \bigwedge \sigma\ (H(\sigma) \Rightarrow H(W :: \sigma))$ [by $\bigwedge$ introduction, which ends 6].
 
-45 $H(\sigma)$ for every tuple $\sigma$ [C2, from 4 and 44].
+45 $\bigwedge \sigma\ H(\sigma)$ [C2, from 4 and 44].
 
 46 This holds for every $X$ [by $\bigwedge$ introduction, which ends the scope of $X$]. ∎
 
+*Approach.* As for part 3.
+
 *Proof of part 4.* Let $X$ be anything and $\tau$ any tuple. "The assertion for $\sigma$" means: if
-$\mathrm{lookup}(X, \sigma)$ is not $0,$ then $\mathrm{lookup}(X, \sigma \frown \tau)$ is
-$\mathrm{lookup}(X, \sigma),$ and if $\mathrm{lookup}(X, \sigma)$ is $0,$ then
-$\mathrm{lookup}(X, \sigma \frown \tau)$ is $\mathrm{lookup}(X, \tau).$ The proof is by C2, where $H(\sigma)$ is: if
+$\mathrm{lookup}(X, \sigma) \mathrel{\sim\doteq} 0,$ then
+$\mathrm{lookup}(X, \sigma \frown \tau) \doteq \mathrm{lookup}(X, \sigma),$
+and if $\mathrm{lookup}(X, \sigma) \doteq 0,$ then
+$\mathrm{lookup}(X, \sigma \frown \tau) \doteq \mathrm{lookup}(X, \tau).$ The proof is by C2, where $H(\sigma)$ is: if
 $\sigma$ is a tuple of pairs, then the assertion for $\sigma.$
 
 1 *Base.*
 
-2 $\mathrm{lookup}(X, \varepsilon)$ is $0$ [definition of $\mathrm{lookup}$].
+2 $\mathrm{lookup}(X, \varepsilon) \doteq 0$ [definition of $\mathrm{lookup}$].
 
-> 3 **Suppose** $\mathrm{lookup}(X, \varepsilon)$ is not $0.$
+> 3 **Suppose** $\mathrm{lookup}(X, \varepsilon) \mathrel{\sim\doteq} 0.$
 >
-> 4 $\sharp$ [by $\Rightarrow$ elimination, from the supposition 3 (definitional) and 2].
+> 4 $\sharp$ [by $\Rightarrow$ elimination, from the supposition 3 and 2].
 >
-> 5 $\mathrm{lookup}(X, \varepsilon \frown \tau)$ is $\mathrm{lookup}(X, \varepsilon)$ [by $\sharp$ elimination, from above].
+> 5 $\mathrm{lookup}(X, \varepsilon \frown \tau) \doteq \mathrm{lookup}(X, \varepsilon)$ [by $\sharp$ elimination, from above].
 
-6 If $\mathrm{lookup}(X, \varepsilon)$ is not $0,$ then $\mathrm{lookup}(X, \varepsilon \frown \tau)$ is $\mathrm{lookup}(X, \varepsilon)$ [by $\Rightarrow$ introduction, which ends 3].
+6 $\mathrm{lookup}(X, \varepsilon) \mathrel{\sim\doteq} 0 \Rightarrow \mathrm{lookup}(X, \varepsilon \frown \tau) \doteq \mathrm{lookup}(X, \varepsilon)$ [by $\Rightarrow$ introduction, which ends 3].
 
-7 $\varepsilon \frown \tau$ is $\tau$ [definition of $L \frown M$].
+7 $\varepsilon \frown \tau \doteq \tau$ [definition of $L \frown M$].
 
-8 $\mathrm{lookup}(X, \varepsilon \frown \tau)$ is $\mathrm{lookup}(X, \tau)$ [equality, from above].
+8 $\mathrm{lookup}(X, \varepsilon \frown \tau) \doteq \mathrm{lookup}(X, \tau)$ [equality, from above].
 
-9 If $\mathrm{lookup}(X, \varepsilon)$ is $0,$ then $\mathrm{lookup}(X, \varepsilon \frown \tau)$ is $\mathrm{lookup}(X, \tau)$ [by $\Rightarrow$ introduction, from above].
+9 $\mathrm{lookup}(X, \varepsilon) \doteq 0 \Rightarrow \mathrm{lookup}(X, \varepsilon \frown \tau) \doteq \mathrm{lookup}(X, \tau)$ [by $\Rightarrow$ introduction, from above].
 
 10 The assertion for $\varepsilon$ [by $\curlywedge$ introduction, from 6 and 9].
 
@@ -3771,45 +3830,45 @@ $\sigma$ is a tuple of pairs, then the assertion for $\sigma.$
 > >
 > > > 15 **Suppose** $W :: \sigma$ is a tuple of pairs.
 > > >
-> > > 16 $W$ is a pair, and $\sigma$ is a tuple of pairs [part 2, from the supposition 15].
+> > > 16 $W\text{ is a pair} \curlywedge \sigma\text{ is a tuple of pairs}$ [part 2, from the supposition 15].
 > > >
-> > > 17 $(W :: \sigma) \frown \tau$ is $W :: (\sigma \frown \tau)$ [definition of $L \frown M$].
+> > > 17 $(W :: \sigma) \frown \tau \doteq W :: (\sigma \frown \tau)$ [definition of $L \frown M$].
 > > >
 > > > 18 The first component of $W$ is $X,$ or the first component of $W$ is not $X$ [C6].
 > > >
 > > > > 19 **Case** the first component of $W$ is $X.$
 > > > >
-> > > > 20 $\mathrm{lookup}(X, W :: \sigma)$ is $W$ [definition of $\mathrm{lookup},$ from the case 19].
+> > > > 20 $\mathrm{lookup}(X, W :: \sigma) \doteq W$ [definition of $\mathrm{lookup},$ from the case 19].
 > > > >
-> > > > 21 $\mathrm{lookup}(X, W :: (\sigma \frown \tau))$ is $W$ [definition of $\mathrm{lookup},$ from the case 19].
+> > > > 21 $\mathrm{lookup}(X, W :: (\sigma \frown \tau)) \doteq W$ [definition of $\mathrm{lookup},$ from the case 19].
 > > > >
-> > > > 22 $\mathrm{lookup}(X, (W :: \sigma) \frown \tau)$ is $\mathrm{lookup}(X, W :: \sigma)$ [equality, from 17, 20 and 21].
+> > > > 22 $\mathrm{lookup}(X, (W :: \sigma) \frown \tau) \doteq \mathrm{lookup}(X, W :: \sigma)$ [equality, from 17, 20 and 21].
 > > > >
-> > > > 23 If $\mathrm{lookup}(X, W :: \sigma)$ is not $0,$ then $\mathrm{lookup}(X, (W :: \sigma) \frown \tau)$ is $\mathrm{lookup}(X, W :: \sigma)$ [by $\Rightarrow$ introduction, from above].
+> > > > 23 $\mathrm{lookup}(X, W :: \sigma) \mathrel{\sim\doteq} 0 \Rightarrow \mathrm{lookup}(X, (W :: \sigma) \frown \tau) \doteq \mathrm{lookup}(X, W :: \sigma)$ [by $\Rightarrow$ introduction, from above].
 > > > >
-> > > > > 24 **Suppose** $\mathrm{lookup}(X, W :: \sigma)$ is $0.$
+> > > > > 24 **Suppose** $\mathrm{lookup}(X, W :: \sigma) \doteq 0.$
 > > > > >
-> > > > > 25 $W$ is $0$ [equality, from 20 and the supposition 24].
+> > > > > 25 $W \doteq 0$ [equality, from 20 and the supposition 24].
 > > > > >
 > > > > > 26 $W$ is a tuple [by $\curlywedge$ elimination on 16, then definition of *pair*].
 > > > > >
-> > > > > 27 $W$ is not $0$ [C5, part 3, from above].
+> > > > > 27 $W \mathrel{\sim\doteq} 0$ [C5, part 3, from above].
 > > > > >
-> > > > > 28 $\sharp$ [by $\Rightarrow$ elimination, from 27 (definitional) and 25].
+> > > > > 28 $\sharp$ [by $\Rightarrow$ elimination, from 27 and 25].
 > > > > >
-> > > > > 29 $\mathrm{lookup}(X, (W :: \sigma) \frown \tau)$ is $\mathrm{lookup}(X, \tau)$ [by $\sharp$ elimination, from above].
+> > > > > 29 $\mathrm{lookup}(X, (W :: \sigma) \frown \tau) \doteq \mathrm{lookup}(X, \tau)$ [by $\sharp$ elimination, from above].
 > > > >
-> > > > 30 If $\mathrm{lookup}(X, W :: \sigma)$ is $0,$ then $\mathrm{lookup}(X, (W :: \sigma) \frown \tau)$ is $\mathrm{lookup}(X, \tau)$ [by $\Rightarrow$ introduction, which ends 24].
+> > > > 30 $\mathrm{lookup}(X, W :: \sigma) \doteq 0 \Rightarrow \mathrm{lookup}(X, (W :: \sigma) \frown \tau) \doteq \mathrm{lookup}(X, \tau)$ [by $\Rightarrow$ introduction, which ends 24].
 > > > >
 > > > > 31 The assertion for $W :: \sigma$ [by $\curlywedge$ introduction, from 23 and 30].
 > > >
 > > > > 32 **Case** the first component of $W$ is not $X.$
 > > > >
-> > > > 33 $\mathrm{lookup}(X, W :: \sigma)$ is $\mathrm{lookup}(X, \sigma)$ [definition of $\mathrm{lookup},$ from the case 32].
+> > > > 33 $\mathrm{lookup}(X, W :: \sigma) \doteq \mathrm{lookup}(X, \sigma)$ [definition of $\mathrm{lookup},$ from the case 32].
 > > > >
-> > > > 34 $\mathrm{lookup}(X, W :: (\sigma \frown \tau))$ is $\mathrm{lookup}(X, \sigma \frown \tau)$ [definition of $\mathrm{lookup},$ from the case 32].
+> > > > 34 $\mathrm{lookup}(X, W :: (\sigma \frown \tau)) \doteq \mathrm{lookup}(X, \sigma \frown \tau)$ [definition of $\mathrm{lookup},$ from the case 32].
 > > > >
-> > > > 35 $\mathrm{lookup}(X, (W :: \sigma) \frown \tau)$ is $\mathrm{lookup}(X, \sigma \frown \tau)$ [equality, from 17 and 34].
+> > > > 35 $\mathrm{lookup}(X, (W :: \sigma) \frown \tau) \doteq \mathrm{lookup}(X, \sigma \frown \tau)$ [equality, from 17 and 34].
 > > > >
 > > > > 36 The assertion for $\sigma$ [by $\curlywedge$ elimination on 16, then $\Rightarrow$ elimination, from the supposition 14].
 > > > >
@@ -3819,21 +3878,23 @@ $\sigma$ is a tuple of pairs, then the assertion for $\sigma.$
 > >
 > > 39 $H(W :: \sigma)$ [by $\Rightarrow$ introduction, which ends 15].
 >
-> 40 If $H(\sigma),$ then $H(W :: \sigma)$ [by $\Rightarrow$ introduction, which ends 14].
+> 40 $H(\sigma) \Rightarrow H(W :: \sigma)$ [by $\Rightarrow$ introduction, which ends 14].
 
-41 For every $W$ and every tuple $\sigma,$ if $H(\sigma),$ then $H(W :: \sigma)$ [by $\bigwedge$ introduction, which ends 13].
+41 $\bigwedge W\ \bigwedge \sigma\ (H(\sigma) \Rightarrow H(W :: \sigma))$ [by $\bigwedge$ introduction, which ends 13].
 
-42 $H(\sigma)$ for every tuple $\sigma$ [C2, from 11 and 41].
+42 $\bigwedge \sigma\ H(\sigma)$ [C2, from 11 and 41].
 
 43 This holds for every $X$ and every tuple $\tau$ [by $\bigwedge$ introduction, which ends the scope of $X$ and $\tau$]. ∎
+
+*Approach.* By C26, part 4, every component of $\sigma^D$ is a value of the mapping, and this value is a pair.
 
 *Proof of part 5.* Let $\sigma$ be any tuple.
 
 > 1 **Any** component $X$ of $\sigma^D.$
 >
-> 2 $X$ is $(Z, D(Y))$ for some $Z$ and $Y,$ which are the first and the second component of a component of $\sigma$ [definition of $\sigma^D,$ and C26, part 4, from above].
+> 2 $X \doteq (Z, D(Y))$ for some $Z$ and $Y,$ which are the first and the second component of a component of $\sigma$ [definition of $\sigma^D,$ and C26, part 4, from above].
 >
-> > 3 **Some** $Z$ and $Y$ such that $X$ is $(Z, D(Y)),$ and $Z$ and $Y$ are the first and the second component of a component of $\sigma.$
+> > 3 **Some** $Z$ and $Y$ such that $X \doteq (Z, D(Y)),$ and $Z$ and $Y$ are the first and the second component of a component of $\sigma.$
 > >
 > > 4 $X$ is a pair [by $\curlywedge$ elimination on the choice in 3, then definition of *pair*].
 >
@@ -3845,36 +3906,39 @@ $\sigma$ is a tuple of pairs, then the assertion for $\sigma.$
 
 8 This holds for every tuple $\sigma$ [by $\bigwedge$ introduction, which ends the scope of $\sigma$]. ∎
 
+*Approach.* As for part 3. The mapping does not change the first component of a pair, so both lookups stop at the same
+place.
+
 *Proof of part 6.* Let $X$ be anything. "The assertion for $\sigma$" means: for every $Y,$ if
-$\mathrm{lookup}(X, \sigma)$ is $(X, Y),$ then $\mathrm{lookup}(X, \sigma^D)$ is $(X, D(Y)),$ and if
-$\mathrm{lookup}(X, \sigma)$ is $0,$ then $\mathrm{lookup}(X, \sigma^D)$ is $0.$ The proof is by C2, where $H(\sigma)$
+$\mathrm{lookup}(X, \sigma) \doteq (X, Y),$ then $\mathrm{lookup}(X, \sigma^D) \doteq (X, D(Y)),$ and if
+$\mathrm{lookup}(X, \sigma) \doteq 0,$ then $\mathrm{lookup}(X, \sigma^D) \doteq 0.$ The proof is by C2, where $H(\sigma)$
 is: if $\sigma$ is a tuple of pairs, then the assertion for $\sigma.$
 
 1 *Base.*
 
-2 $\mathrm{lookup}(X, \varepsilon)$ is $0$ [definition of $\mathrm{lookup}$].
+2 $\mathrm{lookup}(X, \varepsilon) \doteq 0$ [definition of $\mathrm{lookup}$].
 
 > 3 **Any** $Y.$
 >
-> > 4 **Suppose** $\mathrm{lookup}(X, \varepsilon)$ is $(X, Y).$
+> > 4 **Suppose** $\mathrm{lookup}(X, \varepsilon) \doteq (X, Y).$
 > >
-> > 5 $(X, Y)$ is $0$ [equality, from 2 and the supposition 4].
+> > 5 $(X, Y) \doteq 0$ [equality, from 2 and the supposition 4].
 > >
-> > 6 $(X, Y)$ is a tuple [T1], so $(X, Y)$ is not $0$ [C5, part 3].
+> > 6 $(X, Y)$ is a tuple [T1], so $(X, Y) \mathrel{\sim\doteq} 0$ [C5, part 3].
 > >
-> > 7 $\sharp$ [by $\Rightarrow$ elimination, from 6 (definitional) and 5].
+> > 7 $\sharp$ [by $\Rightarrow$ elimination, from 6 and 5].
 > >
-> > 8 $\mathrm{lookup}(X, \varepsilon^D)$ is $(X, D(Y))$ [by $\sharp$ elimination, from above].
+> > 8 $\mathrm{lookup}(X, \varepsilon^D) \doteq (X, D(Y))$ [by $\sharp$ elimination, from above].
 >
-> 9 If $\mathrm{lookup}(X, \varepsilon)$ is $(X, Y),$ then $\mathrm{lookup}(X, \varepsilon^D)$ is $(X, D(Y))$ [by $\Rightarrow$ introduction, which ends 4].
+> 9 $\mathrm{lookup}(X, \varepsilon) \doteq (X, Y) \Rightarrow \mathrm{lookup}(X, \varepsilon^D) \doteq (X, D(Y))$ [by $\Rightarrow$ introduction, which ends 4].
 
 10 This holds for every $Y$ [by $\bigwedge$ introduction, which ends 3].
 
-11 $\varepsilon^D$ is $\varepsilon$ [definition of $\sigma^D$].
+11 $\varepsilon^D \doteq \varepsilon$ [definition of $\sigma^D$].
 
-12 $\mathrm{lookup}(X, \varepsilon^D)$ is $0$ [equality, from 2 and 11].
+12 $\mathrm{lookup}(X, \varepsilon^D) \doteq 0$ [equality, from 2 and 11].
 
-13 If $\mathrm{lookup}(X, \varepsilon)$ is $0,$ then $\mathrm{lookup}(X, \varepsilon^D)$ is $0$ [by $\Rightarrow$ introduction, from above].
+13 $\mathrm{lookup}(X, \varepsilon) \doteq 0 \Rightarrow \mathrm{lookup}(X, \varepsilon^D) \doteq 0$ [by $\Rightarrow$ introduction, from above].
 
 14 The assertion for $\varepsilon$ [by $\curlywedge$ introduction, from 10 and 13].
 
@@ -3888,73 +3952,73 @@ is: if $\sigma$ is a tuple of pairs, then the assertion for $\sigma.$
 > >
 > > > 19 **Suppose** $W :: \sigma$ is a tuple of pairs.
 > > >
-> > > 20 $W$ is a pair, and $\sigma$ is a tuple of pairs [part 2, from the supposition 19].
+> > > 20 $W\text{ is a pair} \curlywedge \sigma\text{ is a tuple of pairs}$ [part 2, from the supposition 19].
 > > >
-> > > 21 $W$ is $(Z, Y)$ for some $Z$ and $Y$ [by $\curlywedge$ elimination on 20, then definition of *pair*].
+> > > 21 $\bigvee Z\ \bigvee Y\ W \doteq (Z, Y)$ [by $\curlywedge$ elimination on 20, then definition of *pair*].
 > > >
-> > > > 22 **Some** $Z$ and $Y$ such that $W$ is $(Z, Y).$
+> > > > 22 **Some** $Z$ and $Y$ such that $W \doteq (Z, Y).$
 > > > >
-> > > > 23 $(W :: \sigma)^D$ is $(Z, D(Y)) :: \sigma^D$ [definition of $\sigma^D,$ from the choice in 22].
+> > > > 23 $(W :: \sigma)^D \doteq (Z, D(Y)) :: \sigma^D$ [definition of $\sigma^D,$ from the choice in 22].
 > > > >
 > > > > 24 The first component of $W$ is $Z$ [definition of *first component*, from the choice in 22].
 > > > >
 > > > > 25 The first component of $(Z, D(Y))$ is $Z$ [definition of *first component*].
 > > > >
-> > > > 26 $Z$ is $X,$ or $Z$ is not $X$ [C6].
+> > > > 26 $Z \doteq X \curlyvee Z \mathrel{\sim\doteq} X$ [C6].
 > > > >
-> > > > > 27 **Case** $Z$ is $X.$
+> > > > > 27 **Case** $Z \doteq X.$
 > > > > >
 > > > > > 28 The first component of $W$ is $X$ [equality, from 24 and the case 27].
 > > > > >
-> > > > > 29 $\mathrm{lookup}(X, W :: \sigma)$ is $W$ [definition of $\mathrm{lookup},$ from above].
+> > > > > 29 $\mathrm{lookup}(X, W :: \sigma) \doteq W$ [definition of $\mathrm{lookup},$ from above].
 > > > > >
 > > > > > 30 The first component of $(Z, D(Y))$ is $X$ [equality, from 25 and the case 27].
 > > > > >
-> > > > > 31 $\mathrm{lookup}(X, (Z, D(Y)) :: \sigma^D)$ is $(Z, D(Y))$ [definition of $\mathrm{lookup},$ from above].
+> > > > > 31 $\mathrm{lookup}(X, (Z, D(Y)) :: \sigma^D) \doteq (Z, D(Y))$ [definition of $\mathrm{lookup},$ from above].
 > > > > >
-> > > > > 32 $\mathrm{lookup}(X, (W :: \sigma)^D)$ is $(Z, D(Y))$ [equality, from 23 and 31].
+> > > > > 32 $\mathrm{lookup}(X, (W :: \sigma)^D) \doteq (Z, D(Y))$ [equality, from 23 and 31].
 > > > > >
 > > > > > > 33 **Any** $Y'.$
 > > > > > >
-> > > > > > > 34 **Suppose** $\mathrm{lookup}(X, W :: \sigma)$ is $(X, Y').$
+> > > > > > > 34 **Suppose** $\mathrm{lookup}(X, W :: \sigma) \doteq (X, Y').$
 > > > > > > >
-> > > > > > > 35 $(Z, Y)$ is $(X, Y')$ [equality, from the choice in 22, 29 and the supposition 34].
+> > > > > > > 35 $(Z, Y) \doteq (X, Y')$ [equality, from the choice in 22, 29 and the supposition 34].
 > > > > > > >
-> > > > > > > 36 $Z$ is $X,$ and $Y$ is $Y'$ [C4, part 2, from above].
+> > > > > > > 36 $Z \doteq X \curlywedge Y \doteq Y'$ [C4, part 2, from above].
 > > > > > > >
-> > > > > > > 37 $\mathrm{lookup}(X, (W :: \sigma)^D)$ is $(X, D(Y'))$ [by $\curlywedge$ elimination on 36, then equality, from 32].
+> > > > > > > 37 $\mathrm{lookup}(X, (W :: \sigma)^D) \doteq (X, D(Y'))$ [by $\curlywedge$ elimination on 36, then equality, from 32].
 > > > > > >
-> > > > > > 38 If $\mathrm{lookup}(X, W :: \sigma)$ is $(X, Y'),$ then $\mathrm{lookup}(X, (W :: \sigma)^D)$ is $(X, D(Y'))$ [by $\Rightarrow$ introduction, which ends 34].
+> > > > > > 38 $\mathrm{lookup}(X, W :: \sigma) \doteq (X, Y') \Rightarrow \mathrm{lookup}(X, (W :: \sigma)^D) \doteq (X, D(Y'))$ [by $\Rightarrow$ introduction, which ends 34].
 > > > > >
 > > > > > 39 This holds for every $Y'$ [by $\bigwedge$ introduction, which ends 33].
 > > > > >
-> > > > > > 40 **Suppose** $\mathrm{lookup}(X, W :: \sigma)$ is $0.$
+> > > > > > 40 **Suppose** $\mathrm{lookup}(X, W :: \sigma) \doteq 0.$
 > > > > > >
-> > > > > > 41 $W$ is $0$ [equality, from 29 and the supposition 40].
+> > > > > > 41 $W \doteq 0$ [equality, from 29 and the supposition 40].
 > > > > > >
 > > > > > > 42 $W$ is a tuple [by $\curlywedge$ elimination on 20, then definition of *pair*].
 > > > > > >
-> > > > > > 43 $W$ is not $0$ [C5, part 3, from above].
+> > > > > > 43 $W \mathrel{\sim\doteq} 0$ [C5, part 3, from above].
 > > > > > >
-> > > > > > 44 $\sharp$ [by $\Rightarrow$ elimination, from 43 (definitional) and 41].
+> > > > > > 44 $\sharp$ [by $\Rightarrow$ elimination, from 43 and 41].
 > > > > > >
-> > > > > > 45 $\mathrm{lookup}(X, (W :: \sigma)^D)$ is $0$ [by $\sharp$ elimination, from above].
+> > > > > > 45 $\mathrm{lookup}(X, (W :: \sigma)^D) \doteq 0$ [by $\sharp$ elimination, from above].
 > > > > >
-> > > > > 46 If $\mathrm{lookup}(X, W :: \sigma)$ is $0,$ then $\mathrm{lookup}(X, (W :: \sigma)^D)$ is $0$ [by $\Rightarrow$ introduction, which ends 40].
+> > > > > 46 $\mathrm{lookup}(X, W :: \sigma) \doteq 0 \Rightarrow \mathrm{lookup}(X, (W :: \sigma)^D) \doteq 0$ [by $\Rightarrow$ introduction, which ends 40].
 > > > > >
 > > > > > 47 The assertion for $W :: \sigma$ [by $\curlywedge$ introduction, from 39 and 46].
 > > > >
-> > > > > 48 **Case** $Z$ is not $X.$
+> > > > > 48 **Case** $Z \mathrel{\sim\doteq} X.$
 > > > > >
 > > > > > 49 The first component of $W$ is not $X$ [equality, from 24 and the case 48].
 > > > > >
-> > > > > 50 $\mathrm{lookup}(X, W :: \sigma)$ is $\mathrm{lookup}(X, \sigma)$ [definition of $\mathrm{lookup},$ from above].
+> > > > > 50 $\mathrm{lookup}(X, W :: \sigma) \doteq \mathrm{lookup}(X, \sigma)$ [definition of $\mathrm{lookup},$ from above].
 > > > > >
 > > > > > 51 The first component of $(Z, D(Y))$ is not $X$ [equality, from 25 and the case 48].
 > > > > >
-> > > > > 52 $\mathrm{lookup}(X, (Z, D(Y)) :: \sigma^D)$ is $\mathrm{lookup}(X, \sigma^D)$ [definition of $\mathrm{lookup},$ from above].
+> > > > > 52 $\mathrm{lookup}(X, (Z, D(Y)) :: \sigma^D) \doteq \mathrm{lookup}(X, \sigma^D)$ [definition of $\mathrm{lookup},$ from above].
 > > > > >
-> > > > > 53 $\mathrm{lookup}(X, (W :: \sigma)^D)$ is $\mathrm{lookup}(X, \sigma^D)$ [equality, from 23 and 52].
+> > > > > 53 $\mathrm{lookup}(X, (W :: \sigma)^D) \doteq \mathrm{lookup}(X, \sigma^D)$ [equality, from 23 and 52].
 > > > > >
 > > > > > 54 The assertion for $\sigma$ [by $\curlywedge$ elimination on 20, then $\Rightarrow$ elimination, from the supposition 18].
 > > > > >
@@ -3966,21 +4030,23 @@ is: if $\sigma$ is a tuple of pairs, then the assertion for $\sigma.$
 > >
 > > 58 $H(W :: \sigma)$ [by $\Rightarrow$ introduction, which ends 19].
 >
-> 59 If $H(\sigma),$ then $H(W :: \sigma)$ [by $\Rightarrow$ introduction, which ends 18].
+> 59 $H(\sigma) \Rightarrow H(W :: \sigma)$ [by $\Rightarrow$ introduction, which ends 18].
 
-60 For every $W$ and every tuple $\sigma,$ if $H(\sigma),$ then $H(W :: \sigma)$ [by $\bigwedge$ introduction, which ends 17].
+60 $\bigwedge W\ \bigwedge \sigma\ (H(\sigma) \Rightarrow H(W :: \sigma))$ [by $\bigwedge$ introduction, which ends 17].
 
-61 $H(\sigma)$ for every tuple $\sigma$ [C2, from 15 and 60].
+61 $\bigwedge \sigma\ H(\sigma)$ [C2, from 15 and 60].
 
 62 This holds for every $X$ [by $\bigwedge$ introduction, which ends the scope of $X$]. ∎
 
-*Proof of part 7.* Let $M$ be any tuple. By C2, where $H(L)$ is: $\bar D(L \frown M)$ is $\bar D(L) \frown \bar D(M).$
+*Approach.* Induction on $L$ with C2. Both sides begin with $D(X)$ and go on with the same tuple.
+
+*Proof of part 7.* Let $M$ be any tuple. By C2, where $H(L)$ is: $\bar D(L \frown M) \doteq \bar D(L) \frown \bar D(M).$
 
 1 *Base.*
 
-2 $\bar D(\varepsilon \frown M)$ is $\bar D(M)$ [definition of $L \frown M$].
+2 $\bar D(\varepsilon \frown M) \doteq \bar D(M)$ [definition of $L \frown M$].
 
-3 $\bar D(\varepsilon) \frown \bar D(M)$ is $\bar D(M)$ [definition of $\bar D$ and of $L \frown M$].
+3 $\bar D(\varepsilon) \frown \bar D(M) \doteq \bar D(M)$ [definition of $\bar D$ and of $L \frown M$].
 
 4 $H(\varepsilon)$ [equality, from 2 and 3].
 
@@ -3990,28 +4056,29 @@ is: if $\sigma$ is a tuple of pairs, then the assertion for $\sigma.$
 >
 > > 7 **Suppose** $H(L)$ (the induction hypothesis).
 > >
-> > 8 $\bar D((X :: L) \frown M)$ is $D(X) :: \bar D(L \frown M)$ [definition of $L \frown M$ and of $\bar D$].
+> > 8 $\bar D((X :: L) \frown M) \doteq D(X) :: \bar D(L \frown M)$ [definition of $L \frown M$ and of $\bar D$].
 > >
-> > 9 $\bar D(X :: L) \frown \bar D(M)$ is $D(X) :: (\bar D(L) \frown \bar D(M))$ [definition of $\bar D$ and of $L \frown M$].
+> > 9 $\bar D(X :: L) \frown \bar D(M) \doteq D(X) :: (\bar D(L) \frown \bar D(M))$ [definition of $\bar D$ and of $L \frown M$].
 > >
 > > 10 $H(X :: L)$ [equality, from 8, 9 and the supposition 7].
 >
-> 11 If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, which ends 7].
+> 11 $H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, which ends 7].
 
-12 For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, which ends 6].
+12 $\bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, which ends 6].
 
-13 $H(L)$ for every tuple $L$ [C2, from 4 and 12].
+13 $\bigwedge L\ H(L)$ [C2, from 4 and 12].
 
 14 This holds for every tuple $M$ [by $\bigwedge$ introduction, which ends the scope of $M$]. ∎
 
-*Proof of part 8.* Let $Y$ be anything and $M$ any tuple. By C2, where $H(L)$ is:
-$\mathrm{split}(L, L \frown (Y :: M))$ is $(Y, L \frown M).$
+*Approach.* Induction on $L$ with C2. The split goes past the components of $L$ one by one.
+
+*Proof of part 8.* Let $Y$ be anything and $M$ any tuple. By C2, where $H(L)$ is: $\mathrm{split}(L, L \frown (Y :: M)) \doteq (Y, L \frown M).$
 
 1 *Base.*
 
-2 $\varepsilon \frown (Y :: M)$ is $Y :: M,$ and $\varepsilon \frown M$ is $M$ [definition of $L \frown M$].
+2 $\varepsilon \frown (Y :: M) \doteq Y :: M \curlywedge \varepsilon \frown M \doteq M$ [definition of $L \frown M$].
 
-3 $\mathrm{split}(\varepsilon, Y :: M)$ is $(Y, M)$ [definition of $\mathrm{split}$].
+3 $\mathrm{split}(\varepsilon, Y :: M) \doteq (Y, M)$ [definition of $\mathrm{split}$].
 
 4 $H(\varepsilon)$ [by $\curlywedge$ elimination on 2, then equality, from 3].
 
@@ -4021,66 +4088,67 @@ $\mathrm{split}(L, L \frown (Y :: M))$ is $(Y, L \frown M).$
 >
 > > 7 **Suppose** $H(L)$ (the induction hypothesis).
 > >
-> > 8 $(X :: L) \frown (Y :: M)$ is $X :: (L \frown (Y :: M))$ [definition of $L \frown M$].
+> > 8 $(X :: L) \frown (Y :: M) \doteq X :: (L \frown (Y :: M))$ [definition of $L \frown M$].
 > >
-> > 9 $\mathrm{split}(X :: L, X :: (L \frown (Y :: M)))$ is $(Y, X :: (L \frown M))$ [definition of $\mathrm{split},$ from the supposition 7].
+> > 9 $\mathrm{split}(X :: L, X :: (L \frown (Y :: M))) \doteq (Y, X :: (L \frown M))$ [definition of $\mathrm{split},$ from the supposition 7].
 > >
-> > 10 $(X :: L) \frown M$ is $X :: (L \frown M)$ [definition of $L \frown M$].
+> > 10 $(X :: L) \frown M \doteq X :: (L \frown M)$ [definition of $L \frown M$].
 > >
 > > 11 $H(X :: L)$ [equality, from 8, 9 and 10].
 >
-> 12 If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, which ends 7].
+> 12 $H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, which ends 7].
 
-13 For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, which ends 6].
+13 $\bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, which ends 6].
 
-14 $H(L)$ for every tuple $L$ [C2, from 4 and 13].
+14 $\bigwedge L\ H(L)$ [C2, from 4 and 13].
 
 15 This holds for every $Y$ and every tuple $M$ [by $\bigwedge$ introduction, which ends the scope of $Y$ and $M$]. ∎
 
-*Proof of part 9.* By C2, where $H(L)$ is: for all $M,$ $Y$ and $N,$ if $\mathrm{split}(L, M)$ is $(Y, N),$ then
-$\mathrm{split}(L, \bar D(M))$ is $(D(Y), \bar D(N)).$
+*Approach.* As for part 8, but for all $M,$ $Y$ and $N$ at once, because the split goes on with other tuples.
+
+*Proof of part 9.* By C2, where $H(L)$ is: $\bigwedge M\ \bigwedge Y\ \bigwedge N\ (\mathrm{split}(L, M) \doteq (Y, N) \Rightarrow \mathrm{split}(L, \bar D(M)) \doteq (D(Y), \bar D(N))).$
 
 1 *Base.*
 
 > 2 **Any** $Y$ and any tuples $M$ and $N.$
 >
-> > 3 **Suppose** $\mathrm{split}(\varepsilon, M)$ is $(Y, N).$
+> > 3 **Suppose** $\mathrm{split}(\varepsilon, M) \doteq (Y, N).$
 > >
-> > 4 $M$ is $\varepsilon,$ or $M$ is $W :: M'$ for some $W$ and $M'$ [C3].
+> > 4 $M \doteq \varepsilon \curlyvee \bigvee W\ \bigvee M'\ M \doteq W :: M'$ [C3].
 > >
-> > > 5 **Case** $M$ is $\varepsilon.$
+> > > 5 **Case** $M \doteq \varepsilon.$
 > > >
-> > > 6 $\mathrm{split}(\varepsilon, M)$ is $0$ [definition of $\mathrm{split},$ from the case 5].
+> > > 6 $\mathrm{split}(\varepsilon, M) \doteq 0$ [definition of $\mathrm{split},$ from the case 5].
 > > >
-> > > 7 $(Y, N)$ is $0$ [equality, from the supposition 3 and 6].
+> > > 7 $(Y, N) \doteq 0$ [equality, from the supposition 3 and 6].
 > > >
-> > > 8 $(Y, N)$ is not $0$ [C5, part 3].
+> > > 8 $(Y, N) \mathrel{\sim\doteq} 0$ [C5, part 3].
 > > >
-> > > 9 $\sharp$ [by $\Rightarrow$ elimination, from 8 (definitional) and 7].
+> > > 9 $\sharp$ [by $\Rightarrow$ elimination, from 8 and 7].
 > > >
-> > > 10 $\mathrm{split}(\varepsilon, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\sharp$ elimination, from above].
+> > > 10 $\mathrm{split}(\varepsilon, \bar D(M)) \doteq (D(Y), \bar D(N))$ [by $\sharp$ elimination, from above].
 > >
-> > > 11 **Case** $M$ is $W :: M'$ for some $W$ and $M'.$
+> > > 11 **Case** $\bigvee W\ \bigvee M'\ M \doteq W :: M'.$
 > > >
-> > > > 12 **Some** $W$ and $M'$ such that $M$ is $W :: M'.$
+> > > > 12 **Some** $W$ and $M'$ such that $M \doteq W :: M'.$
 > > > >
-> > > > 13 $\mathrm{split}(\varepsilon, M)$ is $(W, M')$ [definition of $\mathrm{split},$ from the choice in 12].
+> > > > 13 $\mathrm{split}(\varepsilon, M) \doteq (W, M')$ [definition of $\mathrm{split},$ from the choice in 12].
 > > > >
-> > > > 14 $(W, M')$ is $(Y, N)$ [equality, from the supposition 3 and 13].
+> > > > 14 $(W, M') \doteq (Y, N)$ [equality, from the supposition 3 and 13].
 > > > >
-> > > > 15 $W$ is $Y,$ and $M'$ is $N$ [C4, part 2, from above].
+> > > > 15 $W \doteq Y \curlywedge M' \doteq N$ [C4, part 2, from above].
 > > > >
-> > > > 16 $\bar D(M)$ is $D(W) :: \bar D(M')$ [definition of $\bar D,$ from the choice in 12].
+> > > > 16 $\bar D(M) \doteq D(W) :: \bar D(M')$ [definition of $\bar D,$ from the choice in 12].
 > > > >
-> > > > 17 $\mathrm{split}(\varepsilon, \bar D(M))$ is $(D(W), \bar D(M'))$ [definition of $\mathrm{split},$ from above].
+> > > > 17 $\mathrm{split}(\varepsilon, \bar D(M)) \doteq (D(W), \bar D(M'))$ [definition of $\mathrm{split},$ from above].
 > > > >
-> > > > 18 $\mathrm{split}(\varepsilon, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\curlywedge$ elimination on 15, then equality, from 17].
+> > > > 18 $\mathrm{split}(\varepsilon, \bar D(M)) \doteq (D(Y), \bar D(N))$ [by $\curlywedge$ elimination on 15, then equality, from 17].
 > > >
-> > > 19 $\mathrm{split}(\varepsilon, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\bigvee$ elimination on the case 11, twice, which ends 12. The letters $W$ and $M'$ are not free in this statement].
+> > > 19 $\mathrm{split}(\varepsilon, \bar D(M)) \doteq (D(Y), \bar D(N))$ [by $\bigvee$ elimination on the case 11, twice, which ends 12. The letters $W$ and $M'$ are not free in this statement].
 > >
-> > 20 $\mathrm{split}(\varepsilon, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\curlyvee$ elimination on 4, which ends 5 and 11].
+> > 20 $\mathrm{split}(\varepsilon, \bar D(M)) \doteq (D(Y), \bar D(N))$ [by $\curlyvee$ elimination on 4, which ends 5 and 11].
 >
-> 21 If the supposition 3 is true, then 20 is true [by $\Rightarrow$ introduction, which ends 3].
+> 21 $\mathrm{split}(\varepsilon, M) \doteq (Y, N) \Rightarrow \mathrm{split}(\varepsilon, \bar D(M)) \doteq (D(Y), \bar D(N))$ [by $\Rightarrow$ introduction, which ends 3].
 
 22 $H(\varepsilon)$ [by $\bigwedge$ introduction, which ends 2].
 
@@ -4092,53 +4160,53 @@ $\mathrm{split}(L, \bar D(M))$ is $(D(Y), \bar D(N)).$
 > >
 > > > 26 **Any** $Y$ and any tuples $M$ and $N.$
 > > >
-> > > > 27 **Suppose** $\mathrm{split}(X :: L, M)$ is $(Y, N).$
+> > > > 27 **Suppose** $\mathrm{split}(X :: L, M) \doteq (Y, N).$
 > > > >
-> > > > 28 $(Y, N)$ is not $0$ [C5, part 3].
+> > > > 28 $(Y, N) \mathrel{\sim\doteq} 0$ [C5, part 3].
 > > > >
-> > > > 29 $\mathrm{split}(X :: L, M)$ is $0,$ or for some $W,$ $M',$ $Y'$ and $N',$ $M$ is $W :: M',$ $\mathrm{split}(L, M')$ is $(Y', N'),$ and $\mathrm{split}(X :: L, M)$ is $(Y', W :: N')$ [definition of $\mathrm{split}$].
+> > > > 29 $\mathrm{split}(X :: L, M) \doteq 0 \curlyvee \bigvee W\ (M' \curlywedge Y' \curlywedge N' \curlywedge M \doteq W :: M' \curlywedge \mathrm{split}(L, M') \doteq (Y', N') \curlywedge \mathrm{split}(X :: L, M) \doteq (Y', W :: N'))$ [definition of $\mathrm{split}$].
 > > > >
-> > > > > 30 **Case** $\mathrm{split}(X :: L, M)$ is $0.$
+> > > > > 30 **Case** $\mathrm{split}(X :: L, M) \doteq 0.$
 > > > > >
-> > > > > 31 $(Y, N)$ is $0$ [equality, from the supposition 27 and the case 30].
+> > > > > 31 $(Y, N) \doteq 0$ [equality, from the supposition 27 and the case 30].
 > > > > >
-> > > > > 32 $\sharp$ [by $\Rightarrow$ elimination, from 28 (definitional) and 31].
+> > > > > 32 $\sharp$ [by $\Rightarrow$ elimination, from 28 and 31].
 > > > > >
-> > > > > 33 $\mathrm{split}(X :: L, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\sharp$ elimination, from above].
+> > > > > 33 $\mathrm{split}(X :: L, \bar D(M)) \doteq (D(Y), \bar D(N))$ [by $\sharp$ elimination, from above].
 > > > >
-> > > > > 34 **Case** for some $W,$ $M',$ $Y'$ and $N',$ $M$ is $W :: M',$ $\mathrm{split}(L, M')$ is $(Y', N'),$ and $\mathrm{split}(X :: L, M)$ is $(Y', W :: N').$
+> > > > > 34 **Case** $\bigvee W\ (M' \curlywedge Y' \curlywedge N' \curlywedge M \doteq W :: M' \curlywedge \mathrm{split}(L, M') \doteq (Y', N') \curlywedge \mathrm{split}(X :: L, M) \doteq (Y', W :: N')).$
 > > > > >
-> > > > > > 35 **Some** $W,$ $M',$ $Y'$ and $N'$ such that $M$ is $W :: M',$ $\mathrm{split}(L, M')$ is $(Y', N'),$ and $\mathrm{split}(X :: L, M)$ is $(Y', W :: N').$
+> > > > > > 35 **Some** $W,$ $M',$ $Y'$ and $N'$ such that $M \doteq W :: M' \curlywedge \mathrm{split}(L, M') \doteq (Y', N') \curlywedge \mathrm{split}(X :: L, M) \doteq (Y', W :: N').$
 > > > > > >
-> > > > > > 36 $(Y', W :: N')$ is $(Y, N)$ [by $\curlywedge$ elimination on the choice in 35, then equality, from the supposition 27].
+> > > > > > 36 $(Y', W :: N') \doteq (Y, N)$ [by $\curlywedge$ elimination on the choice in 35, then equality, from the supposition 27].
 > > > > > >
-> > > > > > 37 $Y'$ is $Y,$ and $W :: N'$ is $N$ [C4, part 2, from above].
+> > > > > > 37 $Y' \doteq Y \curlywedge W :: N' \doteq N$ [C4, part 2, from above].
 > > > > > >
-> > > > > > 38 If $\mathrm{split}(L, M')$ is $(Y', N'),$ then $\mathrm{split}(L, \bar D(M'))$ is $(D(Y'), \bar D(N'))$ [by $\bigwedge$ elimination, three times, from the supposition 25].
+> > > > > > 38 $\mathrm{split}(L, M') \doteq (Y', N') \Rightarrow \mathrm{split}(L, \bar D(M')) \doteq (D(Y'), \bar D(N'))$ [by $\bigwedge$ elimination, three times, from the supposition 25].
 > > > > > >
-> > > > > > 39 $\mathrm{split}(L, \bar D(M'))$ is $(D(Y'), \bar D(N'))$ [by $\curlywedge$ elimination on the choice in 35, then $\Rightarrow$ elimination, from above].
+> > > > > > 39 $\mathrm{split}(L, \bar D(M')) \doteq (D(Y'), \bar D(N'))$ [by $\curlywedge$ elimination on the choice in 35, then $\Rightarrow$ elimination, from above].
 > > > > > >
-> > > > > > 40 $\bar D(M)$ is $D(W) :: \bar D(M')$ [by $\curlywedge$ elimination on the choice in 35, then definition of $\bar D$].
+> > > > > > 40 $\bar D(M) \doteq D(W) :: \bar D(M')$ [by $\curlywedge$ elimination on the choice in 35, then definition of $\bar D$].
 > > > > > >
-> > > > > > 41 $\mathrm{split}(X :: L, \bar D(M))$ is $(D(Y'), D(W) :: \bar D(N'))$ [definition of $\mathrm{split},$ from 39 and 40].
+> > > > > > 41 $\mathrm{split}(X :: L, \bar D(M)) \doteq (D(Y'), D(W) :: \bar D(N'))$ [definition of $\mathrm{split},$ from 39 and 40].
 > > > > > >
-> > > > > > 42 $\bar D(W :: N')$ is $D(W) :: \bar D(N')$ [definition of $\bar D$].
+> > > > > > 42 $\bar D(W :: N') \doteq D(W) :: \bar D(N')$ [definition of $\bar D$].
 > > > > > >
-> > > > > > 43 $\mathrm{split}(X :: L, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\curlywedge$ elimination on 37, then equality, from 41 and 42].
+> > > > > > 43 $\mathrm{split}(X :: L, \bar D(M)) \doteq (D(Y), \bar D(N))$ [by $\curlywedge$ elimination on 37, then equality, from 41 and 42].
 > > > > >
-> > > > > 44 $\mathrm{split}(X :: L, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\bigvee$ elimination on the case 34, four times, which ends 35. The letters $W,$ $M',$ $Y'$ and $N'$ are not free in this statement].
+> > > > > 44 $\mathrm{split}(X :: L, \bar D(M)) \doteq (D(Y), \bar D(N))$ [by $\bigvee$ elimination on the case 34, four times, which ends 35. The letters $W,$ $M',$ $Y'$ and $N'$ are not free in this statement].
 > > > >
-> > > > 45 $\mathrm{split}(X :: L, \bar D(M))$ is $(D(Y), \bar D(N))$ [by $\curlyvee$ elimination on 29, which ends 30 and 34].
+> > > > 45 $\mathrm{split}(X :: L, \bar D(M)) \doteq (D(Y), \bar D(N))$ [by $\curlyvee$ elimination on 29, which ends 30 and 34].
 > > >
-> > > 46 If the supposition 27 is true, then 45 is true [by $\Rightarrow$ introduction, which ends 27].
+> > > 46 $\mathrm{split}(X :: L, M) \doteq (Y, N) \Rightarrow \mathrm{split}(X :: L, \bar D(M)) \doteq (D(Y), \bar D(N))$ [by $\Rightarrow$ introduction, which ends 27].
 > >
 > > 47 $H(X :: L)$ [by $\bigwedge$ introduction, which ends 26].
 >
-> 48 If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, which ends 25].
+> 48 $H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, which ends 25].
 
-49 For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, which ends 24].
+49 $\bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, which ends 24].
 
-50 $H(L)$ for every tuple $L$ [C2, from 22 and 49]. ∎
+50 $\bigwedge L\ H(L)$ [C2, from 22 and 49]. ∎
 
 #### 1.1.5.4 Where several recursive calls are needed
 
@@ -4331,13 +4399,13 @@ those in $Q_2(X, L, Y).$ By C28, part 1, each of these values can be looked up.
 *Definitions for part 1.* $L$ stands for the tuples of second arguments. The tables $J(k, L)$ are defined by C13,
 with $L$ as the second argument:
 
-- $A'(Y)$ is $(Y, A_0(Y)).$ $J(0, L)$ is $\bar A'(L).$
+- $A'(Y) \doteq (Y, A_0(Y)).$ $J(0, L) \doteq \bar A'(L).$
 - $Q^+(k, L)$ is defined as in C28, part 2, with $Q(k, Y)$ for $Q(Y).$
-- For every tuple $\tau,$ $M_\tau(Z)$ is $\mathrm{lookup}(Z, \tau),$ and $G_{k, \tau}(Y)$ is $(Y, R(k, Y, \bar M_\tau(Q(k, Y)))).$
-- $J(k\texttt{+1}, L)$ is $\bar G_{k, \tau}(L),$ where $\tau$ is $J(k, Q^+(k, L)).$
+- For every tuple $\tau,$ $M_\tau(Z) \doteq \mathrm{lookup}(Z, \tau),$ and $G_{k, \tau}(Y) \doteq (Y, R(k, Y, \bar M_\tau(Q(k, Y)))).$
+- $J(k\texttt{+1}, L) \doteq \bar G_{k, \tau}(L),$ where $\tau$ is $J(k, Q^+(k, L)).$
 
 For the only component $Y$ of the tuple $(Y),$ the table $J(k, (Y))$ has one pair. $D(k, Y)$ is the second component of this
-pair, that is, of the first component of $J(k, (Y)).$ Finally, $G_k(Y)$ is $(Y, R(k, Y, \bar E_k(Q(k, Y)))).$ So the
+pair, that is, of the first component of $J(k, (Y)).$ Finally, $G_k(Y) \doteq (Y, R(k, Y, \bar E_k(Q(k, Y)))).$ So the
 equation that has to be proved for $k\texttt{+1}$ says that $E_{k\texttt{+1}}(Y) \doteq G_k(Y).$
 
 *Approach.* Induction on $k$ with N2. We prove that $J(k, L)$ is the table of the values $D(k, Y)$ for all components $Y$ of
@@ -4501,13 +4569,13 @@ the right ones. The equations for $D$ follow from the tables for $(Y).$
 *Definitions for part 2.* $N$ stands for the tuples of second arguments. The tables $J(W, N)$ are defined by C21, with $N$
 as the second argument:
 
-- $B_W(Y)$ is $(Y, A(W, Y)).$ If $W$ is *simple*, then $J(W, N)$ is $\bar B_W(N).$
+- $B_W(Y) \doteq (Y, A(W, Y)).$ If $W$ is *simple*, then $J(W, N) \doteq \bar B_W(N).$
 - $Q_1^+(X, L, N)$ and $Q_2^+(X, L, N)$ are defined as in C28, part 2, with $Q_1(X, L, Y)$ and $Q_2(X, L, Y)$ for $Q(Y).$
-- For all tuples $\sigma$ and $\tau,$ $M_\sigma$ and $M_\tau$ are as in part 1, and $G_{\sigma, \tau}(Y)$ is $(Y, R(X, L, Y, \bar M_\sigma(Q_1(X, L, Y)), \bar M_\tau(Q_2(X, L, Y)))).$ It also depends on $X$ and $L.$
-- $J(X :: L, N)$ is $\bar G_{\sigma, \tau}(N),$ where $\sigma$ is $J(X, Q_1^+(X, L, N)),$ and $\tau$ is $J(L, Q_2^+(X, L, N)).$
+- For all tuples $\sigma$ and $\tau,$ $M_\sigma$ and $M_\tau$ are as in part 1, and $G_{\sigma, \tau}(Y) \doteq (Y, R(X, L, Y, \bar M_\sigma(Q_1(X, L, Y)), \bar M_\tau(Q_2(X, L, Y)))).$ It also depends on $X$ and $L.$
+- $J(X :: L, N) \doteq \bar G_{\sigma, \tau}(N),$ where $\sigma$ is $J(X, Q_1^+(X, L, N)),$ and $\tau \doteq J(L, Q_2^+(X, L, N)).$
 
 $D(W, Y)$ is the second component of the first component of $J(W, (Y)).$ Finally, $V_Y$ stands for
-$R(X, L, Y, \bar E_X(Q_1(X, L, Y)), \bar E_L(Q_2(X, L, Y))),$ and $G(Y)$ is $(Y, V_Y).$ Both also depend on $X$ and $L.$
+$R(X, L, Y, \bar E_X(Q_1(X, L, Y)), \bar E_L(Q_2(X, L, Y))),$ and $G(Y) \doteq (Y, V_Y).$ Both also depend on $X$ and $L.$
 
 *Approach.* As for part 1, by induction on $W$ with C14. New is that the table for $X :: L$ uses two tables, $\sigma$ with values
 for $X,$ and $\tau$ with values for $L.$
@@ -4728,18 +4796,21 @@ Only a condition for which it can be determined whether it holds can be defined 
 conditions are built from simpler ones. The following fact shows that it is enough if this can be determined for the
 simpler ones.
 
-**C30 (what can be determined).** In parts 1 to 4, suppose that it can be determined whether $P$ is true, and whether
-$Q$ is true, as far as they occur. In parts 5 and 6, suppose that for every $X,$ it can be determined whether $P(X)$
-is true. Then it can be determined whether each of the following is true:
+**C30 (what is built from determined statements can be determined).** In parts 1 to 4, suppose that it can be
+determined whether $P$ is true, and whether $Q$ is true, as far as they occur. In parts 5 and 6, suppose that for
+every $X,$ it can be determined whether $P(X)$ is true. Then it can be determined whether each of the following is
+true:
 
-1. $P$ and $Q.$
-2. $P$ or $Q.$
-3. If $P,$ then $Q.$
-4. Not $P.$
+1. $P \curlywedge Q.$
+2. $P \curlyvee Q.$
+3. $P \Rightarrow Q.$
+4. $\sim\negthinspace P.$
 5. $P(X)$ for every component $X$ of $L.$
 6. $P(X)$ for some component $X$ of $L.$
 
-*Proof of part 1.* Suppose that $P \curlyvee \sim\negthinspace P,$ and $Q \curlyvee \sim\negthinspace Q.$
+*Approach.* The four cases are gone through: $P$ or $\sim\negthinspace P,$ and $Q$ or $\sim\negthinspace Q.$
+
+*Proof of part 1.* Suppose that $(P \curlyvee \sim\negthinspace P) \curlywedge (Q \curlyvee \sim\negthinspace Q).$
 
 1 $P \curlyvee \sim\negthinspace P$ [by $\curlywedge$ elimination, from the supposition of the proof].
 
@@ -4781,9 +4852,11 @@ is true. Then it can be determined whether each of the following is true:
 
 20 $(P \curlywedge Q) \curlyvee \sim\negthinspace (P \curlywedge Q)$ [by $\curlyvee$ elimination on 1, which ends 3 and 14].
 
-21 If the supposition of the proof is true, then 20 is true [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+21 $(P \curlyvee \sim\negthinspace P) \curlywedge (Q \curlyvee \sim\negthinspace Q) \Rightarrow (P \curlywedge Q) \curlyvee \sim\negthinspace (P \curlywedge Q)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
 
-*Proof of part 2.* Suppose that $P \curlyvee \sim\negthinspace P,$ and $Q \curlyvee \sim\negthinspace Q.$
+*Approach.* As for part 1.
+
+*Proof of part 2.* Suppose that $(P \curlyvee \sim\negthinspace P) \curlywedge (Q \curlyvee \sim\negthinspace Q).$
 
 1 $P \curlyvee \sim\negthinspace P$ [by $\curlywedge$ elimination, from the supposition of the proof].
 
@@ -4825,9 +4898,11 @@ is true. Then it can be determined whether each of the following is true:
 
 20 $(P \curlyvee Q) \curlyvee \sim\negthinspace (P \curlyvee Q)$ [by $\curlyvee$ elimination on 1, which ends 3 and 6].
 
-21 If the supposition of the proof is true, then 20 is true [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+21 $(P \curlyvee \sim\negthinspace P) \curlywedge (Q \curlyvee \sim\negthinspace Q) \Rightarrow (P \curlyvee Q) \curlyvee \sim\negthinspace (P \curlyvee Q)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
 
-*Proof of part 3.* Suppose that $P \curlyvee \sim\negthinspace P,$ and $Q \curlyvee \sim\negthinspace Q.$
+*Approach.* As for part 1.
+
+*Proof of part 3.* Suppose that $(P \curlyvee \sim\negthinspace P) \curlywedge (Q \curlyvee \sim\negthinspace Q).$
 
 1 $P \curlyvee \sim\negthinspace P$ [by $\curlywedge$ elimination, from the supposition of the proof].
 
@@ -4869,7 +4944,9 @@ is true. Then it can be determined whether each of the following is true:
 
 20 $(P \Rightarrow Q) \curlyvee \sim\negthinspace (P \Rightarrow Q)$ [by $\curlyvee$ elimination on 2, which ends 3 and 6].
 
-21 If the supposition of the proof is true, then 20 is true [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+21 $(P \curlyvee \sim\negthinspace P) \curlywedge (Q \curlyvee \sim\negthinspace Q) \Rightarrow (P \Rightarrow Q) \curlyvee \sim\negthinspace (P \Rightarrow Q)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+
+*Approach.* In both of the cases $P$ and $\sim\negthinspace P,$ one of the two statements follows.
 
 *Proof of part 4.* Suppose that $P \curlyvee \sim\negthinspace P.$
 
@@ -4889,7 +4966,10 @@ is true. Then it can be determined whether each of the following is true:
 
 8 $\sim\negthinspace P \curlyvee \sim\sim\negthinspace P$ [by $\curlyvee$ elimination on the supposition of the proof, which ends 1 and 6].
 
-9 If the supposition of the proof is true, then 8 is true [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+9 $P \curlyvee \sim\negthinspace P \Rightarrow \sim\negthinspace P \curlyvee \sim\sim\negthinspace P$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+
+*Approach.* Induction on $L$ with C2. C23, part 2, reduces the question for $Y :: L$ to those for $Y$ and for $L,$ and
+part 1 puts them together.
 
 *Proof of part 5.* By C2, where $H(L)$ is: it can be determined whether $P(X)$ for every component $X$ of $L.$ Suppose
 that for every $X,$ it can be determined whether $P(X).$
@@ -4914,13 +4994,15 @@ that for every $X,$ it can be determined whether $P(X).$
 > >
 > > 10 $H(Y :: L)$ [equivalence, from 8 and 9].
 >
-> 11 If $H(L),$ then $H(Y :: L)$ [by $\Rightarrow$ introduction, which ends 6].
+> 11 $H(L) \Rightarrow H(Y :: L)$ [by $\Rightarrow$ introduction, which ends 6].
 
-12 For every $Y$ and every tuple $L,$ if $H(L),$ then $H(Y :: L)$ [by $\bigwedge$ introduction, which ends 5].
+12 $\bigwedge Y\ \bigwedge L\ (H(L) \Rightarrow H(Y :: L))$ [by $\bigwedge$ introduction, which ends 5].
 
-13 $H(L)$ for every tuple $L$ [C2, from 3 and 12].
+13 $\bigwedge L\ H(L)$ [C2, from 3 and 12].
 
-14 If the supposition of the proof is true, then $H(L)$ for every tuple $L$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+14 If for every $X,$ it can be determined whether $P(X),$ then $H(L)$ for every tuple $L$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+
+*Approach.* As for part 5, with C23, part 4, and part 2.
 
 *Proof of part 6.* By C2, where $H(L)$ is: it can be determined whether $P(X)$ for some component $X$ of $L.$ Suppose
 that for every $X,$ it can be determined whether $P(X).$
@@ -4945,13 +5027,13 @@ that for every $X,$ it can be determined whether $P(X).$
 > >
 > > 10 $H(Y :: L)$ [equivalence, from 8 and 9].
 >
-> 11 If $H(L),$ then $H(Y :: L)$ [by $\Rightarrow$ introduction, which ends 6].
+> 11 $H(L) \Rightarrow H(Y :: L)$ [by $\Rightarrow$ introduction, which ends 6].
 
-12 For every $Y$ and every tuple $L,$ if $H(L),$ then $H(Y :: L)$ [by $\bigwedge$ introduction, which ends 5].
+12 $\bigwedge Y\ \bigwedge L\ (H(L) \Rightarrow H(Y :: L))$ [by $\bigwedge$ introduction, which ends 5].
 
-13 $H(L)$ for every tuple $L$ [C2, from 3 and 12].
+13 $\bigwedge L\ H(L)$ [C2, from 3 and 12].
 
-14 If the supposition of the proof is true, then $H(L)$ for every tuple $L$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+14 If for every $X,$ it can be determined whether $P(X),$ then $H(L)$ for every tuple $L$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
 
 ---
 
@@ -4959,16 +5041,19 @@ that for every $X,$ it can be determined whether $P(X).$
 following ones, in the ways of C30:
 
 - $X$ is $Y$ [C6]; $X$ is a number, a sign, a mark, a symbol or a tuple [G1, S1].
-- $M$ is $Y :: L$ for some $Y$ and $L$ for which a further condition holds. This means that $M$ is not $\varepsilon,$ and that the condition holds for the first component of $M$ and for the rest of $M$ [C3, C4]. The first component and the rest are defined by C21: for $Y :: L,$ they are $Y$ and $L,$ and for $\varepsilon,$ they are $0.$ The forms $(Y, Z)$ and $(Y, Z, Z')$ are treated in the same way, one component after the other.
+- $M \doteq Y :: L$ for some $Y$ and $L$ for which a further condition holds. This means that $M \mathrel{\sim\doteq} \varepsilon,$ and that the condition holds for the first component of $M$ and for the rest of $M$ [C3, C4]. The first component and the rest are defined by C21: for $Y :: L,$ they are $Y$ and $L,$ and for $\varepsilon,$ they are $0.$ The forms $(Y, Z)$ and $(Y, Z, Z')$ are treated in the same way, one component after the other.
 - $X$ is a function symbol that is *given* or has already been introduced. The marks that have been introduced so far can be gone through one by one.
 - A condition that has already been defined by recursion. It means that a certain number is $1$ (§1.1.5.1), and whether this is so can be determined [C6].
 
 #### 1.1.5.8 Negations
 
-**C31 (negations).**
+**C31 (negating a disjunction, and concluding backwards).**
 
-1. $\sim\negthinspace (P \curlyvee Q)$ if and only if $\sim\negthinspace P,$ and $\sim\negthinspace Q.$
-2. If $P \Rightarrow Q,$ and $\sim\negthinspace Q,$ then $\sim\negthinspace P.$
+1. *Not one of two means neither:* $NOT(P \curlyvee Q) \Leftrightarrow \sim\negthinspace P \curlywedge \sim\negthinspace Q.$
+2. *If the conclusion is false, so is the condition:* $(P \Rightarrow Q) \curlywedge \sim\negthinspace Q \Rightarrow \sim\negthinspace P.$
+
+*Approach.* From left to right, each of $P$ and $Q$ would give the disjunction. From right to left, each of the two
+cases of the disjunction is excluded.
 
 *Proof of part 1.*
 
@@ -4992,13 +5077,13 @@ following ones, in the ways of C30:
 >
 > 10 $\sim\negthinspace Q$ [by $\Rightarrow$ introduction, which ends 7].
 >
-> 11 $\sim\negthinspace P,$ and $\sim\negthinspace Q$ [by $\curlywedge$ introduction, from 6 and 10].
+> 11 $\sim\negthinspace P \curlywedge \sim\negthinspace Q$ [by $\curlywedge$ introduction, from 6 and 10].
 
-12 If $\sim\negthinspace (P \curlyvee Q),$ then $\sim\negthinspace P,$ and $\sim\negthinspace Q$ [by $\Rightarrow$ introduction, which ends 2].
+12 $\sim\negthinspace (P \curlyvee Q) \Rightarrow \sim\negthinspace P \curlywedge \sim\negthinspace Q$ [by $\Rightarrow$ introduction, which ends 2].
 
 13 *From right to left.*
 
-> 14 **Suppose** $\sim\negthinspace P,$ and $\sim\negthinspace Q.$
+> 14 **Suppose** $\sim\negthinspace P \curlywedge \sim\negthinspace Q.$
 >
 > > 15 **Suppose** $P \curlyvee Q.$
 > >
@@ -5014,11 +5099,13 @@ following ones, in the ways of C30:
 >
 > 21 $\sim\negthinspace (P \curlyvee Q)$ [by $\Rightarrow$ introduction, which ends 15].
 
-22 If $\sim\negthinspace P,$ and $\sim\negthinspace Q,$ then $\sim\negthinspace (P \curlyvee Q)$ [by $\Rightarrow$ introduction, which ends 14].
+22 $\sim\negthinspace P \curlywedge \sim\negthinspace Q \Rightarrow \sim\negthinspace (P \curlyvee Q)$ [by $\Rightarrow$ introduction, which ends 14].
 
-23 $\sim\negthinspace (P \curlyvee Q)$ if and only if $\sim\negthinspace P,$ and $\sim\negthinspace Q$ [by $\curlywedge$ introduction, from 12 and 22]. ∎
+23 $\sim\negthinspace (P \curlyvee Q) \Leftrightarrow \sim\negthinspace P \curlywedge \sim\negthinspace Q$ [by $\curlywedge$ introduction, from 12 and 22]. ∎
 
-*Proof of part 2.* Suppose that $P \Rightarrow Q,$ and $\sim\negthinspace Q.$ Suppose that $P.$
+*Approach.* $P$ would give $Q,$ which is excluded.
+
+*Proof of part 2.* Suppose that $(P \Rightarrow Q) \curlywedge \sim\negthinspace Q.$ Suppose that $P.$
 
 1 $Q$ [by $\curlywedge$ elimination on the first supposition of the proof, then $\Rightarrow$ elimination, from the second supposition of the proof].
 
@@ -5026,7 +5113,7 @@ following ones, in the ways of C30:
 
 3 $\sim\negthinspace P$ [by $\Rightarrow$ introduction, which ends the second supposition of the proof].
 
-4 If $P \Rightarrow Q,$ and $\sim\negthinspace Q,$ then $\sim\negthinspace P$ [by $\Rightarrow$ introduction, which ends the first supposition of the proof]. ∎
+4 $(P \Rightarrow Q) \curlywedge \sim\negthinspace Q \Rightarrow \sim\negthinspace P$ [by $\Rightarrow$ introduction, which ends the first supposition of the proof]. ∎
 
 ### 1.1.6 Kinds, objects and lists
 
@@ -5052,12 +5139,12 @@ In the last row, it is asked for each component of a tuple whether it is of the 
 part 2. It is a condition (§1.1.5.1): that $X$ is of the kind $K$ means that $G(K, X) \doteq 1,$ where $G$ is defined as follows.
 Which of the cases applies can be determined [C6, C30, G1, S1]:
 
-- If $W$ is *simple*, then $G(W, X)$ is $1$ if $W$ is the mark *number* and $X$ is a number, or if $W$ is the mark *symbol* and $X$ is a symbol. Otherwise, it is $0.$
-- $G(\text{list} :: L, X)$ is $1$ if $X$ is a tuple, and $G(L, Z) \doteq 1$ for every component $Z$ of $X.$ Otherwise, it is $0.$
-- $G(Y :: L, X)$ is $G(Y, X)$ if $Y$ is not the mark *list*.
+- If $W$ is *simple*, then $G(W, X) \doteq 1$ if $W$ is the mark *number* and $X$ is a number, or if $W$ is the mark *symbol* and $X$ is a symbol. Otherwise, it is $0.$
+- $G(\text{list} :: L, X) \doteq 1$ if $X$ is a tuple, and $G(L, Z) \doteq 1$ for every component $Z$ of $X.$ Otherwise, it is $0.$
+- $G(Y :: L, X) \doteq G(Y, X)$ if $Y$ is not the mark *list*.
 
 For the kind $(\text{list}, K),$ which is $\text{list} :: (K),$ the second item uses the values $G((K), Z).$ By the third item,
-$G((K), Z)$ is $G(K, Z),$ because the kind $K$ is not the mark *list*. So this is what the last row of the table says.
+$G((K), Z) \doteq G(K, Z),$ because the kind $K$ is not the mark *list*. So this is what the last row of the table says.
 
 An ***object*** is anything that is of some kind. So numbers, symbols, and certain tuples are objects.
 Marks are not.
@@ -5084,10 +5171,12 @@ tuple all of whose components are of this form. It contains marks, and so it is 
 
 #### 1.1.6.3 Facts about lists
 
-**C32 (when a tuple is a list).** For every kind $K$:
+**C32 (a tuple is a list if its first component has the kind and the rest is a list).** For every kind $K$:
 
 1. $\varepsilon$ is of the kind list of $K.$
-2. $X :: L$ is of the kind list of $K$ if and only if $X$ is of the kind $K,$ and $L$ is of the kind list of $K.$
+2. $X :: L\text{ is of the kind list of }K \Leftrightarrow X\text{ is of the kind }K \curlywedge L\text{ is of the kind list of }K.$
+
+*Approach.* Directly from the definition of *list*, because $\varepsilon$ has no components.
 
 *Proof of part 1.* Let $K$ be any kind.
 
@@ -5097,6 +5186,8 @@ tuple all of whose components are of this form. It contains marks, and so it is 
 
 3 This holds for every kind $K$ [by $\bigwedge$ introduction, which ends the scope of $K$]. ∎
 
+*Approach.* By the definition of *list*, this is C23, part 2.
+
 *Proof of part 2.* Let $K$ be any kind, $X$ anything, and $L$ any tuple.
 
 1 $X :: L$ is of the kind list of $K$ if and only if every component of $X :: L$ is of the kind $K$ [definition of *of the kind*].
@@ -5105,7 +5196,7 @@ tuple all of whose components are of this form. It contains marks, and so it is 
 
 3 $X :: L$ is of the kind list of $K$ if and only if $X$ is of the kind $K,$ and every component of $L$ is of the kind $K$ [equivalence, from 1 and 2].
 
-4 $X :: L$ is of the kind list of $K$ if and only if $X$ is of the kind $K,$ and $L$ is of the kind list of $K$ [definition of *of the kind*, from above].
+4 $X :: L\text{ is of the kind list of }K \Leftrightarrow X\text{ is of the kind }K \curlywedge L\text{ is of the kind list of }K$ [definition of *of the kind*, from above].
 
 5 This holds for all $K,$ $X$ and $L$ [by $\bigwedge$ introduction, which ends the scope of $K,$ $X$ and $L$]. ∎
 
@@ -5113,38 +5204,43 @@ tuple all of whose components are of this form. It contains marks, and so it is 
 
 In C33 to C35, $p$ stands for objects of the kind $K,$ and $s$ and $t$ for lists of $K.$
 
-**C33 (the forms of lists).** Every list of $K$ is $\varepsilon,$ or it is $p :: s$ for some $p$ and $s.$
+**C33 (every list is empty or has a first element).** For every list $t$ of $K,$
+$t \doteq \varepsilon \curlyvee \bigvee p\ \bigvee s\ t \doteq p :: s.$
+
+*Approach.* C3 gives the two forms. In the second one, C32 says that the two parts have the right kinds.
 
 *Proof.* Let $K$ be any kind, and $t$ any list of $K.$
 
-1 $t$ is $\varepsilon,$ or $t$ is $X :: L$ for some $X$ and $L$ [C3].
+1 $t \doteq \varepsilon \curlyvee \bigvee X\ \bigvee L\ t \doteq X :: L$ [C3].
 
-> 2 **Case** $t$ is $\varepsilon.$
+> 2 **Case** $t \doteq \varepsilon.$
 >
-> 3 $t$ is $\varepsilon,$ or $t$ is $p :: s$ for some $p$ and $s$ [by $\curlyvee$ introduction, from the case 2].
+> 3 $t \doteq \varepsilon \curlyvee \bigvee p\ \bigvee s\ t \doteq p :: s$ [by $\curlyvee$ introduction, from the case 2].
 
-> 4 **Case** $t$ is $X :: L$ for some $X$ and $L.$
+> 4 **Case** $\bigvee X\ \bigvee L\ t \doteq X :: L.$
 >
-> > 5 **Some** $X$ and $L$ such that $t$ is $X :: L.$
+> > 5 **Some** $X$ and $L$ such that $t \doteq X :: L.$
 > >
 > > 6 $X :: L$ is a list of $K$ [equality, from the introduction of $t$ and the choice in 5].
 > >
-> > 7 $X$ is of the kind $K,$ and $L$ is a list of $K$ [C32, part 2, from left to right, from above].
+> > 7 $X\text{ is of the kind }K \curlywedge L\text{ is a list of }K$ [C32, part 2, from left to right, from above].
 > >
-> > 8 $t$ is $p :: s$ for some $p$ and $s$ [by $\curlywedge$ elimination on 7, then $\bigvee$ introduction, twice, with $X$ for $p$ and $L$ for $s,$ from the choice in 5].
+> > 8 $\bigvee p\ \bigvee s\ t \doteq p :: s$ [by $\curlywedge$ elimination on 7, then $\bigvee$ introduction, twice, with $X$ for $p$ and $L$ for $s,$ from the choice in 5].
 > >
-> > 9 $t$ is $\varepsilon,$ or $t$ is $p :: s$ for some $p$ and $s$ [by $\curlyvee$ introduction, from above].
+> > 9 $t \doteq \varepsilon \curlyvee \bigvee p\ \bigvee s\ t \doteq p :: s$ [by $\curlyvee$ introduction, from above].
 >
-> 10 $t$ is $\varepsilon,$ or $t$ is $p :: s$ for some $p$ and $s$ [by $\bigvee$ elimination on the case 4, twice, which ends 5. The letters $X$ and $L$ are not free in this statement].
+> 10 $t \doteq \varepsilon \curlyvee \bigvee p\ \bigvee s\ t \doteq p :: s$ [by $\bigvee$ elimination on the case 4, twice, which ends 5. The letters $X$ and $L$ are not free in this statement].
 
-11 $t$ is $\varepsilon,$ or $t$ is $p :: s$ for some $p$ and $s$ [by $\curlyvee$ elimination on 1, which ends 2 and 4].
+11 $t \doteq \varepsilon \curlyvee \bigvee p\ \bigvee s\ t \doteq p :: s$ [by $\curlyvee$ elimination on 1, which ends 2 and 4].
 
 12 This holds for every kind $K$ and every list $t$ of $K$ [by $\bigwedge$ introduction, which ends the scope of $K$ and $t$]. ∎
 
 ---
 
-**C34 (induction on lists).** Suppose that $H(\varepsilon),$ and that for every $p$ and $s,$ if $H(s),$ then
-$H(p :: s).$ Then $H(s)$ for every list $s$ of $K.$
+**C34 (induction on lists).** Suppose that $H(\varepsilon),$ and that
+$\bigwedge p\ \bigwedge s\ (H(s) \Rightarrow H(p :: s)).$ Then $H(s)$ for every list $s$ of $K.$
+
+*Approach.* C2, for the statement that $H(L)$ holds if $L$ is a list. C32 says that $L$ is a list if $X :: L$ is one.
 
 *Proof.* Let $K$ be any kind, and let $H'(L)$ be: if $L$ is a list of $K,$ then $H(L).$ Suppose that $H(\varepsilon),$
 and that for every $p$ and $s,$ if $H(s),$ then $H(p :: s).$
@@ -5161,56 +5257,60 @@ and that for every $p$ and $s,$ if $H(s),$ then $H(p :: s).$
 > >
 > > > 6 **Suppose** $X :: L$ is a list of $K.$
 > > >
-> > > 7 $X$ is of the kind $K,$ and $L$ is a list of $K$ [C32, part 2, from left to right, from the supposition 6].
+> > > 7 $X\text{ is of the kind }K \curlywedge L\text{ is a list of }K$ [C32, part 2, from left to right, from the supposition 6].
 > > >
 > > > 8 $H(L)$ [by $\curlywedge$ elimination on 7, then $\Rightarrow$ elimination, from the supposition 5].
 > > >
-> > > 9 If $H(L),$ then $H(X :: L)$ [by $\curlywedge$ elimination on the supposition of the proof and on 7, then $\bigwedge$ elimination, with $X$ for $p$ and $L$ for $s$].
+> > > 9 $H(L) \Rightarrow H(X :: L)$ [by $\curlywedge$ elimination on the supposition of the proof and on 7, then $\bigwedge$ elimination, with $X$ for $p$ and $L$ for $s$].
 > > >
 > > > 10 $H(X :: L)$ [by $\Rightarrow$ elimination, from 9 and 8].
 > >
 > > 11 $H'(X :: L)$ [by $\Rightarrow$ introduction, which ends 6].
 >
-> 12 If $H'(L),$ then $H'(X :: L)$ [by $\Rightarrow$ introduction, which ends 5].
+> 12 $H'(L) \Rightarrow H'(X :: L)$ [by $\Rightarrow$ introduction, which ends 5].
 
-13 For every $X$ and every tuple $L,$ if $H'(L),$ then $H'(X :: L)$ [by $\bigwedge$ introduction, which ends 4].
+13 $\bigwedge X\ \bigwedge L\ (H'(L) \Rightarrow H'(X :: L))$ [by $\bigwedge$ introduction, which ends 4].
 
-14 $H'(L)$ for every tuple $L$ [C2, from 2 and 13].
+14 $\bigwedge L\ H'(L)$ [C2, from 2 and 13].
 
 > 15 **Any** list $s$ of $K.$
 >
-> 16 If $s$ is a list of $K,$ then $H(s)$ [by $\bigwedge$ elimination, from 14, because every list is a tuple].
+> 16 $s\text{ is a list of }K \Rightarrow H(s)$ [by $\bigwedge$ elimination, from 14, because every list is a tuple].
 >
 > 17 $H(s)$ [by $\Rightarrow$ elimination, from 16 and 15].
 
 18 $H(s)$ for every list $s$ of $K$ [by $\bigwedge$ introduction, which ends 15].
 
-19 If the supposition of the proof is true, then $H(s)$ for every list $s$ of $K$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+19 If $H(\varepsilon),$ and $\bigwedge p\ \bigwedge s\ (H(s) \Rightarrow H(p :: s)),$ then $H(s)$ for every list $s$ of $K$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 20 This holds for every kind $K$ [by $\bigwedge$ introduction, which ends the scope of $K$]. ∎
 
 ---
 
-**C35 (recursion on lists).** Suppose that $Z$ is a number, a sign or a tuple, and so is $R(X, L, Y)$ for all
-$X,$ $Y$ and all tuples $L.$ Then $E(s)$ can be defined for every list $s$ of $K$ so that:
+**C35** (**recursion on lists: the value for** $s$ **may be used for** $p :: s$). Suppose that $Z$ is a number, a sign
+or a tuple, and so is $R(X, L, Y)$ for all $X,$ $Y$ and all tuples $L.$ Then $E(s)$ can be defined for every list $s$
+of $K$ so that:
 
-1. $E(\varepsilon)$ is $Z.$
-2. $E(p :: s)$ is $R(p, s, E(s)).$
+1. $E(\varepsilon) \doteq Z.$
+2. $E(p :: s) \doteq R(p, s, E(s)).$
 
 $E$ can also have a second argument, as in C21.
 
-*Proof.* Let $K$ be any kind, and let $Z$ be anything. Let $E$ be defined by C21: $E(\varepsilon)$ is $Z.$ $E(X :: L)$ is $R(X, L, E(L))$ if
+*Approach.* C21 gives a mapping for all tuples, which is $0$ for those that are not lists. For lists, it fulfills the
+two equations.
+
+*Proof.* Let $K$ be any kind, and let $Z$ be anything. Let $E$ be defined by C21: $E(\varepsilon) \doteq Z.$ $E(X :: L) \doteq R(X, L, E(L))$ if
 $X :: L$ is a list of $K,$ and $0$ if it is not.
 
-1 $E(\varepsilon)$ is $Z$ [definition of $E$].
+1 $E(\varepsilon) \doteq Z$ [definition of $E$].
 
 > 2 **Any** object $p$ of the kind $K$ and any list $s$ of $K.$
 >
 > 3 $p :: s$ is a list of $K$ [C32, part 2, from right to left].
 >
-> 4 $E(p :: s)$ is $R(p, s, E(s))$ [definition of $E,$ from above].
+> 4 $E(p :: s) \doteq R(p, s, E(s))$ [definition of $E,$ from above].
 
-5 $E(p :: s)$ is $R(p, s, E(s))$ for every $p$ and $s$ [by $\bigwedge$ introduction, which ends 2].
+5 $\bigwedge p\ \bigwedge s\ E(p :: s) \doteq R(p, s, E(s))$ [by $\bigwedge$ introduction, which ends 2].
 
 6 What 1 and 5 say holds for every kind $K$ and every $Z$ [by $\bigwedge$ introduction, from 1 and 5, which ends the scope of $K$ and $Z$]. ∎
 
@@ -5294,120 +5394,127 @@ definition by recursion on components [C25].
 The components of $L$ are called the ***arguments*** of $F$ in the term $F :: L.$ There is one for each component of
 the domain, and it has exactly the kind that the domain requires.
 
-**C36 (terms can be read in only one way).**
+**C36 (a term can be read in only one way).**
 
-1. If $(\varphi, n, K)$ is a letter for objects, and $F$ is a function symbol, then $(\varphi, n, K)$ is not $F :: L.$
-2. Each term has exactly one kind.
-3. If $F :: L$ is a term, where $F$ is a function symbol, then $L$ fits the domain of $F,$ every component of $L$ is a term, and the domain of $F$ is the tuple of the kinds of the components of $L.$
+1. *No term is both a letter and built with a function symbol:* If $(\varphi, n, K)$ is a letter for objects, and $F$ is a function symbol, then $(\varphi, n, K) \mathrel{\sim\doteq} F :: L.$
+2. *Each term has exactly one kind.*
+3. *The arguments fit the domain:* If $F :: L$ is a term, where $F$ is a function symbol, then $L$ fits the domain of $F,$ every component of $L$ is a term, and the domain of $F$ is the tuple of the kinds of the components of $L.$
 
 By C4, the parts of a term are determined too: $\varphi,$ $n$ and $K$ in $(\varphi, n, K),$ and $F$ and $L$ in
 $F :: L.$
 
-*Proof of part 1.* Let $(\varphi, n, K)$ be any letter for objects, $F$ any function symbol, and $L$ any tuple.
-Suppose that $(\varphi, n, K)$ is $F :: L.$
+*Approach.* Both are tuples. If they were the same, their first components would be the same, but $\varphi$ is a sign
+and $F$ is a tuple.
 
-1 $\varphi$ is $F,$ and $(n, K)$ is $L$ [C4, part 1, from left to right, from the supposition of the proof].
+*Proof of part 1.* Let $(\varphi, n, K)$ be any letter for objects, $F$ any function symbol, and $L$ any tuple. Suppose that $(\varphi, n, K) \doteq F :: L.$
 
-2 $\varphi$ is $F$ [by $\curlywedge$ elimination, from above].
+1 $\varphi \doteq F \curlywedge (n, K) \doteq L$ [C4, part 1, from left to right, from the supposition of the proof].
+
+2 $\varphi \doteq F$ [by $\curlywedge$ elimination, from above].
 
 3 $\varphi$ is a sign [definition of *letter for objects*].
 
 4 $F$ is a tuple [definition of *function symbol*].
 
-5 If $F$ is a tuple, then $F$ is not a sign [G1].
+5 $F\text{ is a tuple} \Rightarrow \sim\negthinspace (F\text{ is a sign})$ [G1].
 
-6 $F$ is not a sign [by $\Rightarrow$ elimination, from 5 and 4].
+6 $\sim\negthinspace (F\text{ is a sign})$ [by $\Rightarrow$ elimination, from 5 and 4].
 
-7 $\varphi$ is not $F$ [C5, part 2, where $P(X)$ is: $X$ is a sign, from 3 and 6].
+7 $\varphi \mathrel{\sim\doteq} F$ [C5, part 2, where $P(X)$ is: $X$ is a sign, from 3 and 6].
 
-8 $\sharp$ [by $\Rightarrow$ elimination, from 7 (definitional) and 2].
+8 $\sharp$ [by $\Rightarrow$ elimination, from 7 and 2].
 
-9 $(\varphi, n, K)$ is not $F :: L$ [by definitional $\Rightarrow$ introduction, which ends the supposition of the proof].
+9 $(\varphi, n, K) \mathrel{\sim\doteq} F :: L$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 10 This holds for all $(\varphi, n, K),$ $F$ and $L$ [by $\bigwedge$ introduction, which ends the scope of $(\varphi, n, K),$ $F$ and $L$]. ∎
+
+*Approach.* By part 1, a term has only one of the two forms. In both of them, the kind can be read off.
 
 *Proof of part 2.* Definition 1.1 gives each term a kind. It remains to show that there is only one. Let $X$ be any
 term. Suppose that $X$ has the kinds $K$ and $K'.$
 
-1 $X$ is $(\varphi, n, K)$ for some $\varphi$ and $n,$ or $X$ is $F :: L$ for some $F$ and $L,$ where $K$ is the codomain of $F$ [by $\curlywedge$ elimination on the supposition of the proof, then Definition 1.1].
+1 $X \doteq (\varphi, n, K)$ for some $\varphi$ and $n,$ or $X \doteq F :: L$ for some $F$ and $L,$ where $K$ is the codomain of $F$ [by $\curlywedge$ elimination on the supposition of the proof, then Definition 1.1].
 
-2 $X$ is $(\varphi', n', K')$ for some $\varphi'$ and $n',$ or $X$ is $F' :: L'$ for some $F'$ and $L',$ where $K'$ is the codomain of $F'$ [by $\curlywedge$ elimination on the supposition of the proof, then Definition 1.1].
+2 $X \doteq (\varphi', n', K')$ for some $\varphi'$ and $n',$ or $X \doteq F' :: L'$ for some $F'$ and $L',$ where $K'$ is the codomain of $F'$ [by $\curlywedge$ elimination on the supposition of the proof, then Definition 1.1].
 
-> 3 **Case** $X$ is $(\varphi, n, K)$ for some $\varphi$ and $n.$
+> 3 **Case** $\bigvee \varphi\ \bigvee n\ X \doteq (\varphi, n, K).$
 >
-> > 4 **Some** $\varphi$ and $n$ such that $X$ is $(\varphi, n, K).$
+> > 4 **Some** $\varphi$ and $n$ such that $X \doteq (\varphi, n, K).$
 > >
-> > > 5 **Case** $X$ is $(\varphi', n', K')$ for some $\varphi'$ and $n'.$
+> > > 5 **Case** $\bigvee \varphi'\ \bigvee n'\ X \doteq (\varphi', n', K').$
 > > >
-> > > > 6 **Some** $\varphi'$ and $n'$ such that $X$ is $(\varphi', n', K').$
+> > > > 6 **Some** $\varphi'$ and $n'$ such that $X \doteq (\varphi', n', K').$
 > > > >
-> > > > 7 $(\varphi, n, K)$ is $(\varphi', n', K')$ [equality, from the choice in 4 and the choice in 6].
+> > > > 7 $(\varphi, n, K) \doteq (\varphi', n', K')$ [equality, from the choice in 4 and the choice in 6].
 > > > >
-> > > > 8 $\varphi$ is $\varphi',$ $n$ is $n',$ and $K$ is $K'$ [C4, part 3, from above].
+> > > > 8 $\varphi \doteq \varphi' \curlywedge n \doteq n' \curlywedge K \doteq K'$ [C4, part 3, from above].
 > > > >
-> > > > 9 $K$ is $K'$ [by $\curlywedge$ elimination, from above].
+> > > > 9 $K \doteq K'$ [by $\curlywedge$ elimination, from above].
 > > >
-> > > 10 $K$ is $K'$ [by $\bigvee$ elimination on the case 5, twice, which ends 6. The letters $\varphi'$ and $n'$ are not free in this statement].
+> > > 10 $K \doteq K'$ [by $\bigvee$ elimination on the case 5, twice, which ends 6. The letters $\varphi'$ and $n'$ are not free in this statement].
 > >
-> > > 11 **Case** $X$ is $F' :: L'$ for some $F'$ and $L',$ where $K'$ is the codomain of $F'.$
+> > > 11 **Case** $X \doteq F' :: L'$ for some $F'$ and $L',$ where $K'$ is the codomain of $F'.$
 > > >
-> > > > 12 **Some** $F'$ and $L'$ such that $X$ is $F' :: L',$ and $K'$ is the codomain of $F'.$
+> > > > 12 **Some** $F'$ and $L'$ such that $X \doteq F' :: L',$ and $K'$ is the codomain of $F'.$
 > > > >
-> > > > 13 $(\varphi, n, K)$ is $F' :: L'$ [by $\curlywedge$ elimination on the choice in 12, then equality, from the choice in 4].
+> > > > 13 $(\varphi, n, K) \doteq F' :: L'$ [by $\curlywedge$ elimination on the choice in 12, then equality, from the choice in 4].
 > > > >
-> > > > 14 $(\varphi, n, K)$ is not $F' :: L'$ [part 1].
+> > > > 14 $(\varphi, n, K) \mathrel{\sim\doteq} F' :: L'$ [part 1].
 > > > >
-> > > > 15 $\sharp$ [by $\Rightarrow$ elimination, from 14 (definitional) and 13].
+> > > > 15 $\sharp$ [by $\Rightarrow$ elimination, from 14 and 13].
 > > > >
-> > > > 16 $K$ is $K'$ [by $\sharp$ elimination, from above].
+> > > > 16 $K \doteq K'$ [by $\sharp$ elimination, from above].
 > > >
-> > > 17 $K$ is $K'$ [by $\bigvee$ elimination on the case 11, twice, which ends 12. The letters $F'$ and $L'$ are not free in this statement].
+> > > 17 $K \doteq K'$ [by $\bigvee$ elimination on the case 11, twice, which ends 12. The letters $F'$ and $L'$ are not free in this statement].
 > >
-> > 18 $K$ is $K'$ [by $\curlyvee$ elimination on 2, which ends 5 and 11].
+> > 18 $K \doteq K'$ [by $\curlyvee$ elimination on 2, which ends 5 and 11].
 >
-> 19 $K$ is $K'$ [by $\bigvee$ elimination on the case 3, twice, which ends 4. The letters $\varphi$ and $n$ are not free in this statement].
+> 19 $K \doteq K'$ [by $\bigvee$ elimination on the case 3, twice, which ends 4. The letters $\varphi$ and $n$ are not free in this statement].
 
-> 20 **Case** $X$ is $F :: L$ for some $F$ and $L,$ where $K$ is the codomain of $F.$
+> 20 **Case** $X \doteq F :: L$ for some $F$ and $L,$ where $K$ is the codomain of $F.$
 >
-> > 21 **Some** $F$ and $L$ such that $X$ is $F :: L,$ and $K$ is the codomain of $F.$
+> > 21 **Some** $F$ and $L$ such that $X \doteq F :: L,$ and $K$ is the codomain of $F.$
 > >
-> > > 22 **Case** $X$ is $(\varphi', n', K')$ for some $\varphi'$ and $n'.$
+> > > 22 **Case** $\bigvee \varphi'\ \bigvee n'\ X \doteq (\varphi', n', K').$
 > > >
-> > > > 23 **Some** $\varphi'$ and $n'$ such that $X$ is $(\varphi', n', K').$
+> > > > 23 **Some** $\varphi'$ and $n'$ such that $X \doteq (\varphi', n', K').$
 > > > >
-> > > > 24 $(\varphi', n', K')$ is $F :: L$ [by $\curlywedge$ elimination on the choice in 21, then equality, from the choice in 23].
+> > > > 24 $(\varphi', n', K') \doteq F :: L$ [by $\curlywedge$ elimination on the choice in 21, then equality, from the choice in 23].
 > > > >
-> > > > 25 $(\varphi', n', K')$ is not $F :: L$ [part 1].
+> > > > 25 $(\varphi', n', K') \mathrel{\sim\doteq} F :: L$ [part 1].
 > > > >
-> > > > 26 $\sharp$ [by $\Rightarrow$ elimination, from 25 (definitional) and 24].
+> > > > 26 $\sharp$ [by $\Rightarrow$ elimination, from 25 and 24].
 > > > >
-> > > > 27 $K$ is $K'$ [by $\sharp$ elimination, from above].
+> > > > 27 $K \doteq K'$ [by $\sharp$ elimination, from above].
 > > >
-> > > 28 $K$ is $K'$ [by $\bigvee$ elimination on the case 22, twice, which ends 23. The letters $\varphi'$ and $n'$ are not free in this statement].
+> > > 28 $K \doteq K'$ [by $\bigvee$ elimination on the case 22, twice, which ends 23. The letters $\varphi'$ and $n'$ are not free in this statement].
 > >
-> > > 29 **Case** $X$ is $F' :: L'$ for some $F'$ and $L',$ where $K'$ is the codomain of $F'.$
+> > > 29 **Case** $X \doteq F' :: L'$ for some $F'$ and $L',$ where $K'$ is the codomain of $F'.$
 > > >
-> > > > 30 **Some** $F'$ and $L'$ such that $X$ is $F' :: L',$ and $K'$ is the codomain of $F'.$
+> > > > 30 **Some** $F'$ and $L'$ such that $X \doteq F' :: L',$ and $K'$ is the codomain of $F'.$
 > > > >
-> > > > 31 $F :: L$ is $F' :: L'$ [by $\curlywedge$ elimination on the choice in 21 and on the choice in 30, then equality].
+> > > > 31 $F :: L \doteq F' :: L'$ [by $\curlywedge$ elimination on the choice in 21 and on the choice in 30, then equality].
 > > > >
-> > > > 32 $F$ is $F',$ and $L$ is $L'$ [C4, part 1, from left to right, from above].
+> > > > 32 $F \doteq F' \curlywedge L \doteq L'$ [C4, part 1, from left to right, from above].
 > > > >
 > > > > 33 The codomain of $F$ is the codomain of $F'$ [by $\curlywedge$ elimination on 32, then equality].
 > > > >
-> > > > 34 $K$ is $K'$ [by $\curlywedge$ elimination on the choice in 21 and on the choice in 30, then equality, from 33].
+> > > > 34 $K \doteq K'$ [by $\curlywedge$ elimination on the choice in 21 and on the choice in 30, then equality, from 33].
 > > >
-> > > 35 $K$ is $K'$ [by $\bigvee$ elimination on the case 29, twice, which ends 30. The letters $F'$ and $L'$ are not free in this statement].
+> > > 35 $K \doteq K'$ [by $\bigvee$ elimination on the case 29, twice, which ends 30. The letters $F'$ and $L'$ are not free in this statement].
 > >
-> > 36 $K$ is $K'$ [by $\curlyvee$ elimination on 2, which ends 22 and 29].
+> > 36 $K \doteq K'$ [by $\curlyvee$ elimination on 2, which ends 22 and 29].
 >
-> 37 $K$ is $K'$ [by $\bigvee$ elimination on the case 20, twice, which ends 21. The letters $F$ and $L$ are not free in this statement].
+> 37 $K \doteq K'$ [by $\bigvee$ elimination on the case 20, twice, which ends 21. The letters $F$ and $L$ are not free in this statement].
 
-38 $K$ is $K'$ [by $\curlyvee$ elimination on 1, which ends 3 and 20].
+38 $K \doteq K'$ [by $\curlyvee$ elimination on 1, which ends 3 and 20].
 
-39 If $X$ has the kinds $K$ and $K',$ then $K$ is $K'$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+39 If $X$ has the kinds $K$ and $K',$ then $K \doteq K'$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 40 This holds for every term $X$ [by $\bigwedge$ introduction, which ends the scope of $X$]. ∎
+
+*Approach.* First, for any tuples, *fits* is shown to mean that the domain is the tuple of the kinds of the
+components, by C2. Then, by part 1, a term $F :: L$ can only have been formed by the second rule of Definition 1.1.
 
 *Proof of part 3.* By C2. $D(Z)$ is the kind of $Z$ if $Z$ is a term, and $0$ if it is not. $\bar D(L)$ is defined from
 $D$ as in C26. "The assertion for $L$ and $\Theta$" means: every component of $L$ is a term, and $\Theta$ is
@@ -5419,15 +5526,15 @@ $\bar D(L).$ $H(\Theta)$ is: for every tuple $L,$ if $L$ fits $\Theta,$ then the
 >
 > > 3 **Suppose** $L$ fits $\varepsilon.$
 > >
-> > 4 $L$ is $\varepsilon$ [definition of *fits*, from the supposition 3].
+> > 4 $L \doteq \varepsilon$ [definition of *fits*, from the supposition 3].
 > >
 > > 5 Every component of $\varepsilon$ is a term [C23, part 1].
 > >
-> > 6 $\bar D(\varepsilon)$ is $\varepsilon$ [definition of $\bar D$].
+> > 6 $\bar D(\varepsilon) \doteq \varepsilon$ [definition of $\bar D$].
 > >
 > > 7 Every component of $L$ is a term [equality, from 4 and 5].
 > >
-> > 8 $\varepsilon$ is $\bar D(L)$ [equality, from 4 and 6].
+> > 8 $\varepsilon \doteq \bar D(L)$ [equality, from 4 and 6].
 > >
 > > 9 The assertion for $L$ and $\varepsilon$ [by $\curlywedge$ introduction, from 7 and 8].
 >
@@ -5445,9 +5552,9 @@ $\bar D(L).$ $H(\Theta)$ is: for every tuple $L,$ if $L$ fits $\Theta,$ then the
 > > >
 > > > > 16 **Suppose** $L$ fits $K :: \Theta.$
 > > > >
-> > > > 17 $L$ is $X :: L'$ for some term $X$ of the kind $K$ and some tuple $L'$ that fits $\Theta$ [definition of *fits*, from the supposition 16].
+> > > > 17 $L \doteq X :: L'$ for some term $X$ of the kind $K$ and some tuple $L'$ that fits $\Theta$ [definition of *fits*, from the supposition 16].
 > > > >
-> > > > > 18 **Some** term $X$ of the kind $K$ and some tuple $L'$ that fits $\Theta$ such that $L$ is $X :: L'.$
+> > > > > 18 **Some** term $X$ of the kind $K$ and some tuple $L'$ that fits $\Theta$ such that $L \doteq X :: L'.$
 > > > > >
 > > > > > 19 The assertion for $L'$ and $\Theta$ [by $\curlywedge$ elimination on the choice in 18, then $\bigwedge$ elimination, with $L'$ for $L,$ from the supposition 14].
 > > > > >
@@ -5457,11 +5564,11 @@ $\bar D(L).$ $H(\Theta)$ is: for every tuple $L,$ if $L$ fits $\Theta,$ then the
 > > > > >
 > > > > > 22 Every component of $L$ is a term [by $\curlywedge$ elimination on the choice in 18, then equality, from 21].
 > > > > >
-> > > > > 23 $\bar D(X :: L')$ is $D(X) :: \bar D(L')$ [definition of $\bar D$].
+> > > > > 23 $\bar D(X :: L') \doteq D(X) :: \bar D(L')$ [definition of $\bar D$].
 > > > > >
-> > > > > 24 $D(X)$ is $K$ [by $\curlywedge$ elimination on the choice in 18, then definition of $D$].
+> > > > > 24 $D(X) \doteq K$ [by $\curlywedge$ elimination on the choice in 18, then definition of $D$].
 > > > > >
-> > > > > 25 $K :: \Theta$ is $\bar D(L)$ [by $\curlywedge$ elimination on the choice in 18 and on 19, then equality, from 23 and 24].
+> > > > > 25 $K :: \Theta \doteq \bar D(L)$ [by $\curlywedge$ elimination on the choice in 18 and on 19, then equality, from 23 and 24].
 > > > > >
 > > > > > 26 The assertion for $L$ and $K :: \Theta$ [by $\curlywedge$ introduction, from 22 and 25].
 > > > >
@@ -5471,31 +5578,31 @@ $\bar D(L).$ $H(\Theta)$ is: for every tuple $L,$ if $L$ fits $\Theta,$ then the
 > >
 > > 29 $H(K :: \Theta)$ [by $\bigwedge$ introduction, which ends 15].
 >
-> 30 If $H(\Theta),$ then $H(K :: \Theta)$ [by $\Rightarrow$ introduction, which ends 14].
+> 30 $H(\Theta) \Rightarrow H(K :: \Theta)$ [by $\Rightarrow$ introduction, which ends 14].
 
-31 For every $K$ and every tuple $\Theta,$ if $H(\Theta),$ then $H(K :: \Theta)$ [by $\bigwedge$ introduction, which ends 13].
+31 $\bigwedge K\ \bigwedge \Theta\ (H(\Theta) \Rightarrow H(K :: \Theta))$ [by $\bigwedge$ introduction, which ends 13].
 
-32 $H(\Theta)$ for every tuple $\Theta$ [C2, from 11 and 31].
+32 $\bigwedge \Theta\ H(\Theta)$ [C2, from 11 and 31].
 
 > 33 **Any** function symbol $F$ and any tuple $L.$
 >
 > > 34 **Suppose** $F :: L$ is a term.
 > >
-> > 35 $F :: L$ is a letter for objects, or $F :: L$ is $F' :: L'$ for some $F'$ and $L',$ where $L'$ fits the domain of $F'$ [Definition 1.1, from the supposition 34].
+> > 35 $F :: L$ is a letter for objects, or $F :: L \doteq F' :: L'$ for some $F'$ and $L',$ where $L'$ fits the domain of $F'$ [Definition 1.1, from the supposition 34].
 > >
 > > > 36 **Case** $F :: L$ is a letter for objects.
 > > >
-> > > 37 $F :: L$ is not a letter for objects [part 1].
+> > > 37 $\sim\negthinspace (F :: L\text{ is a letter for objects})$ [part 1].
 > > >
-> > > 38 $\sharp$ [by $\Rightarrow$ elimination, from 37 (definitional) and the case 36].
+> > > 38 $\sharp$ [by $\Rightarrow$ elimination, from 37 and the case 36].
 > > >
 > > > 39 $L$ fits the domain of $F$ [by $\sharp$ elimination, from above].
 > >
-> > > 40 **Case** $F :: L$ is $F' :: L'$ for some $F'$ and $L',$ where $L'$ fits the domain of $F'.$
+> > > 40 **Case** $F :: L \doteq F' :: L'$ for some $F'$ and $L',$ where $L'$ fits the domain of $F'.$
 > > >
-> > > > 41 **Some** $F'$ and $L'$ such that $F :: L$ is $F' :: L',$ and $L'$ fits the domain of $F'.$
+> > > > 41 **Some** $F'$ and $L'$ such that $F :: L \doteq F' :: L' \curlywedge L'\text{ fits the domain of }F'.$
 > > > >
-> > > > 42 $F$ is $F',$ and $L$ is $L'$ [by $\curlywedge$ elimination on the choice in 41, then C4, part 1, from left to right].
+> > > > 42 $F \doteq F' \curlywedge L \doteq L'$ [by $\curlywedge$ elimination on the choice in 41, then C4, part 1, from left to right].
 > > > >
 > > > > 43 $L$ fits the domain of $F$ [by $\curlywedge$ elimination on 42 and on the choice in 41, then equality].
 > > >
@@ -5565,12 +5672,12 @@ An ***assignment*** $\alpha$ is a tuple of pairs $(k, p)$ of a letter for object
 object of its kind. The ***value*** $Y^\alpha$ of a term $Y$ under $\alpha$ is defined by recursion on
 components [C25]:
 
-- If $Y$ is a letter, and $(Y, p)$ is the *first pair for* $Y$ in $\alpha$ (§1.1.5.3), then $Y^\alpha$ is $p.$ If there is none, then $Y^\alpha$ is $0,$ $\lambda$ or $\varepsilon,$ depending on whether the kind of $Y$ is number, symbol, or a kind of lists.
-- If $Y$ is $F :: L,$ then $Y^\alpha$ is $\hat F(L^\alpha).$ Here, $L^\alpha$ is the tuple with $Z^\alpha$ in place of each component $Z$ of $L$ [C26], and $\hat F(L^\alpha)$ is the value of $F$ for this tuple.
+- If $Y$ is a letter, and $(Y, p)$ is the *first pair for* $Y$ in $\alpha$ (§1.1.5.3), then $Y^\alpha \doteq p.$ If there is none, then $Y^\alpha$ is $0,$ $\lambda$ or $\varepsilon,$ depending on whether the kind of $Y$ is number, symbol, or a kind of lists.
+- If $Y \doteq F :: L,$ then $Y^\alpha \doteq \hat F(L^\alpha).$ Here, $L^\alpha$ is the tuple with $Z^\alpha$ in place of each component $Z$ of $L$ [C26], and $\hat F(L^\alpha)$ is the value of $F$ for this tuple.
 
 The *value* $\hat F(M)$ of a function symbol $F$ for a tuple $M$ of objects is found with the table in §1.1.7.2,
 or with the definition of $F$ (§1.1.8.6), for every $M$ that *matches* the domain of $F.$ For any other $M,$
-$\hat F(M)$ is $0.$ This is never needed [C38, part 7]. A tuple $M$ ***matches*** a domain $\Theta$ in exactly the
+$\hat F(M) \doteq 0.$ This is never needed [C38, part 7]. A tuple $M$ ***matches*** a domain $\Theta$ in exactly the
 following two cases:
 
 1. $M$ and $\Theta$ are both $\varepsilon.$
@@ -5587,22 +5694,25 @@ $k\texttt{+1} :: \varepsilon$ is the list $(3).$
 components [C25]:
 
 - If $Y$ is a letter, then $k$ stands in $Y$ if $k$ is $Y.$
-- If $Y$ is $F :: L,$ then $k$ stands in $Y$ if it stands in a component of $L.$
+- If $Y \doteq F :: L,$ then $k$ stands in $Y$ if it stands in a component of $L.$
 
 **Replacing letters.** A ***replacement*** $\sigma$ is a tuple of pairs $(k, X)$ of a letter
 for objects and a term of the same kind. The result $Y[\sigma]$ of carrying it out in a term $Y$ is defined by
 recursion on components [C25]:
 
-- If $Y$ is a letter, and $(Y, X)$ is the *first pair for* $Y$ in $\sigma$ (§1.1.5.3), then $Y[\sigma]$ is $X.$ If there is none, then $Y[\sigma]$ is $Y.$
-- If $Y$ is $F :: L,$ then $Y[\sigma]$ is $F :: L[\sigma].$ Here, $L[\sigma]$ is the tuple with $Z[\sigma]$ in place of each component $Z$ of $L$ [C26].
+- If $Y$ is a letter, and $(Y, X)$ is the *first pair for* $Y$ in $\sigma$ (§1.1.5.3), then $Y[\sigma] \doteq X.$ If there is none, then $Y[\sigma] \doteq Y.$
+- If $Y \doteq F :: L,$ then $Y[\sigma] \doteq F :: L[\sigma].$ Here, $L[\sigma]$ is the tuple with $Z[\sigma]$ in place of each component $Z$ of $L$ [C26].
 
-If $\sigma$ is $((k, X)),$ we write $Y[X/k].$ If $\sigma$ is $((j, X), (k, Z)),$ we write $Y[X/j, Z/k],$ and
+If $\sigma \doteq ((k, X)),$ we write $Y[X/k].$ If $\sigma \doteq ((j, X), (k, Z)),$ we write $Y[X/j, Z/k],$ and
 likewise for more pairs. All letters are replaced at the same time.
 
-**C37 (replacing letters in a term).** Let $\sigma$ be a replacement.
+**C37 (replacing letters in a term gives a term of the same kind).** Let $\sigma$ be a replacement.
 
-1. If $L$ fits a domain $\Theta,$ and $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L,$ then $L[\sigma]$ fits $\Theta.$
-2. If $Y$ is a term, then $Y[\sigma]$ is a term of the same kind as $Y.$
+1. *For arguments:* If $L$ fits a domain $\Theta,$ and $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L,$ then $L[\sigma]$ fits $\Theta.$
+2. *For terms:* If $Y$ is a term, then $Y[\sigma]$ is a term of the same kind as $Y.$
+
+*Approach.* Induction on $\Theta$ with C2, for all $L$ at once. The first component and the rest are treated
+separately.
 
 *Proof of part 1.* Let $\sigma$ be any replacement. By C2, where $H(\Theta)$ is: for every tuple $L,$ if $L$ fits
 $\Theta,$ and $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L,$ then $L[\sigma]$ fits
@@ -5614,15 +5724,15 @@ $\Theta.$
 >
 > > 3 **Suppose** $L$ fits $\varepsilon,$ and that $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L.$
 > >
-> > 4 $L$ is $\varepsilon$ [by $\curlywedge$ elimination on the supposition 3, then definition of *fits*].
+> > 4 $L \doteq \varepsilon$ [by $\curlywedge$ elimination on the supposition 3, then definition of *fits*].
 > >
-> > 5 $\varepsilon[\sigma]$ is $\varepsilon$ [definition of $L[\sigma]$].
+> > 5 $\varepsilon[\sigma] \doteq \varepsilon$ [definition of $L[\sigma]$].
 > >
-> > 6 $L[\sigma]$ is $\varepsilon$ [equality, from 4 and 5].
+> > 6 $L[\sigma] \doteq \varepsilon$ [equality, from 4 and 5].
 > >
 > > 7 $L[\sigma]$ fits $\varepsilon$ [definition of *fits*, from above].
 >
-> 8 If the supposition 3 is true, then $L[\sigma]$ fits $\varepsilon$ [by $\Rightarrow$ introduction, which ends 3].
+> 8 If $L$ fits $\varepsilon,$ and $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L,$ then $L[\sigma]$ fits $\varepsilon$ [by $\Rightarrow$ introduction, which ends 3].
 
 9 $H(\varepsilon)$ [by $\bigwedge$ introduction, which ends 2].
 
@@ -5636,9 +5746,9 @@ $\Theta.$
 > > >
 > > > > 14 **Suppose** $L$ fits $K :: \Theta,$ and that $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L.$
 > > > >
-> > > > 15 $L$ is $X :: L'$ for some term $X$ of the kind $K$ and some tuple $L'$ that fits $\Theta$ [by $\curlywedge$ elimination on the supposition 14, then definition of *fits*].
+> > > > 15 $L \doteq X :: L'$ for some term $X$ of the kind $K$ and some tuple $L'$ that fits $\Theta$ [by $\curlywedge$ elimination on the supposition 14, then definition of *fits*].
 > > > >
-> > > > > 16 **Some** term $X$ of the kind $K$ and some tuple $L'$ that fits $\Theta$ such that $L$ is $X :: L'.$
+> > > > > 16 **Some** term $X$ of the kind $K$ and some tuple $L'$ that fits $\Theta$ such that $L \doteq X :: L'.$
 > > > > >
 > > > > > 17 $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $X :: L'$ [by $\curlywedge$ elimination on the supposition 14 and on the choice in 16, then equality].
 > > > > >
@@ -5648,29 +5758,32 @@ $\Theta.$
 > > > > >
 > > > > > 20 $L'$ fits $\Theta,$ and $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L'$ [by $\curlywedge$ elimination on the choice in 16 and on 18, then $\curlywedge$ introduction].
 > > > > >
-> > > > > 21 If 20 is true, then $L'[\sigma]$ fits $\Theta$ [by $\bigwedge$ elimination, with $L'$ for $L,$ from the supposition 12].
+> > > > > 21 If $L'$ fits $\Theta,$ and $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L',$ then $L'[\sigma]$ fits $\Theta$ [by $\bigwedge$ elimination, with $L'$ for $L,$ from the supposition 12].
 > > > > >
 > > > > > 22 $L'[\sigma]$ fits $\Theta$ [by $\Rightarrow$ elimination, from 21 and 20].
 > > > > >
-> > > > > 23 $(X :: L')[\sigma]$ is $X[\sigma] :: L'[\sigma]$ [definition of $L[\sigma]$].
+> > > > > 23 $(X :: L')[\sigma] \doteq X[\sigma] :: L'[\sigma]$ [definition of $L[\sigma]$].
 > > > > >
-> > > > > 24 $L[\sigma]$ is $X[\sigma] :: L'[\sigma]$ [by $\curlywedge$ elimination on the choice in 16, then equality, from 23].
+> > > > > 24 $L[\sigma] \doteq X[\sigma] :: L'[\sigma]$ [by $\curlywedge$ elimination on the choice in 16, then equality, from 23].
 > > > > >
 > > > > > 25 $L[\sigma]$ fits $K :: \Theta$ [definition of *fits*, from 19, 22 and 24].
 > > > >
 > > > > 26 $L[\sigma]$ fits $K :: \Theta$ [by $\bigvee$ elimination on 15, twice, which ends 16. The letters $X$ and $L'$ are not free in this statement].
 > > >
-> > > 27 If the supposition 14 is true, then $L[\sigma]$ fits $K :: \Theta$ [by $\Rightarrow$ introduction, which ends 14].
+> > > 27 If $L$ fits $K :: \Theta,$ and $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L,$ then $L[\sigma]$ fits $K :: \Theta$ [by $\Rightarrow$ introduction, which ends 14].
 > >
 > > 28 $H(K :: \Theta)$ [by $\bigwedge$ introduction, which ends 13].
 >
-> 29 If $H(\Theta),$ then $H(K :: \Theta)$ [by $\Rightarrow$ introduction, which ends 12].
+> 29 $H(\Theta) \Rightarrow H(K :: \Theta)$ [by $\Rightarrow$ introduction, which ends 12].
 
-30 For every $K$ and every tuple $\Theta,$ if $H(\Theta),$ then $H(K :: \Theta)$ [by $\bigwedge$ introduction, which ends 11].
+30 $\bigwedge K\ \bigwedge \Theta\ (H(\Theta) \Rightarrow H(K :: \Theta))$ [by $\bigwedge$ introduction, which ends 11].
 
-31 $H(\Theta)$ for every tuple $\Theta$ [C2, from 9 and 30].
+31 $\bigwedge \Theta\ H(\Theta)$ [C2, from 9 and 30].
 
 32 This holds for every replacement $\sigma$ [by $\bigwedge$ introduction, which ends the scope of $\sigma$]. ∎
+
+*Approach.* Induction on components (C24). A letter is replaced by a term of its kind. For $F :: L,$ part 1 is used
+with the induction hypothesis.
 
 *Proof of part 2.* Let $\sigma$ be any replacement. The proof is by C24, where $H(Y)$ is the
 statement of part 2 for $Y.$
@@ -5681,23 +5794,23 @@ statement of part 2 for $Y.$
 > >
 > > > 3 **Suppose** $Y$ is a term.
 > > >
-> > > 4 $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [Definition 1.1, from the supposition 3].
+> > > 4 $Y\text{ is a letter for objects} \curlyvee \bigvee F\ \bigvee L\ Y \doteq F :: L$ [Definition 1.1, from the supposition 3].
 > > >
 > > > > 5 **Case** $Y$ is a letter for objects.
 > > > >
-> > > > 6 $\mathrm{lookup}(Y, \sigma)$ is $0,$ or for some $X,$ $\mathrm{lookup}(Y, \sigma)$ is $(Y, X),$ and $(Y, X)$ is a component of $\sigma$ [definition of *replacement*, and C27, part 3].
+> > > > 6 $\mathrm{lookup}(Y, \sigma) \doteq 0 \curlyvee \bigvee X\ (\mathrm{lookup}(Y, \sigma) \doteq (Y, X) \curlywedge (Y, X) \in \sigma)$ [definition of *replacement*, and C27, part 3].
 > > > >
-> > > > > 7 **Case** $\mathrm{lookup}(Y, \sigma)$ is $0.$
+> > > > > 7 **Case** $\mathrm{lookup}(Y, \sigma) \doteq 0.$
 > > > > >
-> > > > > 8 $Y[\sigma]$ is $Y$ [definition of $Y[\sigma],$ from the case 7].
+> > > > > 8 $Y[\sigma] \doteq Y$ [definition of $Y[\sigma],$ from the case 7].
 > > > > >
 > > > > > 9 $Y[\sigma]$ is a term of the same kind as $Y$ [equality, from 8 and the supposition 3].
 > > > >
-> > > > > 10 **Case** for some $X,$ $\mathrm{lookup}(Y, \sigma)$ is $(Y, X),$ and $(Y, X)$ is a component of $\sigma.$
+> > > > > 10 **Case** $\bigvee X\ (\mathrm{lookup}(Y, \sigma) \doteq (Y, X) \curlywedge (Y, X) \in \sigma).$
 > > > > >
-> > > > > > 11 **Some** $X$ such that $\mathrm{lookup}(Y, \sigma)$ is $(Y, X),$ and $(Y, X)$ is a component of $\sigma.$
+> > > > > > 11 **Some** $X$ such that $\mathrm{lookup}(Y, \sigma) \doteq (Y, X) \curlywedge (Y, X) \in \sigma.$
 > > > > > >
-> > > > > > 12 $Y[\sigma]$ is $X$ [by $\curlywedge$ elimination on the choice in 11, then definition of $Y[\sigma]$].
+> > > > > > 12 $Y[\sigma] \doteq X$ [by $\curlywedge$ elimination on the choice in 11, then definition of $Y[\sigma]$].
 > > > > > >
 > > > > > > 13 $X$ is a term of the same kind as $Y$ [by $\curlywedge$ elimination on the choice in 11, then definition of *replacement*].
 > > > > > >
@@ -5707,9 +5820,9 @@ statement of part 2 for $Y.$
 > > > >
 > > > > 16 $Y[\sigma]$ is a term of the same kind as $Y$ [by $\curlyvee$ elimination on 6, which ends 7 and 10].
 > > >
-> > > > 17 **Case** $Y$ is $F :: L$ for some $F$ and $L.$
+> > > > 17 **Case** $\bigvee F\ \bigvee L\ Y \doteq F :: L.$
 > > > >
-> > > > > 18 **Some** $F$ and $L$ such that $Y$ is $F :: L.$
+> > > > > 18 **Some** $F$ and $L$ such that $Y \doteq F :: L.$
 > > > > >
 > > > > > 19 $L$ fits the domain of $F$ [C36, part 3, from the supposition 3 and the choice in 18].
 > > > > >
@@ -5719,9 +5832,9 @@ statement of part 2 for $Y.$
 > > > > > >
 > > > > > > 22 $Z$ is a tuple [Definition 1.1, from above].
 > > > > > >
-> > > > > > 23 $Z$ is a component of $F :: L$ [C22, part 2, from 20], so $Z$ is a component of $Y$ [equality, from the choice in 18].
+> > > > > > 23 $Z \in F :: L$ [C22, part 2, from 20], so $Z \in Y$ [equality, from the choice in 18].
 > > > > > >
-> > > > > > 24 If $Z$ is a term, then $Z[\sigma]$ is a term of the same kind as $Z$ [by $\bigwedge$ elimination, from the supposition 2, 22 and 23].
+> > > > > > 24 $Z\text{ is a term} \Rightarrow Z[\sigma]\text{ is a term of the same kind as }Z$ [by $\bigwedge$ elimination, from the supposition 2, 22 and 23].
 > > > > > >
 > > > > > > 25 $Z[\sigma]$ is a term of the same kind as $Z$ [by $\Rightarrow$ elimination, from 24 and 21].
 > > > > >
@@ -5825,7 +5938,7 @@ argument and the value are numbers:
 
 $$\mathrm{pred}(0) = 0 \qquad\qquad \mathrm{pred}(k\texttt{+1}) = k$$
 
-For example, $\mathrm{pred}(2)$ is $1.$ This is the second equation with $1$ for $k,$ because $2$ is
+For example, $\mathrm{pred}(2) \doteq 1.$ This is the second equation with $1$ for $k,$ because $2$ is
 $1\texttt{+1}.$
 
 **Example.** The value of $\mathrm{index}$ is the number of a symbol, and $0$ if the symbol has no
@@ -5840,7 +5953,7 @@ defining equations. The last row stands for twelve of them, one for each symbol 
 | $\mathrm{index}(\mathsf r_k)$ | $k$ |
 | $\mathrm{index}(p),$ for each symbol $p$ without a number | $0$ |
 
-For example, $\mathrm{index}(\mathsf v_3)$ is $3,$ and $\mathrm{index}(\lambda)$ is $0.$
+For example, $\mathrm{index}(\mathsf v_3) \doteq 3,$ and $\mathrm{index}(\lambda) \doteq 0.$
 
 #### 1.1.8.4 Definition by recursion
 
@@ -5907,9 +6020,9 @@ would be $n\texttt{+1}.$
 the assignment that gives the components of $M$ to the letters in $L,$ in the same order. It is defined by C21, with
 $M$ as the second argument, and has a value for all $L$ and $M$:
 
-- $[\varepsilon \mapsto M]$ is $\varepsilon.$
-- $[X :: L \mapsto \varepsilon]$ is $\varepsilon.$
-- $[X :: L \mapsto Y :: M]$ is $(X, Y) :: [L \mapsto M]$ if $Y$ is an object of the kind of $X.$ If it is not, it is $[L \mapsto M].$
+- $[\varepsilon \mapsto M] \doteq \varepsilon.$
+- $[X :: L \mapsto \varepsilon] \doteq \varepsilon.$
+- $[X :: L \mapsto Y :: M] \doteq (X, Y) :: [L \mapsto M]$ if $Y$ is an object of the kind of $X.$ If it is not, it is $[L \mapsto M].$
 
 The second case and the last half of the third case are never needed. They make sure that the value is always an
 assignment [C38, part 1].
@@ -5918,11 +6031,11 @@ assignment [C38, part 1].
 symbols have already been defined. For each defining equation, $X$ is its right side. The following says what
 $\hat F(M)$ is for every tuple $M$ that matches the domain of $F.$
 
-*Explicit definition.* Let $F :: L$ be the left side. $\hat F(M)$ is $X^\alpha,$ where $\alpha$ is
+*Explicit definition.* Let $F :: L$ be the left side. $\hat F(M) \doteq X^\alpha,$ where $\alpha$ is
 $[L \mapsto M].$
 
 *Definition by cases or by recursion.* The arguments on each left side are $L_1 \frown (Z :: L_2),$ where $Z$ is
-the case argument or recursion argument, and $L_1$ and $L_2$ are tuples of letters. $L$ is $L_1 \frown L_2.$ Let $K$
+the case argument or recursion argument, and $L_1$ and $L_2$ are tuples of letters. $L \doteq L_1 \frown L_2.$ Let $K$
 be the kind of $Z,$ and let $\Theta_1$ and $\Theta_2$ be the tuples of the kinds of the letters in $L_1$ and $L_2.$
 The domain of $F$ is $\Theta_1 \frown (K :: \Theta_2)$ [C36, part 3, and C27, part 7]. That $N$ is *a tuple of objects
 of the kinds of the other arguments* means that it matches $\Theta_1 \frown \Theta_2.$
@@ -5951,25 +6064,28 @@ a number, and $\hat F\langle s', (L'')^\alpha \rangle$ for a list [C27, part 9].
 *Why this is a definition.* $\hat F\langle q, N \rangle$ is $D(q, N)$ in the sense of C29, with $N$ as the second argument. The
 *questions* for $n\texttt{+1}$ and $N,$ and for $p' :: s'$ and $N,$ are the tuples $(L'')^\alpha,$ one for each recursive call in
 $X.$ There are finitely many of them, and they form the tuple $Q(n, N),$ or $Q_2(p', s', N).$ For lists, no value
-$D(p', N')$ is needed, so $Q_1(p', s', N)$ is $\varepsilon.$ $R$ is the value $X^\alpha.$ It is calculated by the clauses that define $Y^\alpha$
+$D(p', N')$ is needed, so $Q_1(p', s', N) \doteq \varepsilon.$ $R$ is the value $X^\alpha.$ It is calculated by the clauses that define $Y^\alpha$
 (§1.1.7.5), and the value of each recursive call is looked up in the table of the values for the questions. If $q$ or $N$
-does not have the form that is required here, then $D(q, N)$ is $0.$
+does not have the form that is required here, then $D(q, N) \doteq 0.$
 
 #### 1.1.8.7 Values have the right kind
 
-**Terms in a term.** That a term $Z$ *stands in* a term $Y$ is defined as for letters: $Z$ is $Y,$ or $Y$ is
+**Terms in a term.** That a term $Z$ *stands in* a term $Y$ is defined as for letters: $Z \doteq Y,$ or $Y$ is
 $F :: L,$ and $Z$ stands in a component of $L.$
 
-**C38 (values have the right kind).** $V(F)$ means: if $M$ matches the domain of $F,$ then $\hat F(M)$ is an
-object of the kind of the codomain of $F.$
+**C38 (the value of a term is an object of the kind of the term).** $V(F)$ means: if $M$ matches the domain of $F,$
+then $\hat F(M)$ is an object of the kind of the codomain of $F.$
 
-1. If $L$ is a tuple of letters for objects, then $[L \mapsto M]$ is an assignment for every tuple $M.$
-2. Let $D(Z)$ be the kind of $Z$ for every term $Z,$ and $\bar D$ as in C26. If $M$ matches $\bar D(L) \frown (K :: \Theta),$ then for some object $q$ of the kind $K$ and some tuple $N$ that matches $\bar D(L) \frown \Theta,$ $\mathrm{split}(L, M)$ is $(q, N).$
-3. Let $Y$ be a term, and $\alpha$ an assignment. Suppose that for every term $F' :: L$ that stands in $Y,$ if $L^\alpha$ matches the domain of $F',$ then $\hat F'(L^\alpha)$ is an object of the kind of the codomain of $F'.$ Then $Y^\alpha$ is an object of the kind of $Y.$
-4. $V(F)$ for every *given* function symbol $F.$
-5. If $F$ is introduced by a function definition, and $V(F')$ for every earlier function symbol $F',$ then $V(F).$
-6. $V(F)$ for every function symbol $F.$
-7. For every assignment $\alpha,$ $Y^\alpha$ is an object of the kind of $Y$ for every term $Y,$ and $L^\alpha$ matches the domain of $F$ for every term $F :: L.$
+1. *Giving objects to letters gives an assignment:* If $L$ is a tuple of letters for objects, then $[L \mapsto M]$ is an assignment for every tuple $M.$
+2. *A split takes out the case argument:* Let $D(Z)$ be the kind of $Z$ for every term $Z,$ and $\bar D$ as in C26. If $M$ matches $\bar D(L) \frown (K :: \Theta),$ then $\mathrm{split}(L, M) \doteq (q, N)$ for some object $q$ of the kind $K$ and some tuple $N$ that matches $\bar D(L) \frown \Theta.$
+3. *A term has a value of its kind if its function symbols have:* Let $Y$ be a term, and $\alpha$ an assignment. Suppose that for every term $F' :: L$ that stands in $Y,$ if $L^\alpha$ matches the domain of $F',$ then $\hat F'(L^\alpha)$ is an object of the kind of the codomain of $F'.$ Then $Y^\alpha$ is an object of the kind of $Y.$
+4. *Given function symbols:* $V(F)$ for every *given* function symbol $F.$
+5. *Introduced function symbols:* If $F$ is introduced by a function definition, and $V(F')$ for every earlier function symbol $F',$ then $V(F).$
+6. *All function symbols:* $V(F)$ for every function symbol $F.$
+7. *All terms:* For every assignment $\alpha,$ $Y^\alpha$ is an object of the kind of $Y$ for every term $Y,$ and $L^\alpha$ matches the domain of $F$ for every term $F :: L.$
+
+*Approach.* Induction on $L$ with C2, for all $M$ at once. Each step adds at most one pair of a letter and an object of its
+kind.
 
 *Proof of part 1.* By C2, where $H(L)$ is: if every component of $L$ is a letter for objects, then $[L \mapsto M]$ is an
 assignment for every tuple $M.$
@@ -5978,13 +6094,13 @@ assignment for every tuple $M.$
 
 > 2 **Any** tuple $M.$
 >
-> 3 $[\varepsilon \mapsto M]$ is $\varepsilon$ [definition of $[L \mapsto M]$].
+> 3 $[\varepsilon \mapsto M] \doteq \varepsilon$ [definition of $[L \mapsto M]$].
 >
 > 4 $\varepsilon$ is an assignment [definition of *assignment*, and C23, part 1].
 >
 > 5 $[\varepsilon \mapsto M]$ is an assignment [equality, from 3 and 4].
 
-6 $[\varepsilon \mapsto M]$ is an assignment for every tuple $M$ [by $\bigwedge$ introduction, which ends 2].
+6 $\bigwedge M\ [\varepsilon \mapsto M]\text{ is an assignment}$ [by $\bigwedge$ introduction, which ends 2].
 
 7 $H(\varepsilon)$ [by $\Rightarrow$ introduction, from above].
 
@@ -5998,41 +6114,41 @@ assignment for every tuple $M.$
 > > >
 > > > 12 $X$ is a letter for objects, and every component of $L$ is a letter for objects [C23, part 2, from left to right, from the supposition 11].
 > > >
-> > > 13 $[L \mapsto M]$ is an assignment for every tuple $M$ [by $\curlywedge$ elimination on 12, then $\Rightarrow$ elimination, from the supposition 10].
+> > > 13 $\bigwedge M\ [L \mapsto M]\text{ is an assignment}$ [by $\curlywedge$ elimination on 12, then $\Rightarrow$ elimination, from the supposition 10].
 > > >
 > > > > 14 **Any** tuple $M.$
 > > > >
-> > > > 15 $M$ is $\varepsilon,$ or $M$ is $Y :: M'$ for some $Y$ and $M'$ [C3].
+> > > > 15 $M \doteq \varepsilon \curlyvee \bigvee Y\ \bigvee M'\ M \doteq Y :: M'$ [C3].
 > > > >
-> > > > > 16 **Case** $M$ is $\varepsilon.$
+> > > > > 16 **Case** $M \doteq \varepsilon.$
 > > > > >
-> > > > > 17 $[X :: L \mapsto M]$ is $\varepsilon$ [definition of $[L \mapsto M],$ from the case 16].
+> > > > > 17 $[X :: L \mapsto M] \doteq \varepsilon$ [definition of $[L \mapsto M],$ from the case 16].
 > > > > >
 > > > > > 18 $\varepsilon$ is an assignment [definition of *assignment*, and C23, part 1].
 > > > > >
 > > > > > 19 $[X :: L \mapsto M]$ is an assignment [equality, from 17 and 18].
 > > > >
-> > > > > 20 **Case** $M$ is $Y :: M'$ for some $Y$ and $M'.$
+> > > > > 20 **Case** $\bigvee Y\ \bigvee M'\ M \doteq Y :: M'.$
 > > > > >
-> > > > > > 21 **Some** $Y$ and $M'$ such that $M$ is $Y :: M'.$
+> > > > > > 21 **Some** $Y$ and $M'$ such that $M \doteq Y :: M'.$
 > > > > > >
 > > > > > > 22 $[L \mapsto M']$ is an assignment [by $\bigwedge$ elimination, with $M'$ for $M,$ from 13].
 > > > > > >
-> > > > > > 23 $Y$ is an object of the kind of $X,$ or $Y$ is not an object of the kind of $X$ [C6, because *of the kind* is defined by recursion (§1.1.5.7)].
+> > > > > > 23 $Y\text{ is an object of the kind of }X \curlyvee \sim\negthinspace (Y\text{ is an object of the kind of }X)$ [C6, because *of the kind* is defined by recursion (§1.1.5.7)].
 > > > > > >
 > > > > > > > 24 **Case** $Y$ is an object of the kind of $X.$
 > > > > > > >
-> > > > > > > 25 $[X :: L \mapsto M]$ is $(X, Y) :: [L \mapsto M']$ [definition of $[L \mapsto M],$ from the choice in 21 and the case 24].
+> > > > > > > 25 $[X :: L \mapsto M] \doteq (X, Y) :: [L \mapsto M']$ [definition of $[L \mapsto M],$ from the choice in 21 and the case 24].
 > > > > > > >
-> > > > > > > 26 $X$ is a letter for objects, and $Y$ is an object of the kind of $X$ [by $\curlywedge$ elimination on 12, then $\curlywedge$ introduction, from the case 24].
+> > > > > > > 26 $X\text{ is a letter for objects} \curlywedge Y\text{ is an object of the kind of }X$ [by $\curlywedge$ elimination on 12, then $\curlywedge$ introduction, from the case 24].
 > > > > > > >
 > > > > > > > 27 $(X, Y) :: [L \mapsto M']$ is an assignment [definition of *assignment*, and C23, part 2, from right to left, from 26 and 22].
 > > > > > > >
 > > > > > > > 28 $[X :: L \mapsto M]$ is an assignment [equality, from 25 and 27].
 > > > > > >
-> > > > > > > 29 **Case** $Y$ is not an object of the kind of $X.$
+> > > > > > > 29 **Case** $\sim\negthinspace (Y\text{ is an object of the kind of }X).$
 > > > > > > >
-> > > > > > > 30 $[X :: L \mapsto M]$ is $[L \mapsto M']$ [definition of $[L \mapsto M],$ from the choice in 21 and the case 29].
+> > > > > > > 30 $[X :: L \mapsto M] \doteq [L \mapsto M']$ [definition of $[L \mapsto M],$ from the choice in 21 and the case 29].
 > > > > > > >
 > > > > > > > 31 $[X :: L \mapsto M]$ is an assignment [equality, from 22 and 30].
 > > > > > >
@@ -6042,33 +6158,36 @@ assignment for every tuple $M.$
 > > > >
 > > > > 34 $[X :: L \mapsto M]$ is an assignment [by $\curlyvee$ elimination on 15, which ends 16 and 20].
 > > >
-> > > 35 $[X :: L \mapsto M]$ is an assignment for every tuple $M$ [by $\bigwedge$ introduction, which ends 14].
+> > > 35 $\bigwedge M\ [X :: L \mapsto M]\text{ is an assignment}$ [by $\bigwedge$ introduction, which ends 14].
 > >
 > > 36 $H(X :: L)$ [by $\Rightarrow$ introduction, which ends 11].
 >
-> 37 If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, which ends 10].
+> 37 $H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, which ends 10].
 
-38 For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, which ends 9].
+38 $\bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, which ends 9].
 
-39 $H(L)$ for every tuple $L$ [C2, from 7 and 38]. ∎
+39 $\bigwedge L\ H(L)$ [C2, from 7 and 38]. ∎
+
+*Approach.* Induction on $L$ with C2, for all $M$ at once. The split goes past one component of $M$ for each component
+of $L.$
 
 *Proof of part 2.* Let $K$ be any kind and $\Theta$ any tuple. By C2, where $H(L)$ is: for every $M,$ if $M$ matches
 $\bar D(L) \frown (K :: \Theta),$ then the assertion for $L$ and $M.$ This assertion means: for some object $q$ of the
-kind $K$ and some tuple $N$ that matches $\bar D(L) \frown \Theta,$ $\mathrm{split}(L, M)$ is $(q, N).$
+kind $K$ and some tuple $N$ that matches $\bar D(L) \frown \Theta,$ $\mathrm{split}(L, M) \doteq (q, N).$
 
 1 *Base.*
 
 > 2 **Any** tuple $M$ that matches $\bar D(\varepsilon) \frown (K :: \Theta).$
 >
-> 3 $\bar D(\varepsilon) \frown (K :: \Theta)$ is $K :: \Theta,$ and $\bar D(\varepsilon) \frown \Theta$ is $\Theta$ [definition of $\bar D$ and of $L \frown M$].
+> 3 $\bar D(\varepsilon) \frown (K :: \Theta) \doteq K :: \Theta \curlywedge \bar D(\varepsilon) \frown \Theta \doteq \Theta$ [definition of $\bar D$ and of $L \frown M$].
 >
 > 4 $M$ matches $K :: \Theta$ [by $\curlywedge$ elimination on 3, then equality, from 2].
 >
-> 5 $M$ is $q :: N$ for some object $q$ of the kind $K$ and some tuple $N$ that matches $\Theta$ [definition of *matches*, from above].
+> 5 $M \doteq q :: N$ for some object $q$ of the kind $K$ and some tuple $N$ that matches $\Theta$ [definition of *matches*, from above].
 >
-> > 6 **Some** object $q$ of the kind $K$ and some tuple $N$ that matches $\Theta$ such that $M$ is $q :: N.$
+> > 6 **Some** object $q$ of the kind $K$ and some tuple $N$ that matches $\Theta$ such that $M \doteq q :: N.$
 > >
-> > 7 $\mathrm{split}(\varepsilon, M)$ is $(q, N)$ [by $\curlywedge$ elimination on the choice in 6, then definition of $\mathrm{split}$].
+> > 7 $\mathrm{split}(\varepsilon, M) \doteq (q, N)$ [by $\curlywedge$ elimination on the choice in 6, then definition of $\mathrm{split}$].
 > >
 > > 8 $N$ matches $\bar D(\varepsilon) \frown \Theta$ [by $\curlywedge$ elimination on 3 and on the choice in 6, then equality].
 > >
@@ -6086,23 +6205,23 @@ kind $K$ and some tuple $N$ that matches $\bar D(L) \frown \Theta,$ $\mathrm{spl
 > >
 > > > 15 **Any** tuple $M$ that matches $\bar D(X :: L) \frown (K :: \Theta).$
 > > >
-> > > 16 $\bar D(X :: L) \frown (K :: \Theta)$ is $D(X) :: (\bar D(L) \frown (K :: \Theta))$ [definition of $\bar D$ and of $L \frown M$].
+> > > 16 $\bar D(X :: L) \frown (K :: \Theta) \doteq D(X) :: (\bar D(L) \frown (K :: \Theta))$ [definition of $\bar D$ and of $L \frown M$].
 > > >
 > > > 17 $M$ matches $D(X) :: (\bar D(L) \frown (K :: \Theta))$ [equality, from 15 and 16].
 > > >
-> > > 18 $M$ is $p :: M'$ for some object $p$ of the kind $D(X)$ and some tuple $M'$ that matches $\bar D(L) \frown (K :: \Theta)$ [definition of *matches*, from above].
+> > > 18 $M \doteq p :: M'$ for some object $p$ of the kind $D(X)$ and some tuple $M'$ that matches $\bar D(L) \frown (K :: \Theta)$ [definition of *matches*, from above].
 > > >
-> > > > 19 **Some** object $p$ of the kind $D(X)$ and some tuple $M'$ that matches $\bar D(L) \frown (K :: \Theta)$ such that $M$ is $p :: M'.$
+> > > > 19 **Some** object $p$ of the kind $D(X)$ and some tuple $M'$ that matches $\bar D(L) \frown (K :: \Theta)$ such that $M \doteq p :: M'.$
 > > > >
 > > > > 20 The assertion for $L$ and $M'$ [by $\curlywedge$ elimination on the choice in 19, then $\bigwedge$ elimination, with $M'$ for $M,$ from the supposition 14].
 > > > >
-> > > > > 21 **Some** object $q$ of the kind $K$ and some tuple $N$ that matches $\bar D(L) \frown \Theta$ such that $\mathrm{split}(L, M')$ is $(q, N).$
+> > > > > 21 **Some** object $q$ of the kind $K$ and some tuple $N$ that matches $\bar D(L) \frown \Theta$ such that $\mathrm{split}(L, M') \doteq (q, N).$
 > > > > >
-> > > > > 22 $\mathrm{split}(X :: L, M)$ is $(q, p :: N)$ [by $\curlywedge$ elimination on the choice in 19 and on the choice in 21, then definition of $\mathrm{split}$].
+> > > > > 22 $\mathrm{split}(X :: L, M) \doteq (q, p :: N)$ [by $\curlywedge$ elimination on the choice in 19 and on the choice in 21, then definition of $\mathrm{split}$].
 > > > > >
 > > > > > 23 $p :: N$ matches $D(X) :: (\bar D(L) \frown \Theta)$ [by $\curlywedge$ elimination on the choice in 19 and on the choice in 21, then definition of *matches*].
 > > > > >
-> > > > > 24 $\bar D(X :: L) \frown \Theta$ is $D(X) :: (\bar D(L) \frown \Theta)$ [definition of $\bar D$ and of $L \frown M$].
+> > > > > 24 $\bar D(X :: L) \frown \Theta \doteq D(X) :: (\bar D(L) \frown \Theta)$ [definition of $\bar D$ and of $L \frown M$].
 > > > > >
 > > > > > 25 $p :: N$ matches $\bar D(X :: L) \frown \Theta$ [equality, from 23 and 24].
 > > > > >
@@ -6114,13 +6233,16 @@ kind $K$ and some tuple $N$ that matches $\bar D(L) \frown \Theta,$ $\mathrm{spl
 > >
 > > 29 $H(X :: L)$ [by $\bigwedge$ introduction, which ends 15].
 >
-> 30 If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, which ends 14].
+> 30 $H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, which ends 14].
 
-31 For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, which ends 13].
+31 $\bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, which ends 13].
 
-32 $H(L)$ for every tuple $L$ [C2, from 11 and 31].
+32 $\bigwedge L\ H(L)$ [C2, from 11 and 31].
 
 33 This holds for every kind $K$ and every tuple $\Theta$ [by $\bigwedge$ introduction, which ends the scope of $K$ and $\Theta$]. ∎
+
+*Approach.* Induction on components (C24). The supposition is used for the term itself, and it holds for the terms
+that stand in it.
 
 *Proof of part 3.* Let $\alpha$ be any assignment. The proof is by C24, where $H(Y)$ is the statement of part 3 for
 $Y.$ "The supposition of part 3" is its second sentence.
@@ -6131,13 +6253,13 @@ $Y.$ "The supposition of part 3" is its second sentence.
 > >
 > > > 3 **Suppose** $Y$ is a term, and that the supposition of part 3 is true for $Y.$
 > > >
-> > > 4 $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [by $\curlywedge$ elimination on the supposition 3, then Definition 1.1].
+> > > 4 $Y\text{ is a letter for objects} \curlyvee \bigvee F\ \bigvee L\ Y \doteq F :: L$ [by $\curlywedge$ elimination on the supposition 3, then Definition 1.1].
 > > >
 > > > > 5 **Case** $Y$ is a letter for objects.
 > > > >
-> > > > 6 $\mathrm{lookup}(Y, \alpha)$ is $0,$ or for some $X,$ $\mathrm{lookup}(Y, \alpha)$ is $(Y, X),$ and $(Y, X)$ is a component of $\alpha$ [definition of *assignment*, and C27, part 3].
+> > > > 6 $\mathrm{lookup}(Y, \alpha) \doteq 0 \curlyvee \bigvee X\ (\mathrm{lookup}(Y, \alpha) \doteq (Y, X) \curlywedge (Y, X) \in \alpha)$ [definition of *assignment*, and C27, part 3].
 > > > >
-> > > > > 7 **Case** $\mathrm{lookup}(Y, \alpha)$ is $0.$
+> > > > > 7 **Case** $\mathrm{lookup}(Y, \alpha) \doteq 0.$
 > > > > >
 > > > > > 8 $0$ is a number [N1].
 > > > > >
@@ -6147,11 +6269,11 @@ $Y.$ "The supposition of part 3" is its second sentence.
 > > > > >
 > > > > > 11 $Y^\alpha$ is an object of the kind of $Y$ [definition of $Y^\alpha,$ from the case 7, 8, 9 and 10].
 > > > >
-> > > > > 12 **Case** for some $X,$ $\mathrm{lookup}(Y, \alpha)$ is $(Y, X),$ and $(Y, X)$ is a component of $\alpha.$
+> > > > > 12 **Case** $\bigvee X\ (\mathrm{lookup}(Y, \alpha) \doteq (Y, X) \curlywedge (Y, X) \in \alpha).$
 > > > > >
-> > > > > > 13 **Some** $X$ such that $\mathrm{lookup}(Y, \alpha)$ is $(Y, X),$ and $(Y, X)$ is a component of $\alpha.$
+> > > > > > 13 **Some** $X$ such that $\mathrm{lookup}(Y, \alpha) \doteq (Y, X) \curlywedge (Y, X) \in \alpha.$
 > > > > > >
-> > > > > > 14 $Y^\alpha$ is $X$ [by $\curlywedge$ elimination on the choice in 13, then definition of $Y^\alpha$].
+> > > > > > 14 $Y^\alpha \doteq X$ [by $\curlywedge$ elimination on the choice in 13, then definition of $Y^\alpha$].
 > > > > > >
 > > > > > > 15 $X$ is an object of the kind of $Y$ [by $\curlywedge$ elimination on the choice in 13, then definition of *assignment*].
 > > > > > >
@@ -6161,9 +6283,9 @@ $Y.$ "The supposition of part 3" is its second sentence.
 > > > >
 > > > > 18 $Y^\alpha$ is an object of the kind of $Y$ [by $\curlyvee$ elimination on 6, which ends 7 and 12].
 > > >
-> > > > 19 **Case** $Y$ is $F :: L$ for some $F$ and $L.$
+> > > > 19 **Case** $\bigvee F\ \bigvee L\ Y \doteq F :: L.$
 > > > >
-> > > > > 20 **Some** $F$ and $L$ such that $Y$ is $F :: L.$
+> > > > > 20 **Some** $F$ and $L$ such that $Y \doteq F :: L.$
 > > > > >
 > > > > > 21 $L$ fits the domain of $F$ [by $\curlywedge$ elimination on the supposition 3, then C36, part 3, from the choice in 20].
 > > > > >
@@ -6179,15 +6301,15 @@ $Y.$ "The supposition of part 3" is its second sentence.
 > > > > > > >
 > > > > > > > 27 $F' :: L'$ stands in $Y$ [by $\bigwedge$ elimination, from 25 and 26].
 > > > > > > >
-> > > > > > > 28 If $L'^\alpha$ matches the domain of $F',$ then $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\curlywedge$ elimination on the supposition 3, then $\bigwedge$ elimination, from 27].
+> > > > > > > 28 $L'^\alpha\text{ matches the domain of }F' \Rightarrow \hat F'(L'^\alpha)\text{ is an object of the kind of the codomain of }F'$ [by $\curlywedge$ elimination on the supposition 3, then $\bigwedge$ elimination, from 27].
 > > > > > >
 > > > > > > 29 The supposition of part 3 is true for $Z$ [by $\bigwedge$ introduction, which ends 26].
 > > > > > >
 > > > > > > 30 $Z$ is a term, and the supposition of part 3 is true for $Z$ [by $\curlywedge$ introduction, from 23 and 29].
 > > > > > >
-> > > > > > 31 $Z$ is a component of $F :: L$ [C22, part 2, from 22], so $Z$ is a component of $Y$ [equality, from the choice in 20].
+> > > > > > 31 $Z \in F :: L$ [C22, part 2, from 22], so $Z \in Y$ [equality, from the choice in 20].
 > > > > > >
-> > > > > > 32 If 30 is true, then $Z^\alpha$ is an object of the kind of $Z$ [by $\bigwedge$ elimination, from the supposition 2, 24 and 31].
+> > > > > > 32 If $Z$ is a term, and the supposition of part 3 is true for $Z,$ then $Z^\alpha$ is an object of the kind of $Z$ [by $\bigwedge$ elimination, from the supposition 2, 24 and 31].
 > > > > > >
 > > > > > > 33 $Z^\alpha$ is an object of the kind of $Z$ [by $\Rightarrow$ elimination, from 32 and 30].
 > > > > >
@@ -6195,7 +6317,7 @@ $Y.$ "The supposition of part 3" is its second sentence.
 > > > > >
 > > > > > 35 $L^\alpha$ matches the domain of $F$ [the steps of C37, part 1, with $L^\alpha$ for $L[\sigma],$ *object* for *term*, and *matches* for *fits* in what is said about $L^\alpha,$ from 21 and 34].
 > > > > >
-> > > > > 36 If $L^\alpha$ matches the domain of $F,$ then $\hat F(L^\alpha)$ is an object of the kind of the codomain of $F$ [by $\curlywedge$ elimination on the supposition 3, then $\bigwedge$ elimination, because $Y$ stands in $Y$].
+> > > > > 36 $L^\alpha\text{ matches the domain of }F \Rightarrow \hat F(L^\alpha)\text{ is an object of the kind of the codomain of }F$ [by $\curlywedge$ elimination on the supposition 3, then $\bigwedge$ elimination, because $Y$ stands in $Y$].
 > > > > >
 > > > > > 37 $\hat F(L^\alpha)$ is an object of the kind of the codomain of $F$ [by $\Rightarrow$ elimination, from 36 and 35].
 > > > > >
@@ -6215,6 +6337,8 @@ $Y.$ "The supposition of part 3" is its second sentence.
 
 45 This holds for every assignment $\alpha$ [by $\bigwedge$ introduction, which ends the scope of $\alpha$]. ∎
 
+*Approach.* Each row of the table is gone through. The value is known in each of them.
+
 *Proof of part 4.* The cases are the six rows of the table in §1.1.7.2. Let $F$ be any *given* function symbol, and
 let $M$ be any tuple that matches the domain of $F.$
 
@@ -6222,7 +6346,7 @@ let $M$ be any tuple that matches the domain of $F.$
 
 > 2 **Case** it is $0.$
 >
-> 3 $\hat F(M)$ is $0,$ and the codomain of $F$ is number [the table in §1.1.7.2, from the case 2].
+> 3 $\hat F(M) \doteq 0,$ and the codomain of $F$ is number [the table in §1.1.7.2, from the case 2].
 >
 > 4 $0$ is a number [N1].
 >
@@ -6236,7 +6360,7 @@ let $M$ be any tuple that matches the domain of $F.$
 
 > 9 **Case** it is $\varepsilon.$
 >
-> 10 $\hat F(M)$ is $\varepsilon,$ and the codomain of $F$ is list of $K$ for some kind $K$ [the table in §1.1.7.2, from the case 9].
+> 10 $\hat F(M) \doteq \varepsilon,$ and the codomain of $F$ is list of $K$ for some kind $K$ [the table in §1.1.7.2, from the case 9].
 >
 > > 11 **Some** kind $K$ such that the codomain of $F$ is list of $K.$
 > >
@@ -6252,15 +6376,15 @@ let $M$ be any tuple that matches the domain of $F.$
 >
 > 17 $M$ matches $(\text{number})$ [by $\curlywedge$ elimination on 16, then equality, from the introduction of $M$].
 >
-> 18 $M$ is $n :: M'$ for some number $n$ and some tuple $M'$ that matches $\varepsilon$ [definition of *matches*, from above].
+> 18 $M \doteq n :: M'$ for some number $n$ and some tuple $M'$ that matches $\varepsilon$ [definition of *matches*, from above].
 >
-> > 19 **Some** number $n$ and some tuple $M'$ that matches $\varepsilon$ such that $M$ is $n :: M'.$
+> > 19 **Some** number $n$ and some tuple $M'$ that matches $\varepsilon$ such that $M \doteq n :: M'.$
 > >
-> > 20 $M'$ is $\varepsilon$ [by $\curlywedge$ elimination on the choice in 19, then definition of *matches*].
+> > 20 $M' \doteq \varepsilon$ [by $\curlywedge$ elimination on the choice in 19, then definition of *matches*].
 > >
-> > 21 $M$ is $(n)$ [by $\curlywedge$ elimination on the choice in 19, then equality, from 20].
+> > 21 $M \doteq (n)$ [by $\curlywedge$ elimination on the choice in 19, then equality, from 20].
 > >
-> > 22 $\hat F(M)$ is $n\texttt{+1}$ [the table in §1.1.7.2, from the case 15 and 21].
+> > 22 $\hat F(M) \doteq n\texttt{+1}$ [the table in §1.1.7.2, from the case 15 and 21].
 > >
 > > 23 $n\texttt{+1}$ is a number [by $\curlywedge$ elimination on the choice in 19, then N1].
 > >
@@ -6280,21 +6404,21 @@ let $M$ be any tuple that matches the domain of $F.$
 > >
 > > 31 $M$ matches $(K, \text{list of } K)$ [by $\curlywedge$ elimination on the choice in 30, then equality, from the introduction of $M$].
 > >
-> > 32 $M$ is $p :: M'$ for some object $p$ of the kind $K$ and some tuple $M'$ that matches $(\text{list of } K)$ [definition of *matches*, from above].
+> > 32 $M \doteq p :: M'$ for some object $p$ of the kind $K$ and some tuple $M'$ that matches $(\text{list of } K)$ [definition of *matches*, from above].
 > >
-> > > 33 **Some** object $p$ of the kind $K$ and some tuple $M'$ that matches $(\text{list of } K)$ such that $M$ is $p :: M'.$
+> > > 33 **Some** object $p$ of the kind $K$ and some tuple $M'$ that matches $(\text{list of } K)$ such that $M \doteq p :: M'.$
 > > >
-> > > 34 $M'$ is $s :: M''$ for some list $s$ of $K$ and some tuple $M''$ that matches $\varepsilon$ [by $\curlywedge$ elimination on the choice in 33, then definition of *matches*].
+> > > 34 $M' \doteq s :: M''$ for some list $s$ of $K$ and some tuple $M''$ that matches $\varepsilon$ [by $\curlywedge$ elimination on the choice in 33, then definition of *matches*].
 > > >
-> > > > 35 **Some** list $s$ of $K$ and some tuple $M''$ that matches $\varepsilon$ such that $M'$ is $s :: M''.$
+> > > > 35 **Some** list $s$ of $K$ and some tuple $M''$ that matches $\varepsilon$ such that $M' \doteq s :: M''.$
 > > > >
-> > > > 36 $M''$ is $\varepsilon$ [by $\curlywedge$ elimination on the choice in 35, then definition of *matches*].
+> > > > 36 $M'' \doteq \varepsilon$ [by $\curlywedge$ elimination on the choice in 35, then definition of *matches*].
 > > > >
-> > > > 37 $M$ is $(p, s)$ [by $\curlywedge$ elimination on the choice in 33 and on the choice in 35, then equality, from 36].
+> > > > 37 $M \doteq (p, s)$ [by $\curlywedge$ elimination on the choice in 33 and on the choice in 35, then equality, from 36].
 > > > >
-> > > > 38 $\hat F(M)$ is $p :: s$ [the table in §1.1.7.2, from the case 28 and 37].
+> > > > 38 $\hat F(M) \doteq p :: s$ [the table in §1.1.7.2, from the case 28 and 37].
 > > > >
-> > > > 39 $p$ is of the kind $K,$ and $s$ is a list of $K$ [by $\curlywedge$ elimination on the choice in 33 and on the choice in 35, then $\curlywedge$ introduction].
+> > > > 39 $p\text{ is of the kind }K \curlywedge s\text{ is a list of }K$ [by $\curlywedge$ elimination on the choice in 33 and on the choice in 35, then $\curlywedge$ introduction].
 > > > >
 > > > > 40 $p :: s$ is a list of $K$ [C32, part 2, from right to left, from above].
 > > > >
@@ -6309,6 +6433,10 @@ let $M$ be any tuple that matches the domain of $F.$
 45 $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\curlyvee$ elimination on 1, five times, which ends 2, 6, 9, 15, 26 and 28].
 
 46 $V(F)$ for every *given* function symbol $F$ [by $\bigwedge$ introduction, twice, which ends the scope of $F$ and $M$]. ∎
+
+*Approach.* The right side of each defining equation contains only earlier function symbols and, in a recursion,
+smaller values of $F.$ So part 3 gives the kind of its value: directly for an explicit definition, and by induction on
+the case argument for a definition by cases or by recursion.
 
 *Proof of part 5.* Let $F$ be any function symbol that is introduced by a function definition. Suppose that $V(F')$
 for every earlier function symbol $F'$ of $F.$
@@ -6327,13 +6455,13 @@ for every earlier function symbol $F'$ of $F.$
 > > >
 > > > 7 $V(F')$ [by $\bigwedge$ elimination, from the supposition of the proof and 6].
 > > >
-> > > 8 If $L'^\alpha$ matches the domain of $F',$ then $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\bigwedge$ elimination, with $L'^\alpha$ for $M,$ from above].
+> > > 8 $L'^\alpha\text{ matches the domain of }F' \Rightarrow \hat F'(L'^\alpha)\text{ is an object of the kind of the codomain of }F'$ [by $\bigwedge$ elimination, with $L'^\alpha$ for $M,$ from above].
 > >
 > > 9 This holds for every term $F' :: L'$ that stands in $X$ [by $\bigwedge$ introduction, which ends 5].
 > >
 > > 10 $X^\alpha$ is an object of the kind of $X$ [part 3, from 4 and 9].
 > >
-> > 11 $\hat F(M)$ is $X^\alpha$ [definition of the values of $F,$ from 3].
+> > 11 $\hat F(M) \doteq X^\alpha$ [definition of the values of $F,$ from 3].
 > >
 > > 12 The kind of $X$ is the codomain of $F$ [Definition 1.3].
 > >
@@ -6361,7 +6489,7 @@ for every earlier function symbol $F'$ of $F.$
 > > > > > >
 > > > > > > > 24 **Suppose** $L'^\alpha$ matches the domain of $F'.$
 > > > > > > >
-> > > > > > > 25 $F'$ is earlier than $F,$ or $F'$ is $F$ [Definition 1.3, from above].
+> > > > > > > 25 $F'$ is earlier than $F,$ or $F' \doteq F$ [Definition 1.3, from above].
 > > > > > > >
 > > > > > > > > 26 **Case** $F'$ is earlier than $F.$
 > > > > > > > >
@@ -6369,27 +6497,27 @@ for every earlier function symbol $F'$ of $F.$
 > > > > > > > >
 > > > > > > > > 28 $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\bigwedge$ elimination, with $L'^\alpha$ for $M,$ from 27 and the supposition 24].
 > > > > > > >
-> > > > > > > > 29 **Case** $F'$ is $F.$
+> > > > > > > > 29 **Case** $F' \doteq F.$
 > > > > > > > >
-> > > > > > > > 30 $\mathrm{split}(L_1, L')$ is $(k, L'')$ for some $L''$ [§1.1.8.4, condition 1, from the case 29].
+> > > > > > > > 30 $\bigvee L''\ \mathrm{split}(L_1, L') \doteq (k, L'')$ [§1.1.8.4, condition 1, from the case 29].
 > > > > > > > >
-> > > > > > > > > 31 **Some** $L''$ such that $\mathrm{split}(L_1, L')$ is $(k, L'').$
+> > > > > > > > > 31 **Some** $L''$ such that $\mathrm{split}(L_1, L') \doteq (k, L'').$
 > > > > > > > > >
-> > > > > > > > > 32 $\mathrm{split}(L_1, L'^\alpha)$ is $(k^\alpha, L''^\alpha)$ [C27, part 9, from the choice in 31].
+> > > > > > > > > 32 $\mathrm{split}(L_1, L'^\alpha) \doteq (k^\alpha, L''^\alpha)$ [C27, part 9, from the choice in 31].
 > > > > > > > > >
-> > > > > > > > > 33 $k^\alpha$ is $n$ [definition of $Y^\alpha,$ from 21].
+> > > > > > > > > 33 $k^\alpha \doteq n$ [definition of $Y^\alpha,$ from 21].
 > > > > > > > > >
-> > > > > > > > > 34 $\mathrm{split}(L_1, L'^\alpha)$ is $(q, N')$ for some $q$ and some tuple $N'$ of objects of the kinds of the other arguments [part 2, from the supposition 24 and the case 29].
+> > > > > > > > > 34 $\mathrm{split}(L_1, L'^\alpha) \doteq (q, N')$ for some $q$ and some tuple $N'$ of objects of the kinds of the other arguments [part 2, from the supposition 24 and the case 29].
 > > > > > > > > >
-> > > > > > > > > > 35 **Some** $q$ and some tuple $N'$ of objects of the kinds of the other arguments such that $\mathrm{split}(L_1, L'^\alpha)$ is $(q, N').$
+> > > > > > > > > > 35 **Some** $q$ and some tuple $N'$ of objects of the kinds of the other arguments such that $\mathrm{split}(L_1, L'^\alpha) \doteq (q, N').$
 > > > > > > > > > >
-> > > > > > > > > > 36 $(k^\alpha, L''^\alpha)$ is $(q, N')$ [by $\curlywedge$ elimination on the choice in 35, then equality, from 32].
+> > > > > > > > > > 36 $(k^\alpha, L''^\alpha) \doteq (q, N')$ [by $\curlywedge$ elimination on the choice in 35, then equality, from 32].
 > > > > > > > > > >
-> > > > > > > > > > 37 $k^\alpha$ is $q,$ and $L''^\alpha$ is $N'$ [C4, part 2, from above].
+> > > > > > > > > > 37 $k^\alpha \doteq q \curlywedge L''^\alpha \doteq N'$ [C4, part 2, from above].
 > > > > > > > > > >
-> > > > > > > > > > 38 $\mathrm{split}(L_1, L'^\alpha)$ is $(n, N')$ [by $\curlywedge$ elimination on 37, then equality, from 32 and 33].
+> > > > > > > > > > 38 $\mathrm{split}(L_1, L'^\alpha) \doteq (n, N')$ [by $\curlywedge$ elimination on 37, then equality, from 32 and 33].
 > > > > > > > > > >
-> > > > > > > > > > 39 $\hat F'(L'^\alpha)$ is $\hat F\langle n, N' \rangle$ [definition of $\hat F\langle q, N \rangle,$ from the supposition 24, the case 29 and 38].
+> > > > > > > > > > 39 $\hat F'(L'^\alpha) \doteq \hat F\langle n, N' \rangle$ [definition of $\hat F\langle q, N \rangle,$ from the supposition 24, the case 29 and 38].
 > > > > > > > > > >
 > > > > > > > > > > 40 $\hat F\langle n, N' \rangle$ is an object of the kind of the codomain of $F$ [by $\curlywedge$ elimination on the choice in 35, then $\bigwedge$ elimination, with $N'$ for $N,$ from the supposition 20].
 > > > > > > > > > >
@@ -6401,13 +6529,13 @@ for every earlier function symbol $F'$ of $F.$
 > > > > > > >
 > > > > > > > 44 $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\curlyvee$ elimination on 25, which ends 26 and 29].
 > > > > > >
-> > > > > > 45 If $L'^\alpha$ matches the domain of $F',$ then $\hat F'(L'^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\Rightarrow$ introduction, which ends 24].
+> > > > > > 45 $L'^\alpha\text{ matches the domain of }F' \Rightarrow \hat F'(L'^\alpha)\text{ is an object of the kind of the codomain of }F'$ [by $\Rightarrow$ introduction, which ends 24].
 > > > > >
 > > > > > 46 This holds for every term $F' :: L'$ that stands in $X$ [by $\bigwedge$ introduction, which ends 23].
 > > > > >
 > > > > > 47 $X^\alpha$ is an object of the kind of $X$ [part 3, from 22 and 46].
 > > > > >
-> > > > > 48 $\hat F\langle n\texttt{+1}, N \rangle$ is $X^\alpha$ [definition of $\hat F\langle q, N \rangle,$ from 21].
+> > > > > 48 $\hat F\langle n\texttt{+1}, N \rangle \doteq X^\alpha$ [definition of $\hat F\langle q, N \rangle,$ from 21].
 > > > > >
 > > > > > 49 The kind of $X$ is the codomain of $F$ [Definition 1.3].
 > > > > >
@@ -6415,9 +6543,9 @@ for every earlier function symbol $F'$ of $F.$
 > > > >
 > > > > 51 $F$ is right for $n\texttt{+1}$ [by $\bigwedge$ introduction, which ends 21].
 > > >
-> > > 52 If $F$ is right for $n,$ then $F$ is right for $n\texttt{+1}$ [by $\Rightarrow$ introduction, which ends 20].
+> > > 52 $F\text{ is right for }n \Rightarrow F\text{ is right for }n\texttt{+1}$ [by $\Rightarrow$ introduction, which ends 20].
 > >
-> > 53 For every number $n,$ if $F$ is right for $n,$ then $F$ is right for $n\texttt{+1}$ [by $\bigwedge$ introduction, which ends 19].
+> > 53 $\bigwedge n\ (F\text{ is right for }n \Rightarrow F\text{ is right for }n\texttt{+1})$ [by $\bigwedge$ introduction, which ends 19].
 > >
 > > 54 $F$ is right for every number $q$ [N2, from 18 and 53].
 > >
@@ -6427,19 +6555,19 @@ for every earlier function symbol $F'$ of $F.$
 > >
 > > > 57 **Any** symbol $q.$
 > > >
-> > > 58 $q$ is $\hat G(\varepsilon)$ for some *given* function symbol $G,$ or $q$ is $\hat G((n))$ for some *given* function symbol $G$ and some number $n$ [S2, and the table in §1.1.7.2].
+> > > 58 $q \doteq \hat G(\varepsilon)$ for some *given* function symbol $G,$ or $q \doteq \hat G((n))$ for some *given* function symbol $G$ and some number $n$ [S2, and the table in §1.1.7.2].
 > > >
-> > > > 59 **Case** $q$ is $\hat G(\varepsilon)$ for some *given* function symbol $G.$
+> > > > 59 **Case** $q \doteq \hat G(\varepsilon)$ for some *given* function symbol $G.$
 > > > >
-> > > > > 60 **Some** *given* function symbol $G$ such that $q$ is $\hat G(\varepsilon).$
+> > > > > 60 **Some** *given* function symbol $G$ such that $q \doteq \hat G(\varepsilon).$
 > > > > >
 > > > > > 61 $F$ is right for $q$ [the steps 3 to 14, with $N$ for $M,$ $\hat F\langle q, N \rangle$ for $\hat F(M),$ $L_1 \frown L_2$ for $L,$ and the right side of the equation in which $Z$ is $G :: \varepsilon$ for $X.$ This right side contains no recursive call].
 > > > >
 > > > > 62 $F$ is right for $q$ [by $\bigvee$ elimination on the case 59, which ends 60. The letter $G$ is not free in this statement].
 > > >
-> > > > 63 **Case** $q$ is $\hat G((n))$ for some *given* function symbol $G$ and some number $n.$
+> > > > 63 **Case** $q \doteq \hat G((n))$ for some *given* function symbol $G$ and some number $n.$
 > > > >
-> > > > > 64 **Some** *given* function symbol $G$ and some number $n$ such that $q$ is $\hat G((n)).$
+> > > > > 64 **Some** *given* function symbol $G$ and some number $n$ such that $q \doteq \hat G((n)).$
 > > > > >
 > > > > > 65 $F$ is right for $q$ [the steps 3 to 14, with $N$ for $M,$ $\hat F\langle q, N \rangle$ for $\hat F(M),$ $L_1 \frown L_2$ for $L,$ the right side of the equation in which $Z$ is $G :: (k)$ for $X,$ and $(k, n) :: [L_1 \frown L_2 \mapsto N]$ for $\alpha,$ which is an assignment as in 22. This right side contains no recursive call].
 > > > >
@@ -6465,9 +6593,9 @@ for every earlier function symbol $F'$ of $F.$
 >
 > > 76 **Any** tuple $M$ that matches the domain of $F.$
 > >
-> > 77 $\hat F(M)$ is $\hat F\langle q, N \rangle$ for some $q$ of the kind of the case argument and some tuple $N$ of objects of the kinds of the other arguments [part 2, and definition of $\hat F\langle q, N \rangle,$ from above].
+> > 77 $\hat F(M) \doteq \hat F\langle q, N \rangle$ for some $q$ of the kind of the case argument and some tuple $N$ of objects of the kinds of the other arguments [part 2, and definition of $\hat F\langle q, N \rangle,$ from above].
 > >
-> > > 78 **Some** $q$ of the kind of the case argument and some tuple $N$ of objects of the kinds of the other arguments such that $\hat F(M)$ is $\hat F\langle q, N \rangle.$
+> > > 78 **Some** $q$ of the kind of the case argument and some tuple $N$ of objects of the kinds of the other arguments such that $\hat F(M) \doteq \hat F\langle q, N \rangle.$
 > > >
 > > > 79 $\hat F\langle q, N \rangle$ is an object of the kind of the codomain of $F$ [by $\curlywedge$ elimination on the choice in 78, then $\bigwedge$ elimination, twice, from 75].
 > > >
@@ -6482,6 +6610,8 @@ for every earlier function symbol $F'$ of $F.$
 84 If $V(F')$ for every earlier function symbol $F'$ of $F,$ then $V(F)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 85 This holds for every function symbol $F$ that is introduced by a function definition [by $\bigwedge$ introduction, which ends the scope of $F$]. ∎
+
+*Approach.* Induction on the number of function definitions, with part 4 at the beginning and part 5 in each step.
 
 *Proof of part 6.* By N2, where $H(n)$ is: $V(F)$ for every *given* function symbol $F,$ and for those of the first
 $n$ function definitions. Definitions that differ only in the kinds (§1.1.8.5) count as one here.
@@ -6500,11 +6630,11 @@ $n$ function definitions. Definitions that differ only in the kinds (§1.1.8.5) 
 > >
 > > 7 $H(n\texttt{+1})$ [by $\curlywedge$ elimination on the supposition 5, then $\curlywedge$ introduction, from 6].
 >
-> 8 If $H(n),$ then $H(n\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 5].
+> 8 $H(n) \Rightarrow H(n\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 5].
 
-9 For every $n,$ if $H(n),$ then $H(n\texttt{+1})$ [by $\bigwedge$ introduction, which ends 4].
+9 $\bigwedge n\ (H(n) \Rightarrow H(n\texttt{+1}))$ [by $\bigwedge$ introduction, which ends 4].
 
-10 $H(n)$ for every number $n$ [N2, from 2 and 9].
+10 $\bigwedge n\ H(n)$ [N2, from 2 and 9].
 
 > 11 **Any** function symbol $F.$
 >
@@ -6520,6 +6650,8 @@ $n$ function definitions. Definitions that differ only in the kinds (§1.1.8.5) 
 
 17 $V(F)$ for every function symbol $F$ [by $\bigwedge$ introduction, which ends 11]. ∎
 
+*Approach.* By part 6, the supposition of part 3 is true for every term.
+
 *Proof of part 7.*
 
 > 1 **Any** term $Y$ and any assignment $\alpha.$
@@ -6528,7 +6660,7 @@ $n$ function definitions. Definitions that differ only in the kinds (§1.1.8.5) 
 > >
 > > 3 $V(F')$ [part 6].
 > >
-> > 4 If $L^\alpha$ matches the domain of $F',$ then $\hat F'(L^\alpha)$ is an object of the kind of the codomain of $F'$ [by $\bigwedge$ elimination, with $L^\alpha$ for $M,$ from above].
+> > 4 $L^\alpha\text{ matches the domain of }F' \Rightarrow \hat F'(L^\alpha)\text{ is an object of the kind of the codomain of }F'$ [by $\bigwedge$ elimination, with $L^\alpha$ for $M,$ from above].
 >
 > 5 This holds for every term $F' :: L$ that stands in $Y$ [by $\bigwedge$ introduction, which ends 2].
 >
@@ -6556,34 +6688,36 @@ $n$ function definitions. Definitions that differ only in the kinds (§1.1.8.5) 
 
 #### 1.1.8.8 True equations
 
-**C39 (true equations).** Let $\alpha$ and $\beta$ be assignments, $Y$ a term, and $\sigma$ a replacement.
+**C39 (defining equations and their instances are true).** Let $\alpha$ and $\beta$ be assignments, $Y$ a term, and
+$\sigma$ a replacement.
 
-1. If $k^\alpha$ is $k^\beta$ for every letter $k$ that stands in $Y,$ then $Y^\alpha$ is $Y^\beta.$
-2. If $k$ is a component of a tuple $L$ of letters for objects, then the value of $k$ under $[L \mapsto L^\alpha]$ is $k^\alpha.$
-3. If $\beta$ is $\sigma^\alpha \frown \alpha,$ then $Y[\sigma]^\alpha$ is $Y^\beta.$ Here, $\sigma^\alpha$ is $\sigma$ with $(k, X^\alpha)$ in place of each pair $(k, X).$
-4. Every defining equation is *true* (Definition 1.2).
-5. Every instance of a true equation is true.
+1. *Only the letters in a term matter for its value:* If $k^\alpha \doteq k^\beta$ for every letter $k$ that stands in $Y,$ then $Y^\alpha \doteq Y^\beta.$
+2. *Giving letters their own values changes nothing:* If $k$ is a component of a tuple $L$ of letters for objects, then the value of $k$ under $[L \mapsto L^\alpha]$ is $k^\alpha.$
+3. *Replacing first and then taking the value is taking the value under another assignment:* If $\beta \doteq \sigma^\alpha \frown \alpha,$ then $Y[\sigma]^\alpha \doteq Y^\beta.$ Here, $\sigma^\alpha$ is $\sigma$ with $(k, X^\alpha)$ in place of each pair $(k, X).$
+4. *Every defining equation is* true (Definition 1.2).
+5. *Every instance of a true equation is true.*
 
-*Proof of part 1.* Let $\alpha$ and $\beta$ be any assignments. The proof is by C24, where $H(Y)$ is: if $Y$ is a
-term, and $k^\alpha$ is $k^\beta$ for every letter $k$ that stands in $Y,$ then $Y^\alpha$ is $Y^\beta.$
+*Approach.* Induction on components (C24). The value of $F :: L$ depends only on the values of the components of $L.$
+
+*Proof of part 1.* Let $\alpha$ and $\beta$ be any assignments. The proof is by C24, where $H(Y)$ is: if $Y$ is a term, and $k^\alpha \doteq k^\beta$ for every letter $k$ that stands in $Y,$ then $Y^\alpha \doteq Y^\beta.$
 
 > 1 **Any** tuple $Y.$
 >
 > > 2 **Suppose** $H(Z)$ for every component $Z$ of $Y$ that is a tuple (the induction hypothesis).
 > >
-> > > 3 **Suppose** $Y$ is a term, and that $k^\alpha$ is $k^\beta$ for every letter $k$ that stands in $Y.$
+> > > 3 **Suppose** $Y$ is a term, and that $k^\alpha \doteq k^\beta$ for every letter $k$ that stands in $Y.$
 > > >
-> > > 4 $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [by $\curlywedge$ elimination on the supposition 3, then Definition 1.1].
+> > > 4 $Y\text{ is a letter for objects} \curlyvee \bigvee F\ \bigvee L\ Y \doteq F :: L$ [by $\curlywedge$ elimination on the supposition 3, then Definition 1.1].
 > > >
 > > > > 5 **Case** $Y$ is a letter for objects.
 > > > >
 > > > > 6 $Y$ stands in $Y$ [definition of *stands in*].
 > > > >
-> > > > 7 $Y^\alpha$ is $Y^\beta$ [by $\curlywedge$ elimination on the supposition 3, then $\bigwedge$ elimination, with $Y$ for $k,$ from 6].
+> > > > 7 $Y^\alpha \doteq Y^\beta$ [by $\curlywedge$ elimination on the supposition 3, then $\bigwedge$ elimination, with $Y$ for $k,$ from 6].
 > > >
-> > > > 8 **Case** $Y$ is $F :: L$ for some $F$ and $L.$
+> > > > 8 **Case** $\bigvee F\ \bigvee L\ Y \doteq F :: L.$
 > > > >
-> > > > > 9 **Some** $F$ and $L$ such that $Y$ is $F :: L.$
+> > > > > 9 **Some** $F$ and $L$ such that $Y \doteq F :: L.$
 > > > > >
 > > > > > > 10 **Any** component $Z$ of $L.$
 > > > > > >
@@ -6597,27 +6731,27 @@ term, and $k^\alpha$ is $k^\beta$ for every letter $k$ that stands in $Y,$ then 
 > > > > > > >
 > > > > > > > 15 $k$ stands in $Y$ [by $\bigwedge$ elimination, from 13 and 14].
 > > > > > > >
-> > > > > > > 16 $k^\alpha$ is $k^\beta$ [by $\curlywedge$ elimination on the supposition 3, then $\bigwedge$ elimination, from 15].
+> > > > > > > 16 $k^\alpha \doteq k^\beta$ [by $\curlywedge$ elimination on the supposition 3, then $\bigwedge$ elimination, from 15].
 > > > > > >
-> > > > > > 17 $k^\alpha$ is $k^\beta$ for every letter $k$ that stands in $Z$ [by $\bigwedge$ introduction, which ends 14].
+> > > > > > 17 $k^\alpha \doteq k^\beta$ for every letter $k$ that stands in $Z$ [by $\bigwedge$ introduction, which ends 14].
 > > > > > >
-> > > > > > 18 $Z$ is a component of $F :: L$ [C22, part 2, from 10], so $Z$ is a component of $Y$ [equality, from the choice in 9].
+> > > > > > 18 $Z \in F :: L$ [C22, part 2, from 10], so $Z \in Y$ [equality, from the choice in 9].
 > > > > > >
 > > > > > > 19 $H(Z)$ [by $\bigwedge$ elimination, from the supposition 2, 12 and 18].
 > > > > > >
-> > > > > > 20 $Z$ is a term, and $k^\alpha$ is $k^\beta$ for every letter $k$ that stands in $Z$ [by $\curlywedge$ introduction, from 11 and 17].
+> > > > > > 20 $Z$ is a term, and $k^\alpha \doteq k^\beta$ for every letter $k$ that stands in $Z$ [by $\curlywedge$ introduction, from 11 and 17].
 > > > > > >
-> > > > > > 21 $Z^\alpha$ is $Z^\beta$ [by $\Rightarrow$ elimination, from 19 and 20].
+> > > > > > 21 $Z^\alpha \doteq Z^\beta$ [by $\Rightarrow$ elimination, from 19 and 20].
 > > > > >
-> > > > > 22 $Z^\alpha$ is $Z^\beta$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, which ends 10].
+> > > > > 22 $Z^\alpha \doteq Z^\beta$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, which ends 10].
 > > > > >
-> > > > > 23 $L^\alpha$ is $L^\beta$ [C26, part 1, from above].
+> > > > > 23 $L^\alpha \doteq L^\beta$ [C26, part 1, from above].
 > > > > >
-> > > > > 24 $Y^\alpha$ is $Y^\beta$ [definition of $Y^\alpha,$ from the choice in 9 and 23].
+> > > > > 24 $Y^\alpha \doteq Y^\beta$ [definition of $Y^\alpha,$ from the choice in 9 and 23].
 > > > >
-> > > > 25 $Y^\alpha$ is $Y^\beta$ [by $\bigvee$ elimination on the case 8, twice, which ends 9. The letters $F$ and $L$ are not free in this statement].
+> > > > 25 $Y^\alpha \doteq Y^\beta$ [by $\bigvee$ elimination on the case 8, twice, which ends 9. The letters $F$ and $L$ are not free in this statement].
 > > >
-> > > 26 $Y^\alpha$ is $Y^\beta$ [by $\curlyvee$ elimination on 4, which ends 5 and 8].
+> > > 26 $Y^\alpha \doteq Y^\beta$ [by $\curlyvee$ elimination on 4, which ends 5 and 8].
 > >
 > > 27 $H(Y)$ [by $\Rightarrow$ introduction, which ends 3].
 >
@@ -6628,6 +6762,8 @@ term, and $k^\alpha$ is $k^\beta$ for every letter $k$ that stands in $Y,$ then 
 30 $H(Y)$ for every tuple $Y$ [C24, from above].
 
 31 This holds for all assignments $\alpha$ and $\beta$ [by $\bigwedge$ introduction, which ends the scope of $\alpha$ and $\beta$]. ∎
+
+*Approach.* Induction on $L$ with C2. The lookup finds the pair for $k,$ and its second component is $k^\alpha.$
 
 *Proof of part 2.* Let $\alpha$ be any assignment. By C2, where $H(L)$ is: if every component of $L$ is a letter for
 objects, then for every component $k$ of $L,$ the value of $k$ under $[L \mapsto L^\alpha]$ is $k^\alpha.$
@@ -6652,35 +6788,35 @@ objects, then for every component $k$ of $L,$ the value of $k$ under $[L \mapsto
 > > >
 > > > 10 $X^\alpha$ is an object of the kind of $X$ [by $\curlywedge$ elimination on 8, then C38, part 7].
 > > >
-> > > 11 $(X :: L)^\alpha$ is $X^\alpha :: L^\alpha$ [definition of $L^\alpha$].
+> > > 11 $(X :: L)^\alpha \doteq X^\alpha :: L^\alpha$ [definition of $L^\alpha$].
 > > >
-> > > 12 $[X :: L \mapsto X^\alpha :: L^\alpha]$ is $(X, X^\alpha) :: [L \mapsto L^\alpha]$ [definition of $[L \mapsto M],$ from 10].
+> > > 12 $[X :: L \mapsto X^\alpha :: L^\alpha] \doteq (X, X^\alpha) :: [L \mapsto L^\alpha]$ [definition of $[L \mapsto M],$ from 10].
 > > >
-> > > 13 $[X :: L \mapsto (X :: L)^\alpha]$ is $(X, X^\alpha) :: [L \mapsto L^\alpha]$ [equality, from 11 and 12].
+> > > 13 $[X :: L \mapsto (X :: L)^\alpha] \doteq (X, X^\alpha) :: [L \mapsto L^\alpha]$ [equality, from 11 and 12].
 > > >
 > > > > 14 **Any** component $k$ of $X :: L.$
 > > > >
-> > > > 15 $X$ is $k,$ or $X$ is not $k$ [C6].
+> > > > 15 $X \doteq k \curlyvee X \mathrel{\sim\doteq} k$ [C6].
 > > > >
-> > > > > 16 **Case** $X$ is $k.$
+> > > > > 16 **Case** $X \doteq k.$
 > > > > >
 > > > > > 17 The value of $k$ under $[X :: L \mapsto (X :: L)^\alpha]$ is $X^\alpha$ [definition of $Y^\alpha,$ from 13 and the case 16].
 > > > > >
 > > > > > 18 The value of $k$ under $[X :: L \mapsto (X :: L)^\alpha]$ is $k^\alpha$ [equality, from 17 and the case 16].
 > > > >
-> > > > > 19 **Case** $X$ is not $k.$
+> > > > > 19 **Case** $X \mathrel{\sim\doteq} k.$
 > > > > >
-> > > > > 20 $k$ is $X,$ or $k$ is a component of $L$ [T5, part 2, from left to right, from 14].
+> > > > > 20 $k \doteq X \curlyvee k \in L$ [T5, part 2, from left to right, from 14].
 > > > > >
-> > > > > > 21 **Case** $k$ is $X.$
+> > > > > > 21 **Case** $k \doteq X.$
 > > > > > >
-> > > > > > 22 $X$ is $k$ [equality, from the case 21].
+> > > > > > 22 $X \doteq k$ [equality, from the case 21].
 > > > > > >
-> > > > > > 23 $\sharp$ [by $\Rightarrow$ elimination, from the case 19 (definitional) and 22].
+> > > > > > 23 $\sharp$ [by $\Rightarrow$ elimination, from the case 19 and 22].
 > > > > > >
 > > > > > > 24 The value of $k$ under $[X :: L \mapsto (X :: L)^\alpha]$ is $k^\alpha$ [by $\sharp$ elimination, from above].
 > > > > >
-> > > > > > 25 **Case** $k$ is a component of $L.$
+> > > > > > 25 **Case** $k \in L.$
 > > > > > >
 > > > > > > 26 The value of $k$ under $[L \mapsto L^\alpha]$ is $k^\alpha$ [by $\bigwedge$ elimination, from 9 and the case 25].
 > > > > > >
@@ -6696,16 +6832,18 @@ objects, then for every component $k$ of $L,$ the value of $k$ under $[L \mapsto
 > >
 > > 32 $H(X :: L)$ [by $\Rightarrow$ introduction, which ends 7].
 >
-> 33 If $H(L),$ then $H(X :: L)$ [by $\Rightarrow$ introduction, which ends 6].
+> 33 $H(L) \Rightarrow H(X :: L)$ [by $\Rightarrow$ introduction, which ends 6].
 
-34 For every $X$ and every tuple $L,$ if $H(L),$ then $H(X :: L)$ [by $\bigwedge$ introduction, which ends 5].
+34 $\bigwedge X\ \bigwedge L\ (H(L) \Rightarrow H(X :: L))$ [by $\bigwedge$ introduction, which ends 5].
 
-35 $H(L)$ for every tuple $L$ [C2, from 3 and 34].
+35 $\bigwedge L\ H(L)$ [C2, from 3 and 34].
 
 36 This holds for every assignment $\alpha$ [by $\bigwedge$ introduction, which ends the scope of $\alpha$]. ∎
 
-*Proof of part 3.* Let $\alpha$ and $\beta$ be any assignments and $\sigma$ any replacement, where $\beta$ is
-$\sigma^\alpha \frown \alpha.$ The proof is by C24, where $H(Y)$ is: if $Y$ is a term, then $Y[\sigma]^\alpha$ is $Y^\beta.$
+*Approach.* Induction on components (C24). For a letter, both sides are found by the same lookup (C27). For $F :: L,$
+the components are treated first.
+
+*Proof of part 3.* Let $\alpha$ and $\beta$ be any assignments and $\sigma$ any replacement, where $\beta$ is $\sigma^\alpha \frown \alpha.$ The proof is by C24, where $H(Y)$ is: $Y\text{ is a term} \Rightarrow Y[\sigma]^\alpha \doteq Y^\beta.$
 
 > 1 **Any** tuple $Y.$
 >
@@ -6713,51 +6851,51 @@ $\sigma^\alpha \frown \alpha.$ The proof is by C24, where $H(Y)$ is: if $Y$ is a
 > >
 > > > 3 **Suppose** $Y$ is a term.
 > > >
-> > > 4 $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [Definition 1.1, from the supposition 3].
+> > > 4 $Y\text{ is a letter for objects} \curlyvee \bigvee F\ \bigvee L\ Y \doteq F :: L$ [Definition 1.1, from the supposition 3].
 > > >
 > > > > 5 **Case** $Y$ is a letter for objects.
 > > > >
-> > > > 6 $\mathrm{lookup}(Y, \sigma)$ is $0,$ or for some $X,$ $\mathrm{lookup}(Y, \sigma)$ is $(Y, X),$ and $(Y, X)$ is a component of $\sigma$ [definition of *replacement*, and C27, part 3].
+> > > > 6 $\mathrm{lookup}(Y, \sigma) \doteq 0 \curlyvee \bigvee X\ (\mathrm{lookup}(Y, \sigma) \doteq (Y, X) \curlywedge (Y, X) \in \sigma)$ [definition of *replacement*, and C27, part 3].
 > > > >
-> > > > > 7 **Case** $\mathrm{lookup}(Y, \sigma)$ is $0.$
+> > > > > 7 **Case** $\mathrm{lookup}(Y, \sigma) \doteq 0.$
 > > > > >
-> > > > > 8 $\mathrm{lookup}(Y, \sigma^\alpha)$ is $0$ [definition of *replacement*, and C27, part 6, from the case 7].
+> > > > > 8 $\mathrm{lookup}(Y, \sigma^\alpha) \doteq 0$ [definition of *replacement*, and C27, part 6, from the case 7].
 > > > > >
-> > > > > 9 $\mathrm{lookup}(Y, \beta)$ is $\mathrm{lookup}(Y, \alpha)$ [C27, parts 4 and 5, from above].
+> > > > > 9 $\mathrm{lookup}(Y, \beta) \doteq \mathrm{lookup}(Y, \alpha)$ [C27, parts 4 and 5, from above].
 > > > > >
-> > > > > 10 $Y^\beta$ is $Y^\alpha$ [definition of $Y^\alpha,$ from above].
+> > > > > 10 $Y^\beta \doteq Y^\alpha$ [definition of $Y^\alpha,$ from above].
 > > > > >
-> > > > > 11 $Y[\sigma]$ is $Y$ [definition of $Y[\sigma],$ from the case 7].
+> > > > > 11 $Y[\sigma] \doteq Y$ [definition of $Y[\sigma],$ from the case 7].
 > > > > >
-> > > > > 12 $Y[\sigma]^\alpha$ is $Y^\beta$ [equality, from 10 and 11].
+> > > > > 12 $Y[\sigma]^\alpha \doteq Y^\beta$ [equality, from 10 and 11].
 > > > >
-> > > > > 13 **Case** for some $X,$ $\mathrm{lookup}(Y, \sigma)$ is $(Y, X),$ and $(Y, X)$ is a component of $\sigma.$
+> > > > > 13 **Case** $\bigvee X\ (\mathrm{lookup}(Y, \sigma) \doteq (Y, X) \curlywedge (Y, X) \in \sigma).$
 > > > > >
-> > > > > > 14 **Some** $X$ such that $\mathrm{lookup}(Y, \sigma)$ is $(Y, X),$ and $(Y, X)$ is a component of $\sigma.$
+> > > > > > 14 **Some** $X$ such that $\mathrm{lookup}(Y, \sigma) \doteq (Y, X) \curlywedge (Y, X) \in \sigma.$
 > > > > > >
-> > > > > > 15 $\mathrm{lookup}(Y, \sigma^\alpha)$ is $(Y, X^\alpha)$ [by $\curlywedge$ elimination on the choice in 14, then definition of *replacement*, and C27, part 6].
+> > > > > > 15 $\mathrm{lookup}(Y, \sigma^\alpha) \doteq (Y, X^\alpha)$ [by $\curlywedge$ elimination on the choice in 14, then definition of *replacement*, and C27, part 6].
 > > > > > >
-> > > > > > 16 $(Y, X^\alpha)$ is a tuple [T1], so $(Y, X^\alpha)$ is not $0$ [C5, part 3].
+> > > > > > 16 $(Y, X^\alpha)$ is a tuple [T1], so $(Y, X^\alpha) \mathrel{\sim\doteq} 0$ [C5, part 3].
 > > > > > >
-> > > > > > 17 $\mathrm{lookup}(Y, \sigma^\alpha)$ is not $0$ [equality, from 15 and 16].
+> > > > > > 17 $\mathrm{lookup}(Y, \sigma^\alpha) \mathrel{\sim\doteq} 0$ [equality, from 15 and 16].
 > > > > > >
-> > > > > > 18 $\mathrm{lookup}(Y, \beta)$ is $\mathrm{lookup}(Y, \sigma^\alpha)$ [C27, parts 4 and 5, from above].
+> > > > > > 18 $\mathrm{lookup}(Y, \beta) \doteq \mathrm{lookup}(Y, \sigma^\alpha)$ [C27, parts 4 and 5, from above].
 > > > > > >
-> > > > > > 19 $\mathrm{lookup}(Y, \beta)$ is $(Y, X^\alpha)$ [equality, from 15 and 18].
+> > > > > > 19 $\mathrm{lookup}(Y, \beta) \doteq (Y, X^\alpha)$ [equality, from 15 and 18].
 > > > > > >
-> > > > > > 20 $Y^\beta$ is $X^\alpha$ [definition of $Y^\alpha,$ from above].
+> > > > > > 20 $Y^\beta \doteq X^\alpha$ [definition of $Y^\alpha,$ from above].
 > > > > > >
-> > > > > > 21 $Y[\sigma]$ is $X$ [by $\curlywedge$ elimination on the choice in 14, then definition of $Y[\sigma]$].
+> > > > > > 21 $Y[\sigma] \doteq X$ [by $\curlywedge$ elimination on the choice in 14, then definition of $Y[\sigma]$].
 > > > > > >
-> > > > > > 22 $Y[\sigma]^\alpha$ is $Y^\beta$ [equality, from 20 and 21].
+> > > > > > 22 $Y[\sigma]^\alpha \doteq Y^\beta$ [equality, from 20 and 21].
 > > > > >
-> > > > > 23 $Y[\sigma]^\alpha$ is $Y^\beta$ [by $\bigvee$ elimination on the case 13, which ends 14. The letter $X$ is not free in this statement].
+> > > > > 23 $Y[\sigma]^\alpha \doteq Y^\beta$ [by $\bigvee$ elimination on the case 13, which ends 14. The letter $X$ is not free in this statement].
 > > > >
-> > > > 24 $Y[\sigma]^\alpha$ is $Y^\beta$ [by $\curlyvee$ elimination on 6, which ends 7 and 13].
+> > > > 24 $Y[\sigma]^\alpha \doteq Y^\beta$ [by $\curlyvee$ elimination on 6, which ends 7 and 13].
 > > >
-> > > > 25 **Case** $Y$ is $F :: L$ for some $F$ and $L.$
+> > > > 25 **Case** $\bigvee F\ \bigvee L\ Y \doteq F :: L.$
 > > > >
-> > > > > 26 **Some** $F$ and $L$ such that $Y$ is $F :: L.$
+> > > > > 26 **Some** $F$ and $L$ such that $Y \doteq F :: L.$
 > > > > >
 > > > > > > 27 **Any** component $Z$ of $L.$
 > > > > > >
@@ -6765,25 +6903,25 @@ $\sigma^\alpha \frown \alpha.$ The proof is by C24, where $H(Y)$ is: if $Y$ is a
 > > > > > >
 > > > > > > 29 $Z$ is a tuple [Definition 1.1, from above].
 > > > > > >
-> > > > > > 30 $Z$ is a component of $F :: L$ [C22, part 2, from 27], so $Z$ is a component of $Y$ [equality, from the choice in 26].
+> > > > > > 30 $Z \in F :: L$ [C22, part 2, from 27], so $Z \in Y$ [equality, from the choice in 26].
 > > > > > >
-> > > > > > 31 If $Z$ is a term, then $Z[\sigma]^\alpha$ is $Z^\beta$ [by $\bigwedge$ elimination, from the supposition 2, 29 and 30].
+> > > > > > 31 $Z\text{ is a term} \Rightarrow Z[\sigma]^\alpha \doteq Z^\beta$ [by $\bigwedge$ elimination, from the supposition 2, 29 and 30].
 > > > > > >
-> > > > > > 32 $Z[\sigma]^\alpha$ is $Z^\beta$ [by $\Rightarrow$ elimination, from 31 and 28].
+> > > > > > 32 $Z[\sigma]^\alpha \doteq Z^\beta$ [by $\Rightarrow$ elimination, from 31 and 28].
 > > > > >
-> > > > > 33 $Z[\sigma]^\alpha$ is $Z^\beta$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, which ends 27].
+> > > > > 33 $Z[\sigma]^\alpha \doteq Z^\beta$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, which ends 27].
 > > > > >
-> > > > > 34 $L[\sigma]^\alpha$ is $L^\beta$ [the steps of C26, part 1, with $Z[\sigma]^\alpha$ and $Z^\beta$ for $D(Z)$ and $E(Z),$ and $L[\sigma]^\alpha$ and $L^\beta$ for $\bar D(L)$ and $\bar E(L),$ from above].
+> > > > > 34 $L[\sigma]^\alpha \doteq L^\beta$ [the steps of C26, part 1, with $Z[\sigma]^\alpha$ and $Z^\beta$ for $D(Z)$ and $E(Z),$ and $L[\sigma]^\alpha$ and $L^\beta$ for $\bar D(L)$ and $\bar E(L),$ from above].
 > > > > >
-> > > > > 35 $Y[\sigma]^\alpha$ is $\hat F(L[\sigma]^\alpha)$ [definition of $Y[\sigma]$ and of $Y^\alpha,$ from the choice in 26].
+> > > > > 35 $Y[\sigma]^\alpha \doteq \hat F(L[\sigma]^\alpha)$ [definition of $Y[\sigma]$ and of $Y^\alpha,$ from the choice in 26].
 > > > > >
-> > > > > 36 $Y^\beta$ is $\hat F(L^\beta)$ [definition of $Y^\alpha,$ from the choice in 26].
+> > > > > 36 $Y^\beta \doteq \hat F(L^\beta)$ [definition of $Y^\alpha,$ from the choice in 26].
 > > > > >
-> > > > > 37 $Y[\sigma]^\alpha$ is $Y^\beta$ [equality, from 34, 35 and 36].
+> > > > > 37 $Y[\sigma]^\alpha \doteq Y^\beta$ [equality, from 34, 35 and 36].
 > > > >
-> > > > 38 $Y[\sigma]^\alpha$ is $Y^\beta$ [by $\bigvee$ elimination on the case 25, twice, which ends 26. The letters $F$ and $L$ are not free in this statement].
+> > > > 38 $Y[\sigma]^\alpha \doteq Y^\beta$ [by $\bigvee$ elimination on the case 25, twice, which ends 26. The letters $F$ and $L$ are not free in this statement].
 > > >
-> > > 39 $Y[\sigma]^\alpha$ is $Y^\beta$ [by $\curlyvee$ elimination on 4, which ends 5 and 25].
+> > > 39 $Y[\sigma]^\alpha \doteq Y^\beta$ [by $\curlyvee$ elimination on 4, which ends 5 and 25].
 > >
 > > 40 $H(Y)$ [by $\Rightarrow$ introduction, which ends 3].
 >
@@ -6794,6 +6932,10 @@ $\sigma^\alpha \frown \alpha.$ The proof is by C24, where $H(Y)$ is: if $Y$ is a
 43 $H(Y)$ for every tuple $Y$ [C24, from above].
 
 44 This holds for all assignments $\alpha$ and $\beta$ and every replacement $\sigma$ for which $\beta$ is $\sigma^\alpha \frown \alpha$ [by $\bigwedge$ introduction, which ends the scope of $\alpha,$ $\beta$ and $\sigma$]. ∎
+
+*Approach.* The value of the left side is defined by the value of the right side under $[L \mapsto L^\alpha].$ By
+parts 1 and 2, this is the value under $\alpha.$ For a definition by cases or by recursion, the case argument is
+treated separately.
 
 *Proof of part 4.* Let $Y = X$ be any defining equation of a function symbol $F,$ and $L$ the tuple of the letters
 that are arguments in $Y.$
@@ -6806,7 +6948,7 @@ that are arguments in $Y.$
 > >
 > > 4 $L^\alpha$ matches the domain of $F$ [C38, part 7, because $Y$ is the term $F :: L$].
 > >
-> > 5 $Y^\alpha$ is $\hat F(L^\alpha)$ [definition of $Y^\alpha$].
+> > 5 $Y^\alpha \doteq \hat F(L^\alpha)$ [definition of $Y^\alpha$].
 > >
 > > 6 $Y^\alpha$ is the value of $X$ under $[L \mapsto L^\alpha]$ [definition of the values of $F,$ from 4 and 5].
 > >
@@ -6816,7 +6958,7 @@ that are arguments in $Y.$
 > >
 > > > 9 **Any** letter $k$ that stands in $X.$
 > > >
-> > > 10 $k$ is a component of $L$ [by $\bigwedge$ elimination, from 8 and 9].
+> > > 10 $k \in L$ [by $\bigwedge$ elimination, from 8 and 9].
 > > >
 > > > 11 The value of $k$ under $[L \mapsto L^\alpha]$ is $k^\alpha$ [part 2, from above].
 > >
@@ -6824,69 +6966,69 @@ that are arguments in $Y.$
 > >
 > > 13 The value of $X$ under $[L \mapsto L^\alpha]$ is $X^\alpha$ [part 1, from 7 and 12].
 > >
-> > 14 $Y^\alpha$ is $X^\alpha$ [equality, from 6 and 13].
+> > 14 $Y^\alpha \doteq X^\alpha$ [equality, from 6 and 13].
 >
 > > 15 **Case** it belongs to a definition by cases or by recursion. The arguments in $Y$ are $L_1 \frown (Z :: L_2),$ where $Z$ is the case argument or recursion argument, as in §1.1.8.6. So $L$ is $L_1 \frown L_2.$ Let $L'$ be the tuple of the letters in $Z,$ and let $M$ be $(L_1 \frown (Z :: L_2))^\alpha.$
 > >
 > > 16 $M$ matches the domain of $F$ [C38, part 7, because $Y$ is the term $F :: (L_1 \frown (Z :: L_2))$].
 > >
-> > 17 $\mathrm{split}(L_1, L_1 \frown (Z :: L_2))$ is $(Z, L)$ [C27, part 8].
+> > 17 $\mathrm{split}(L_1, L_1 \frown (Z :: L_2)) \doteq (Z, L)$ [C27, part 8].
 > >
-> > 18 $\mathrm{split}(L_1, M)$ is $(Z^\alpha, L^\alpha)$ [C27, part 9, from above].
+> > 18 $\mathrm{split}(L_1, M) \doteq (Z^\alpha, L^\alpha)$ [C27, part 9, from above].
 > >
-> > 19 $Y^\alpha$ is $\hat F(M)$ [definition of $Y^\alpha$].
+> > 19 $Y^\alpha \doteq \hat F(M)$ [definition of $Y^\alpha$].
 > >
-> > 20 $Y^\alpha$ is $\hat F\langle Z^\alpha, L^\alpha \rangle$ [definition of $\hat F\langle q, N \rangle,$ from 16, 18 and 19].
+> > 20 $Y^\alpha \doteq \hat F\langle Z^\alpha, L^\alpha \rangle$ [definition of $\hat F\langle q, N \rangle,$ from 16, 18 and 19].
 > >
-> > 21 $Z$ is $G :: \varepsilon$ for some *given* function symbol $G,$ or $Z$ is $G :: (k)$ for some *given* function symbol $G$ and some letter $k,$ or $Z$ is $G :: (p, s)$ for some *given* function symbol $G$ and some letters $p$ and $s$ [Definition 1.3, and the tables in §1.1.8.3 and §1.1.7.2].
+> > 21 $Z \doteq G :: \varepsilon$ for some *given* function symbol $G,$ or $Z \doteq G :: (k)$ for some *given* function symbol $G$ and some letter $k,$ or $Z \doteq G :: (p, s)$ for some *given* function symbol $G$ and some letters $p$ and $s$ [Definition 1.3, and the tables in §1.1.8.3 and §1.1.7.2].
 > >
-> > > 22 **Case** $Z$ is $G :: \varepsilon$ for some *given* function symbol $G.$
+> > > 22 **Case** $Z \doteq G :: \varepsilon$ for some *given* function symbol $G.$
 > > >
-> > > > 23 **Some** *given* function symbol $G$ such that $Z$ is $G :: \varepsilon.$
+> > > > 23 **Some** *given* function symbol $G$ such that $Z \doteq G :: \varepsilon.$
 > > > >
-> > > > 24 $L'$ is $\varepsilon$ [definition of $L',$ from the choice in 23].
+> > > > 24 $L' \doteq \varepsilon$ [definition of $L',$ from the choice in 23].
 > > > >
-> > > > 25 $Z^\alpha$ is $\hat G(\varepsilon)$ [definition of $Y^\alpha,$ from the choice in 23].
+> > > > 25 $Z^\alpha \doteq \hat G(\varepsilon)$ [definition of $Y^\alpha,$ from the choice in 23].
 > > > >
 > > > > 26 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $[L \mapsto L^\alpha]$ [definition of $\hat F\langle q, N \rangle,$ with $L^\alpha$ for $N,$ from above. By the table in §1.1.8.6, $Y = X$ is the equation for $Z^\alpha$].
 > > > >
-> > > > 27 $L' \frown L$ is $L$ [definition of $\frown,$ from 24].
+> > > > 27 $L' \frown L \doteq L$ [definition of $\frown,$ from 24].
 > > > >
 > > > > 28 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [equality, from 26 and 27].
 > > >
 > > > 29 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [by $\bigvee$ elimination on the case 22, which ends 23. The letter $G$ is not free in this statement].
 > >
-> > > 30 **Case** $Z$ is $G :: (k)$ for some *given* function symbol $G$ and some letter $k.$
+> > > 30 **Case** $Z \doteq G :: (k)$ for some *given* function symbol $G$ and some letter $k.$
 > > >
-> > > > 31 **Some** *given* function symbol $G$ and some letter $k$ such that $Z$ is $G :: (k).$
+> > > > 31 **Some** *given* function symbol $G$ and some letter $k$ such that $Z \doteq G :: (k).$
 > > > >
-> > > > 32 $L'$ is $(k)$ [definition of $L',$ from the choice in 31].
+> > > > 32 $L' \doteq (k)$ [definition of $L',$ from the choice in 31].
 > > > >
 > > > > 33 $k^\alpha$ is an object of the kind of $k$ [C38, part 7].
 > > > >
-> > > > 34 $Z^\alpha$ is $\hat G((k^\alpha))$ [definition of $Y^\alpha,$ from the choice in 31].
+> > > > 34 $Z^\alpha \doteq \hat G((k^\alpha))$ [definition of $Y^\alpha,$ from the choice in 31].
 > > > >
 > > > > 35 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $(k, k^\alpha) :: [L \mapsto L^\alpha]$ [definition of $\hat F\langle q, N \rangle,$ with $k^\alpha$ for $n$ and $L^\alpha$ for $N,$ from above. By the table in §1.1.8.6, $Y = X$ is the equation for $Z^\alpha$].
 > > > >
-> > > > 36 $[(k) \frown L \mapsto ((k) \frown L)^\alpha]$ is $(k, k^\alpha) :: [L \mapsto L^\alpha]$ [definitions of $\frown,$ $L^\alpha$ and $[L \mapsto M],$ from 33].
+> > > > 36 $[(k) \frown L \mapsto ((k) \frown L)^\alpha] \doteq (k, k^\alpha) :: [L \mapsto L^\alpha]$ [definitions of $\frown,$ $L^\alpha$ and $[L \mapsto M],$ from 33].
 > > > >
 > > > > 37 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [equality, from 32, 35 and 36].
 > > >
 > > > 38 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [by $\bigvee$ elimination on the case 30, twice, which ends 31. The letters $G$ and $k$ are not free in this statement].
 > >
-> > > 39 **Case** $Z$ is $G :: (p, s)$ for some *given* function symbol $G$ and some letters $p$ and $s.$
+> > > 39 **Case** $Z \doteq G :: (p, s)$ for some *given* function symbol $G$ and some letters $p$ and $s.$
 > > >
-> > > > 40 **Some** *given* function symbol $G$ and some letters $p$ and $s$ such that $Z$ is $G :: (p, s).$
+> > > > 40 **Some** *given* function symbol $G$ and some letters $p$ and $s$ such that $Z \doteq G :: (p, s).$
 > > > >
-> > > > 41 $L'$ is $(p, s)$ [definition of $L',$ from the choice in 40].
+> > > > 41 $L' \doteq (p, s)$ [definition of $L',$ from the choice in 40].
 > > > >
-> > > > 42 $p^\alpha$ is an object of the kind of $p,$ and $s^\alpha$ is an object of the kind of $s$ [C38, part 7].
+> > > > 42 $p^\alpha\text{ is an object of the kind of }p \curlywedge s^\alpha\text{ is an object of the kind of }s$ [C38, part 7].
 > > > >
-> > > > 43 $Z^\alpha$ is $\hat G((p^\alpha, s^\alpha))$ [definition of $Y^\alpha,$ from the choice in 40].
+> > > > 43 $Z^\alpha \doteq \hat G((p^\alpha, s^\alpha))$ [definition of $Y^\alpha,$ from the choice in 40].
 > > > >
 > > > > 44 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $(p, p^\alpha) :: ((s, s^\alpha) :: [L \mapsto L^\alpha])$ [definition of $\hat F\langle q, N \rangle,$ with $p^\alpha$ for $p',$ $s^\alpha$ for $s'$ and $L^\alpha$ for $N,$ from above. By the table in §1.1.8.6, $Y = X$ is the equation for $Z^\alpha$].
 > > > >
-> > > > 45 $[(p, s) \frown L \mapsto ((p, s) \frown L)^\alpha]$ is $(p, p^\alpha) :: ((s, s^\alpha) :: [L \mapsto L^\alpha])$ [definitions of $\frown,$ $L^\alpha$ and $[L \mapsto M],$ from 42].
+> > > > 45 $[(p, s) \frown L \mapsto ((p, s) \frown L)^\alpha] \doteq (p, p^\alpha) :: ((s, s^\alpha) :: [L \mapsto L^\alpha])$ [definitions of $\frown,$ $L^\alpha$ and $[L \mapsto M],$ from 42].
 > > > >
 > > > > 46 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [equality, from 41, 44 and 45].
 > > >
@@ -6902,9 +7044,9 @@ that are arguments in $Y.$
 > >
 > > > 52 **Any** letter $k$ that stands in $X.$
 > > >
-> > > 53 $k$ is a component of $L'$ or of $L$ [by $\bigwedge$ elimination, from 51 and 52].
+> > > 53 $k \in L' \curlyvee k \in L$ [by $\bigwedge$ elimination, from 51 and 52].
 > > >
-> > > 54 $k$ is a component of $L' \frown L$ [C27, part 1, from right to left, from above].
+> > > 54 $k \in L' \frown L$ [C27, part 1, from right to left, from above].
 > > >
 > > > 55 The value of $k$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ is $k^\alpha$ [part 2, from above].
 > >
@@ -6912,15 +7054,18 @@ that are arguments in $Y.$
 > >
 > > 57 The value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ is $X^\alpha$ [part 1, from 50 and 56].
 > >
-> > 58 $Y^\alpha$ is $X^\alpha$ [equality, from 49 and 57].
+> > 58 $Y^\alpha \doteq X^\alpha$ [equality, from 49 and 57].
 >
-> 59 $Y^\alpha$ is $X^\alpha$ [by $\curlyvee$ elimination on 2, which ends 3 and 15].
+> 59 $Y^\alpha \doteq X^\alpha$ [by $\curlyvee$ elimination on 2, which ends 3 and 15].
 
-60 $Y^\alpha$ is $X^\alpha$ for every assignment $\alpha$ [by $\bigwedge$ introduction, which ends 1].
+60 $Y^\alpha \doteq X^\alpha$ for every assignment $\alpha$ [by $\bigwedge$ introduction, which ends 1].
 
 61 $Y = X$ is true [Definition 1.2, from above].
 
 62 This holds for every defining equation $Y = X$ of every function symbol $F$ [by $\bigwedge$ introduction, which ends the scope of $Y = X$ and $F$]. ∎
+
+*Approach.* By part 3, the values of the instance under $\alpha$ are the values of the equation under
+$\sigma^\alpha \frown \alpha,$ which is also an assignment.
 
 *Proof of part 5.* Let $X = Y$ be any equation, and $\sigma$ any replacement. Suppose that $X = Y$ is true.
 
@@ -6928,13 +7073,13 @@ that are arguments in $Y.$
 >
 > > 2 **Any** component $W$ of $\beta.$
 > >
-> > 3 $W$ is a component of $\sigma^\alpha$ or of $\alpha$ [C27, part 1, from left to right, from above].
+> > 3 $W \in \sigma^\alpha \curlyvee W \in \alpha$ [C27, part 1, from left to right, from above].
 > >
-> > > 4 **Case** $W$ is a component of $\sigma^\alpha.$
+> > > 4 **Case** $W \in \sigma^\alpha.$
 > > >
-> > > 5 $W$ is $(k, Z^\alpha)$ for some component $(k, Z)$ of $\sigma$ [definition of $\sigma^\alpha,$ and C26, part 4, from the case 4].
+> > > 5 $W \doteq (k, Z^\alpha)$ for some component $(k, Z)$ of $\sigma$ [definition of $\sigma^\alpha,$ and C26, part 4, from the case 4].
 > > >
-> > > > 6 **Some** component $(k, Z)$ of $\sigma$ such that $W$ is $(k, Z^\alpha).$
+> > > > 6 **Some** component $(k, Z)$ of $\sigma$ such that $W \doteq (k, Z^\alpha).$
 > > > >
 > > > > 7 $k$ is a letter for objects, and $Z$ is a term of its kind [by $\curlywedge$ elimination on the choice in 6, then definition of *replacement*].
 > > > >
@@ -6946,7 +7091,7 @@ that are arguments in $Y.$
 > > >
 > > > 11 $W$ is a pair of a letter for objects and an object of its kind [by $\bigvee$ elimination on 5, twice, which ends 6. The letters $k$ and $Z$ are not free in this statement].
 > >
-> > > 12 **Case** $W$ is a component of $\alpha.$
+> > > 12 **Case** $W \in \alpha.$
 > > >
 > > > 13 $W$ is a pair of a letter for objects and an object of its kind [definition of *assignment*, from the case 12].
 > >
@@ -6956,15 +7101,15 @@ that are arguments in $Y.$
 >
 > 16 $\beta$ is an assignment [definition of *assignment*, from above].
 >
-> 17 $X[\sigma]^\alpha$ is $X^\beta$ [part 3, from 1].
+> 17 $X[\sigma]^\alpha \doteq X^\beta$ [part 3, from 1].
 >
-> 18 $Y[\sigma]^\alpha$ is $Y^\beta$ [part 3, from 1].
+> 18 $Y[\sigma]^\alpha \doteq Y^\beta$ [part 3, from 1].
 >
-> 19 $X^\beta$ is $Y^\beta$ [Definition 1.2, from the supposition of the proof and 16].
+> 19 $X^\beta \doteq Y^\beta$ [Definition 1.2, from the supposition of the proof and 16].
 >
-> 20 $X[\sigma]^\alpha$ is $Y[\sigma]^\alpha$ [equality, from 17, 18 and 19].
+> 20 $X[\sigma]^\alpha \doteq Y[\sigma]^\alpha$ [equality, from 17, 18 and 19].
 
-21 $X[\sigma]^\alpha$ is $Y[\sigma]^\alpha$ for every assignment $\alpha$ [by $\bigwedge$ introduction, which ends 1].
+21 $X[\sigma]^\alpha \doteq Y[\sigma]^\alpha$ for every assignment $\alpha$ [by $\bigwedge$ introduction, which ends 1].
 
 22 $X[\sigma] = Y[\sigma]$ is true [Definition 1.2, from above].
 
@@ -6997,55 +7142,57 @@ This is a definition by recursion on components [C25]. The mark $\sharp$ is the 
 write $\sharp$ for the mark and for the statement. The other six forms have two *parts*, which are the second and
 the third component of the tuple.
 
-**C40 (statements can be read in only one way).** Let $\varphi$ and $\varphi'$ be any of the marks $=,$
+**C40 (a statement can be read in only one way).** Let $\varphi$ and $\varphi'$ be any of the marks $=,$
 $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$ $\bigwedge$ and $\bigvee.$
 
-1. $(\sharp)$ is never $(\varphi, X, Y).$
-2. If $\varphi$ is not $\varphi',$ then $(\varphi, X, Y)$ is never $(\varphi', X', Y').$
-3. If $(\varphi, X, Y)$ is $(\varphi, X', Y'),$ then $X$ is $X',$ and $Y$ is $Y'.$
+1. $\sharp$ *has no other form:* $(\sharp) \mathrel{\sim\doteq} (\varphi, X, Y).$
+2. *The mark is determined:* $\varphi \mathrel{\sim\doteq} \varphi' \Rightarrow (\varphi, X, Y) \mathrel{\sim\doteq} (\varphi', X', Y').$
+3. *The parts are determined:* $(\varphi, X, Y) \doteq (\varphi, X', Y') \Rightarrow X \doteq X' \curlywedge Y \doteq Y'.$
 
 The six marks are different from each other [S1]. So by parts 1 and 2, each statement has only one of the seven forms.
 By part 3, the two parts of a statement that is not $\sharp$ are determined.
 
-*Proof of part 1.* In $(\sharp)$ and in step 1, $\sharp$ is the mark. In step 4, $\sharp$ is what this step says
-(§1.1.1.2). Let $\varphi$ be any of the six marks, and let $X$ and $Y$ be anything. Suppose that $(\sharp)$ is
-$(\varphi, X, Y).$
+*Approach.* If the tuples were the same, then $\varepsilon$ would be $(X, Y),$ which T3 excludes.
 
-1 $\sharp$ is $\varphi,$ and $\varepsilon$ is $(X, Y)$ [C4, part 1, from left to right, from the supposition of the proof, because $(\sharp)$ is $\sharp :: \varepsilon,$ and $(\varphi, X, Y)$ is $\varphi :: (X, Y)$].
+*Proof of part 1.* In $(\sharp)$ and in step 1, $\sharp$ is the mark. In step 4, $\sharp$ is what this step says (§1.1.1.2). Let $\varphi$ be any of the six marks, and let $X$ and $Y$ be anything. Suppose that $(\sharp) \doteq (\varphi, X, Y).$
 
-2 $\varepsilon$ is $(X, Y)$ [by $\curlywedge$ elimination, from above].
+1 $\sharp \doteq \varphi \curlywedge \varepsilon \doteq (X, Y)$ [C4, part 1, from left to right, from the supposition of the proof, because $(\sharp)$ is $\sharp :: \varepsilon,$ and $(\varphi, X, Y)$ is $\varphi :: (X, Y)$].
 
-3 $(X, Y)$ is not $\varepsilon$ [T3], so $\varepsilon$ is not $(X, Y)$ [C5, part 1].
+2 $\varepsilon \doteq (X, Y)$ [by $\curlywedge$ elimination, from above].
 
-4 $\sharp$ [by $\Rightarrow$ elimination, from 3 (definitional) and 2].
+3 $(X, Y) \mathrel{\sim\doteq} \varepsilon$ [T3], so $\varepsilon \mathrel{\sim\doteq} (X, Y)$ [C5, part 1].
 
-5 $(\sharp)$ is not $(\varphi, X, Y)$ [by definitional $\Rightarrow$ introduction, which ends the supposition of the proof].
+4 $\sharp$ [by $\Rightarrow$ elimination, from 3 and 2].
+
+5 $(\sharp) \mathrel{\sim\doteq} (\varphi, X, Y)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 6 This holds for all $\varphi,$ $X$ and $Y$ [by $\bigwedge$ introduction, which ends the scope of $\varphi,$ $X$ and $Y$]. ∎
 
-*Proof of part 2.* Let $\varphi$ and $\varphi'$ be any of the six marks, and let $X,$ $Y,$ $X'$ and $Y'$ be anything.
-Suppose that $\varphi$ is not $\varphi'.$ Suppose that $(\varphi, X, Y)$ is $(\varphi', X', Y').$
+*Approach.* If the tuples were the same, their first components would be the same (C4, part 3).
 
-1 $\varphi$ is $\varphi',$ $X$ is $X',$ and $Y$ is $Y'$ [C4, part 3, from the second supposition of the proof].
+*Proof of part 2.* Let $\varphi$ and $\varphi'$ be any of the six marks, and let $X,$ $Y,$ $X'$ and $Y'$ be anything. Suppose that $\varphi \mathrel{\sim\doteq} \varphi'.$ Suppose that $(\varphi, X, Y) \doteq (\varphi', X', Y').$
 
-2 $\varphi$ is $\varphi'$ [by $\curlywedge$ elimination, from above].
+1 $\varphi \doteq \varphi' \curlywedge X \doteq X' \curlywedge Y \doteq Y'$ [C4, part 3, from the second supposition of the proof].
 
-3 $\sharp$ [by $\Rightarrow$ elimination, from the first supposition of the proof (definitional) and 2].
+2 $\varphi \doteq \varphi'$ [by $\curlywedge$ elimination, from above].
 
-4 $(\varphi, X, Y)$ is not $(\varphi', X', Y')$ [by definitional $\Rightarrow$ introduction, which ends the second supposition of the proof].
+3 $\sharp$ [by $\Rightarrow$ elimination, from the first supposition of the proof and 2].
 
-5 If $\varphi$ is not $\varphi',$ then $(\varphi, X, Y)$ is not $(\varphi', X', Y')$ [by $\Rightarrow$ introduction, which ends the first supposition of the proof].
+4 $(\varphi, X, Y) \mathrel{\sim\doteq} (\varphi', X', Y')$ [by $\Rightarrow$ introduction, which ends the second supposition of the proof].
+
+5 $\varphi \mathrel{\sim\doteq} \varphi' \Rightarrow (\varphi, X, Y) \mathrel{\sim\doteq} (\varphi', X', Y')$ [by $\Rightarrow$ introduction, which ends the first supposition of the proof].
 
 6 This holds for all $\varphi,$ $\varphi',$ $X,$ $Y,$ $X'$ and $Y'$ [by $\bigwedge$ introduction, which ends the scope of $\varphi,$ $\varphi',$ $X,$ $Y,$ $X'$ and $Y'$]. ∎
 
-*Proof of part 3.* Let $\varphi$ be any of the six marks, and let $X,$ $Y,$ $X'$ and $Y'$ be anything. Suppose that
-$(\varphi, X, Y)$ is $(\varphi, X', Y').$
+*Approach.* By C4, part 3.
 
-1 $\varphi$ is $\varphi,$ $X$ is $X',$ and $Y$ is $Y'$ [C4, part 3, from the supposition of the proof].
+*Proof of part 3.* Let $\varphi$ be any of the six marks, and let $X,$ $Y,$ $X'$ and $Y'$ be anything. Suppose that $(\varphi, X, Y) \doteq (\varphi, X', Y').$
 
-2 $X$ is $X',$ and $Y$ is $Y'$ [by $\curlywedge$ elimination, from above].
+1 $\varphi \doteq \varphi \curlywedge X \doteq X' \curlywedge Y \doteq Y'$ [C4, part 3, from the supposition of the proof].
 
-3 If $(\varphi, X, Y)$ is $(\varphi, X', Y'),$ then $X$ is $X',$ and $Y$ is $Y'$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+2 $X \doteq X' \curlywedge Y \doteq Y'$ [by $\curlywedge$ elimination, from above].
+
+3 $(\varphi, X, Y) \doteq (\varphi, X', Y') \Rightarrow X \doteq X' \curlywedge Y \doteq Y'$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 4 This holds for all $\varphi,$ $X,$ $Y,$ $X'$ and $Y'$ [by $\bigwedge$ introduction, which ends the scope of $\varphi,$ $X,$ $Y,$ $X'$ and $Y'$]. ∎
 
@@ -7140,25 +7287,27 @@ When a term is put into $\bigwedge j\ Q,$ the letter $j$ must sometimes be repla
 (§1.1.9.6). This part proves that there is always such a letter. As in §1.1.3, $W,$ $X$ and $Y$ stand here for any
 numbers, signs and tuples, and $L$ and $M$ for any tuples, if nothing else is said.
 
-**Sums.** $\mathrm{sum}(j, k)$ is defined by C13, with $k$ as the second argument: $\mathrm{sum}(0, k)$ is $k,$ and
-$\mathrm{sum}(j\texttt{+1}, k)$ is $\mathrm{sum}(j, k)\texttt{+1}.$ That $m$ is ***greater than*** $n$ means: for some
-$i,$ $m$ is $\mathrm{sum}(n, i\texttt{+1}).$
+**Sums.** $\mathrm{sum}(j, k)$ is defined by C13, with $k$ as the second argument: $\mathrm{sum}(0, k) \doteq k,$ and
+$\mathrm{sum}(j\texttt{+1}, k) \doteq \mathrm{sum}(j, k)\texttt{+1}.$ That $m$ is ***greater than*** $n$ means: for some
+$i,$ $m \doteq \mathrm{sum}(n, i\texttt{+1}).$
 
 Definitions 1.9 and 1.10 introduce sums and the order of the numbers in our formal language. They cannot be used here,
 because that language is not completely defined before §1.1.9.6.
 
-**C41 (sums).**
+**C41 (how sums behave, and when a number is greater).**
 
-1. $\mathrm{sum}(k, 0)$ is $k.$
-2. $\mathrm{sum}(j, k\texttt{+1})$ is $\mathrm{sum}(j, k)\texttt{+1}.$
-3. $\mathrm{sum}(j, k)$ is $\mathrm{sum}(k, j).$
-4. If $m$ is greater than $n,$ then $m$ is not $n.$
-5. $n\texttt{+1}$ is greater than $n.$
-6. If $m$ is greater than $n,$ then $m\texttt{+1}$ is greater than $n.$
-7. If $m$ is greater than $n,$ then $\mathrm{sum}(k, m)$ is greater than $n.$
-8. $\mathrm{sum}(n\texttt{+1}, k)$ is greater than $n.$
+1. *Adding* $0$ *changes nothing:* $\mathrm{sum}(k, 0) \doteq k.$
+2. $\texttt{+1}$ *can be taken out of a sum:* $\mathrm{sum}(j, k\texttt{+1}) \doteq \mathrm{sum}(j, k)\texttt{+1}.$
+3. *The order does not matter:* $\mathrm{sum}(j, k) \doteq \mathrm{sum}(k, j).$
+4. *A greater number is different:* $m\text{ is greater than }n \Rightarrow m \mathrel{\sim\doteq} n.$
+5. $n\texttt{+1}$ *is greater than* $n.$
+6. $\texttt{+1}$ *keeps a number greater:* $m\text{ is greater than }n \Rightarrow m\texttt{+1}\text{ is greater than }n.$
+7. *Adding keeps a number greater:* $m\text{ is greater than }n \Rightarrow \mathrm{sum}(k, m)\text{ is greater than }n.$
+8. *A sum is greater than what is less than one of its parts:* $\mathrm{sum}(n\texttt{+1}, k)$ is greater than $n.$
 
-*Proof of part 1.* By N2, where $H(k)$ is: $\mathrm{sum}(k, 0)$ is $k.$
+*Approach.* Induction on $k.$
+
+*Proof of part 1.* By N2, where $H(k)$ is: $\mathrm{sum}(k, 0) \doteq k.$
 
 1 *Base.*
 
@@ -7170,24 +7319,25 @@ because that language is not completely defined before §1.1.9.6.
 >
 > > 5 **Suppose** $H(k)$ (the induction hypothesis).
 > >
-> > 6 $\mathrm{sum}(k\texttt{+1}, 0)$ is $\mathrm{sum}(k, 0)\texttt{+1}$ [definition of $\mathrm{sum}$].
+> > 6 $\mathrm{sum}(k\texttt{+1}, 0) \doteq \mathrm{sum}(k, 0)\texttt{+1}$ [definition of $\mathrm{sum}$].
 > >
 > > 7 $H(k\texttt{+1})$ [equality, from the supposition 5 and 6].
 >
-> 8 If $H(k),$ then $H(k\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 5].
+> 8 $H(k) \Rightarrow H(k\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 5].
 
-9 For every $k,$ if $H(k),$ then $H(k\texttt{+1})$ [by $\bigwedge$ introduction, which ends 4].
+9 $\bigwedge k\ (H(k) \Rightarrow H(k\texttt{+1}))$ [by $\bigwedge$ introduction, which ends 4].
 
-10 $H(k)$ for every number $k$ [N2, from 2 and 9]. ∎
+10 $\bigwedge k\ H(k)$ [N2, from 2 and 9]. ∎
 
-*Proof of part 2.* Let $k$ be any number. By N2, where $H(j)$ is: $\mathrm{sum}(j, k\texttt{+1})$ is
-$\mathrm{sum}(j, k)\texttt{+1}.$
+*Approach.* Induction on $j.$
+
+*Proof of part 2.* Let $k$ be any number. By N2, where $H(j)$ is: $\mathrm{sum}(j, k\texttt{+1}) \doteq \mathrm{sum}(j, k)\texttt{+1}.$
 
 1 *Base.*
 
-2 $\mathrm{sum}(0, k\texttt{+1})$ is $k\texttt{+1}$ [definition of $\mathrm{sum}$].
+2 $\mathrm{sum}(0, k\texttt{+1}) \doteq k\texttt{+1}$ [definition of $\mathrm{sum}$].
 
-3 $\mathrm{sum}(0, k)$ is $k$ [definition of $\mathrm{sum}$].
+3 $\mathrm{sum}(0, k) \doteq k$ [definition of $\mathrm{sum}$].
 
 4 $H(0)$ [equality, from 2 and 3].
 
@@ -7197,27 +7347,29 @@ $\mathrm{sum}(j, k)\texttt{+1}.$
 >
 > > 7 **Suppose** $H(j)$ (the induction hypothesis).
 > >
-> > 8 $\mathrm{sum}(j\texttt{+1}, k\texttt{+1})$ is $\mathrm{sum}(j, k\texttt{+1})\texttt{+1}$ [definition of $\mathrm{sum}$].
+> > 8 $\mathrm{sum}(j\texttt{+1}, k\texttt{+1}) \doteq \mathrm{sum}(j, k\texttt{+1})\texttt{+1}$ [definition of $\mathrm{sum}$].
 > >
-> > 9 $\mathrm{sum}(j\texttt{+1}, k)$ is $\mathrm{sum}(j, k)\texttt{+1}$ [definition of $\mathrm{sum}$].
+> > 9 $\mathrm{sum}(j\texttt{+1}, k) \doteq \mathrm{sum}(j, k)\texttt{+1}$ [definition of $\mathrm{sum}$].
 > >
 > > 10 $H(j\texttt{+1})$ [equality, from the supposition 7, 8 and 9].
 >
-> 11 If $H(j),$ then $H(j\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 7].
+> 11 $H(j) \Rightarrow H(j\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 7].
 
-12 For every $j,$ if $H(j),$ then $H(j\texttt{+1})$ [by $\bigwedge$ introduction, which ends 6].
+12 $\bigwedge j\ (H(j) \Rightarrow H(j\texttt{+1}))$ [by $\bigwedge$ introduction, which ends 6].
 
-13 $H(j)$ for every number $j$ [N2, from 4 and 12].
+13 $\bigwedge j\ H(j)$ [N2, from 4 and 12].
 
 14 This holds for every number $k$ [by $\bigwedge$ introduction, which ends the scope of $k$]. ∎
 
-*Proof of part 3.* Let $k$ be any number. By N2, where $H(j)$ is: $\mathrm{sum}(j, k)$ is $\mathrm{sum}(k, j).$
+*Approach.* Induction on $j,$ with part 1 at the beginning and part 2 in the step.
+
+*Proof of part 3.* Let $k$ be any number. By N2, where $H(j)$ is: $\mathrm{sum}(j, k) \doteq \mathrm{sum}(k, j).$
 
 1 *Base.*
 
-2 $\mathrm{sum}(0, k)$ is $k$ [definition of $\mathrm{sum}$].
+2 $\mathrm{sum}(0, k) \doteq k$ [definition of $\mathrm{sum}$].
 
-3 $\mathrm{sum}(k, 0)$ is $k$ [part 1].
+3 $\mathrm{sum}(k, 0) \doteq k$ [part 1].
 
 4 $H(0)$ [equality, from 2 and 3].
 
@@ -7227,31 +7379,34 @@ $\mathrm{sum}(j, k)\texttt{+1}.$
 >
 > > 7 **Suppose** $H(j)$ (the induction hypothesis).
 > >
-> > 8 $\mathrm{sum}(j\texttt{+1}, k)$ is $\mathrm{sum}(j, k)\texttt{+1}$ [definition of $\mathrm{sum}$].
+> > 8 $\mathrm{sum}(j\texttt{+1}, k) \doteq \mathrm{sum}(j, k)\texttt{+1}$ [definition of $\mathrm{sum}$].
 > >
-> > 9 $\mathrm{sum}(k, j\texttt{+1})$ is $\mathrm{sum}(k, j)\texttt{+1}$ [part 2].
+> > 9 $\mathrm{sum}(k, j\texttt{+1}) \doteq \mathrm{sum}(k, j)\texttt{+1}$ [part 2].
 > >
 > > 10 $H(j\texttt{+1})$ [equality, from the supposition 7, 8 and 9].
 >
-> 11 If $H(j),$ then $H(j\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 7].
+> 11 $H(j) \Rightarrow H(j\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 7].
 
-12 For every $j,$ if $H(j),$ then $H(j\texttt{+1})$ [by $\bigwedge$ introduction, which ends 6].
+12 $\bigwedge j\ (H(j) \Rightarrow H(j\texttt{+1}))$ [by $\bigwedge$ introduction, which ends 6].
 
-13 $H(j)$ for every number $j$ [N2, from 4 and 12].
+13 $\bigwedge j\ H(j)$ [N2, from 4 and 12].
 
 14 This holds for every number $k$ [by $\bigwedge$ introduction, which ends the scope of $k$]. ∎
 
-*Proof of part 4.* By N2, where $H(n)$ is: $\mathrm{sum}(n, i\texttt{+1})$ is not $n,$ for every number $i.$
+*Approach.* If $m$ were $n,$ then $n$ would be a sum of $n$ and a number $i\texttt{+1}.$ Induction on $n$ shows that
+this is impossible.
+
+*Proof of part 4.* By N2, where $H(n)$ is: $\mathrm{sum}(n, i\texttt{+1}) \mathrel{\sim\doteq} n,$ for every number $i.$
 
 1 *Base.*
 
 > 2 **Any** number $i.$
 >
-> 3 $\mathrm{sum}(0, i\texttt{+1})$ is $i\texttt{+1}$ [definition of $\mathrm{sum}$].
+> 3 $\mathrm{sum}(0, i\texttt{+1}) \doteq i\texttt{+1}$ [definition of $\mathrm{sum}$].
 >
-> 4 $i\texttt{+1}$ is not $0$ [N3].
+> 4 $i\texttt{+1} \mathrel{\sim\doteq} 0$ [N3].
 >
-> 5 $\mathrm{sum}(0, i\texttt{+1})$ is not $0$ [equality, from 3 and 4].
+> 5 $\mathrm{sum}(0, i\texttt{+1}) \mathrel{\sim\doteq} 0$ [equality, from 3 and 4].
 
 6 $H(0)$ [by $\bigwedge$ introduction, which ends 2].
 
@@ -7263,86 +7418,93 @@ $\mathrm{sum}(j, k)\texttt{+1}.$
 > >
 > > > 10 **Any** number $i.$
 > > >
-> > > > 11 **Suppose** $\mathrm{sum}(n\texttt{+1}, i\texttt{+1})$ is $n\texttt{+1}.$
+> > > > 11 **Suppose** $\mathrm{sum}(n\texttt{+1}, i\texttt{+1}) \doteq n\texttt{+1}.$
 > > > >
-> > > > 12 $\mathrm{sum}(n\texttt{+1}, i\texttt{+1})$ is $\mathrm{sum}(n, i\texttt{+1})\texttt{+1}$ [definition of $\mathrm{sum}$].
+> > > > 12 $\mathrm{sum}(n\texttt{+1}, i\texttt{+1}) \doteq \mathrm{sum}(n, i\texttt{+1})\texttt{+1}$ [definition of $\mathrm{sum}$].
 > > > >
-> > > > 13 $\mathrm{sum}(n, i\texttt{+1})\texttt{+1}$ is $n\texttt{+1}$ [equality, from the supposition 11 and 12].
+> > > > 13 $\mathrm{sum}(n, i\texttt{+1})\texttt{+1} \doteq n\texttt{+1}$ [equality, from the supposition 11 and 12].
 > > > >
-> > > > 14 $\mathrm{sum}(n, i\texttt{+1})$ is $n$ [N4, from above].
+> > > > 14 $\mathrm{sum}(n, i\texttt{+1}) \doteq n$ [N4, from above].
 > > > >
-> > > > 15 $\mathrm{sum}(n, i\texttt{+1})$ is not $n$ [by $\bigwedge$ elimination, from the supposition 9].
+> > > > 15 $\mathrm{sum}(n, i\texttt{+1}) \mathrel{\sim\doteq} n$ [by $\bigwedge$ elimination, from the supposition 9].
 > > > >
-> > > > 16 $\sharp$ [by $\Rightarrow$ elimination, from 15 (definitional) and 14].
+> > > > 16 $\sharp$ [by $\Rightarrow$ elimination, from 15 and 14].
 > > >
-> > > 17 $\mathrm{sum}(n\texttt{+1}, i\texttt{+1})$ is not $n\texttt{+1}$ [by definitional $\Rightarrow$ introduction, which ends 11].
+> > > 17 $\mathrm{sum}(n\texttt{+1}, i\texttt{+1}) \mathrel{\sim\doteq} n\texttt{+1}$ [by $\Rightarrow$ introduction, which ends 11].
 > >
 > > 18 $H(n\texttt{+1})$ [by $\bigwedge$ introduction, which ends 10].
 >
-> 19 If $H(n),$ then $H(n\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 9].
+> 19 $H(n) \Rightarrow H(n\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 9].
 
-20 For every $n,$ if $H(n),$ then $H(n\texttt{+1})$ [by $\bigwedge$ introduction, which ends 8].
+20 $\bigwedge n\ (H(n) \Rightarrow H(n\texttt{+1}))$ [by $\bigwedge$ introduction, which ends 8].
 
-21 $H(n)$ for every number $n$ [N2, from 6 and 20].
+21 $\bigwedge n\ H(n)$ [N2, from 6 and 20].
 
 > 22 **Any** numbers $m$ and $n.$
 >
 > > 23 **Suppose** $m$ is greater than $n.$
 > >
-> > 24 $m$ is $\mathrm{sum}(n, i\texttt{+1})$ for some $i$ [definition of *greater than*, from the supposition 23].
+> > 24 $\bigvee i\ m \doteq \mathrm{sum}(n, i\texttt{+1})$ [definition of *greater than*, from the supposition 23].
 > >
-> > > 25 **Some** $i$ such that $m$ is $\mathrm{sum}(n, i\texttt{+1}).$
+> > > 25 **Some** $i$ such that $m \doteq \mathrm{sum}(n, i\texttt{+1}).$
 > > >
-> > > 26 $\mathrm{sum}(n, i\texttt{+1})$ is not $n$ [by $\bigwedge$ elimination, twice, from 21].
+> > > 26 $\mathrm{sum}(n, i\texttt{+1}) \mathrel{\sim\doteq} n$ [by $\bigwedge$ elimination, twice, from 21].
 > > >
-> > > 27 $m$ is not $n$ [equality, from the choice in 25 and 26].
+> > > 27 $m \mathrel{\sim\doteq} n$ [equality, from the choice in 25 and 26].
 > >
-> > 28 $m$ is not $n$ [by $\bigvee$ elimination on 24, which ends 25. The letter $i$ is not free in this statement].
+> > 28 $m \mathrel{\sim\doteq} n$ [by $\bigvee$ elimination on 24, which ends 25. The letter $i$ is not free in this statement].
 >
-> 29 If $m$ is greater than $n,$ then $m$ is not $n$ [by $\Rightarrow$ introduction, which ends 23].
+> 29 $m\text{ is greater than }n \Rightarrow m \mathrel{\sim\doteq} n$ [by $\Rightarrow$ introduction, which ends 23].
 
 30 This holds for all numbers $m$ and $n$ [by $\bigwedge$ introduction, which ends 22]. ∎
 
+*Approach.* $n\texttt{+1}$ is the sum of $n$ and $0\texttt{+1}.$
+
 *Proof of part 5.* Let $n$ be any number.
 
-1 $\mathrm{sum}(n, 0\texttt{+1})$ is $\mathrm{sum}(n, 0)\texttt{+1}$ [part 2].
+1 $\mathrm{sum}(n, 0\texttt{+1}) \doteq \mathrm{sum}(n, 0)\texttt{+1}$ [part 2].
 
-2 $\mathrm{sum}(n, 0)$ is $n$ [part 1].
+2 $\mathrm{sum}(n, 0) \doteq n$ [part 1].
 
-3 $n\texttt{+1}$ is $\mathrm{sum}(n, 0\texttt{+1})$ [equality, from 1 and 2].
+3 $n\texttt{+1} \doteq \mathrm{sum}(n, 0\texttt{+1})$ [equality, from 1 and 2].
 
-4 For some $i,$ $n\texttt{+1}$ is $\mathrm{sum}(n, i\texttt{+1})$ [by $\bigvee$ introduction, with $0$ for $i,$ from above].
+4 $\bigvee i\ n\texttt{+1} \doteq \mathrm{sum}(n, i\texttt{+1})$ [by $\bigvee$ introduction, with $0$ for $i,$ from above].
 
 5 $n\texttt{+1}$ is greater than $n$ [definition of *greater than*, from above].
 
 6 This holds for every number $n$ [by $\bigwedge$ introduction, which ends the scope of $n$]. ∎
 
+*Approach.* If $m$ is the sum of $n$ and $i\texttt{+1},$ then $m\texttt{+1}$ is the sum of $n$ and
+$i\texttt{+1}\texttt{+1}.$
+
 *Proof of part 6.* Let $m$ and $n$ be any numbers. Suppose that $m$ is greater than $n.$
 
-1 $m$ is $\mathrm{sum}(n, i\texttt{+1})$ for some $i$ [definition of *greater than*, from the supposition of the proof].
+1 $\bigvee i\ m \doteq \mathrm{sum}(n, i\texttt{+1})$ [definition of *greater than*, from the supposition of the proof].
 
-> 2 **Some** $i$ such that $m$ is $\mathrm{sum}(n, i\texttt{+1}).$
+> 2 **Some** $i$ such that $m \doteq \mathrm{sum}(n, i\texttt{+1}).$
 >
-> 3 $\mathrm{sum}(n, i\texttt{+1}\texttt{+1})$ is $\mathrm{sum}(n, i\texttt{+1})\texttt{+1}$ [part 2].
+> 3 $\mathrm{sum}(n, i\texttt{+1}\texttt{+1}) \doteq \mathrm{sum}(n, i\texttt{+1})\texttt{+1}$ [part 2].
 >
-> 4 $m\texttt{+1}$ is $\mathrm{sum}(n, i\texttt{+1}\texttt{+1})$ [equality, from the choice in 2 and 3].
+> 4 $m\texttt{+1} \doteq \mathrm{sum}(n, i\texttt{+1}\texttt{+1})$ [equality, from the choice in 2 and 3].
 >
-> 5 For some $l,$ $m\texttt{+1}$ is $\mathrm{sum}(n, l\texttt{+1})$ [by $\bigvee$ introduction, with $i\texttt{+1}$ for $l,$ from above].
+> 5 $\bigvee l\ m\texttt{+1} \doteq \mathrm{sum}(n, l\texttt{+1})$ [by $\bigvee$ introduction, with $i\texttt{+1}$ for $l,$ from above].
 >
 > 6 $m\texttt{+1}$ is greater than $n$ [definition of *greater than*, from above].
 
 7 $m\texttt{+1}$ is greater than $n$ [by $\bigvee$ elimination on 1, which ends 2. The letter $i$ is not free in this statement].
 
-8 If $m$ is greater than $n,$ then $m\texttt{+1}$ is greater than $n$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+8 $m\text{ is greater than }n \Rightarrow m\texttt{+1}\text{ is greater than }n$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 9 This holds for all numbers $m$ and $n$ [by $\bigwedge$ introduction, which ends the scope of $m$ and $n$]. ∎
+
+*Approach.* Induction on $k,$ with part 6 in the step.
 
 *Proof of part 7.* Let $m$ and $n$ be any numbers. By N2, where $H(k)$ is: $\mathrm{sum}(k, m)$ is greater than $n.$
 Suppose that $m$ is greater than $n.$
 
 1 *Base.*
 
-2 $\mathrm{sum}(0, m)$ is $m$ [definition of $\mathrm{sum}$].
+2 $\mathrm{sum}(0, m) \doteq m$ [definition of $\mathrm{sum}$].
 
 3 $H(0)$ [equality, from the supposition of the proof and 2].
 
@@ -7354,29 +7516,31 @@ Suppose that $m$ is greater than $n.$
 > >
 > > 7 $\mathrm{sum}(k, m)\texttt{+1}$ is greater than $n$ [part 6, from the supposition 6].
 > >
-> > 8 $\mathrm{sum}(k\texttt{+1}, m)$ is $\mathrm{sum}(k, m)\texttt{+1}$ [definition of $\mathrm{sum}$].
+> > 8 $\mathrm{sum}(k\texttt{+1}, m) \doteq \mathrm{sum}(k, m)\texttt{+1}$ [definition of $\mathrm{sum}$].
 > >
 > > 9 $H(k\texttt{+1})$ [equality, from 7 and 8].
 >
-> 10 If $H(k),$ then $H(k\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 6].
+> 10 $H(k) \Rightarrow H(k\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 6].
 
-11 For every $k,$ if $H(k),$ then $H(k\texttt{+1})$ [by $\bigwedge$ introduction, which ends 5].
+11 $\bigwedge k\ (H(k) \Rightarrow H(k\texttt{+1}))$ [by $\bigwedge$ introduction, which ends 5].
 
-12 $H(k)$ for every number $k$ [N2, from 3 and 11].
+12 $\bigwedge k\ H(k)$ [N2, from 3 and 11].
 
-13 If $m$ is greater than $n,$ then $H(k)$ for every number $k$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+13 $m\text{ is greater than }n \Rightarrow \bigwedge k\ H(k)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 14 This holds for all numbers $m$ and $n$ [by $\bigwedge$ introduction, which ends the scope of $m$ and $n$]. ∎
 
+*Approach.* By part 2, the sum of $n$ and $k\texttt{+1}$ is the same number.
+
 *Proof of part 8.* Let $n$ and $k$ be any numbers.
 
-1 $\mathrm{sum}(n\texttt{+1}, k)$ is $\mathrm{sum}(n, k)\texttt{+1}$ [definition of $\mathrm{sum}$].
+1 $\mathrm{sum}(n\texttt{+1}, k) \doteq \mathrm{sum}(n, k)\texttt{+1}$ [definition of $\mathrm{sum}$].
 
-2 $\mathrm{sum}(n, k\texttt{+1})$ is $\mathrm{sum}(n, k)\texttt{+1}$ [part 2].
+2 $\mathrm{sum}(n, k\texttt{+1}) \doteq \mathrm{sum}(n, k)\texttt{+1}$ [part 2].
 
-3 $\mathrm{sum}(n\texttt{+1}, k)$ is $\mathrm{sum}(n, k\texttt{+1})$ [equality, from 1 and 2].
+3 $\mathrm{sum}(n\texttt{+1}, k) \doteq \mathrm{sum}(n, k\texttt{+1})$ [equality, from 1 and 2].
 
-4 For some $i,$ $\mathrm{sum}(n\texttt{+1}, k)$ is $\mathrm{sum}(n, i\texttt{+1})$ [by $\bigvee$ introduction, with $k$ for $i,$ from above and the introduction of $k$].
+4 $\bigvee i\ \mathrm{sum}(n\texttt{+1}, k) \doteq \mathrm{sum}(n, i\texttt{+1})$ [by $\bigvee$ introduction, with $k$ for $i,$ from above and the introduction of $k$].
 
 5 $\mathrm{sum}(n\texttt{+1}, k)$ is greater than $n$ [definition of *greater than*, from above].
 
@@ -7387,45 +7551,49 @@ Suppose that $m$ is greater than $n.$
 **The smallest number with a property.** Suppose that for every number $n,$ it can be determined whether $P(n).$ Then
 $\mathrm{least}(n)$ is defined by C13. It is found by trying $0,$ $1,$ $2,$ and so on, up to $n$:
 
-- $\mathrm{least}(0)$ is $0.$
-- $\mathrm{least}(n\texttt{+1})$ is $\mathrm{least}(n)$ if $P(\mathrm{least}(n)).$ Otherwise, it is $n\texttt{+1}.$
+- $\mathrm{least}(0) \doteq 0.$
+- $\mathrm{least}(n\texttt{+1}) \doteq \mathrm{least}(n)$ if $P(\mathrm{least}(n)).$ Otherwise, it is $n\texttt{+1}.$
 
 If $P(n)$ for some $n,$ then $\mathrm{least}(n)$ is called the ***smallest number*** with $P.$ The following fact shows
 that $P$ is true for it, that every such $n$ gives the same number, and that no number for which $P$ is true is
 smaller.
 
-**C42 (the smallest number with a property).** Suppose that for every number $n,$ it can be determined whether $P(n).$
+**C42** ($\mathrm{least}$ **finds the smallest number with a property**). Suppose that for every number $n,$ it can be
+determined whether $P(n).$
 
-1. If $P(n),$ then $P(\mathrm{least}(n)).$
-2. If $P(\mathrm{least}(n)),$ then $\mathrm{least}(\mathrm{sum}(k, n))$ is $\mathrm{least}(n).$
-3. If $P(m)$ and $P(n),$ then $\mathrm{least}(m)$ is $\mathrm{least}(n).$
-4. If $P(m)$ and $P(n),$ then $m$ is $\mathrm{least}(n),$ or $m$ is greater than $\mathrm{least}(n).$
+1. *The number found has the property:* $P(n) \Rightarrow P(\mathrm{least}(n)).$
+2. *A search that has succeeded does not change any more:* $P(\mathrm{least}(n)) \Rightarrow \mathrm{least}(\mathrm{sum}(k, n)) \doteq \mathrm{least}(n).$
+3. *It does not matter where the search ends:* $P(m) \curlywedge P(n) \Rightarrow \mathrm{least}(m) \doteq \mathrm{least}(n).$
+4. *No smaller number has the property:* $P(m) \curlywedge P(n) \Rightarrow m \doteq \mathrm{least}(n) \curlyvee m\text{ is greater than }\mathrm{least}(n).$
+
+*Approach.* $n$ is $0$ or comes from some $l$ (C1). If the search was already successful at $l,$ its result has the
+property. If not, the result is $n$ itself.
 
 *Proof of part 1.* Let $n$ be any number. Suppose that $P(n).$
 
-1 $n$ is $0,$ or $n$ is $l\texttt{+1}$ for some $l$ [C1].
+1 $n \doteq 0 \curlyvee \bigvee l\ n \doteq l\texttt{+1}$ [C1].
 
-> 2 **Case** $n$ is $0.$
+> 2 **Case** $n \doteq 0.$
 >
-> 3 $\mathrm{least}(n)$ is $n$ [definition of $\mathrm{least},$ from the case 2].
+> 3 $\mathrm{least}(n) \doteq n$ [definition of $\mathrm{least},$ from the case 2].
 >
 > 4 $P(\mathrm{least}(n))$ [equality, from the supposition of the proof and 3].
 
-> 5 **Case** $n$ is $l\texttt{+1}$ for some $l.$
+> 5 **Case** $\bigvee l\ n \doteq l\texttt{+1}.$
 >
-> > 6 **Some** $l$ such that $n$ is $l\texttt{+1}.$
+> > 6 **Some** $l$ such that $n \doteq l\texttt{+1}.$
 > >
-> > 7 $P(\mathrm{least}(l)),$ or not $P(\mathrm{least}(l))$ [the condition of C42].
+> > 7 $P(\mathrm{least}(l)) \curlyvee \sim\negthinspace P(\mathrm{least}(l))$ [the condition of C42].
 > >
 > > > 8 **Case** $P(\mathrm{least}(l)).$
 > > >
-> > > 9 $\mathrm{least}(n)$ is $\mathrm{least}(l)$ [definition of $\mathrm{least},$ from the choice in 6 and the case 8].
+> > > 9 $\mathrm{least}(n) \doteq \mathrm{least}(l)$ [definition of $\mathrm{least},$ from the choice in 6 and the case 8].
 > > >
 > > > 10 $P(\mathrm{least}(n))$ [equality, from the case 8 and 9].
 > >
-> > > 11 **Case** not $P(\mathrm{least}(l)).$
+> > > 11 **Case** $\sim\negthinspace P(\mathrm{least}(l)).$
 > > >
-> > > 12 $\mathrm{least}(n)$ is $n$ [definition of $\mathrm{least},$ from the choice in 6 and the case 11].
+> > > 12 $\mathrm{least}(n) \doteq n$ [definition of $\mathrm{least},$ from the choice in 6 and the case 11].
 > > >
 > > > 13 $P(\mathrm{least}(n))$ [equality, from the supposition of the proof and 12].
 > >
@@ -7435,16 +7603,17 @@ smaller.
 
 16 $P(\mathrm{least}(n))$ [by $\curlyvee$ elimination on 1, which ends 2 and 5].
 
-17 If $P(n),$ then $P(\mathrm{least}(n))$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+17 $P(n) \Rightarrow P(\mathrm{least}(n))$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 18 This holds for every number $n$ [by $\bigwedge$ introduction, which ends the scope of $n$]. ∎
 
-*Proof of part 2.* Let $n$ be any number. By N2, where $H(k)$ is: $\mathrm{least}(\mathrm{sum}(k, n))$ is
-$\mathrm{least}(n).$ Suppose that $P(\mathrm{least}(n)).$
+*Approach.* Induction on $k.$ Once $P(\mathrm{least}(n))$ holds, no further step changes the result.
+
+*Proof of part 2.* Let $n$ be any number. By N2, where $H(k)$ is: $\mathrm{least}(\mathrm{sum}(k, n)) \doteq \mathrm{least}(n).$ Suppose that $P(\mathrm{least}(n)).$
 
 1 *Base.*
 
-2 $\mathrm{sum}(0, n)$ is $n$ [definition of $\mathrm{sum}$].
+2 $\mathrm{sum}(0, n) \doteq n$ [definition of $\mathrm{sum}$].
 
 3 $H(0)$ [equality, from above].
 
@@ -7456,45 +7625,50 @@ $\mathrm{least}(n).$ Suppose that $P(\mathrm{least}(n)).$
 > >
 > > 7 $P(\mathrm{least}(\mathrm{sum}(k, n)))$ [equality, from the supposition of the proof and the supposition 6].
 > >
-> > 8 $\mathrm{least}(\mathrm{sum}(k, n)\texttt{+1})$ is $\mathrm{least}(\mathrm{sum}(k, n))$ [definition of $\mathrm{least},$ from above].
+> > 8 $\mathrm{least}(\mathrm{sum}(k, n)\texttt{+1}) \doteq \mathrm{least}(\mathrm{sum}(k, n))$ [definition of $\mathrm{least},$ from above].
 > >
-> > 9 $\mathrm{sum}(k\texttt{+1}, n)$ is $\mathrm{sum}(k, n)\texttt{+1}$ [definition of $\mathrm{sum}$].
+> > 9 $\mathrm{sum}(k\texttt{+1}, n) \doteq \mathrm{sum}(k, n)\texttt{+1}$ [definition of $\mathrm{sum}$].
 > >
 > > 10 $H(k\texttt{+1})$ [equality, from the supposition 6, 8 and 9].
 >
-> 11 If $H(k),$ then $H(k\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 6].
+> 11 $H(k) \Rightarrow H(k\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 6].
 
-12 For every $k,$ if $H(k),$ then $H(k\texttt{+1})$ [by $\bigwedge$ introduction, which ends 5].
+12 $\bigwedge k\ (H(k) \Rightarrow H(k\texttt{+1}))$ [by $\bigwedge$ introduction, which ends 5].
 
-13 $H(k)$ for every number $k$ [N2, from 3 and 12].
+13 $\bigwedge k\ H(k)$ [N2, from 3 and 12].
 
-14 If $P(\mathrm{least}(n)),$ then $H(k)$ for every number $k$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+14 $P(\mathrm{least}(n)) \Rightarrow \bigwedge k\ H(k)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 15 This holds for every number $n$ [by $\bigwedge$ introduction, which ends the scope of $n$]. ∎
 
-*Proof of part 3.* Let $m$ and $n$ be any numbers. Suppose that $P(m)$ and $P(n).$
+*Approach.* By part 2, both are the result of the search up to the sum of $m$ and $n.$
+
+*Proof of part 3.* Let $m$ and $n$ be any numbers. Suppose that $P(m) \curlywedge P(n).$
 
 1 $P(\mathrm{least}(m))$ [by $\curlywedge$ elimination on the supposition of the proof, then part 1].
 
 2 $P(\mathrm{least}(n))$ [by $\curlywedge$ elimination on the supposition of the proof, then part 1].
 
-3 $\mathrm{least}(\mathrm{sum}(n, m))$ is $\mathrm{least}(m)$ [part 2, from 1].
+3 $\mathrm{least}(\mathrm{sum}(n, m)) \doteq \mathrm{least}(m)$ [part 2, from 1].
 
-4 $\mathrm{least}(\mathrm{sum}(m, n))$ is $\mathrm{least}(n)$ [part 2, from 2].
+4 $\mathrm{least}(\mathrm{sum}(m, n)) \doteq \mathrm{least}(n)$ [part 2, from 2].
 
-5 $\mathrm{sum}(m, n)$ is $\mathrm{sum}(n, m)$ [C41, part 3].
+5 $\mathrm{sum}(m, n) \doteq \mathrm{sum}(n, m)$ [C41, part 3].
 
-6 $\mathrm{least}(m)$ is $\mathrm{least}(n)$ [equality, from 3, 4 and 5].
+6 $\mathrm{least}(m) \doteq \mathrm{least}(n)$ [equality, from 3, 4 and 5].
 
-7 If $P(m)$ and $P(n),$ then $\mathrm{least}(m)$ is $\mathrm{least}(n)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+7 $P(m) \curlywedge P(n) \Rightarrow \mathrm{least}(m) \doteq \mathrm{least}(n)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 8 This holds for all numbers $m$ and $n$ [by $\bigwedge$ introduction, which ends the scope of $m$ and $n$]. ∎
 
-*Proof of part 4.* By N2, where $H(m)$ is: $m$ is $\mathrm{least}(m),$ or $m$ is greater than $\mathrm{least}(m).$
+*Approach.* First, $m$ is $\mathrm{least}(m)$ or greater, by induction on $m.$ Then, by part 3, $\mathrm{least}(m)$ is
+$\mathrm{least}(n).$
+
+*Proof of part 4.* By N2, where $H(m)$ is: $m \doteq \mathrm{least}(m) \curlyvee m\text{ is greater than }\mathrm{least}(m).$
 
 1 *Base.*
 
-2 $0$ is $\mathrm{least}(0)$ [definition of $\mathrm{least}$].
+2 $0 \doteq \mathrm{least}(0)$ [definition of $\mathrm{least}$].
 
 3 $H(0)$ [by $\curlyvee$ introduction, from above].
 
@@ -7504,13 +7678,13 @@ $\mathrm{least}(n).$ Suppose that $P(\mathrm{least}(n)).$
 >
 > > 6 **Suppose** $H(m)$ (the induction hypothesis).
 > >
-> > 7 $P(\mathrm{least}(m)),$ or not $P(\mathrm{least}(m))$ [the condition of C42].
+> > 7 $P(\mathrm{least}(m)) \curlyvee \sim\negthinspace P(\mathrm{least}(m))$ [the condition of C42].
 > >
 > > > 8 **Case** $P(\mathrm{least}(m)).$
 > > >
-> > > 9 $\mathrm{least}(m\texttt{+1})$ is $\mathrm{least}(m)$ [definition of $\mathrm{least},$ from the case 8].
+> > > 9 $\mathrm{least}(m\texttt{+1}) \doteq \mathrm{least}(m)$ [definition of $\mathrm{least},$ from the case 8].
 > > >
-> > > > 10 **Case** $m$ is $\mathrm{least}(m).$
+> > > > 10 **Case** $m \doteq \mathrm{least}(m).$
 > > > >
 > > > > 11 $m\texttt{+1}$ is greater than $m$ [C41, part 5].
 > > > >
@@ -7526,31 +7700,31 @@ $\mathrm{least}(n).$ Suppose that $P(\mathrm{least}(n)).$
 > > >
 > > > 17 $H(m\texttt{+1})$ [by $\curlyvee$ introduction, from above].
 > >
-> > > 18 **Case** not $P(\mathrm{least}(m)).$
+> > > 18 **Case** $\sim\negthinspace P(\mathrm{least}(m)).$
 > > >
-> > > 19 $m\texttt{+1}$ is $\mathrm{least}(m\texttt{+1})$ [definition of $\mathrm{least},$ from the case 18].
+> > > 19 $m\texttt{+1} \doteq \mathrm{least}(m\texttt{+1})$ [definition of $\mathrm{least},$ from the case 18].
 > > >
 > > > 20 $H(m\texttt{+1})$ [by $\curlyvee$ introduction, from above].
 > >
 > > 21 $H(m\texttt{+1})$ [by $\curlyvee$ elimination on 7, which ends 8 and 18].
 >
-> 22 If $H(m),$ then $H(m\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 6].
+> 22 $H(m) \Rightarrow H(m\texttt{+1})$ [by $\Rightarrow$ introduction, which ends 6].
 
-23 For every $m,$ if $H(m),$ then $H(m\texttt{+1})$ [by $\bigwedge$ introduction, which ends 5].
+23 $\bigwedge m\ (H(m) \Rightarrow H(m\texttt{+1}))$ [by $\bigwedge$ introduction, which ends 5].
 
-24 $H(m)$ for every number $m$ [N2, from 3 and 23].
+24 $\bigwedge m\ H(m)$ [N2, from 3 and 23].
 
 > 25 **Any** numbers $m$ and $n.$
 >
-> > 26 **Suppose** $P(m)$ and $P(n).$
+> > 26 **Suppose** $P(m) \curlywedge P(n).$
 > >
-> > 27 $\mathrm{least}(m)$ is $\mathrm{least}(n)$ [part 3, from the supposition 26].
+> > 27 $\mathrm{least}(m) \doteq \mathrm{least}(n)$ [part 3, from the supposition 26].
 > >
-> > 28 $m$ is $\mathrm{least}(m),$ or $m$ is greater than $\mathrm{least}(m)$ [by $\bigwedge$ elimination, from 24].
+> > 28 $m \doteq \mathrm{least}(m) \curlyvee m\text{ is greater than }\mathrm{least}(m)$ [by $\bigwedge$ elimination, from 24].
 > >
-> > 29 $m$ is $\mathrm{least}(n),$ or $m$ is greater than $\mathrm{least}(n)$ [equality, from 27 and 28].
+> > 29 $m \doteq \mathrm{least}(n) \curlyvee m\text{ is greater than }\mathrm{least}(n)$ [equality, from 27 and 28].
 >
-> 30 If $P(m)$ and $P(n),$ then $m$ is $\mathrm{least}(n),$ or $m$ is greater than $\mathrm{least}(n)$ [by $\Rightarrow$ introduction, which ends 26].
+> 30 $P(m) \curlywedge P(n) \Rightarrow m \doteq \mathrm{least}(n) \curlyvee m\text{ is greater than }\mathrm{least}(n)$ [by $\Rightarrow$ introduction, which ends 26].
 
 31 This holds for all numbers $m$ and $n$ [by $\bigwedge$ introduction, which ends 25]. ∎
 
@@ -7559,68 +7733,70 @@ $\mathrm{least}(n).$ Suppose that $P(\mathrm{least}(n)).$
 **What lies in a tuple.** $\mathrm{inside}(L)$ is the tuple of the components of $L,$ of the components of these
 components, and so on. It is defined by C21:
 
-- $\mathrm{inside}(\varepsilon)$ is $\varepsilon.$
-- $\mathrm{inside}(Y :: L)$ is $Y :: \mathrm{inside}(L)$ if $Y$ is not a tuple.
-- $\mathrm{inside}(Y :: L)$ is $Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ if $Y$ is a tuple.
+- $\mathrm{inside}(\varepsilon) \doteq \varepsilon.$
+- $\mathrm{inside}(Y :: L) \doteq Y :: \mathrm{inside}(L)$ if $Y$ is not a tuple.
+- $\mathrm{inside}(Y :: L) \doteq Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ if $Y$ is a tuple.
 
 That $X$ ***lies in*** $L$ means that $X$ is a component of $\mathrm{inside}(L).$ For example, $1,$ $(2, 3),$ $2$ and
 $3$ lie in $(1, (2, 3)).$
 
-**C43 (what lies in a tuple).**
+**C43 (what lies in a tuple, a term and a statement).**
 
-1. $Y$ lies in $Y :: L.$ If $X$ lies in $L,$ then $X$ lies in $Y :: L.$
-2. If $Y$ is a tuple, and $X$ lies in $Y,$ then $X$ lies in $Y :: L.$
-3. Every component of $L$ lies in $L.$
-4. If $Y$ is a tuple and a component of $L,$ and $X$ lies in $Y,$ then $X$ lies in $L.$
-5. If $Y$ is a term, and the letter $k$ stands in $Y,$ then $k$ is $Y,$ or $k$ lies in $Y.$
-6. If $P$ is a statement, and the letter $k$ is free in $P,$ then $k$ stands in $P.$
-7. If $P$ is a statement, and the letter $k$ stands in $P,$ then $k$ lies in $P.$
+1. $Y$ *and everything in* $L$ *lie in* $Y :: L$: $Y$ lies in $Y :: L.$ $X\text{ lies in }L \Rightarrow X\text{ lies in }Y :: L.$
+2. *Everything in the first component lies in the tuple:* If $Y$ is a tuple, then $X\text{ lies in }Y \Rightarrow X\text{ lies in }Y :: L.$
+3. *Every component of* $L$ *lies in* $L.$
+4. *Everything in a component lies in the tuple:* If $Y$ is a tuple and $Y \in L,$ then $X\text{ lies in }Y \Rightarrow X\text{ lies in }L.$
+5. *Letters in a term:* If $Y$ is a term, and the letter $k$ stands in $Y,$ then $k \doteq Y \curlyvee k\text{ lies in }Y.$
+6. *A free letter stands in the statement:* If $P$ is a statement, and the letter $k$ is free in $P,$ then $k$ stands in $P.$
+7. *A letter that stands in a statement lies in it:* If $P$ is a statement, and the letter $k$ stands in $P,$ then $k$ lies in $P.$
+
+*Approach.* Directly from the definition of $\mathrm{inside},$ with C22 and C27, part 1.
 
 *Proof of part 1.* Let $X$ and $Y$ be anything, and $L$ any tuple.
 
-1 $Y$ is a tuple, or $Y$ is not a tuple [G1].
+1 $Y\text{ is a tuple} \curlyvee \sim\negthinspace (Y\text{ is a tuple})$ [G1].
 
 > 2 **Case** $Y$ is a tuple.
 >
-> 3 $\mathrm{inside}(Y :: L)$ is $Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ [definition of $\mathrm{inside},$ from the case 2].
+> 3 $\mathrm{inside}(Y :: L) \doteq Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ [definition of $\mathrm{inside},$ from the case 2].
 >
-> 4 $Y$ is a component of $Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ [C22, part 1].
+> 4 $Y \in Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ [C22, part 1].
 >
 > 5 $Y$ lies in $Y :: L$ [definition of *lies in*, from 3 and 4].
 >
 > > 6 **Suppose** $X$ lies in $L.$
 > >
-> > 7 $X$ is a component of $\mathrm{inside}(L)$ [definition of *lies in*, from the supposition 6].
+> > 7 $X \in \mathrm{inside}(L)$ [definition of *lies in*, from the supposition 6].
 > >
-> > 8 $X$ is a component of $\mathrm{inside}(Y)$ or of $\mathrm{inside}(L)$ [by $\curlyvee$ introduction, from above].
+> > 8 $X \in \mathrm{inside}(Y) \curlyvee X \in \mathrm{inside}(L)$ [by $\curlyvee$ introduction, from above].
 > >
-> > 9 $X$ is a component of $\mathrm{inside}(Y) \frown \mathrm{inside}(L)$ [C27, part 1, from right to left, from above].
+> > 9 $X \in \mathrm{inside}(Y) \frown \mathrm{inside}(L)$ [C27, part 1, from right to left, from above].
 > >
-> > 10 $X$ is a component of $Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ [C22, part 2, from above].
+> > 10 $X \in Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ [C22, part 2, from above].
 > >
 > > 11 $X$ lies in $Y :: L$ [definition of *lies in*, from 3 and 10].
 >
-> 12 If $X$ lies in $L,$ then $X$ lies in $Y :: L$ [by $\Rightarrow$ introduction, which ends 6].
+> 12 $X\text{ lies in }L \Rightarrow X\text{ lies in }Y :: L$ [by $\Rightarrow$ introduction, which ends 6].
 >
 > 13 $Y$ lies in $Y :: L,$ and if $X$ lies in $L,$ then $X$ lies in $Y :: L$ [by $\curlywedge$ introduction, from 5 and 12].
 
-> 14 **Case** $Y$ is not a tuple.
+> 14 **Case** $\sim\negthinspace (Y\text{ is a tuple}).$
 >
-> 15 $\mathrm{inside}(Y :: L)$ is $Y :: \mathrm{inside}(L)$ [definition of $\mathrm{inside},$ from the case 14].
+> 15 $\mathrm{inside}(Y :: L) \doteq Y :: \mathrm{inside}(L)$ [definition of $\mathrm{inside},$ from the case 14].
 >
-> 16 $Y$ is a component of $Y :: \mathrm{inside}(L)$ [C22, part 1].
+> 16 $Y \in Y :: \mathrm{inside}(L)$ [C22, part 1].
 >
 > 17 $Y$ lies in $Y :: L$ [definition of *lies in*, from 15 and 16].
 >
 > > 18 **Suppose** $X$ lies in $L.$
 > >
-> > 19 $X$ is a component of $\mathrm{inside}(L)$ [definition of *lies in*, from the supposition 18].
+> > 19 $X \in \mathrm{inside}(L)$ [definition of *lies in*, from the supposition 18].
 > >
-> > 20 $X$ is a component of $Y :: \mathrm{inside}(L)$ [C22, part 2, from above].
+> > 20 $X \in Y :: \mathrm{inside}(L)$ [C22, part 2, from above].
 > >
 > > 21 $X$ lies in $Y :: L$ [definition of *lies in*, from 15 and 20].
 >
-> 22 If $X$ lies in $L,$ then $X$ lies in $Y :: L$ [by $\Rightarrow$ introduction, which ends 18].
+> 22 $X\text{ lies in }L \Rightarrow X\text{ lies in }Y :: L$ [by $\Rightarrow$ introduction, which ends 18].
 >
 > 23 $Y$ lies in $Y :: L,$ and if $X$ lies in $L,$ then $X$ lies in $Y :: L$ [by $\curlywedge$ introduction, from 17 and 22].
 
@@ -7628,23 +7804,27 @@ $3$ lie in $(1, (2, 3)).$
 
 25 This holds for all $X,$ $Y$ and $L$ [by $\bigwedge$ introduction, which ends the scope of $X,$ $Y$ and $L$]. ∎
 
+*Approach.* As for part 1.
+
 *Proof of part 2.* Let $X$ be anything, and $Y$ and $L$ any tuples. Suppose that $X$ lies in $Y.$
 
-1 $\mathrm{inside}(Y :: L)$ is $Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ [definition of $\mathrm{inside},$ because $Y$ is a tuple].
+1 $\mathrm{inside}(Y :: L) \doteq Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ [definition of $\mathrm{inside},$ because $Y$ is a tuple].
 
-2 $X$ is a component of $\mathrm{inside}(Y)$ [definition of *lies in*, from the supposition of the proof].
+2 $X \in \mathrm{inside}(Y)$ [definition of *lies in*, from the supposition of the proof].
 
-3 $X$ is a component of $\mathrm{inside}(Y)$ or of $\mathrm{inside}(L)$ [by $\curlyvee$ introduction, from above].
+3 $X \in \mathrm{inside}(Y) \curlyvee X \in \mathrm{inside}(L)$ [by $\curlyvee$ introduction, from above].
 
-4 $X$ is a component of $\mathrm{inside}(Y) \frown \mathrm{inside}(L)$ [C27, part 1, from right to left, from above].
+4 $X \in \mathrm{inside}(Y) \frown \mathrm{inside}(L)$ [C27, part 1, from right to left, from above].
 
-5 $X$ is a component of $Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ [C22, part 2, from above].
+5 $X \in Y :: (\mathrm{inside}(Y) \frown \mathrm{inside}(L))$ [C22, part 2, from above].
 
 6 $X$ lies in $Y :: L$ [definition of *lies in*, from 1 and 5].
 
-7 If $X$ lies in $Y,$ then $X$ lies in $Y :: L$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+7 $X\text{ lies in }Y \Rightarrow X\text{ lies in }Y :: L$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 8 This holds for every $X$ and all tuples $Y$ and $L$ [by $\bigwedge$ introduction, which ends the scope of $X,$ $Y$ and $L$]. ∎
+
+*Approach.* Induction on $L$ with C2 and part 1.
 
 *Proof of part 3.* By C2, where $H(L)$ is: every component of $L$ lies in $L.$
 
@@ -7662,7 +7842,7 @@ $3$ lie in $(1, (2, 3)).$
 > > >
 > > > 7 $X$ lies in $L$ [by $\bigwedge$ elimination, from the supposition 5 and 6].
 > > >
-> > > 8 If $X$ lies in $L,$ then $X$ lies in $Y :: L$ [part 1].
+> > > 8 $X\text{ lies in }L \Rightarrow X\text{ lies in }Y :: L$ [part 1].
 > > >
 > > > 9 $X$ lies in $Y :: L$ [by $\Rightarrow$ elimination, from 8 and 7].
 > >
@@ -7674,11 +7854,13 @@ $3$ lie in $(1, (2, 3)).$
 > >
 > > 13 $H(Y :: L)$ [C23, part 2, from right to left, from above].
 >
-> 14 If $H(L),$ then $H(Y :: L)$ [by $\Rightarrow$ introduction, which ends 5].
+> 14 $H(L) \Rightarrow H(Y :: L)$ [by $\Rightarrow$ introduction, which ends 5].
 
-15 For every $Y$ and every tuple $L,$ if $H(L),$ then $H(Y :: L)$ [by $\bigwedge$ introduction, which ends 4].
+15 $\bigwedge Y\ \bigwedge L\ (H(L) \Rightarrow H(Y :: L))$ [by $\bigwedge$ introduction, which ends 4].
 
-16 $H(L)$ for every tuple $L$ [C2, from 2 and 15]. ∎
+16 $\bigwedge L\ H(L)$ [C2, from 2 and 15]. ∎
+
+*Approach.* Induction on $L$ with C2. For the first component, this is part 2, and for the others, part 1.
 
 *Proof of part 4.* By C2, where $H(L)$ is: for every component $Y$ of $L$ that is a tuple, everything that lies in $Y$
 lies in $L.$
@@ -7695,19 +7877,19 @@ lies in $L.$
 > >
 > > > 6 **Any** component $Y$ of $W :: L$ that is a tuple, and any $X$ that lies in $Y.$
 > > >
-> > > 7 $Y$ is $W,$ or $Y$ is a component of $L$ [T5, part 2, from left to right, from above].
+> > > 7 $Y \doteq W \curlyvee Y \in L$ [T5, part 2, from left to right, from above].
 > > >
-> > > > 8 **Case** $Y$ is $W.$
+> > > > 8 **Case** $Y \doteq W.$
 > > > >
 > > > > 9 $X$ lies in $Y :: L$ [part 2, from 6].
 > > > >
 > > > > 10 $X$ lies in $W :: L$ [equality, from the case 8 and 9].
 > > >
-> > > > 11 **Case** $Y$ is a component of $L.$
+> > > > 11 **Case** $Y \in L.$
 > > > >
 > > > > 12 $X$ lies in $L$ [by $\bigwedge$ elimination, twice, from the supposition 5, the case 11 and 6].
 > > > >
-> > > > 13 If $X$ lies in $L,$ then $X$ lies in $W :: L$ [part 1].
+> > > > 13 $X\text{ lies in }L \Rightarrow X\text{ lies in }W :: L$ [part 1].
 > > > >
 > > > > 14 $X$ lies in $W :: L$ [by $\Rightarrow$ elimination, from 13 and 12].
 > > >
@@ -7715,32 +7897,33 @@ lies in $L.$
 > >
 > > 16 $H(W :: L)$ [by $\bigwedge$ introduction, twice, which ends 6].
 >
-> 17 If $H(L),$ then $H(W :: L)$ [by $\Rightarrow$ introduction, which ends 5].
+> 17 $H(L) \Rightarrow H(W :: L)$ [by $\Rightarrow$ introduction, which ends 5].
 
-18 For every $W$ and every tuple $L,$ if $H(L),$ then $H(W :: L)$ [by $\bigwedge$ introduction, which ends 4].
+18 $\bigwedge W\ \bigwedge L\ (H(L) \Rightarrow H(W :: L))$ [by $\bigwedge$ introduction, which ends 4].
 
-19 $H(L)$ for every tuple $L$ [C2, from 2 and 18]. ∎
+19 $\bigwedge L\ H(L)$ [C2, from 2 and 18]. ∎
 
-*Proof of part 5.* Let $k$ be any letter for objects. The proof is by C24, where $H(Y)$ is: if $Y$ is a term, and $k$
-stands in $Y,$ then $k$ is $Y,$ or $k$ lies in $Y.$
+*Approach.* Induction on components (C24). A letter that stands in $F :: L$ stands in a component of $L.$
+
+*Proof of part 5.* Let $k$ be any letter for objects. The proof is by C24, where $H(Y)$ is: $Y\text{ is a term} \curlywedge k\text{ stands in }Y \Rightarrow k \doteq Y \curlyvee k\text{ lies in }Y.$
 
 > 1 **Any** tuple $Y.$
 >
 > > 2 **Suppose** $H(Z)$ for every component $Z$ of $Y$ that is a tuple (the induction hypothesis).
 > >
-> > > 3 **Suppose** $Y$ is a term, and that $k$ stands in $Y.$
+> > > 3 **Suppose** $Y\text{ is a term} \curlywedge k\text{ stands in }Y.$
 > > >
-> > > 4 $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [by $\curlywedge$ elimination on the supposition 3, then Definition 1.1].
+> > > 4 $Y\text{ is a letter for objects} \curlyvee \bigvee F\ \bigvee L\ Y \doteq F :: L$ [by $\curlywedge$ elimination on the supposition 3, then Definition 1.1].
 > > >
 > > > > 5 **Case** $Y$ is a letter for objects.
 > > > >
-> > > > 6 $k$ is $Y$ [by $\curlywedge$ elimination on the supposition 3, then definition of *stands in*, from the case 5].
+> > > > 6 $k \doteq Y$ [by $\curlywedge$ elimination on the supposition 3, then definition of *stands in*, from the case 5].
 > > > >
-> > > > 7 $k$ is $Y,$ or $k$ lies in $Y$ [by $\curlyvee$ introduction, from above].
+> > > > 7 $k \doteq Y \curlyvee k\text{ lies in }Y$ [by $\curlyvee$ introduction, from above].
 > > >
-> > > > 8 **Case** $Y$ is $F :: L$ for some $F$ and $L.$
+> > > > 8 **Case** $\bigvee F\ \bigvee L\ Y \doteq F :: L.$
 > > > >
-> > > > > 9 **Some** $F$ and $L$ such that $Y$ is $F :: L.$
+> > > > > 9 **Some** $F$ and $L$ such that $Y \doteq F :: L.$
 > > > > >
 > > > > > 10 $k$ stands in $Z$ for some component $Z$ of $L$ [by $\curlywedge$ elimination on the supposition 3, then definition of *stands in*, from the choice in 9].
 > > > > >
@@ -7750,15 +7933,15 @@ stands in $Y,$ then $k$ is $Y,$ or $k$ lies in $Y.$
 > > > > > >
 > > > > > > 13 $Z$ is a tuple [Definition 1.1, from above].
 > > > > > >
-> > > > > > 14 $Z$ is a component of $F :: L$ [by $\curlywedge$ elimination on the choice in 11, then C22, part 2], so $Z$ is a component of $Y$ [equality, from the choice in 9].
+> > > > > > 14 $Z \in F :: L$ [by $\curlywedge$ elimination on the choice in 11, then C22, part 2], so $Z \in Y$ [equality, from the choice in 9].
 > > > > > >
 > > > > > > 15 $H(Z)$ [by $\bigwedge$ elimination, from the supposition 2, 13 and 14].
 > > > > > >
-> > > > > > 16 $Z$ is a term, and $k$ stands in $Z$ [by $\curlywedge$ elimination on the choice in 11, then $\curlywedge$ introduction, from 12].
+> > > > > > 16 $Z\text{ is a term} \curlywedge k\text{ stands in }Z$ [by $\curlywedge$ elimination on the choice in 11, then $\curlywedge$ introduction, from 12].
 > > > > > >
-> > > > > > 17 $k$ is $Z,$ or $k$ lies in $Z$ [by $\Rightarrow$ elimination, from 15 and 16].
+> > > > > > 17 $k \doteq Z \curlyvee k\text{ lies in }Z$ [by $\Rightarrow$ elimination, from 15 and 16].
 > > > > > >
-> > > > > > > 18 **Case** $k$ is $Z.$
+> > > > > > > 18 **Case** $k \doteq Z.$
 > > > > > > >
 > > > > > > > 19 $Z$ lies in $Y$ [part 3, from 14].
 > > > > > > >
@@ -7770,13 +7953,13 @@ stands in $Y,$ then $k$ is $Y,$ or $k$ lies in $Y.$
 > > > > > >
 > > > > > > 23 $k$ lies in $Y$ [by $\curlyvee$ elimination on 17, which ends 18 and 21].
 > > > > > >
-> > > > > > 24 $k$ is $Y,$ or $k$ lies in $Y$ [by $\curlyvee$ introduction, from above].
+> > > > > > 24 $k \doteq Y \curlyvee k\text{ lies in }Y$ [by $\curlyvee$ introduction, from above].
 > > > > >
-> > > > > 25 $k$ is $Y,$ or $k$ lies in $Y$ [by $\bigvee$ elimination on 10, which ends 11. The letter $Z$ is not free in this statement].
+> > > > > 25 $k \doteq Y \curlyvee k\text{ lies in }Y$ [by $\bigvee$ elimination on 10, which ends 11. The letter $Z$ is not free in this statement].
 > > > >
-> > > > 26 $k$ is $Y,$ or $k$ lies in $Y$ [by $\bigvee$ elimination on the case 8, twice, which ends 9. The letters $F$ and $L$ are not free in this statement].
+> > > > 26 $k \doteq Y \curlyvee k\text{ lies in }Y$ [by $\bigvee$ elimination on the case 8, twice, which ends 9. The letters $F$ and $L$ are not free in this statement].
 > > >
-> > > 27 $k$ is $Y,$ or $k$ lies in $Y$ [by $\curlyvee$ elimination on 4, which ends 5 and 8].
+> > > 27 $k \doteq Y \curlyvee k\text{ lies in }Y$ [by $\curlyvee$ elimination on 4, which ends 5 and 8].
 > >
 > > 28 $H(Y)$ [by $\Rightarrow$ introduction, which ends 3].
 >
@@ -7788,16 +7971,17 @@ stands in $Y,$ then $k$ is $Y,$ or $k$ lies in $Y.$
 
 32 This holds for every letter $k$ for objects [by $\bigwedge$ introduction, which ends the scope of $k$]. ∎
 
-*Proof of part 6.* Let $k$ be any letter for objects. The proof is by C24, where $H(P)$ is: if $P$ is a statement, and
-$k$ is free in $P,$ then $k$ stands in $P.$
+*Approach.* Induction on components (C24), for each form of a statement.
+
+*Proof of part 6.* Let $k$ be any letter for objects. The proof is by C24, where $H(P)$ is: $P\text{ is a statement} \curlywedge k\text{ is free in }P \Rightarrow k\text{ stands in }P.$
 
 > 1 **Any** tuple $P.$
 >
 > > 2 **Suppose** $H(Q)$ for every component $Q$ of $P$ that is a tuple (the induction hypothesis).
 > >
-> > > 3 **Suppose** $P$ is a statement, and that $k$ is free in $P.$
+> > > 3 **Suppose** $P\text{ is a statement} \curlywedge k\text{ is free in }P.$
 > > >
-> > > 4 $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some $j$ and $Q,$ or $P$ is $\sharp$ [by $\curlywedge$ elimination on the supposition 3, then Definition 1.4].
+> > > 4 $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some $j$ and $Q,$ or $P \doteq \sharp$ [by $\curlywedge$ elimination on the supposition 3, then Definition 1.4].
 > > >
 > > > > 5 **Case** $P$ is an equation.
 > > > >
@@ -7807,17 +7991,17 @@ $k$ is free in $P,$ then $k$ stands in $P.$
 > > > >
 > > > > > 8 **Some** statements $Q$ and $R$ such that $P$ is a conjunction, a disjunction or an implication of $Q$ and $R.$
 > > > > >
-> > > > > 9 $k$ is free in $Q,$ or $k$ is free in $R$ [by $\curlywedge$ elimination on the supposition 3, then definition of *free in*, from the choice in 8].
+> > > > > 9 $k\text{ is free in }Q \curlyvee k\text{ is free in }R$ [by $\curlywedge$ elimination on the supposition 3, then definition of *free in*, from the choice in 8].
 > > > > >
 > > > > > > 10 **Case** $k$ is free in $Q.$
 > > > > > >
-> > > > > > 11 $Q$ is a component of $P$ [C22, parts 1 and 2, from the choice in 8].
+> > > > > > 11 $Q \in P$ [C22, parts 1 and 2, from the choice in 8].
 > > > > > >
 > > > > > > 12 $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 8, then Definition 1.4].
 > > > > > >
 > > > > > > 13 $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 2, 11 and 12].
 > > > > > >
-> > > > > > 14 $Q$ is a statement, and $k$ is free in $Q$ [by $\curlywedge$ elimination on the choice in 8, then $\curlywedge$ introduction, from the case 10].
+> > > > > > 14 $Q\text{ is a statement} \curlywedge k\text{ is free in }Q$ [by $\curlywedge$ elimination on the choice in 8, then $\curlywedge$ introduction, from the case 10].
 > > > > > >
 > > > > > > 15 $k$ stands in $Q$ [by $\Rightarrow$ elimination, from 13 and 14].
 > > > > > >
@@ -7837,13 +8021,13 @@ $k$ is free in $P,$ then $k$ stands in $P.$
 > > > > >
 > > > > > 23 $k$ is free in $Q$ [by $\curlywedge$ elimination on the supposition 3, then definition of *free in*, from the choice in 22].
 > > > > >
-> > > > > 24 $Q$ is a component of $P$ [C22, parts 1 and 2, from the choice in 22].
+> > > > > 24 $Q \in P$ [C22, parts 1 and 2, from the choice in 22].
 > > > > >
 > > > > > 25 $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 22, then Definition 1.4].
 > > > > >
 > > > > > 26 $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 2, 24 and 25].
 > > > > >
-> > > > > 27 $Q$ is a statement, and $k$ is free in $Q$ [by $\curlywedge$ elimination on the choice in 22, then $\curlywedge$ introduction, from 23].
+> > > > > 27 $Q\text{ is a statement} \curlywedge k\text{ is free in }Q$ [by $\curlywedge$ elimination on the choice in 22, then $\curlywedge$ introduction, from 23].
 > > > > >
 > > > > > 28 $k$ stands in $Q$ [by $\Rightarrow$ elimination, from 26 and 27].
 > > > > >
@@ -7851,11 +8035,11 @@ $k$ is free in $P,$ then $k$ stands in $P.$
 > > > >
 > > > > 30 $k$ stands in $P$ [by $\bigvee$ elimination on the case 21, twice, which ends 22. The letters $j$ and $Q$ are not free in this statement].
 > > >
-> > > > 31 **Case** $P$ is $\sharp.$
+> > > > 31 **Case** $P \doteq \sharp.$
 > > > >
-> > > > 32 $k$ is not free in $P$ [definition of *free in*, from the case 31].
+> > > > 32 $\sim\negthinspace (k\text{ is free in }P)$ [definition of *free in*, from the case 31].
 > > > >
-> > > > 33 $\sharp$ [by $\curlywedge$ elimination on the supposition 3, then $\Rightarrow$ elimination, from 32 (definitional)].
+> > > > 33 $\sharp$ [by $\curlywedge$ elimination on the supposition 3, then $\Rightarrow$ elimination, from 32].
 > > > >
 > > > > 34 $k$ stands in $P$ [by $\sharp$ elimination, from above].
 > > >
@@ -7871,32 +8055,33 @@ $k$ is free in $P,$ then $k$ stands in $P.$
 
 40 This holds for every letter $k$ for objects [by $\bigwedge$ introduction, which ends the scope of $k$]. ∎
 
-*Proof of part 7.* Let $k$ be any letter for objects. The proof is by C24, where $H(P)$ is: if $P$ is a statement, and
-$k$ stands in $P,$ then $k$ lies in $P.$
+*Approach.* As for part 6. For an equation, part 5 is used.
+
+*Proof of part 7.* Let $k$ be any letter for objects. The proof is by C24, where $H(P)$ is: $P\text{ is a statement} \curlywedge k\text{ stands in }P \Rightarrow k\text{ lies in }P.$
 
 > 1 **Any** tuple $P.$
 >
 > > 2 **Suppose** $H(Q)$ for every component $Q$ of $P$ that is a tuple (the induction hypothesis).
 > >
-> > > 3 **Suppose** $P$ is a statement, and that $k$ stands in $P.$
+> > > 3 **Suppose** $P\text{ is a statement} \curlywedge k\text{ stands in }P.$
 > > >
-> > > 4 $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some $j$ and $Q,$ or $P$ is $\sharp$ [by $\curlywedge$ elimination on the supposition 3, then Definition 1.4].
+> > > 4 $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some $j$ and $Q,$ or $P \doteq \sharp$ [by $\curlywedge$ elimination on the supposition 3, then Definition 1.4].
 > > >
-> > > > 5 **Case** $P$ is $X = Y$ for some terms $X$ and $Y.$
+> > > > 5 **Case** $P \doteq (X = Y)$ for some terms $X$ and $Y.$
 > > > >
-> > > > > 6 **Some** terms $X$ and $Y$ such that $P$ is $X = Y.$
+> > > > > 6 **Some** terms $X$ and $Y$ such that $P \doteq (X = Y).$
 > > > > >
-> > > > > 7 $k$ stands in $X,$ or $k$ stands in $Y$ [by $\curlywedge$ elimination on the supposition 3, then definition of *stands in*, from the choice in 6].
+> > > > > 7 $k\text{ stands in }X \curlyvee k\text{ stands in }Y$ [by $\curlywedge$ elimination on the supposition 3, then definition of *stands in*, from the choice in 6].
 > > > > >
 > > > > > > 8 **Case** $k$ stands in $X.$
 > > > > > >
-> > > > > > 9 $X$ is a component of $P$ [C22, parts 1 and 2, from the choice in 6].
+> > > > > > 9 $X \in P$ [C22, parts 1 and 2, from the choice in 6].
 > > > > > >
 > > > > > > 10 $X$ is a tuple [by $\curlywedge$ elimination on the choice in 6, then Definition 1.1].
 > > > > > >
-> > > > > > 11 $k$ is $X,$ or $k$ lies in $X$ [by $\curlywedge$ elimination on the choice in 6, then part 5, from the case 8].
+> > > > > > 11 $k \doteq X \curlyvee k\text{ lies in }X$ [by $\curlywedge$ elimination on the choice in 6, then part 5, from the case 8].
 > > > > > >
-> > > > > > > 12 **Case** $k$ is $X.$
+> > > > > > > 12 **Case** $k \doteq X.$
 > > > > > > >
 > > > > > > > 13 $X$ lies in $P$ [part 3, from 9].
 > > > > > > >
@@ -7920,17 +8105,17 @@ $k$ stands in $P,$ then $k$ lies in $P.$
 > > > >
 > > > > > 23 **Some** statements $Q$ and $R$ such that $P$ is a conjunction, a disjunction or an implication of $Q$ and $R.$
 > > > > >
-> > > > > 24 $k$ stands in $Q,$ or $k$ stands in $R$ [by $\curlywedge$ elimination on the supposition 3, then definition of *stands in*, from the choice in 23].
+> > > > > 24 $k\text{ stands in }Q \curlyvee k\text{ stands in }R$ [by $\curlywedge$ elimination on the supposition 3, then definition of *stands in*, from the choice in 23].
 > > > > >
 > > > > > > 25 **Case** $k$ stands in $Q.$
 > > > > > >
-> > > > > > 26 $Q$ is a component of $P$ [C22, parts 1 and 2, from the choice in 23].
+> > > > > > 26 $Q \in P$ [C22, parts 1 and 2, from the choice in 23].
 > > > > > >
 > > > > > > 27 $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 23, then Definition 1.4].
 > > > > > >
 > > > > > > 28 $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 2, 26 and 27].
 > > > > > >
-> > > > > > 29 $Q$ is a statement, and $k$ stands in $Q$ [by $\curlywedge$ elimination on the choice in 23, then $\curlywedge$ introduction, from the case 25].
+> > > > > > 29 $Q\text{ is a statement} \curlywedge k\text{ stands in }Q$ [by $\curlywedge$ elimination on the choice in 23, then $\curlywedge$ introduction, from the case 25].
 > > > > > >
 > > > > > > 30 $k$ lies in $Q$ [by $\Rightarrow$ elimination, from 28 and 29].
 > > > > > >
@@ -7948,11 +8133,11 @@ $k$ stands in $P,$ then $k$ lies in $P.$
 > > > >
 > > > > > 37 **Some** letter $j$ and some statement $Q$ such that $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q.$
 > > > > >
-> > > > > 38 $k$ is $j,$ or $k$ stands in $Q$ [by $\curlywedge$ elimination on the supposition 3, then definition of *stands in*, from the choice in 37].
+> > > > > 38 $k \doteq j \curlyvee k\text{ stands in }Q$ [by $\curlywedge$ elimination on the supposition 3, then definition of *stands in*, from the choice in 37].
 > > > > >
-> > > > > > 39 **Case** $k$ is $j.$
+> > > > > > 39 **Case** $k \doteq j.$
 > > > > > >
-> > > > > > 40 $j$ is a component of $P$ [C22, parts 1 and 2, from the choice in 37].
+> > > > > > 40 $j \in P$ [C22, parts 1 and 2, from the choice in 37].
 > > > > > >
 > > > > > > 41 $j$ lies in $P$ [part 3, from above].
 > > > > > >
@@ -7960,13 +8145,13 @@ $k$ stands in $P,$ then $k$ lies in $P.$
 > > > > >
 > > > > > > 43 **Case** $k$ stands in $Q.$
 > > > > > >
-> > > > > > 44 $Q$ is a component of $P$ [C22, parts 1 and 2, from the choice in 37].
+> > > > > > 44 $Q \in P$ [C22, parts 1 and 2, from the choice in 37].
 > > > > > >
 > > > > > > 45 $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 37, then Definition 1.4].
 > > > > > >
 > > > > > > 46 $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 2, 44 and 45].
 > > > > > >
-> > > > > > 47 $Q$ is a statement, and $k$ stands in $Q$ [by $\curlywedge$ elimination on the choice in 37, then $\curlywedge$ introduction, from the case 43].
+> > > > > > 47 $Q\text{ is a statement} \curlywedge k\text{ stands in }Q$ [by $\curlywedge$ elimination on the choice in 37, then $\curlywedge$ introduction, from the case 43].
 > > > > > >
 > > > > > > 48 $k$ lies in $Q$ [by $\Rightarrow$ elimination, from 46 and 47].
 > > > > > >
@@ -7976,9 +8161,9 @@ $k$ stands in $P,$ then $k$ lies in $P.$
 > > > >
 > > > > 51 $k$ lies in $P$ [by $\bigvee$ elimination on the case 36, twice, which ends 37. The letters $j$ and $Q$ are not free in this statement].
 > > >
-> > > > 52 **Case** $P$ is $\sharp.$
+> > > > 52 **Case** $P \doteq \sharp.$
 > > > >
-> > > > 53 $k$ does not stand in $P$ [definition of *stands in*, from the case 52].
+> > > > 53 $\sim\negthinspace (k\text{ stands in }P)$ [definition of *stands in*, from the case 52].
 > > > >
 > > > > 54 $\sharp$ [by $\curlywedge$ elimination on the supposition 3, then $\Rightarrow$ elimination, from 53].
 > > > >
@@ -7999,21 +8184,24 @@ $k$ stands in $P,$ then $k$ lies in $P.$
 ---
 
 **A number that is greater than every index.** $\mathrm{idx}(X)$ is the second component of $X$ (§1.1.5.3) if this is a
-number, and $0$ otherwise. So $\mathrm{idx}((\varphi, n, K))$ is $n.$ $\mathrm{above}(L)$ is defined by C21:
-$\mathrm{above}(\varepsilon)$ is $0,$ and $\mathrm{above}(X :: L)$ is
-$\mathrm{sum}(\mathrm{idx}(X)\texttt{+1}, \mathrm{above}(L)).$
+number, and $0$ otherwise. So $\mathrm{idx}((\varphi, n, K)) \doteq n.$ $\mathrm{above}(L)$ is defined by C21:
+$\mathrm{above}(\varepsilon) \doteq 0,$ and
+$\mathrm{above}(X :: L) \doteq \mathrm{sum}(\mathrm{idx}(X)\texttt{+1}, \mathrm{above}(L)).$
 
 **Unused.** In C44, let $P$ be a statement $\bigwedge j\ Q$ or $\bigvee j\ Q,$ where $j$ is the letter
 $(\varphi, m, K),$ and let $\sigma$ be a replacement. "The terms" are the terms $k[\sigma]$ for the letters $k$ that
 are free in $P.$ A number $n$ is ***unused*** if the letter $(\varphi, n, K)$ stands neither in $Q$ nor in one of the
 terms.
 
-**C44 (an unused index).**
+**C44 (there is always an unused index, and it can be found).**
 
 1. For every letter $i$ for objects, it can be determined whether $i$ stands in one of the terms.
 2. For every number $n,$ it can be determined whether $n$ is unused.
-3. $\mathrm{above}(L)$ is greater than $\mathrm{idx}(X)$ for every component $X$ of $L.$
-4. There is an unused number.
+3. $\mathrm{above}(L)$ *is greater than every index in* $L$: $\mathrm{above}(L)$ is greater than $\mathrm{idx}(X)$ for every component $X$ of $L.$
+4. *There is an unused number.*
+
+*Approach.* Only letters that are free in $P$ matter, and they all lie in $P.$ So only the components of
+$\mathrm{inside}(P)$ have to be examined (C30, part 6).
 
 *Proof of part 1.* Let $i$ be any letter for objects. $P'(X)$ means: $X$ is a letter for objects that is free in $P,$
 and $i$ stands in $X[\sigma].$
@@ -8032,7 +8220,7 @@ and $i$ stands in $X[\sigma].$
 >
 > 7 $i$ stands in one of the terms [by $\bigvee$ elimination on the supposition 4, which ends 5. The letter $X$ is not free in this statement].
 
-8 If the supposition 4 is true, then $i$ stands in one of the terms [by $\Rightarrow$ introduction, which ends 4].
+8 If $P'(X)$ for some component $X$ of $\mathrm{inside}(P),$ then $i$ stands in one of the terms [by $\Rightarrow$ introduction, which ends 4].
 
 9 *From right to left.*
 
@@ -8044,19 +8232,21 @@ and $i$ stands in $X[\sigma].$
 > >
 > > 13 $k$ lies in $P$ [C43, part 7, from above].
 > >
-> > 14 $k$ is a component of $\mathrm{inside}(P)$ [definition of *lies in*, from above].
+> > 14 $k \in \mathrm{inside}(P)$ [definition of *lies in*, from above].
 > >
 > > 15 $P'(X)$ for some component $X$ of $\mathrm{inside}(P)$ [by $\bigvee$ introduction, with $k$ for $X,$ from the choice in 11 and 14].
 >
 > 16 $P'(X)$ for some component $X$ of $\mathrm{inside}(P)$ [by $\bigvee$ elimination on the supposition 10, which ends 11. The letter $k$ is not free in this statement].
 
-17 If the supposition 10 is true, then 16 is true [by $\Rightarrow$ introduction, which ends 10].
+17 If $i$ stands in one of the terms, then $P'(X)$ for some component $X$ of $\mathrm{inside}(P)$ [by $\Rightarrow$ introduction, which ends 10].
 
 18 $P'(X)$ for some component $X$ of $\mathrm{inside}(P)$ if and only if $i$ stands in one of the terms [by $\curlywedge$ introduction, from 8 and 17].
 
 19 It can be determined whether $i$ stands in one of the terms [equivalence, from 2 and 18].
 
 20 This holds for every letter $i$ for objects [by $\bigwedge$ introduction, which ends the scope of $i$]. ∎
+
+*Approach.* *Unused* is built from statements that can be determined (C30).
 
 *Proof of part 2.* Let $n$ be any number, and let $i$ be the letter $(\varphi, n, K).$
 
@@ -8072,6 +8262,9 @@ and $i$ stands in $X[\sigma].$
 
 6 This holds for every number $n$ [by $\bigwedge$ introduction, which ends the scope of $n$]. ∎
 
+*Approach.* Induction on $L$ with C2. $\mathrm{above}(Y :: L)$ is a sum that is greater than the index of $Y$ and than
+everything that $\mathrm{above}(L)$ is greater than (C41).
+
 *Proof of part 3.* By C2, where $H(L)$ is the statement of part 3 for $L.$
 
 1 *Base.*
@@ -8084,7 +8277,7 @@ and $i$ stands in $X[\sigma].$
 >
 > > 5 **Suppose** $H(L)$ (the induction hypothesis).
 > >
-> > 6 $\mathrm{above}(Y :: L)$ is $\mathrm{sum}(\mathrm{idx}(Y)\texttt{+1}, \mathrm{above}(L))$ [definition of $\mathrm{above}$].
+> > 6 $\mathrm{above}(Y :: L) \doteq \mathrm{sum}(\mathrm{idx}(Y)\texttt{+1}, \mathrm{above}(L))$ [definition of $\mathrm{above}$].
 > >
 > > 7 $\mathrm{sum}(\mathrm{idx}(Y)\texttt{+1}, \mathrm{above}(L))$ is greater than $\mathrm{idx}(Y)$ [C41, part 8].
 > >
@@ -8104,38 +8297,41 @@ and $i$ stands in $X[\sigma].$
 > >
 > > 15 $H(Y :: L)$ [C23, part 2, from right to left, from above].
 >
-> 16 If $H(L),$ then $H(Y :: L)$ [by $\Rightarrow$ introduction, which ends 5].
+> 16 $H(L) \Rightarrow H(Y :: L)$ [by $\Rightarrow$ introduction, which ends 5].
 
-17 For every $Y$ and every tuple $L,$ if $H(L),$ then $H(Y :: L)$ [by $\bigwedge$ introduction, which ends 4].
+17 $\bigwedge Y\ \bigwedge L\ (H(L) \Rightarrow H(Y :: L))$ [by $\bigwedge$ introduction, which ends 4].
 
-18 $H(L)$ for every tuple $L$ [C2, from 2 and 17]. ∎
+18 $\bigwedge L\ H(L)$ [C2, from 2 and 17]. ∎
 
-*Proof of part 4.* $W$ is $\mathrm{inside}(P) \frown \mathrm{inside}(\sigma),$ $n$ is $\mathrm{above}(W),$ and $i$ is the letter
+*Approach.* The number above all indices in $P$ and $\sigma$ is unused: a letter that stands in $Q$ or in one of the
+terms lies in $P$ or in $\sigma,$ and so its index is smaller.
+
+*Proof of part 4.* $W \doteq \mathrm{inside}(P) \frown \mathrm{inside}(\sigma),$ $n \doteq \mathrm{above}(W),$ and $i$ is the letter
 $(\varphi, n, K).$
 
 1 *The letter* $i$ *is new.*
 
-> 2 **Suppose** $i$ is a component of $W.$
+> 2 **Suppose** $i \in W.$
 >
 > 3 $\mathrm{above}(W)$ is greater than $\mathrm{idx}(i)$ [part 3, from the supposition 2].
 >
-> 4 $\mathrm{idx}(i)$ is $n$ [definition of $\mathrm{idx}$].
+> 4 $\mathrm{idx}(i) \doteq n$ [definition of $\mathrm{idx}$].
 >
 > 5 $n$ is greater than $n$ [equality, from 3 and 4, because $n$ is $\mathrm{above}(W)$].
 >
-> 6 $n$ is not $n$ [C41, part 4, from above].
+> 6 $n \mathrel{\sim\doteq} n$ [C41, part 4, from above].
 >
-> 7 $n$ is $n$ [equality].
+> 7 $n \doteq n$ [equality].
 >
-> 8 $\sharp$ [by $\Rightarrow$ elimination, from 6 (definitional) and 7].
+> 8 $\sharp$ [by $\Rightarrow$ elimination, from 6 and 7].
 
-9 $i$ is not a component of $W$ [by definitional $\Rightarrow$ introduction, which ends 2].
+9 $\sim\negthinspace (i \in W)$ [by $\Rightarrow$ introduction, which ends 2].
 
-10 $i$ is a component of $W$ if and only if $i$ is a component of $\mathrm{inside}(P)$ or of $\mathrm{inside}(\sigma)$ [C27, part 1].
+10 $i \in W \Leftrightarrow i \in \mathrm{inside}(P) \curlyvee i \in \mathrm{inside}(\sigma)$ [C27, part 1].
 
 11 It is not true that $i$ is a component of $\mathrm{inside}(P)$ or of $\mathrm{inside}(\sigma)$ [equivalence, from 9 and 10].
 
-12 $i$ does not lie in $P,$ and $i$ does not lie in $\sigma$ [definition of *lies in*, and C31, part 1, from left to right, from above].
+12 $\sim\negthinspace (i\text{ lies in }P) \curlywedge \sim\negthinspace (i\text{ lies in }\sigma)$ [definition of *lies in*, and C31, part 1, from left to right, from above].
 
 13 *The statement* $Q.$
 
@@ -8149,7 +8345,7 @@ $(\varphi, n, K).$
 >
 > 18 $\sharp$ [by $\curlywedge$ elimination on 12, then $\Rightarrow$ elimination, from 17].
 
-19 $i$ does not stand in $Q$ [by $\Rightarrow$ introduction, which ends 14].
+19 $\sim\negthinspace (i\text{ stands in }Q)$ [by $\Rightarrow$ introduction, which ends 14].
 
 20 *The terms.*
 
@@ -8157,15 +8353,15 @@ $(\varphi, n, K).$
 >
 > > 22 **Some** letter $k$ that is free in $P$ such that $i$ stands in $k[\sigma].$
 > >
-> > 23 $\mathrm{lookup}(k, \sigma)$ is $0,$ or for some $X,$ $\mathrm{lookup}(k, \sigma)$ is $(k, X),$ and $(k, X)$ is a component of $\sigma$ [definition of *replacement*, and C27, part 3].
+> > 23 $\mathrm{lookup}(k, \sigma) \doteq 0 \curlyvee \bigvee X\ (\mathrm{lookup}(k, \sigma) \doteq (k, X) \curlywedge (k, X) \in \sigma)$ [definition of *replacement*, and C27, part 3].
 > >
-> > > 24 **Case** $\mathrm{lookup}(k, \sigma)$ is $0.$
+> > > 24 **Case** $\mathrm{lookup}(k, \sigma) \doteq 0.$
 > > >
-> > > 25 $k[\sigma]$ is $k$ [definition of $Y[\sigma],$ from the case 24].
+> > > 25 $k[\sigma] \doteq k$ [definition of $Y[\sigma],$ from the case 24].
 > > >
 > > > 26 $i$ stands in $k$ [by $\curlywedge$ elimination on the choice in 22, then equality, from 25].
 > > >
-> > > 27 $i$ is $k$ [definition of *stands in*, from above].
+> > > 27 $i \doteq k$ [definition of *stands in*, from above].
 > > >
 > > > 28 $k$ stands in $P$ [by $\curlywedge$ elimination on the choice in 22, then C43, part 6].
 > > >
@@ -8175,11 +8371,11 @@ $(\varphi, n, K).$
 > > >
 > > > 31 $\sharp$ [by $\curlywedge$ elimination on 12, then $\Rightarrow$ elimination, from 30].
 > >
-> > > 32 **Case** for some $X,$ $\mathrm{lookup}(k, \sigma)$ is $(k, X),$ and $(k, X)$ is a component of $\sigma.$
+> > > 32 **Case** $\bigvee X\ (\mathrm{lookup}(k, \sigma) \doteq (k, X) \curlywedge (k, X) \in \sigma).$
 > > >
-> > > > 33 **Some** $X$ such that $\mathrm{lookup}(k, \sigma)$ is $(k, X),$ and $(k, X)$ is a component of $\sigma.$
+> > > > 33 **Some** $X$ such that $\mathrm{lookup}(k, \sigma) \doteq (k, X) \curlywedge (k, X) \in \sigma.$
 > > > >
-> > > > 34 $k[\sigma]$ is $X$ [by $\curlywedge$ elimination on the choice in 33, then definition of $Y[\sigma]$].
+> > > > 34 $k[\sigma] \doteq X$ [by $\curlywedge$ elimination on the choice in 33, then definition of $Y[\sigma]$].
 > > > >
 > > > > 35 $i$ stands in $X$ [by $\curlywedge$ elimination on the choice in 22, then equality, from 34].
 > > > >
@@ -8187,11 +8383,11 @@ $(\varphi, n, K).$
 > > > >
 > > > > 37 $X$ is a tuple [Definition 1.1, from above].
 > > > >
-> > > > 38 $X$ is a component of $(k, X)$ [C22, parts 1 and 2].
+> > > > 38 $X \in (k, X)$ [C22, parts 1 and 2].
 > > > >
-> > > > 39 $i$ is $X,$ or $i$ lies in $X$ [C43, part 5, from 35 and 36].
+> > > > 39 $i \doteq X \curlyvee i\text{ lies in }X$ [C43, part 5, from 35 and 36].
 > > > >
-> > > > > 40 **Case** $i$ is $X.$
+> > > > > 40 **Case** $i \doteq X.$
 > > > > >
 > > > > > 41 $X$ lies in $(k, X)$ [C43, part 3, from 38].
 > > > > >
@@ -8254,8 +8450,11 @@ $\varphi$ is $\curlywedge,$ $\curlyvee$ or $\Rightarrow,$ then $P \doteq (\varph
 the disjunction or the implication of $Q$ and $R$ (Definition 1.4). Here, the parentheses form a tuple. In the same way, if
 $\varphi$ is $\bigwedge$ or $\bigvee,$ then $P \doteq (\varphi, j, Q)$ says that $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q.$
 
-**C45 (substitution in a statement).**
+**C45 (substitution in a statement gives a statement).**
 $P \text{ is a statement} \curlywedge \sigma \text{ is a replacement} \Rightarrow P[\sigma] \text{ is a statement}.$
+
+*Approach.* Induction on components (C24), for all $\sigma$ at once, because $\sigma$ changes under $\bigwedge$ and $\bigvee.$ Each form
+of a statement is treated separately.
 
 *Proof.* By C24, where $H(P)$ is: for every replacement $\sigma,$
 $P \text{ is a statement} \Rightarrow P[\sigma] \text{ is a statement}.$
@@ -8292,7 +8491,7 @@ $P \text{ is a statement} \Rightarrow P[\sigma] \text{ is a statement}.$
 > > > > >
 > > > > > > 16 **Some** $\varphi,$ $Q$ and $R$ such that $(\varphi \text{ is } \curlywedge, \curlyvee \text{ or } \Rightarrow) \curlywedge (Q \text{ and } R \text{ are statements}) \curlywedge P \doteq (\varphi, Q, R).$
 > > > > > >
-> > > > > > 17 $Q$ is a component of $P$ [by $\curlywedge$ elimination on the choice in 16, then C22, parts 1 and 2].
+> > > > > > 17 $Q \in P$ [by $\curlywedge$ elimination on the choice in 16, then C22, parts 1 and 2].
 > > > > > >
 > > > > > > 18 $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 16, then Definition 1.4].
 > > > > > >
@@ -8320,7 +8519,7 @@ $P \text{ is a statement} \Rightarrow P[\sigma] \text{ is a statement}.$
 > > > > > >
 > > > > > > 30 $(j, i) :: \sigma$ is a replacement [definition of *replacement*, from above].
 > > > > > >
-> > > > > > 31 $Q$ is a component of $P$ [by $\curlywedge$ elimination on the choice in 28, then C22, parts 1 and 2].
+> > > > > > 31 $Q \in P$ [by $\curlywedge$ elimination on the choice in 28, then C22, parts 1 and 2].
 > > > > > >
 > > > > > > 32 $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 28, then Definition 1.4].
 > > > > > >
@@ -8358,34 +8557,35 @@ $P \text{ is a statement} \Rightarrow P[\sigma] \text{ is a statement}.$
 
 #### 1.1.9.7 Facts about substitution
 
-**C46 (only the free letters matter).** Let $\sigma$ and $\tau$ be replacements, $Y$ a term, and $P$ a
-statement.
+**C46 (only the letters that occur matter for a replacement).** Let $\sigma$ and $\tau$ be replacements, $Y$ a term,
+and $P$ a statement.
 
-1. If $k[\sigma]$ is $k[\tau]$ for every letter $k$ that stands in $Y,$ then $Y[\sigma]$ is $Y[\tau].$
-2. If $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigma]$ is $P[\tau].$
-3. $Y[\varepsilon]$ is $Y,$ and $P[\varepsilon]$ is $P.$
-4. If $k$ is not free in $P,$ then $P[X/k]$ is $P.$
+1. *Terms:* If $k[\sigma] \doteq k[\tau]$ for every letter $k$ that stands in $Y,$ then $Y[\sigma] \doteq Y[\tau].$
+2. *Statements:* If $k[\sigma] \doteq k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigma] \doteq P[\tau].$
+3. *The empty replacement changes nothing:* $Y[\varepsilon] \doteq Y,$ and $P[\varepsilon] \doteq P.$
+4. *Replacing a letter that is not free changes nothing:* If $k$ is not free in $P,$ then $P[X/k] \doteq P.$
 
-*Proof of part 1.* Let $\sigma$ and $\tau$ be any replacements. The proof is by C24, where $H(Y)$ is: if $Y$ is a
-term, and $k[\sigma]$ is $k[\tau]$ for every letter $k$ that stands in $Y,$ then $Y[\sigma]$ is $Y[\tau].$
+*Approach.* Induction on components (C24). A letter is treated by the supposition, and $F :: L$ by its components.
+
+*Proof of part 1.* Let $\sigma$ and $\tau$ be any replacements. The proof is by C24, where $H(Y)$ is: if $Y$ is a term, and $k[\sigma] \doteq k[\tau]$ for every letter $k$ that stands in $Y,$ then $Y[\sigma] \doteq Y[\tau].$
 
 > 1 **Any** tuple $Y.$
 >
 > > 2 **Suppose** $H(Z)$ for every component $Z$ of $Y$ that is a tuple (the induction hypothesis).
 > >
-> > > 3 **Suppose** $Y$ is a term, and that $k[\sigma]$ is $k[\tau]$ for every letter $k$ that stands in $Y.$
+> > > 3 **Suppose** $Y$ is a term, and that $k[\sigma] \doteq k[\tau]$ for every letter $k$ that stands in $Y.$
 > > >
-> > > 4 $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [by $\curlywedge$ elimination on the supposition 3, then Definition 1.1].
+> > > 4 $Y\text{ is a letter for objects} \curlyvee \bigvee F\ \bigvee L\ Y \doteq F :: L$ [by $\curlywedge$ elimination on the supposition 3, then Definition 1.1].
 > > >
 > > > > 5 **Case** $Y$ is a letter for objects.
 > > > >
 > > > > 6 $Y$ stands in $Y$ [definition of *stands in*].
 > > > >
-> > > > 7 $Y[\sigma]$ is $Y[\tau]$ [by $\curlywedge$ elimination on the supposition 3, then $\bigwedge$ elimination, with $Y$ for $k,$ from 6].
+> > > > 7 $Y[\sigma] \doteq Y[\tau]$ [by $\curlywedge$ elimination on the supposition 3, then $\bigwedge$ elimination, with $Y$ for $k,$ from 6].
 > > >
-> > > > 8 **Case** $Y$ is $F :: L$ for some $F$ and $L.$
+> > > > 8 **Case** $\bigvee F\ \bigvee L\ Y \doteq F :: L.$
 > > > >
-> > > > > 9 **Some** $F$ and $L$ such that $Y$ is $F :: L.$
+> > > > > 9 **Some** $F$ and $L$ such that $Y \doteq F :: L.$
 > > > > >
 > > > > > > 10 **Any** component $Z$ of $L.$
 > > > > > >
@@ -8399,27 +8599,27 @@ term, and $k[\sigma]$ is $k[\tau]$ for every letter $k$ that stands in $Y,$ then
 > > > > > > >
 > > > > > > > 15 $k$ stands in $Y$ [by $\bigwedge$ elimination, from 13 and 14].
 > > > > > > >
-> > > > > > > 16 $k[\sigma]$ is $k[\tau]$ [by $\curlywedge$ elimination on the supposition 3, then $\bigwedge$ elimination, from 15].
+> > > > > > > 16 $k[\sigma] \doteq k[\tau]$ [by $\curlywedge$ elimination on the supposition 3, then $\bigwedge$ elimination, from 15].
 > > > > > >
-> > > > > > 17 $k[\sigma]$ is $k[\tau]$ for every letter $k$ that stands in $Z$ [by $\bigwedge$ introduction, which ends 14].
+> > > > > > 17 $k[\sigma] \doteq k[\tau]$ for every letter $k$ that stands in $Z$ [by $\bigwedge$ introduction, which ends 14].
 > > > > > >
-> > > > > > 18 $Z$ is a component of $F :: L$ [C22, part 2, from 10], so $Z$ is a component of $Y$ [equality, from the choice in 9].
+> > > > > > 18 $Z \in F :: L$ [C22, part 2, from 10], so $Z \in Y$ [equality, from the choice in 9].
 > > > > > >
 > > > > > > 19 $H(Z)$ [by $\bigwedge$ elimination, from the supposition 2, 12 and 18].
 > > > > > >
-> > > > > > 20 $Z$ is a term, and $k[\sigma]$ is $k[\tau]$ for every letter $k$ that stands in $Z$ [by $\curlywedge$ introduction, from 11 and 17].
+> > > > > > 20 $Z$ is a term, and $k[\sigma] \doteq k[\tau]$ for every letter $k$ that stands in $Z$ [by $\curlywedge$ introduction, from 11 and 17].
 > > > > > >
-> > > > > > 21 $Z[\sigma]$ is $Z[\tau]$ [by $\Rightarrow$ elimination, from 19 and 20].
+> > > > > > 21 $Z[\sigma] \doteq Z[\tau]$ [by $\Rightarrow$ elimination, from 19 and 20].
 > > > > >
-> > > > > 22 $Z[\sigma]$ is $Z[\tau]$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, which ends 10].
+> > > > > 22 $Z[\sigma] \doteq Z[\tau]$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, which ends 10].
 > > > > >
-> > > > > 23 $L[\sigma]$ is $L[\tau]$ [C26, part 1, from above].
+> > > > > 23 $L[\sigma] \doteq L[\tau]$ [C26, part 1, from above].
 > > > > >
-> > > > > 24 $Y[\sigma]$ is $Y[\tau]$ [definition of $Y[\sigma],$ from the choice in 9 and 23].
+> > > > > 24 $Y[\sigma] \doteq Y[\tau]$ [definition of $Y[\sigma],$ from the choice in 9 and 23].
 > > > >
-> > > > 25 $Y[\sigma]$ is $Y[\tau]$ [by $\bigvee$ elimination on the case 8, twice, which ends 9. The letters $F$ and $L$ are not free in this statement].
+> > > > 25 $Y[\sigma] \doteq Y[\tau]$ [by $\bigvee$ elimination on the case 8, twice, which ends 9. The letters $F$ and $L$ are not free in this statement].
 > > >
-> > > 26 $Y[\sigma]$ is $Y[\tau]$ [by $\curlyvee$ elimination on 4, which ends 5 and 8].
+> > > 26 $Y[\sigma] \doteq Y[\tau]$ [by $\curlyvee$ elimination on 4, which ends 5 and 8].
 > >
 > > 27 $H(Y)$ [by $\Rightarrow$ introduction, which ends 3].
 >
@@ -8431,8 +8631,10 @@ term, and $k[\sigma]$ is $k[\tau]$ for every letter $k$ that stands in $Y,$ then
 
 31 This holds for all replacements $\sigma$ and $\tau$ [by $\bigwedge$ introduction, which ends the scope of $\sigma$ and $\tau$]. ∎
 
-*Proof of part 2.* By C24, where $H(P)$ is: for all replacements $\sigma$ and $\tau,$ if $P$ is a statement, and
-$k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigma]$ is $P[\tau].$
+*Approach.* Induction on components (C24), for all $\sigma$ and $\tau$ at once, because they change under $\bigwedge$
+and $\bigvee.$ There, the new letter $i$ is the same for both, and the pair $(j, i)$ stands first in both.
+
+*Proof of part 2.* By C24, where $H(P)$ is: for all replacements $\sigma$ and $\tau,$ if $P$ is a statement, and $k[\sigma] \doteq k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigma] \doteq P[\tau].$
 
 > 1 **Any** tuple $P.$
 >
@@ -8440,13 +8642,13 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 > >
 > > > 3 **Any** replacements $\sigma$ and $\tau.$
 > > >
-> > > > 4 **Suppose** $P$ is a statement, and that $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P.$
+> > > > 4 **Suppose** $P$ is a statement, and that $k[\sigma] \doteq k[\tau]$ for every letter $k$ that is free in $P.$
 > > > >
-> > > > 5 $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some $j$ and $Q,$ or $P$ is $\sharp$ [by $\curlywedge$ elimination on the supposition 4, then Definition 1.4].
+> > > > 5 $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some $j$ and $Q,$ or $P \doteq \sharp$ [by $\curlywedge$ elimination on the supposition 4, then Definition 1.4].
 > > > >
-> > > > > 6 **Case** $P$ is $X = Y$ for some terms $X$ and $Y.$
+> > > > > 6 **Case** $P \doteq (X = Y)$ for some terms $X$ and $Y.$
 > > > > >
-> > > > > > 7 **Some** terms $X$ and $Y$ such that $P$ is $X = Y.$
+> > > > > > 7 **Some** terms $X$ and $Y$ such that $P \doteq (X = Y).$
 > > > > > >
 > > > > > > 8 Every letter that stands in $X$ is free in $P$ [definition of *free in*, from the choice in 7].
 > > > > > >
@@ -8454,17 +8656,17 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 > > > > > > >
 > > > > > > > 10 $k$ is free in $P$ [by $\bigwedge$ elimination, from 8 and 9].
 > > > > > > >
-> > > > > > > 11 $k[\sigma]$ is $k[\tau]$ [by $\curlywedge$ elimination on the supposition 4, then $\bigwedge$ elimination, from 10].
+> > > > > > > 11 $k[\sigma] \doteq k[\tau]$ [by $\curlywedge$ elimination on the supposition 4, then $\bigwedge$ elimination, from 10].
 > > > > > >
-> > > > > > 12 $k[\sigma]$ is $k[\tau]$ for every letter $k$ that stands in $X$ [by $\bigwedge$ introduction, which ends 9].
+> > > > > > 12 $k[\sigma] \doteq k[\tau]$ for every letter $k$ that stands in $X$ [by $\bigwedge$ introduction, which ends 9].
 > > > > > >
-> > > > > > 13 $X[\sigma]$ is $X[\tau]$ [part 1, from above].
+> > > > > > 13 $X[\sigma] \doteq X[\tau]$ [part 1, from above].
 > > > > > >
-> > > > > > 14 $Y[\sigma]$ is $Y[\tau]$ [the steps 8 to 13, with $Y$ for $X$].
+> > > > > > 14 $Y[\sigma] \doteq Y[\tau]$ [the steps 8 to 13, with $Y$ for $X$].
 > > > > > >
-> > > > > > 15 $P[\sigma]$ is $P[\tau]$ [Definition 1.5, from the choice in 7, 13 and 14].
+> > > > > > 15 $P[\sigma] \doteq P[\tau]$ [Definition 1.5, from the choice in 7, 13 and 14].
 > > > > >
-> > > > > 16 $P[\sigma]$ is $P[\tau]$ [by $\bigvee$ elimination on the case 6, twice, which ends 7. The letters $X$ and $Y$ are not free in this statement].
+> > > > > 16 $P[\sigma] \doteq P[\tau]$ [by $\bigvee$ elimination on the case 6, twice, which ends 7. The letters $X$ and $Y$ are not free in this statement].
 > > > >
 > > > > > 17 **Case** $P$ is a conjunction, a disjunction or an implication of some statements $Q$ and $R.$
 > > > > >
@@ -8476,27 +8678,27 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 > > > > > > >
 > > > > > > > 21 $k$ is free in $P$ [by $\bigwedge$ elimination, from 19 and 20].
 > > > > > > >
-> > > > > > > 22 $k[\sigma]$ is $k[\tau]$ [by $\curlywedge$ elimination on the supposition 4, then $\bigwedge$ elimination, from 21].
+> > > > > > > 22 $k[\sigma] \doteq k[\tau]$ [by $\curlywedge$ elimination on the supposition 4, then $\bigwedge$ elimination, from 21].
 > > > > > >
-> > > > > > 23 $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $Q$ [by $\bigwedge$ introduction, which ends 20].
+> > > > > > 23 $k[\sigma] \doteq k[\tau]$ for every letter $k$ that is free in $Q$ [by $\bigwedge$ introduction, which ends 20].
 > > > > > >
-> > > > > > 24 $Q$ is a component of $P$ [C22, parts 1 and 2, from the choice in 18].
+> > > > > > 24 $Q \in P$ [C22, parts 1 and 2, from the choice in 18].
 > > > > > >
 > > > > > > 25 $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 18, then Definition 1.4].
 > > > > > >
 > > > > > > 26 $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 2, 24 and 25].
 > > > > > >
-> > > > > > 27 If $Q$ is a statement, and $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $Q,$ then $Q[\sigma]$ is $Q[\tau]$ [by $\bigwedge$ elimination, twice, from above].
+> > > > > > 27 If $Q$ is a statement, and $k[\sigma] \doteq k[\tau]$ for every letter $k$ that is free in $Q,$ then $Q[\sigma] \doteq Q[\tau]$ [by $\bigwedge$ elimination, twice, from above].
 > > > > > >
-> > > > > > 28 $Q$ is a statement, and $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $Q$ [by $\curlywedge$ elimination on the choice in 18, then $\curlywedge$ introduction, from 23].
+> > > > > > 28 $Q$ is a statement, and $k[\sigma] \doteq k[\tau]$ for every letter $k$ that is free in $Q$ [by $\curlywedge$ elimination on the choice in 18, then $\curlywedge$ introduction, from 23].
 > > > > > >
-> > > > > > 29 $Q[\sigma]$ is $Q[\tau]$ [by $\Rightarrow$ elimination, from 27 and 28].
+> > > > > > 29 $Q[\sigma] \doteq Q[\tau]$ [by $\Rightarrow$ elimination, from 27 and 28].
 > > > > > >
-> > > > > > 30 $R[\sigma]$ is $R[\tau]$ [the steps 19 to 29, with $R$ for $Q$].
+> > > > > > 30 $R[\sigma] \doteq R[\tau]$ [the steps 19 to 29, with $R$ for $Q$].
 > > > > > >
-> > > > > > 31 $P[\sigma]$ is $P[\tau]$ [Definition 1.5, from the choice in 18, 29 and 30].
+> > > > > > 31 $P[\sigma] \doteq P[\tau]$ [Definition 1.5, from the choice in 18, 29 and 30].
 > > > > >
-> > > > > 32 $P[\sigma]$ is $P[\tau]$ [by $\bigvee$ elimination on the case 17, twice, which ends 18. The letters $Q$ and $R$ are not free in this statement].
+> > > > > 32 $P[\sigma] \doteq P[\tau]$ [by $\bigvee$ elimination on the case 17, twice, which ends 18. The letters $Q$ and $R$ are not free in this statement].
 > > > >
 > > > > > 33 **Case** $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some letter $j$ and some statement $Q.$
 > > > > >
@@ -8506,59 +8708,59 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 > > > > > >
 > > > > > > > 36 **Any** letter $k$ that is free in $Q.$
 > > > > > > >
-> > > > > > > 37 $k$ is $j,$ or $k$ is not $j$ [C6].
+> > > > > > > 37 $k \doteq j \curlyvee k \mathrel{\sim\doteq} j$ [C6].
 > > > > > > >
-> > > > > > > > 38 **Case** $k$ is $j.$
+> > > > > > > > 38 **Case** $k \doteq j.$
 > > > > > > > >
-> > > > > > > > 39 $k[(j, i) :: \sigma]$ is $i$ [definition of $Y[\sigma],$ from the case 38].
+> > > > > > > > 39 $k[(j, i) :: \sigma] \doteq i$ [definition of $Y[\sigma],$ from the case 38].
 > > > > > > > >
-> > > > > > > > 40 $k[(j, i) :: \tau]$ is $i$ [definition of $Y[\sigma],$ from the case 38].
+> > > > > > > > 40 $k[(j, i) :: \tau] \doteq i$ [definition of $Y[\sigma],$ from the case 38].
 > > > > > > > >
-> > > > > > > > 41 $k[(j, i) :: \sigma]$ is $k[(j, i) :: \tau]$ [equality, from 39 and 40].
+> > > > > > > > 41 $k[(j, i) :: \sigma] \doteq k[(j, i) :: \tau]$ [equality, from 39 and 40].
 > > > > > > >
-> > > > > > > > 42 **Case** $k$ is not $j.$
+> > > > > > > > 42 **Case** $k \mathrel{\sim\doteq} j.$
 > > > > > > > >
 > > > > > > > > 43 $k$ is free in $P$ [definition of *free in*, from the choice in 34, 36 and the case 42].
 > > > > > > > >
-> > > > > > > > 44 $k[\sigma]$ is $k[\tau]$ [by $\curlywedge$ elimination on the supposition 4, then $\bigwedge$ elimination, from 43].
+> > > > > > > > 44 $k[\sigma] \doteq k[\tau]$ [by $\curlywedge$ elimination on the supposition 4, then $\bigwedge$ elimination, from 43].
 > > > > > > > >
-> > > > > > > > 45 $k[(j, i) :: \sigma]$ is $k[\sigma]$ [definition of $Y[\sigma],$ from the case 42].
+> > > > > > > > 45 $k[(j, i) :: \sigma] \doteq k[\sigma]$ [definition of $Y[\sigma],$ from the case 42].
 > > > > > > > >
-> > > > > > > > 46 $k[(j, i) :: \tau]$ is $k[\tau]$ [definition of $Y[\sigma],$ from the case 42].
+> > > > > > > > 46 $k[(j, i) :: \tau] \doteq k[\tau]$ [definition of $Y[\sigma],$ from the case 42].
 > > > > > > > >
-> > > > > > > > 47 $k[(j, i) :: \sigma]$ is $k[(j, i) :: \tau]$ [equality, from 44, 45 and 46].
+> > > > > > > > 47 $k[(j, i) :: \sigma] \doteq k[(j, i) :: \tau]$ [equality, from 44, 45 and 46].
 > > > > > > >
-> > > > > > > 48 $k[(j, i) :: \sigma]$ is $k[(j, i) :: \tau]$ [by $\curlyvee$ elimination on 37, which ends 38 and 42].
+> > > > > > > 48 $k[(j, i) :: \sigma] \doteq k[(j, i) :: \tau]$ [by $\curlyvee$ elimination on 37, which ends 38 and 42].
 > > > > > >
 > > > > > > 49 This holds for every letter $k$ that is free in $Q$ [by $\bigwedge$ introduction, which ends 36].
 > > > > > >
-> > > > > > 50 $Q$ is a component of $P$ [C22, parts 1 and 2, from the choice in 34].
+> > > > > > 50 $Q \in P$ [C22, parts 1 and 2, from the choice in 34].
 > > > > > >
 > > > > > > 51 $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 34, then Definition 1.4].
 > > > > > >
 > > > > > > 52 $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 2, 50 and 51].
 > > > > > >
-> > > > > > 53 If $Q$ is a statement, and $k[(j, i) :: \sigma]$ is $k[(j, i) :: \tau]$ for every letter $k$ that is free in $Q,$ then $Q[(j, i) :: \sigma]$ is $Q[(j, i) :: \tau]$ [by $\bigwedge$ elimination, twice, with $(j, i) :: \sigma$ for $\sigma$ and $(j, i) :: \tau$ for $\tau,$ from above, because $i$ has the kind of $j$ by Definition 1.5 and the choice in 34].
+> > > > > > 53 If $Q$ is a statement, and $k[(j, i) :: \sigma] \doteq k[(j, i) :: \tau]$ for every letter $k$ that is free in $Q,$ then $Q[(j, i) :: \sigma] \doteq Q[(j, i) :: \tau]$ [by $\bigwedge$ elimination, twice, with $(j, i) :: \sigma$ for $\sigma$ and $(j, i) :: \tau$ for $\tau,$ from above, because $i$ has the kind of $j$ by Definition 1.5 and the choice in 34].
 > > > > > >
-> > > > > > 54 $Q$ is a statement, and $k[(j, i) :: \sigma]$ is $k[(j, i) :: \tau]$ for every letter $k$ that is free in $Q$ [by $\curlywedge$ elimination on the choice in 34, then $\curlywedge$ introduction, from 49].
+> > > > > > 54 $Q$ is a statement, and $k[(j, i) :: \sigma] \doteq k[(j, i) :: \tau]$ for every letter $k$ that is free in $Q$ [by $\curlywedge$ elimination on the choice in 34, then $\curlywedge$ introduction, from 49].
 > > > > > >
-> > > > > > 55 $Q[(j, i) :: \sigma]$ is $Q[(j, i) :: \tau]$ [by $\Rightarrow$ elimination, from 53 and 54].
+> > > > > > 55 $Q[(j, i) :: \sigma] \doteq Q[(j, i) :: \tau]$ [by $\Rightarrow$ elimination, from 53 and 54].
 > > > > > >
-> > > > > > 56 $P[\sigma]$ is $P[\tau]$ [Definition 1.5, from the choice in 34, 35 and 55].
+> > > > > > 56 $P[\sigma] \doteq P[\tau]$ [Definition 1.5, from the choice in 34, 35 and 55].
 > > > > >
-> > > > > 57 $P[\sigma]$ is $P[\tau]$ [by $\bigvee$ elimination on the case 33, twice, which ends 34. The letters $j$ and $Q$ are not free in this statement].
+> > > > > 57 $P[\sigma] \doteq P[\tau]$ [by $\bigvee$ elimination on the case 33, twice, which ends 34. The letters $j$ and $Q$ are not free in this statement].
 > > > >
-> > > > > 58 **Case** $P$ is $\sharp.$
+> > > > > 58 **Case** $P \doteq \sharp.$
 > > > > >
-> > > > > 59 $P[\sigma]$ is $\sharp$ [Definition 1.5, from the case 58].
+> > > > > 59 $P[\sigma] \doteq \sharp$ [Definition 1.5, from the case 58].
 > > > > >
-> > > > > 60 $P[\tau]$ is $\sharp$ [Definition 1.5, from the case 58].
+> > > > > 60 $P[\tau] \doteq \sharp$ [Definition 1.5, from the case 58].
 > > > > >
-> > > > > 61 $P[\sigma]$ is $P[\tau]$ [equality, from 59 and 60].
+> > > > > 61 $P[\sigma] \doteq P[\tau]$ [equality, from 59 and 60].
 > > > >
-> > > > 62 $P[\sigma]$ is $P[\tau]$ [by $\curlyvee$ elimination on 5, three times, which ends 6, 17, 33 and 58].
+> > > > 62 $P[\sigma] \doteq P[\tau]$ [by $\curlyvee$ elimination on 5, three times, which ends 6, 17, 33 and 58].
 > > >
-> > > 63 If the supposition 4 is true, then $P[\sigma]$ is $P[\tau]$ [by $\Rightarrow$ introduction, which ends 4].
+> > > 63 If $P$ is a statement, and $k[\sigma] \doteq k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigma] \doteq P[\tau]$ [by $\Rightarrow$ introduction, which ends 4].
 > >
 > > 64 $H(P)$ [by $\bigwedge$ introduction, which ends 3].
 >
@@ -8568,7 +8770,9 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 
 67 $H(P)$ for every tuple $P$ [C24, from above]. ∎
 
-*Proof of part 3, for terms.* By C24, where $H(Y)$ is: if $Y$ is a term, then $Y[\varepsilon]$ is $Y.$
+*Approach.* Induction on components (C24). The lookup in $\varepsilon$ gives $0,$ so a letter stays as it is.
+
+*Proof of part 3, for terms.* By C24, where $H(Y)$ is: $Y\text{ is a term} \Rightarrow Y[\varepsilon] \doteq Y.$
 
 > 1 **Any** tuple $Y.$
 >
@@ -8576,17 +8780,17 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 > >
 > > > 3 **Suppose** $Y$ is a term.
 > > >
-> > > 4 $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [Definition 1.1, from the supposition 3].
+> > > 4 $Y\text{ is a letter for objects} \curlyvee \bigvee F\ \bigvee L\ Y \doteq F :: L$ [Definition 1.1, from the supposition 3].
 > > >
 > > > > 5 **Case** $Y$ is a letter for objects.
 > > > >
-> > > > 6 $\mathrm{lookup}(Y, \varepsilon)$ is $0$ [definition of $\mathrm{lookup}$].
+> > > > 6 $\mathrm{lookup}(Y, \varepsilon) \doteq 0$ [definition of $\mathrm{lookup}$].
 > > > >
-> > > > 7 $Y[\varepsilon]$ is $Y$ [definition of $Y[\sigma],$ from 6 and the case 5].
+> > > > 7 $Y[\varepsilon] \doteq Y$ [definition of $Y[\sigma],$ from 6 and the case 5].
 > > >
-> > > > 8 **Case** $Y$ is $F :: L$ for some $F$ and $L.$
+> > > > 8 **Case** $\bigvee F\ \bigvee L\ Y \doteq F :: L.$
 > > > >
-> > > > > 9 **Some** $F$ and $L$ such that $Y$ is $F :: L.$
+> > > > > 9 **Some** $F$ and $L$ such that $Y \doteq F :: L.$
 > > > > >
 > > > > > > 10 **Any** component $Z$ of $L.$
 > > > > > >
@@ -8594,21 +8798,21 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 > > > > > >
 > > > > > > 12 $Z$ is a tuple [Definition 1.1, from above].
 > > > > > >
-> > > > > > 13 $Z$ is a component of $F :: L$ [C22, part 2, from 10], so $Z$ is a component of $Y$ [equality, from the choice in 9].
+> > > > > > 13 $Z \in F :: L$ [C22, part 2, from 10], so $Z \in Y$ [equality, from the choice in 9].
 > > > > > >
 > > > > > > 14 $H(Z)$ [by $\bigwedge$ elimination, from the supposition 2, 12 and 13].
 > > > > > >
-> > > > > > 15 $Z[\varepsilon]$ is $Z$ [by $\Rightarrow$ elimination, from 14 and 11].
+> > > > > > 15 $Z[\varepsilon] \doteq Z$ [by $\Rightarrow$ elimination, from 14 and 11].
 > > > > >
-> > > > > 16 $Z[\varepsilon]$ is $Z$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, which ends 10].
+> > > > > 16 $Z[\varepsilon] \doteq Z$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, which ends 10].
 > > > > >
-> > > > > 17 $L[\varepsilon]$ is $L$ [C26, part 2, from above].
+> > > > > 17 $L[\varepsilon] \doteq L$ [C26, part 2, from above].
 > > > > >
-> > > > > 18 $Y[\varepsilon]$ is $Y$ [definition of $Y[\sigma],$ from the choice in 9 and 17].
+> > > > > 18 $Y[\varepsilon] \doteq Y$ [definition of $Y[\sigma],$ from the choice in 9 and 17].
 > > > >
-> > > > 19 $Y[\varepsilon]$ is $Y$ [by $\bigvee$ elimination on the case 8, twice, which ends 9. The letters $F$ and $L$ are not free in this statement].
+> > > > 19 $Y[\varepsilon] \doteq Y$ [by $\bigvee$ elimination on the case 8, twice, which ends 9. The letters $F$ and $L$ are not free in this statement].
 > > >
-> > > 20 $Y[\varepsilon]$ is $Y$ [by $\curlyvee$ elimination on 4, which ends 5 and 8].
+> > > 20 $Y[\varepsilon] \doteq Y$ [by $\curlyvee$ elimination on 4, which ends 5 and 8].
 > >
 > > 21 $H(Y)$ [by $\Rightarrow$ introduction, which ends 3].
 >
@@ -8618,7 +8822,10 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 
 24 $H(Y)$ for every tuple $Y$ [C24, from above]. ∎
 
-*Proof of part 3, for statements.* By C24, where $H(P)$ is: if $P$ is a statement, then $P[\varepsilon]$ is $P.$
+*Approach.* Induction on components (C24). Under $\bigwedge$ and $\bigvee,$ $i$ is $j,$ and by part 2, the replacement
+$(j, j)$ acts like $\varepsilon.$
+
+*Proof of part 3, for statements.* By C24, where $H(P)$ is: $P\text{ is a statement} \Rightarrow P[\varepsilon] \doteq P.$
 
 > 1 **Any** tuple $P.$
 >
@@ -8626,55 +8833,55 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 > >
 > > > 3 **Suppose** $P$ is a statement.
 > > >
-> > > 4 $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some $j$ and $Q,$ or $P$ is $\sharp$ [Definition 1.4, from the supposition 3].
+> > > 4 $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some $j$ and $Q,$ or $P \doteq \sharp$ [Definition 1.4, from the supposition 3].
 > > >
-> > > > 5 **Case** $P$ is $X = Y$ for some terms $X$ and $Y.$
+> > > > 5 **Case** $P \doteq (X = Y)$ for some terms $X$ and $Y.$
 > > > >
-> > > > > 6 **Some** terms $X$ and $Y$ such that $P$ is $X = Y.$
+> > > > > 6 **Some** terms $X$ and $Y$ such that $P \doteq (X = Y).$
 > > > > >
-> > > > > 7 $X[\varepsilon]$ is $X$ [part 3, for terms].
+> > > > > 7 $X[\varepsilon] \doteq X$ [part 3, for terms].
 > > > > >
-> > > > > 8 $Y[\varepsilon]$ is $Y$ [part 3, for terms].
+> > > > > 8 $Y[\varepsilon] \doteq Y$ [part 3, for terms].
 > > > > >
-> > > > > 9 $P[\varepsilon]$ is $P$ [Definition 1.5, from the choice in 6, 7 and 8].
+> > > > > 9 $P[\varepsilon] \doteq P$ [Definition 1.5, from the choice in 6, 7 and 8].
 > > > >
-> > > > 10 $P[\varepsilon]$ is $P$ [by $\bigvee$ elimination on the case 5, twice, which ends 6. The letters $X$ and $Y$ are not free in this statement].
+> > > > 10 $P[\varepsilon] \doteq P$ [by $\bigvee$ elimination on the case 5, twice, which ends 6. The letters $X$ and $Y$ are not free in this statement].
 > > >
 > > > > 11 **Case** $P$ is a conjunction, a disjunction or an implication of some statements $Q$ and $R.$
 > > > >
 > > > > > 12 **Some** statements $Q$ and $R$ such that $P$ is a conjunction, a disjunction or an implication of $Q$ and $R.$
 > > > > >
-> > > > > 13 $Q$ is a component of $P$ [C22, parts 1 and 2, from the choice in 12].
+> > > > > 13 $Q \in P$ [C22, parts 1 and 2, from the choice in 12].
 > > > > >
 > > > > > 14 $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 12, then Definition 1.4].
 > > > > >
 > > > > > 15 $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 2, 13 and 14].
 > > > > >
-> > > > > 16 $Q[\varepsilon]$ is $Q$ [by $\curlywedge$ elimination on the choice in 12, then $\Rightarrow$ elimination, from 15].
+> > > > > 16 $Q[\varepsilon] \doteq Q$ [by $\curlywedge$ elimination on the choice in 12, then $\Rightarrow$ elimination, from 15].
 > > > > >
-> > > > > 17 $R[\varepsilon]$ is $R$ [the steps 13 to 16, with $R$ for $Q$].
+> > > > > 17 $R[\varepsilon] \doteq R$ [the steps 13 to 16, with $R$ for $Q$].
 > > > > >
-> > > > > 18 $P[\varepsilon]$ is $P$ [Definition 1.5, from the choice in 12, 16 and 17].
+> > > > > 18 $P[\varepsilon] \doteq P$ [Definition 1.5, from the choice in 12, 16 and 17].
 > > > >
-> > > > 19 $P[\varepsilon]$ is $P$ [by $\bigvee$ elimination on the case 11, twice, which ends 12. The letters $Q$ and $R$ are not free in this statement].
+> > > > 19 $P[\varepsilon] \doteq P$ [by $\bigvee$ elimination on the case 11, twice, which ends 12. The letters $Q$ and $R$ are not free in this statement].
 > > >
 > > > > 20 **Case** $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q$ for some letter $j$ and some statement $Q.$
 > > > >
 > > > > > 21 **Some** letter $j$ and some statement $Q$ such that $P$ is $\bigwedge j\ Q$ or $\bigvee j\ Q.$
 > > > > >
-> > > > > 22 $j$ is not free in $P$ [definition of *free in*, from the choice in 21].
+> > > > > 22 $\sim\negthinspace (j\text{ is free in }P)$ [definition of *free in*, from the choice in 21].
 > > > > >
 > > > > > > 23 **Any** letter $k$ that is free in $P.$
 > > > > > >
-> > > > > > 24 $k$ is not $j$ [C5, part 2, for the statement that $X$ is free in $P,$ from 23 and 22].
+> > > > > > 24 $k \mathrel{\sim\doteq} j$ [C5, part 2, for the statement that $X$ is free in $P,$ from 23 and 22].
 > > > > > >
-> > > > > > 25 $j$ is not $k$ [C5, part 1, from above].
+> > > > > > 25 $j \mathrel{\sim\doteq} k$ [C5, part 1, from above].
 > > > > > >
-> > > > > > 26 $j$ does not stand in $k$ [definition of *stands in*, from above].
+> > > > > > 26 $\sim\negthinspace (j\text{ stands in }k)$ [definition of *stands in*, from above].
 > > > > > >
-> > > > > > 27 $k[\varepsilon]$ is $k$ [part 3, for terms].
+> > > > > > 27 $k[\varepsilon] \doteq k$ [part 3, for terms].
 > > > > > >
-> > > > > > 28 $j$ does not stand in $k[\varepsilon]$ [equality, from 26 and 27].
+> > > > > > 28 $\sim\negthinspace (j\text{ stands in }k[\varepsilon])$ [equality, from 26 and 27].
 > > > > >
 > > > > > 29 This holds for every letter $k$ that is free in $P$ [by $\bigwedge$ introduction, which ends 23].
 > > > > >
@@ -8682,45 +8889,45 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 > > > > >
 > > > > > > 31 **Any** letter $k$ for objects.
 > > > > > >
-> > > > > > 32 $j$ is $k,$ or $j$ is not $k$ [C6].
+> > > > > > 32 $j \doteq k \curlyvee j \mathrel{\sim\doteq} k$ [C6].
 > > > > > >
-> > > > > > > 33 **Case** $j$ is $k.$
+> > > > > > > 33 **Case** $j \doteq k.$
 > > > > > > >
-> > > > > > > 34 $k[(j, j) :: \varepsilon]$ is $j$ [definition of $Y[\sigma],$ from the case 33].
+> > > > > > > 34 $k[(j, j) :: \varepsilon] \doteq j$ [definition of $Y[\sigma],$ from the case 33].
 > > > > > > >
-> > > > > > > 35 $k[\varepsilon]$ is $k$ [part 3, for terms].
+> > > > > > > 35 $k[\varepsilon] \doteq k$ [part 3, for terms].
 > > > > > > >
-> > > > > > > 36 $k[(j, j) :: \varepsilon]$ is $k[\varepsilon]$ [equality, from 34, 35 and the case 33].
+> > > > > > > 36 $k[(j, j) :: \varepsilon] \doteq k[\varepsilon]$ [equality, from 34, 35 and the case 33].
 > > > > > >
-> > > > > > > 37 **Case** $j$ is not $k.$
+> > > > > > > 37 **Case** $j \mathrel{\sim\doteq} k.$
 > > > > > > >
-> > > > > > > 38 $k[(j, j) :: \varepsilon]$ is $k[\varepsilon]$ [definition of $Y[\sigma],$ from the case 37].
+> > > > > > > 38 $k[(j, j) :: \varepsilon] \doteq k[\varepsilon]$ [definition of $Y[\sigma],$ from the case 37].
 > > > > > >
-> > > > > > 39 $k[(j, j) :: \varepsilon]$ is $k[\varepsilon]$ [by $\curlyvee$ elimination on 32, which ends 33 and 37].
+> > > > > > 39 $k[(j, j) :: \varepsilon] \doteq k[\varepsilon]$ [by $\curlyvee$ elimination on 32, which ends 33 and 37].
 > > > > >
 > > > > > 40 This holds for every letter $k$ for objects [by $\bigwedge$ introduction, which ends 31].
 > > > > >
-> > > > > 41 $Q[(j, j) :: \varepsilon]$ is $Q[\varepsilon]$ [by $\curlywedge$ elimination on the choice in 21, then part 2, from 40].
+> > > > > 41 $Q[(j, j) :: \varepsilon] \doteq Q[\varepsilon]$ [by $\curlywedge$ elimination on the choice in 21, then part 2, from 40].
 > > > > >
-> > > > > 42 $Q$ is a component of $P$ [C22, parts 1 and 2, from the choice in 21].
+> > > > > 42 $Q \in P$ [C22, parts 1 and 2, from the choice in 21].
 > > > > >
 > > > > > 43 $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 21, then Definition 1.4].
 > > > > >
 > > > > > 44 $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 2, 42 and 43].
 > > > > >
-> > > > > 45 $Q[\varepsilon]$ is $Q$ [by $\curlywedge$ elimination on the choice in 21, then $\Rightarrow$ elimination, from 44].
+> > > > > 45 $Q[\varepsilon] \doteq Q$ [by $\curlywedge$ elimination on the choice in 21, then $\Rightarrow$ elimination, from 44].
 > > > > >
-> > > > > 46 $P[\varepsilon]$ is $P$ [Definition 1.5, from the choice in 21, 30, 41 and 45].
+> > > > > 46 $P[\varepsilon] \doteq P$ [Definition 1.5, from the choice in 21, 30, 41 and 45].
 > > > >
-> > > > 47 $P[\varepsilon]$ is $P$ [by $\bigvee$ elimination on the case 20, twice, which ends 21. The letters $j$ and $Q$ are not free in this statement].
+> > > > 47 $P[\varepsilon] \doteq P$ [by $\bigvee$ elimination on the case 20, twice, which ends 21. The letters $j$ and $Q$ are not free in this statement].
 > > >
-> > > > 48 **Case** $P$ is $\sharp.$
+> > > > 48 **Case** $P \doteq \sharp.$
 > > > >
-> > > > 49 $P[\varepsilon]$ is $\sharp$ [Definition 1.5, from the case 48].
+> > > > 49 $P[\varepsilon] \doteq \sharp$ [Definition 1.5, from the case 48].
 > > > >
-> > > > 50 $P[\varepsilon]$ is $P$ [equality, from 49 and the case 48].
+> > > > 50 $P[\varepsilon] \doteq P$ [equality, from 49 and the case 48].
 > > >
-> > > 51 $P[\varepsilon]$ is $P$ [by $\curlyvee$ elimination on 4, three times, which ends 5, 11, 20 and 48].
+> > > 51 $P[\varepsilon] \doteq P$ [by $\curlyvee$ elimination on 4, three times, which ends 5, 11, 20 and 48].
 > >
 > > 52 $H(P)$ [by $\Rightarrow$ introduction, which ends 3].
 >
@@ -8730,89 +8937,92 @@ $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigm
 
 55 $H(P)$ for every tuple $P$ [C24, from above]. ∎
 
-*Proof of part 4.* Let $P$ be any statement, $k$ any letter for objects, and $X$ any term of the kind of $k.$ Suppose
-that $k$ is not free in $P.$
+*Approach.* By part 2, $[X/k]$ acts on $P$ like the empty replacement, and by part 3, this one changes nothing.
+
+*Proof of part 4.* Let $P$ be any statement, $k$ any letter for objects, and $X$ any term of the kind of $k.$ Suppose that $\sim\negthinspace (k\text{ is free in }P).$
 
 > 1 **Any** letter $j$ that is free in $P.$
 >
-> 2 $j$ is not $k$ [C5, part 2, for the statement that $X$ is free in $P,$ from 1 and the supposition of the proof].
+> 2 $j \mathrel{\sim\doteq} k$ [C5, part 2, for the statement that $X$ is free in $P,$ from 1 and the supposition of the proof].
 >
-> 3 $j[X/k]$ is $j[\varepsilon]$ [definition of $Y[\sigma],$ and C5, part 1, from above].
+> 3 $j[X/k] \doteq j[\varepsilon]$ [definition of $Y[\sigma],$ and C5, part 1, from above].
 
-4 $j[X/k]$ is $j[\varepsilon]$ for every letter $j$ that is free in $P$ [by $\bigwedge$ introduction, which ends 1].
+4 $j[X/k] \doteq j[\varepsilon]$ for every letter $j$ that is free in $P$ [by $\bigwedge$ introduction, which ends 1].
 
-5 $P[X/k]$ is $P[\varepsilon]$ [part 2, from above].
+5 $P[X/k] \doteq P[\varepsilon]$ [part 2, from above].
 
-6 $P[\varepsilon]$ is $P$ [part 3, for statements].
+6 $P[\varepsilon] \doteq P$ [part 3, for statements].
 
-7 $P[X/k]$ is $P$ [equality, from 5 and 6].
+7 $P[X/k] \doteq P$ [equality, from 5 and 6].
 
-8 If $k$ is not free in $P,$ then $P[X/k]$ is $P$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+8 $\sim\negthinspace (k\text{ is free in }P) \Rightarrow P[X/k] \doteq P$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 9 This holds for all $P,$ $k$ and $X$ [by $\bigwedge$ introduction, which ends the scope of $P,$ $k$ and $X$]. ∎
 
 ---
 
-**C47 (exchanging a letter and back).** Let $j$ and $k$ be different letters for objects of the same kind.
+**C47 (exchanging a letter and back changes nothing if the new letter does not occur).** Let $j$ and $k$ be different
+letters for objects of the same kind.
 
-1. If $j$ does not stand in the term $Y,$ then $k$ does not stand in $Y[j/k],$ and $Y[j/k][k/j]$ is $Y.$
-2. If $j$ does not stand in the statement $P,$ then $j$ is not free in $P,$ $k$ is not free in $P[j/k],$ and $P[j/k][k/j]$ is $P.$
+1. *Terms:* If $j$ does not stand in the term $Y,$ then $k$ does not stand in $Y[j/k],$ and $Y[j/k][k/j] \doteq Y.$
+2. *Statements:* If $j$ does not stand in the statement $P,$ then $j$ is not free in $P,$ $k$ is not free in $P[j/k],$ and $P[j/k][k/j] \doteq P.$
 
-*Proof of part 1.* Let $j$ and $k$ be any letters for objects of the same kind. "The assertion" means: $k$ does not
-stand in $Y[j/k],$ and $Y[j/k][k/j]$ is $Y.$ The proof is by C24, where $H(Y)$ is: if $Y$ is a term, and $j$ does not
-stand in $Y,$ then the assertion. Suppose that $j$ is not $k.$
+*Approach.* Induction on components (C24). For the letter $k,$ the result of the first replacement is $j,$ and the
+second one gives $k$ again. Any other letter stays as it is.
 
-1 $k$ is not $j$ [C5, part 1, from the supposition of the proof].
+*Proof of part 1.* Let $j$ and $k$ be any letters for objects of the same kind. "The assertion" means: $k$ does not stand in $Y[j/k],$ and $Y[j/k][k/j] \doteq Y.$ The proof is by C24, where $H(Y)$ is: if $Y$ is a term, and $j$ does not stand in $Y,$ then the assertion. Suppose that $j \mathrel{\sim\doteq} k.$
+
+1 $k \mathrel{\sim\doteq} j$ [C5, part 1, from the supposition of the proof].
 
 > 2 **Any** tuple $Y.$
 >
 > > 3 **Suppose** $H(Z)$ for every component $Z$ of $Y$ that is a tuple (the induction hypothesis).
 > >
-> > > 4 **Suppose** $Y$ is a term, and that $j$ does not stand in $Y.$
+> > > 4 **Suppose** $Y\text{ is a term} \curlywedge \sim\negthinspace (j\text{ stands in }Y).$
 > > >
-> > > 5 $Y$ is a letter for objects, or $Y$ is $F :: L$ for some $F$ and $L$ [by $\curlywedge$ elimination on the supposition 4, then Definition 1.1].
+> > > 5 $Y\text{ is a letter for objects} \curlyvee \bigvee F\ \bigvee L\ Y \doteq F :: L$ [by $\curlywedge$ elimination on the supposition 4, then Definition 1.1].
 > > >
 > > > > 6 **Case** $Y$ is a letter for objects.
 > > > >
-> > > > 7 $Y$ is $k,$ or $Y$ is not $k$ [C6].
+> > > > 7 $Y \doteq k \curlyvee Y \mathrel{\sim\doteq} k$ [C6].
 > > > >
-> > > > > 8 **Case** $Y$ is $k.$
+> > > > > 8 **Case** $Y \doteq k.$
 > > > > >
-> > > > > 9 $Y[j/k]$ is $j$ [definition of $Y[\sigma],$ from the case 8].
+> > > > > 9 $Y[j/k] \doteq j$ [definition of $Y[\sigma],$ from the case 8].
 > > > > >
-> > > > > 10 $j[k/j]$ is $k$ [definition of $Y[\sigma]$].
+> > > > > 10 $j[k/j] \doteq k$ [definition of $Y[\sigma]$].
 > > > > >
-> > > > > 11 $k$ does not stand in $j$ [definition of *stands in*, from 1].
+> > > > > 11 $\sim\negthinspace (k\text{ stands in }j)$ [definition of *stands in*, from 1].
 > > > > >
-> > > > > 12 $k$ does not stand in $Y[j/k]$ [equality, from 9 and 11].
+> > > > > 12 $\sim\negthinspace (k\text{ stands in }Y[j/k])$ [equality, from 9 and 11].
 > > > > >
-> > > > > 13 $Y[j/k][k/j]$ is $Y$ [equality, from 9, 10 and the case 8].
+> > > > > 13 $Y[j/k][k/j] \doteq Y$ [equality, from 9, 10 and the case 8].
 > > > > >
 > > > > > 14 The assertion [by $\curlywedge$ introduction, from 12 and 13].
 > > > >
-> > > > > 15 **Case** $Y$ is not $k.$
+> > > > > 15 **Case** $Y \mathrel{\sim\doteq} k.$
 > > > > >
-> > > > > 16 $j$ is not $Y$ [by $\curlywedge$ elimination on the supposition 4, then definition of *stands in*, from the case 6].
+> > > > > 16 $j \mathrel{\sim\doteq} Y$ [by $\curlywedge$ elimination on the supposition 4, then definition of *stands in*, from the case 6].
 > > > > >
-> > > > > 17 $k$ is not $Y$ [C5, part 1, from the case 15].
+> > > > > 17 $k \mathrel{\sim\doteq} Y$ [C5, part 1, from the case 15].
 > > > > >
-> > > > > 18 $Y[j/k]$ is $Y$ [definition of $Y[\sigma],$ from 17].
+> > > > > 18 $Y[j/k] \doteq Y$ [definition of $Y[\sigma],$ from 17].
 > > > > >
-> > > > > 19 $Y[k/j]$ is $Y$ [definition of $Y[\sigma],$ from 16].
+> > > > > 19 $Y[k/j] \doteq Y$ [definition of $Y[\sigma],$ from 16].
 > > > > >
-> > > > > 20 $k$ does not stand in $Y$ [definition of *stands in*, from 17].
+> > > > > 20 $\sim\negthinspace (k\text{ stands in }Y)$ [definition of *stands in*, from 17].
 > > > > >
-> > > > > 21 $k$ does not stand in $Y[j/k]$ [equality, from 18 and 20].
+> > > > > 21 $\sim\negthinspace (k\text{ stands in }Y[j/k])$ [equality, from 18 and 20].
 > > > > >
-> > > > > 22 $Y[j/k][k/j]$ is $Y$ [equality, from 18 and 19].
+> > > > > 22 $Y[j/k][k/j] \doteq Y$ [equality, from 18 and 19].
 > > > > >
 > > > > > 23 The assertion [by $\curlywedge$ introduction, from 21 and 22].
 > > > >
 > > > > 24 The assertion [by $\curlyvee$ elimination on 7, which ends 8 and 15].
 > > >
-> > > > 25 **Case** $Y$ is $F :: L$ for some $F$ and $L.$
+> > > > 25 **Case** $\bigvee F\ \bigvee L\ Y \doteq F :: L.$
 > > > >
-> > > > > 26 **Some** $F$ and $L$ such that $Y$ is $F :: L.$
+> > > > > 26 **Some** $F$ and $L$ such that $Y \doteq F :: L.$
 > > > > >
 > > > > > 27 For every component $Z$ of $L,$ $j$ does not stand in $Z$ [by $\curlywedge$ elimination on the supposition 4, then definition of *stands in*, and C23, part 5, from left to right, from the choice in 26].
 > > > > >
@@ -8822,45 +9032,45 @@ stand in $Y,$ then the assertion. Suppose that $j$ is not $k.$
 > > > > > >
 > > > > > > 30 $Z$ is a tuple [Definition 1.1, from above].
 > > > > > >
-> > > > > > 31 $Z$ is a component of $F :: L$ [C22, part 2, from 28], so $Z$ is a component of $Y$ [equality, from the choice in 26].
+> > > > > > 31 $Z \in F :: L$ [C22, part 2, from 28], so $Z \in Y$ [equality, from the choice in 26].
 > > > > > >
 > > > > > > 32 $H(Z)$ [by $\bigwedge$ elimination, from the supposition 3, 30 and 31].
 > > > > > >
-> > > > > > 33 $j$ does not stand in $Z$ [by $\bigwedge$ elimination, from 27 and 28].
+> > > > > > 33 $\sim\negthinspace (j\text{ stands in }Z)$ [by $\bigwedge$ elimination, from 27 and 28].
 > > > > > >
-> > > > > > 34 $Z$ is a term, and $j$ does not stand in $Z$ [by $\curlywedge$ introduction, from 29 and 33].
+> > > > > > 34 $Z\text{ is a term} \curlywedge \sim\negthinspace (j\text{ stands in }Z)$ [by $\curlywedge$ introduction, from 29 and 33].
 > > > > > >
-> > > > > > 35 $k$ does not stand in $Z[j/k],$ and $Z[j/k][k/j]$ is $Z$ [by $\Rightarrow$ elimination, from 32 and 34].
+> > > > > > 35 $\sim\negthinspace (k\text{ stands in }Z[j/k]) \curlywedge Z[j/k][k/j] \doteq Z$ [by $\Rightarrow$ elimination, from 32 and 34].
 > > > > >
 > > > > > 36 This holds for every component $Z$ of $L$ [by $\bigwedge$ introduction, which ends 28].
 > > > > >
 > > > > > > 37 **Any** component $Z$ of $L.$
 > > > > > >
-> > > > > > 38 $k$ does not stand in $Z[j/k],$ and $Z[j/k][k/j]$ is $Z$ [by $\bigwedge$ elimination, from 36 and 37].
+> > > > > > 38 $\sim\negthinspace (k\text{ stands in }Z[j/k]) \curlywedge Z[j/k][k/j] \doteq Z$ [by $\bigwedge$ elimination, from 36 and 37].
 > > > > > >
-> > > > > > 39 $Z[j/k][k/j]$ is $Z$ [by $\curlywedge$ elimination, from above].
+> > > > > > 39 $Z[j/k][k/j] \doteq Z$ [by $\curlywedge$ elimination, from above].
 > > > > >
-> > > > > 40 $Z[j/k][k/j]$ is $Z$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, which ends 37].
+> > > > > 40 $Z[j/k][k/j] \doteq Z$ for every component $Z$ of $L$ [by $\bigwedge$ introduction, which ends 37].
 > > > > >
-> > > > > 41 $L[j/k][k/j]$ is $L$ [C26, part 3, from above].
+> > > > > 41 $L[j/k][k/j] \doteq L$ [C26, part 3, from above].
 > > > > >
 > > > > > > 42 **Any** component $W$ of $L[j/k].$
 > > > > > >
-> > > > > > 43 $W$ is $Z[j/k]$ for some component $Z$ of $L$ [C26, part 4, from above].
+> > > > > > 43 $W \doteq Z[j/k]$ for some component $Z$ of $L$ [C26, part 4, from above].
 > > > > > >
-> > > > > > > 44 **Some** component $Z$ of $L$ such that $W$ is $Z[j/k].$
+> > > > > > > 44 **Some** component $Z$ of $L$ such that $W \doteq Z[j/k].$
 > > > > > > >
-> > > > > > > 45 $k$ does not stand in $Z[j/k],$ and $Z[j/k][k/j]$ is $Z$ [by $\curlywedge$ elimination on the choice in 44, then $\bigwedge$ elimination, from 36].
+> > > > > > > 45 $\sim\negthinspace (k\text{ stands in }Z[j/k]) \curlywedge Z[j/k][k/j] \doteq Z$ [by $\curlywedge$ elimination on the choice in 44, then $\bigwedge$ elimination, from 36].
 > > > > > > >
-> > > > > > > 46 $k$ does not stand in $W$ [by $\curlywedge$ elimination on the choice in 44 and on 45, then equality].
+> > > > > > > 46 $\sim\negthinspace (k\text{ stands in }W)$ [by $\curlywedge$ elimination on the choice in 44 and on 45, then equality].
 > > > > > >
-> > > > > > 47 $k$ does not stand in $W$ [by $\bigvee$ elimination on 43, which ends 44. The letter $Z$ is not free in this statement].
+> > > > > > 47 $\sim\negthinspace (k\text{ stands in }W)$ [by $\bigvee$ elimination on 43, which ends 44. The letter $Z$ is not free in this statement].
 > > > > >
 > > > > > 48 For every component $W$ of $L[j/k],$ $k$ does not stand in $W$ [by $\bigwedge$ introduction, which ends 42].
 > > > > >
-> > > > > 49 $k$ does not stand in $Y[j/k]$ [definition of $Y[\sigma]$ and of *stands in*, and C23, part 5, from right to left, from the choice in 26 and 48].
+> > > > > 49 $\sim\negthinspace (k\text{ stands in }Y[j/k])$ [definition of $Y[\sigma]$ and of *stands in*, and C23, part 5, from right to left, from the choice in 26 and 48].
 > > > > >
-> > > > > 50 $Y[j/k][k/j]$ is $Y$ [definition of $Y[\sigma],$ from the choice in 26 and 41].
+> > > > > 50 $Y[j/k][k/j] \doteq Y$ [definition of $Y[\sigma],$ from the choice in 26 and 41].
 > > > > >
 > > > > > 51 The assertion [by $\curlywedge$ introduction, from 49 and 50].
 > > > >
@@ -8876,41 +9086,42 @@ stand in $Y,$ then the assertion. Suppose that $j$ is not $k.$
 
 57 $H(Y)$ for every tuple $Y$ [C24, from above].
 
-58 If $j$ is not $k,$ then $H(Y)$ for every tuple $Y$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+58 If $j \mathrel{\sim\doteq} k,$ then $H(Y)$ for every tuple $Y$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 59 This holds for all letters $j$ and $k$ for objects of the same kind [by $\bigwedge$ introduction, which ends the scope of $j$ and $k$]. ∎
 
-*Proof of part 2.* Let $j$ and $k$ be any letters for objects of the same kind. "The assertion" means: $j$ is not free
-in $P,$ $k$ is not free in $P[j/k],$ and $P[j/k][k/j]$ is $P.$ The proof is by C24, where $H(P)$ is: if $P$ is a
-statement, and $j$ does not stand in $P,$ then the assertion. Suppose that $j$ is not $k.$
+*Approach.* Induction on components (C24). For an equation, part 1 is used. Under $\bigwedge$ and $\bigvee,$ the bound
+letter stays as it is if it is not $k,$ and C46 reduces the other replacements to those of the induction hypothesis.
 
-1 $k$ is not $j$ [C5, part 1, from the supposition of the proof].
+*Proof of part 2.* Let $j$ and $k$ be any letters for objects of the same kind. "The assertion" means: $j$ is not free in $P,$ $k$ is not free in $P[j/k],$ and $P[j/k][k/j] \doteq P.$ The proof is by C24, where $H(P)$ is: if $P$ is a statement, and $j$ does not stand in $P,$ then the assertion. Suppose that $j \mathrel{\sim\doteq} k.$
+
+1 $k \mathrel{\sim\doteq} j$ [C5, part 1, from the supposition of the proof].
 
 > 2 **Any** tuple $P.$
 >
 > > 3 **Suppose** $H(Q)$ for every component $Q$ of $P$ that is a tuple (the induction hypothesis).
 > >
-> > > 4 **Suppose** $P$ is a statement, and that $j$ does not stand in $P.$
+> > > 4 **Suppose** $P\text{ is a statement} \curlywedge \sim\negthinspace (j\text{ stands in }P).$
 > > >
-> > > 5 $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge i\ Q$ or $\bigvee i\ Q,$ or $P$ is $\sharp$ [by $\curlywedge$ elimination on the supposition 4, then Definition 1.4].
+> > > 5 $P$ is an equation, or $P$ is a conjunction, a disjunction or an implication, or $P$ is $\bigwedge i\ Q$ or $\bigvee i\ Q,$ or $P \doteq \sharp$ [by $\curlywedge$ elimination on the supposition 4, then Definition 1.4].
 > > >
-> > > > 6 **Case** $P$ is $X = Y$ for some terms $X$ and $Y.$
+> > > > 6 **Case** $P \doteq (X = Y)$ for some terms $X$ and $Y.$
 > > > >
-> > > > > 7 **Some** terms $X$ and $Y$ such that $P$ is $X = Y.$
+> > > > > 7 **Some** terms $X$ and $Y$ such that $P \doteq (X = Y).$
 > > > > >
-> > > > > 8 $j$ does not stand in $X,$ and $j$ does not stand in $Y$ [by $\curlywedge$ elimination on the supposition 4, then definition of *stands in*, and C31, part 1, from left to right, from the choice in 7].
+> > > > > 8 $\sim\negthinspace (j\text{ stands in }X) \curlywedge \sim\negthinspace (j\text{ stands in }Y)$ [by $\curlywedge$ elimination on the supposition 4, then definition of *stands in*, and C31, part 1, from left to right, from the choice in 7].
 > > > > >
-> > > > > 9 $k$ does not stand in $X[j/k],$ and $X[j/k][k/j]$ is $X$ [by $\curlywedge$ elimination on 8, then part 1].
+> > > > > 9 $\sim\negthinspace (k\text{ stands in }X[j/k]) \curlywedge X[j/k][k/j] \doteq X$ [by $\curlywedge$ elimination on 8, then part 1].
 > > > > >
-> > > > > 10 $k$ does not stand in $Y[j/k],$ and $Y[j/k][k/j]$ is $Y$ [by $\curlywedge$ elimination on 8, then part 1].
+> > > > > 10 $\sim\negthinspace (k\text{ stands in }Y[j/k]) \curlywedge Y[j/k][k/j] \doteq Y$ [by $\curlywedge$ elimination on 8, then part 1].
 > > > > >
-> > > > > 11 $j$ is not free in $P$ [definition of *free in*, and C31, part 1, from right to left, from the choice in 7 and 8].
+> > > > > 11 $\sim\negthinspace (j\text{ is free in }P)$ [definition of *free in*, and C31, part 1, from right to left, from the choice in 7 and 8].
 > > > > >
-> > > > > 12 $k$ does not stand in $X[j/k],$ and $k$ does not stand in $Y[j/k]$ [by $\curlywedge$ elimination on 9 and on 10, then $\curlywedge$ introduction].
+> > > > > 12 $\sim\negthinspace (k\text{ stands in }X[j/k]) \curlywedge \sim\negthinspace (k\text{ stands in }Y[j/k])$ [by $\curlywedge$ elimination on 9 and on 10, then $\curlywedge$ introduction].
 > > > > >
-> > > > > 13 $k$ is not free in $P[j/k]$ [Definition 1.5, definition of *free in*, and C31, part 1, from right to left, from the choice in 7 and 12].
+> > > > > 13 $\sim\negthinspace (k\text{ is free in }P[j/k])$ [Definition 1.5, definition of *free in*, and C31, part 1, from right to left, from the choice in 7 and 12].
 > > > > >
-> > > > > 14 $P[j/k][k/j]$ is $P$ [by $\curlywedge$ elimination on 9 and on 10, then Definition 1.5, twice, from the choice in 7].
+> > > > > 14 $P[j/k][k/j] \doteq P$ [by $\curlywedge$ elimination on 9 and on 10, then Definition 1.5, twice, from the choice in 7].
 > > > > >
 > > > > > 15 The assertion [by $\curlywedge$ introduction, twice, from 11, 13 and 14].
 > > > >
@@ -8920,29 +9131,29 @@ statement, and $j$ does not stand in $P,$ then the assertion. Suppose that $j$ i
 > > > >
 > > > > > 18 **Some** statements $Q$ and $R$ such that $P$ is a conjunction, a disjunction or an implication of $Q$ and $R.$
 > > > > >
-> > > > > 19 $j$ does not stand in $Q,$ and $j$ does not stand in $R$ [by $\curlywedge$ elimination on the supposition 4, then definition of *stands in*, and C31, part 1, from left to right, from the choice in 18].
+> > > > > 19 $\sim\negthinspace (j\text{ stands in }Q) \curlywedge \sim\negthinspace (j\text{ stands in }R)$ [by $\curlywedge$ elimination on the supposition 4, then definition of *stands in*, and C31, part 1, from left to right, from the choice in 18].
 > > > > >
-> > > > > 20 $Q$ is a component of $P$ [C22, parts 1 and 2, from the choice in 18].
+> > > > > 20 $Q \in P$ [C22, parts 1 and 2, from the choice in 18].
 > > > > >
 > > > > > 21 $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 18, then Definition 1.4].
 > > > > >
 > > > > > 22 $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 3, 20 and 21].
 > > > > >
-> > > > > 23 $Q$ is a statement, and $j$ does not stand in $Q$ [by $\curlywedge$ elimination on the choice in 18 and on 19, then $\curlywedge$ introduction].
+> > > > > 23 $Q\text{ is a statement} \curlywedge \sim\negthinspace (j\text{ stands in }Q)$ [by $\curlywedge$ elimination on the choice in 18 and on 19, then $\curlywedge$ introduction].
 > > > > >
-> > > > > 24 $j$ is not free in $Q,$ $k$ is not free in $Q[j/k],$ and $Q[j/k][k/j]$ is $Q$ [by $\Rightarrow$ elimination, from 22 and 23].
+> > > > > 24 $\sim\negthinspace (j\text{ is free in }Q) \curlywedge \sim\negthinspace (k\text{ is free in }Q[j/k]) \curlywedge Q[j/k][k/j] \doteq Q$ [by $\Rightarrow$ elimination, from 22 and 23].
 > > > > >
-> > > > > 25 $j$ is not free in $R,$ $k$ is not free in $R[j/k],$ and $R[j/k][k/j]$ is $R$ [the steps 20 to 24, with $R$ for $Q$].
+> > > > > 25 $\sim\negthinspace (j\text{ is free in }R) \curlywedge \sim\negthinspace (k\text{ is free in }R[j/k]) \curlywedge R[j/k][k/j] \doteq R$ [the steps 20 to 24, with $R$ for $Q$].
 > > > > >
-> > > > > 26 $j$ is not free in $Q,$ and $j$ is not free in $R$ [by $\curlywedge$ elimination on 24 and on 25, then $\curlywedge$ introduction].
+> > > > > 26 $\sim\negthinspace (j\text{ is free in }Q) \curlywedge \sim\negthinspace (j\text{ is free in }R)$ [by $\curlywedge$ elimination on 24 and on 25, then $\curlywedge$ introduction].
 > > > > >
-> > > > > 27 $j$ is not free in $P$ [definition of *free in*, and C31, part 1, from right to left, from the choice in 18 and 26].
+> > > > > 27 $\sim\negthinspace (j\text{ is free in }P)$ [definition of *free in*, and C31, part 1, from right to left, from the choice in 18 and 26].
 > > > > >
-> > > > > 28 $k$ is not free in $Q[j/k],$ and $k$ is not free in $R[j/k]$ [by $\curlywedge$ elimination on 24 and on 25, then $\curlywedge$ introduction].
+> > > > > 28 $\sim\negthinspace (k\text{ is free in }Q[j/k]) \curlywedge \sim\negthinspace (k\text{ is free in }R[j/k])$ [by $\curlywedge$ elimination on 24 and on 25, then $\curlywedge$ introduction].
 > > > > >
-> > > > > 29 $k$ is not free in $P[j/k]$ [Definition 1.5, definition of *free in*, and C31, part 1, from right to left, from the choice in 18 and 28].
+> > > > > 29 $\sim\negthinspace (k\text{ is free in }P[j/k])$ [Definition 1.5, definition of *free in*, and C31, part 1, from right to left, from the choice in 18 and 28].
 > > > > >
-> > > > > 30 $P[j/k][k/j]$ is $P$ [by $\curlywedge$ elimination on 24 and on 25, then Definition 1.5, twice, from the choice in 18].
+> > > > > 30 $P[j/k][k/j] \doteq P$ [by $\curlywedge$ elimination on 24 and on 25, then Definition 1.5, twice, from the choice in 18].
 > > > > >
 > > > > > 31 The assertion [by $\curlywedge$ introduction, twice, from 27, 29 and 30].
 > > > >
@@ -8952,71 +9163,71 @@ statement, and $j$ does not stand in $P,$ then the assertion. Suppose that $j$ i
 > > > >
 > > > > > 34 **Some** letter $i$ and some statement $Q$ such that $P$ is $\bigwedge i\ Q$ or $\bigvee i\ Q.$
 > > > > >
-> > > > > 35 $j$ is not $i,$ and $j$ does not stand in $Q$ [by $\curlywedge$ elimination on the supposition 4, then definition of *stands in*, and C31, part 1, from left to right, from the choice in 34].
+> > > > > 35 $j \mathrel{\sim\doteq} i \curlywedge \sim\negthinspace (j\text{ stands in }Q)$ [by $\curlywedge$ elimination on the supposition 4, then definition of *stands in*, and C31, part 1, from left to right, from the choice in 34].
 > > > > >
-> > > > > 36 $j$ is not $i$ [by $\curlywedge$ elimination, from above].
+> > > > > 36 $j \mathrel{\sim\doteq} i$ [by $\curlywedge$ elimination, from above].
 > > > > >
-> > > > > 37 $i$ is not $j$ [C5, part 1, from above].
+> > > > > 37 $i \mathrel{\sim\doteq} j$ [C5, part 1, from above].
 > > > > >
-> > > > > 38 $Q$ is a component of $P$ [C22, parts 1 and 2, from the choice in 34].
+> > > > > 38 $Q \in P$ [C22, parts 1 and 2, from the choice in 34].
 > > > > >
 > > > > > 39 $Q$ is a tuple [by $\curlywedge$ elimination on the choice in 34, then Definition 1.4].
 > > > > >
 > > > > > 40 $H(Q)$ [by $\bigwedge$ elimination, with $Q$ for $P,$ from the supposition 3, 38 and 39].
 > > > > >
-> > > > > 41 $Q$ is a statement, and $j$ does not stand in $Q$ [by $\curlywedge$ elimination on the choice in 34 and on 35, then $\curlywedge$ introduction].
+> > > > > 41 $Q\text{ is a statement} \curlywedge \sim\negthinspace (j\text{ stands in }Q)$ [by $\curlywedge$ elimination on the choice in 34 and on 35, then $\curlywedge$ introduction].
 > > > > >
-> > > > > 42 $j$ is not free in $Q,$ $k$ is not free in $Q[j/k],$ and $Q[j/k][k/j]$ is $Q$ [by $\Rightarrow$ elimination, from 40 and 41].
+> > > > > 42 $\sim\negthinspace (j\text{ is free in }Q) \curlywedge \sim\negthinspace (k\text{ is free in }Q[j/k]) \curlywedge Q[j/k][k/j] \doteq Q$ [by $\Rightarrow$ elimination, from 40 and 41].
 > > > > >
-> > > > > 43 If $j$ is free in $P,$ then $j$ is free in $Q$ [definition of *free in*, from the choice in 34].
+> > > > > 43 $j\text{ is free in }P \Rightarrow j\text{ is free in }Q$ [definition of *free in*, from the choice in 34].
 > > > > >
-> > > > > 44 $j$ is not free in $P$ [by $\curlywedge$ elimination on 42, then C31, part 2, from 43].
+> > > > > 44 $\sim\negthinspace (j\text{ is free in }P)$ [by $\curlywedge$ elimination on 42, then C31, part 2, from 43].
 > > > > >
-> > > > > 45 $i$ is $k,$ or $i$ is not $k$ [C6].
+> > > > > 45 $i \doteq k \curlyvee i \mathrel{\sim\doteq} k$ [C6].
 > > > > >
-> > > > > > 46 **Case** $i$ is $k.$
+> > > > > > 46 **Case** $i \doteq k.$
 > > > > > >
-> > > > > > 47 $k$ is not free in $P$ [definition of *free in*, from the choice in 34 and the case 46].
+> > > > > > 47 $\sim\negthinspace (k\text{ is free in }P)$ [definition of *free in*, from the choice in 34 and the case 46].
 > > > > > >
-> > > > > > 48 $P[j/k]$ is $P$ [C46, part 4, from above].
+> > > > > > 48 $P[j/k] \doteq P$ [C46, part 4, from above].
 > > > > > >
-> > > > > > 49 $P[k/j]$ is $P$ [C46, part 4, from 44].
+> > > > > > 49 $P[k/j] \doteq P$ [C46, part 4, from 44].
 > > > > > >
-> > > > > > 50 $k$ is not free in $P[j/k]$ [equality, from 47 and 48].
+> > > > > > 50 $\sim\negthinspace (k\text{ is free in }P[j/k])$ [equality, from 47 and 48].
 > > > > > >
-> > > > > > 51 $P[j/k][k/j]$ is $P$ [equality, from 48 and 49].
+> > > > > > 51 $P[j/k][k/j] \doteq P$ [equality, from 48 and 49].
 > > > > > >
 > > > > > > 52 The assertion [by $\curlywedge$ introduction, twice, from 44, 50 and 51].
 > > > > >
-> > > > > > 53 **Case** $i$ is not $k.$
+> > > > > > 53 **Case** $i \mathrel{\sim\doteq} k.$
 > > > > > >
-> > > > > > 54 $i$ is not free in $P$ [definition of *free in*, from the choice in 34].
+> > > > > > 54 $\sim\negthinspace (i\text{ is free in }P)$ [definition of *free in*, from the choice in 34].
 > > > > > >
 > > > > > > > 55 **Any** letter $l$ that is free in $P.$
 > > > > > > >
-> > > > > > > 56 $l$ is not $i$ [C5, part 2, for the statement that $X$ is free in $P,$ from 55 and 54].
+> > > > > > > 56 $l \mathrel{\sim\doteq} i$ [C5, part 2, for the statement that $X$ is free in $P,$ from 55 and 54].
 > > > > > > >
-> > > > > > > 57 $i$ is not $l$ [C5, part 1, from above].
+> > > > > > > 57 $i \mathrel{\sim\doteq} l$ [C5, part 1, from above].
 > > > > > > >
-> > > > > > > 58 $k$ is $l,$ or $k$ is not $l$ [C6].
+> > > > > > > 58 $k \doteq l \curlyvee k \mathrel{\sim\doteq} l$ [C6].
 > > > > > > >
-> > > > > > > > 59 **Case** $k$ is $l.$
+> > > > > > > > 59 **Case** $k \doteq l.$
 > > > > > > > >
-> > > > > > > > 60 $l[j/k]$ is $j$ [definition of $Y[\sigma],$ from the case 59].
+> > > > > > > > 60 $l[j/k] \doteq j$ [definition of $Y[\sigma],$ from the case 59].
 > > > > > > > >
-> > > > > > > > 61 $i$ does not stand in $j$ [definition of *stands in*, from 37].
+> > > > > > > > 61 $\sim\negthinspace (i\text{ stands in }j)$ [definition of *stands in*, from 37].
 > > > > > > > >
-> > > > > > > > 62 $i$ does not stand in $l[j/k]$ [equality, from 60 and 61].
+> > > > > > > > 62 $\sim\negthinspace (i\text{ stands in }l[j/k])$ [equality, from 60 and 61].
 > > > > > > >
-> > > > > > > > 63 **Case** $k$ is not $l.$
+> > > > > > > > 63 **Case** $k \mathrel{\sim\doteq} l.$
 > > > > > > > >
-> > > > > > > > 64 $l[j/k]$ is $l$ [definition of $Y[\sigma],$ from the case 63].
+> > > > > > > > 64 $l[j/k] \doteq l$ [definition of $Y[\sigma],$ from the case 63].
 > > > > > > > >
-> > > > > > > > 65 $i$ does not stand in $l$ [definition of *stands in*, from 57].
+> > > > > > > > 65 $\sim\negthinspace (i\text{ stands in }l)$ [definition of *stands in*, from 57].
 > > > > > > > >
-> > > > > > > > 66 $i$ does not stand in $l[j/k]$ [equality, from 64 and 65].
+> > > > > > > > 66 $\sim\negthinspace (i\text{ stands in }l[j/k])$ [equality, from 64 and 65].
 > > > > > > >
-> > > > > > > 67 $i$ does not stand in $l[j/k]$ [by $\curlyvee$ elimination on 58, which ends 59 and 63].
+> > > > > > > 67 $\sim\negthinspace (i\text{ stands in }l[j/k])$ [by $\curlyvee$ elimination on 58, which ends 59 and 63].
 > > > > > >
 > > > > > > 68 This holds for every letter $l$ that is free in $P$ [by $\bigwedge$ introduction, which ends 55].
 > > > > > >
@@ -9024,45 +9235,45 @@ statement, and $j$ does not stand in $P,$ then the assertion. Suppose that $j$ i
 > > > > > >
 > > > > > > > 70 **Any** letter $l$ for objects.
 > > > > > > >
-> > > > > > > 71 $i$ is $l,$ or $i$ is not $l$ [C6].
+> > > > > > > 71 $i \doteq l \curlyvee i \mathrel{\sim\doteq} l$ [C6].
 > > > > > > >
-> > > > > > > > 72 **Case** $i$ is $l.$
+> > > > > > > > 72 **Case** $i \doteq l.$
 > > > > > > > >
-> > > > > > > > 73 $l[i/i, j/k]$ is $i$ [definition of $Y[\sigma],$ from the case 72].
+> > > > > > > > 73 $l[i/i, j/k] \doteq i$ [definition of $Y[\sigma],$ from the case 72].
 > > > > > > > >
-> > > > > > > > 74 $i[j/k]$ is $i$ [definition of $Y[\sigma],$ and C5, part 1, from the case 53].
+> > > > > > > > 74 $i[j/k] \doteq i$ [definition of $Y[\sigma],$ and C5, part 1, from the case 53].
 > > > > > > > >
-> > > > > > > > 75 $l[i/i, j/k]$ is $l[j/k]$ [equality, from 73, 74 and the case 72].
+> > > > > > > > 75 $l[i/i, j/k] \doteq l[j/k]$ [equality, from 73, 74 and the case 72].
 > > > > > > >
-> > > > > > > > 76 **Case** $i$ is not $l.$
+> > > > > > > > 76 **Case** $i \mathrel{\sim\doteq} l.$
 > > > > > > > >
-> > > > > > > > 77 $l[i/i, j/k]$ is $l[j/k]$ [definition of $Y[\sigma],$ from the case 76].
+> > > > > > > > 77 $l[i/i, j/k] \doteq l[j/k]$ [definition of $Y[\sigma],$ from the case 76].
 > > > > > > >
-> > > > > > > 78 $l[i/i, j/k]$ is $l[j/k]$ [by $\curlyvee$ elimination on 71, which ends 72 and 76].
+> > > > > > > 78 $l[i/i, j/k] \doteq l[j/k]$ [by $\curlyvee$ elimination on 71, which ends 72 and 76].
 > > > > > >
 > > > > > > 79 This holds for every letter $l$ for objects [by $\bigwedge$ introduction, which ends 70].
 > > > > > >
-> > > > > > 80 $Q[i/i, j/k]$ is $Q[j/k]$ [by $\curlywedge$ elimination on the choice in 34, then C46, part 2, from 79].
+> > > > > > 80 $Q[i/i, j/k] \doteq Q[j/k]$ [by $\curlywedge$ elimination on the choice in 34, then C46, part 2, from 79].
 > > > > > >
 > > > > > > 81 $P[j/k]$ is $\bigwedge i\ Q[j/k]$ [equality, from 69 and 80].
 > > > > > >
-> > > > > > 82 If $k$ is free in $P[j/k],$ then $k$ is free in $Q[j/k]$ [definition of *free in*, from above].
+> > > > > > 82 $k\text{ is free in }P[j/k] \Rightarrow k\text{ is free in }Q[j/k]$ [definition of *free in*, from above].
 > > > > > >
-> > > > > > 83 $k$ is not free in $P[j/k]$ [by $\curlywedge$ elimination on 42, then C31, part 2, from 82].
+> > > > > > 83 $\sim\negthinspace (k\text{ is free in }P[j/k])$ [by $\curlywedge$ elimination on 42, then C31, part 2, from 82].
 > > > > > >
-> > > > > > 84 $i$ is not free in $P[j/k]$ [definition of *free in*, from 81].
+> > > > > > 84 $\sim\negthinspace (i\text{ is free in }P[j/k])$ [definition of *free in*, from 81].
 > > > > > >
 > > > > > > 85 For every letter $l$ that is free in $P[j/k],$ $i$ does not stand in $l[k/j]$ [the steps 55 to 68, with $P[j/k]$ for $P,$ and with $j$ and $k$ exchanged. 84 takes the place of 54, and the case 53 that of 37].
 > > > > > >
 > > > > > > 86 $P[j/k][k/j]$ is $\bigwedge i\ Q[j/k][i/i, k/j]$ [Definition 1.5, from 81 and 85].
 > > > > > >
-> > > > > > 87 $l[i/i, k/j]$ is $l[k/j]$ for every letter $l$ for objects [the steps 70 to 79, with $j$ and $k$ exchanged. 37 takes the place of the case 53].
+> > > > > > 87 $l[i/i, k/j] \doteq l[k/j]$ for every letter $l$ for objects [the steps 70 to 79, with $j$ and $k$ exchanged. 37 takes the place of the case 53].
 > > > > > >
 > > > > > > 88 $Q[j/k]$ is a statement [by $\curlywedge$ elimination on the choice in 34, then C45].
 > > > > > >
-> > > > > > 89 $Q[j/k][i/i, k/j]$ is $Q[j/k][k/j]$ [C46, part 2, from 87 and 88].
+> > > > > > 89 $Q[j/k][i/i, k/j] \doteq Q[j/k][k/j]$ [C46, part 2, from 87 and 88].
 > > > > > >
-> > > > > > 90 $P[j/k][k/j]$ is $P$ [by $\curlywedge$ elimination on 42, then equality, from the choice in 34, 86 and 89].
+> > > > > > 90 $P[j/k][k/j] \doteq P$ [by $\curlywedge$ elimination on 42, then equality, from the choice in 34, 86 and 89].
 > > > > > >
 > > > > > > 91 The assertion [by $\curlywedge$ introduction, twice, from 44, 83 and 90].
 > > > > >
@@ -9070,19 +9281,19 @@ statement, and $j$ does not stand in $P,$ then the assertion. Suppose that $j$ i
 > > > >
 > > > > 93 The assertion [by $\bigvee$ elimination on the case 33, twice, which ends 34. The letters $i$ and $Q$ are not free in this statement].
 > > >
-> > > > 94 **Case** $P$ is $\sharp.$
+> > > > 94 **Case** $P \doteq \sharp.$
 > > > >
-> > > > 95 $P[j/k]$ is $P$ [Definition 1.5, from the case 94].
+> > > > 95 $P[j/k] \doteq P$ [Definition 1.5, from the case 94].
 > > > >
-> > > > 96 $P[k/j]$ is $P$ [Definition 1.5, from the case 94].
+> > > > 96 $P[k/j] \doteq P$ [Definition 1.5, from the case 94].
 > > > >
-> > > > 97 $j$ is not free in $P$ [definition of *free in*, from the case 94].
+> > > > 97 $\sim\negthinspace (j\text{ is free in }P)$ [definition of *free in*, from the case 94].
 > > > >
-> > > > 98 $k$ is not free in $P$ [definition of *free in*, from the case 94].
+> > > > 98 $\sim\negthinspace (k\text{ is free in }P)$ [definition of *free in*, from the case 94].
 > > > >
-> > > > 99 $k$ is not free in $P[j/k]$ [equality, from 95 and 98].
+> > > > 99 $\sim\negthinspace (k\text{ is free in }P[j/k])$ [equality, from 95 and 98].
 > > > >
-> > > > 100 $P[j/k][k/j]$ is $P$ [equality, from 95 and 96].
+> > > > 100 $P[j/k][k/j] \doteq P$ [equality, from 95 and 96].
 > > > >
 > > > > 101 The assertion [by $\curlywedge$ introduction, twice, from 97, 99 and 100].
 > > >
@@ -9096,7 +9307,7 @@ statement, and $j$ does not stand in $P,$ then the assertion. Suppose that $j$ i
 
 106 $H(P)$ for every tuple $P$ [C24, from above].
 
-107 If $j$ is not $k,$ then $H(P)$ for every tuple $P$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+107 If $j \mathrel{\sim\doteq} k,$ then $H(P)$ for every tuple $P$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 108 This holds for all letters $j$ and $k$ for objects of the same kind [by $\bigwedge$ introduction, which ends the scope of $j$ and $k$]. ∎
 
@@ -9115,9 +9326,9 @@ holds for properties of more than two objects.
 objects. Then:
 
 - $F(k, r)$ is the term $F :: (k :: r).$
-- $\bigwedge r\ P$ is defined by recursion [C21]: it is $P$ if $r$ is $\varepsilon,$ and $\bigwedge j \bigwedge r'\ P$ if $r$ is $j :: r'.$ The same holds for $\bigvee.$
+- $\bigwedge r\ P$ is defined by recursion [C21]: it is $P$ if $r \doteq \varepsilon,$ and $\bigwedge j \bigwedge r'\ P$ if $r \doteq j :: r'.$ The same holds for $\bigvee.$
 
-For example, if $r$ is $(j, p),$ then $F(k, r)$ is $F(k, j, p),$ and $\bigwedge r\ P(r)$ is
+For example, if $r \doteq (j, p),$ then $F(k, r) \doteq F(k, j, p),$ and $\bigwedge r\ P(r)$ is
 $\bigwedge j \bigwedge p\ P(j, p).$
 
 **Example.** If $P(k)$ is the statement $\mathrm{pred}(k\texttt{+1}) = k,$ then $P(k\texttt{+1})$ is
@@ -9333,8 +9544,8 @@ first three derived rules, $j$ is a letter that does not stand in $X,$ $Y$ or $Z
 2. $S, Y = X \Vdash X \ne Y$ [Weakening, from 1].
 3. $S, Y = X \Vdash Y = X$ [Supposition].
 4. $S, Y = X \Vdash X = Y$ [Symmetry, from 3].
-5. $S, Y = X \Vdash \sharp$ [by $\Rightarrow$ elimination, from 2 (definitional) and 4].
-6. $S \Vdash Y \ne X$ [by definitional $\Rightarrow$ introduction, from 5]. ∎
+5. $S, Y = X \Vdash \sharp$ [by $\Rightarrow$ elimination, from 2 and 4].
+6. $S \Vdash Y \ne X$ [by $\Rightarrow$ introduction, from 5]. ∎
 
 #### 1.1.10.6 Derived rules for bound letters
 
