@@ -429,9 +429,9 @@ $\bigwedge W\ (\mathrm{Simple}(W) \Rightarrow H(W)) \curlywedge \bigwedge k\ (H(
 We want to define a mapping $D$ with two arguments $X$ and $Y,$ by recursion on $X.$ $Y$ is called the second argument. We
 suppose that the mappings $A,$ $B,$ $b,$ $C,$ $c$ and $d$ have already been defined. Their values are used as follows:
 
-- $A(W, Y)$ is the value for a *simple* $W.$
-- $B(k, Y, V)$ is the value for $k\texttt{+1}$ if $V$ is the value for $k$ with $b(k, Y)$ as the second argument.
-- $C(X, L, Y, V_1, V_2)$ is the value for $X :: L$ if $V_1$ is the value for $X$ with $c(X, L, Y)$ as the second argument, and $V_2$ is the value for $L$ with $d(X, L, Y)$ as the second argument.
+- $A(W, Y)$ is the intended value of $D(W, Y)$ for a *simple* $W.$
+- $B(k, Y, V)$ is the intended value of $D(k\texttt{+1}, Y)$ if $V \doteq D(k, b(k, Y)).$
+- $C(X, L, Y, V_1, V_2)$ is the intended value of $D(X :: L, Y)$ if $V_1 \doteq D(X, c(X, L, Y))$ and $V_2 \doteq D(L, d(X, L, Y)).$
 
 So $D$ shall fulfill the following equations. In the first one, $W$ is *simple*:
 
@@ -442,13 +442,12 @@ So $D$ shall fulfill the following equations. In the first one, $W$ is *simple*:
 These equations are not a definition of $D,$ because $D$ stands on both sides. The idea is to write the calculation of a
 value down in a tuple.
 
-**Example.** Let $A(W, Y)$ be $0,$ let $B(k, Y, V)$ be $V\texttt{+1}\texttt{+1},$ and let $b(k, Y)$ be $Y.$ Then the value for $k\texttt{+1}$ is
-the value for $k,$ increased by 2. The calculation of the value for $2,$ with $0$ as the second argument, is the
-following tuple of triples:
+**Example.** Let $A(W, Y)$ be $0,$ let $B(k, Y, V)$ be $V\texttt{+1}\texttt{+1},$ and let $b(k, Y)$ be $Y.$ Then
+$D(k\texttt{+1}, Y)$ is $D(k, Y),$ increased by 2. The calculation of $D(2, 0)$ is the following tuple of triples:
 
 $$((2, 0, 4),\ (1, 0, 2),\ (0, 0, 0))$$
 
-A triple $(W, Y, V)$ says that $V$ is the value for $W$ and $Y.$ For each triple in the tuple, the triples that are
+A triple $(W, Y, V)$ says that $V \doteq D(W, Y).$ For each triple in the tuple, the triples that are
 needed for it are in the tuple too: for $(2, 0, 4),$ this is $(1, 0, 2),$ for $(1, 0, 2),$ it is $(0, 0, 0),$ and
 $(0, 0, 0)$ needs none. Such a tuple is called a *record*.
 
@@ -806,8 +805,8 @@ $\mathrm{Step}(P; W, Y, V).$
 
 ### 3.4 Facts about records
 
-A value for $X :: L$ needs a record for $X$ and a record for $L.$ R7 is used to put both into one tuple. Joined tuples
-(§1.1.3.6) cannot be used for this, because they are defined by recursion.
+To obtain a triple $(X :: L, Y, V),$ we need one record with a triple for $X,$ and one with a triple for $L.$
+R7 is used to put both into one tuple. Joined tuples (§1.1.3.6) cannot be used for this, because they are defined by recursion.
 
 **R7 (putting two tuples together).** $\bigvee \rho\ \bigwedge U\ (U \in \rho \Leftrightarrow U \in \sigma \curlyvee U \in \tau).$
 
@@ -1103,8 +1102,8 @@ $\mathrm{Rec}(\sigma) \curlywedge \mathrm{Rec}(\tau) \curlywedge \bigwedge U\ (U
 
 ## 4. Exactly one value
 
-$\mathrm{Val}(W, Y, V)$ says that there is a record in which $V$ is the value for $W$ and $Y.$ R9 says that these values fulfill
-the equations of §3.1, and R10 that there is exactly one of them for all $W$ and $Y.$
+$\mathrm{Val}(W, Y, V)$ says that there is a record with the triple $(W, Y, V).$ R9 says that these $V$ are
+obtained as the equations of §3.1 require, and R10 that for all $W$ and $Y,$ there is exactly one such $V.$
 
 **R9 (values and steps).** $\mathrm{Val}(W, Y, V) \Leftrightarrow \mathrm{Step}(\mathrm{Val}; W, Y, V).$
 
@@ -1538,8 +1537,8 @@ $D(L, d(X, L, Y)),$ and let $Z$ be $C(X, L, Y, V_1, V_2).$
 
 11 This holds for all $X$ and $Y,$ and every tuple $L$ [by $\bigwedge$ introduction, which ends the scope of $X,$ $Y$ and $L$]. ∎
 
-R12 gives N3 and T3, for the case that the value for $k\texttt{+1}$ uses *one* value for $k,$ and the value for $X :: L$ one
-value for $X$ and one for $L.$ A $D$ without a second argument is obtained if $0$ is always taken for $Y.$
+R12 gives N3 and T3, for the case that $D(k\texttt{+1}, Y)$ uses *one* value $D(k, Z),$ and $D(X :: L, Y)$ one value $D(X, Z)$
+and one value $D(L, Z').$ A $D$ without a second argument is obtained if $0$ is always taken for $Y.$
 
 **R12 (recursion on numbers and on tuples).**
 
@@ -1953,8 +1952,8 @@ equation that has to be proved for $k\texttt{+1}$ says that $E_{k\texttt{+1}}(Y)
 *Proof of part 2.* The definitions and the steps are those of part 1, with the following exchanges. First, $N$ is written for
 the tuples $L$ of second arguments, because $L$ is needed for the recursion. Then $\varepsilon$ takes the place of $0,$ $X :: L$
 that of $k\texttt{+1},$ and $L$ that of $k.$ $Q,$ $Q^+,$ $R,$ $G$ and $G_\tau$ also depend on $X.$ R12, part 2, takes the place of
-R12, part 1, and C4 that of N2. In the use of R12, part 2, the value for $X :: L$ is the same whether $X$ is a tuple or
-not, and does not use the value for $X.$ Where part 1 says "**Any** number $k$", we have "**Any** $X$ and any
+R12, part 1, and C4 that of N2. In the use of R12, part 2, $J(X :: L, N)$ is defined in the same way whether $X$ is a tuple or
+not, and uses a value $J(L, N'),$ but no value $J(X, N').$ Where part 1 says "**Any** number $k$", we have "**Any** $X$ and any
 tuple $L$". ∎
 
 ## 7. What would change in the draft

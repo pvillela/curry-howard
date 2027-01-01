@@ -239,7 +239,8 @@ keep a sentence that says nothing.
   sentence that uses them, each with its type.
 - **Different kinds, different items.** Elements and functions are not treated in one item of a list.
 - **Whose arguments.** If several functions are spoken about, the text says each time which one the
-  word "argument" or "value" belongs to.
+  word "argument" or "value" belongs to. If there is a notation for the value, such as $D(W, Y),$ it is used instead
+  of a description in words, so that all arguments are visible.
 - **Letters.** $f,$ $g$ and $h$ stand for functions, and not for elements that are not functions.
 - **One sense for each term.** A defined term is not also used for things that only play a similar part. A
   property of a thing together with something else, such as a list, is defined as a relation between the two.
@@ -810,6 +811,7 @@ and the rule is made general enough to cover similar passages.
 | "$\mathrm{Simple}(W)$ stands for: …", as the first words of a section of the proposal to prove recursion | "Simple" should be highlighted somehow when it is defined. | §1.3 (notations that are words) |
 | "This statement is functional", in the proposal to prove recursion | *Functional* should be in italics. It is an ordinary word with a special meaning, like *given*. | §4.2 (ordinary words with a special meaning) |
 | "It is simple", after the definition of *simple* in the same proposal | *Simple* should be in italics, for the same reason. | §4.2 (ordinary words with a special meaning) |
+| "$A(W, Y)$ is the value for a simple $W$", in the same proposal | It does not say which mapping is meant. "The value of $D$ for a simple $W$" is not enough either, because $D$ has two arguments: the value is written $D(W, Y).$ | §3.4 (arguments and values) |
 | R0 to R12, in the proposal to prove recursion, and a fact with a proof but no label before R0 | "Why did you start numbering from 0, while all other consequences are numbered starting from 1?" The 0 had no meaning. They are now R1 to R14. | §1.3 (labels of facts) |
 
 ## 10. Decisions for the later chapters
