@@ -82,6 +82,11 @@ keep a sentence that says nothing.
 - A notation that is a word, such as $\mathrm{Simple}(W),$ is introduced in a paragraph with a bold run-in heading,
   such as **Simple things.** If there is a word for it in the text, such as *simple*, this word is defined there, in
   bold italics.
+- Notation that keeps its meaning in a whole section, such as letters for fixed mappings, is introduced in a paragraph with
+  a bold run-in heading that says where it holds, such as **Notation for the whole of §2.** Each letter is explained there,
+  and exceptions, such as examples, are named. It is not introduced in passing in a sentence about something else.
+- If a notation depends on something that is not written in it, such as fixed mappings, its definition says so. A claim that
+  is true only because this is fixed says so too, above all a claim that there is exactly one thing of some kind.
 
 ### 1.4 Text of the earlier book
 
@@ -112,6 +117,8 @@ keep a sentence that says nothing.
 - **Nothing is mentioned as known.** "The rules follow in chapter 3" is wrong if the reader has not
   been told that there are rules, and what they are for. First say what the thing is, with a small
   example that uses only known words. Then say where it is treated.
+- **An announced result has a purpose.** If the text says that something will be proved later, it also says what this is
+  needed for, and how it belongs to what has just been said.
 - **Definitions, then examples.** The examples follow directly after the definition. Nothing before
   the definition uses the term, except as a mention.
 - **Notation before the notations that rely on it.**
@@ -838,6 +845,9 @@ and the rule is made general enough to cover similar passages.
 | R6, directly after the last step of the proof of R5, in the same proposal | It is hard to separate visually from that step. | §6.1 (the end of a fact) |
 | "N5 (the number before)", and other labels in the same proposal that only name a subject | Each *given* and each consequence should have a headline that says very succinctly what the statement says. | §1.3 (headlines) |
 | The proofs in the same proposal, which began without saying how they work | Each proof should have a very brief description of its approach or strategy. | §6.1 (the approach) |
+| "We suppose that the mappings $A_0,$ $B$ and $b$ have already been defined", in the running text of the same proposal | Notation that is used throughout a section should be highlighted as such. | §1.3 (notation for a whole section) |
+| "It is proved in §2.4 that for every number $k$ and every $Y,$ there is exactly one $V$ with $\mathrm{Val_N}(k, Y, V).$ This $V$ will be $D(k, Y)$", directly after the definition of $\mathrm{Val_N}$ in the same proposal | It sounds odd, because context is missing: the text did not say that $D$ is to be the mapping of $\mathrm{Val_N},$ and that this needs exactly one value. | §2 (an announced result has a purpose) |
+| The same claim in its next version: "$\mathrm{Val_N}(k, Y, V)$ is *functional*: for every number $k$ and every $Y,$ there is exactly one such $V$" | "Is not true." It holds only for fixed mappings $A_0,$ $b$ and $B,$ on which $\mathrm{Val_N}$ depends. Neither the claim nor the notation showed this. | §1.3 (what is not written in a notation) |
 
 ## 10. Decisions for the later chapters
 
