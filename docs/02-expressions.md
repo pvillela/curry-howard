@@ -145,9 +145,9 @@ is an abbreviation:
 | $\bigwedge a\ P(a)$ | $\bigwedge s\ (\mathrm{Expr}(s) \Rightarrow P(s))$ |
 | $\bigvee a\ P(a)$ | $\bigvee s\ (\mathrm{Expr}(s) \curlywedge P(s))$ |
 
-The phrases of §1.2.2 are used in the same way. "Let $a$ be any expression" announces $a$ and
-supposes $\mathrm{Expr}(a).$ The step that ends it stands for $\Rightarrow$ introduction and
-$\bigwedge$ introduction. And after "Take such an $a$", $\mathrm{Expr}(a)$ is in force too.
+The phrases of §1.2.2 are used in the same way. In the block of **Any** expression $a,$ $\mathrm{Expr}(a)$
+is in force. The step that ends it stands for $\Rightarrow$ introduction and $\bigwedge$ introduction. And in the block of
+**Some** expression $a$ such that $P(a),$ or of **Some** $a$ such that $P(a),$ $\mathrm{Expr}(a)$ is in force too.
 
 **Example.** $(\lambda \mathsf v_0 : \mathsf U_0.\ \mathsf v_0)$ is an expression:
 
@@ -277,93 +277,166 @@ if $k + 1$ parentheses are open before $s$:
 3. $Q_1(s) \Rightarrow Q_0(\ulcorner\ s\ \urcorner) \curlywedge Q_1(\ulcorner\ s\ \urcorner).$
 4. $Q_0(a) \curlywedge Q_1(a),$ for expressions $a.$
 
-*Proof of part 1.*
+*Proof of part 1.* Let $p$ be any symbol. Suppose that $p \ne \ulcorner \curlywedge p \ne \urcorner.$
 
-1. Let $p$ be any symbol, and suppose that $p \ne \ulcorner \curlywedge p \ne \urcorner.$
-2. Let $t$ be any string of symbols and $k$ any number.
-3. $\mathrm{open}(p, 0) = 0 \curlywedge \mathrm{open}(p, k + 1) = k + 1$ [Definition 2.2 and Symbols (§1.1), from the supposition 1].
-4. $\mathrm{part}(p\ t, 0) = p \curlywedge \mathrm{rest}(p\ t, 0) = t$ [Definition 2.2 and Lemma 1.4, part 2, from 3].
-5. $k + 1 \ne 0$ [Numbers (§1.1)].
-6. $\mathrm{part}(p\ t, k + 1) = p\ \mathrm{part}(t, k + 1) \curlywedge \mathrm{rest}(p\ t, k + 1) = \mathrm{rest}(t, k + 1)$ [Definition 2.2 and Lemma 1.4, part 3, from 3 and 5].
-7. $Q_0(p) \curlywedge Q_1(p)$ [by $\bigwedge$ introduction, announced in 2, and conjunctions, from 4 and 6].
-8. $p \ne \ulcorner \curlywedge p \ne \urcorner \Rightarrow Q_0(p) \curlywedge Q_1(p)$ [by $\Rightarrow$ introduction, which ends the supposition 1].
-9. $\bigwedge p\ (p \ne \ulcorner \curlywedge p \ne \urcorner \Rightarrow Q_0(p) \curlywedge Q_1(p))$ [by $\bigwedge$ introduction, announced in 1]. ∎
+> 1 **Any** string of symbols $t$ and any number $k.$
+>
+> 2 $\mathrm{open}(p, 0) = 0 \curlywedge \mathrm{open}(p, k + 1) = k + 1$ [Definition 2.2 and Symbols (§1.1), from the supposition of the proof].
+>
+> 3 $\mathrm{part}(p\ t, 0) = p \curlywedge \mathrm{rest}(p\ t, 0) = t$ [Definition 2.2 and Lemma 1.4, part 2, from 2].
+>
+> 4 $k + 1 \ne 0$ [Numbers (§1.1)].
+>
+> 5 $\mathrm{part}(p\ t, k + 1) = p\ \mathrm{part}(t, k + 1) \curlywedge \mathrm{rest}(p\ t, k + 1) = \mathrm{rest}(t, k + 1)$ [Definition 2.2 and Lemma 1.4, part 3, from 2 and 4].
 
-*Proof of part 2.*
+6 $Q_0(p)$ and $Q_1(p)$ [by $\bigwedge$ introduction, which ends 1].
 
-1. Let $s$ and $s'$ be any strings of symbols, and suppose that $Q_1(s) \curlywedge Q_1(s').$
-2. Let $t$ be any string of symbols and $k$ any number.
-3. $\mathrm{part}(s\ s'\ t, k + 1) = s\ \mathrm{part}(s'\ t, k + 1) \curlywedge \mathrm{rest}(s\ s'\ t, k + 1) = \mathrm{rest}(s'\ t, k + 1)$ [the supposition 1 for $s,$ with $s'\ t$ for $t$].
-4. $\mathrm{part}(s'\ t, k + 1) = s'\ \mathrm{part}(t, k + 1) \curlywedge \mathrm{rest}(s'\ t, k + 1) = \mathrm{rest}(t, k + 1)$ [the supposition 1 for $s'$].
-5. $\mathrm{part}((s\ s')\ t, k + 1) = (s\ s')\ \mathrm{part}(t, k + 1) \curlywedge \mathrm{rest}((s\ s')\ t, k + 1) = \mathrm{rest}(t, k + 1)$ [equality and grouping, from 3 and 4].
-6. $Q_1(s\ s')$ [by $\bigwedge$ introduction, announced in 2, from 5].
-7. $Q_1(s) \curlywedge Q_1(s') \Rightarrow Q_1(s\ s')$ [by $\Rightarrow$ introduction, which ends the supposition 1].
-8. $\bigwedge s \bigwedge s'\ (Q_1(s) \curlywedge Q_1(s') \Rightarrow Q_1(s\ s'))$ [by $\bigwedge$ introduction, announced in 1]. ∎
+7 $Q_0(p) \curlywedge Q_1(p)$ [by $\curlywedge$ introduction, from 6].
 
-*Proof of part 3.* $w$ is the string $\ulcorner\ s\ \urcorner.$ So $w\ t$ is
-$\ulcorner\ (s\ \urcorner\ t).$
+8 $p \ne \ulcorner \curlywedge p \ne \urcorner \Rightarrow Q_0(p) \curlywedge Q_1(p)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
-1. Let $s$ be any string of symbols, and suppose that $Q_1(s).$
-2. We show that $Q_0(w).$
-   1. Let $t$ be any string of symbols.
-   2. $\mathrm{open}(\ulcorner, 0) = 1 \curlywedge 1 \ne 0$ [Definition 2.2, Numbers (§1.1) and conjunctions].
-   3. $\mathrm{part}(w\ t, 0) = \ulcorner\ \mathrm{part}(s\ \urcorner\ t, 1) \curlywedge \mathrm{rest}(w\ t, 0) = \mathrm{rest}(s\ \urcorner\ t, 1)$ [Definition 2.2 and Lemma 1.4, part 3, from 2.2].
-   4. $\mathrm{part}(s\ \urcorner\ t, 1) = s\ \mathrm{part}(\urcorner\ t, 1) \curlywedge \mathrm{rest}(s\ \urcorner\ t, 1) = \mathrm{rest}(\urcorner\ t, 1)$ [the supposition 1, with $\urcorner\ t$ for $t$ and $0$ for $k$].
-   5. $\mathrm{open}(\urcorner, 1) = 0$ [Definition 2.2, definition of $\mathrm{pred}$ (§1.1.8.3) and equality].
-   6. $\mathrm{part}(\urcorner\ t, 1) = \urcorner \curlywedge \mathrm{rest}(\urcorner\ t, 1) = t$ [Definition 2.2 and Lemma 1.4, part 2, from 2.5].
-   7. $\mathrm{part}(w\ t, 0) = w \curlywedge \mathrm{rest}(w\ t, 0) = t$ [equality, from 2.3, 2.4 and 2.6].
-   8. $Q_0(w)$ [by $\bigwedge$ introduction, announced in 2.1, from 2.7].
-3. We show that $Q_1(w).$
-   1. Let $t$ be any string of symbols and $k$ any number.
-   2. $\mathrm{open}(\ulcorner, k + 1) = k + 2 \curlywedge k + 2 \ne 0$ [Definition 2.2, Numbers (§1.1) and conjunctions].
-   3. $\mathrm{part}(w\ t, k + 1) = \ulcorner\ \mathrm{part}(s\ \urcorner\ t, k + 2) \curlywedge \mathrm{rest}(w\ t, k + 1) = \mathrm{rest}(s\ \urcorner\ t, k + 2)$ [Definition 2.2 and Lemma 1.4, part 3, from 3.2].
-   4. $\mathrm{part}(s\ \urcorner\ t, k + 2) = s\ \mathrm{part}(\urcorner\ t, k + 2) \curlywedge \mathrm{rest}(s\ \urcorner\ t, k + 2) = \mathrm{rest}(\urcorner\ t, k + 2)$ [the supposition 1, with $\urcorner\ t$ for $t$ and $k + 1$ for $k$].
-   5. $\mathrm{open}(\urcorner, k + 2) = k + 1 \curlywedge k + 1 \ne 0$ [Definition 2.2, definition of $\mathrm{pred}$ (§1.1.8.3), Numbers (§1.1), equality and conjunctions].
-   6. $\mathrm{part}(\urcorner\ t, k + 2) = \urcorner\ \mathrm{part}(t, k + 1) \curlywedge \mathrm{rest}(\urcorner\ t, k + 2) = \mathrm{rest}(t, k + 1)$ [Definition 2.2 and Lemma 1.4, part 3, from 3.5].
-   7. $\mathrm{part}(w\ t, k + 1) = w\ \mathrm{part}(t, k + 1) \curlywedge \mathrm{rest}(w\ t, k + 1) = \mathrm{rest}(t, k + 1)$ [equality and grouping, from 3.3, 3.4 and 3.6].
-   8. $Q_1(w)$ [by $\bigwedge$ introduction, announced in 3.1, from 3.7].
-4. $Q_0(w) \curlywedge Q_1(w)$ [conjunctions, from 2.8 and 3.8].
-5. $Q_1(s) \Rightarrow Q_0(\ulcorner\ s\ \urcorner) \curlywedge Q_1(\ulcorner\ s\ \urcorner)$ [by $\Rightarrow$ introduction, which ends the supposition 1].
-6. $\bigwedge s\ (Q_1(s) \Rightarrow Q_0(\ulcorner\ s\ \urcorner) \curlywedge Q_1(\ulcorner\ s\ \urcorner))$ [by $\bigwedge$ introduction, announced in 1]. ∎
+9 $\bigwedge p\ (p \ne \ulcorner \curlywedge p \ne \urcorner \Rightarrow Q_0(p) \curlywedge Q_1(p))$ [by $\bigwedge$ introduction, which ends the scope of $p$]. ∎
 
-*Proof of part 4.* By induction on expressions, where $P(a)$ is $Q_0(a) \curlywedge Q_1(a).$
+*Proof of part 2.* Let $s$ and $s'$ be any strings of symbols. Suppose that $Q_1(s) \curlywedge Q_1(s').$
 
-1. *Single symbols.*
-   1. Let $x$ be any variable, and $i$ and $j$ any numbers.
-   2. $x \ne \ulcorner \curlywedge x \ne \urcorner$ [Symbols (§1.1)], so $P(x)$ [part 1, with $x$ for $p$].
-   3. $\mathsf U_i \ne \ulcorner \curlywedge \mathsf U_i \ne \urcorner$ [Symbols (§1.1)], so $P(\mathsf U_i)$ [part 1, with $\mathsf U_i$ for $p$].
-   4. $\mathsf c_j \ne \ulcorner \curlywedge \mathsf c_j \ne \urcorner$ [Symbols (§1.1)], so $P(\mathsf c_j)$ [part 1, with $\mathsf c_j$ for $p$].
-   5. $\mathsf r_j \ne \ulcorner \curlywedge \mathsf r_j \ne \urcorner$ [Symbols (§1.1)], so $P(\mathsf r_j)$ [part 1, with $\mathsf r_j$ for $p$].
-   6. $\mathsf{end} \ne \ulcorner \curlywedge \mathsf{end} \ne \urcorner$ [Symbols (§1.1)], so $P(\mathsf{end})$ [part 1, with $\mathsf{end}$ for $p$].
-   7. $\bigwedge x\ P(x) \curlywedge \bigwedge i\ P(\mathsf U_i) \curlywedge \bigwedge j\ (P(\mathsf c_j) \curlywedge P(\mathsf r_j)) \curlywedge P(\mathsf{end})$ [by $\bigwedge$ introduction, announced in 1.1, and conjunctions, from 1.2 to 1.6].
-2. *Applications.*
-   1. Let $a$ and $b$ be any expressions, and suppose that $P(a) \curlywedge P(b)$ (the induction hypothesis).
-   2. $Q_1(a\ b)$ [part 2, with $a$ and $b$ for $s$ and $s',$ from the supposition 2.1].
-   3. $P((a\ b))$ [part 3, with $a\ b$ for $s,$ from 2.2].
-   4. $P(a) \curlywedge P(b) \Rightarrow P((a\ b))$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
-   5. $\bigwedge a \bigwedge b\ (P(a) \curlywedge P(b) \Rightarrow P((a\ b)))$ [by $\bigwedge$ introduction, announced in 2.1].
-3. *Bar forms.*
-   1. Let $C$ and $B$ be any expressions, and suppose that $P(C) \curlywedge P(B)$ (the induction hypothesis).
-   2. ${\mid} \ne \ulcorner \curlywedge {\mid} \ne \urcorner$ [Symbols (§1.1)], so $Q_1({\mid})$ [part 1, with ${\mid}$ for $p$].
-   3. $Q_1({\mid}\ C\ B)$ [part 2, twice, for the strings ${\mid},$ $C$ and $B$ in this order, from 3.2 and the supposition 3.1].
-   4. $P((C \mid B))$ [part 3, with ${\mid}\ C\ B$ for $s,$ from 3.3].
-   5. $P(C) \curlywedge P(B) \Rightarrow P((C \mid B))$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
-   6. $\bigwedge C \bigwedge B\ (P(C) \curlywedge P(B) \Rightarrow P((C \mid B)))$ [by $\bigwedge$ introduction, announced in 3.1].
-4. *Abstractions.*
-   1. Let $x$ be any variable, and $A$ and $b$ any expressions, and suppose that $P(A) \curlywedge P(b)$ (the induction hypothesis).
-   2. $\lambda \ne \ulcorner \curlywedge \lambda \ne \urcorner$ [Symbols (§1.1)], so $Q_1(\lambda)$ [part 1, with $\lambda$ for $p$].
-   3. $x \ne \ulcorner \curlywedge x \ne \urcorner$ [Symbols (§1.1)], so $Q_1(x)$ [part 1, with $x$ for $p$].
-   4. ${:} \ne \ulcorner \curlywedge {:} \ne \urcorner$ [Symbols (§1.1)], so $Q_1({:})$ [part 1, with ${:}$ for $p$].
-   5. ${.} \ne \ulcorner \curlywedge {.} \ne \urcorner$ [Symbols (§1.1)], so $Q_1({.})$ [part 1, with ${.}$ for $p$].
-   6. $Q_1(\lambda x : A.\ b)$ [part 2, five times, for the strings $\lambda,$ $x,$ ${:},$ $A,$ ${.}$ and $b$ in this order, from 4.2, 4.3, 4.4, 4.5 and the supposition 4.1].
-   7. $P((\lambda x : A.\ b))$ [part 3, with $\lambda x : A.\ b$ for $s,$ from 4.6].
-   8. $P(A) \curlywedge P(b) \Rightarrow P((\lambda x : A.\ b))$ [by $\Rightarrow$ introduction, which ends the supposition 4.1].
-   9. $\bigwedge x \bigwedge A \bigwedge b\ (P(A) \curlywedge P(b) \Rightarrow P((\lambda x : A.\ b)))$ [by $\bigwedge$ introduction, announced in 4.1].
-5. *Function types.* The steps are those of 4, with $\Pi$ for $\lambda$ and $B$ for $b.$ They end with:
-   1. $\bigwedge x \bigwedge A \bigwedge B\ (P(A) \curlywedge P(B) \Rightarrow P((\Pi x : A.\ B)))$ [the steps 4.1 to 4.9, with $\Pi$ for $\lambda$ and $B$ for $b$].
-6. *Expressions with* $\mu.$ The steps are those of 4, with $\mu$ for $\lambda$ and $B$ for $b.$ They end with:
-   1. $\bigwedge x \bigwedge A \bigwedge B\ (P(A) \curlywedge P(B) \Rightarrow P((\mu x : A.\ B)))$ [the steps 4.1 to 4.9, with $\mu$ for $\lambda$ and $B$ for $b$].
-7. $\bigwedge a\ P(a)$ [induction on expressions, from 1.7, 2.5, 3.6, 4.9, 5.1 and 6.1]. ∎
+> 1 **Any** string of symbols $t$ and any number $k.$
+>
+> 2 $\mathrm{part}(s\ s'\ t, k + 1) = s\ \mathrm{part}(s'\ t, k + 1) \curlywedge \mathrm{rest}(s\ s'\ t, k + 1) = \mathrm{rest}(s'\ t, k + 1)$ [by $\bigwedge$ elimination, with $s'\ t$ for $t,$ from the supposition of the proof for $s$].
+>
+> 3 $\mathrm{part}(s'\ t, k + 1) = s'\ \mathrm{part}(t, k + 1) \curlywedge \mathrm{rest}(s'\ t, k + 1) = \mathrm{rest}(t, k + 1)$ [the supposition of the proof for $s'$].
+>
+> 4 $\mathrm{part}((s\ s')\ t, k + 1) = (s\ s')\ \mathrm{part}(t, k + 1) \curlywedge \mathrm{rest}((s\ s')\ t, k + 1) = \mathrm{rest}(t, k + 1)$ [equality, then grouping, from 2 and 3].
+
+5 $Q_1(s\ s')$ [by $\bigwedge$ introduction, which ends 1].
+
+6 $Q_1(s) \curlywedge Q_1(s') \Rightarrow Q_1(s\ s')$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+
+7 $\bigwedge s \bigwedge s'\ (Q_1(s) \curlywedge Q_1(s') \Rightarrow Q_1(s\ s'))$ [by $\bigwedge$ introduction, which ends the scope of $s$ and $s'$]. ∎
+
+*Proof of part 3.* $w$ is the string $\ulcorner\ s\ \urcorner.$ So $w\ t$ is $\ulcorner\ (s\ \urcorner\ t).$ Let $s$
+be any string of symbols. Suppose that $Q_1(s).$
+
+1 We show that $Q_0(w).$
+
+> 2 **Any** string of symbols $t.$
+>
+> 3 $\mathrm{open}(\ulcorner, 0) = 1 \curlywedge 1 \ne 0$ [Definition 2.2, Numbers (§1.1), then $\curlywedge$ introduction].
+>
+> 4 $\mathrm{part}(w\ t, 0) = \ulcorner\ \mathrm{part}(s\ \urcorner\ t, 1) \curlywedge \mathrm{rest}(w\ t, 0) = \mathrm{rest}(s\ \urcorner\ t, 1)$ [Definition 2.2 and Lemma 1.4, part 3, from 3].
+>
+> 5 $\mathrm{part}(s\ \urcorner\ t, 1) = s\ \mathrm{part}(\urcorner\ t, 1) \curlywedge \mathrm{rest}(s\ \urcorner\ t, 1) = \mathrm{rest}(\urcorner\ t, 1)$ [by $\bigwedge$ elimination, with $\urcorner\ t$ for $t$ and $0$ for $k,$ from the supposition of the proof].
+>
+> 6 $\mathrm{open}(\urcorner, 1) = 0$ [Definition 2.2, definition of $\mathrm{pred}$ (§1.1.8.3), then equality].
+>
+> 7 $\mathrm{part}(\urcorner\ t, 1) = \urcorner \curlywedge \mathrm{rest}(\urcorner\ t, 1) = t$ [Definition 2.2 and Lemma 1.4, part 2, from 6].
+>
+> 8 $\mathrm{part}(w\ t, 0) = w \curlywedge \mathrm{rest}(w\ t, 0) = t$ [equality, from 4, 5 and 7].
+
+9 $Q_0(w)$ [by $\bigwedge$ introduction, which ends 2].
+
+10 We show that $Q_1(w).$
+
+> 11 **Any** string of symbols $t$ and any number $k.$
+>
+> 12 $\mathrm{open}(\ulcorner, k + 1) = k + 2 \curlywedge k + 2 \ne 0$ [Definition 2.2, Numbers (§1.1), then $\curlywedge$ introduction].
+>
+> 13 $\mathrm{part}(w\ t, k + 1) = \ulcorner\ \mathrm{part}(s\ \urcorner\ t, k + 2) \curlywedge \mathrm{rest}(w\ t, k + 1) = \mathrm{rest}(s\ \urcorner\ t, k + 2)$ [Definition 2.2 and Lemma 1.4, part 3, from 12].
+>
+> 14 $\mathrm{part}(s\ \urcorner\ t, k + 2) = s\ \mathrm{part}(\urcorner\ t, k + 2) \curlywedge \mathrm{rest}(s\ \urcorner\ t, k + 2) = \mathrm{rest}(\urcorner\ t, k + 2)$ [by $\bigwedge$ elimination, with $\urcorner\ t$ for $t$ and $k + 1$ for $k,$ from the supposition of the proof].
+>
+> 15 $\mathrm{open}(\urcorner, k + 2) = k + 1 \curlywedge k + 1 \ne 0$ [Definition 2.2, definition of $\mathrm{pred}$ (§1.1.8.3), Numbers (§1.1), equality, then $\curlywedge$ introduction].
+>
+> 16 $\mathrm{part}(\urcorner\ t, k + 2) = \urcorner\ \mathrm{part}(t, k + 1) \curlywedge \mathrm{rest}(\urcorner\ t, k + 2) = \mathrm{rest}(t, k + 1)$ [Definition 2.2 and Lemma 1.4, part 3, from 15].
+>
+> 17 $\mathrm{part}(w\ t, k + 1) = w\ \mathrm{part}(t, k + 1) \curlywedge \mathrm{rest}(w\ t, k + 1) = \mathrm{rest}(t, k + 1)$ [equality, then grouping, from 13, 14 and 16].
+
+18 $Q_1(w)$ [by $\bigwedge$ introduction, which ends 11].
+
+19 $Q_0(w) \curlywedge Q_1(w)$ [by $\curlywedge$ introduction, from 9 and 18].
+
+20 $Q_1(s) \Rightarrow Q_0(\ulcorner\ s\ \urcorner) \curlywedge Q_1(\ulcorner\ s\ \urcorner)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+
+21 $\bigwedge s\ (Q_1(s) \Rightarrow Q_0(\ulcorner\ s\ \urcorner) \curlywedge Q_1(\ulcorner\ s\ \urcorner))$ [by $\bigwedge$ introduction, which ends the scope of $s$]. ∎
+
+*Proof of part 4.* By induction on expressions, where $P(a)$ is: $Q_0(a) \curlywedge Q_1(a).$
+
+1 *Single symbols.*
+
+> 2 **Any** variable $x$ and any numbers $i$ and $j.$
+>
+> 3 $x \ne \ulcorner \curlywedge x \ne \urcorner$ [Symbols (§1.1)], so $P(x)$ [part 1, with $x$ for $p$].
+>
+> 4 $\mathsf U_i \ne \ulcorner \curlywedge \mathsf U_i \ne \urcorner$ [Symbols (§1.1)], so $P(\mathsf U_i)$ [part 1, with $\mathsf U_i$ for $p$].
+>
+> 5 $\mathsf c_j \ne \ulcorner \curlywedge \mathsf c_j \ne \urcorner$ [Symbols (§1.1)], so $P(\mathsf c_j)$ [part 1, with $\mathsf c_j$ for $p$].
+>
+> 6 $\mathsf r_j \ne \ulcorner \curlywedge \mathsf r_j \ne \urcorner$ [Symbols (§1.1)], so $P(\mathsf r_j)$ [part 1, with $\mathsf r_j$ for $p$].
+>
+> 7 $\mathsf{end} \ne \ulcorner \curlywedge \mathsf{end} \ne \urcorner$ [Symbols (§1.1)], so $P(\mathsf{end})$ [part 1, with $\mathsf{end}$ for $p$].
+
+8 $\bigwedge x\ P(x),$ $\bigwedge i\ P(\mathsf U_i),$ $\bigwedge j\ P(\mathsf c_j),$ $\bigwedge j\ P(\mathsf r_j)$ and $P(\mathsf{end})$ [by $\bigwedge$ introduction, which ends 2].
+
+9 *Applications.*
+
+> 10 **Any** expressions $a$ and $b.$
+>
+> > 11 **Suppose** $P(a) \curlywedge P(b)$ (the induction hypothesis).
+> >
+> > 12 $Q_1(a\ b)$ [part 2, with $a$ and $b$ for $s$ and $s',$ from the supposition 11].
+> >
+> > 13 $P((a\ b))$ [part 3, with $a\ b$ for $s,$ from 12].
+>
+> 14 $P(a) \curlywedge P(b) \Rightarrow P((a\ b))$ [by $\Rightarrow$ introduction, which ends 11].
+
+15 $\bigwedge a \bigwedge b\ (P(a) \curlywedge P(b) \Rightarrow P((a\ b)))$ [by $\bigwedge$ introduction, which ends 10].
+
+16 *Bar forms.*
+
+> 17 **Any** expressions $C$ and $B.$
+>
+> > 18 **Suppose** $P(C) \curlywedge P(B)$ (the induction hypothesis).
+> >
+> > 19 ${\mid} \ne \ulcorner \curlywedge {\mid} \ne \urcorner$ [Symbols (§1.1)], so $Q_1({\mid})$ [part 1, with ${\mid}$ for $p$].
+> >
+> > 20 $Q_1({\mid}\ C\ B)$ [part 2, twice, for the strings ${\mid},$ $C$ and $B$ in this order, from 19 and the supposition 18].
+> >
+> > 21 $P((C \mid B))$ [part 3, with ${\mid}\ C\ B$ for $s,$ from 20].
+>
+> 22 $P(C) \curlywedge P(B) \Rightarrow P((C \mid B))$ [by $\Rightarrow$ introduction, which ends 18].
+
+23 $\bigwedge C \bigwedge B\ (P(C) \curlywedge P(B) \Rightarrow P((C \mid B)))$ [by $\bigwedge$ introduction, which ends 17].
+
+24 *Abstractions.*
+
+> 25 **Any** variable $x$ and any expressions $A$ and $b.$
+>
+> > 26 **Suppose** $P(A) \curlywedge P(b)$ (the induction hypothesis).
+> >
+> > 27 $\lambda \ne \ulcorner \curlywedge \lambda \ne \urcorner$ [Symbols (§1.1)], so $Q_1(\lambda)$ [part 1, with $\lambda$ for $p$].
+> >
+> > 28 $x \ne \ulcorner \curlywedge x \ne \urcorner$ [Symbols (§1.1)], so $Q_1(x)$ [part 1, with $x$ for $p$].
+> >
+> > 29 ${:} \ne \ulcorner \curlywedge {:} \ne \urcorner$ [Symbols (§1.1)], so $Q_1({:})$ [part 1, with ${:}$ for $p$].
+> >
+> > 30 ${.} \ne \ulcorner \curlywedge {.} \ne \urcorner$ [Symbols (§1.1)], so $Q_1({.})$ [part 1, with ${.}$ for $p$].
+> >
+> > 31 $Q_1(\lambda x : A.\ b)$ [part 2, five times, for the strings $\lambda,$ $x,$ ${:},$ $A,$ ${.}$ and $b$ in this order, from 27, 28, 29, 30 and the supposition 26].
+> >
+> > 32 $P((\lambda x : A.\ b))$ [part 3, with $\lambda x : A.\ b$ for $s,$ from 31].
+>
+> 33 $P(A) \curlywedge P(b) \Rightarrow P((\lambda x : A.\ b))$ [by $\Rightarrow$ introduction, which ends 26].
+
+34 $\bigwedge x \bigwedge A \bigwedge b\ (P(A) \curlywedge P(b) \Rightarrow P((\lambda x : A.\ b)))$ [by $\bigwedge$ introduction, which ends 25].
+
+35 *Function types.* The steps are those for abstractions, with $\Pi$ for $\lambda$ and $B$ for $b.$ They end with:
+
+36 $\bigwedge x \bigwedge A \bigwedge B\ (P(A) \curlywedge P(B) \Rightarrow P((\Pi x : A.\ B)))$ [the steps 25 to 34, with $\Pi$ for $\lambda$ and $B$ for $b$].
+
+37 *Expressions with* $\mu.$ The steps are those for abstractions, with $\mu$ for $\lambda$ and $B$ for $b.$ They end with:
+
+38 $\bigwedge x \bigwedge A \bigwedge B\ (P(A) \curlywedge P(B) \Rightarrow P((\mu x : A.\ B)))$ [the steps 25 to 34, with $\mu$ for $\lambda$ and $B$ for $b$].
+
+39 $\bigwedge a\ P(a)$ [induction on expressions, from 8, 15, 23, 34, 36 and 38]. ∎
 
 **The first two symbols.** For a string of symbols $s,$ we write $\mathrm{first}(s)$ for
 $\mathrm{first}(s, \mathsf{ctx}).$ The first two symbols of a string $u$ are $\mathrm{first}(u)$ and
@@ -405,64 +478,120 @@ others is [part 3]. There is also only one choice of the variable $x$ and of the
 4 to 8]. For the forms that are single symbols, that there is only one choice of the variable or
 number is given [Symbols (§1.1)].
 
-*Proof of part 1.*
+*Proof of part 1.* Let $a$ and $a'$ be any expressions, and $t$ and $t'$ any strings of symbols. Suppose that
+$a\ t = a'\ t'.$
 
-1. Let $a$ and $a'$ be any expressions, and $t$ and $t'$ any strings of symbols, and suppose that $a\ t = a'\ t'.$
-2. $\mathrm{part}(a\ t, 0) = a \curlywedge \mathrm{rest}(a\ t, 0) = t$ [Lemma 2.1, part 4].
-3. $\mathrm{part}(a'\ t', 0) = a' \curlywedge \mathrm{rest}(a'\ t', 0) = t'$ [Lemma 2.1, part 4, with $a'$ and $t'$ for $a$ and $t$].
-4. $a = a' \curlywedge t = t'$ [equality, from 2, 3 and the supposition 1].
-5. $a\ t = a'\ t' \Rightarrow a = a' \curlywedge t = t'$ [by $\Rightarrow$ introduction, which ends the supposition 1].
-6. $\bigwedge a \bigwedge a' \bigwedge t \bigwedge t'\ (a\ t = a'\ t' \Rightarrow a = a' \curlywedge t = t')$ [by $\bigwedge$ introduction, announced in 1]. ∎
+1 $\mathrm{part}(a\ t, 0) = a \curlywedge \mathrm{rest}(a\ t, 0) = t$ [Lemma 2.1, part 4].
+
+2 $\mathrm{part}(a'\ t', 0) = a' \curlywedge \mathrm{rest}(a'\ t', 0) = t'$ [Lemma 2.1, part 4, with $a'$ and $t'$ for $a$ and $t$].
+
+3 $a = a' \curlywedge t = t'$ [equality, from 1, 2 and the supposition of the proof].
+
+4 $a\ t = a'\ t' \Rightarrow a = a' \curlywedge t = t'$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+
+5 $\bigwedge a \bigwedge a' \bigwedge t \bigwedge t'\ (a\ t = a'\ t' \Rightarrow a = a' \curlywedge t = t')$ [by $\bigwedge$ introduction, which ends the scope of $a,$ $a',$ $t$ and $t'$]. ∎
 
 *Proof of part 2.*
 
-1. We show that $\bigwedge a \bigwedge t\ \mathrm{Begins}(\mathrm{first}(a\ t)).$
-   1. Let $a$ be any expression and $t$ any string of symbols.
-   2. $\bigvee x\ a = x \curlyvee \bigvee i\ a = \mathsf U_i \curlyvee \bigvee j\ a = \mathsf c_j \curlyvee \bigvee j\ a = \mathsf r_j \curlyvee a = \mathsf{end} \curlyvee \bigvee s\ a = \ulcorner\ s$ [Lemma 1.15, part 2, and Definition 2.1].
-   3. Case: $\bigvee x\ a = x.$ Take such an $x.$
-      1. $\mathrm{first}(a\ t) = x$ [Definition 1.15 and equality, from the case 1.3].
-      2. $\mathrm{class}(x) = 9$ [definition of $\mathrm{class}$].
-      3. $\mathrm{Begins}(\mathrm{first}(a\ t))$ [equality and $\curlyvee$ introduction, from 1.3.1 and 1.3.2].
-      4. $\mathrm{Begins}(\mathrm{first}(a\ t))$ [by $\bigvee$ elimination, which ends the choice in 1.3, from 1.3.3. The letter $x$ is not free in this statement].
-   4. Case: $\bigvee i\ a = \mathsf U_i.$ Take such an $i.$
-      1. $\mathrm{first}(a\ t) = \mathsf U_i$ [Definition 1.15 and equality, from the case 1.4].
-      2. $\mathrm{class}(\mathsf U_i) = 10$ [definition of $\mathrm{class}$].
-      3. $\mathrm{Begins}(\mathrm{first}(a\ t))$ [equality and $\curlyvee$ introduction, from 1.4.1 and 1.4.2].
-      4. $\mathrm{Begins}(\mathrm{first}(a\ t))$ [by $\bigvee$ elimination, which ends the choice in 1.4, from 1.4.3. The letter $i$ is not free in this statement].
-   5. Case: $\bigvee j\ a = \mathsf c_j.$ Take such a $j.$
-      1. $\mathrm{first}(a\ t) = \mathsf c_j$ [Definition 1.15 and equality, from the case 1.5].
-      2. $\mathrm{class}(\mathsf c_j) = 14$ [definition of $\mathrm{class}$].
-      3. $\mathrm{Begins}(\mathrm{first}(a\ t))$ [equality and $\curlyvee$ introduction, from 1.5.1 and 1.5.2].
-      4. $\mathrm{Begins}(\mathrm{first}(a\ t))$ [by $\bigvee$ elimination, which ends the choice in 1.5, from 1.5.3. The letter $j$ is not free in this statement].
-   6. Case: $\bigvee j\ a = \mathsf r_j.$ Take such a $j.$
-      1. $\mathrm{first}(a\ t) = \mathsf r_j$ [Definition 1.15 and equality, from the case 1.6].
-      2. $\mathrm{class}(\mathsf r_j) = 15$ [definition of $\mathrm{class}$].
-      3. $\mathrm{Begins}(\mathrm{first}(a\ t))$ [equality and $\curlyvee$ introduction, from 1.6.1 and 1.6.2].
-      4. $\mathrm{Begins}(\mathrm{first}(a\ t))$ [by $\bigvee$ elimination, which ends the choice in 1.6, from 1.6.3. The letter $j$ is not free in this statement].
-   7. Case: $a = \mathsf{end}.$
-      1. $\mathrm{first}(a\ t) = \mathsf{end}$ [Definition 1.15 and equality, from the case 1.7].
-      2. $\mathrm{class}(\mathsf{end}) = 13$ [definition of $\mathrm{class}$].
-      3. $\mathrm{Begins}(\mathrm{first}(a\ t))$ [equality and $\curlyvee$ introduction, from 1.7.1 and 1.7.2].
-   8. Case: $\bigvee s\ a = \ulcorner\ s.$ Take such an $s.$
-      1. $\mathrm{first}(a\ t) = \ulcorner$ [Definition 1.15, equality and grouping, from the case 1.8].
-      2. $\mathrm{class}(\ulcorner) = 2$ [definition of $\mathrm{class}$].
-      3. $\mathrm{Begins}(\mathrm{first}(a\ t))$ [equality and $\curlyvee$ introduction, from 1.8.1 and 1.8.2].
-      4. $\mathrm{Begins}(\mathrm{first}(a\ t))$ [by $\bigvee$ elimination, which ends the choice in 1.8, from 1.8.3. The letter $s$ is not free in this statement].
-   9. $\mathrm{Begins}(\mathrm{first}(a\ t))$ [by $\curlyvee$ elimination on 1.2. All cases end with this statement: 1.3.4, 1.4.4, 1.5.4, 1.6.4, 1.7.3 and 1.8.4].
-   10. $\bigwedge a \bigwedge t\ \mathrm{Begins}(\mathrm{first}(a\ t))$ [by $\bigwedge$ introduction, announced in 1.1].
-2. Let $x$ be any variable, $i$ and $j$ any numbers, and $a,$ $b,$ $A,$ $B$ and $C$ any expressions.
-3. $R_1(x) \curlywedge R_2(\mathsf U_i) \curlywedge R_3(\mathsf c_j) \curlywedge R_4(\mathsf r_j) \curlywedge R_5(\mathsf{end})$ [Definition 1.15 and definition of $\mathrm{class},$ for each of the five symbols, and conjunctions].
-4. $\mathrm{class}(\mathrm{first}((a\ b))) = 2$ [Definition 1.15 and definition of $\mathrm{class}$].
-5. $\mathrm{tail}((a\ b)) = a\ b\ \urcorner$ [Definition 1.15].
-6. $\mathrm{Begins}(\mathrm{first}(a\ b\ \urcorner))$ [from 1.10, with $b\ \urcorner$ for $t$].
-7. $R_6((a\ b))$ [equality and conjunctions, from 4, 5 and 6].
-8. $R_7((C \mid B)) \curlywedge R_8((\lambda x : A.\ b)) \curlywedge R_9((\Pi x : A.\ B)) \curlywedge R_{10}((\mu x : A.\ B))$ [Definition 1.15 and definition of $\mathrm{class},$ for the first two symbols of each of the four strings, and conjunctions].
-9. $R_1(x) \curlywedge R_2(\mathsf U_i) \curlywedge R_3(\mathsf c_j) \curlywedge R_4(\mathsf r_j) \curlywedge R_5(\mathsf{end}) \curlywedge R_6((a\ b)) \curlywedge R_7((C \mid B)) \curlywedge R_8((\lambda x : A.\ b)) \curlywedge R_9((\Pi x : A.\ B)) \curlywedge R_{10}((\mu x : A.\ B))$ [conjunctions, from 3, 7 and 8].
-10. $\bigwedge x \bigwedge i \bigwedge j \bigwedge a \bigwedge b \bigwedge A \bigwedge B \bigwedge C\ (R_1(x) \curlywedge R_2(\mathsf U_i) \curlywedge R_3(\mathsf c_j) \curlywedge R_4(\mathsf r_j) \curlywedge R_5(\mathsf{end}) \curlywedge R_6((a\ b)) \curlywedge R_7((C \mid B)) \curlywedge R_8((\lambda x : A.\ b)) \curlywedge R_9((\Pi x : A.\ B)) \curlywedge R_{10}((\mu x : A.\ B)))$ [by $\bigwedge$ introduction, announced in 2]. ∎
+1 We show that $\bigwedge a \bigwedge t\ \mathrm{Begins}(\mathrm{first}(a\ t)).$
 
-*Proof of part 3.* First, let neither $P$ nor $Q$ be $R_6,$ or let one of them be one of $R_1$ to
-$R_5.$ Then the following table gives a term $X$ and two numbers $m$ and $n,$ where $P(u)$ contains
-$X = m,$ and $Q(u)$ contains $X = n.$ In each row, $m$ and $n$ are different:
+> 2 **Any** expression $a$ and any string of symbols $t.$
+>
+> 3 $\bigvee x\ a = x \curlyvee \bigvee i\ a = \mathsf U_i \curlyvee \bigvee j\ a = \mathsf c_j \curlyvee \bigvee j\ a = \mathsf r_j \curlyvee a = \mathsf{end} \curlyvee \bigvee s\ a = \ulcorner\ s$ [Lemma 1.15, part 2, and Definition 2.1].
+>
+> > 4 **Case** $\bigvee x\ a = x.$
+> >
+> > > 5 **Some** $x$ such that $a = x.$
+> > >
+> > > 6 $\mathrm{first}(a\ t) = x$ [Definition 1.15, then equality, from the choice in 5].
+> > >
+> > > 7 $\mathrm{class}(x) = 9$ [definition of $\mathrm{class}$].
+> > >
+> > > 8 $\mathrm{Begins}(\mathrm{first}(a\ t))$ [equality, then $\curlyvee$ introduction, from 6 and 7].
+> >
+> > 9 $\mathrm{Begins}(\mathrm{first}(a\ t))$ [by $\bigvee$ elimination on the case 4, which ends 5. The letter $x$ is not free in this statement].
+>
+> > 10 **Case** $\bigvee i\ a = \mathsf U_i.$
+> >
+> > > 11 **Some** $i$ such that $a = \mathsf U_i.$
+> > >
+> > > 12 $\mathrm{first}(a\ t) = \mathsf U_i$ [Definition 1.15, then equality, from the choice in 11].
+> > >
+> > > 13 $\mathrm{class}(\mathsf U_i) = 10$ [definition of $\mathrm{class}$].
+> > >
+> > > 14 $\mathrm{Begins}(\mathrm{first}(a\ t))$ [equality, then $\curlyvee$ introduction, from 12 and 13].
+> >
+> > 15 $\mathrm{Begins}(\mathrm{first}(a\ t))$ [by $\bigvee$ elimination on the case 10, which ends 11. The letter $i$ is not free in this statement].
+>
+> > 16 **Case** $\bigvee j\ a = \mathsf c_j.$
+> >
+> > > 17 **Some** $j$ such that $a = \mathsf c_j.$
+> > >
+> > > 18 $\mathrm{first}(a\ t) = \mathsf c_j$ [Definition 1.15, then equality, from the choice in 17].
+> > >
+> > > 19 $\mathrm{class}(\mathsf c_j) = 14$ [definition of $\mathrm{class}$].
+> > >
+> > > 20 $\mathrm{Begins}(\mathrm{first}(a\ t))$ [equality, then $\curlyvee$ introduction, from 18 and 19].
+> >
+> > 21 $\mathrm{Begins}(\mathrm{first}(a\ t))$ [by $\bigvee$ elimination on the case 16, which ends 17. The letter $j$ is not free in this statement].
+>
+> > 22 **Case** $\bigvee j\ a = \mathsf r_j.$
+> >
+> > > 23 **Some** $j$ such that $a = \mathsf r_j.$
+> > >
+> > > 24 $\mathrm{first}(a\ t) = \mathsf r_j$ [Definition 1.15, then equality, from the choice in 23].
+> > >
+> > > 25 $\mathrm{class}(\mathsf r_j) = 15$ [definition of $\mathrm{class}$].
+> > >
+> > > 26 $\mathrm{Begins}(\mathrm{first}(a\ t))$ [equality, then $\curlyvee$ introduction, from 24 and 25].
+> >
+> > 27 $\mathrm{Begins}(\mathrm{first}(a\ t))$ [by $\bigvee$ elimination on the case 22, which ends 23. The letter $j$ is not free in this statement].
+>
+> > 28 **Case** $a = \mathsf{end}.$
+> >
+> > 29 $\mathrm{first}(a\ t) = \mathsf{end}$ [Definition 1.15, then equality, from the case 28].
+> >
+> > 30 $\mathrm{class}(\mathsf{end}) = 13$ [definition of $\mathrm{class}$].
+> >
+> > 31 $\mathrm{Begins}(\mathrm{first}(a\ t))$ [equality, then $\curlyvee$ introduction, from 29 and 30].
+>
+> > 32 **Case** $\bigvee s\ a = \ulcorner\ s.$
+> >
+> > > 33 **Some** $s$ such that $a = \ulcorner\ s.$
+> > >
+> > > 34 $\mathrm{first}(a\ t) = \ulcorner$ [Definition 1.15, equality, then grouping, from the choice in 33].
+> > >
+> > > 35 $\mathrm{class}(\ulcorner) = 2$ [definition of $\mathrm{class}$].
+> > >
+> > > 36 $\mathrm{Begins}(\mathrm{first}(a\ t))$ [equality, then $\curlyvee$ introduction, from 34 and 35].
+> >
+> > 37 $\mathrm{Begins}(\mathrm{first}(a\ t))$ [by $\bigvee$ elimination on the case 32, which ends 33. The letter $s$ is not free in this statement].
+>
+> 38 $\mathrm{Begins}(\mathrm{first}(a\ t))$ [by $\curlyvee$ elimination on 3, five times, which ends 4, 10, 16, 22, 28 and 32].
+
+39 $\bigwedge a \bigwedge t\ \mathrm{Begins}(\mathrm{first}(a\ t))$ [by $\bigwedge$ introduction, which ends 2].
+
+> 40 **Any** variable $x,$ any numbers $i$ and $j$ and any expressions $a,$ $b,$ $A,$ $B$ and $C.$
+>
+> 41 $R_1(x) \curlywedge R_2(\mathsf U_i) \curlywedge R_3(\mathsf c_j) \curlywedge R_4(\mathsf r_j) \curlywedge R_5(\mathsf{end})$ [Definition 1.15 and definition of $\mathrm{class},$ for each of the five symbols, then $\curlywedge$ introduction].
+>
+> 42 $\mathrm{class}(\mathrm{first}((a\ b))) = 2$ [Definition 1.15 and definition of $\mathrm{class}$].
+>
+> 43 $\mathrm{tail}((a\ b)) = a\ b\ \urcorner$ [Definition 1.15].
+>
+> 44 $\mathrm{Begins}(\mathrm{first}(a\ b\ \urcorner))$ [by $\bigwedge$ elimination, from 39, with $b\ \urcorner$ for $t$].
+>
+> 45 $R_6((a\ b))$ [equality, then $\curlywedge$ introduction, from 42, 43 and 44].
+>
+> 46 $R_7((C \mid B)) \curlywedge R_8((\lambda x : A.\ b)) \curlywedge R_9((\Pi x : A.\ B)) \curlywedge R_{10}((\mu x : A.\ B))$ [Definition 1.15 and definition of $\mathrm{class},$ for the first two symbols of each of the four strings, then $\curlywedge$ introduction].
+>
+> 47 $R_1(x) \curlywedge R_2(\mathsf U_i) \curlywedge R_3(\mathsf c_j) \curlywedge R_4(\mathsf r_j) \curlywedge R_5(\mathsf{end}) \curlywedge R_6((a\ b)) \curlywedge R_7((C \mid B)) \curlywedge R_8((\lambda x : A.\ b)) \curlywedge R_9((\Pi x : A.\ B)) \curlywedge R_{10}((\mu x : A.\ B))$ [by $\curlywedge$ introduction, from 41, 45 and 46].
+
+48 $\bigwedge x \bigwedge i \bigwedge j \bigwedge a \bigwedge b \bigwedge A \bigwedge B \bigwedge C\ (R_1(x) \curlywedge R_2(\mathsf U_i) \curlywedge R_3(\mathsf c_j) \curlywedge R_4(\mathsf r_j) \curlywedge R_5(\mathsf{end}) \curlywedge R_6((a\ b)) \curlywedge R_7((C \mid B)) \curlywedge R_8((\lambda x : A.\ b)) \curlywedge R_9((\Pi x : A.\ B)) \curlywedge R_{10}((\mu x : A.\ B)))$ [by $\bigwedge$ introduction, which ends 40]. ∎
+
+*Proof of part 3.* First, let neither $P$ nor $Q$ be $R_6,$ or let one of them be one of $R_1$ to $R_5.$ Then the
+following table gives a term $X$ and two numbers $m$ and $n,$ where $P(u)$ contains $X = m,$ and $Q(u)$ contains
+$X = n.$ In each row, $m$ and $n$ are different:
 
 | $P$ | $Q$ | $X$ | $m$ and $n$ |
 |---|---|---|---|
@@ -472,63 +601,90 @@ $X = m,$ and $Q(u)$ contains $X = n.$ In each row, $m$ and $n$ are different:
 
 If $P$ and $Q$ are exchanged in a row, $m$ and $n$ are exchanged too, and the proof is the same.
 
-1. Let $u$ be any string of symbols, and suppose that $P(u) \curlywedge Q(u).$
-2. $X = m \curlywedge X = n$ [conjunctions, from the supposition 1].
-3. $m = n \curlywedge m \ne n$ [equality, Numbers (§1.1), Lemma 1.1, part 2, and conjunctions, from 2].
-4. $\sharp$ [by $\Rightarrow$ elimination, from 3].
-5. $\sim\negthinspace (P(u) \curlywedge Q(u))$ [by $\Rightarrow$ introduction, which ends the supposition 1].
-6. $\bigwedge u\ \sim\negthinspace (P(u) \curlywedge Q(u))$ [by $\bigwedge$ introduction, announced in 1]. ∎
+Let $u$ be any string of symbols. Suppose that $P(u) \curlywedge Q(u).$
+
+1 $X = m \curlywedge X = n$ [by $\curlywedge$ introduction, from the supposition of the proof].
+
+2 $m = n \curlywedge m \ne n$ [equality, Numbers (§1.1), Lemma 1.1, part 2, then $\curlywedge$ introduction, from 1].
+
+3 $\sharp$ [by $\Rightarrow$ elimination, from 2].
+
+4 $\sim\negthinspace (P(u) \curlywedge Q(u))$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+
+5 $\bigwedge u\ \sim\negthinspace (P(u) \curlywedge Q(u))$ [by $\bigwedge$ introduction, which ends the scope of $u$]. ∎
 
 The remaining pairs are $R_6$ with one of $R_7$ to $R_{10}.$ Let $Q$ be one of these four, $m$ its
 number $12,$ $0,$ $1$ or $11,$ and $q$ the symbol $\mathrm{first}(\mathrm{tail}(u)).$
 
-*Proof for the remaining pairs.*
+*Proof for the remaining pairs.* Let $u$ be any string of symbols. Suppose that $R_6(u) \curlywedge Q(u).$
 
-1. Let $u$ be any string of symbols, and suppose that $R_6(u) \curlywedge Q(u).$
-2. $\mathrm{class}(q) = m$ [conjunctions, from the supposition 1].
-3. $\mathrm{Begins}(q)$ [conjunctions, from the supposition 1]. This is a disjunction of six statements $\mathrm{class}(q) = n,$ where $n$ is $9,$ $10,$ $14,$ $15,$ $13$ or $2.$
-4. Case: $\mathrm{class}(q) = n,$ for one of these six numbers. The steps are the same in all six cases.
-   1. $m = n \curlywedge m \ne n$ [equality, Numbers (§1.1), Lemma 1.1, part 2, and conjunctions, from 2 and the case 4].
-   2. $\sharp$ [by $\Rightarrow$ elimination, from 4.1].
-5. $\sharp$ [by $\curlyvee$ elimination on 3. All six cases end with this statement: 4.2].
-6. $\sim\negthinspace (R_6(u) \curlywedge Q(u))$ [by $\Rightarrow$ introduction, which ends the supposition 1].
-7. $\bigwedge u\ \sim\negthinspace (R_6(u) \curlywedge Q(u))$ [by $\bigwedge$ introduction, announced in 1]. ∎
+1 $\mathrm{class}(q) = m$ [by $\curlywedge$ elimination, from the supposition of the proof].
 
-*Proof of part 4.*
+2 $\mathrm{Begins}(q)$ [by $\curlywedge$ elimination, from the supposition of the proof]. This is a disjunction of six statements $\mathrm{class}(q) = n,$ where $n$ is $9,$ $10,$ $14,$ $15,$ $13$ or $2.$
 
-1. Let $a,$ $b,$ $a'$ and $b'$ be any expressions, and suppose that $(a\ b) = (a'\ b').$
-2. $a\ b\ \urcorner = a'\ b'\ \urcorner$ [Lemma 1.8, part 3, from the supposition 1].
-3. $a = a' \curlywedge b\ \urcorner = b'\ \urcorner$ [part 1, with $b\ \urcorner$ and $b'\ \urcorner$ for $t$ and $t',$ from 2].
-4. $b = b'$ [part 1, with $b$ and $b'$ for $a$ and $a',$ and $\urcorner$ for $t$ and $t',$ from 3].
-5. $a = a' \curlywedge b = b'$ [conjunctions, from 3 and 4].
-6. $(a\ b) = (a'\ b') \Rightarrow a = a' \curlywedge b = b'$ [by $\Rightarrow$ introduction, which ends the supposition 1].
-7. $\bigwedge a \bigwedge b \bigwedge a' \bigwedge b'\ ((a\ b) = (a'\ b') \Rightarrow a = a' \curlywedge b = b')$ [by $\bigwedge$ introduction, announced in 1]. ∎
+> 3 **Case** $\mathrm{class}(q) = n,$ for one of these six numbers. The steps are the same in all six cases.
+>
+> 4 $m = n \curlywedge m \ne n$ [equality, Numbers (§1.1), Lemma 1.1, part 2, then $\curlywedge$ introduction, from 1 and the case 3].
+>
+> 5 $\sharp$ [by $\Rightarrow$ elimination, from 4].
 
-*Proof of part 5.*
+6 $\sharp$ [by $\curlyvee$ elimination on 2, five times, which ends 3 in all six cases].
 
-1. Let $x$ and $x'$ be any variables, and $A,$ $b,$ $A'$ and $b'$ any expressions, and suppose that $(\lambda x : A.\ b) = (\lambda x' : A'.\ b').$
-2. $x\ {:}\ A\ {.}\ b\ \urcorner = x'\ {:}\ A'\ {.}\ b'\ \urcorner$ [Lemma 1.8, part 3, twice, from the supposition 1].
-3. $x = x' \curlywedge {:}\ A\ {.}\ b\ \urcorner = {:}\ A'\ {.}\ b'\ \urcorner$ [Lemma 1.8, part 3, from 2].
-4. $A\ {.}\ b\ \urcorner = A'\ {.}\ b'\ \urcorner$ [Lemma 1.8, part 3, from 3].
-5. $A = A' \curlywedge {.}\ b\ \urcorner = {.}\ b'\ \urcorner$ [part 1, with $A$ and $A'$ for $a$ and $a',$ from 4].
-6. $b\ \urcorner = b'\ \urcorner$ [Lemma 1.8, part 3, from 5].
-7. $b = b'$ [part 1, with $b$ and $b'$ for $a$ and $a',$ from 6].
-8. $x = x' \curlywedge A = A' \curlywedge b = b'$ [conjunctions, from 3, 5 and 7].
-9. $(\lambda x : A.\ b) = (\lambda x' : A'.\ b') \Rightarrow x = x' \curlywedge A = A' \curlywedge b = b'$ [by $\Rightarrow$ introduction, which ends the supposition 1].
-10. $\bigwedge x \bigwedge x' \bigwedge A \bigwedge b \bigwedge A' \bigwedge b'\ ((\lambda x : A.\ b) = (\lambda x' : A'.\ b') \Rightarrow x = x' \curlywedge A = A' \curlywedge b = b')$ [by $\bigwedge$ introduction, announced in 1]. ∎
+7 $\sim\negthinspace (R_6(u) \curlywedge Q(u))$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+
+8 $\bigwedge u\ \sim\negthinspace (R_6(u) \curlywedge Q(u))$ [by $\bigwedge$ introduction, which ends the scope of $u$]. ∎
+
+*Proof of part 4.* Let $a,$ $b,$ $a'$ and $b'$ be any expressions. Suppose that $(a\ b) = (a'\ b').$
+
+1 $a\ b\ \urcorner = a'\ b'\ \urcorner$ [Lemma 1.8, part 3, from left to right, from the supposition of the proof].
+
+2 $a = a' \curlywedge b\ \urcorner = b'\ \urcorner$ [part 1, with $b\ \urcorner$ and $b'\ \urcorner$ for $t$ and $t',$ from 1].
+
+3 $b = b'$ [part 1, with $b$ and $b'$ for $a$ and $a',$ and $\urcorner$ for $t$ and $t',$ from 2].
+
+4 $a = a' \curlywedge b = b'$ [by $\curlywedge$ introduction, from 2 and 3].
+
+5 $(a\ b) = (a'\ b') \Rightarrow a = a' \curlywedge b = b'$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+
+6 $\bigwedge a \bigwedge b \bigwedge a' \bigwedge b'\ ((a\ b) = (a'\ b') \Rightarrow a = a' \curlywedge b = b')$ [by $\bigwedge$ introduction, which ends the scope of $a,$ $b,$ $a'$ and $b'$]. ∎
+
+*Proof of part 5.* Let $x$ and $x'$ be any variables, and $A,$ $b,$ $A'$ and $b'$ any expressions. Suppose that
+$(\lambda x : A.\ b) = (\lambda x' : A'.\ b').$
+
+1 $x\ {:}\ A\ {.}\ b\ \urcorner = x'\ {:}\ A'\ {.}\ b'\ \urcorner$ [Lemma 1.8, part 3, from left to right, twice, from the supposition of the proof].
+
+2 $x = x' \curlywedge {:}\ A\ {.}\ b\ \urcorner = {:}\ A'\ {.}\ b'\ \urcorner$ [Lemma 1.8, part 3, from left to right, from 1].
+
+3 $A\ {.}\ b\ \urcorner = A'\ {.}\ b'\ \urcorner$ [Lemma 1.8, part 3, from left to right, from 2].
+
+4 $A = A' \curlywedge {.}\ b\ \urcorner = {.}\ b'\ \urcorner$ [part 1, with $A$ and $A'$ for $a$ and $a',$ from 3].
+
+5 $b\ \urcorner = b'\ \urcorner$ [Lemma 1.8, part 3, from left to right, from 4].
+
+6 $b = b'$ [part 1, with $b$ and $b'$ for $a$ and $a',$ from 5].
+
+7 $x = x' \curlywedge A = A' \curlywedge b = b'$ [by $\curlywedge$ introduction, from 2, 4 and 6].
+
+8 $(\lambda x : A.\ b) = (\lambda x' : A'.\ b') \Rightarrow x = x' \curlywedge A = A' \curlywedge b = b'$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+
+9 $\bigwedge x \bigwedge x' \bigwedge A \bigwedge b \bigwedge A' \bigwedge b'\ ((\lambda x : A.\ b) = (\lambda x' : A'.\ b') \Rightarrow x = x' \curlywedge A = A' \curlywedge b = b')$ [by $\bigwedge$ introduction, which ends the scope of $x,$ $x',$ $A,$ $b,$ $A'$ and $b'$]. ∎
 
 *Proof of part 6.* The steps are those of the proof of part 5, with $\Pi$ for $\lambda,$ $B$ for
 $b,$ and $B'$ for $b'.$ ∎
 
-*Proof of part 7.*
+*Proof of part 7.* Let $C,$ $B,$ $C'$ and $B'$ be any expressions. Suppose that $(C \mid B) = (C' \mid B').$
 
-1. Let $C,$ $B,$ $C'$ and $B'$ be any expressions, and suppose that $(C \mid B) = (C' \mid B').$
-2. $C\ B\ \urcorner = C'\ B'\ \urcorner$ [Lemma 1.8, part 3, twice, from the supposition 1].
-3. $C = C' \curlywedge B\ \urcorner = B'\ \urcorner$ [part 1, with $C,$ $C',$ $B\ \urcorner$ and $B'\ \urcorner$ for $a,$ $a',$ $t$ and $t',$ from 2].
-4. $B = B'$ [part 1, with $B$ and $B'$ for $a$ and $a',$ and $\urcorner$ for $t$ and $t',$ from 3].
-5. $C = C' \curlywedge B = B'$ [conjunctions, from 3 and 4].
-6. $(C \mid B) = (C' \mid B') \Rightarrow C = C' \curlywedge B = B'$ [by $\Rightarrow$ introduction, which ends the supposition 1].
-7. $\bigwedge C \bigwedge B \bigwedge C' \bigwedge B'\ ((C \mid B) = (C' \mid B') \Rightarrow C = C' \curlywedge B = B')$ [by $\bigwedge$ introduction, announced in 1]. ∎
+1 $C\ B\ \urcorner = C'\ B'\ \urcorner$ [Lemma 1.8, part 3, from left to right, twice, from the supposition of the proof].
+
+2 $C = C' \curlywedge B\ \urcorner = B'\ \urcorner$ [part 1, with $C,$ $C',$ $B\ \urcorner$ and $B'\ \urcorner$ for $a,$ $a',$ $t$ and $t',$ from 1].
+
+3 $B = B'$ [part 1, with $B$ and $B'$ for $a$ and $a',$ and $\urcorner$ for $t$ and $t',$ from 2].
+
+4 $C = C' \curlywedge B = B'$ [by $\curlywedge$ introduction, from 2 and 3].
+
+5 $(C \mid B) = (C' \mid B') \Rightarrow C = C' \curlywedge B = B'$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+
+6 $\bigwedge C \bigwedge B \bigwedge C' \bigwedge B'\ ((C \mid B) = (C' \mid B') \Rightarrow C = C' \curlywedge B = B')$ [by $\bigwedge$ introduction, which ends the scope of $C,$ $B,$ $C'$ and $B'$]. ∎
 
 *Proof of part 8.* The steps are those of the proof of part 5, with $\mu$ for $\lambda,$ $B$ for
 $b,$ and $B'$ for $b'.$ ∎
@@ -582,11 +738,10 @@ We say that $F$ is defined by ***recursion on expressions***. The direct parts o
 shorter than the expression [Lemma 1.9, part 3, Definition 1.14 and Definition 1.10]. So $Z$ can be a direct part, as in the definition
 of $\mathrm{lam}.$
 
-*Proof.* We define a function $G$ by recursion on a number $k,$ which limits how often the equations
-are used. Then we show that this number does not matter, if it is large enough. The proof is written
-for any choice of the ten equations. For a particular choice, a step about "each $F(Z, L)$" stands
-for one step for each term of this form in the ten terms $W,$ and a step about "each of the ten
-equations" stands for ten steps.
+*Proof.* We define a function $G$ by recursion on a number $k,$ which limits how often the equations are used. Then we
+show that this number does not matter, if it is large enough. The proof is written for any choice of the ten
+equations. For a particular choice, a step about "each $F(Z, L)$" stands for one step for each term of this form in
+the ten terms $W,$ and a step about "each of the ten equations" stands for ten steps.
 
 *The letters.* Let $s$ be a string of symbols, and let $t$ be $\mathrm{tail}(s)$ and $u$ be
 $\mathrm{tail}(\mathrm{tail}(\mathrm{tail}(t))).$ The following table gives a term for each letter in $X.$
@@ -618,79 +773,179 @@ $Q(n)$ is
 $\bigwedge c \bigwedge k \bigwedge l \bigwedge r\ (|c| \le n \curlywedge |c| \le k \curlywedge |c| \le l \Rightarrow G(k, c, r) = G(l, c, r)),$
 where the letter $c$ stands for expressions.
 
-1. We show that the terms in the table are correct if $s$ is $X.$
-   1. Let $x$ be any variable, $i$ and $j$ any numbers, and $a,$ $b,$ $A,$ $B$ and $C$ any expressions.
-   2. $\mathrm{first}(x) = x$ [Definition 1.15].
-   3. $\mathrm{index}(\mathrm{first}(\mathsf U_i)) = i \curlywedge \mathrm{index}(\mathrm{first}(\mathsf c_j)) = j \curlywedge \mathrm{index}(\mathrm{first}(\mathsf r_j)) = j$ [Definition 1.15 and definition of $\mathrm{index}$].
-   4. $\mathrm{tail}((a\ b)) = a\ b\ \urcorner$ [Definition 1.15].
-   5. $\mathrm{part}(a\ b\ \urcorner, 0) = a \curlywedge \mathrm{rest}(a\ b\ \urcorner, 0) = b\ \urcorner$ [Lemma 2.1, part 4, with $b\ \urcorner$ for $t$].
-   6. $\mathrm{part}(b\ \urcorner, 0) = b$ [Lemma 2.1, part 4, with $b$ for $a$ and $\urcorner$ for $t$].
-   7. $\mathrm{tail}((\lambda x : A.\ b)) = \lambda\ x\ {:}\ A\ {.}\ b\ \urcorner$ [Definition 1.15].
-   8. $\mathrm{first}(\mathrm{tail}(\lambda\ x\ {:}\ A\ {.}\ b\ \urcorner)) = x$ [Definition 1.15, twice].
-   9. $\mathrm{tail}(\mathrm{tail}(\mathrm{tail}(\lambda\ x\ {:}\ A\ {.}\ b\ \urcorner))) = A\ {.}\ b\ \urcorner$ [Definition 1.15, three times].
-   10. $\mathrm{part}(A\ {.}\ b\ \urcorner, 0) = A \curlywedge \mathrm{rest}(A\ {.}\ b\ \urcorner, 0) = {.}\ b\ \urcorner$ [Lemma 2.1, part 4, with $A$ for $a$ and ${.}\ b\ \urcorner$ for $t$].
-   11. $\mathrm{tail}({.}\ b\ \urcorner) = b\ \urcorner$ [Definition 1.15].
-   12. For $(\Pi x : A.\ B)$ and $(\mu x : A.\ B),$ the same equations are true [the steps 1.7 to 1.11 and 1.6, with $\Pi$ or $\mu$ for $\lambda$ and $B$ for $b$].
-   13. $\mathrm{tail}(\mathrm{tail}((C \mid B))) = C\ B\ \urcorner$ [Definition 1.15, twice].
-   14. For $(C \mid B),$ the equations of 1.5 and 1.6 are true with $C$ for $a$ and $B$ for $b$ [Lemma 2.1, part 4, twice].
-   15. For each letter in $X,$ the term in the table is equal to the letter if $s$ is $X$ [equality, from 1.2 to 1.14].
-   16. The same for every $x,$ $i,$ $j,$ $a,$ $b,$ $A,$ $B$ and $C$ [by $\bigwedge$ introduction, announced in 1.1, from 1.15].
-2. For each of the ten equations, $G(k + 1, X, r) = W_k,$ for every $k$ and $r$ and for all letters in $X$ [definition of $G$ and Lemma 1.4, from 1.16 and Lemma 2.2, parts 2 and 3].
-3. We show that $\bigwedge c \bigvee m\ |c| = m + 1,$ where $c$ stands for expressions.
-   1. Let $c$ be any expression.
-   2. $\bigvee p \bigvee s\ c = p\ s$ [Lemma 1.15, part 2, and Definition 2.1]. Take such $p$ and $s.$
-   3. $|p\ s| = |s| + 1$ [Definition 1.14].
-   4. $\bigvee m\ |c| = m + 1$ [equality and $\bigvee$ introduction, with $|s|$ for $m,$ from 3.2 and 3.3].
-   5. $\bigvee m\ |c| = m + 1$ [by $\bigvee$ elimination, which ends the choice in 3.2, from 3.4. The letters $p$ and $s$ are not free in this statement].
-   6. $\bigwedge c \bigvee m\ |c| = m + 1$ [by $\bigwedge$ introduction, announced in 3.1].
-4. *Base.*
-   1. Let $c$ be any expression, $k$ and $l$ any numbers and $r$ any object, and suppose that $|c| \le 0 \curlywedge |c| \le k \curlywedge |c| \le l.$
-   2. $\bigvee m\ |c| = m + 1$ [from 3.6]. Take such an $m.$
-   3. $m + 1 \le 0$ [equality, from 4.2 and the supposition 4.1].
-   4. $m < 0$ [Definition 1.10, from 4.3].
-   5. $\sim\negthinspace (m < 0)$ [Lemma 1.3, part 7, with $m$ for $k$].
-   6. $\sharp$ [by $\Rightarrow$ elimination, from 4.5 and 4.4].
-   7. $G(k, c, r) = G(l, c, r)$ [by $\sharp$ elimination, from 4.6].
-   8. $G(k, c, r) = G(l, c, r)$ [by $\bigvee$ elimination, which ends the choice in 4.2, from 4.7. The letter $m$ is not free in this statement].
-   9. $|c| \le 0 \curlywedge |c| \le k \curlywedge |c| \le l \Rightarrow G(k, c, r) = G(l, c, r)$ [by $\Rightarrow$ introduction, which ends the supposition 4.1].
-   10. $Q(0)$ [by $\bigwedge$ introduction, announced in 4.1].
-5. *Step.*
-   1. Let $n$ be any number, and suppose that $Q(n)$ (the induction hypothesis).
-   2. Let $c$ be any expression, $k$ and $l$ any numbers and $r$ any object, and suppose that $|c| \le n + 1 \curlywedge |c| \le k \curlywedge |c| \le l.$
-   3. $\bigvee x\ c = x \curlyvee \bigvee i\ c = \mathsf U_i \curlyvee \bigvee j\ c = \mathsf c_j \curlyvee \bigvee j\ c = \mathsf r_j \curlyvee c = \mathsf{end} \curlyvee \bigvee a \bigvee b\ c = (a\ b) \curlyvee \bigvee C \bigvee B\ c = (C \mid B) \curlyvee \bigvee x \bigvee A \bigvee b\ c = (\lambda x : A.\ b) \curlyvee \bigvee x \bigvee A \bigvee B\ c = (\Pi x : A.\ B) \curlyvee \bigvee x \bigvee A \bigvee B\ c = (\mu x : A.\ B)$ [Lemma 1.15, part 2, and Definition 2.1].
-   4. Case: $c = X,$ for one of the ten equations, and for some objects for which the letters in $X$ stand. The steps are the same in all ten cases. Take such objects.
-      1. $\bigvee m\ |c| = m + 1$ [from 3.6]. Take such an $m.$
-      2. $\bigvee k'\ k = (m + 1) + k' \curlywedge \bigvee l'\ l = (m + 1) + l'$ [Definition 1.10 and equality, from 5.4.1 and the supposition 5.2]. Take such $k'$ and $l'.$
-      3. $k = (m + k') + 1 \curlywedge l = (m + l') + 1$ [sums, from 5.4.2].
-      4. For each $F(Z, L)$ in $W,$ $\mathrm{Expr}(Z) \curlywedge |Z| < |c|$ [condition 2 of the lemma and equality, from the case 5.4].
-      5. For each of these $Z,$ $|Z| + 1 \le |c|$ [Definition 1.10, from 5.4.4].
-      6. For each of these $Z,$ $|Z| + 1 \le n + 1 \curlywedge |Z| + 1 \le (m + k') + 1 \curlywedge |Z| + 1 \le (m + l') + 1$ [Lemma 1.3, part 2, and equality, from 5.4.3, 5.4.5 and the supposition 5.2].
-      7. For each of these $Z,$ $|Z| \le n \curlywedge |Z| \le m + k' \curlywedge |Z| \le m + l'$ [Lemma 1.3, part 3, from 5.4.6].
-      8. For each of these $Z$ and $L,$ $G(m + k', Z, L) = G(m + l', Z, L)$ [the supposition 5.1, with $Z,$ $m + k',$ $m + l'$ and $L$ for $c,$ $k,$ $l$ and $r,$ from 5.4.4 and 5.4.7].
-      9. $G((m + k') + 1, c, r) = W_{m + k'} \curlywedge G((m + l') + 1, c, r) = W_{m + l'}$ [equality, from 2 and the case 5.4].
-      10. $W_{m + k'} = W_{m + l'}$ [equality, from 5.4.8].
-      11. $G(k, c, r) = G(l, c, r)$ [equality, from 5.4.3, 5.4.9 and 5.4.10].
-      12. $G(k, c, r) = G(l, c, r)$ [by $\bigvee$ elimination, which ends the choices in 5.4, 5.4.1 and 5.4.2, from 5.4.11. The letters in $X$ and the letters $m,$ $k'$ and $l'$ are not free in this statement].
-   5. $G(k, c, r) = G(l, c, r)$ [by $\curlyvee$ elimination on 5.3. All ten cases end with this statement: 5.4.12].
-   6. $|c| \le n + 1 \curlywedge |c| \le k \curlywedge |c| \le l \Rightarrow G(k, c, r) = G(l, c, r)$ [by $\Rightarrow$ introduction, which ends the supposition 5.2].
-   7. $Q(n + 1)$ [by $\bigwedge$ introduction, announced in 5.2].
-   8. $Q(n) \Rightarrow Q(n + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 5.1].
-   9. $\bigwedge n\ (Q(n) \Rightarrow Q(n + 1))$ [by $\bigwedge$ introduction, announced in 5.1].
-6. $\bigwedge n\ Q(n)$ [Induction on numbers (§1.1), from 4.10 and 5.9].
-7. We show that each of the ten equations $F(X, r) = W$ is true.
-   1. Let the letters in $X$ and $r$ stand for any objects of their kinds.
-   2. $\bigvee m\ |X| = m + 1$ [from 3.6, with $X$ for $c.$ $X$ is an expression by Lemma 1.15, part 1, and Definition 2.1]. Take such an $m.$
-   3. $F(X, r) = G(m + 1, X, r)$ [definition of $F$ and equality, from 7.2].
-   4. $F(X, r) = W_m$ [equality, from 2 and 7.3].
-   5. For each $F(Z, L)$ in $W,$ $\mathrm{Expr}(Z) \curlywedge |Z| < |X|$ [condition 2 of the lemma].
-   6. For each of these $Z,$ $|Z| + 1 \le m + 1$ [Definition 1.10 and equality, from 7.2 and 7.5].
-   7. For each of these $Z,$ $|Z| \le m$ [Lemma 1.3, part 3, from 7.6].
-   8. For each of these $Z,$ $|Z| \le |Z|$ [Lemma 1.3, part 1, with $|Z|$ for $k$].
-   9. For each of these $Z$ and $L,$ $G(m, Z, L) = G(|Z|, Z, L)$ [from 6, with $|Z|,$ $Z,$ $m,$ $|Z|$ and $L$ for $n,$ $c,$ $k,$ $l$ and $r,$ from 7.5, 7.7 and 7.8].
-   10. For each of these $Z$ and $L,$ $G(m, Z, L) = F(Z, L)$ [definition of $F$ and equality, from 7.9].
-   11. $F(X, r) = W$ [equality, from 7.4 and 7.10].
-   12. $F(X, r) = W$ [by $\bigvee$ elimination, which ends the choice in 7.2, from 7.11. The letter $m$ is not free in this statement].
-   13. $F(X, r) = W,$ for all objects for which the letters in $X$ and $r$ can stand [by $\bigwedge$ introduction, announced in 7.1]. ∎
+1 We show that the terms in the table are correct if $s$ is $X.$
+
+> 2 **Any** variable $x,$ any numbers $i$ and $j$ and any expressions $a,$ $b,$ $A,$ $B$ and $C.$
+>
+> 3 $\mathrm{first}(x) = x$ [Definition 1.15].
+>
+> 4 $\mathrm{index}(\mathrm{first}(\mathsf U_i)) = i \curlywedge \mathrm{index}(\mathrm{first}(\mathsf c_j)) = j \curlywedge \mathrm{index}(\mathrm{first}(\mathsf r_j)) = j$ [Definition 1.15 and definition of $\mathrm{index}$].
+>
+> 5 $\mathrm{tail}((a\ b)) = a\ b\ \urcorner$ [Definition 1.15].
+>
+> 6 $\mathrm{part}(a\ b\ \urcorner, 0) = a \curlywedge \mathrm{rest}(a\ b\ \urcorner, 0) = b\ \urcorner$ [Lemma 2.1, part 4, with $b\ \urcorner$ for $t$].
+>
+> 7 $\mathrm{part}(b\ \urcorner, 0) = b$ [Lemma 2.1, part 4, with $b$ for $a$ and $\urcorner$ for $t$].
+>
+> 8 $\mathrm{tail}((\lambda x : A.\ b)) = \lambda\ x\ {:}\ A\ {.}\ b\ \urcorner$ [Definition 1.15].
+>
+> 9 $\mathrm{first}(\mathrm{tail}(\lambda\ x\ {:}\ A\ {.}\ b\ \urcorner)) = x$ [Definition 1.15, twice].
+>
+> 10 $\mathrm{tail}(\mathrm{tail}(\mathrm{tail}(\lambda\ x\ {:}\ A\ {.}\ b\ \urcorner))) = A\ {.}\ b\ \urcorner$ [Definition 1.15, three times].
+>
+> 11 $\mathrm{part}(A\ {.}\ b\ \urcorner, 0) = A \curlywedge \mathrm{rest}(A\ {.}\ b\ \urcorner, 0) = {.}\ b\ \urcorner$ [Lemma 2.1, part 4, with $A$ for $a$ and ${.}\ b\ \urcorner$ for $t$].
+>
+> 12 $\mathrm{tail}({.}\ b\ \urcorner) = b\ \urcorner$ [Definition 1.15].
+>
+> 13 For $(\Pi x : A.\ B)$ and $(\mu x : A.\ B),$ the same equations are true [the steps 8 to 12 and 7, with $\Pi$ or $\mu$ for $\lambda$ and $B$ for $b$].
+>
+> 14 $\mathrm{tail}(\mathrm{tail}((C \mid B))) = C\ B\ \urcorner$ [Definition 1.15, twice].
+>
+> 15 For $(C \mid B),$ the last two equations for $(a\ b)$ are true with $C$ for $a$ and $B$ for $b$ [Lemma 2.1, part 4, twice].
+>
+> 16 For each letter in $X,$ the term in the table is equal to the letter if $s$ is $X$ [equality, from 3 to 15].
+
+17 The same for every $x,$ $i,$ $j,$ $a,$ $b,$ $A,$ $B$ and $C$ [by $\bigwedge$ introduction, which ends 2].
+
+18 For each of the ten equations, $G(k + 1, X, r) = W_k,$ for every $k$ and $r$ and for all letters in $X$ [definition of $G$ and Lemma 1.4, from 17 and Lemma 2.2, parts 2 and 3].
+
+19 We show that $\bigwedge c \bigvee m\ |c| = m + 1,$ where $c$ stands for expressions.
+
+> 20 **Any** expression $c.$
+>
+> 21 $\bigvee p \bigvee s\ c = p\ s$ [Lemma 1.15, part 2, and Definition 2.1].
+>
+> > 22 **Some** $p$ and $s$ such that $c = p\ s.$
+> >
+> > 23 $|p\ s| = |s| + 1$ [Definition 1.14].
+> >
+> > 24 $\bigvee m\ |c| = m + 1$ [equality, then $\bigvee$ introduction, with $|s|$ for $m,$ from the choice in 22 and 23].
+>
+> 25 $\bigvee m\ |c| = m + 1$ [by $\bigvee$ elimination on 21, twice, which ends 22. The letters $p$ and $s$ are not free in this statement].
+
+26 $\bigwedge c \bigvee m\ |c| = m + 1$ [by $\bigwedge$ introduction, which ends 20].
+
+27 *Base.*
+
+> 28 **Any** expression $c,$ any numbers $k$ and $l$ and any object $r.$
+>
+> > 29 **Suppose** $|c| \le 0 \curlywedge |c| \le k \curlywedge |c| \le l.$
+> >
+> > 30 $\bigvee m\ |c| = m + 1$ [by $\bigwedge$ elimination, from 26].
+> >
+> > > 31 **Some** $m$ such that $|c| = m + 1.$
+> > >
+> > > 32 $m + 1 \le 0$ [equality, from the choice in 31 and the supposition 29].
+> > >
+> > > 33 $m < 0$ [Definition 1.10, from 32].
+> > >
+> > > 34 $\sim\negthinspace (m < 0)$ [Lemma 1.3, part 7, with $m$ for $k$].
+> > >
+> > > 35 $\sharp$ [by $\Rightarrow$ elimination, from 34 and 33].
+> > >
+> > > 36 $G(k, c, r) = G(l, c, r)$ [by $\sharp$ elimination, from 35].
+> >
+> > 37 $G(k, c, r) = G(l, c, r)$ [by $\bigvee$ elimination on 30, which ends 31. The letter $m$ is not free in this statement].
+>
+> 38 $|c| \le 0 \curlywedge |c| \le k \curlywedge |c| \le l \Rightarrow G(k, c, r) = G(l, c, r)$ [by $\Rightarrow$ introduction, which ends 29].
+
+39 $Q(0)$ [by $\bigwedge$ introduction, which ends 28].
+
+40 *Step.*
+
+> 41 **Any** number $n.$
+>
+> > 42 **Suppose** $Q(n)$ (the induction hypothesis).
+> >
+> > > 43 **Any** expression $c,$ any numbers $k$ and $l$ and any object $r.$
+> > >
+> > > > 44 **Suppose** $|c| \le n + 1 \curlywedge |c| \le k \curlywedge |c| \le l.$
+> > > >
+> > > > 45 $\bigvee x\ c = x \curlyvee \bigvee i\ c = \mathsf U_i \curlyvee \bigvee j\ c = \mathsf c_j \curlyvee \bigvee j\ c = \mathsf r_j \curlyvee c = \mathsf{end} \curlyvee \bigvee a \bigvee b\ c = (a\ b) \curlyvee \bigvee C \bigvee B\ c = (C \mid B) \curlyvee \bigvee x \bigvee A \bigvee b\ c = (\lambda x : A.\ b) \curlyvee \bigvee x \bigvee A \bigvee B\ c = (\Pi x : A.\ B) \curlyvee \bigvee x \bigvee A \bigvee B\ c = (\mu x : A.\ B)$ [Lemma 1.15, part 2, and Definition 2.1].
+> > > >
+> > > > > 46 **Case** $c = X,$ for one of the ten equations, and for some objects for which the letters in $X$ stand. The steps are the same in all ten cases.
+> > > > >
+> > > > > > 47 **Some** objects for the letters in $X$ such that $c = X.$
+> > > > > >
+> > > > > > 48 $\bigvee m\ |c| = m + 1$ [by $\bigwedge$ elimination, from 26].
+> > > > > >
+> > > > > > > 49 **Some** $m$ such that $|c| = m + 1.$
+> > > > > > >
+> > > > > > > 50 $\bigvee k'\ k = (m + 1) + k'$ [Definition 1.10, then equality, from the choice in 49 and the supposition 44].
+> > > > > > >
+> > > > > > > > 51 **Some** $k'$ such that $k = (m + 1) + k'.$
+> > > > > > > >
+> > > > > > > > 52 $\bigvee l'\ l = (m + 1) + l'$ [Definition 1.10, then equality, from the choice in 49 and the supposition 44].
+> > > > > > > >
+> > > > > > > > > 53 **Some** $l'$ such that $l = (m + 1) + l'.$
+> > > > > > > > >
+> > > > > > > > > 54 $k = (m + k') + 1 \curlywedge l = (m + l') + 1$ [sums, from the choice in 51 and the choice in 53].
+> > > > > > > > >
+> > > > > > > > > 55 For each $F(Z, L)$ in $W,$ $\mathrm{Expr}(Z) \curlywedge |Z| < |c|$ [condition 2 of the lemma, then equality, from the choice in 47].
+> > > > > > > > >
+> > > > > > > > > 56 For each of these $Z,$ $|Z| + 1 \le |c|$ [Definition 1.10, from 55].
+> > > > > > > > >
+> > > > > > > > > 57 For each of these $Z,$ $|Z| + 1 \le n + 1 \curlywedge |Z| + 1 \le (m + k') + 1 \curlywedge |Z| + 1 \le (m + l') + 1$ [Lemma 1.3, part 2, then equality, from 54, 56 and the supposition 44].
+> > > > > > > > >
+> > > > > > > > > 58 For each of these $Z,$ $|Z| \le n \curlywedge |Z| \le m + k' \curlywedge |Z| \le m + l'$ [Lemma 1.3, part 3, from left to right, from 57].
+> > > > > > > > >
+> > > > > > > > > 59 For each of these $Z$ and $L,$ $G(m + k', Z, L) = G(m + l', Z, L)$ [by $\bigwedge$ elimination, with $Z,$ $m + k',$ $m + l'$ and $L$ for $c,$ $k,$ $l$ and $r,$ from the supposition 42, 55 and 58].
+> > > > > > > > >
+> > > > > > > > > 60 $G((m + k') + 1, c, r) = W_{m + k'} \curlywedge G((m + l') + 1, c, r) = W_{m + l'}$ [equality, from 18 and the choice in 47].
+> > > > > > > > >
+> > > > > > > > > 61 $W_{m + k'} = W_{m + l'}$ [equality, from 59].
+> > > > > > > > >
+> > > > > > > > > 62 $G(k, c, r) = G(l, c, r)$ [equality, from 54, 60 and 61].
+> > > > > > > >
+> > > > > > > > 63 $G(k, c, r) = G(l, c, r)$ [by $\bigvee$ elimination on 52, which ends 53. The letters in $X$ and the letters $m,$ $k'$ and $l'$ are not free in this statement].
+> > > > > > >
+> > > > > > > 64 $G(k, c, r) = G(l, c, r)$ [by $\bigvee$ elimination on 50, which ends 51. The letters in $X$ and the letters $m,$ $k'$ and $l'$ are not free in this statement].
+> > > > > >
+> > > > > > 65 $G(k, c, r) = G(l, c, r)$ [by $\bigvee$ elimination on 48, which ends 49. The letters in $X$ and the letters $m,$ $k'$ and $l'$ are not free in this statement].
+> > > > >
+> > > > > 66 $G(k, c, r) = G(l, c, r)$ [by $\bigvee$ elimination on the case 46, once for each letter in $X,$ which ends 47. The letters in $X$ and the letters $m,$ $k'$ and $l'$ are not free in this statement].
+> > > >
+> > > > 67 $G(k, c, r) = G(l, c, r)$ [by $\curlyvee$ elimination on 45, nine times, which ends 46 in all ten cases].
+> > >
+> > > 68 $|c| \le n + 1 \curlywedge |c| \le k \curlywedge |c| \le l \Rightarrow G(k, c, r) = G(l, c, r)$ [by $\Rightarrow$ introduction, which ends 44].
+> >
+> > 69 $Q(n + 1)$ [by $\bigwedge$ introduction, which ends 43].
+>
+> 70 $Q(n) \Rightarrow Q(n + 1)$ [by $\Rightarrow$ introduction, which ends 42].
+
+71 $\bigwedge n\ (Q(n) \Rightarrow Q(n + 1))$ [by $\bigwedge$ introduction, which ends 41].
+
+72 $\bigwedge n\ Q(n)$ [Induction on numbers (§1.1), from 39 and 71].
+
+73 We show that each of the ten equations $F(X, r) = W$ is true.
+
+> 74 **Any** objects of their kinds for the letters in $X$ and $r.$
+>
+> 75 $\bigvee m\ |X| = m + 1$ [by $\bigwedge$ elimination, from 26, with $X$ for $c.$ $X$ is an expression by Lemma 1.15, part 1, and Definition 2.1].
+>
+> > 76 **Some** $m$ such that $|X| = m + 1.$
+> >
+> > 77 $F(X, r) = G(m + 1, X, r)$ [definition of $F,$ then equality, from the choice in 76].
+> >
+> > 78 $F(X, r) = W_m$ [equality, from 18 and 77].
+> >
+> > 79 For each $F(Z, L)$ in $W,$ $\mathrm{Expr}(Z) \curlywedge |Z| < |X|$ [condition 2 of the lemma].
+> >
+> > 80 For each of these $Z,$ $|Z| + 1 \le m + 1$ [Definition 1.10, then equality, from the choice in 76 and 79].
+> >
+> > 81 For each of these $Z,$ $|Z| \le m$ [Lemma 1.3, part 3, from left to right, from 80].
+> >
+> > 82 For each of these $Z,$ $|Z| \le |Z|$ [Lemma 1.3, part 1, with $|Z|$ for $k$].
+> >
+> > 83 For each of these $Z$ and $L,$ $G(m, Z, L) = G(|Z|, Z, L)$ [by $\bigwedge$ elimination, from 72, with $|Z|,$ $Z,$ $m,$ $|Z|$ and $L$ for $n,$ $c,$ $k,$ $l$ and $r,$ from 79, 81 and 82].
+> >
+> > 84 For each of these $Z$ and $L,$ $G(m, Z, L) = F(Z, L)$ [definition of $F,$ then equality, from 83].
+> >
+> > 85 $F(X, r) = W$ [equality, from 78 and 84].
+>
+> 86 $F(X, r) = W$ [by $\bigvee$ elimination on 75, which ends 76. The letter $m$ is not free in this statement].
+
+87 $F(X, r) = W,$ for all objects for which the letters in $X$ and $r$ can stand [by $\bigwedge$ introduction, which ends 74]. ∎
 
 ## 2.5 Abbreviations
 
@@ -728,45 +983,77 @@ $\mathsf U_5,$ it is $\mathsf v_0.$
 1. $\mathrm{Occurs}(\mathsf v_k, t) \Rightarrow k + 1 \le \mathrm{new}(t).$
 2. $\sim\negthinspace \mathrm{Occurs}(\mathsf v_n, t),$ where $n$ is $\mathrm{new}(t).$
 
-*Proof of part 1.*
+*Proof of part 1.* Let $k$ be any number. The proof is by Induction on lists, where $P(t)$ is:
+$\mathrm{Occurs}(\mathsf v_k, t) \Rightarrow k + 1 \le \mathrm{new}(t).$
 
-1. Let $k$ be any number. We use Induction on lists, where $P(t)$ is $\mathrm{Occurs}(\mathsf v_k, t) \Rightarrow k + 1 \le \mathrm{new}(t).$
-2. *Base.*
-   1. Suppose that $\mathrm{Occurs}(\mathsf v_k, \varepsilon).$
-   2. $\sim\negthinspace \mathrm{Occurs}(\mathsf v_k, \varepsilon)$ [Lemma 1.13, part 1].
-   3. $\sharp$ [by $\Rightarrow$ elimination, from 2.2 and the supposition 2.1].
-   4. $k + 1 \le \mathrm{new}(\varepsilon)$ [by $\sharp$ elimination, from 2.3].
-   5. $P(\varepsilon)$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
-3. *Step.*
-   1. Let $p$ be any symbol and $t$ any string of symbols, and suppose that $P(t)$ (the induction hypothesis).
-   2. Suppose that $\mathrm{Occurs}(\mathsf v_k, p\ t).$
-   3. $\mathrm{new}(p\ t) = \mathrm{max}(\mathrm{next}(p), \mathrm{new}(t))$ [Definition 2.3].
-   4. $p = \mathsf v_k \curlyvee \mathrm{Occurs}(\mathsf v_k, t)$ [Lemma 1.13, part 2, from the supposition 3.2].
-   5. Case: $p = \mathsf v_k.$
-      1. $\mathrm{next}(p) = k + 1$ [Definition 2.3 and equality, from the case 3.5].
-      2. $\mathrm{next}(p) \le \mathrm{max}(\mathrm{next}(p), \mathrm{new}(t))$ [Lemma 1.7].
-      3. $k + 1 \le \mathrm{new}(p\ t)$ [equality, from 3.3, 3.5.1 and 3.5.2].
-   6. Case: $\mathrm{Occurs}(\mathsf v_k, t).$
-      1. $k + 1 \le \mathrm{new}(t)$ [by $\Rightarrow$ elimination, from the supposition 3.1 and the case 3.6].
-      2. $\mathrm{new}(t) \le \mathrm{max}(\mathrm{next}(p), \mathrm{new}(t))$ [Lemma 1.7].
-      3. $k + 1 \le \mathrm{max}(\mathrm{next}(p), \mathrm{new}(t))$ [Lemma 1.3, part 2, from 3.6.1 and 3.6.2].
-      4. $k + 1 \le \mathrm{new}(p\ t)$ [equality, from 3.3 and 3.6.3].
-   7. $k + 1 \le \mathrm{new}(p\ t)$ [by $\curlyvee$ elimination on 3.4. Both cases end with this statement: 3.5.3 and 3.6.4].
-   8. $P(p\ t)$ [by $\Rightarrow$ introduction, which ends the supposition 3.2].
-   9. $P(t) \Rightarrow P(p\ t)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
-   10. $\bigwedge p \bigwedge t\ (P(t) \Rightarrow P(p\ t))$ [by $\bigwedge$ introduction, announced in 3.1].
-4. $\bigwedge t\ P(t)$ [Induction on lists (§1.1), from 2.5 and 3.10].
-5. $\bigwedge k \bigwedge t\ (\mathrm{Occurs}(\mathsf v_k, t) \Rightarrow k + 1 \le \mathrm{new}(t))$ [by $\bigwedge$ introduction, announced in 1, from 4]. ∎
+1 *Base.*
 
-*Proof of part 2.* $n$ is $\mathrm{new}(t).$ So $\mathsf v_n$ is the new variable for $t.$
+> 2 **Suppose** $\mathrm{Occurs}(\mathsf v_k, \varepsilon).$
+>
+> 3 $\sim\negthinspace \mathrm{Occurs}(\mathsf v_k, \varepsilon)$ [Lemma 1.13, part 1].
+>
+> 4 $\sharp$ [by $\Rightarrow$ elimination, from 3 and the supposition 2].
+>
+> 5 $k + 1 \le \mathrm{new}(\varepsilon)$ [by $\sharp$ elimination, from 4].
 
-1. Let $t$ be any string of symbols, and suppose that $\mathrm{Occurs}(\mathsf v_n, t).$
-2. $n + 1 \le n$ [part 1, with $n$ for $k,$ from the supposition 1].
-3. $n < n$ [Definition 1.10, from 2].
-4. $\sim\negthinspace (n < n)$ [Lemma 1.3, part 7, with $n$ for $k$].
-5. $\sharp$ [by $\Rightarrow$ elimination, from 4 and 3].
-6. $\sim\negthinspace \mathrm{Occurs}(\mathsf v_n, t)$ [by $\Rightarrow$ introduction, which ends the supposition 1].
-7. $\bigwedge t\ \sim\negthinspace \mathrm{Occurs}(\mathsf v_n, t)$ [by $\bigwedge$ introduction, announced in 1]. ∎
+6 $P(\varepsilon)$ [by $\Rightarrow$ introduction, which ends 2].
+
+7 *Step.*
+
+> 8 **Any** symbol $p$ and any string of symbols $t.$
+>
+> > 9 **Suppose** $P(t)$ (the induction hypothesis).
+> >
+> > > 10 **Suppose** $\mathrm{Occurs}(\mathsf v_k, p\ t).$
+> > >
+> > > 11 $\mathrm{new}(p\ t) = \mathrm{max}(\mathrm{next}(p), \mathrm{new}(t))$ [Definition 2.3].
+> > >
+> > > 12 $p = \mathsf v_k \curlyvee \mathrm{Occurs}(\mathsf v_k, t)$ [Lemma 1.13, part 2, from left to right, from the supposition 10].
+> > >
+> > > > 13 **Case** $p = \mathsf v_k.$
+> > > >
+> > > > 14 $\mathrm{next}(p) = k + 1$ [Definition 2.3, then equality, from the case 13].
+> > > >
+> > > > 15 $\mathrm{next}(p) \le \mathrm{max}(\mathrm{next}(p), \mathrm{new}(t))$ [Lemma 1.7].
+> > > >
+> > > > 16 $k + 1 \le \mathrm{new}(p\ t)$ [equality, from 11, 14 and 15].
+> > >
+> > > > 17 **Case** $\mathrm{Occurs}(\mathsf v_k, t).$
+> > > >
+> > > > 18 $k + 1 \le \mathrm{new}(t)$ [by $\Rightarrow$ elimination, from the supposition 9 and the case 17].
+> > > >
+> > > > 19 $\mathrm{new}(t) \le \mathrm{max}(\mathrm{next}(p), \mathrm{new}(t))$ [Lemma 1.7].
+> > > >
+> > > > 20 $k + 1 \le \mathrm{max}(\mathrm{next}(p), \mathrm{new}(t))$ [Lemma 1.3, part 2, from 18 and 19].
+> > > >
+> > > > 21 $k + 1 \le \mathrm{new}(p\ t)$ [equality, from 11 and 20].
+> > >
+> > > 22 $k + 1 \le \mathrm{new}(p\ t)$ [by $\curlyvee$ elimination on 12, which ends 13 and 17].
+> >
+> > 23 $P(p\ t)$ [by $\Rightarrow$ introduction, which ends 10].
+>
+> 24 $P(t) \Rightarrow P(p\ t)$ [by $\Rightarrow$ introduction, which ends 9].
+
+25 $\bigwedge p \bigwedge t\ (P(t) \Rightarrow P(p\ t))$ [by $\bigwedge$ introduction, which ends 8].
+
+26 $\bigwedge t\ P(t)$ [Induction on lists (§1.1), from 6 and 25].
+
+27 $\bigwedge k \bigwedge t\ (\mathrm{Occurs}(\mathsf v_k, t) \Rightarrow k + 1 \le \mathrm{new}(t))$ [by $\bigwedge$ introduction, which ends the scope of $k$]. ∎
+
+*Proof of part 2.* $n$ is $\mathrm{new}(t).$ So $\mathsf v_n$ is the new variable for $t.$ Let $t$ be any string of
+symbols. Suppose that $\mathrm{Occurs}(\mathsf v_n, t).$
+
+1 $n + 1 \le n$ [part 1, with $n$ for $k,$ from the supposition of the proof].
+
+2 $n < n$ [Definition 1.10, from 1].
+
+3 $\sim\negthinspace (n < n)$ [Lemma 1.3, part 7, with $n$ for $k$].
+
+4 $\sharp$ [by $\Rightarrow$ elimination, from 3 and 2].
+
+5 $\sim\negthinspace \mathrm{Occurs}(\mathsf v_n, t)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+
+6 $\bigwedge t\ \sim\negthinspace \mathrm{Occurs}(\mathsf v_n, t)$ [by $\bigwedge$ introduction, which ends the scope of $t$]. ∎
 
 Now $(A \to B)$ stands for $(\Pi x : A.\ B),$ where $x$ is the new variable for $B.$ In $A \to B,$
 the parentheses of applications are omitted, and $A \to B \to C$ stands for $(A \to (B \to C)).$
@@ -849,68 +1136,132 @@ renamed, because it is bound.
 **Lemma 2.5 (renaming).**
 $\mathrm{Expr}(b\langle z/y\rangle) \curlywedge |b\langle z/y\rangle | = |b|,$ for expressions $b.$
 
-*Proof.*
+*Proof.* Let $y$ and $z$ be any variables. The proof is by induction on expressions, where $P(b)$ is:
+$\mathrm{Expr}(b\langle z/y\rangle) \curlywedge |b\langle z/y\rangle | = |b|.$
 
-1. Let $y$ and $z$ be any variables. We use induction on expressions, where $P(b)$ is $\mathrm{Expr}(b\langle z/y\rangle) \curlywedge |b\langle z/y\rangle | = |b|.$
-2. *Variables.*
-   1. Let $x$ be any variable.
-   2. $x = y \curlyvee x \ne y$ [Lemma 1.4, part 1, and Lemma 1.6, part 5].
-   3. Case: $x = y.$
-      1. $x\langle z/y\rangle = z$ [Definition 2.5 and Lemma 1.4, part 2, from the case 2.3].
-      2. $\mathrm{Expr}(z)$ [Lemma 1.15, part 1, and Definition 2.1].
-      3. $|z| = 1 \curlywedge |x| = 1$ [Definition 1.14, twice].
-      4. $P(x)$ [equality and conjunctions, from 2.3.1, 2.3.2 and 2.3.3].
-   4. Case: $x \ne y.$
-      1. $x\langle z/y\rangle = x$ [Definition 2.5 and Lemma 1.4, part 3, from the case 2.4].
-      2. $\mathrm{Expr}(x)$ [Lemma 1.15, part 1, and Definition 2.1].
-      3. $P(x)$ [equality and conjunctions, from 2.4.1 and 2.4.2].
-   5. $P(x)$ [by $\curlyvee$ elimination on 2.2. Both cases end with this statement: 2.3.4 and 2.4.3].
-   6. $\bigwedge x\ P(x)$ [by $\bigwedge$ introduction, announced in 2.1].
-3. *Other single symbols.*
-   1. Let $i$ be any number, and let $q$ be any of the symbols $\mathsf U_i,$ $\mathsf c_i,$ $\mathsf r_i$ and $\mathsf{end}.$
-   2. $q\langle z/y\rangle = q$ [Definition 2.5].
-   3. $\mathrm{Expr}(q)$ [Lemma 1.15, part 1, and Definition 2.1].
-   4. $P(q)$ [equality and conjunctions, from 3.2 and 3.3].
-   5. $\bigwedge i\ (P(\mathsf U_i) \curlywedge P(\mathsf c_i) \curlywedge P(\mathsf r_i)) \curlywedge P(\mathsf{end})$ [by $\bigwedge$ introduction, announced in 3.1, and conjunctions, from 3.4 for each of the four symbols].
-4. *Applications.*
-   1. Let $d$ and $e$ be any expressions, and suppose that $P(d) \curlywedge P(e)$ (the induction hypothesis).
-   2. $(d\ e)\langle z/y\rangle = (d\langle z/y\rangle\ e\langle z/y\rangle)$ [Definition 2.5].
-   3. $\mathrm{Expr}((d\langle z/y\rangle\ e\langle z/y\rangle))$ [Lemma 1.15, part 1, and Definition 2.1, from the supposition 4.1].
-   4. $|(d\langle z/y\rangle\ e\langle z/y\rangle)| = 1 + |d\langle z/y\rangle | + |e\langle z/y\rangle | + 1 \curlywedge |(d\ e)| = 1 + |d| + |e| + 1$ [Lemma 1.9, part 3, and Definition 1.14].
-   5. $P((d\ e))$ [equality and conjunctions, from 4.2, 4.3, 4.4 and the supposition 4.1].
-   6. $P(d) \curlywedge P(e) \Rightarrow P((d\ e))$ [by $\Rightarrow$ introduction, which ends the supposition 4.1].
-   7. $\bigwedge d \bigwedge e\ (P(d) \curlywedge P(e) \Rightarrow P((d\ e)))$ [by $\bigwedge$ introduction, announced in 4.1].
-5. *Abstractions.*
-   1. Let $x$ be any variable, and $A$ and $d$ any expressions, and suppose that $P(A) \curlywedge P(d)$ (the induction hypothesis).
-   2. $|(\lambda x : A.\ d)| = 4 + |A| + 1 + |d| + 1$ [Lemma 1.9, part 3, and Definition 1.14].
-   3. $x = y \curlyvee x \ne y$ [Lemma 1.4, part 1, and Lemma 1.6, part 5].
-   4. Case: $x = y.$
-      1. $(\lambda x : A.\ d)\langle z/y\rangle = (\lambda x : A\langle z/y\rangle.\ d)$ [Definition 2.5 and Lemma 1.4, part 2, from the case 5.4].
-      2. $\mathrm{Expr}((\lambda x : A\langle z/y\rangle.\ d))$ [Lemma 1.15, part 1, and Definition 2.1, from the supposition 5.1].
-      3. $|(\lambda x : A\langle z/y\rangle.\ d)| = 4 + |A\langle z/y\rangle | + 1 + |d| + 1$ [Lemma 1.9, part 3, and Definition 1.14].
-      4. $P((\lambda x : A.\ d))$ [equality and conjunctions, from 5.2, 5.4.1, 5.4.2, 5.4.3 and the supposition 5.1].
-   5. Case: $x \ne y.$
-      1. $(\lambda x : A.\ d)\langle z/y\rangle = (\lambda x : A\langle z/y\rangle.\ d\langle z/y\rangle)$ [Definition 2.5 and Lemma 1.4, part 3, from the case 5.5].
-      2. $\mathrm{Expr}((\lambda x : A\langle z/y\rangle.\ d\langle z/y\rangle))$ [Lemma 1.15, part 1, and Definition 2.1, from the supposition 5.1].
-      3. $|(\lambda x : A\langle z/y\rangle.\ d\langle z/y\rangle)| = 4 + |A\langle z/y\rangle | + 1 + |d\langle z/y\rangle | + 1$ [Lemma 1.9, part 3, and Definition 1.14].
-      4. $P((\lambda x : A.\ d))$ [equality and conjunctions, from 5.2, 5.5.1, 5.5.2, 5.5.3 and the supposition 5.1].
-   6. $P((\lambda x : A.\ d))$ [by $\curlyvee$ elimination on 5.3. Both cases end with this statement: 5.4.4 and 5.5.4].
-   7. $P(A) \curlywedge P(d) \Rightarrow P((\lambda x : A.\ d))$ [by $\Rightarrow$ introduction, which ends the supposition 5.1].
-   8. $\bigwedge x \bigwedge A \bigwedge d\ (P(A) \curlywedge P(d) \Rightarrow P((\lambda x : A.\ d)))$ [by $\bigwedge$ introduction, announced in 5.1].
-6. *Function types.* The steps are those of 5, with $\Pi$ for $\lambda.$ They end with:
-   1. $\bigwedge x \bigwedge A \bigwedge d\ (P(A) \curlywedge P(d) \Rightarrow P((\Pi x : A.\ d)))$ [the steps 5.1 to 5.8, with $\Pi$ for $\lambda$].
-7. *Expressions with* $\mu.$ The steps are those of 5, with $\mu$ for $\lambda.$ They end with:
-   1. $\bigwedge x \bigwedge A \bigwedge d\ (P(A) \curlywedge P(d) \Rightarrow P((\mu x : A.\ d)))$ [the steps 5.1 to 5.8, with $\mu$ for $\lambda$].
-8. *Bar forms.*
-   1. Let $C$ and $B$ be any expressions, and suppose that $P(C) \curlywedge P(B)$ (the induction hypothesis).
-   2. $(C \mid B)\langle z/y\rangle = (C\langle z/y\rangle \mid B\langle z/y\rangle)$ [Definition 2.5].
-   3. $\mathrm{Expr}((C\langle z/y\rangle \mid B\langle z/y\rangle))$ [Lemma 1.15, part 1, and Definition 2.1, from the supposition 8.1].
-   4. $|(C\langle z/y\rangle \mid B\langle z/y\rangle)| = 2 + |C\langle z/y\rangle | + |B\langle z/y\rangle | + 1 \curlywedge |(C \mid B)| = 2 + |C| + |B| + 1$ [Lemma 1.9, part 3, and Definition 1.14].
-   5. $P((C \mid B))$ [equality and conjunctions, from 8.2, 8.3, 8.4 and the supposition 8.1].
-   6. $P(C) \curlywedge P(B) \Rightarrow P((C \mid B))$ [by $\Rightarrow$ introduction, which ends the supposition 8.1].
-   7. $\bigwedge C \bigwedge B\ (P(C) \curlywedge P(B) \Rightarrow P((C \mid B)))$ [by $\bigwedge$ introduction, announced in 8.1].
-9. $\bigwedge b\ P(b)$ [induction on expressions, from 2.6, 3.5, 4.7, 5.8, 6.1, 7.1 and 8.7].
-10. $\bigwedge y \bigwedge z \bigwedge b\ P(b)$ [by $\bigwedge$ introduction, announced in 1, from 9]. ∎
+1 *Variables.*
+
+> 2 **Any** variable $x.$
+>
+> 3 $x = y \curlyvee x \ne y$ [Lemma 1.4, part 1, and Lemma 1.6, part 5].
+>
+> > 4 **Case** $x = y.$
+> >
+> > 5 $x\langle z/y\rangle = z$ [Definition 2.5 and Lemma 1.4, part 2, from the case 4].
+> >
+> > 6 $\mathrm{Expr}(z)$ [Lemma 1.15, part 1, and Definition 2.1].
+> >
+> > 7 $|z| = 1 \curlywedge |x| = 1$ [Definition 1.14, twice].
+> >
+> > 8 $P(x)$ [equality, then $\curlywedge$ introduction, from 5, 6 and 7].
+>
+> > 9 **Case** $x \ne y.$
+> >
+> > 10 $x\langle z/y\rangle = x$ [Definition 2.5 and Lemma 1.4, part 3, from the case 9].
+> >
+> > 11 $\mathrm{Expr}(x)$ [Lemma 1.15, part 1, and Definition 2.1].
+> >
+> > 12 $P(x)$ [equality, then $\curlywedge$ introduction, from 10 and 11].
+>
+> 13 $P(x)$ [by $\curlyvee$ elimination on 3, which ends 4 and 9].
+
+14 $\bigwedge x\ P(x)$ [by $\bigwedge$ introduction, which ends 2].
+
+15 *Other single symbols.*
+
+> 16 **Any** number $i$ and any $q$ of the symbols $\mathsf U_i,$ $\mathsf c_i,$ $\mathsf r_i$ and $\mathsf{end}.$
+>
+> 17 $q\langle z/y\rangle = q$ [Definition 2.5].
+>
+> 18 $\mathrm{Expr}(q)$ [Lemma 1.15, part 1, and Definition 2.1].
+>
+> 19 $P(q)$ [equality, then $\curlywedge$ introduction, from 17 and 18].
+
+20 $\bigwedge i\ P(\mathsf U_i),$ $\bigwedge i\ P(\mathsf c_i),$ $\bigwedge i\ P(\mathsf r_i)$ and $P(\mathsf{end})$ [by $\bigwedge$ introduction, which ends 16].
+
+21 *Applications.*
+
+> 22 **Any** expressions $d$ and $e.$
+>
+> > 23 **Suppose** $P(d) \curlywedge P(e)$ (the induction hypothesis).
+> >
+> > 24 $(d\ e)\langle z/y\rangle = (d\langle z/y\rangle\ e\langle z/y\rangle)$ [Definition 2.5].
+> >
+> > 25 $\mathrm{Expr}((d\langle z/y\rangle\ e\langle z/y\rangle))$ [Lemma 1.15, part 1, and Definition 2.1, from the supposition 23].
+> >
+> > 26 $|(d\langle z/y\rangle\ e\langle z/y\rangle)| = 1 + |d\langle z/y\rangle | + |e\langle z/y\rangle | + 1 \curlywedge |(d\ e)| = 1 + |d| + |e| + 1$ [Lemma 1.9, part 3, and Definition 1.14].
+> >
+> > 27 $P((d\ e))$ [equality, then $\curlywedge$ introduction, from 24, 25, 26 and the supposition 23].
+>
+> 28 $P(d) \curlywedge P(e) \Rightarrow P((d\ e))$ [by $\Rightarrow$ introduction, which ends 23].
+
+29 $\bigwedge d \bigwedge e\ (P(d) \curlywedge P(e) \Rightarrow P((d\ e)))$ [by $\bigwedge$ introduction, which ends 22].
+
+30 *Abstractions.*
+
+> 31 **Any** variable $x$ and any expressions $A$ and $d.$
+>
+> > 32 **Suppose** $P(A) \curlywedge P(d)$ (the induction hypothesis).
+> >
+> > 33 $|(\lambda x : A.\ d)| = 4 + |A| + 1 + |d| + 1$ [Lemma 1.9, part 3, and Definition 1.14].
+> >
+> > 34 $x = y \curlyvee x \ne y$ [Lemma 1.4, part 1, and Lemma 1.6, part 5].
+> >
+> > > 35 **Case** $x = y.$
+> > >
+> > > 36 $(\lambda x : A.\ d)\langle z/y\rangle = (\lambda x : A\langle z/y\rangle.\ d)$ [Definition 2.5 and Lemma 1.4, part 2, from the case 35].
+> > >
+> > > 37 $\mathrm{Expr}((\lambda x : A\langle z/y\rangle.\ d))$ [Lemma 1.15, part 1, and Definition 2.1, from the supposition 32].
+> > >
+> > > 38 $|(\lambda x : A\langle z/y\rangle.\ d)| = 4 + |A\langle z/y\rangle | + 1 + |d| + 1$ [Lemma 1.9, part 3, and Definition 1.14].
+> > >
+> > > 39 $P((\lambda x : A.\ d))$ [equality, then $\curlywedge$ introduction, from 33, 36, 37, 38 and the supposition 32].
+> >
+> > > 40 **Case** $x \ne y.$
+> > >
+> > > 41 $(\lambda x : A.\ d)\langle z/y\rangle = (\lambda x : A\langle z/y\rangle.\ d\langle z/y\rangle)$ [Definition 2.5 and Lemma 1.4, part 3, from the case 40].
+> > >
+> > > 42 $\mathrm{Expr}((\lambda x : A\langle z/y\rangle.\ d\langle z/y\rangle))$ [Lemma 1.15, part 1, and Definition 2.1, from the supposition 32].
+> > >
+> > > 43 $|(\lambda x : A\langle z/y\rangle.\ d\langle z/y\rangle)| = 4 + |A\langle z/y\rangle | + 1 + |d\langle z/y\rangle | + 1$ [Lemma 1.9, part 3, and Definition 1.14].
+> > >
+> > > 44 $P((\lambda x : A.\ d))$ [equality, then $\curlywedge$ introduction, from 33, 41, 42, 43 and the supposition 32].
+> >
+> > 45 $P((\lambda x : A.\ d))$ [by $\curlyvee$ elimination on 34, which ends 35 and 40].
+>
+> 46 $P(A) \curlywedge P(d) \Rightarrow P((\lambda x : A.\ d))$ [by $\Rightarrow$ introduction, which ends 32].
+
+47 $\bigwedge x \bigwedge A \bigwedge d\ (P(A) \curlywedge P(d) \Rightarrow P((\lambda x : A.\ d)))$ [by $\bigwedge$ introduction, which ends 31].
+
+48 *Function types.* The steps are those for abstractions, with $\Pi$ for $\lambda.$ They end with:
+
+49 $\bigwedge x \bigwedge A \bigwedge d\ (P(A) \curlywedge P(d) \Rightarrow P((\Pi x : A.\ d)))$ [the steps 31 to 47, with $\Pi$ for $\lambda$].
+
+50 *Expressions with* $\mu.$ The steps are those for abstractions, with $\mu$ for $\lambda.$ They end with:
+
+51 $\bigwedge x \bigwedge A \bigwedge d\ (P(A) \curlywedge P(d) \Rightarrow P((\mu x : A.\ d)))$ [the steps 31 to 47, with $\mu$ for $\lambda$].
+
+52 *Bar forms.*
+
+> 53 **Any** expressions $C$ and $B.$
+>
+> > 54 **Suppose** $P(C) \curlywedge P(B)$ (the induction hypothesis).
+> >
+> > 55 $(C \mid B)\langle z/y\rangle = (C\langle z/y\rangle \mid B\langle z/y\rangle)$ [Definition 2.5].
+> >
+> > 56 $\mathrm{Expr}((C\langle z/y\rangle \mid B\langle z/y\rangle))$ [Lemma 1.15, part 1, and Definition 2.1, from the supposition 54].
+> >
+> > 57 $|(C\langle z/y\rangle \mid B\langle z/y\rangle)| = 2 + |C\langle z/y\rangle | + |B\langle z/y\rangle | + 1 \curlywedge |(C \mid B)| = 2 + |C| + |B| + 1$ [Lemma 1.9, part 3, and Definition 1.14].
+> >
+> > 58 $P((C \mid B))$ [equality, then $\curlywedge$ introduction, from 55, 56, 57 and the supposition 54].
+>
+> 59 $P(C) \curlywedge P(B) \Rightarrow P((C \mid B))$ [by $\Rightarrow$ introduction, which ends 54].
+
+60 $\bigwedge C \bigwedge B\ (P(C) \curlywedge P(B) \Rightarrow P((C \mid B)))$ [by $\bigwedge$ introduction, which ends 53].
+
+61 $\bigwedge b\ P(b)$ [induction on expressions, from 14, 20, 29, 47, 49, 51 and 60].
+
+62 $\bigwedge y \bigwedge z \bigwedge b\ P(b)$ [by $\bigwedge$ introduction, which ends the scope of $y$ and $z$]. ∎
 
 **The problem that substitution has to solve.** To substitute $c$ for $x$ in $a$ means to put $c$ in
 place of $x$ wherever $x$ is free in $a.$ But if we do only this, a variable that is free in $c$ can
@@ -959,98 +1310,209 @@ $\mathsf v_2.$
 
 **Lemma 2.6 (substitution).** $\mathrm{Expr}(a[c/x]),$ for expressions $a$ and $c.$
 
-*Proof.* $Q(n)$ is $\bigwedge a\ (|a| \le n \Rightarrow \mathrm{Expr}(a[c/x])).$
+*Proof.* $Q(n)$ is $\bigwedge a\ (|a| \le n \Rightarrow \mathrm{Expr}(a[c/x])).$ Let $x$ be any variable and $c$ any
+expression. The proof is by Induction on $n$ for the property $Q(n).$
 
-1. Let $x$ be any variable and $c$ any expression. We use Induction on $n$ for the property $Q(n).$
-2. *Base.*
-   1. Let $a$ be any expression, and suppose that $|a| \le 0.$
-   2. $\bigvee p \bigvee s\ a = p\ s$ [Lemma 1.15, part 2, and Definition 2.1]. Take such $p$ and $s.$
-   3. $|p\ s| = |s| + 1$ [Definition 1.14].
-   4. $|s| + 1 \le 0$ [equality, from 2.2, 2.3 and the supposition 2.1].
-   5. $|s| < 0$ [Definition 1.10, from 2.4].
-   6. $\sim\negthinspace (|s| < 0)$ [Lemma 1.3, part 7, with $|s|$ for $k$].
-   7. $\sharp$ [by $\Rightarrow$ elimination, from 2.6 and 2.5].
-   8. $\mathrm{Expr}(a[c/x])$ [by $\sharp$ elimination, from 2.7].
-   9. $\mathrm{Expr}(a[c/x])$ [by $\bigvee$ elimination, which ends the choice in 2.2, from 2.8. The letters $p$ and $s$ are not free in this statement].
-   10. $|a| \le 0 \Rightarrow \mathrm{Expr}(a[c/x])$ [by $\Rightarrow$ introduction, which ends the supposition 2.1].
-   11. $Q(0)$ [by $\bigwedge$ introduction, announced in 2.1].
-3. *Step.*
-   1. Let $n$ be any number, and suppose that $Q(n)$ (the induction hypothesis).
-   2. Let $a$ be any expression, and suppose that $|a| \le n + 1.$
-   3. We show that $\bigwedge e\ (|e| < |a| \Rightarrow \mathrm{Expr}(e[c/x])).$
-      1. Let $e$ be any expression, and suppose that $|e| < |a|.$
-      2. $|e| + 1 \le |a|$ [Definition 1.10, from the supposition 3.3.1].
-      3. $|e| + 1 \le n + 1$ [Lemma 1.3, part 2, from 3.3.2 and the supposition 3.2].
-      4. $|e| \le n$ [Lemma 1.3, part 3, from 3.3.3].
-      5. $\mathrm{Expr}(e[c/x])$ [the supposition 3.1, with $e$ for $a,$ from 3.3.4].
-      6. $|e| < |a| \Rightarrow \mathrm{Expr}(e[c/x])$ [by $\Rightarrow$ introduction, which ends the supposition 3.3.1].
-      7. $\bigwedge e\ (|e| < |a| \Rightarrow \mathrm{Expr}(e[c/x]))$ [by $\bigwedge$ introduction, announced in 3.3.1].
-   4. $\mathrm{Free}(x, a) \curlyvee \sim\negthinspace \mathrm{Free}(x, a)$ [Lemma 1.4, part 1, because this is decidable (§2.6)].
-   5. Case: $\mathrm{Free}(x, a).$
-      1. $\bigvee y\ a = y \curlyvee \bigvee i\ a = \mathsf U_i \curlyvee \bigvee j\ a = \mathsf c_j \curlyvee \bigvee j\ a = \mathsf r_j \curlyvee a = \mathsf{end} \curlyvee \bigvee d \bigvee e\ a = (d\ e) \curlyvee \bigvee C \bigvee B\ a = (C \mid B) \curlyvee \bigvee y \bigvee A \bigvee b\ a = (\lambda y : A.\ b) \curlyvee \bigvee y \bigvee A \bigvee b\ a = (\Pi y : A.\ b) \curlyvee \bigvee y \bigvee A \bigvee b\ a = (\mu y : A.\ b)$ [Lemma 1.15, part 2, and Definition 2.1].
-      2. Case: $\bigvee y\ a = y.$ Take such a $y.$
-         1. $y = x$ [Definition 2.4, from the case 3.5 and the case 3.5.2].
-         2. $a[c/x] = c$ [Definition 2.6 and equality, from 3.5.2.1, the case 3.5 and the case 3.5.2].
-         3. $\mathrm{Expr}(a[c/x])$ [equality, from 3.5.2.2 and 1].
-         4. $\mathrm{Expr}(a[c/x])$ [by $\bigvee$ elimination, which ends the choice in 3.5.2, from 3.5.2.3. The letter $y$ is not free in this statement].
-      3. Case: $\bigvee i\ a = \mathsf U_i.$ Take such an $i.$
-         1. $\sim\negthinspace \mathrm{Free}(x, a)$ [Definition 2.4 and equality, from the case 3.5.3].
-         2. $\sharp$ [by $\Rightarrow$ elimination, from 3.5.3.1 and the case 3.5].
-         3. $\mathrm{Expr}(a[c/x])$ [by $\sharp$ elimination, from 3.5.3.2].
-         4. $\mathrm{Expr}(a[c/x])$ [by $\bigvee$ elimination, which ends the choice in 3.5.3, from 3.5.3.3. The letter $i$ is not free in this statement].
-      4. Case: $\bigvee d \bigvee e\ a = (d\ e).$ Take such $d$ and $e.$
-         1. $|d| < |a| \curlywedge |e| < |a|$ [Lemma 1.9, part 3, Definition 1.14 and Definition 1.10, from the case 3.5.4].
-         2. $\mathrm{Expr}(d[c/x]) \curlywedge \mathrm{Expr}(e[c/x])$ [from 3.3.7, twice, and 3.5.4.1].
-         3. $a[c/x] = (d[c/x]\ e[c/x])$ [Definition 2.6, from the case 3.5 and the case 3.5.4].
-         4. $\mathrm{Expr}(a[c/x])$ [Lemma 1.15, part 1, Definition 2.1 and equality, from 3.5.4.2 and 3.5.4.3].
-         5. $\mathrm{Expr}(a[c/x])$ [by $\bigvee$ elimination, which ends the choice in 3.5.4, from 3.5.4.4. The letters $d$ and $e$ are not free in this statement].
-      5. Case: $\bigvee y \bigvee A \bigvee b\ a = (\lambda y : A.\ b).$ Take such $y,$ $A$ and $b.$
-         1. $|A| < |a| \curlywedge |b| < |a|$ [Lemma 1.9, part 3, Definition 1.14 and Definition 1.10, from the case 3.5.5].
-         2. $\mathrm{Expr}(A[c/x]) \curlywedge \mathrm{Expr}(b[c/x])$ [from 3.3.7, twice, and 3.5.5.1].
-         3. $y = x \curlyvee \sim\negthinspace \mathrm{Free}(x, b) \curlyvee \sim\negthinspace (y = x \curlyvee \sim\negthinspace \mathrm{Free}(x, b))$ [Lemma 1.4, part 1, because this is decidable (Definition 2.6)].
-         4. Case: $y = x \curlyvee \sim\negthinspace \mathrm{Free}(x, b).$
-            1. $a[c/x] = (\lambda y : A[c/x].\ b)$ [Definition 2.6 and Lemma 1.4, part 2, from the case 3.5, the case 3.5.5 and the case 3.5.5.4].
-            2. $\mathrm{Expr}(a[c/x])$ [Lemma 1.15, part 1, Definition 2.1 and equality, from 3.5.5.4.1, 3.5.5.2 and the case 3.5.5].
-         5. Case: $\sim\negthinspace (y = x \curlyvee \sim\negthinspace \mathrm{Free}(x, b)).$
-            1. $\sim\negthinspace \mathrm{Free}(y, c) \curlyvee \sim\sim\negthinspace \mathrm{Free}(y, c)$ [Lemma 1.4, part 1, because this is decidable (Definition 2.6)].
-            2. Case: $\sim\negthinspace \mathrm{Free}(y, c).$
-               1. $a[c/x] = (\lambda y : A[c/x].\ b[c/x])$ [Definition 2.6 and Lemma 1.4, from the case 3.5, the case 3.5.5, the case 3.5.5.5 and the case 3.5.5.5.2].
-               2. $\mathrm{Expr}(a[c/x])$ [Lemma 1.15, part 1, Definition 2.1 and equality, from 3.5.5.5.2.1 and 3.5.5.2].
-            3. Case: $\sim\sim\negthinspace \mathrm{Free}(y, c).$
-               1. $\bigvee z\ z = \mathsf v_{\mathrm{new}(b\ c)}$ [equality and $\bigvee$ introduction, with $\mathsf v_n$ for $z,$ where $n$ is $\mathrm{new}(b\ c)$]. Take such a $z.$
-               2. $a[c/x] = (\lambda z : A[c/x].\ b\langle z/y\rangle[c/x])$ [Definition 2.6 and Lemma 1.4, part 3, from the case 3.5, the case 3.5.5, the case 3.5.5.5, the case 3.5.5.5.3 and 3.5.5.5.3.1].
-               3. $\mathrm{Expr}(b\langle z/y\rangle) \curlywedge |b\langle z/y\rangle | = |b|$ [Lemma 2.5, from the case 3.5.5].
-               4. $|b\langle z/y\rangle | < |a|$ [equality, from 3.5.5.1 and 3.5.5.5.3.3].
-               5. $\mathrm{Expr}(b\langle z/y\rangle[c/x])$ [from 3.3.7, with $b\langle z/y\rangle$ for $e,$ from 3.5.5.5.3.3 and 3.5.5.5.3.4].
-               6. $\mathrm{Expr}(a[c/x])$ [Lemma 1.15, part 1, Definition 2.1 and equality, from 3.5.5.5.3.2, 3.5.5.2 and 3.5.5.5.3.5].
-               7. $\mathrm{Expr}(a[c/x])$ [by $\bigvee$ elimination, which ends the choice in 3.5.5.5.3.1, from 3.5.5.5.3.6. The letter $z$ is not free in this statement].
-            4. $\mathrm{Expr}(a[c/x])$ [by $\curlyvee$ elimination on 3.5.5.5.1. Both cases end with this statement: 3.5.5.5.2.2 and 3.5.5.5.3.7].
-         6. $\mathrm{Expr}(a[c/x])$ [by $\curlyvee$ elimination on 3.5.5.3. Both cases end with this statement: 3.5.5.4.2 and 3.5.5.5.4].
-         7. $\mathrm{Expr}(a[c/x])$ [by $\bigvee$ elimination, which ends the choice in 3.5.5, from 3.5.5.6. The letters $y,$ $A$ and $b$ are not free in this statement].
-      6. Case: $\bigvee y \bigvee A \bigvee b\ a = (\Pi y : A.\ b).$
-         1. $\mathrm{Expr}(a[c/x])$ [the steps 3.5.5.1 to 3.5.5.7, with $\Pi$ for $\lambda$].
-      7. Case: $\bigvee j\ a = \mathsf c_j.$
-         1. $\mathrm{Expr}(a[c/x])$ [the steps 3.5.3.1 to 3.5.3.4, with $\mathsf c_j$ for $\mathsf U_i$].
-      8. Case: $\bigvee j\ a = \mathsf r_j.$
-         1. $\mathrm{Expr}(a[c/x])$ [the steps 3.5.3.1 to 3.5.3.4, with $\mathsf r_j$ for $\mathsf U_i$].
-      9. Case: $a = \mathsf{end}.$
-         1. $\mathrm{Expr}(a[c/x])$ [the steps 3.5.3.1 to 3.5.3.3, with $\mathsf{end}$ for $\mathsf U_i$].
-      10. Case: $\bigvee C \bigvee B\ a = (C \mid B).$
-          1. $\mathrm{Expr}(a[c/x])$ [the steps 3.5.4.1 to 3.5.4.5, with $C$ and $B$ for $d$ and $e,$ and $(C \mid B)$ for $(d\ e)$].
-      11. Case: $\bigvee y \bigvee A \bigvee b\ a = (\mu y : A.\ b).$
-          1. $\mathrm{Expr}(a[c/x])$ [the steps 3.5.5.1 to 3.5.5.7, with $\mu$ for $\lambda$].
-      12. $\mathrm{Expr}(a[c/x])$ [by $\curlyvee$ elimination on 3.5.1. All cases end with this statement: 3.5.2.4, 3.5.3.4, 3.5.4.5, 3.5.5.7, 3.5.6.1, 3.5.7.1, 3.5.8.1, 3.5.9.1, 3.5.10.1 and 3.5.11.1].
-   6. Case: $\sim\negthinspace \mathrm{Free}(x, a).$
-      1. $a[c/x] = a$ [Definition 2.6, from the case 3.6].
-      2. $\mathrm{Expr}(a[c/x])$ [equality, from 3.6.1 and 3.2].
-   7. $\mathrm{Expr}(a[c/x])$ [by $\curlyvee$ elimination on 3.4. Both cases end with this statement: 3.5.12 and 3.6.2].
-   8. $|a| \le n + 1 \Rightarrow \mathrm{Expr}(a[c/x])$ [by $\Rightarrow$ introduction, which ends the supposition 3.2].
-   9. $Q(n + 1)$ [by $\bigwedge$ introduction, announced in 3.2].
-   10. $Q(n) \Rightarrow Q(n + 1)$ [by $\Rightarrow$ introduction, which ends the supposition 3.1].
-   11. $\bigwedge n\ (Q(n) \Rightarrow Q(n + 1))$ [by $\bigwedge$ introduction, announced in 3.1].
-4. $\bigwedge n\ Q(n)$ [Induction on numbers (§1.1), from 2.11 and 3.11].
-5. Let $a$ be any expression.
-6. $|a| \le |a|$ [Lemma 1.3, part 1, with $|a|$ for $k$].
-7. $\mathrm{Expr}(a[c/x])$ [from 4, with $|a|$ for $n,$ and from 5 and 6].
-8. $\bigwedge a\ \mathrm{Expr}(a[c/x])$ [by $\bigwedge$ introduction, announced in 5].
-9. $\bigwedge x \bigwedge c \bigwedge a\ \mathrm{Expr}(a[c/x])$ [by $\bigwedge$ introduction, announced in 1]. ∎
+1 *Base.*
+
+> 2 **Any** expression $a.$
+>
+> > 3 **Suppose** $|a| \le 0.$
+> >
+> > 4 $\bigvee p \bigvee s\ a = p\ s$ [Lemma 1.15, part 2, and Definition 2.1].
+> >
+> > > 5 **Some** $p$ and $s$ such that $a = p\ s.$
+> > >
+> > > 6 $|p\ s| = |s| + 1$ [Definition 1.14].
+> > >
+> > > 7 $|s| + 1 \le 0$ [equality, from the choice in 5, 6 and the supposition 3].
+> > >
+> > > 8 $|s| < 0$ [Definition 1.10, from 7].
+> > >
+> > > 9 $\sim\negthinspace (|s| < 0)$ [Lemma 1.3, part 7, with $|s|$ for $k$].
+> > >
+> > > 10 $\sharp$ [by $\Rightarrow$ elimination, from 9 and 8].
+> > >
+> > > 11 $\mathrm{Expr}(a[c/x])$ [by $\sharp$ elimination, from 10].
+> >
+> > 12 $\mathrm{Expr}(a[c/x])$ [by $\bigvee$ elimination on 4, twice, which ends 5. The letters $p$ and $s$ are not free in this statement].
+>
+> 13 $|a| \le 0 \Rightarrow \mathrm{Expr}(a[c/x])$ [by $\Rightarrow$ introduction, which ends 3].
+
+14 $Q(0)$ [by $\bigwedge$ introduction, which ends 2].
+
+15 *Step.*
+
+> 16 **Any** number $n.$
+>
+> > 17 **Suppose** $Q(n)$ (the induction hypothesis).
+> >
+> > > 18 **Any** expression $a.$
+> > >
+> > > > 19 **Suppose** $|a| \le n + 1.$
+> > > >
+> > > > 20 We show that $\bigwedge e\ (|e| < |a| \Rightarrow \mathrm{Expr}(e[c/x])).$
+> > > >
+> > > > > 21 **Any** expression $e.$
+> > > > >
+> > > > > > 22 **Suppose** $|e| < |a|.$
+> > > > > >
+> > > > > > 23 $|e| + 1 \le |a|$ [Definition 1.10, from the supposition 22].
+> > > > > >
+> > > > > > 24 $|e| + 1 \le n + 1$ [Lemma 1.3, part 2, from 23 and the supposition 19].
+> > > > > >
+> > > > > > 25 $|e| \le n$ [Lemma 1.3, part 3, from left to right, from 24].
+> > > > > >
+> > > > > > 26 $\mathrm{Expr}(e[c/x])$ [by $\bigwedge$ elimination, with $e$ for $a,$ from the supposition 17 and 25].
+> > > > >
+> > > > > 27 $|e| < |a| \Rightarrow \mathrm{Expr}(e[c/x])$ [by $\Rightarrow$ introduction, which ends 22].
+> > > >
+> > > > 28 $\bigwedge e\ (|e| < |a| \Rightarrow \mathrm{Expr}(e[c/x]))$ [by $\bigwedge$ introduction, which ends 21].
+> > > >
+> > > > 29 $\mathrm{Free}(x, a) \curlyvee \sim\negthinspace \mathrm{Free}(x, a)$ [Lemma 1.4, part 1, because this is decidable (§2.6)].
+> > > >
+> > > > > 30 **Case** $\mathrm{Free}(x, a).$
+> > > > >
+> > > > > 31 $\bigvee y\ a = y \curlyvee \bigvee i\ a = \mathsf U_i \curlyvee \bigvee j\ a = \mathsf c_j \curlyvee \bigvee j\ a = \mathsf r_j \curlyvee a = \mathsf{end} \curlyvee \bigvee d \bigvee e\ a = (d\ e) \curlyvee \bigvee C \bigvee B\ a = (C \mid B) \curlyvee \bigvee y \bigvee A \bigvee b\ a = (\lambda y : A.\ b) \curlyvee \bigvee y \bigvee A \bigvee b\ a = (\Pi y : A.\ b) \curlyvee \bigvee y \bigvee A \bigvee b\ a = (\mu y : A.\ b)$ [Lemma 1.15, part 2, and Definition 2.1].
+> > > > >
+> > > > > > 32 **Case** $\bigvee y\ a = y.$
+> > > > > >
+> > > > > > > 33 **Some** $y$ such that $a = y.$
+> > > > > > >
+> > > > > > > 34 $y = x$ [Definition 2.4, from the case 30 and the choice in 33].
+> > > > > > >
+> > > > > > > 35 $a[c/x] = c$ [Definition 2.6, then equality, from 34, the case 30 and the choice in 33].
+> > > > > > >
+> > > > > > > 36 $\mathrm{Expr}(a[c/x])$ [equality, from 35 and the introduction of the letters].
+> > > > > >
+> > > > > > 37 $\mathrm{Expr}(a[c/x])$ [by $\bigvee$ elimination on the case 32, which ends 33. The letter $y$ is not free in this statement].
+> > > > >
+> > > > > > 38 **Case** $\bigvee i\ a = \mathsf U_i.$
+> > > > > >
+> > > > > > > 39 **Some** $i$ such that $a = \mathsf U_i.$
+> > > > > > >
+> > > > > > > 40 $\sim\negthinspace \mathrm{Free}(x, a)$ [Definition 2.4, then equality, from the choice in 39].
+> > > > > > >
+> > > > > > > 41 $\sharp$ [by $\Rightarrow$ elimination, from 40 and the case 30].
+> > > > > > >
+> > > > > > > 42 $\mathrm{Expr}(a[c/x])$ [by $\sharp$ elimination, from 41].
+> > > > > >
+> > > > > > 43 $\mathrm{Expr}(a[c/x])$ [by $\bigvee$ elimination on the case 38, which ends 39. The letter $i$ is not free in this statement].
+> > > > >
+> > > > > > 44 **Case** $\bigvee d \bigvee e\ a = (d\ e).$
+> > > > > >
+> > > > > > > 45 **Some** $d$ and $e$ such that $a = (d\ e).$
+> > > > > > >
+> > > > > > > 46 $|d| < |a| \curlywedge |e| < |a|$ [Lemma 1.9, part 3, Definition 1.14 and Definition 1.10, from the choice in 45].
+> > > > > > >
+> > > > > > > 47 $\mathrm{Expr}(d[c/x]) \curlywedge \mathrm{Expr}(e[c/x])$ [by $\bigwedge$ elimination, from 28, twice, and 46].
+> > > > > > >
+> > > > > > > 48 $a[c/x] = (d[c/x]\ e[c/x])$ [Definition 2.6, from the case 30 and the choice in 45].
+> > > > > > >
+> > > > > > > 49 $\mathrm{Expr}(a[c/x])$ [Lemma 1.15, part 1, Definition 2.1, then equality, from 47 and 48].
+> > > > > >
+> > > > > > 50 $\mathrm{Expr}(a[c/x])$ [by $\bigvee$ elimination on the case 44, twice, which ends 45. The letters $d$ and $e$ are not free in this statement].
+> > > > >
+> > > > > > 51 **Case** $\bigvee y \bigvee A \bigvee b\ a = (\lambda y : A.\ b).$
+> > > > > >
+> > > > > > > 52 **Some** $y,$ $A$ and $b$ such that $a = (\lambda y : A.\ b).$
+> > > > > > >
+> > > > > > > 53 $|A| < |a| \curlywedge |b| < |a|$ [Lemma 1.9, part 3, Definition 1.14 and Definition 1.10, from the choice in 52].
+> > > > > > >
+> > > > > > > 54 $\mathrm{Expr}(A[c/x]) \curlywedge \mathrm{Expr}(b[c/x])$ [by $\bigwedge$ elimination, from 28, twice, and 53].
+> > > > > > >
+> > > > > > > 55 $y = x \curlyvee \sim\negthinspace \mathrm{Free}(x, b) \curlyvee \sim\negthinspace (y = x \curlyvee \sim\negthinspace \mathrm{Free}(x, b))$ [Lemma 1.4, part 1, because this is decidable (Definition 2.6)].
+> > > > > > >
+> > > > > > > > 56 **Case** $y = x \curlyvee \sim\negthinspace \mathrm{Free}(x, b).$
+> > > > > > > >
+> > > > > > > > 57 $a[c/x] = (\lambda y : A[c/x].\ b)$ [Definition 2.6 and Lemma 1.4, part 2, from the case 30, the choice in 52 and the case 56].
+> > > > > > > >
+> > > > > > > > 58 $\mathrm{Expr}(a[c/x])$ [Lemma 1.15, part 1, Definition 2.1, then equality, from 57, 54 and the choice in 52].
+> > > > > > >
+> > > > > > > > 59 **Case** $\sim\negthinspace (y = x \curlyvee \sim\negthinspace \mathrm{Free}(x, b)).$
+> > > > > > > >
+> > > > > > > > 60 $\sim\negthinspace \mathrm{Free}(y, c) \curlyvee \sim\sim\negthinspace \mathrm{Free}(y, c)$ [Lemma 1.4, part 1, because this is decidable (Definition 2.6)].
+> > > > > > > >
+> > > > > > > > > 61 **Case** $\sim\negthinspace \mathrm{Free}(y, c).$
+> > > > > > > > >
+> > > > > > > > > 62 $a[c/x] = (\lambda y : A[c/x].\ b[c/x])$ [Definition 2.6 and Lemma 1.4, from the case 30, the choice in 52, the case 59 and the case 61].
+> > > > > > > > >
+> > > > > > > > > 63 $\mathrm{Expr}(a[c/x])$ [Lemma 1.15, part 1, Definition 2.1, then equality, from 62 and 54].
+> > > > > > > >
+> > > > > > > > > 64 **Case** $\sim\sim\negthinspace \mathrm{Free}(y, c).$
+> > > > > > > > >
+> > > > > > > > > 65 $\bigvee z\ z = \mathsf v_{\mathrm{new}(b\ c)}$ [equality, then $\bigvee$ introduction, with $\mathsf v_n$ for $z,$ where $n$ is $\mathrm{new}(b\ c)$].
+> > > > > > > > >
+> > > > > > > > > > 66 **Some** $z$ such that $z = \mathsf v_{\mathrm{new}(b\ c)}.$
+> > > > > > > > > >
+> > > > > > > > > > 67 $a[c/x] = (\lambda z : A[c/x].\ b\langle z/y\rangle[c/x])$ [Definition 2.6 and Lemma 1.4, part 3, from the case 30, the choice in 52, the case 59, the case 64 and the choice in 66].
+> > > > > > > > > >
+> > > > > > > > > > 68 $\mathrm{Expr}(b\langle z/y\rangle) \curlywedge |b\langle z/y\rangle | = |b|$ [Lemma 2.5, from the choice in 52].
+> > > > > > > > > >
+> > > > > > > > > > 69 $|b\langle z/y\rangle | < |a|$ [equality, from 53 and 68].
+> > > > > > > > > >
+> > > > > > > > > > 70 $\mathrm{Expr}(b\langle z/y\rangle[c/x])$ [by $\bigwedge$ elimination, from 28, with $b\langle z/y\rangle$ for $e,$ from 68 and 69].
+> > > > > > > > > >
+> > > > > > > > > > 71 $\mathrm{Expr}(a[c/x])$ [Lemma 1.15, part 1, Definition 2.1, then equality, from 67, 54 and 70].
+> > > > > > > > >
+> > > > > > > > > 72 $\mathrm{Expr}(a[c/x])$ [by $\bigvee$ elimination on 65, which ends 66. The letter $z$ is not free in this statement].
+> > > > > > > >
+> > > > > > > > 73 $\mathrm{Expr}(a[c/x])$ [by $\curlyvee$ elimination on 60, which ends 61 and 64].
+> > > > > > >
+> > > > > > > 74 $\mathrm{Expr}(a[c/x])$ [by $\curlyvee$ elimination on 55, which ends 56 and 59].
+> > > > > >
+> > > > > > 75 $\mathrm{Expr}(a[c/x])$ [by $\bigvee$ elimination on the case 51, three times, which ends 52. The letters $y,$ $A$ and $b$ are not free in this statement].
+> > > > >
+> > > > > > 76 **Case** $\bigvee y \bigvee A \bigvee b\ a = (\Pi y : A.\ b).$
+> > > > > >
+> > > > > > 77 $\mathrm{Expr}(a[c/x])$ [the steps 53 to 75, with $\Pi$ for $\lambda$].
+> > > > >
+> > > > > > 78 **Case** $\bigvee j\ a = \mathsf c_j.$
+> > > > > >
+> > > > > > 79 $\mathrm{Expr}(a[c/x])$ [the steps 40 to 43, with $\mathsf c_j$ for $\mathsf U_i$].
+> > > > >
+> > > > > > 80 **Case** $\bigvee j\ a = \mathsf r_j.$
+> > > > > >
+> > > > > > 81 $\mathrm{Expr}(a[c/x])$ [the steps 40 to 43, with $\mathsf r_j$ for $\mathsf U_i$].
+> > > > >
+> > > > > > 82 **Case** $a = \mathsf{end}.$
+> > > > > >
+> > > > > > 83 $\mathrm{Expr}(a[c/x])$ [the steps 40 to 42, with $\mathsf{end}$ for $\mathsf U_i$].
+> > > > >
+> > > > > > 84 **Case** $\bigvee C \bigvee B\ a = (C \mid B).$
+> > > > > >
+> > > > > > 85 $\mathrm{Expr}(a[c/x])$ [the steps 46 to 50, with $C$ and $B$ for $d$ and $e,$ and $(C \mid B)$ for $(d\ e)$].
+> > > > >
+> > > > > > 86 **Case** $\bigvee y \bigvee A \bigvee b\ a = (\mu y : A.\ b).$
+> > > > > >
+> > > > > > 87 $\mathrm{Expr}(a[c/x])$ [the steps 53 to 75, with $\mu$ for $\lambda$].
+> > > > >
+> > > > > 88 $\mathrm{Expr}(a[c/x])$ [by $\curlyvee$ elimination on 31, nine times, which ends 32, 38, 44, 51, 76, 78, 80, 82, 84 and 86].
+> > > >
+> > > > > 89 **Case** $\sim\negthinspace \mathrm{Free}(x, a).$
+> > > > >
+> > > > > 90 $a[c/x] = a$ [Definition 2.6, from the case 89].
+> > > > >
+> > > > > 91 $\mathrm{Expr}(a[c/x])$ [equality, from 90 and 18].
+> > > >
+> > > > 92 $\mathrm{Expr}(a[c/x])$ [by $\curlyvee$ elimination on 29, which ends 30 and 89].
+> > >
+> > > 93 $|a| \le n + 1 \Rightarrow \mathrm{Expr}(a[c/x])$ [by $\Rightarrow$ introduction, which ends 19].
+> >
+> > 94 $Q(n + 1)$ [by $\bigwedge$ introduction, which ends 18].
+>
+> 95 $Q(n) \Rightarrow Q(n + 1)$ [by $\Rightarrow$ introduction, which ends 17].
+
+96 $\bigwedge n\ (Q(n) \Rightarrow Q(n + 1))$ [by $\bigwedge$ introduction, which ends 16].
+
+97 $\bigwedge n\ Q(n)$ [Induction on numbers (§1.1), from 14 and 96].
+
+> 98 **Any** expression $a.$
+>
+> 99 $|a| \le |a|$ [Lemma 1.3, part 1, with $|a|$ for $k$].
+>
+> 100 $\mathrm{Expr}(a[c/x])$ [by $\bigwedge$ elimination, from 97, with $|a|$ for $n,$ and from 98 and 99].
+
+101 $\bigwedge a\ \mathrm{Expr}(a[c/x])$ [by $\bigwedge$ introduction, which ends 98].
+
+102 $\bigwedge x \bigwedge c \bigwedge a\ \mathrm{Expr}(a[c/x])$ [by $\bigwedge$ introduction, which ends the scope of $x$ and $c$]. ∎
