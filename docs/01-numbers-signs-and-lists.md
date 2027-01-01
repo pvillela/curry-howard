@@ -9756,7 +9756,7 @@ added:
 
 - **Parts.** If a lemma has several parts, each part has its own proof, which begins with a label such as *Proof of part 2.*
 - **The opening.** The paragraph before step 1 introduces the letters and the suppositions that are needed in the whole proof. It also says what is abbreviated, and which kind of induction is used.
-- **Several claims.** If a step claims several statements, as in "$P(0)$ and $Q(0)$", it stands for one step for each of them, all with the same justification.
+- **Several claims.** If a step claims several statements, as in $P(0)$ *and* $Q(0),$ it stands for one step for each of them, all with the same justification.
 - **Announcements.** A step *We show that* $P$ says what the next steps prove. It claims nothing itself. The last of these steps claims $P,$ and later steps cite this last step.
 
 **Given statements.** The *given* statements are cited as the first column of the table in §1.1.10.2 says. For example,
@@ -10012,8 +10012,11 @@ This section has three parts: *The forms of numbers* (§1.3.1), *Sums and order*
 
 **Lemma 1.1 (the forms of numbers).**
 
-1. $n = 0 \curlyvee \bigvee k\ n = k\texttt{+1}.$
-2. $j\texttt{+1} = k\texttt{+1} \Rightarrow j = k.$
+1. *Every number is* $0$ *or the next number after some number:* $n = 0 \curlyvee \bigvee k\ n = k\texttt{+1}.$
+2. *The next number determines the number:* $j\texttt{+1} = k\texttt{+1} \Rightarrow j = k.$
+
+*Approach.* Induction on $n,$ in which the induction hypothesis is not needed: $n\texttt{+1}$ has the second form,
+with $n$ for $k.$
 
 *Proof of part 1.* By Induction on $n,$ where $P(n)$ is: $n = 0 \curlyvee \bigvee k\ n = k\texttt{+1}.$
 
@@ -10034,6 +10037,8 @@ This section has three parts: *The forms of numbers* (§1.3.1), *Sums and order*
 8 $\bigwedge n\ (P(n) \Rightarrow P(n\texttt{+1}))$ [by $\bigwedge$ introduction, which ends 4].
 
 9 $\bigwedge n\ P(n)$ [Induction on numbers (§1.1), from 2 and 8]. ∎
+
+*Approach.* The function $\mathrm{pred}$ is applied to both sides.
 
 *Proof of part 2.* Let $j$ and $k$ be any numbers. Suppose that $j\texttt{+1} = k\texttt{+1}.$
 
@@ -10078,13 +10083,15 @@ definitions by cases and by recursion (§1.1.8.3), and in Induction on numbers. 
 $\texttt{+1}$ is cited in the new form too. For example, the second equation of Definition 1.9 is
 now written $j + (k + 1) = (j + k) + 1.$
 
-**Lemma 1.2 (sums).**
+**Lemma 1.2 (how sums behave).**
 
-1. $0 + k = k.$
-2. $(j + 1) + k = (j + k) + 1.$
-3. $j + k = k + j.$
-4. $(j + k) + l = j + (k + l).$
-5. $j + l = k + l \Rightarrow j = k.$
+1. *Adding to* $0$ *changes nothing:* $0 + k = k.$
+2. *The next number may be taken on the left:* $(j + 1) + k = (j + k) + 1.$
+3. *The order does not matter:* $j + k = k + j.$
+4. *The grouping does not matter:* $(j + k) + l = j + (k + l).$
+5. *The same summand on both sides can be left out:* $j + l = k + l \Rightarrow j = k.$
+
+*Approach.* Induction on $k,$ the second summand, because addition is defined by recursion on it.
 
 *Proof of part 1.* By Induction on $k,$ where $P(k)$ is: $0 + k = k.$
 
@@ -10107,6 +10114,8 @@ now written $j + (k + 1) = (j + k) + 1.$
 9 $\bigwedge k\ (P(k) \Rightarrow P(k + 1))$ [by $\bigwedge$ introduction, which ends 4].
 
 10 $\bigwedge k\ P(k)$ [Induction on numbers (§1.1), from 2 and 9]. ∎
+
+*Approach.* As for part 1, induction on $k.$
 
 *Proof of part 2.* Let $j$ be any number. The proof is by Induction on $k,$ where $P(k)$ is:
 $(j + 1) + k = (j + k) + 1.$
@@ -10141,6 +10150,8 @@ $(j + 1) + k = (j + k) + 1.$
 
 15 $\bigwedge j \bigwedge k\ (j + 1) + k = (j + k) + 1$ [by $\bigwedge$ introduction, which ends the scope of $j$]. ∎
 
+*Approach.* Induction on $k.$ Part 1 gives the base, and part 2 moves the added $1$ in the step.
+
 *Proof of part 3.* Let $j$ be any number. The proof is by Induction on $k,$ where $P(k)$ is: $j + k = k + j.$
 
 1 *Base.*
@@ -10170,6 +10181,8 @@ $(j + 1) + k = (j + k) + 1.$
 13 $\bigwedge k\ P(k)$ [Induction on numbers (§1.1), from 4 and 12].
 
 14 $\bigwedge j \bigwedge k\ j + k = k + j$ [by $\bigwedge$ introduction, which ends the scope of $j$]. ∎
+
+*Approach.* Induction on the last summand $l.$ In the step, Definition 1.9 is used for each of the sums.
 
 *Proof of part 4.* Let $j$ and $k$ be any numbers. The proof is by Induction on $l,$ where $P(l)$ is:
 $(j + k) + l = j + (k + l).$
@@ -10205,6 +10218,8 @@ $(j + k) + l = j + (k + l).$
 15 $\bigwedge l\ P(l)$ [Induction on numbers (§1.1), from 4 and 14].
 
 16 $\bigwedge j \bigwedge k \bigwedge l\ (j + k) + l = j + (k + l)$ [by $\bigwedge$ introduction, which ends the scope of $j$ and $k$]. ∎
+
+*Approach.* Induction on $l.$ In the step, the added $1$ is removed from both sides by Lemma 1.1, part 2.
 
 *Proof of part 5.* Let $j$ and $k$ be any numbers. The proof is by Induction on $l,$ where $P(l)$ is:
 $j + l = k + l \Rightarrow j = k.$
@@ -10253,16 +10268,18 @@ of $k$ and $1,$ because this is the same number.
 **Definition 1.10 (order).** $j$ is ***at most*** $k,$ written $j \le k,$ if
 $\bigvee i\ k = j + i.$ $j$ is ***smaller*** than $k,$ written $j < k,$ if $j + 1 \le k.$
 
-**Lemma 1.3 (order).**
+**Lemma 1.3 (how numbers are ordered).**
 
-1. $0 \le k \curlywedge k \le k \curlywedge k \le k + 1 \curlywedge k < k + 1.$
-2. $j \le k \curlywedge k \le l \Rightarrow j \le l.$
-3. $j + 1 \le k + 1 \Leftrightarrow j \le k.$
-4. $j \le k \curlyvee k < j.$
-5. $\sim\negthinspace (j \le k \curlywedge k < j).$
-6. $j \le k \Rightarrow j < k \curlyvee j = k.$
-7. $\sim\negthinspace (k < 0) \curlywedge \sim\negthinspace (k < k).$
-8. $j < k + 1 \Leftrightarrow j \le k.$
+1. $0$ *is at most every number, and every number is at most itself and smaller than the next one:* $0 \le k \curlywedge k \le k \curlywedge k \le k + 1 \curlywedge k < k + 1.$
+2. *Comparisons can be chained:* $j \le k \curlywedge k \le l \Rightarrow j \le l.$
+3. *The next numbers are ordered like the numbers:* $j + 1 \le k + 1 \Leftrightarrow j \le k.$
+4. *Two numbers can always be compared:* $j \le k \curlyvee k < j.$
+5. *Not both comparisons are true:* $\sim\negthinspace (j \le k \curlywedge k < j).$
+6. *A number that is at most another one is smaller or the same:* $j \le k \Rightarrow j < k \curlyvee j = k.$
+7. *No number is smaller than* $0$ *or smaller than itself:* $\sim\negthinspace (k < 0) \curlywedge \sim\negthinspace (k < k).$
+8. *Smaller than the next number means at most the number:* $j < k + 1 \Leftrightarrow j \le k.$
+
+*Approach.* For each comparison, a suitable $i$ is named in Definition 1.10.
 
 *Proof of part 1.* Let $k$ be any number.
 
@@ -10277,6 +10294,8 @@ $\bigvee i\ k = j + i.$ $j$ is ***smaller*** than $k,$ written $j < k,$ if $j + 
 5 $0 \le k \curlywedge k \le k \curlywedge k \le k + 1 \curlywedge k < k + 1$ [by $\curlywedge$ introduction, from 1, 2, 3 and 4].
 
 6 $\bigwedge k\ (0 \le k \curlywedge k \le k \curlywedge k \le k + 1 \curlywedge k < k + 1)$ [by $\bigwedge$ introduction, which ends the scope of $k$]. ∎
+
+*Approach.* The two numbers that are added to $j$ and to $k$ are added to each other.
 
 *Proof of part 2.* Let $j,$ $k$ and $l$ be any numbers. Suppose that $j \le k \curlywedge k \le l.$
 
@@ -10301,6 +10320,8 @@ $\bigvee i\ k = j + i.$ $j$ is ***smaller*** than $k,$ written $j < k,$ if $j + 
 10 $j \le k \curlywedge k \le l \Rightarrow j \le l$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 11 $\bigwedge j \bigwedge k \bigwedge l\ (j \le k \curlywedge k \le l \Rightarrow j \le l)$ [by $\bigwedge$ introduction, which ends the scope of $j,$ $k$ and $l$]. ∎
+
+*Approach.* In both directions, the same number $i$ is used. The $1$ on both sides is removed or added.
 
 *Proof of part 3.* Let $j$ and $k$ be any numbers.
 
@@ -10343,6 +10364,9 @@ $\bigvee i\ k = j + i.$ $j$ is ***smaller*** than $k,$ written $j < k,$ if $j + 
 19 $j + 1 \le k + 1 \Leftrightarrow j \le k$ [by $\curlywedge$ introduction, from 9 and 18].
 
 20 $\bigwedge j \bigwedge k\ (j + 1 \le k + 1 \Leftrightarrow j \le k)$ [by $\bigwedge$ introduction, which ends the scope of $j$ and $k$]. ∎
+
+*Approach.* Induction on $j.$ If $j \le k$ with $i = 0,$ then $k < j + 1,$ and otherwise $j + 1 \le k.$
+If $k < j,$ then $k < j + 1.$
 
 *Proof of part 4.* Let $k$ be any number. The proof is by Induction on $j,$ where $P(j)$ is:
 $j \le k \curlyvee k < j.$
@@ -10417,6 +10441,8 @@ $j \le k \curlyvee k < j.$
 
 35 $\bigwedge k \bigwedge j\ (j \le k \curlyvee k < j)$ [by $\bigwedge$ introduction, which ends the scope of $k$]. ∎
 
+*Approach.* From both comparisons together, $0$ would be the next number after some number.
+
 *Proof of part 5.* Let $j$ and $k$ be any numbers. Suppose that $j \le k \curlywedge k < j.$
 
 1 $\bigvee i\ k = j + i$ [Definition 1.10, from the supposition of the proof].
@@ -10448,6 +10474,8 @@ $j \le k \curlyvee k < j.$
 14 $\sim\negthinspace (j \le k \curlywedge k < j)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 15 $\bigwedge j \bigwedge k\ \sim\negthinspace (j \le k \curlywedge k < j)$ [by $\bigwedge$ introduction, which ends the scope of $j$ and $k$]. ∎
+
+*Approach.* Let $k = j + i.$ If $i$ is $0,$ the numbers are the same. Otherwise, one unit of $i$ is taken over to $j.$
 
 *Proof of part 6.* Let $j$ and $k$ be any numbers. Suppose that $j \le k.$
 
@@ -10491,6 +10519,8 @@ $j \le k \curlyvee k < j.$
 
 20 $\bigwedge j \bigwedge k\ (j \le k \Rightarrow j < k \curlyvee j = k)$ [by $\bigwedge$ introduction, which ends the scope of $j$ and $k$]. ∎
 
+*Approach.* Both follow from part 5, because $0 \le k$ and $k \le k.$
+
 *Proof of part 7.* Let $k$ be any number.
 
 1 $0 \le k \curlywedge k \le k$ [part 1].
@@ -10514,6 +10544,8 @@ $j \le k \curlyvee k < j.$
 10 $\sim\negthinspace (k < 0) \curlywedge \sim\negthinspace (k < k)$ [by $\curlywedge$ introduction, from 5 and 9].
 
 11 $\bigwedge k\ (\sim\negthinspace (k < 0) \curlywedge \sim\negthinspace (k < k))$ [by $\bigwedge$ introduction, which ends the scope of $k$]. ∎
+
+*Approach.* By Definition 1.10, this is part 3.
 
 *Proof of part 8.* Let $j$ and $k$ be any numbers.
 
@@ -10544,7 +10576,7 @@ $$\mathrm{cond}(0, p, q) = q \qquad\qquad \mathrm{cond}(k + 1, p, q) = p$$
 **Example.** $\mathrm{cond}(1, 5, 7)$ is $5,$ because $1$ is $0 + 1.$ $\mathrm{cond}(0, 5, 7)$ is
 $7.$
 
-**Lemma 1.4 (tests).**
+**Lemma 1.4 (a property with a test is true or false, and the test selects a value).**
 
 *Letters:* $P(r),$ a property; $F,$ a test for it.
 
@@ -10554,9 +10586,11 @@ $k = 0 \curlyvee k \ne 0.$
 
 *Statement:*
 
-1. $P(r) \curlyvee \sim\negthinspace P(r).$
-2. $P(r) \Rightarrow F(r) = 1 \curlywedge \mathrm{cond}(F(r), p, q) = p.$
-3. $\sim\negthinspace P(r) \Rightarrow F(r) = 0 \curlywedge \mathrm{cond}(F(r), p, q) = q.$
+1. *Every object has the property or not:* $P(r) \curlyvee \sim\negthinspace P(r).$
+2. *If the property is true, the test selects the first value:* $P(r) \Rightarrow F(r) = 1 \curlywedge \mathrm{cond}(F(r), p, q) = p.$
+3. *If it is false, the test selects the second value:* $\sim\negthinspace P(r) \Rightarrow F(r) = 0 \curlywedge \mathrm{cond}(F(r), p, q) = q.$
+
+*Approach.* The two alternatives of Definition 1.11 are considered.
 
 *Proof of part 1.* Let $r$ be any object.
 
@@ -10573,6 +10607,9 @@ $k = 0 \curlyvee k \ne 0.$
 6 $P(r) \curlyvee \sim\negthinspace P(r)$ [by $\curlyvee$ elimination on 1, which ends 2 and 4].
 
 7 $\bigwedge r\ (P(r) \curlyvee \sim\negthinspace P(r))$ [by $\bigwedge$ introduction, which ends the scope of $r$]. ∎
+
+*Approach.* The alternative in which the property is false contradicts the supposition. So $F(r) = 1,$ and
+$\mathrm{cond}$ gives its second argument.
 
 *Proof of part 2.* Let $r,$ $p$ and $q$ be any objects. Suppose that $P(r).$
 
@@ -10599,6 +10636,8 @@ $k = 0 \curlyvee k \ne 0.$
 11 $P(r) \Rightarrow F(r) = 1 \curlywedge \mathrm{cond}(F(r), p, q) = p$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 12 $\bigwedge r \bigwedge p \bigwedge q\ (P(r) \Rightarrow F(r) = 1 \curlywedge \mathrm{cond}(F(r), p, q) = p)$ [by $\bigwedge$ introduction, which ends the scope of $r,$ $p$ and $q$]. ∎
+
+*Approach.* As for part 2, with the other alternative.
 
 *Proof of part 3.* Let $r,$ $p$ and $q$ be any objects. Suppose that $\sim\negthinspace P(r).$
 
@@ -10635,7 +10674,7 @@ place of $r.$ By parts 2 and 3, the value of this term is $X$ if $P(r),$ and $Y$
 $\sim\negthinspace P(r).$ A step that uses part 2 or part 3 in this way cites the definition of the
 function, and Lemma 1.4.
 
-**Lemma 1.5 (combined properties).**
+**Lemma 1.5 (tests can be combined).**
 
 *Letters:* $P(r)$ and $Q(r),$ properties; $F$ and $G,$ tests for them.
 
@@ -10649,6 +10688,9 @@ function $H_1$ with $H_1(k) = \mathrm{cond}(F(k), 0, 1)$ is a test for $k \ne 0.
 | 1. $\sim\negthinspace P(r)$ | $H_1(r) = \mathrm{cond}(F(r), 0, 1)$ |
 | 2. $P(r) \curlywedge Q(r)$ | $H_2(r) = \mathrm{cond}(F(r), G(r), 0)$ |
 | 3. $P(r) \curlyvee Q(r)$ | $H_3(r) = \mathrm{cond}(F(r), 1, G(r))$ |
+
+*Approach.* Both cases, $P(r)$ and $\sim\negthinspace P(r),$ are considered, and the value of $H_1$ is calculated in
+each of them by Lemma 1.4.
 
 *Proof of part 1.* $R(r)$ is
 $H_1(r) = 1 \curlywedge \sim\negthinspace P(r) \curlyvee H_1(r) = 0 \curlywedge \sim\negthinspace (\sim\negthinspace P(r)).$
@@ -10677,6 +10719,9 @@ Let $r$ be any object.
 11 $R(r)$ [by $\curlyvee$ elimination on 1, which ends 2 and 8].
 
 12 $\bigwedge r\ R(r)$ [by $\bigwedge$ introduction, which ends the scope of $r$]. ∎
+
+*Approach.* As for part 1. If $P(r)$ is true, the value of $H_2$ is that of $G,$ so the two alternatives for $Q(r)$
+are considered too.
 
 *Proof of part 2.* $R(r)$ is
 $H_2(r) = 1 \curlywedge (P(r) \curlywedge Q(r)) \curlyvee H_2(r) = 0 \curlywedge \sim\negthinspace (P(r) \curlywedge Q(r)).$
@@ -10725,6 +10770,8 @@ Let $r$ be any object.
 21 $R(r)$ [by $\curlyvee$ elimination on 1, which ends 2 and 15].
 
 22 $\bigwedge r\ R(r)$ [by $\bigwedge$ introduction, which ends the scope of $r$]. ∎
+
+*Approach.* As for part 2. Here, the value of $H_3$ is that of $G$ if $P(r)$ is false.
 
 *Proof of part 3.* $R(r)$ is
 $H_3(r) = 1 \curlywedge (P(r) \curlyvee Q(r)) \curlyvee H_3(r) = 0 \curlywedge \sim\negthinspace (P(r) \curlyvee Q(r)).$
@@ -10800,13 +10847,16 @@ gives its values, and those of $\mathrm{index}$ (§1.1.8.3):
 | $\mathrm{class}(p)$ | $0$ | $1$ | $2$ | $3$ | $4$ | $5$ | $6$ | $7$ | $8$ | $9$ | $10$ | $11$ | $12$ | $13$ | $14$ | $15$ |
 | $\mathrm{index}(p)$ | $0$ | $0$ | $0$ | $0$ | $0$ | $0$ | $0$ | $0$ | $0$ | $k$ | $k$ | $0$ | $0$ | $0$ | $k$ | $k$ |
 
-**Lemma 1.6 (comparing numbers and symbols).**
+**Lemma 1.6 (numbers and symbols can be compared).**
 
 1. $\mathrm{le}$ is a test for $j \le k.$
 2. $\mathrm{lt}$ is a test for $j < k.$
 3. $j = k$ is decidable, for numbers $j$ and $k.$
 4. $p = q \Leftrightarrow \mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q),$ for symbols $p$ and $q.$
 5. $p = q$ is decidable, for symbols $p$ and $q.$
+
+*Approach.* Induction on $j,$ for all $k$ at once. In the step, $k$ is $0,$ or $k'\texttt{+1}$ for some $k'.$ In the
+second case, the function goes on with $j$ and $k',$ and the induction hypothesis is used for $k'.$
 
 *Proof of part 1.* $R(j, k)$ is
 $\mathrm{le}(j, k) = 1 \curlywedge j \le k \curlyvee \mathrm{le}(j, k) = 0 \curlywedge \sim\negthinspace (j \le k).$
@@ -10880,6 +10930,8 @@ By Induction on $j,$ where $P(j)$ is: $\bigwedge k\ R(j, k).$
 
 34 $\bigwedge j\ P(j)$ [Induction on numbers (§1.1), from 6 and 33]. ∎
 
+*Approach.* This is part 1 for $j + 1,$ because $j < k$ stands for $j + 1 \le k.$
+
 *Proof of part 2.* Let $j$ and $k$ be any numbers.
 
 1 $\mathrm{le}(j + 1, k) = 1 \curlywedge j + 1 \le k \curlyvee \mathrm{le}(j + 1, k) = 0 \curlywedge \sim\negthinspace (j + 1 \le k)$ [part 1, with $j + 1$ for $j$].
@@ -10887,6 +10939,9 @@ By Induction on $j,$ where $P(j)$ is: $\bigwedge k\ R(j, k).$
 2 $\mathrm{lt}(j, k) = 1 \curlywedge j < k \curlyvee \mathrm{lt}(j, k) = 0 \curlywedge \sim\negthinspace (j < k)$ [definition of $\mathrm{lt},$ Definition 1.10, then equality, from 1].
 
 3 $\bigwedge j \bigwedge k\ (\mathrm{lt}(j, k) = 1 \curlywedge j < k \curlyvee \mathrm{lt}(j, k) = 0 \curlywedge \sim\negthinspace (j < k))$ [by $\bigwedge$ introduction, which ends the scope of $j$ and $k$]. ∎
+
+*Approach.* $j = k$ is equivalent to $j \le k \curlywedge \sim\negthinspace (j < k).$ For this property, Lemma 1.5
+gives a test.
 
 *Proof of part 3.* $H$ is the test for $j \le k \curlywedge \sim\negthinspace (j < k)$ that Lemma 1.5, parts 1 and 2,
 gives with the tests $\mathrm{le}$ and $\mathrm{lt}.$ Let $j$ and $k$ be any numbers.
@@ -10920,6 +10975,9 @@ gives with the tests $\mathrm{le}$ and $\mathrm{lt}.$ Let $j$ and $k$ be any num
 14 $\bigwedge j \bigwedge k\ (H(j, k) = 1 \curlywedge j = k \curlyvee H(j, k) = 0 \curlywedge j \ne k)$ [by $\bigwedge$ introduction, which ends the scope of $j$ and $k$]. ∎
 
 We call the test $H$ of part 3 $\mathrm{eq}.$
+
+*Approach.* We define a function that finds the symbol again from its two numbers. So two symbols with the same
+numbers are the same.
 
 *Proof of part 4.* The function $\mathrm{sgn}$ finds a symbol $p$ from the two numbers $\mathrm{class}(p)$ and
 $\mathrm{index}(p).$ $\mathrm{sgn}(n, k)$ is $\lambda$ if $n$ is $0;$ otherwise $\Pi$ if $n$ is $1;$ otherwise
@@ -11015,6 +11073,8 @@ conditions are decidable [part 3].
 
 44 $\bigwedge p \bigwedge q\ (p = q \Leftrightarrow \mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q))$ [by $\bigwedge$ introduction, which ends 32]. ∎
 
+*Approach.* By part 4, it is enough to compare the two numbers of the symbols, and for this we have tests.
+
 *Proof of part 5.* $H$ is the test for
 $\mathrm{class}(p) = \mathrm{class}(q) \curlywedge \mathrm{index}(p) = \mathrm{index}(q)$ that Lemma 1.5, part 2,
 gives with the tests $\mathrm{eq}(\mathrm{class}(p), \mathrm{class}(q))$ and
@@ -11032,7 +11092,9 @@ $\mathrm{max}$: $\mathrm{max}(j, k)$ is $k$ if $j \le k,$ and $j$ otherwise.
 **Example.** $\mathrm{max}(3, 5)$ is $5,$ because $3 \le 5.$ $\mathrm{max}(5, 3)$ is $5,$ because
 $5 \le 3$ is false.
 
-**Lemma 1.7 (larger number).** $j \le \mathrm{max}(j, k) \curlywedge k \le \mathrm{max}(j, k).$
+**Lemma 1.7 (the larger number is at least both numbers).** $j \le \mathrm{max}(j, k) \curlywedge k \le \mathrm{max}(j, k).$
+
+*Approach.* The two cases of Definition 1.13 are considered. In the second one, $k < j$ by Lemma 1.3, part 4.
 
 *Proof.* Let $j$ and $k$ be any numbers.
 
@@ -11100,11 +11162,13 @@ $$\mathrm{tail}(\varepsilon) = \varepsilon \qquad\qquad \mathrm{tail}(p :: s) = 
 **Example.** $\mathrm{first}(1 :: (2 :: \varepsilon), 0)$ is $1,$ and
 $\mathrm{tail}(1 :: (2 :: \varepsilon))$ is $2 :: \varepsilon.$
 
-**Lemma 1.8 (the forms of lists).**
+**Lemma 1.8 (the forms of lists, and when two lists are the same).**
 
-1. $s = \varepsilon \curlyvee \bigvee p \bigvee t\ s = p :: t.$
-2. $p :: s \ne \varepsilon.$
-3. $p :: s = q :: t \Leftrightarrow p = q \curlywedge s = t.$
+1. *Every list is empty or has a first entry:* $s = \varepsilon \curlyvee \bigvee p \bigvee t\ s = p :: t.$
+2. *A list with a first entry is not empty:* $p :: s \ne \varepsilon.$
+3. *Two lists are the same if and only if their first entries and their tails are:* $p :: s = q :: t \Leftrightarrow p = q \curlywedge s = t.$
+
+*Approach.* Induction on lists, in which the induction hypothesis is not needed.
 
 *Proof of part 1.* By Induction on lists, where $P(s)$ is:
 $s = \varepsilon \curlyvee \bigvee p \bigvee t\ s = p :: t.$
@@ -11127,6 +11191,8 @@ $s = \varepsilon \curlyvee \bigvee p \bigvee t\ s = p :: t.$
 
 9 $\bigwedge s\ P(s)$ [Induction on lists (§1.1), from 2 and 8]. ∎
 
+*Approach.* The two lists would have the same length, but one length is $0,$ and the other one is not.
+
 *Proof of part 2.* Let $p$ be any object and $s$ any list. Suppose that $p :: s = \varepsilon.$
 
 1 $|p :: s| = |\varepsilon|$ [equality, from the supposition of the proof].
@@ -11142,6 +11208,9 @@ $s = \varepsilon \curlyvee \bigvee p \bigvee t\ s = p :: t.$
 6 $p :: s \ne \varepsilon$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 7 $\bigwedge p \bigwedge s\ p :: s \ne \varepsilon$ [by $\bigwedge$ introduction, which ends the scope of $p$ and $s$]. ∎
+
+*Approach.* From left to right, the functions $\mathrm{first}$ and $\mathrm{tail}$ are applied to both sides. The
+other direction is an equality step.
 
 *Proof of part 3.* Let $p$ and $q$ be any objects, and $s$ and $t$ any lists.
 
@@ -11202,12 +11271,14 @@ $$\varepsilon\ t = t \qquad\qquad (p :: s)\ t = p :: (s\ t)$$
 **Example.** Let $s$ be $1 :: (2 :: \varepsilon),$ and $t$ be $3 :: \varepsilon.$ Then $s\ t$ is
 $1 :: (2 :: (3 :: \varepsilon)).$
 
-**Lemma 1.9 (concatenation).**
+**Lemma 1.9 (how concatenation behaves).**
 
-1. $s\ \varepsilon = s.$
-2. $(s\ t)\ u = s\ (t\ u).$
-3. $|s\ t| = |s| + |t|.$
-4. $s\ t = \varepsilon \Rightarrow s = \varepsilon \curlywedge t = \varepsilon.$
+1. *Nothing is added by the empty list:* $s\ \varepsilon = s.$
+2. *The grouping does not matter:* $(s\ t)\ u = s\ (t\ u).$
+3. *The lengths are added:* $|s\ t| = |s| + |t|.$
+4. *Only empty lists have an empty concatenation:* $s\ t = \varepsilon \Rightarrow s = \varepsilon \curlywedge t = \varepsilon.$
+
+*Approach.* Induction on $s,$ because concatenation is defined by recursion on its first argument.
 
 *Proof of part 1.* By Induction on lists, where $P(s)$ is: $s\ \varepsilon = s.$
 
@@ -11230,6 +11301,8 @@ $1 :: (2 :: (3 :: \varepsilon)).$
 9 $\bigwedge p \bigwedge s\ (P(s) \Rightarrow P(p :: s))$ [by $\bigwedge$ introduction, which ends 4].
 
 10 $\bigwedge s\ P(s)$ [Induction on lists (§1.1), from 2 and 9]. ∎
+
+*Approach.* As for part 1, induction on $s.$
 
 *Proof of part 2.* Let $t$ and $u$ be any lists. The proof is by Induction on lists, where $P(s)$ is:
 $(s\ t)\ u = s\ (t\ u).$
@@ -11265,6 +11338,8 @@ $(s\ t)\ u = s\ (t\ u).$
 15 $\bigwedge s\ P(s)$ [Induction on lists (§1.1), from 4 and 14].
 
 16 $\bigwedge t \bigwedge u \bigwedge s\ (s\ t)\ u = s\ (t\ u)$ [by $\bigwedge$ introduction, which ends the scope of $t$ and $u$]. ∎
+
+*Approach.* Induction on $s.$ In the step, both sides become larger by $1.$
 
 *Proof of part 3.* Let $t$ be any list. The proof is by Induction on lists, where $P(s)$ is: $|s\ t| = |s| + |t|.$
 
@@ -11303,6 +11378,8 @@ $(s\ t)\ u = s\ (t\ u).$
 17 $\bigwedge s\ P(s)$ [Induction on lists (§1.1), from 5 and 16].
 
 18 $\bigwedge t \bigwedge s\ |s\ t| = |s| + |t|$ [by $\bigwedge$ introduction, which ends the scope of $t$]. ∎
+
+*Approach.* If $s$ had a first entry, this would also be the first entry of $s\ t,$ which is empty.
 
 *Proof of part 4.* Let $s$ and $t$ be any lists. Suppose that $s\ t = \varepsilon.$
 
@@ -11361,13 +11438,16 @@ themselves lists.
 $\mathsf v_0\ \mathsf v_1$ is a string of symbols. But $\mathsf v_0, \mathsf v_1\ \mathsf v_2$ is a list
 of strings of symbols. Its two entries are the strings $\mathsf v_0$ and $\mathsf v_1\ \mathsf v_2.$
 
-**Lemma 1.10 (last entry).**
+**Lemma 1.10 (a list that is not empty can be divided before its end in exactly one way).**
 
-1. $s \ne \varepsilon \Rightarrow \bigvee t \bigvee p\ s = t\ p.$
-2. $t\ p = t'\ p' \Rightarrow t = t' \curlywedge p = p'.$
+1. *There is an entry at the end:* $s \ne \varepsilon \Rightarrow \bigvee t \bigvee p\ s = t\ p.$
+2. *The entry at the end and the list before it are determined:* $t\ p = t'\ p' \Rightarrow t = t' \curlywedge p = p'.$
 
 So if $s$ is not $\varepsilon,$ there is only one such $t,$ and only one such $p.$ We call $p$ the
 ***last entry*** of $s.$
+
+*Approach.* Induction on $s.$ In the step, $s$ is empty, and then the new entry is also the last one, or $s$ has a
+last entry by the induction hypothesis, which is also the last entry of the longer list.
 
 *Proof of part 1.* By Induction on lists, where $P(s)$ is:
 $s \ne \varepsilon \Rightarrow \bigvee t \bigvee p\ s = t\ p.$
@@ -11433,6 +11513,10 @@ $s \ne \varepsilon \Rightarrow \bigvee t \bigvee p\ s = t\ p.$
 30 $\bigwedge q \bigwedge s\ (P(s) \Rightarrow P(q\ s))$ [by $\bigwedge$ introduction, which ends 8].
 
 31 $\bigwedge s\ P(s)$ [Induction on lists (§1.1), from 6 and 30]. ∎
+
+*Approach.* Induction on $t,$ for all $t',$ $p$ and $p'$ at once. $t'$ is empty or has a first entry. If only one of $t$ and
+$t'$ is empty, then Lemma 1.8, part 3, shows that $t\ p$ or $u\ p'$ is empty, where $u$ is the tail of $t'.$ By Lemma
+1.9, part 4, this is impossible. If both have a first entry, it is removed from both sides.
 
 *Proof of part 2.* By Induction on lists, where $P(t)$ is:
 $\bigwedge t' \bigwedge p \bigwedge p'\ (t\ p = t'\ p' \Rightarrow t = t' \curlywedge p = p').$
@@ -11535,7 +11619,7 @@ $\bigwedge t' \bigwedge p \bigwedge p'\ (t\ p = t'\ p' \Rightarrow t = t' \curly
 
 49 $\bigwedge t\ P(t)$ [Induction on lists (§1.1), from 22 and 48]. ∎
 
-**Lemma 1.11 (induction from the end).**
+**Lemma 1.11 (induction from the end: a list may grow at its end).**
 
 *Letters:* $P(s),$ a property of lists.
 
@@ -11546,6 +11630,9 @@ $$0 \le |\varepsilon| \curlywedge \bigwedge s \bigwedge p\ (0 \le |s| \Rightarro
 *Statement:*
 
 $$P(\varepsilon) \curlywedge \bigwedge s \bigwedge p\ (P(s) \Rightarrow P(s\ p)) \Rightarrow \bigwedge s\ P(s)$$
+
+*Approach.* By induction on $t,$ we prove that $P$ passes from every list $u$ to $u\ t.$ For $u,$ we then take
+$\varepsilon.$
 
 *Proof.* $Q(t)$ is $\bigwedge u\ (P(u) \Rightarrow P(u\ t)).$ Suppose that
 $P(\varepsilon) \curlywedge \bigwedge s \bigwedge p\ (P(s) \Rightarrow P(s\ p)).$ The proof is by Induction on lists
@@ -11618,11 +11705,14 @@ $$\mathrm{same}(p :: s, t) = \mathrm{cond}(\mathrm{empty}(t), 0, \mathrm{cond}(F
 **Example.** $\mathrm{same}(1\ 2, 1\ 3)$ is $\mathrm{same}(2, 3),$ because the first entries are the
 same. This is $0,$ because $2$ is not $3.$
 
-**Lemma 1.12 (comparing lists).**
+**Lemma 1.12 (lists can be compared if their entries can).**
 
 *Letters:* $F,$ a test for $p = q,$ for objects of the kind $K.$
 
 *Statement:* $\mathrm{same}$ is a test for $s = t,$ for lists $s$ and $t$ of $K.$
+
+*Approach.* Induction on $s,$ for all $t$ at once. If both lists have a first entry, then $F$ compares the first
+entries, and the induction hypothesis is used for the tails.
 
 *Proof.* $R(s, t)$ is
 $\mathrm{same}(s, t) = 1 \curlywedge s = t \curlyvee \mathrm{same}(s, t) = 0 \curlywedge s \ne t.$ By Induction on
@@ -11762,17 +11852,19 @@ $$\mathrm{occ}(q, \varepsilon) = 0 \qquad\qquad \mathrm{occ}(q, p :: s) = \mathr
 **Example.** $\mathrm{occ}(2, 1\ 2)$ is $\mathrm{occ}(2, 2),$ because $1$ is not $2.$ This is $1,$
 because $2$ is $2.$
 
-**Lemma 1.13 (entries).**
+**Lemma 1.13 (what the entries of a list are).**
 
 *Letters:* $F,$ a test for $p = q,$ for objects of the kind $K.$ It is used only in part 5.
 
 *Statement:*
 
-1. $\sim\negthinspace \mathrm{Occurs}(q, \varepsilon).$
-2. $\mathrm{Occurs}(q, p\ s) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s).$
-3. $\mathrm{Occurs}(q, s\ t) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee \mathrm{Occurs}(q, t).$
-4. $\mathrm{Occurs}(q, s\ p) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee p = q.$
-5. $\mathrm{occ}$ is a test for $\mathrm{Occurs}(q, s).$
+1. *The empty list has no entries:* $\sim\negthinspace \mathrm{Occurs}(q, \varepsilon).$
+2. *The entries are the first one and those of the tail:* $\mathrm{Occurs}(q, p\ s) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s).$
+3. *The entries of a concatenation are those of both lists:* $\mathrm{Occurs}(q, s\ t) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee \mathrm{Occurs}(q, t).$
+4. *The entries are the last one and those before it:* $\mathrm{Occurs}(q, s\ p) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee p = q.$
+5. *It is decidable whether something is an entry:* $\mathrm{occ}$ is a test for $\mathrm{Occurs}(q, s).$
+
+*Approach.* If $q$ were an entry, the empty list would be a concatenation that contains $q.$ Such a list is not empty.
 
 *Proof of part 1.* Let $q$ be any object. Suppose that $\mathrm{Occurs}(q, \varepsilon).$
 
@@ -11791,6 +11883,9 @@ because $2$ is $2.$
 7 $\sim\negthinspace \mathrm{Occurs}(q, \varepsilon)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 8 $\bigwedge q\ \sim\negthinspace \mathrm{Occurs}(q, \varepsilon)$ [by $\bigwedge$ introduction, which ends the scope of $q$]. ∎
+
+*Approach.* An entry of $p\ s$ has a list $t$ before it. If $t$ is empty, the entry is $p.$ Otherwise, it is an entry
+of $s.$ The other direction names the list before the entry.
 
 *Proof of part 2.* Let $p$ and $q$ be any objects, and $s$ any list.
 
@@ -11866,6 +11961,8 @@ because $2$ is $2.$
 
 36 $\bigwedge p \bigwedge q \bigwedge s\ (\mathrm{Occurs}(q, p\ s) \Leftrightarrow p = q \curlyvee \mathrm{Occurs}(q, s))$ [by $\bigwedge$ introduction, which ends the scope of $p,$ $q$ and $s$]. ∎
 
+*Approach.* Induction on $s,$ with part 2 in the step.
+
 *Proof of part 3.* Let $q$ be any object and $t$ any list. The proof is by Induction on lists, where $P(s)$ is:
 $\mathrm{Occurs}(q, s\ t) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee \mathrm{Occurs}(q, t).$
 
@@ -11903,6 +12000,8 @@ $\mathrm{Occurs}(q, s\ t) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee \mathr
 
 17 $\bigwedge q \bigwedge t \bigwedge s\ P(s)$ [by $\bigwedge$ introduction, which ends the scope of $q$ and $t$]. ∎
 
+*Approach.* This is part 3 for the list $p,$ whose only entry is $p$ by parts 1 and 2.
+
 *Proof of part 4.* Let $p$ and $q$ be any objects, and $s$ any list.
 
 1 $\mathrm{Occurs}(q, s\ p) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee \mathrm{Occurs}(q, p)$ [part 3, with $p$ for $t$].
@@ -11918,6 +12017,9 @@ $\mathrm{Occurs}(q, s\ t) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee \mathr
 6 $\mathrm{Occurs}(q, s\ p) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee p = q$ [equivalence, from 1 and 5].
 
 7 $\bigwedge p \bigwedge q \bigwedge s\ (\mathrm{Occurs}(q, s\ p) \Leftrightarrow \mathrm{Occurs}(q, s) \curlyvee p = q)$ [by $\bigwedge$ introduction, which ends the scope of $p,$ $q$ and $s$]. ∎
+
+*Approach.* Induction on $s.$ In the step, $F$ compares the first entry with $q,$ and part 2 says what this means for
+the whole list.
 
 *Proof of part 5.* $R(s)$ is
 $\mathrm{occ}(q, s) = 1 \curlywedge \mathrm{Occurs}(q, s) \curlyvee \mathrm{occ}(q, s) = 0 \curlywedge \sim\negthinspace \mathrm{Occurs}(q, s).$
@@ -12031,13 +12133,16 @@ as $s\ p\ t$:
 
 The list $4, 2, 0$ is not a construction, because $4$ does not follow from $\varepsilon.$
 
-**Lemma 1.14 (constructions).** Let an inductive definition be given.
+**Lemma 1.14 (how constructions are obtained).** Let an inductive definition be given.
 
-1. $\mathrm{Constr}(w\ p) \Rightarrow \mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w).$
-2. $\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w) \Rightarrow \mathrm{Constr}(w\ p).$
-3. $\mathrm{Constr}(w) \curlywedge \mathrm{Constr}(w') \Rightarrow \mathrm{Constr}(w\ w').$
-4. $\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)) \Rightarrow \bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, w))).$
-5. $\mathrm{Constr}(w) \curlywedge w = s\ p\ t \Rightarrow \mathrm{Constr}(s).$
+1. *Without its last entry, a construction is still one:* $\mathrm{Constr}(w\ p) \Rightarrow \mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w).$
+2. *A construction can be extended by what follows from it:* $\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w) \Rightarrow \mathrm{Constr}(w\ p).$
+3. *Two constructions can be put together:* $\mathrm{Constr}(w) \curlywedge \mathrm{Constr}(w') \Rightarrow \mathrm{Constr}(w\ w').$
+4. *One construction contains all entries of a list of inductively defined objects:* $\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)) \Rightarrow \bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, w))).$
+5. *The beginning of a construction is a construction:* $\mathrm{Constr}(w) \curlywedge w = s\ p\ t \Rightarrow \mathrm{Constr}(s).$
+
+*Approach.* Each way to divide $w$ at an entry is also a way to divide $w\ p.$ The last entry $p$ follows from $w$ for
+the same reason.
 
 *Proof of part 1.* Let $w$ be any list and $p$ any object. Suppose that $\mathrm{Constr}(w\ p).$
 
@@ -12066,6 +12171,9 @@ The list $4, 2, 0$ is not a construction, because $4$ does not follow from $\var
 12 $\mathrm{Constr}(w\ p) \Rightarrow \mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 13 $\bigwedge w \bigwedge p\ (\mathrm{Constr}(w\ p) \Rightarrow \mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w))$ [by $\bigwedge$ introduction, which ends the scope of $w$ and $p$]. ∎
+
+*Approach.* Let $w\ p$ be divided at an entry. If no entry stands behind it, the entry is $p.$ Otherwise, it is an
+entry of $w,$ with the same entries before it.
 
 *Proof of part 2.* Let $w$ be any list and $p$ any object. Suppose that
 $\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w).$
@@ -12117,6 +12225,9 @@ $\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w).$
 23 $\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w) \Rightarrow \mathrm{Constr}(w\ p)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 24 $\bigwedge w \bigwedge p\ (\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w) \Rightarrow \mathrm{Constr}(w\ p))$ [by $\bigwedge$ introduction, which ends the scope of $w$ and $p$]. ∎
+
+*Approach.* Induction from the end, on $w'.$ Each entry of $w'$ also follows from the longer list $w\ w',$ by the
+condition in Definition 1.18. So it can be added at the end by part 2.
 
 *Proof of part 3.*
 
@@ -12185,6 +12296,9 @@ $\mathrm{Constr}(w) \curlywedge \mathrm{Follows}(p, w).$
 > 32 $\mathrm{Constr}(w) \curlywedge \mathrm{Constr}(w') \Rightarrow \mathrm{Constr}(w\ w')$ [by $\Rightarrow$ introduction, which ends 30].
 
 33 $\bigwedge w \bigwedge w'\ (\mathrm{Constr}(w) \curlywedge \mathrm{Constr}(w') \Rightarrow \mathrm{Constr}(w\ w'))$ [by $\bigwedge$ introduction, which ends 29]. ∎
+
+*Approach.* Induction on $s.$ For the new entry, there is a construction too, and part 3 puts it together with the
+construction for the other entries.
 
 *Proof of part 4.* By Induction on lists, where $R(s)$ is:
 $\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)) \Rightarrow \bigvee w\ (\mathrm{Constr}(w) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Occurs}(q, w))).$
@@ -12305,6 +12419,8 @@ $\bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)) \Rightarrow \b
 
 58 $\bigwedge s\ R(s)$ [Induction on lists (§1.1), from 18 and 57]. ∎
 
+*Approach.* An entry of $s$ is also an entry of $w,$ with the same entries before it.
+
 *Proof of part 5.* Let $w,$ $s$ and $t$ be any lists and $p$ any object. Suppose that
 $\mathrm{Constr}(w) \curlywedge w = s\ p\ t.$
 
@@ -12326,7 +12442,7 @@ $\mathrm{Constr}(w) \curlywedge w = s\ p\ t.$
 
 9 $\bigwedge w \bigwedge s \bigwedge p \bigwedge t\ (\mathrm{Constr}(w) \curlywedge w = s\ p\ t \Rightarrow \mathrm{Constr}(s))$ [by $\bigwedge$ introduction, which ends the scope of $w,$ $s,$ $t$ and $p$]. ∎
 
-**Lemma 1.15 (inductive definitions).** Let an inductive definition be given.
+**Lemma 1.15 (what an inductive definition allows us to conclude).** Let an inductive definition be given.
 
 1. *Closure.* $\mathrm{Follows}(p, s) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)) \Rightarrow \mathrm{Ind}(p).$
 2. *Inversion.* $\mathrm{Ind}(p) \Rightarrow \bigvee s\ (\mathrm{Follows}(p, s) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q))).$
@@ -12337,6 +12453,8 @@ $\mathrm{Constr}(w) \curlywedge w = s\ p\ t.$
 1. $0$ is even, and if $k$ is even, then $k + 2$ is even.
 2. Every even number is $0,$ or $k + 2$ for some even number $k.$
 3. If $Q(0),$ and if $Q(k)$ implies $Q(k + 2)$ for every even number $k,$ then $Q(k)$ for every even number $k.$
+
+*Approach.* By Lemma 1.14, part 4, there is one construction for all entries of $s.$ It is extended by $p.$
 
 *Proof of part 1.* Let $p$ be any object and $s$ any list. Suppose that
 $\mathrm{Follows}(p, s) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)).$
@@ -12358,6 +12476,9 @@ $\mathrm{Follows}(p, s) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightar
 8 $\mathrm{Follows}(p, s) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)) \Rightarrow \mathrm{Ind}(p)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 9 $\bigwedge p \bigwedge s\ (\mathrm{Follows}(p, s) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q)) \Rightarrow \mathrm{Ind}(p))$ [by $\bigwedge$ introduction, which ends the scope of $p$ and $s$]. ∎
+
+*Approach.* Let $s$ be the part of a construction that stands before $p.$ It is a construction too, so each of its
+entries is defined inductively.
 
 *Proof of part 2.* $R$ is
 $\bigvee s\ (\mathrm{Follows}(p, s) \curlywedge \bigwedge q\ (\mathrm{Occurs}(q, s) \Rightarrow \mathrm{Ind}(q))).$
@@ -12396,6 +12517,9 @@ Let $p$ be any object. Suppose that $\mathrm{Ind}(p).$
 16 $\mathrm{Ind}(p) \Rightarrow R$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 17 $\bigwedge p\ (\mathrm{Ind}(p) \Rightarrow R)$ [by $\bigwedge$ introduction, which ends the scope of $p$]. ∎
+
+*Approach.* We prove by induction from the end that all entries of a construction have the property $Q.$ The last
+entry follows from the entries before it, which have the property by the induction hypothesis.
 
 *Proof of part 3.* $R(w)$ is $\mathrm{Constr}(w) \Rightarrow \bigwedge q\ (\mathrm{Occurs}(q, w) \Rightarrow Q(q)).$
 Suppose that $P.$ The proof is by induction from the end (Lemma 1.11) for the property $R(w).$

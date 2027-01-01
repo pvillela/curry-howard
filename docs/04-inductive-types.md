@@ -544,14 +544,17 @@ speaks about all elements of a type, and has no such limit.
 
 ### 4.5.2 Each built element is built in only one way
 
-**Lemma 4.1 (values of constructors).**
+**Lemma 4.1 (a value of a constructor determines the constructor and the arguments).**
 
-1. $\mathrm{app}(e, w\ a) = (\mathrm{app}(e, w)\ a).$
-2. $\mathrm{app}((\mathsf c_j\ M), w) = \mathrm{app}((\mathsf c_l\ M'), w') \Rightarrow j = l \curlywedge M = M' \curlywedge w = w'.$
+1. *An argument can be added at the end:* $\mathrm{app}(e, w\ a) = (\mathrm{app}(e, w)\ a).$
+2. *The constructor and its arguments are determined:* $\mathrm{app}((\mathsf c_j\ M), w) = \mathrm{app}((\mathsf c_l\ M'), w') \Rightarrow j = l \curlywedge M = M' \curlywedge w = w'.$
 
 In part 1, $w\ a$ on the left side is the list $w$ with $a$ added at the end (§1.4.2), and the right
 side is an application. Part 2 says: different constructors have different values, and a value of a
 constructor determines the arguments.
+
+*Approach.* Induction on $w,$ for all $e$ and $a$ at once, because the first argument of $\mathrm{app}$ changes in its
+equation.
 
 *Proof of part 1.* By Induction on lists, where $Q(w)$ is:
 $\bigwedge e \bigwedge a\ \mathrm{app}(e, w\ a) = (\mathrm{app}(e, w)\ a).$
@@ -591,6 +594,9 @@ $\bigwedge e \bigwedge a\ \mathrm{app}(e, w\ a) = (\mathrm{app}(e, w)\ a).$
 17 $\bigwedge b \bigwedge w\ (Q(w) \Rightarrow Q(b :: w))$ [by $\bigwedge$ introduction, which ends 8].
 
 18 $\bigwedge w\ Q(w)$ [Induction on lists (§1.1), from 6 and 17]. ∎
+
+*Approach.* Induction from the end, because part 1 separates the last argument. If one list is empty and the other one
+is not, a constructor symbol would be an application. If both have a last argument, it is removed from both sides.
 
 *Proof of part 2.* $e$ stands for the expression $(\mathsf c_j\ M),$ and $e'$ for $(\mathsf c_l\ M').$ $Q(w)$ is
 $\bigwedge w'\ (\mathrm{app}(e, w) = \mathrm{app}(e', w') \Rightarrow j = l \curlywedge M = M' \curlywedge w = w').$
@@ -716,14 +722,16 @@ $$\mathrm{num}(0) = \mathsf{zero} \qquad\qquad \mathrm{num}(n + 1) = (\mathsf{su
 
 For example, $\mathrm{num}(2)$ is $\mathsf{succ}\ (\mathsf{succ}\ \mathsf{zero}).$
 
-**Theorem 4.2 (numerals).** Let $\Gamma$ be a context, and let $\mathrm{Built}(e)$ say that $e$ is a
+**Theorem 4.2 (the built elements of $\mathsf N$ are the numerals).** Let $\Gamma$ be a context, and let $\mathrm{Built}(e)$ say that $e$ is a
 built element of $\mathsf N$ in $\Gamma.$
 
-1. $\mathrm{Der}(\Gamma\ \mathsf{ctx}) \Rightarrow \mathrm{Der}(\Gamma \vdash \mathrm{num}(n) : \mathsf N).$
-2. $\mathrm{Built}(e) \Leftrightarrow \bigvee n\ e = \mathrm{num}(n).$
-3. $\mathrm{num}(j) = \mathrm{num}(k) \Rightarrow j = k.$
+1. *Numerals are derivable:* $\mathrm{Der}(\Gamma\ \mathsf{ctx}) \Rightarrow \mathrm{Der}(\Gamma \vdash \mathrm{num}(n) : \mathsf N).$
+2. *The built elements are the numerals:* $\mathrm{Built}(e) \Leftrightarrow \bigvee n\ e = \mathrm{num}(n).$
+3. *Different numbers have different numerals:* $\mathrm{num}(j) = \mathrm{num}(k) \Rightarrow j = k.$
 
 So the built elements of $\mathsf N$ correspond to the numbers of the Description, one to one.
+
+*Approach.* Induction on $n,$ with the rule *Elimination* in the step.
 
 *Proof of part 1.* $Q(n)$ is $\mathrm{Der}(\Gamma \vdash \mathrm{num}(n) : \mathsf N).$ Suppose that
 $\mathrm{Der}(\Gamma\ \mathsf{ctx}).$
@@ -751,6 +759,9 @@ $\mathrm{Der}(\Gamma\ \mathsf{ctx}).$
 11 $\bigwedge n\ Q(n)$ [Induction on numbers (§1.1), from 2 and 10].
 
 12 $\mathrm{Der}(\Gamma\ \mathsf{ctx}) \Rightarrow \bigwedge n\ Q(n)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+
+*Approach.* We first write out what Definition 4.5 says for $\mathsf N.$ Then each direction is an induction: from
+left to right on the construction of $e,$ and from right to left on $n.$
 
 *Proof of part 2.* $\mathrm{Num}(e)$ is $\bigvee n\ e = \mathrm{num}(n).$ $P(e, s)$ is
 $e = \mathsf{zero} \curlyvee \bigvee a\ (\mathrm{Occurs}(a, s) \curlywedge \sim\negthinspace \mathrm{Free}(\mathsf v_0, a) \curlywedge e = (\mathsf{succ}\ a)).$
@@ -834,6 +845,9 @@ $(\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0).$
 
 38 $\bigwedge e\ (\mathrm{Built}(e) \Leftrightarrow \mathrm{Num}(e))$ [equivalence, then equality, from 26 and 37]. ∎
 
+*Approach.* Induction on $j,$ for all $k$ at once. A numeral for $0$ is not an application of $\mathsf{succ},$ and
+from two such applications, $\mathsf{succ}$ can be removed.
+
 *Proof of part 3.* By Induction on $j,$ where $Q(j)$ is:
 $\bigwedge k\ (\mathrm{num}(j) = \mathrm{num}(k) \Rightarrow j = k).$
 
@@ -895,7 +909,7 @@ $$\mathrm{val}(0) = b \qquad\qquad \mathrm{val}(n + 1) = ((g\ \mathrm{num}(n))\ 
 
 For example, $\mathrm{val}(2)$ is $g\ (\mathsf{succ}\ \mathsf{zero})\ (g\ \mathsf{zero}\ b).$
 
-**Theorem 4.3 (recursion on numerals).** Let $h$ be $\mathsf r_k\ \mathsf N\ V\ b\ g.$ Let
+**Theorem 4.3 (a recursor computes the values of a recursion).** Let $h$ be $\mathsf r_k\ \mathsf N\ V\ b\ g.$ Let
 $\mathsf v_n$ be a variable that does not occur in $V,$ and let $D$ be the type
 $(\Pi \mathsf v_n : \mathsf N.\ ((V\ \mathsf v_n) \to (V\ (\mathsf{succ}\ \mathsf v_n)))).$ Suppose
 that these four judgments are derivable:
@@ -908,6 +922,10 @@ that these four judgments are derivable:
 Then, for every number $m,$ this judgment is derivable:
 
 $$\Gamma \vdash (h\ \mathrm{num}(m)) \equiv \mathrm{val}(m) : (V\ \mathrm{num}(m))$$
+
+*Approach.* Induction on $m.$ In each step, the rule *Computation of recursors* is used once, and the induction
+hypothesis replaces $(h\ \mathrm{num}(m))$ by its value. That each value has the right type is proved at the same
+time. The first steps make sure that no variable is changed by a substitution.
 
 *Proof.* $a$ stands for $\mathrm{num}(m).$ $Q(m)$ says that these two judgments are derivable:
 $\Gamma \vdash (h\ a) \equiv \mathrm{val}(m) : (V\ a),$ and $\Gamma \vdash \mathrm{val}(m) : (V\ a).$ The arrow in $D$
@@ -1137,6 +1155,10 @@ has the type in the third column:
 
 In the following table, $e$ is a variable.
 
+*Approach.* Each expression in the second column is checked against its type: the first one is a recursor, the second
+one a recursor of the equalities for a type $\mathsf F$ that is different for $\mathsf{zero}$ and for successors, and
+the third one applies $\mathsf{pred}$ to both sides.
+
 *Proof.*
 
 1 *First row.* This is the type that the rule *Recursor* gives [§4.3.1].
@@ -1195,6 +1217,8 @@ column has the type in the third column:
 | $\mathrm{Eq}(\mathsf{Form}, \mathsf{imp}\ x\ y)\ (\mathsf{imp}\ x'\ y')$ | $\mathrm{cong}(\mathsf{Form}, \mathsf{Form}, \mathsf{left}, \mathsf{imp}\ x\ y, \mathsf{imp}\ x'\ y', e)$ | $\mathrm{Eq}(\mathsf{Form}, x)\ x'$ |
 | $\mathrm{Eq}(\mathsf{Form}, \mathsf{imp}\ x\ y)\ (\mathsf{imp}\ x'\ y')$ | $\mathrm{cong}(\mathsf{Form}, \mathsf{Form}, \mathsf{right}, \mathsf{imp}\ x\ y, \mathsf{imp}\ x'\ y', e)$ | $\mathrm{Eq}(\mathsf{Form}, y)\ y'$ |
 
+*Approach.* The formulas are treated like the numbers in Theorem 4.4.
+
 *Proof.* The first row is proved as the second row of Theorem 4.4, with $\mathsf G$ for $\mathsf F.$
 The other rows are proved as its third row, with $\mathsf{arg},$ $\mathsf{left}$ and
 $\mathsf{right}$ for $\mathsf{pred}.$ The equations are those in the table above. ∎
@@ -1204,7 +1228,7 @@ $\mathsf{right}$ for $\mathsf{pred}.$ The equations are those in the table above
 The rules say that there is a function $h$ for which the two equations of §4.1.1 hold. They do not
 say that there is only one. This can be proved.
 
-**Theorem 4.6 (only one function).** Let the following variables be declared, where $A$ is a type in
+**Theorem 4.6 (two functions that fulfill the same recursion equations have equal values).** Let the following variables be declared, where $A$ is a type in
 $\mathsf U_0$:
 
 | Variable | Its type | Meaning |
@@ -1217,6 +1241,9 @@ $\mathsf U_0$:
 | $e'$ | $\Pi y : \mathsf N.\ \mathrm{Eq}(A, f'\ (\mathsf{succ}\ y))\ (g\ y\ (f'\ y))$ | the second equation, for $f'$ |
 
 Then the type $\Pi y : \mathsf N.\ \mathrm{Eq}(A, f\ y)\ (f'\ y)$ has an element.
+
+*Approach.* We use the recursor of $\mathsf N,$ which is induction on $y$ here. For $\mathsf{zero}$ and for
+$\mathsf{succ}\ y,$ both functions have the values that the equations give, and these are equal.
 
 *Proof.* The element is $\mathsf r_0\ \mathsf N\ V\ a_1\ a_5,$ where $V,$ $a_1$ and $a_5$ are the
 expressions in the following table. $a_2,$ $a_3$ and $a_4$ are abbreviations for expressions too, and $z$ is

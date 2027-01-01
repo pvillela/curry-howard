@@ -270,12 +270,15 @@ if $k + 1$ parentheses are open before $s$:
 - $Q_1(s)$ is
   $\bigwedge t \bigwedge k\ (\mathrm{part}(s\ t, k + 1) = s\ \mathrm{part}(t, k + 1) \curlywedge \mathrm{rest}(s\ t, k + 1) = \mathrm{rest}(t, k + 1)).$
 
-**Lemma 2.1 (reading a direct part).**
+**Lemma 2.1 (reading stops exactly at the end of an expression).**
 
-1. $p \ne \ulcorner \curlywedge p \ne \urcorner \Rightarrow Q_0(p) \curlywedge Q_1(p),$ for symbols $p.$
-2. $Q_1(s) \curlywedge Q_1(s') \Rightarrow Q_1(s\ s').$
-3. $Q_1(s) \Rightarrow Q_0(\ulcorner\ s\ \urcorner) \curlywedge Q_1(\ulcorner\ s\ \urcorner).$
-4. $Q_0(a) \curlywedge Q_1(a),$ for expressions $a.$
+1. *A symbol that is no parenthesis is read as one symbol:* $p \ne \ulcorner \curlywedge p \ne \urcorner \Rightarrow Q_0(p) \curlywedge Q_1(p),$ for symbols $p.$
+2. *Strings can be read one after the other:* $Q_1(s) \curlywedge Q_1(s') \Rightarrow Q_1(s\ s').$
+3. *Parentheses around a string are read together:* $Q_1(s) \Rightarrow Q_0(\ulcorner\ s\ \urcorner) \curlywedge Q_1(\ulcorner\ s\ \urcorner).$
+4. *Expressions are read as a whole:* $Q_0(a) \curlywedge Q_1(a),$ for expressions $a.$
+
+*Approach.* The number of open parentheses does not change at $p.$ So the equations for $\mathrm{part}$ and
+$\mathrm{rest}$ give the values directly.
 
 *Proof of part 1.* Let $p$ be any symbol. Suppose that $p \ne \ulcorner \curlywedge p \ne \urcorner.$
 
@@ -297,6 +300,8 @@ if $k + 1$ parentheses are open before $s$:
 
 9 $\bigwedge p\ (p \ne \ulcorner \curlywedge p \ne \urcorner \Rightarrow Q_0(p) \curlywedge Q_1(p))$ [by $\bigwedge$ introduction, which ends the scope of $p$]. ∎
 
+*Approach.* The supposition is used for $s,$ followed by $s'\ t,$ and then for $s',$ followed by $t.$
+
 *Proof of part 2.* Let $s$ and $s'$ be any strings of symbols. Suppose that $Q_1(s) \curlywedge Q_1(s').$
 
 > 1 **Any** string of symbols $t$ and any number $k.$
@@ -312,6 +317,9 @@ if $k + 1$ parentheses are open before $s$:
 6 $Q_1(s) \curlywedge Q_1(s') \Rightarrow Q_1(s\ s')$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 7 $\bigwedge s \bigwedge s'\ (Q_1(s) \curlywedge Q_1(s') \Rightarrow Q_1(s\ s'))$ [by $\bigwedge$ introduction, which ends the scope of $s$ and $s'$]. ∎
+
+*Approach.* The left parenthesis increases the number of open parentheses by $1,$ $s$ is read by the supposition, and
+the right parenthesis decreases the number again. For $Q_0,$ it becomes $0,$ and reading stops there.
 
 *Proof of part 3.* $w$ is the string $\ulcorner\ s\ \urcorner.$ So $w\ t$ is $\ulcorner\ (s\ \urcorner\ t).$ Let $s$
 be any string of symbols. Suppose that $Q_1(s).$
@@ -357,6 +365,9 @@ be any string of symbols. Suppose that $Q_1(s).$
 20 $Q_1(s) \Rightarrow Q_0(\ulcorner\ s\ \urcorner) \curlywedge Q_1(\ulcorner\ s\ \urcorner)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 21 $\bigwedge s\ (Q_1(s) \Rightarrow Q_0(\ulcorner\ s\ \urcorner) \curlywedge Q_1(\ulcorner\ s\ \urcorner))$ [by $\bigwedge$ introduction, which ends the scope of $s$]. ∎
+
+*Approach.* Induction on expressions. A single symbol is read by part 1. Each other form consists of parentheses
+around symbols and direct parts, and is read by parts 1 to 3 and the induction hypothesis.
 
 *Proof of part 4.* By induction on expressions, where $P(a)$ is: $Q_0(a) \curlywedge Q_1(a).$
 
@@ -462,21 +473,23 @@ symbol, $\mathsf{end}$ or $\ulcorner.$ These are the symbols with which an expre
 | $(\Pi x : A.\ B)$ | $R_9(u)$ | $\mathrm{class}(\mathrm{first}(u)) = 2 \curlywedge \mathrm{class}(\mathrm{first}(\mathrm{tail}(u))) = 1$ |
 | $(\mu x : A.\ B)$ | $R_{10}(u)$ | $\mathrm{class}(\mathrm{first}(u)) = 2 \curlywedge \mathrm{class}(\mathrm{first}(\mathrm{tail}(u))) = 11$ |
 
-**Lemma 2.2 (unique reading).** The letters $t$ and $t'$ stand for strings of symbols.
+**Lemma 2.2 (an expression can be read in only one way).** The letters $t$ and $t'$ stand for strings of symbols.
 
-1. $a\ t = a'\ t' \Rightarrow a = a' \curlywedge t = t'.$
-2. $R_1(x) \curlywedge R_2(\mathsf U_i) \curlywedge R_3(\mathsf c_j) \curlywedge R_4(\mathsf r_j) \curlywedge R_5(\mathsf{end}) \curlywedge R_6((a\ b)) \curlywedge R_7((C \mid B)) \curlywedge R_8((\lambda x : A.\ b)) \curlywedge R_9((\Pi x : A.\ B)) \curlywedge R_{10}((\mu x : A.\ B)).$
-3. $\sim\negthinspace (P(u) \curlywedge Q(u)),$ for every string of symbols $u,$ if $P$ and $Q$ are two different ones of the ten properties in the table.
-4. $(a\ b) = (a'\ b') \Rightarrow a = a' \curlywedge b = b'.$
-5. $(\lambda x : A.\ b) = (\lambda x' : A'.\ b') \Rightarrow x = x' \curlywedge A = A' \curlywedge b = b'.$
-6. $(\Pi x : A.\ B) = (\Pi x' : A'.\ B') \Rightarrow x = x' \curlywedge A = A' \curlywedge B = B'.$
-7. $(C \mid B) = (C' \mid B') \Rightarrow C = C' \curlywedge B = B'.$
-8. $(\mu x : A.\ B) = (\mu x' : A'.\ B') \Rightarrow x = x' \curlywedge A = A' \curlywedge B = B'.$
+1. *Where an expression ends is determined:* $a\ t = a'\ t' \Rightarrow a = a' \curlywedge t = t'.$
+2. *Each form has its property:* $R_1(x) \curlywedge R_2(\mathsf U_i) \curlywedge R_3(\mathsf c_j) \curlywedge R_4(\mathsf r_j) \curlywedge R_5(\mathsf{end}) \curlywedge R_6((a\ b)) \curlywedge R_7((C \mid B)) \curlywedge R_8((\lambda x : A.\ b)) \curlywedge R_9((\Pi x : A.\ B)) \curlywedge R_{10}((\mu x : A.\ B)).$
+3. *No string has two of the ten properties:* $\sim\negthinspace (P(u) \curlywedge Q(u)),$ for every string of symbols $u,$ if $P$ and $Q$ are two different ones of the ten properties in the table.
+4. *The direct parts of an application are determined:* $(a\ b) = (a'\ b') \Rightarrow a = a' \curlywedge b = b'.$
+5. *Those of an abstraction are determined:* $(\lambda x : A.\ b) = (\lambda x' : A'.\ b') \Rightarrow x = x' \curlywedge A = A' \curlywedge b = b'.$
+6. *Those of a function type are determined:* $(\Pi x : A.\ B) = (\Pi x' : A'.\ B') \Rightarrow x = x' \curlywedge A = A' \curlywedge B = B'.$
+7. *Those of a bar form are determined:* $(C \mid B) = (C' \mid B') \Rightarrow C = C' \curlywedge B = B'.$
+8. *Those of an expression with* $\mu$ *are determined:* $(\mu x : A.\ B) = (\mu x' : A'.\ B') \Rightarrow x = x' \curlywedge A = A' \curlywedge B = B'.$
 
 So every expression has only one form: the property for its form is true [part 2], and none of the
 others is [part 3]. There is also only one choice of the variable $x$ and of the direct parts [parts
 4 to 8]. For the forms that are single symbols, that there is only one choice of the variable or
 number is given [Symbols (§1.1)].
+
+*Approach.* The functions $\mathrm{part}$ and $\mathrm{rest}$ find $a$ and $t$ again from the string $a\ t.$
 
 *Proof of part 1.* Let $a$ and $a'$ be any expressions, and $t$ and $t'$ any strings of symbols. Suppose that
 $a\ t = a'\ t'.$
@@ -490,6 +503,9 @@ $a\ t = a'\ t'.$
 4 $a\ t = a'\ t' \Rightarrow a = a' \curlywedge t = t'$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 5 $\bigwedge a \bigwedge a' \bigwedge t \bigwedge t'\ (a\ t = a'\ t' \Rightarrow a = a' \curlywedge t = t')$ [by $\bigwedge$ introduction, which ends the scope of $a,$ $a',$ $t$ and $t'$]. ∎
+
+*Approach.* We first prove that every expression begins with one of the six kinds of symbols in $\mathrm{Begins}.$
+Then the first two symbols of each form are looked up in the table for $\mathrm{class}.$
 
 *Proof of part 2.*
 
@@ -589,6 +605,9 @@ $a\ t = a'\ t'.$
 
 48 $\bigwedge x \bigwedge i \bigwedge j \bigwedge a \bigwedge b \bigwedge A \bigwedge B \bigwedge C\ (R_1(x) \curlywedge R_2(\mathsf U_i) \curlywedge R_3(\mathsf c_j) \curlywedge R_4(\mathsf r_j) \curlywedge R_5(\mathsf{end}) \curlywedge R_6((a\ b)) \curlywedge R_7((C \mid B)) \curlywedge R_8((\lambda x : A.\ b)) \curlywedge R_9((\Pi x : A.\ B)) \curlywedge R_{10}((\mu x : A.\ B)))$ [by $\bigwedge$ introduction, which ends 40]. ∎
 
+*Approach.* Two different properties require different numbers for the same symbol. Only the property for applications
+allows several numbers for the second symbol, and so it is treated separately.
+
 *Proof of part 3.* First, let neither $P$ nor $Q$ be $R_6,$ or let one of them be one of $R_1$ to $R_5.$ Then the
 following table gives a term $X$ and two numbers $m$ and $n,$ where $P(u)$ contains $X = m,$ and $Q(u)$ contains
 $X = n.$ In each row, $m$ and $n$ are different:
@@ -603,7 +622,7 @@ If $P$ and $Q$ are exchanged in a row, $m$ and $n$ are exchanged too, and the pr
 
 Let $u$ be any string of symbols. Suppose that $P(u) \curlywedge Q(u).$
 
-1 $X = m \curlywedge X = n$ [by $\curlywedge$ introduction, from the supposition of the proof].
+1 $X = m$ and $X = n$ [by $\curlywedge$ elimination, from the supposition of the proof].
 
 2 $m = n \curlywedge m \ne n$ [equality, Numbers (§1.1), Lemma 1.1, part 2, then $\curlywedge$ introduction, from 1].
 
@@ -634,6 +653,9 @@ number $12,$ $0,$ $1$ or $11,$ and $q$ the symbol $\mathrm{first}(\mathrm{tail}(
 
 8 $\bigwedge u\ \sim\negthinspace (R_6(u) \curlywedge Q(u))$ [by $\bigwedge$ introduction, which ends the scope of $u$]. ∎
 
+*Approach.* The first symbol is removed from both sides. Then part 1 is used for the first direct part, and again for
+the second one.
+
 *Proof of part 4.* Let $a,$ $b,$ $a'$ and $b'$ be any expressions. Suppose that $(a\ b) = (a'\ b').$
 
 1 $a\ b\ \urcorner = a'\ b'\ \urcorner$ [Lemma 1.8, part 3, from left to right, from the supposition of the proof].
@@ -647,6 +669,8 @@ number $12,$ $0,$ $1$ or $11,$ and $q$ the symbol $\mathrm{first}(\mathrm{tail}(
 5 $(a\ b) = (a'\ b') \Rightarrow a = a' \curlywedge b = b'$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 6 $\bigwedge a \bigwedge b \bigwedge a' \bigwedge b'\ ((a\ b) = (a'\ b') \Rightarrow a = a' \curlywedge b = b')$ [by $\bigwedge$ introduction, which ends the scope of $a,$ $b,$ $a'$ and $b'$]. ∎
+
+*Approach.* As for part 4. The symbols between the direct parts are removed by Lemma 1.8, part 3.
 
 *Proof of part 5.* Let $x$ and $x'$ be any variables, and $A,$ $b,$ $A'$ and $b'$ any expressions. Suppose that
 $(\lambda x : A.\ b) = (\lambda x' : A'.\ b').$
@@ -669,8 +693,12 @@ $(\lambda x : A.\ b) = (\lambda x' : A'.\ b').$
 
 9 $\bigwedge x \bigwedge x' \bigwedge A \bigwedge b \bigwedge A' \bigwedge b'\ ((\lambda x : A.\ b) = (\lambda x' : A'.\ b') \Rightarrow x = x' \curlywedge A = A' \curlywedge b = b')$ [by $\bigwedge$ introduction, which ends the scope of $x,$ $x',$ $A,$ $b,$ $A'$ and $b'$]. ∎
 
+*Approach.* As for part 5.
+
 *Proof of part 6.* The steps are those of the proof of part 5, with $\Pi$ for $\lambda,$ $B$ for
 $b,$ and $B'$ for $b'.$ ∎
+
+*Approach.* As for part 4, with two symbols before the first direct part.
 
 *Proof of part 7.* Let $C,$ $B,$ $C'$ and $B'$ be any expressions. Suppose that $(C \mid B) = (C' \mid B').$
 
@@ -685,6 +713,8 @@ $b,$ and $B'$ for $b'.$ ∎
 5 $(C \mid B) = (C' \mid B') \Rightarrow C = C' \curlywedge B = B'$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
 6 $\bigwedge C \bigwedge B \bigwedge C' \bigwedge B'\ ((C \mid B) = (C' \mid B') \Rightarrow C = C' \curlywedge B = B')$ [by $\bigwedge$ introduction, which ends the scope of $C,$ $B,$ $C'$ and $B'$]. ∎
+
+*Approach.* As for part 5.
 
 *Proof of part 8.* The steps are those of the proof of part 5, with $\mu$ for $\lambda,$ $B$ for
 $b,$ and $B'$ for $b'.$ ∎
@@ -709,7 +739,7 @@ But an expression is a list of symbols, and §1.1.8.4 allows recursion only from
 not to the direct parts. The next lemma shows that a definition by one equation for each form gives
 a function nevertheless.
 
-**Lemma 2.3 (recursion on expressions).**
+**Lemma 2.3 (recursion on expressions: one equation for each form defines a function).**
 
 *Letters:* ten equations, one for each form of expressions. Each of them is written $F(X, r) = W.$
 $X$ is one of these terms:
@@ -738,8 +768,10 @@ We say that $F$ is defined by ***recursion on expressions***. The direct parts o
 shorter than the expression [Lemma 1.9, part 3, Definition 1.14 and Definition 1.10]. So $Z$ can be a direct part, as in the definition
 of $\mathrm{lam}.$
 
-*Proof.* We define a function $G$ by recursion on a number $k,$ which limits how often the equations are used. Then we
-show that this number does not matter, if it is large enough. The proof is written for any choice of the ten
+*Approach.* We define a function $G$ by recursion on a number $k,$ which limits how often the equations are used. Then we
+show that this number does not matter, if it is large enough.
+
+*Proof.* The proof is written for any choice of the ten
 equations. For a particular choice, a step about "each $F(Z, L)$" stands for one step for each term of this form in
 the ten terms $W,$ and a step about "each of the ten equations" stands for ten steps.
 
@@ -978,10 +1010,13 @@ The ***new variable*** for $t$ is $\mathsf v_{n},$ where $n$ is $\mathrm{new}(t)
 which is $4.$ So for the string $\mathsf v_0\ \mathsf v_3,$ the new variable is $\mathsf v_4.$ For
 $\mathsf U_5,$ it is $\mathsf v_0.$
 
-**Lemma 2.4 (new variable).**
+**Lemma 2.4 (the new variable does not occur in the string).**
 
-1. $\mathrm{Occurs}(\mathsf v_k, t) \Rightarrow k + 1 \le \mathrm{new}(t).$
-2. $\sim\negthinspace \mathrm{Occurs}(\mathsf v_n, t),$ where $n$ is $\mathrm{new}(t).$
+1. *Every variable that occurs has a smaller number than the new one:* $\mathrm{Occurs}(\mathsf v_k, t) \Rightarrow k + 1 \le \mathrm{new}(t).$
+2. *The new variable does not occur:* $\sim\negthinspace \mathrm{Occurs}(\mathsf v_n, t),$ where $n$ is $\mathrm{new}(t).$
+
+*Approach.* Induction on $t.$ The variable is the first symbol, or occurs in the rest. In both cases, the larger of
+the two numbers in Definition 2.3 is large enough.
 
 *Proof of part 1.* Let $k$ be any number. The proof is by Induction on lists, where $P(t)$ is:
 $\mathrm{Occurs}(\mathsf v_k, t) \Rightarrow k + 1 \le \mathrm{new}(t).$
@@ -1039,6 +1074,8 @@ $\mathrm{Occurs}(\mathsf v_k, t) \Rightarrow k + 1 \le \mathrm{new}(t).$
 26 $\bigwedge t\ P(t)$ [Induction on lists (§1.1), from 6 and 25].
 
 27 $\bigwedge k \bigwedge t\ (\mathrm{Occurs}(\mathsf v_k, t) \Rightarrow k + 1 \le \mathrm{new}(t))$ [by $\bigwedge$ introduction, which ends the scope of $k$]. ∎
+
+*Approach.* If the new variable occurred in $t,$ then its number would be smaller than itself by part 1.
 
 *Proof of part 2.* $n$ is $\mathrm{new}(t).$ So $\mathsf v_n$ is the new variable for $t.$ Let $t$ be any string of
 symbols. Suppose that $\mathrm{Occurs}(\mathsf v_n, t).$
@@ -1133,8 +1170,11 @@ $b\langle \mathsf v_1/\mathsf v_0 \rangle$ is
 $\mathsf v_1\ (\lambda \mathsf v_0 : \mathsf v_1.\ \mathsf v_0).$ The last $\mathsf v_0$ is not
 renamed, because it is bound.
 
-**Lemma 2.5 (renaming).**
+**Lemma 2.5 (renaming gives an expression of the same length).**
 $\mathrm{Expr}(b\langle z/y\rangle) \curlywedge |b\langle z/y\rangle | = |b|,$ for expressions $b.$
+
+*Approach.* Induction on expressions. For each form, Definition 2.5 gives the result of renaming, which has the same
+form, and the lengths of the direct parts do not change by the induction hypothesis.
 
 *Proof.* Let $y$ and $z$ be any variables. The proof is by induction on expressions, where $P(b)$ is:
 $\mathrm{Expr}(b\langle z/y\rangle) \curlywedge |b\langle z/y\rangle | = |b|.$
@@ -1308,7 +1348,11 @@ $\mathsf v_2.$
 | 2 | $(\Pi \mathsf v_1 : \mathsf v_0.\ \mathsf v_0)[\mathsf v_2/\mathsf v_0]$ | $\Pi \mathsf v_1 : \mathsf v_2.\ \mathsf v_2$ |
 | 3 | $(\lambda \mathsf v_1 : \mathsf U_0.\ \mathsf v_0)[\mathsf v_1/\mathsf v_0]$ | $\lambda \mathsf v_2 : \mathsf U_0.\ \mathsf v_1$ |
 
-**Lemma 2.6 (substitution).** $\mathrm{Expr}(a[c/x]),$ for expressions $a$ and $c.$
+**Lemma 2.6 (substitution gives an expression).** $\mathrm{Expr}(a[c/x]),$ for expressions $a$ and $c.$
+
+*Approach.* Induction on a number that limits the length of $a.$ This is needed because in condition 3, substitution
+is applied to $b\langle z/y\rangle,$ which is no direct part of $a,$ but is shorter than $a.$ The step considers every
+form of $a$ and every condition of Definition 2.6.
 
 *Proof.* $Q(n)$ is $\bigwedge a\ (|a| \le n \Rightarrow \mathrm{Expr}(a[c/x])).$ Let $x$ be any variable and $c$ any
 expression. The proof is by Induction on $n$ for the property $Q(n).$
@@ -1465,15 +1509,15 @@ expression. The proof is by Induction on $n$ for the property $Q(n).$
 > > > > >
 > > > > > > 76 **Case** $\bigvee y \bigvee A \bigvee b\ a = (\Pi y : A.\ b).$
 > > > > > >
-> > > > > > 77 $\mathrm{Expr}(a[c/x])$ [the steps 53 to 75, with $\Pi$ for $\lambda$].
+> > > > > > 77 $\mathrm{Expr}(a[c/x])$ [the steps 52 to 75, with $\Pi$ for $\lambda$].
 > > > > >
 > > > > > > 78 **Case** $\bigvee j\ a = \mathsf c_j.$
 > > > > > >
-> > > > > > 79 $\mathrm{Expr}(a[c/x])$ [the steps 40 to 43, with $\mathsf c_j$ for $\mathsf U_i$].
+> > > > > > 79 $\mathrm{Expr}(a[c/x])$ [the steps 39 to 43, with $\mathsf c_j$ for $\mathsf U_i$].
 > > > > >
 > > > > > > 80 **Case** $\bigvee j\ a = \mathsf r_j.$
 > > > > > >
-> > > > > > 81 $\mathrm{Expr}(a[c/x])$ [the steps 40 to 43, with $\mathsf r_j$ for $\mathsf U_i$].
+> > > > > > 81 $\mathrm{Expr}(a[c/x])$ [the steps 39 to 43, with $\mathsf r_j$ for $\mathsf U_i$].
 > > > > >
 > > > > > > 82 **Case** $a = \mathsf{end}.$
 > > > > > >
@@ -1481,11 +1525,11 @@ expression. The proof is by Induction on $n$ for the property $Q(n).$
 > > > > >
 > > > > > > 84 **Case** $\bigvee C \bigvee B\ a = (C \mid B).$
 > > > > > >
-> > > > > > 85 $\mathrm{Expr}(a[c/x])$ [the steps 46 to 50, with $C$ and $B$ for $d$ and $e,$ and $(C \mid B)$ for $(d\ e)$].
+> > > > > > 85 $\mathrm{Expr}(a[c/x])$ [the steps 45 to 50, with $C$ and $B$ for $d$ and $e,$ and $(C \mid B)$ for $(d\ e)$].
 > > > > >
 > > > > > > 86 **Case** $\bigvee y \bigvee A \bigvee b\ a = (\mu y : A.\ b).$
 > > > > > >
-> > > > > > 87 $\mathrm{Expr}(a[c/x])$ [the steps 53 to 75, with $\mu$ for $\lambda$].
+> > > > > > 87 $\mathrm{Expr}(a[c/x])$ [the steps 52 to 75, with $\mu$ for $\lambda$].
 > > > > >
 > > > > > 88 $\mathrm{Expr}(a[c/x])$ [by $\curlyvee$ elimination on 31, nine times, which ends 32, 38, 44, 51, 76, 78, 80, 82, 84 and 86].
 > > > >
