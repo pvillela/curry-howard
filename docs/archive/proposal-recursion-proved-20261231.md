@@ -235,10 +235,14 @@ stands for $(P \curlywedge Q) \curlywedge R$ if $P,$ $Q$ and $R$ are statements,
 ### 2.1 What is to be defined
 
 We want to define a mapping $D$ with two arguments, a number $k$ and any $Y,$ by recursion on $k.$ $Y$ is called the second
-argument. We suppose that the mappings $A_0,$ $B$ and $b$ have already been defined. They stay the same in the whole of §2,
-and the notations of §2.2 depend on them. Their values are used as follows:
+argument.
+
+**Notation for the whole of §2.** $A_0,$ $b$ and $B$ stand for mappings that have already been defined. They stay the same in
+the whole of §2, and the notations of §2.2 depend on them. Only in the example below and at the end of §2.5, particular
+mappings are chosen for them. Their values are used as follows:
 
 - $A_0(Y)$ is the intended value of $D(0, Y).$
+- $b(k, Y)$ is the second argument of the value that is used for $D(k\texttt{+1}, Y).$ So this value is $D(k, b(k, Y)).$
 - $B(k, Y, V)$ is the intended value of $D(k\texttt{+1}, Y)$ if $V \doteq D(k, b(k, Y)).$
 
 As mappings, they have a value for every number $k$ and all $Y$ and $V,$ also where this value is not needed for $D.$
@@ -267,6 +271,10 @@ $(0, 0, 0)$ needs none. Such a tuple is called a *record*.
 The mark $\mathrm N$ in the following notations stands for *numbers*. In §3, there are similar notations for tuples, with
 $\mathrm T.$
 
+**The mappings are fixed.** The following notations depend on the mappings $A_0,$ $b$ and $B$ of §2.1, although these are not
+written in them. With other mappings, other tuples are records. R3 to R6 hold for any mappings $A_0,$ $b$ and $B,$ but within
+each fact and its proof, these are always the same three mappings.
+
 **Steps.** $\mathrm{Step_N}(\tau; W, Y, V)$ says that $V$ is obtained as the equations require, if the value that they use is taken from
 a triple in $\tau.$ It has one part for each of the two forms of a number, $0$ and $k\texttt{+1}$:
 
@@ -281,9 +289,19 @@ $\mathrm{Step_N}(\tau; W, Y, V)$ is not true, because $0$ and $k\texttt{+1}$ are
 $\bigwedge W\ \bigwedge Y\ \bigwedge V\ ((W, Y, V) \in \tau \Rightarrow \mathrm{Step_N}(\tau; W, Y, V)).$ $\mathrm{Rec_N}(\tau)$ stands for this statement.
 A record can have components that are not triples. Nothing is said about them, and they do no harm.
 
-**Values.** $\mathrm{Val_N}(W, Y, V)$ says that some record contains the triple $(W, Y, V).$ It stands for:
-$\bigvee\tau\ (\mathrm{Rec_N}(\tau) \curlywedge (W, Y, V) \in \tau).$ It is proved in §2.4 that for every number $k$ and every $Y,$
-there is exactly one $V$ with $\mathrm{Val_N}(k, Y, V).$ This $V$ will be $D(k, Y).$
+**Values.** $\mathrm{Val_N}(W, Y, V)$ says that some record for the fixed $A_0,$ $b$ and $B$ contains the triple $(W, Y, V).$ It stands for:
+$\bigvee\tau\ (\mathrm{Rec_N}(\tau) \curlywedge (W, Y, V) \in \tau).$
+
+**How** $D$ **is obtained from this.** For every triple in a record, the value is obtained as the equations of §2.1 require,
+from $A_0$ or from another triple in the record. So $\mathrm{Val_N}(k, Y, V)$ says that the calculation for $k$ and $Y,$ with the fixed
+$A_0,$ $b$ and $B,$ can lead to $V.$ This statement does not contain $D.$ So it can be used to define $D$: we want $D$ to be the mapping of
+$\mathrm{Val_N}$ (§1.2), which assigns to $k$ and $Y$ the $V$ with $\mathrm{Val_N}(k, Y, V).$ Two things have to be proved for this:
+
+1. For the fixed $A_0,$ $b$ and $B,$ $\mathrm{Val_N}(k, Y, V)$ is *functional*: for every number $k$ and every $Y,$ there is exactly one $V$ with $\mathrm{Val_N}(k, Y, V).$ This is proved in §2.4. It is needed because only a *functional* statement has a mapping.
+2. The mapping of $\mathrm{Val_N}$ fulfills the equations of §2.1, which contain the same $A_0,$ $b$ and $B.$ This is proved in §2.5.
+
+In the first point, it matters that $A_0,$ $b$ and $B$ are fixed. Otherwise, there would be more than one $V$: for any $V,$ there is
+a mapping $A_0$ with $A_0(Y) \doteq V,$ and with this $A_0,$ we have $\mathrm{Val_N}(0, Y, V),$ for $\tau \doteq ((0, Y, V)).$
 
 ### 2.3 Facts about records
 
@@ -477,8 +495,9 @@ the triple is put in front of the record, and the result is a record by part 2.
 
 ### 2.4 Exactly one value
 
-R5 says that $\mathrm{Val_N}$ fulfills the equations of §2.1, written as statements about $V.$ R6 says that for every number $k$ and
-every $Y,$ there is exactly one $V$ with $\mathrm{Val_N}(k, Y, V).$
+R5 says that $\mathrm{Val_N}$ fulfills the equations of §2.1, written as statements about $V.$ R6 says that with the fixed $A_0,$ $b$ and $B,$
+for every number $k$ and every $Y,$ there is exactly one $V$ with $\mathrm{Val_N}(k, Y, V).$ So $\mathrm{Val_N}$ is *functional*, as needed for the
+definition of $D.$
 
 **R5** ($\mathrm{Val_N}$ **fulfills the equations of recursion**).
 
@@ -807,9 +826,12 @@ $W.$ There are two cases: $W$ is $X :: L,$ or it is *simple*.
 **Simple things.** $W$ is called ***simple*** if $W\text{ is a number} \curlyvee W\text{ is a sign} \curlyvee W \doteq \varepsilon.$
 $\mathrm{Simple}(W)$ stands for this statement.
 
-We suppose that the mappings $A,$ $C,$ $c$ and $d$ have already been defined. Their values are used as follows:
+**Notation for the whole of §3.** $A,$ $c,$ $d$ and $C$ stand for mappings that have already been defined. They stay the same
+in the whole of §3, and the notations of §3.3 depend on them. Only in the example below and at the end of §3.6, particular
+mappings are chosen for them. Their values are used as follows:
 
 - $A(W, Y)$ is the intended value of $D(W, Y)$ for a *simple* $W.$
+- $c(X, L, Y)$ and $d(X, L, Y)$ are the second arguments of the two values that are used for $D(X :: L, Y).$ So these values are $D(X, c(X, L, Y))$ and $D(L, d(X, L, Y)).$
 - $C(X, L, Y, V_1, V_2)$ is the intended value of $D(X :: L, Y)$ if $V_1 \doteq D(X, c(X, L, Y))$ and $V_2 \doteq D(L, d(X, L, Y)).$
 
 So $D$ shall fulfill the following equations. In the first one, $W$ is *simple*:
@@ -971,7 +993,8 @@ $\varepsilon$ (T4).
 
 ### 3.3 Definitions
 
-The definitions are those of §2.2, with the two cases for tuples:
+The definitions are those of §2.2, with the two cases for tuples. They depend on the fixed mappings $A,$ $c,$ $d$ and $C$ of §3.1,
+as those of §2.2 depend on $A_0,$ $b$ and $B$:
 
 - **Steps**
   - $\mathrm{Step^1_T}(\tau; W, Y, V)$ stands for: $\mathrm{Simple}(W) \curlywedge V \doteq A(W, Y).$
@@ -1694,8 +1717,10 @@ used.
 
 ### 4.2 Tables and questions
 
-Let $D$ be a mapping, and let $E(Z)$ be the pair $(Z, D(Z)).$ Then $\bar E(L)$ (C13) is the tuple of these pairs
-for the components $Z$ of $L.$ It is called the ***table*** of $D$ for $L.$
+**Notation for the whole of §4.2.** $D$ stands for any mapping, and $E(Z)$ for the pair $(Z, D(Z)).$
+
+**Tables.** $\bar E(L)$ (C13) is the tuple of the pairs $E(Z)$ for the components $Z$ of $L.$ It is called the ***table*** of
+$D$ for $L.$
 
 **R16 (tables and questions).**
 
