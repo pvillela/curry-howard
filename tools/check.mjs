@@ -13,6 +13,8 @@
 //   the last step of each case, and a chain cites no numbered step (style-rules-type-first.md, section 6);
 // - in a proof with blocks, each block is ended once, by the step directly after it, and no step cites anything
 //   from a block that has ended (style-rules-type-first.md, section 6.1);
+// - in such a proof, the scope of each letter that is introduced before step 1, as in "Let $X$ be anything", is ended by
+//   $\bigwedge$ introduction, and $\bigvee$ introduction with such a letter cites its introduction;
 // - a section with parts opens with a list of them, by their full headings;
 // - the label of a stipulation is not written in parentheses.
 //
@@ -250,6 +252,24 @@ const checkForce = (steps, say) => {
   }
   for (let n = before; n; n = parent(n)) closed(parent(n), n, at.get(n).line);
 };
+// The letters in a text with formulas, such as X, \alpha and V_1.
+const lettersIn = (text) =>
+  [...text.matchAll(/\$([^$]*)\$/g)].flatMap((f) =>
+    (f[1].replace(/\\(?:mathrm|text|texttt|mathsf)\{[^}]*\}/g, " ").match(/\\?[A-Za-z]+(?:_\w+)?'*/g) ?? []).filter(
+      (w) => !/^\\(?:bar|hat|frown|mapsto|varepsilon|doteq|in|sim|negthinspace|curly\w+|big\w+|Rightarrow|Leftrightarrow)$/.test(w),
+    ),
+  );
+// The letters that are introduced before step 1: "Let $X$ and $Y$ be anything, and $L$ any tuple".
+const introducedIn = (intro) => {
+  const f = "\\$[^$]*\\$";
+  const list = `${f}(?:(?:,? and|,)? ${f})*`;
+  const found = [
+    ...intro.matchAll(new RegExp(`\\b[Ll]et (${list}) be any`, "g")),
+    ...intro.matchAll(new RegExp(`(?:\\band|,\\$?) (${list}) any(?:thing)?\\b`, "g")),
+    ...intro.matchAll(new RegExp(`be any [a-z ]+ of a [a-z ]+(${f})`, "g")),
+  ];
+  return [...new Set(found.flatMap((m) => lettersIn(m[1])))];
+};
 // Proofs with blocks (style-rules-type-first.md, section 6.1): the steps are numbered 1, 2, 3, and a block is a quote
 // in Markdown. The step directly after a block, or after the last of several cases, ends it. `rows` are the lines of
 // the proof with their depth. `intro` is the text before step 1.
@@ -292,7 +312,7 @@ const checkBlocks = (rows, intro) => {
     else
       for (const b of closed)
         if (!m[2].includes(phrases[b.phrase])) say(line, `step ${num} ends the block ${b.num} by another rule than ${phrases[b.phrase]}`);
-    const step = { num, line, phrase, body, scope: blocks.map((b) => b.num) };
+    const step = { num, line, phrase, body, text: m[2], scope: blocks.map((b) => b.num) };
     steps.push(step);
     const heading = /^(?:\*[^*]+\*|We show)/.test(body);
     if (!phrase && !heading && !body.includes("[")) say(line, `step ${num} has no justification`);
@@ -318,6 +338,16 @@ const checkBlocks = (rows, intro) => {
   const supposed = intro.match(/(?:^|\s)Suppose that\b/g)?.length ?? 0;
   const ended = steps.filter((s) => /which ends the (?:\w+ )?supposition of the proof/.test(s.body)).length;
   if (supposed != ended) say(rows[0].line, `${supposed} suppositions before step 1, but ${ended} are ended`);
+  const letters = introducedIn(intro);
+  const scopes = steps.flatMap((s) => lettersIn(s.text.match(/which ends the scope of ([^\]]*)/)?.[1] ?? ""));
+  for (const x of letters) if (!scopes.includes(x)) say(rows[0].line, `the letter ${x} is introduced before step 1, but its scope is not ended`);
+  for (const x of scopes) if (!letters.includes(x)) say(rows[0].line, `the scope of ${x} is ended, but ${x} is not introduced before step 1`);
+  for (const s of steps) {
+    const rule = s.text.match(/\$\\bigvee\$ introduction([^\]]*)/)?.[1] ?? "";
+    const used = [...rule.matchAll(/(?:with|and) (\$[^$]*\$) for /g)].flatMap((m) => lettersIn(m[1]));
+    const missing = used.filter((x) => letters.includes(x) && !lettersIn(rule.split("the introduction of")[1] ?? "").includes(x));
+    if (missing.length) say(s.line, `step ${s.num} uses ${missing.join(", ")} for $\\bigvee$ introduction, but does not cite its introduction`);
+  }
 };
 let proof = null,
   open = [],

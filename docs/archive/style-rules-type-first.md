@@ -384,7 +384,15 @@ line without the innermost `>`.
 
 **What holds for the whole proof.** A letter or a supposition that is needed up to the last steps is introduced before
 step 1, with *Let* and *Suppose that*. It does not begin a block. The step that ends it says: which ends the scope of
-$X,$ or: which ends the supposition of the proof.
+$X,$ or: which ends the supposition of the proof. A letter is introduced before the abbreviations that use it.
+
+**Examples of proofs.** In the section on how proofs are written, the steps of the examples are written with the marks of
+logic. Where a rule concerns words, such as *is not*, the example is given with marks first, and then it is said what
+changes with the words. The examples also introduce their letters.
+
+**Every letter is introduced.** A step uses only letters that have been introduced, and it depends on them. If a letter has
+been introduced before step 1, then no line shows this dependence. So if $\bigvee$ introduction uses a thing that is written
+with such a letter, the bracket says: from above and the introduction of $X.$
 
 **Justifications.** A justification is one of these:
 
@@ -794,6 +802,8 @@ and the rule is made general enough to cover similar passages.
 | Proofs as nested lists, in which only cases were indented | "The scope of suppositions is not clearly visible and a double discharge of the same supposition could go unnoticed." Three layouts were tried (trial-proof-layout-20261231.md), and the one with vertical lines and simple numbers was chosen. | §6.1 (blocks, steps) |
 | *Let* $X$ *be anything* and *Take* $V$ *such that*, in the same proofs | "It is hard to see, when a variable is introduced, whether that variable is a special case or a general case." | §6.1 (blocks: **Any** and **Some**) |
 | The first letter of a proof as a block of its own, in the plan for the new layout | Then every number would begin with 1, "which doesn't help much". | §6.1 (what holds for the whole proof) |
+| The proof of R2, which used $X$ in $\bigvee$ introduction without having introduced it | "What is missing to me is the proper introduction of $X$ and that step 14 depends on $X.$" The same gap was in the rules: $S$ contained only suppositions, and not the letters. | §6.1 (every letter is introduced), and §1.1.1.2 of the draft |
+| "If $X$ is a sign, then $0$ is a number", and other steps in words, as examples in §1.1.2.3 to §1.1.2.5 of the draft | "The examples are using words instead of logical marks." | §6.1 (examples of proofs) |
 | "This statement is functional", in the proposal to prove recursion | *Functional* should be in italics. It is an ordinary word with a special meaning, like *given*. | §4.2 (ordinary words with a special meaning) |
 | R0 to R12, in the proposal to prove recursion, and a fact with a proof but no label before R0 | "Why did you start numbering from 0, while all other consequences are numbered starting from 1?" The 0 had no meaning. They are now R1 to R14. | §1.3 (labels of facts) |
 

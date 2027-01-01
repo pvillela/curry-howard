@@ -105,7 +105,7 @@ from right to left is true only because there is *only one* $V$ with $P(X, V).$
 >
 > 4 $P(X, D(X)) \curlywedge Q(D(X))$ [by $\curlywedge$ introduction, from 3 and the supposition 2].
 >
-> 5 $\bigvee V\ (P(X, V) \curlywedge Q(V))$ [by $\bigvee$ introduction, with $D(X)$ for $V,$ from above].
+> 5 $\bigvee V\ (P(X, V) \curlywedge Q(V))$ [by $\bigvee$ introduction, with $D(X)$ for $V,$ from above and the introduction of $X$].
 
 6 $Q(D(X)) \Rightarrow \bigvee V\ (P(X, V) \curlywedge Q(V))$ [by $\Rightarrow$ introduction, which ends 2].
 
@@ -135,7 +135,7 @@ $(Q \curlywedge V \doteq X) \curlyvee (\sim\negthinspace Q \curlywedge V \doteq 
 If $Q \curlyvee \sim\negthinspace Q$ for all things of which $Q$ speaks, then this statement about $V$ is *functional*. So a mapping may be
 defined by cases, with the value $X$ if $Q,$ and the value $Y$ otherwise, whenever it can be determined whether $Q.$
 
-*Proof.* Let $P(V)$ be: $(Q \curlywedge V \doteq X) \curlyvee (\sim\negthinspace Q \curlywedge V \doteq Y).$ Suppose
+*Proof.* Let $X$ and $Y$ be anything. Let $P(V)$ be: $(Q \curlywedge V \doteq X) \curlyvee (\sim\negthinspace Q \curlywedge V \doteq Y).$ Suppose
 that $Q \curlyvee \sim\negthinspace Q.$
 
 > 1 **Case** $Q.$
@@ -164,7 +164,7 @@ that $Q \curlyvee \sim\negthinspace Q.$
 >
 > 13 $P(X) \curlywedge \bigwedge V'\ (P(V') \Rightarrow V' \doteq X)$ [by $\curlywedge$ introduction, from 2 and 12].
 >
-> 14 $\bigvee V\ (P(V) \curlywedge \bigwedge V'\ (P(V') \Rightarrow V' \doteq V))$ [by $\bigvee$ introduction, with $X$ for $V,$ from above].
+> 14 $\bigvee V\ (P(V) \curlywedge \bigwedge V'\ (P(V') \Rightarrow V' \doteq V))$ [by $\bigvee$ introduction, with $X$ for $V,$ from above and the introduction of $X$].
 
 > 15 **Case** $\sim\negthinspace Q.$
 >
@@ -192,11 +192,13 @@ that $Q \curlyvee \sim\negthinspace Q.$
 >
 > 27 $P(Y) \curlywedge \bigwedge V'\ (P(V') \Rightarrow V' \doteq Y)$ [by $\curlywedge$ introduction, from 16 and 26].
 >
-> 28 $\bigvee V\ (P(V) \curlywedge \bigwedge V'\ (P(V') \Rightarrow V' \doteq V))$ [by $\bigvee$ introduction, with $Y$ for $V,$ from above].
+> 28 $\bigvee V\ (P(V) \curlywedge \bigwedge V'\ (P(V') \Rightarrow V' \doteq V))$ [by $\bigvee$ introduction, with $Y$ for $V,$ from above and the introduction of $Y$].
 
 29 $\bigvee V\ (P(V) \curlywedge \bigwedge V'\ (P(V') \Rightarrow V' \doteq V))$ [by $\curlyvee$ elimination on the supposition of the proof, which ends 1 and 15].
 
-30 $Q \curlyvee \sim\negthinspace Q \Rightarrow \bigvee V\ (P(V) \curlywedge \bigwedge V'\ (P(V') \Rightarrow V' \doteq V))$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+30 $Q \curlyvee \sim\negthinspace Q \Rightarrow \bigvee V\ (P(V) \curlywedge \bigwedge V'\ (P(V') \Rightarrow V' \doteq V))$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+
+31 $\bigwedge X\ \bigwedge Y\ (Q \curlyvee \sim\negthinspace Q \Rightarrow \bigvee V\ (P(V) \curlywedge \bigwedge V'\ (P(V') \Rightarrow V' \doteq V)))$ [by $\bigwedge$ introduction, which ends the scope of $X$ and $Y$]. ∎
 
 ### 1.3 Letters
 
@@ -547,9 +549,8 @@ replaced by a statement $P'$ that is true whenever $P$ is.
 
 34 This holds for all $W,$ $Y$ and $V$ [by $\bigwedge$ introduction, which ends the scope of $W,$ $Y$ and $V$]. ∎
 
-*Proof of part 2.* Let $Q(V)$ be the right side:
-$\bigvee V_1\ (P(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)).$ Let $k$ be any number, and let $Y$ and $V$ be
-anything.
+*Proof of part 2.* Let $k$ be any number, and let $Y$ and $V$ be anything. Let $Q(V)$ be the right side:
+$\bigvee V_1\ (P(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)).$
 
 1 *From left to right.*
 
@@ -619,7 +620,7 @@ anything.
 > >
 > > 34 $k\texttt{+1} \doteq k\texttt{+1} \curlywedge P(k, b(k, Y), V_1) \curlywedge V \doteq B(k, Y, V_1)$ [by $\curlywedge$ elimination on the choice in 32, then $\curlywedge$ introduction, twice, from 33].
 > >
-> > 35 $\bigvee j\ \bigvee V_1\ (k\texttt{+1} \doteq j\texttt{+1} \curlywedge P(j, b(j, Y), V_1) \curlywedge V \doteq B(j, Y, V_1))$ [by $\bigvee$ introduction, twice, with $k$ for $j,$ from above].
+> > 35 $\bigvee j\ \bigvee V_1\ (k\texttt{+1} \doteq j\texttt{+1} \curlywedge P(j, b(j, Y), V_1) \curlywedge V \doteq B(j, Y, V_1))$ [by $\bigvee$ introduction, twice, with $k$ for $j,$ from above and the introduction of $k$].
 > >
 > > 36 $\mathrm{Step}^2(P; k\texttt{+1}, Y, V)$ [definition of $\mathrm{Step}^2,$ from above].
 > >
@@ -635,9 +636,8 @@ anything.
 
 42 This holds for every number $k,$ and for all $Y$ and $V$ [by $\bigwedge$ introduction, which ends the scope of $k,$ $Y$ and $V$]. ∎
 
-*Proof of part 3.* Let $Q(V)$ be the right side:
+*Proof of part 3.* Let $X,$ $Y$ and $V$ be anything, and $L$ any tuple. Let $Q(V)$ be the right side:
 $\bigvee V_1\ \bigvee V_2\ (P(X, c(X, L, Y), V_1) \curlywedge P(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2)).$
-Let $X,$ $Y$ and $V$ be anything, and $L$ any tuple.
 
 1 *From left to right.*
 
@@ -711,7 +711,7 @@ Let $X,$ $Y$ and $V$ be anything, and $L$ any tuple.
 > >
 > > 36 $X :: L \doteq X :: L \curlywedge P(X, c(X, L, Y), V_1) \curlywedge P(L, d(X, L, Y), V_2) \curlywedge V \doteq C(X, L, Y, V_1, V_2)$ [by $\curlywedge$ elimination on the choice in 34, then $\curlywedge$ introduction, three times, from 35].
 > >
-> > 37 $\bigvee Z\ \bigvee M\ \bigvee V_1\ \bigvee V_2\ (X :: L \doteq Z :: M \curlywedge P(Z, c(Z, M, Y), V_1) \curlywedge P(M, d(Z, M, Y), V_2) \curlywedge V \doteq C(Z, M, Y, V_1, V_2))$ [by $\bigvee$ introduction, four times, with $X$ for $Z$ and $L$ for $M,$ from above].
+> > 37 $\bigvee Z\ \bigvee M\ \bigvee V_1\ \bigvee V_2\ (X :: L \doteq Z :: M \curlywedge P(Z, c(Z, M, Y), V_1) \curlywedge P(M, d(Z, M, Y), V_2) \curlywedge V \doteq C(Z, M, Y, V_1, V_2))$ [by $\bigvee$ introduction, four times, with $X$ for $Z$ and $L$ for $M,$ from above and the introduction of $X$ and $L$].
 > >
 > > 38 $\mathrm{Step}^3(P; X :: L, Y, V)$ [definition of $\mathrm{Step}^3,$ from above].
 > >
@@ -840,7 +840,7 @@ A value for $X :: L$ needs a record for $X$ and a record for $L.$ R7 is used to 
 
 16 $\bigwedge U\ (U \in \tau \Leftrightarrow U \in \varepsilon \curlyvee U \in \tau)$ [by $\bigwedge$ introduction, which ends 2].
 
-17 $H(\varepsilon)$ [by $\bigvee$ introduction, with $\tau$ for $\rho,$ from above].
+17 $H(\varepsilon)$ [by $\bigvee$ introduction, with $\tau$ for $\rho,$ from above and the introduction of $\tau$].
 
 18 *Step.*
 
@@ -938,7 +938,9 @@ A value for $X :: L$ needs a record for $X$ and a record for $L.$ R7 is used to 
 
 65 $\bigwedge X\ \bigwedge \sigma\ (H(\sigma) \Rightarrow H(X :: \sigma))$ [by $\bigwedge$ introduction, which ends 19].
 
-66 $\bigwedge \sigma\ H(\sigma)$ [C4, from 17 and 65]. ∎
+66 $\bigwedge \sigma\ H(\sigma)$ [C4, from 17 and 65].
+
+67 $\bigwedge \tau\ \bigwedge \sigma\ H(\sigma)$ [by $\bigwedge$ introduction, which ends the scope of $\tau$]. ∎
 
 **R8 (records).**
 
@@ -964,7 +966,7 @@ A value for $X :: L$ needs a record for $X$ and a record for $L.$ R7 is used to 
 
 8 $\mathrm{Rec}(\varepsilon)$ [definition of $\mathrm{Rec},$ from above]. ∎
 
-*Proof of part 2.* Let $\tau$ be $(W, Y, V) :: \sigma.$ Let $W,$ $Y$ and $V$ be anything, and $\sigma$ any tuple.
+*Proof of part 2.* Let $W,$ $Y$ and $V$ be anything, and $\sigma$ any tuple. Let $\tau$ be $(W, Y, V) :: \sigma.$
 Suppose that $\mathrm{Rec}(\sigma) \curlywedge \mathrm{Step}(\sigma; W, Y, V).$
 
 1 $\bigwedge W'\ \bigwedge Y'\ \bigwedge V'\ ((W', Y', V') \in \sigma \Rightarrow \mathrm{Step}(\sigma; W', Y', V'))$ [by $\curlywedge$ elimination on the supposition of the proof, then definition of $\mathrm{Rec}$].
@@ -1265,7 +1267,7 @@ the equations of §3.1, and R10 that there is exactly one of them for all $W$ an
 > >
 > > 81 $\mathrm{Rec}((W, Y, V) :: \sigma) \curlywedge (W, Y, V) \in (W, Y, V) :: \sigma$ [by $\curlywedge$ introduction, from 77 and 80].
 > >
-> > 82 $\bigvee \tau\ (\mathrm{Rec}(\tau) \curlywedge (W, Y, V) \in \tau)$ [by $\bigvee$ introduction, with $(W, Y, V) :: \sigma$ for $\tau,$ from above].
+> > 82 $\bigvee \tau\ (\mathrm{Rec}(\tau) \curlywedge (W, Y, V) \in \tau)$ [by $\bigvee$ introduction, with $(W, Y, V) :: \sigma$ for $\tau,$ from above and the introduction of $W,$ $Y$ and $V$].
 > >
 > > 83 $\mathrm{Val}(W, Y, V)$ [definition of $\mathrm{Val},$ from above].
 >
@@ -1484,7 +1486,7 @@ By R10, $\mathrm{Val}(X, Y, V)$ is *functional*. $D$ is the mapping of $\mathrm{
 
 7 $\bigwedge W\ \bigwedge Y\ (\mathrm{Simple}(W) \Rightarrow D(W, Y) \doteq A(W, Y))$ [by $\bigwedge$ introduction, which ends the scope of $W$ and $Y$]. ∎
 
-*Proof of part 2.* Let $Z$ be $B(k, Y, D(k, b(k, Y))).$ Let $k$ be any number and $Y$ anything.
+*Proof of part 2.* Let $k$ be any number and $Y$ anything. Let $Z$ be $B(k, Y, D(k, b(k, Y))).$
 
 1 $\mathrm{Val}(k, b(k, Y), D(k, b(k, Y)))$ [definition of $D$].
 
@@ -1492,7 +1494,7 @@ By R10, $\mathrm{Val}(X, Y, V)$ is *functional*. $D$ is the mapping of $\mathrm{
 
 3 $\mathrm{Val}(k, b(k, Y), D(k, b(k, Y))) \curlywedge Z \doteq B(k, Y, D(k, b(k, Y)))$ [by $\curlywedge$ introduction, from 1 and 2].
 
-4 $\bigvee V_1\ (\mathrm{Val}(k, b(k, Y), V_1) \curlywedge Z \doteq B(k, Y, V_1))$ [by $\bigvee$ introduction, with $D(k, b(k, Y))$ for $V_1,$ from above].
+4 $\bigvee V_1\ (\mathrm{Val}(k, b(k, Y), V_1) \curlywedge Z \doteq B(k, Y, V_1))$ [by $\bigvee$ introduction, with $D(k, b(k, Y))$ for $V_1,$ from above and the introduction of $k$ and $Y$].
 
 5 $\mathrm{Step}(\mathrm{Val}; k\texttt{+1}, Y, Z)$ [R5, part 2, from right to left, from above].
 
@@ -1506,8 +1508,8 @@ By R10, $\mathrm{Val}(X, Y, V)$ is *functional*. $D$ is the mapping of $\mathrm{
 
 10 $\bigwedge k\ \bigwedge Y\ D(k\texttt{+1}, Y) \doteq B(k, Y, D(k, b(k, Y)))$ [by $\bigwedge$ introduction, which ends the scope of $k$ and $Y$]. ∎
 
-*Proof of part 3.* Let $V_1$ be $D(X, c(X, L, Y)),$ let $V_2$ be $D(L, d(X, L, Y)),$ and let $Z$ be
-$C(X, L, Y, V_1, V_2).$ Let $X$ and $Y$ be anything, and $L$ any tuple.
+*Proof of part 3.* Let $X$ and $Y$ be anything, and $L$ any tuple. Let $V_1$ be $D(X, c(X, L, Y)),$ let $V_2$ be
+$D(L, d(X, L, Y)),$ and let $Z$ be $C(X, L, Y, V_1, V_2).$
 
 1 $\mathrm{Val}(X, c(X, L, Y), V_1)$ [definition of $D$].
 
@@ -1517,7 +1519,7 @@ $C(X, L, Y, V_1, V_2).$ Let $X$ and $Y$ be anything, and $L$ any tuple.
 
 4 $\mathrm{Val}(X, c(X, L, Y), V_1) \curlywedge \mathrm{Val}(L, d(X, L, Y), V_2) \curlywedge Z \doteq C(X, L, Y, V_1, V_2)$ [by $\curlywedge$ introduction, twice, from 1, 2 and 3].
 
-5 $\bigvee U_1\ \bigvee U_2\ (\mathrm{Val}(X, c(X, L, Y), U_1) \curlywedge \mathrm{Val}(L, d(X, L, Y), U_2) \curlywedge Z \doteq C(X, L, Y, U_1, U_2))$ [by $\bigvee$ introduction, twice, with $V_1$ for $U_1$ and $V_2$ for $U_2,$ from above].
+5 $\bigvee U_1\ \bigvee U_2\ (\mathrm{Val}(X, c(X, L, Y), U_1) \curlywedge \mathrm{Val}(L, d(X, L, Y), U_2) \curlywedge Z \doteq C(X, L, Y, U_1, U_2))$ [by $\bigvee$ introduction, twice, with $V_1$ for $U_1$ and $V_2$ for $U_2,$ from above and the introduction of $X,$ $Y$ and $L$].
 
 6 $\mathrm{Step}(\mathrm{Val}; X :: L, Y, Z)$ [R5, part 3, from right to left, from above].
 

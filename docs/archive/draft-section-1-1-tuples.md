@@ -6,7 +6,8 @@ This is a draft for chapter 1, which has not been changed. It contains:
 - *What else would change* in chapters 0 to 4.
 
 **Trial (not decided yet).** §1.1.1.1 and §1.1.1.2 introduce the marks $\doteq$ and $\mathrel{\sim\doteq}.$ The
-facts C1 to C9 (§1.1.3.1 to §1.1.3.3) and C30 (§1.1.7.6) are written with them and with the marks of logic. There,
+facts C1 to C9 (§1.1.3.1 to §1.1.3.3) and C30 (§1.1.7.6) are written with them and with the marks of logic, and so are
+the examples in §1.1.2. There,
 the word *definitional* (§1.1.2.3) is not needed. All other parts still say *is* and *is not*, and are unchanged.
 
 ## 1.1 What is taken as given
@@ -200,18 +201,30 @@ is no introduction rule for $\sharp.$ But other rules can lead to $\sharp.$ For 
 leads from $\sim\negthinspace P$ and $P$ to $\sharp,$ because $\sim\negthinspace P$ stands for $P \Rightarrow \sharp.$
 
 **The turnstile.** The rules lead from what has been proved to what may be concluded. To write them down, we have
-to say from which suppositions something has been proved. $S$ stands for suppositions, that is, for finitely many
-statements, possibly none. The mark $\Vdash$ is called the ***turnstile***:
+to say from which suppositions something has been proved, and which letters have been introduced for this. $S$ stands
+for both: it contains finitely many letters and statements, possibly none. The statements in $S$ are the suppositions.
+The mark $\Vdash$ is called the ***turnstile***:
 
-- $S \Vdash P$ says that $P$ has been proved from the suppositions $S.$
-- $\Vdash P$ says that $P$ has been proved without suppositions.
-- $S, P$ is $S$ with $P$ added. So $S, P \Vdash Q$ says that $Q$ has been proved from the suppositions $S$ and the supposition $P.$
+- $S \Vdash P$ says that $P$ has been proved from the suppositions in $S,$ for whatever the letters in $S$ stand for.
+- $\Vdash P$ says that $P$ has been proved without suppositions and without introduced letters.
+- $S, P$ is $S$ with the statement $P$ added. So $S, P \Vdash Q$ says that $Q$ has been proved from what is in $S$ and the supposition $P.$
+- $S, X$ is $S$ with the letter $X$ added, which must not be in $S$ already. So $S, X \Vdash P(X)$ says that $P(X)$ has been proved from what is in $S,$ for whatever $X$ stands for.
 
 What stands after $\Vdash$ is always one whole statement. For example, $S \Vdash P \Rightarrow Q$ says that
 $P \Rightarrow Q$ has been proved from $S.$ Two more phrases are used in the rules:
 
-- $S'$ *includes all of* $S$ if every statement in $S$ is also in $S'.$ Order and repetitions do not matter.
-- $X$ is *not free in* $S$ if no statement in $S$ says anything about $X.$ In the same way, $X$ is not free in $R$ if $R$ says nothing about $X.$ The exact meaning of *free in* follows in §1.1.7.4.
+- $S'$ *includes all of* $S$ if every letter and every statement in $S$ is also in $S'.$ Order and repetitions do not matter.
+- $X$ is *not free in* $R$ if $R$ says nothing about $X.$ The exact meaning of *free in* follows in §1.1.7.4.
+
+**Letters have to be introduced.** A letter that stands for a number, a sign or a tuple may only be used if it is in $S.$
+So in $S \Vdash P,$ every letter that is free in $P$ or in a supposition in $S$ is itself in $S.$ But $S$ can also contain
+letters that are not free in $P.$ They show that the proof of $P$ depends on them. For example, $X \Vdash X \doteq X$ leads
+to $X \Vdash \bigvee V\ V \doteq V$ [by $\bigvee$ introduction, with $X$ for $V$]. This says: if some $X$ is given, then
+there is a $V$ with $V \doteq V.$ It does not say $\Vdash \bigvee V\ V \doteq V.$ To prove this, we need a thing that can be
+written without a letter that has to be introduced, such as $0.$
+
+This concerns only letters that stand for numbers, signs or tuples. Letters for statements, such as $P$ and $H,$ are not in
+$S.$ A letter that is an abbreviation is not in $S$ either, but the letters in the expression for which it stands are.
 
 The mark $\Vdash$ belongs to the Description. It is not the symbol $\vdash$ of $\mathbf T$ (S2). In $\mathbf T,$
 *contexts* (§3.1) play a part similar to that of $S.$
@@ -220,7 +233,8 @@ Statements in English are not numbers, signs or tuples, so $S$ is not a tuple he
 to write down the rules, and prove nothing about them. In §1.1.8.3, $S$ becomes a tuple of statements.
 
 **The rules.** In the following table, $P,$ $Q$ and $R$ can be any statements, $X$ and $Y$ any numbers, signs or
-tuples, and $S$ and $S'$ any suppositions. What is written with $\Vdash$ in the second column is called a
+tuples, and $S$ and $S'$ any letters and suppositions. In the rules for $\bigwedge$ and $\bigvee,$ $Y$ can also be written with
+letters, as in $k\texttt{+1}.$ What is written with $\Vdash$ in the second column is called a
 ***premise*** of the rule, and the last column contains its ***conclusion***. The second column can also contain
 other conditions. If the premises and the other conditions are fulfilled, we may conclude what the last column
 says. Where the second column says "or", one of the two premises is enough.
@@ -236,10 +250,10 @@ says. Where the second column says "or", one of the two premises is enough.
 | $\curlyvee$ elimination | $S \Vdash P \curlyvee Q$ and $S, P \Vdash R$ and $S, Q \Vdash R$ | $S \Vdash R$ |
 | $\Rightarrow$ introduction | $S, P \Vdash Q$ | $S \Vdash P \Rightarrow Q$ |
 | $\Rightarrow$ elimination | $S \Vdash P \Rightarrow Q$ and $S \Vdash P$ | $S \Vdash Q$ |
-| $\bigwedge$ introduction | $S \Vdash P(X),$ with $X$ not free in $S$ | $S \Vdash \bigwedge X\ P(X)$ |
-| $\bigwedge$ elimination | $S \Vdash \bigwedge X\ P(X)$ | $S \Vdash P(Y)$ |
-| $\bigvee$ introduction | $S \Vdash P(Y)$ | $S \Vdash \bigvee X\ P(X)$ |
-| $\bigvee$ elimination | $S \Vdash \bigvee X\ P(X)$ and $S, P(X) \Vdash R,$ with $X$ not free in $S$ or $R$ | $S \Vdash R$ |
+| $\bigwedge$ introduction | $S, X \Vdash P(X)$ | $S \Vdash \bigwedge X\ P(X)$ |
+| $\bigwedge$ elimination | $S \Vdash \bigwedge X\ P(X),$ and every letter in $Y$ is in $S$ | $S \Vdash P(Y)$ |
+| $\bigvee$ introduction | $S \Vdash P(Y),$ and every letter in $Y$ is in $S$ | $S \Vdash \bigvee X\ P(X)$ |
+| $\bigvee$ elimination | $S \Vdash \bigvee X\ P(X)$ and $S, X, P(X) \Vdash R,$ with $X$ not free in $R$ | $S \Vdash R$ |
 | $\sharp$ elimination | $S \Vdash \sharp$ | $S \Vdash P$ |
 | Reflexivity | none | $S \Vdash X \doteq X$ |
 | Substitutivity | $S \Vdash X \doteq Y$ and $S \Vdash P(X)$ | $S \Vdash P(Y)$ |
@@ -251,10 +265,13 @@ $S.$ There are three such rules:
 - $\Rightarrow$ introduction discharges $P.$
 - $\bigvee$ elimination discharges $P(X).$
 
-What has been proved without suppositions may be used under any suppositions [Weakening].
+In the same way, $\bigwedge$ introduction and $\bigvee$ elimination take the letter $X$ out of $S.$ This is called the end
+of the ***scope*** of $X.$
 
-In §1.1.8.4, the same rules are stated once more in exact form, for the statements of Definition 1.4. The reason
-why $X$ must not be free in certain statements is explained there.
+What has been proved without suppositions and letters may be used with any $S$ [Weakening].
+
+In §1.1.8.4, the rules are stated once more in exact form, for the statements of Definition 1.4. There, $S$ contains no
+letters, and the reason is explained. It is also explained there why $X$ must not be free in certain statements.
 
 **Every number, some number.** In the rules for $\bigwedge$ and $\bigvee,$ $X$ can be any number, sign or tuple.
 For statements about every number or some number, the following abbreviations are used:
@@ -295,7 +312,7 @@ they are used only in examples and explanations in chapter 0:
 | $\sigma, \tau$ | *replacements* (§1.1.5.6) |
 | $\varphi$ | marks |
 | $P, Q, R$ | *statements* (Definition 1.4), and *properties* (Definition 1.6) |
-| $S$ | suppositions (§1.1.1.2), and tuples of statements (§1.1.8.3) |
+| $S$ | letters and suppositions (§1.1.1.2), and tuples of statements (§1.1.8.3) |
 | $x, y, z$ | variables of $\mathbf T$ (§2.2) |
 | $a, b, c, d, e, f, g, h$ and $A, B, C, D, E, M, V$ | expressions (§2.3) |
 | $\Gamma, \Delta$ | contexts (§3.1) |
@@ -345,8 +362,8 @@ with $\bigwedge$ introduction.
 
 ### 1.1.2 How proofs are written
 
-This subsection has five parts: *Steps and their justifications* (§1.1.2.1), *Phrases and blocks* (§1.1.2.2), *The suppositions
-of a step* (§1.1.2.3), *What a bracket can name* (§1.1.2.4), and *Brackets that stand for two rules* (§1.1.2.5).
+This subsection has five parts: *Steps and their justifications* (§1.1.2.1), *Phrases and blocks* (§1.1.2.2), *What a step
+depends on* (§1.1.2.3), *What a bracket can name* (§1.1.2.4), and *Brackets that stand for two rules* (§1.1.2.5).
 
 The first consequences of what is *given* are proved in §1.1.3. For this, it must be clear how proofs are written.
 At this point, statements are sentences in English (§1.1.1.2), and so proofs can only be described in words. This
@@ -416,7 +433,8 @@ one. It still uses the first one, which is discharged in step 7.
 **General and chosen letters.** **Any** and **Some** show what kind of letter is introduced. A letter after **Any** is
 general, and what is proved for it leads to a statement with $\bigwedge.$ A letter after **Some** is chosen. It comes from
 a statement with $\bigvee,$ but what is proved with it need not contain $\bigvee,$ as step 6 shows. To prove a statement
-with $\bigvee,$ no new letter is needed: the rule $\bigvee$ introduction uses a thing that we already have.
+with $\bigvee,$ no new letter is needed: the rule $\bigvee$ introduction uses a thing that we already have. If this thing is
+written with a letter, the result depends on this letter, and holds only in its scope (§1.1.1.2).
 
 **What holds for the whole proof.** If a letter or a supposition is needed in the whole proof, it does not open a block.
 It is introduced before step 1, in ordinary words: *Let* $X$ *be anything*, *Let* $k$ *be any number*, or *Suppose that*
@@ -440,13 +458,13 @@ Let $X$ be anything. Suppose that $\bigvee k\ X \doteq k\texttt{+1}.$
 In a proof by induction, the supposition that something holds for $k,$ or for $X$ and $L,$ is called the
 ***induction hypothesis***.
 
-#### 1.1.2.3 The suppositions of a step
+#### 1.1.2.3 What a step depends on
 
-If a step claims $P,$ then this claim stands for $S \Vdash P$ (§1.1.1.2). Here, $S$ contains the suppositions on which the
-step can depend. They can be seen from the lines on its left:
+If a step claims $P,$ then this claim stands for $S \Vdash P$ (§1.1.1.2). Here, $S$ contains the letters and the
+suppositions on which the step can depend. They can be seen from the lines on its left:
 
 - $S$ contains what the phrases have added, in all the blocks in which the step stands.
-- $S$ also contains the suppositions that have been made before step 1, until the step that ends them.
+- $S$ also contains the letters and the suppositions that have been introduced before step 1, until the step that ends their scope.
 
 There may be none. Then the claim stands for $\Vdash P.$ For example, this is so for the last step of every proof. If a
 step makes several claims, all this holds for each of them, with the same $S.$
@@ -455,50 +473,51 @@ The phrases add the following to $S$:
 
 - **Suppose** $P$ — adds $P.$
 - **Case** $P$ — adds $P.$
-- **Some** $Z$ **such that** $P(Z)$ — adds $P(Z).$ Before it, $S \Vdash \bigvee Z\ P(Z)$ has been proved, or $\bigvee Z\ P(Z)$ is in $S.$
-- **Any** $X$ — adds nothing, but says that $X$ is not free in $S.$
-- **Any** number $k$ — says that $k$ is not free in $S,$ and then adds the supposition that $k$ is a number. The step with $\bigwedge$ introduction that ends the block also discharges this supposition, by $\Rightarrow$ introduction. The same holds for tuples and signs.
+- **Some** $Z$ **such that** $P(Z)$ — adds the letter $Z$ and the supposition $P(Z).$ Before it, $S \Vdash \bigvee Z\ P(Z)$ has been proved, or $\bigvee Z\ P(Z)$ is in $S.$
+- **Any** $X$ — adds the letter $X.$
+- **Any** number $k$ — adds the letter $k$ and the supposition that $k$ is a number. The step with $\bigwedge$ introduction that ends the block also discharges this supposition, by $\Rightarrow$ introduction. The same holds for tuples and signs.
 
-The step that ends a block stands outside it. So it discharges what the phrase has added.
+A letter that is in $S$ already is not introduced again. The step that ends a block stands outside it. So what the phrase
+has added is no longer in $S.$
 
 **Conclusions without a supposition.** If $Q$ has been proved, then $P \Rightarrow Q$ may be concluded for any $P$
 [by $\Rightarrow$ introduction], also if $P$ has not been supposed. The reason is Weakening: if $S \Vdash Q,$
 then $S, P \Vdash Q.$ The step then discharges nothing, and the bracket does not say that it does. An
 example:
 
-1 $0$ is a number [N1].
+1 $0 \text{ is a number}$ [N1].
 
-2 If $X$ is a sign, then $0$ is a number [by $\Rightarrow$ introduction, from above].
+2 $0 \text{ is a sign} \Rightarrow 0 \text{ is a number}$ [by $\Rightarrow$ introduction, from above].
 
-**Negations.** *Not* $P$ means: if $P,$ then $\sharp$ (§1.1.1.2). So the rules for $\Rightarrow$ are also used for
-negations:
+**Negations.** $\sim\negthinspace P$ stands for $P \Rightarrow \sharp$ (§1.1.1.2). So the rules for $\Rightarrow$ are also used
+for negations:
 
-- If *not* $P$ and $P$ have been proved, then $\sharp$ [by $\Rightarrow$ elimination]. Here, *not* $P$ is the implication $P \Rightarrow \sharp.$
-- If $\sharp$ has been proved from the supposition $P,$ then *not* $P$ [by $\Rightarrow$ introduction, which ends the block of this supposition].
-
-In a statement such as $\sim\negthinspace P,$ the implication is easy to see. It is less easy to see behind the words
-*is not* and *different*. For these, the bracket contains the word *definitional*. It says that a statement with
-these words is meant as the implication for which it stands by definition:
-
-- For $\Rightarrow$ elimination, the word stands after the step that contains *is not* or *different*, as in: [by $\Rightarrow$ elimination, from 3 (definitional) and 4].
-- For $\Rightarrow$ introduction, the word stands before the rule, because the conclusion contains *is not* or *different*, as in: [by definitional $\Rightarrow$ introduction, which ends 1].
+- If $\sim\negthinspace P$ and $P$ have been proved, then $\sharp$ [by $\Rightarrow$ elimination].
+- If $\sharp$ has been proved from the supposition $P,$ then $\sim\negthinspace P$ [by $\Rightarrow$ introduction, which ends the block of this supposition].
 
 An example:
 
-> 1 **Suppose** $0$ is a tuple.
+> 1 **Suppose** $0 \text{ is a tuple}.$
 >
-> 2 If $0$ is a tuple, then $0$ is not a number [G1].
+> 2 $0 \text{ is a tuple} \Rightarrow \sim\negthinspace (0 \text{ is a number})$ [G1].
 >
-> 3 $0$ is not a number [by $\Rightarrow$ elimination, from 2 and the supposition 1].
+> 3 $\sim\negthinspace (0 \text{ is a number})$ [by $\Rightarrow$ elimination, from 2 and the supposition 1].
 >
-> 4 $0$ is a number [N1].
+> 4 $0 \text{ is a number}$ [N1].
 >
-> 5 $\sharp$ [by $\Rightarrow$ elimination, from 3 (definitional) and 4].
+> 5 $\sharp$ [by $\Rightarrow$ elimination, from 3 and 4].
 
-6 $0$ is not a tuple [by definitional $\Rightarrow$ introduction, which ends 1].
+6 $\sim\negthinspace (0 \text{ is a tuple})$ [by $\Rightarrow$ introduction, which ends 1].
 
-Step 3 means: if $0$ is a number, then $\sharp.$ This is the implication that step 5 uses. No $\Rightarrow$
-introduction has led to it, because it comes from a *given*. Step 6 means: if $0$ is a tuple, then $\sharp.$
+Step 3 stands for $0 \text{ is a number} \Rightarrow \sharp.$ This is the implication that step 5 uses. No $\Rightarrow$
+introduction has led to it, because it comes from a *given*. Step 6 stands for $0 \text{ is a tuple} \Rightarrow \sharp.$
+
+**Negations in words.** In $\sim\negthinspace P,$ the implication is easy to see. It is less easy to see behind the words
+*is not* and *different*. If a proof uses these words, the bracket contains the word *definitional*. It says that a
+statement with these words is meant as the implication for which it stands by definition:
+
+- For $\Rightarrow$ elimination, the word stands after the step that contains *is not* or *different*. If step 3 of the example said that $0$ is not a number, then the bracket of step 5 would be: [by $\Rightarrow$ elimination, from 3 (definitional) and 4].
+- For $\Rightarrow$ introduction, the word stands before the rule, because the conclusion contains *is not* or *different*. If step 6 said that $0$ is not a tuple, then its bracket would be: [by definitional $\Rightarrow$ introduction, which ends 1].
 
 #### 1.1.2.4 What a bracket can name
 
@@ -515,7 +534,9 @@ step directly above, that is, the last step written before this one. A suppositi
 *the supposition* 2, *the case* 4, *the choice in* 7. What has been supposed before step 1 is cited as *the supposition of
 the proof*, or as *the first supposition of the proof* if there are several. If a step uses that a letter stands for a
 number or a tuple, for example, and this letter has been introduced before step 1, the bracket cites *the introduction
-of* $L.$
+of* $L.$ It also cites it if the thing used by $\bigvee$ introduction is written with such a letter, as in: [by $\bigvee$
+introduction, with $X$ for $V,$ from above and the introduction of $X$]. Otherwise, it could be overlooked that the step
+depends on $X,$ because its claim need not contain $X.$
 
 **Citing conditions.** If a *given*, a definition or a fact has conditions, the bracket also cites a proof of each of
 them.
@@ -529,8 +550,8 @@ which of the two has been done, because this can be seen from the step.
 
 **Simple steps.** The two simple steps have the following meanings:
 
-- [equality]: Reflexivity or Substitutivity is used, once or several times. If it has been proved that $X$ is $Y,$ then we may put $Y$ for $X$ in a statement [Substitutivity]. We may also put $X$ for $Y,$ because $Y$ is $X$: let $P(Z)$ be the statement that $Z$ is $X.$ Then $P(X)$ [Reflexivity], so $P(Y)$ [Substitutivity].
-- [equivalence]: one side of an *if and only if* is put in place of the other.
+- [equality]: Reflexivity or Substitutivity is used, once or several times. If $X \doteq Y$ has been proved, then we may put $Y$ for $X$ in a statement [Substitutivity]. We may also put $X$ for $Y,$ because $Y \doteq X$: let $P(Z)$ be $Z \doteq X.$ Then $P(X)$ [Reflexivity], so $P(Y)$ [Substitutivity].
+- [equivalence]: if $P \Leftrightarrow Q$ has been proved, then one side is put in place of the other.
 
 #### 1.1.2.5 Brackets that stand for two rules
 
@@ -544,9 +565,15 @@ and then the rule that uses the part. In place of the other rule, there can also
 definition or a fact. The conjunction can also be a supposition, a case or a choice, and parts of several
 conjunctions can be used. An example with a supposition:
 
-> 1 **Suppose** $X$ is $Y,$ and $L$ is $M.$
+Let $X$ and $Y$ be anything, and $L$ and $M$ any tuples.
+
+> 1 **Suppose** $X \doteq Y \curlywedge L \doteq M.$
 >
-> 2 $X :: L$ is $Y :: L$ [by $\curlywedge$ elimination on the supposition 1, then equality].
+> 2 $X :: L \doteq Y :: L$ [by $\curlywedge$ elimination on the supposition 1, then equality].
+
+3 $X \doteq Y \curlywedge L \doteq M \Rightarrow X :: L \doteq Y :: L$ [by $\Rightarrow$ introduction, which ends 1].
+
+4 $\bigwedge X\ \bigwedge Y\ \bigwedge L\ \bigwedge M\ (X \doteq Y \curlywedge L \doteq M \Rightarrow X :: L \doteq Y :: L)$ [by $\bigwedge$ introduction, which ends the scope of $X,$ $Y,$ $L$ and $M$].
 
 The other three exceptions are about statements on every or some number, sign or tuple. Such a statement contains a
 condition, namely that something is a number, a sign or a tuple (§1.1.1.2). The rule for this condition is used in
@@ -556,26 +583,26 @@ the same step, and is not named. The same holds for other conditions of this kin
 **Exception 2.** The rule $\bigwedge$ elimination includes $\Rightarrow$ elimination. What is put in must be a
 number, a sign or a tuple, as the statement requires. An example with numbers:
 
-1 For every number $k,$ $k\texttt{+1}$ is a number [N1].
+1 $\bigwedge k\ k\texttt{+1} \text{ is a number}$ [N1].
 
-2 $2\texttt{+1}$ is a number [by $\bigwedge$ elimination, with $2$ for $k,$ from above].
+2 $2\texttt{+1} \text{ is a number}$ [by $\bigwedge$ elimination, with $2$ for $k,$ from above].
 
 **Exception 3.** The rule $\bigwedge$ introduction includes $\Rightarrow$ introduction. An example with tuples:
 
 > 1 **Any** tuple $L.$
 >
-> 2 $0 :: L$ is a tuple [T1].
+> 2 $0 :: L \text{ is a tuple}$ [T1].
 
-3 For every tuple $L,$ $0 :: L$ is a tuple [by $\bigwedge$ introduction, which ends 1].
+3 $\bigwedge L\ 0 :: L \text{ is a tuple}$ [by $\bigwedge$ introduction, which ends 1].
 
 Step 2 proves the statement for $L,$ and step 1 says that $L$ can be any tuple. So the statement holds for every
 tuple.
 
-**Exception 4.** The rule $\bigvee$ introduction includes $\curlywedge$ introduction. An example with signs:
+**Exception 4.** The rule $\bigvee$ introduction includes $\curlywedge$ introduction. An example with tuples:
 
-1 $\lambda$ is not $\Pi$ [S3].
+1 $\varepsilon \doteq \varepsilon$ [equality].
 
-2 For some sign $X,$ $X$ is not $\Pi$ [by $\bigvee$ introduction, with $\lambda$ for $X,$ from above].
+2 $\bigvee L\ L \doteq \varepsilon$ [by $\bigvee$ introduction, with $\varepsilon$ for $L,$ from above].
 
 ### 1.1.3 First consequences
 
@@ -1325,7 +1352,7 @@ C6 and C7 say exactly when two tuples are the same: they must have the same comp
 > >
 > > 17 $Y$ is a component of $Y :: L$ [definition of *component*].
 > >
-> > 18 $P(X)$ for some component $X$ of $Y :: L$ [by $\bigvee$ introduction, with $Y$ for $X,$ from the case 16 and 17].
+> > 18 $P(X)$ for some component $X$ of $Y :: L$ [by $\bigvee$ introduction, with $Y$ for $X,$ from the case 16, 17 and the introduction of $Y$].
 >
 > > 19 **Case** $P(X)$ for some component $X$ of $L.$
 > >
@@ -1785,8 +1812,8 @@ For example, $\mathrm{split}((1), (5, 6, 7))$ is $(6, (5, 7)).$
 8. $\mathrm{split}(L, L \frown (Y :: M))$ is $(Y, L \frown M).$
 9. If $\mathrm{split}(L, M)$ is $(Y, N),$ then $\mathrm{split}(L, \bar D(M))$ is $(D(Y), \bar D(N)).$
 
-*Proof of part 1.* By C4, where $H(L)$ is: for every $Y,$ $Y$ is a component of $L \frown M$ if and only if $Y$ is a
-component of $L$ or of $M.$ Let $M$ be any tuple.
+*Proof of part 1.* Let $M$ be any tuple. By C4, where $H(L)$ is: for every $Y,$ $Y$ is a component of $L \frown M$ if
+and only if $Y$ is a component of $L$ or of $M.$
 
 1 *Base.*
 
@@ -1938,9 +1965,9 @@ component of $L$ or of $M.$ Let $M$ be any tuple.
 
 11 This holds for every $W$ and every tuple $\sigma$ [by $\bigwedge$ introduction, which ends the scope of $W$ and $\sigma$]. ∎
 
-*Proof of part 3.* "The assertion for $\sigma$" means: $\mathrm{lookup}(X, \sigma)$ is $0,$ or for some $Y,$
-$\mathrm{lookup}(X, \sigma)$ is $(X, Y),$ and $(X, Y)$ is a component of $\sigma.$ The proof is by C4, where $H(\sigma)$ is:
-if $\sigma$ is a tuple of pairs, then the assertion for $\sigma.$ Let $X$ be anything.
+*Proof of part 3.* Let $X$ be anything. "The assertion for $\sigma$" means: $\mathrm{lookup}(X, \sigma)$ is $0,$ or
+for some $Y,$ $\mathrm{lookup}(X, \sigma)$ is $(X, Y),$ and $(X, Y)$ is a component of $\sigma.$ The proof is by C4,
+where $H(\sigma)$ is: if $\sigma$ is a tuple of pairs, then the assertion for $\sigma.$
 
 1 *Base.*
 
@@ -2034,10 +2061,11 @@ if $\sigma$ is a tuple of pairs, then the assertion for $\sigma.$ Let $X$ be any
 
 46 This holds for every $X$ [by $\bigwedge$ introduction, which ends the scope of $X$]. ∎
 
-*Proof of part 4.* "The assertion for $\sigma$" means: if $\mathrm{lookup}(X, \sigma)$ is not $0,$ then
-$\mathrm{lookup}(X, \sigma \frown \tau)$ is $\mathrm{lookup}(X, \sigma),$ and if $\mathrm{lookup}(X, \sigma)$ is $0,$ then
-$\mathrm{lookup}(X, \sigma \frown \tau)$ is $\mathrm{lookup}(X, \tau).$ The proof is by C4, where $H(\sigma)$ is: if $\sigma$
-is a tuple of pairs, then the assertion for $\sigma.$ Let $X$ be anything and $\tau$ any tuple.
+*Proof of part 4.* Let $X$ be anything and $\tau$ any tuple. "The assertion for $\sigma$" means: if
+$\mathrm{lookup}(X, \sigma)$ is not $0,$ then $\mathrm{lookup}(X, \sigma \frown \tau)$ is
+$\mathrm{lookup}(X, \sigma),$ and if $\mathrm{lookup}(X, \sigma)$ is $0,$ then
+$\mathrm{lookup}(X, \sigma \frown \tau)$ is $\mathrm{lookup}(X, \tau).$ The proof is by C4, where $H(\sigma)$ is: if
+$\sigma$ is a tuple of pairs, then the assertion for $\sigma.$
 
 1 *Base.*
 
@@ -2143,10 +2171,10 @@ is a tuple of pairs, then the assertion for $\sigma.$ Let $X$ be anything and $\
 
 8 This holds for every tuple $\sigma$ [by $\bigwedge$ introduction, which ends the scope of $\sigma$]. ∎
 
-*Proof of part 6.* "The assertion for $\sigma$" means: for every $Y,$ if $\mathrm{lookup}(X, \sigma)$ is $(X, Y),$ then
-$\mathrm{lookup}(X, \sigma^D)$ is $(X, D(Y)),$ and if $\mathrm{lookup}(X, \sigma)$ is $0,$ then $\mathrm{lookup}(X, \sigma^D)$ is
-$0.$ The proof is by C4, where $H(\sigma)$ is: if $\sigma$ is a tuple of pairs, then the assertion for $\sigma.$ Let
-$X$ be anything.
+*Proof of part 6.* Let $X$ be anything. "The assertion for $\sigma$" means: for every $Y,$ if
+$\mathrm{lookup}(X, \sigma)$ is $(X, Y),$ then $\mathrm{lookup}(X, \sigma^D)$ is $(X, D(Y)),$ and if
+$\mathrm{lookup}(X, \sigma)$ is $0,$ then $\mathrm{lookup}(X, \sigma^D)$ is $0.$ The proof is by C4, where $H(\sigma)$
+is: if $\sigma$ is a tuple of pairs, then the assertion for $\sigma.$
 
 1 *Base.*
 
@@ -2272,7 +2300,7 @@ $X$ be anything.
 
 62 This holds for every $X$ [by $\bigwedge$ introduction, which ends the scope of $X$]. ∎
 
-*Proof of part 7.* By C4, where $H(L)$ is: $\bar D(L \frown M)$ is $\bar D(L) \frown \bar D(M).$ Let $M$ be any tuple.
+*Proof of part 7.* Let $M$ be any tuple. By C4, where $H(L)$ is: $\bar D(L \frown M)$ is $\bar D(L) \frown \bar D(M).$
 
 1 *Base.*
 
@@ -2302,8 +2330,8 @@ $X$ be anything.
 
 14 This holds for every tuple $M$ [by $\bigwedge$ introduction, which ends the scope of $M$]. ∎
 
-*Proof of part 8.* By C4, where $H(L)$ is: $\mathrm{split}(L, L \frown (Y :: M))$ is $(Y, L \frown M).$ Let $Y$ be
-anything and $M$ any tuple.
+*Proof of part 8.* Let $Y$ be anything and $M$ any tuple. By C4, where $H(L)$ is:
+$\mathrm{split}(L, L \frown (Y :: M))$ is $(Y, L \frown M).$
 
 1 *Base.*
 
@@ -2885,7 +2913,9 @@ and that for every $p$ and $s,$ if $H(s),$ then $H(p :: s).$
 
 18 $H(s)$ for every list $s$ of $K$ [by $\bigwedge$ introduction, which ends 15].
 
-19 If the supposition of the proof is true, then $H(s)$ for every list $s$ of $K$ [by $\Rightarrow$ introduction, which ends the supposition of the proof]. ∎
+19 If the supposition of the proof is true, then $H(s)$ for every list $s$ of $K$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+
+20 This holds for every kind $K$ [by $\bigwedge$ introduction, which ends the scope of $K$]. ∎
 
 **C20 (recursion on lists).** Suppose that $Z$ is a number, a sign or a tuple, and so is $R(X, L, Y)$ for all
 $X,$ $Y$ and all tuples $L.$ Then $E(s)$ can be defined for every list $s$ of $K$ so that:
@@ -2895,7 +2925,7 @@ $X,$ $Y$ and all tuples $L.$ Then $E(s)$ can be defined for every list $s$ of $K
 
 $E$ can also have a second argument, as in T3.
 
-*Proof.* Let $K$ be any kind. Let $E$ be defined by T3: $E(\varepsilon)$ is $Z.$ $E(X :: L)$ is $R(X, L, E(L))$ if
+*Proof.* Let $K$ be any kind, and let $Z$ be anything. Let $E$ be defined by T3: $E(\varepsilon)$ is $Z.$ $E(X :: L)$ is $R(X, L, E(L))$ if
 $X :: L$ is a list of $K,$ and $0$ if it is not.
 
 1 $E(\varepsilon)$ is $Z$ [definition of $E$].
@@ -2906,7 +2936,9 @@ $X :: L$ is a list of $K,$ and $0$ if it is not.
 >
 > 4 $E(p :: s)$ is $R(p, s, E(s))$ [definition of $E,$ from above].
 
-5 $E(p :: s)$ is $R(p, s, E(s))$ for every $p$ and $s$ [by $\bigwedge$ introduction, which ends 2]. ∎
+5 $E(p :: s)$ is $R(p, s, E(s))$ for every $p$ and $s$ [by $\bigwedge$ introduction, which ends 2].
+
+6 What 1 and 5 say holds for every kind $K$ and every $Z$ [by $\bigwedge$ introduction, from 1 and 5, which ends the scope of $K$ and $Z$]. ∎
 
 ### 1.1.5 Terms and equations
 
@@ -3298,8 +3330,9 @@ likewise for more pairs. All letters are replaced at the same time.
 1. If $L$ fits a domain $\Theta,$ and $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L,$ then $L[\sigma]$ fits $\Theta.$
 2. If $Y$ is a term, then $Y[\sigma]$ is a term of the same kind as $Y.$
 
-*Proof of part 1.* By C4, where $H(\Theta)$ is: for every tuple $L,$ if $L$ fits $\Theta,$ and $Z[\sigma]$ is a term of
-the same kind as $Z$ for every component $Z$ of $L,$ then $L[\sigma]$ fits $\Theta.$ Let $\sigma$ be any replacement.
+*Proof of part 1.* Let $\sigma$ be any replacement. By C4, where $H(\Theta)$ is: for every tuple $L,$ if $L$ fits
+$\Theta,$ and $Z[\sigma]$ is a term of the same kind as $Z$ for every component $Z$ of $L,$ then $L[\sigma]$ fits
+$\Theta.$
 
 1 *Base.*
 
@@ -3438,7 +3471,9 @@ statement of part 2 for $Y.$
 
 35 This holds for every tuple $Y$ [by $\bigwedge$ introduction, which ends 1].
 
-36 $H(Y)$ for every tuple $Y$ [C11, from above]. ∎
+36 $H(Y)$ for every tuple $Y$ [C11, from above].
+
+37 This holds for every replacement $\sigma$ [by $\bigwedge$ introduction, which ends the scope of $\sigma$]. ∎
 
 #### 1.1.5.7 Equations
 
@@ -3740,9 +3775,9 @@ assignment for every tuple $M.$
 
 39 $H(L)$ for every tuple $L$ [C4, from 7 and 38]. ∎
 
-*Proof of part 2.* By C4, where $H(L)$ is: for every $M,$ if $M$ matches $\bar D(L) \frown (K :: \Theta),$ then the
-assertion for $L$ and $M.$ This assertion means: for some object $q$ of the kind $K$ and some tuple $N$ that
-matches $\bar D(L) \frown \Theta,$ $\mathrm{split}(L, M)$ is $(q, N).$ Let $K$ be any kind and $\Theta$ any tuple.
+*Proof of part 2.* Let $K$ be any kind and $\Theta$ any tuple. By C4, where $H(L)$ is: for every $M,$ if $M$ matches
+$\bar D(L) \frown (K :: \Theta),$ then the assertion for $L$ and $M.$ This assertion means: for some object $q$ of the
+kind $K$ and some tuple $N$ that matches $\bar D(L) \frown \Theta,$ $\mathrm{split}(L, M)$ is $(q, N).$
 
 1 *Base.*
 
@@ -3899,7 +3934,9 @@ $Y.$ "The supposition of part 3" is its second sentence.
 
 43 This holds for every tuple $Y$ [by $\bigwedge$ introduction, which ends 1].
 
-44 $H(Y)$ for every tuple $Y$ [C11, from above]. ∎
+44 $H(Y)$ for every tuple $Y$ [C11, from above].
+
+45 This holds for every assignment $\alpha$ [by $\bigwedge$ introduction, which ends the scope of $\alpha$]. ∎
 
 *Proof of part 4.* The cases are the six rows of the table in §1.1.5.2. Let $F$ be any *given* function symbol, and
 let $M$ be any tuple that matches the domain of $F.$
@@ -4027,19 +4064,19 @@ for every earlier function symbol $F'$ of $F.$
 >
 > 14 $V(F)$ [by $\bigwedge$ introduction, which ends 3].
 
-> 15 **Case** the definition is by cases or by recursion. That $F$ is *right for* $q$ means: for every tuple $N$ of objects of the kinds of the other arguments, $\hat F\langle q, N \rangle$ is an object of the kind of the codomain of $F.$
+> 15 **Case** the definition is by cases or by recursion. That $F$ is *right for* $q$ means: for every tuple $N$ of objects of the kinds of the other arguments, $\hat F\langle q, N \rangle$ is an object of the kind of the codomain of $F.$ In each defining equation, the arguments on the left side are $L_1 \frown (Z :: L_2),$ as in §1.1.6.6, and $L$ is $L_1 \frown L_2.$
 >
 > 16 The kind of the case argument is number, or it is symbol, or it is list of $K$ for some kind $K$ [definition of *kind*].
 >
 > > 17 **Case** it is number.
 > >
-> > 18 $F$ is right for $0$ [the steps 3 to 14, with $N$ for $M,$ $\hat F\langle 0, N \rangle$ for $\hat F(M),$ and the right side of the equation for $0$ for $X.$ This right side contains no recursive call].
+> > 18 $F$ is right for $0$ [the steps 3 to 14, with $N$ for $M,$ $\hat F\langle 0, N \rangle$ for $\hat F(M),$ $L_1 \frown L_2$ for $L,$ and the right side of the equation for $0$ for $X.$ This right side contains no recursive call].
 > >
 > > > 19 **Any** number $n.$
 > > >
 > > > > 20 **Suppose** $F$ is right for $n$ (the induction hypothesis).
 > > > >
-> > > > > 21 **Any** tuple $N$ of objects of the kinds of the other arguments. Let $X$ be the right side of the equation for $k\texttt{+1}.$ Let $\alpha$ be $(k, n) :: [L \mapsto N].$
+> > > > > 21 **Any** tuple $N$ of objects of the kinds of the other arguments. Let $X$ be the right side of the equation in which $Z$ is $k\texttt{+1},$ and let $L_1,$ $L_2$ and $L$ belong to this equation. Let $\alpha$ be $(k, n) :: [L \mapsto N].$
 > > > > >
 > > > > > 22 $\alpha$ is an assignment [definition of *assignment*, part 1, and C10, part 2, from right to left].
 > > > > >
@@ -4111,41 +4148,63 @@ for every earlier function symbol $F'$ of $F.$
 >
 > > 56 **Case** it is symbol.
 > >
-> > 57 $F$ is right for every symbol $q$ [the steps 3 to 14, for each form of symbols in S2, with $N$ for $M,$ $\hat F\langle q, N \rangle$ for $\hat F(M),$ the right side of the equation for this form for $X,$ and the assignment in the table of §1.1.6.6 for $\alpha.$ No equation contains a recursive call].
-> >
-> > 58 $F$ is right for every $q$ of the kind of the case argument [equality, from the case 56 and 57].
->
-> > 59 **Case** it is list of $K$ for some kind $K.$
-> >
-> > > 60 **Some** kind $K$ such that the kind of the case argument is list of $K.$
+> > > 57 **Any** symbol $q.$
 > > >
-> > > 61 $F$ is right for every list $q$ of $K$ [the steps 18 to 54, with $\varepsilon$ for $0,$ $p' :: s'$ for $n\texttt{+1},$ $s'$ for $n,$ $s$ for $k,$ $(p, p') :: ((s, s') :: [L \mapsto N])$ for $\alpha,$ and C19 for N2].
+> > > 58 $q$ is $\hat G(\varepsilon)$ for some *given* function symbol $G,$ or $q$ is $\hat G((n))$ for some *given* function symbol $G$ and some number $n$ [S2, and the table in §1.1.5.2].
 > > >
-> > > 62 $F$ is right for every $q$ of the kind of the case argument [equality, from the choice in 60 and 61].
-> >
-> > 63 $F$ is right for every $q$ of the kind of the case argument [by $\bigvee$ elimination on the case 59, which ends 60. The letter $K$ is not free in this statement].
->
-> 64 $F$ is right for every $q$ of the kind of the case argument [by $\curlyvee$ elimination on 16, twice, which ends 17, 56 and 59].
->
-> > 65 **Any** tuple $M$ that matches the domain of $F.$
-> >
-> > 66 $\hat F(M)$ is $\hat F\langle q, N \rangle$ for some $q$ of the kind of the case argument and some tuple $N$ of objects of the kinds of the other arguments [part 2, and definition of $\hat F\langle q, N \rangle,$ from above].
-> >
-> > > 67 **Some** $q$ of the kind of the case argument and some tuple $N$ of objects of the kinds of the other arguments such that $\hat F(M)$ is $\hat F\langle q, N \rangle.$
+> > > > 59 **Case** $q$ is $\hat G(\varepsilon)$ for some *given* function symbol $G.$
+> > > >
+> > > > > 60 **Some** *given* function symbol $G$ such that $q$ is $\hat G(\varepsilon).$
+> > > > >
+> > > > > 61 $F$ is right for $q$ [the steps 3 to 14, with $N$ for $M,$ $\hat F\langle q, N \rangle$ for $\hat F(M),$ $L_1 \frown L_2$ for $L,$ and the right side of the equation in which $Z$ is $G :: \varepsilon$ for $X.$ This right side contains no recursive call].
+> > > >
+> > > > 62 $F$ is right for $q$ [by $\bigvee$ elimination on the case 59, which ends 60. The letter $G$ is not free in this statement].
 > > >
-> > > 68 $\hat F\langle q, N \rangle$ is an object of the kind of the codomain of $F$ [by $\curlywedge$ elimination on the choice in 67, then $\bigwedge$ elimination, twice, from 64].
+> > > > 63 **Case** $q$ is $\hat G((n))$ for some *given* function symbol $G$ and some number $n.$
+> > > >
+> > > > > 64 **Some** *given* function symbol $G$ and some number $n$ such that $q$ is $\hat G((n)).$
+> > > > >
+> > > > > 65 $F$ is right for $q$ [the steps 3 to 14, with $N$ for $M,$ $\hat F\langle q, N \rangle$ for $\hat F(M),$ $L_1 \frown L_2$ for $L,$ the right side of the equation in which $Z$ is $G :: (k)$ for $X,$ and $(k, n) :: [L_1 \frown L_2 \mapsto N]$ for $\alpha,$ which is an assignment as in 22. This right side contains no recursive call].
+> > > >
+> > > > 66 $F$ is right for $q$ [by $\bigvee$ elimination on the case 63, twice, which ends 64. The letters $G$ and $n$ are not free in this statement].
 > > >
-> > > 69 $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\curlywedge$ elimination on the choice in 67, then equality, from 68].
+> > > 67 $F$ is right for $q$ [by $\curlyvee$ elimination on 58, which ends 59 and 63].
 > >
-> > 70 $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\bigvee$ elimination on 66, twice, which ends 67. The letters $q$ and $N$ are not free in this statement].
+> > 68 $F$ is right for every symbol $q$ [by $\bigwedge$ introduction, which ends 57].
+> >
+> > 69 $F$ is right for every $q$ of the kind of the case argument [equality, from the case 56 and 68].
 >
-> 71 $V(F)$ [by $\bigwedge$ introduction, which ends 65].
+> > 70 **Case** it is list of $K$ for some kind $K.$
+> >
+> > > 71 **Some** kind $K$ such that the kind of the case argument is list of $K.$
+> > >
+> > > 72 $F$ is right for every list $q$ of $K$ [the steps 18 to 54, with $\varepsilon$ for $0,$ $p :: s$ for $k\texttt{+1},$ $s$ for $k,$ "**Any** object $p'$ of the kind $K$ and any list $s'$ of $K$" for 19, $p' :: s'$ for $n\texttt{+1},$ $s'$ for $n,$ $(p, p') :: ((s, s') :: [L \mapsto N])$ for $\alpha,$ and C19 for N2].
+> > >
+> > > 73 $F$ is right for every $q$ of the kind of the case argument [equality, from the choice in 71 and 72].
+> >
+> > 74 $F$ is right for every $q$ of the kind of the case argument [by $\bigvee$ elimination on the case 70, which ends 71. The letter $K$ is not free in this statement].
+>
+> 75 $F$ is right for every $q$ of the kind of the case argument [by $\curlyvee$ elimination on 16, twice, which ends 17, 56 and 70].
+>
+> > 76 **Any** tuple $M$ that matches the domain of $F.$
+> >
+> > 77 $\hat F(M)$ is $\hat F\langle q, N \rangle$ for some $q$ of the kind of the case argument and some tuple $N$ of objects of the kinds of the other arguments [part 2, and definition of $\hat F\langle q, N \rangle,$ from above].
+> >
+> > > 78 **Some** $q$ of the kind of the case argument and some tuple $N$ of objects of the kinds of the other arguments such that $\hat F(M)$ is $\hat F\langle q, N \rangle.$
+> > >
+> > > 79 $\hat F\langle q, N \rangle$ is an object of the kind of the codomain of $F$ [by $\curlywedge$ elimination on the choice in 78, then $\bigwedge$ elimination, twice, from 75].
+> > >
+> > > 80 $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\curlywedge$ elimination on the choice in 78, then equality, from 79].
+> >
+> > 81 $\hat F(M)$ is an object of the kind of the codomain of $F$ [by $\bigvee$ elimination on 77, twice, which ends 78. The letters $q$ and $N$ are not free in this statement].
+>
+> 82 $V(F)$ [by $\bigwedge$ introduction, which ends 76].
 
-72 $V(F)$ [by $\curlyvee$ elimination on 1, which ends 2 and 15].
+83 $V(F)$ [by $\curlyvee$ elimination on 1, which ends 2 and 15].
 
-73 If $V(F')$ for every earlier function symbol $F'$ of $F,$ then $V(F)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
+84 If $V(F')$ for every earlier function symbol $F'$ of $F,$ then $V(F)$ [by $\Rightarrow$ introduction, which ends the supposition of the proof].
 
-74 This holds for every function symbol $F$ that is introduced by a function definition [by $\bigwedge$ introduction, which ends the scope of $F$]. ∎
+85 This holds for every function symbol $F$ that is introduced by a function definition [by $\bigwedge$ introduction, which ends the scope of $F$]. ∎
 
 *Proof of part 6.* By N2, where $H(n)$ is: $V(F)$ for every *given* function symbol $F,$ and for those of the first
 $n$ function definitions. Definitions that differ only in the kinds (§1.1.6.5) count as one here.
@@ -4289,10 +4348,12 @@ term, and $k^\alpha$ is $k^\beta$ for every letter $k$ that stands in $Y,$ then 
 
 29 This holds for every tuple $Y$ [by $\bigwedge$ introduction, which ends 1].
 
-30 $H(Y)$ for every tuple $Y$ [C11, from above]. ∎
+30 $H(Y)$ for every tuple $Y$ [C11, from above].
 
-*Proof of part 2.* By C4, where $H(L)$ is: if every component of $L$ is a letter for objects, then for every component
-$k$ of $L,$ the value of $k$ under $[L \mapsto L^\alpha]$ is $k^\alpha.$ Let $\alpha$ be any assignment.
+31 This holds for all assignments $\alpha$ and $\beta$ [by $\bigwedge$ introduction, which ends the scope of $\alpha$ and $\beta$]. ∎
+
+*Proof of part 2.* Let $\alpha$ be any assignment. By C4, where $H(L)$ is: if every component of $L$ is a letter for
+objects, then for every component $k$ of $L,$ the value of $k$ under $[L \mapsto L^\alpha]$ is $k^\alpha.$
 
 1 *Base.*
 
@@ -4453,10 +4514,12 @@ $\sigma^\alpha \frown \alpha.$ The proof is by C11, where $H(Y)$ is: if $Y$ is a
 
 42 This holds for every tuple $Y$ [by $\bigwedge$ introduction, which ends 1].
 
-43 $H(Y)$ for every tuple $Y$ [C11, from above]. ∎
+43 $H(Y)$ for every tuple $Y$ [C11, from above].
+
+44 This holds for all assignments $\alpha$ and $\beta$ and every replacement $\sigma$ for which $\beta$ is $\sigma^\alpha \frown \alpha$ [by $\bigwedge$ introduction, which ends the scope of $\alpha,$ $\beta$ and $\sigma$]. ∎
 
 *Proof of part 4.* Let $Y = X$ be any defining equation of a function symbol $F,$ and $L$ the tuple of the letters
-that are arguments in $Y.$ In a definition by cases or by recursion, $L$ is $L_1 \frown L_2.$
+that are arguments in $Y.$
 
 > 1 **Any** assignment $\alpha.$
 >
@@ -4486,7 +4549,7 @@ that are arguments in $Y.$ In a definition by cases or by recursion, $L$ is $L_1
 > >
 > > 14 $Y^\alpha$ is $X^\alpha$ [equality, from 6 and 13].
 >
-> > 15 **Case** it belongs to a definition by cases or by recursion. The arguments in $Y$ are $L_1 \frown (Z :: L_2),$ as in §1.1.6.6. $L'$ is the tuple of the letters in $Z,$ namely $\varepsilon,$ $(k)$ or $(p, s).$ $M$ is $(L_1 \frown (Z :: L_2))^\alpha.$
+> > 15 **Case** it belongs to a definition by cases or by recursion. The arguments in $Y$ are $L_1 \frown (Z :: L_2),$ where $Z$ is the case argument or recursion argument, as in §1.1.6.6. So $L$ is $L_1 \frown L_2.$ Let $L'$ be the tuple of the letters in $Z,$ and let $M$ be $(L_1 \frown (Z :: L_2))^\alpha.$
 > >
 > > 16 $M$ matches the domain of $F$ [C23, part 7, because $Y$ is the term $F :: (L_1 \frown (Z :: L_2))$].
 > >
@@ -4498,37 +4561,89 @@ that are arguments in $Y.$ In a definition by cases or by recursion, $L$ is $L_1
 > >
 > > 20 $Y^\alpha$ is $\hat F\langle Z^\alpha, L^\alpha \rangle$ [definition of $\hat F\langle q, N \rangle,$ from 16, 18 and 19].
 > >
-> > 21 Each letter in $L'$ has as its value under $\alpha$ an object of its kind [C23, part 7].
+> > 21 $Z$ is $G :: \varepsilon$ for some *given* function symbol $G,$ or $Z$ is $G :: (k)$ for some *given* function symbol $G$ and some letter $k,$ or $Z$ is $G :: (p, s)$ for some *given* function symbol $G$ and some letters $p$ and $s$ [Definition 1.3, and the tables in §1.1.6.3 and §1.1.5.2].
 > >
-> > 22 $Z^\alpha$ is the object $q$ in the row for this equation in the table of §1.1.6.6, where $k^\alpha$ is taken for $n,$ $p^\alpha$ for $p',$ and $s^\alpha$ for $s'$ [definition of $Y^\alpha,$ from the table in §1.1.5.2].
-> >
-> > 23 The assignment in this row is $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [definition of $[L \mapsto M]$ and of $L^\alpha,$ from 21].
-> >
-> > 24 $Y^\alpha$ is the value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [definition of $\hat F\langle q, N \rangle,$ from 20, 22 and 23].
-> >
-> > 25 $[L' \frown L \mapsto (L' \frown L)^\alpha]$ is an assignment [C23, part 1].
-> >
-> > 26 Every letter that stands in $X$ is a component of $L'$ or of $L$ [Definition 1.3].
-> >
-> > > 27 **Any** letter $k$ that stands in $X.$
+> > > 22 **Case** $Z$ is $G :: \varepsilon$ for some *given* function symbol $G.$
 > > >
-> > > 28 $k$ is a component of $L'$ or of $L$ [by $\bigwedge$ elimination, from 26 and 27].
+> > > > 23 **Some** *given* function symbol $G$ such that $Z$ is $G :: \varepsilon.$
+> > > >
+> > > > 24 $L'$ is $\varepsilon$ [definition of $L',$ from the choice in 23].
+> > > >
+> > > > 25 $Z^\alpha$ is $\hat G(\varepsilon)$ [definition of $Y^\alpha,$ from the choice in 23].
+> > > >
+> > > > 26 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $[L \mapsto L^\alpha]$ [definition of $\hat F\langle q, N \rangle,$ with $L^\alpha$ for $N,$ from above. By the table in §1.1.6.6, $Y = X$ is the equation for $Z^\alpha$].
+> > > >
+> > > > 27 $L' \frown L$ is $L$ [definition of $\frown,$ from 24].
+> > > >
+> > > > 28 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [equality, from 26 and 27].
 > > >
-> > > 29 $k$ is a component of $L' \frown L$ [C14, part 1, from right to left, from above].
+> > > 29 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [by $\bigvee$ elimination on the case 22, which ends 23. The letter $G$ is not free in this statement].
+> >
+> > > 30 **Case** $Z$ is $G :: (k)$ for some *given* function symbol $G$ and some letter $k.$
 > > >
-> > > 30 The value of $k$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ is $k^\alpha$ [part 2, from above].
+> > > > 31 **Some** *given* function symbol $G$ and some letter $k$ such that $Z$ is $G :: (k).$
+> > > >
+> > > > 32 $L'$ is $(k)$ [definition of $L',$ from the choice in 31].
+> > > >
+> > > > 33 $k^\alpha$ is an object of the kind of $k$ [C23, part 7].
+> > > >
+> > > > 34 $Z^\alpha$ is $\hat G((k^\alpha))$ [definition of $Y^\alpha,$ from the choice in 31].
+> > > >
+> > > > 35 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $(k, k^\alpha) :: [L \mapsto L^\alpha]$ [definition of $\hat F\langle q, N \rangle,$ with $k^\alpha$ for $n$ and $L^\alpha$ for $N,$ from above. By the table in §1.1.6.6, $Y = X$ is the equation for $Z^\alpha$].
+> > > >
+> > > > 36 $[(k) \frown L \mapsto ((k) \frown L)^\alpha]$ is $(k, k^\alpha) :: [L \mapsto L^\alpha]$ [definitions of $\frown,$ $L^\alpha$ and $[L \mapsto M],$ from 33].
+> > > >
+> > > > 37 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [equality, from 32, 35 and 36].
+> > >
+> > > 38 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [by $\bigvee$ elimination on the case 30, twice, which ends 31. The letters $G$ and $k$ are not free in this statement].
 > >
-> > 31 This holds for every letter $k$ that stands in $X$ [by $\bigwedge$ introduction, which ends 27].
+> > > 39 **Case** $Z$ is $G :: (p, s)$ for some *given* function symbol $G$ and some letters $p$ and $s.$
+> > >
+> > > > 40 **Some** *given* function symbol $G$ and some letters $p$ and $s$ such that $Z$ is $G :: (p, s).$
+> > > >
+> > > > 41 $L'$ is $(p, s)$ [definition of $L',$ from the choice in 40].
+> > > >
+> > > > 42 $p^\alpha$ is an object of the kind of $p,$ and $s^\alpha$ is an object of the kind of $s$ [C23, part 7].
+> > > >
+> > > > 43 $Z^\alpha$ is $\hat G((p^\alpha, s^\alpha))$ [definition of $Y^\alpha,$ from the choice in 40].
+> > > >
+> > > > 44 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $(p, p^\alpha) :: ((s, s^\alpha) :: [L \mapsto L^\alpha])$ [definition of $\hat F\langle q, N \rangle,$ with $p^\alpha$ for $p',$ $s^\alpha$ for $s'$ and $L^\alpha$ for $N,$ from above. By the table in §1.1.6.6, $Y = X$ is the equation for $Z^\alpha$].
+> > > >
+> > > > 45 $[(p, s) \frown L \mapsto ((p, s) \frown L)^\alpha]$ is $(p, p^\alpha) :: ((s, s^\alpha) :: [L \mapsto L^\alpha])$ [definitions of $\frown,$ $L^\alpha$ and $[L \mapsto M],$ from 42].
+> > > >
+> > > > 46 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [equality, from 41, 44 and 45].
+> > >
+> > > 47 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [by $\bigvee$ elimination on the case 39, three times, which ends 40. The letters $G,$ $p$ and $s$ are not free in this statement].
 > >
-> > 32 The value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ is $X^\alpha$ [part 1, from 25 and 31].
+> > 48 $\hat F\langle Z^\alpha, L^\alpha \rangle$ is the value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [by $\curlyvee$ elimination on 21, twice, which ends 22, 30 and 39].
 > >
-> > 33 $Y^\alpha$ is $X^\alpha$ [equality, from 24 and 32].
+> > 49 $Y^\alpha$ is the value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ [equality, from 20 and 48].
+> >
+> > 50 $[L' \frown L \mapsto (L' \frown L)^\alpha]$ is an assignment [C23, part 1].
+> >
+> > 51 Every letter that stands in $X$ is a component of $L'$ or of $L$ [Definition 1.3].
+> >
+> > > 52 **Any** letter $k$ that stands in $X.$
+> > >
+> > > 53 $k$ is a component of $L'$ or of $L$ [by $\bigwedge$ elimination, from 51 and 52].
+> > >
+> > > 54 $k$ is a component of $L' \frown L$ [C14, part 1, from right to left, from above].
+> > >
+> > > 55 The value of $k$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ is $k^\alpha$ [part 2, from above].
+> >
+> > 56 This holds for every letter $k$ that stands in $X$ [by $\bigwedge$ introduction, which ends 52].
+> >
+> > 57 The value of $X$ under $[L' \frown L \mapsto (L' \frown L)^\alpha]$ is $X^\alpha$ [part 1, from 50 and 56].
+> >
+> > 58 $Y^\alpha$ is $X^\alpha$ [equality, from 49 and 57].
 >
-> 34 $Y^\alpha$ is $X^\alpha$ [by $\curlyvee$ elimination on 2, which ends 3 and 15].
+> 59 $Y^\alpha$ is $X^\alpha$ [by $\curlyvee$ elimination on 2, which ends 3 and 15].
 
-35 $Y^\alpha$ is $X^\alpha$ for every assignment $\alpha$ [by $\bigwedge$ introduction, which ends 1].
+60 $Y^\alpha$ is $X^\alpha$ for every assignment $\alpha$ [by $\bigwedge$ introduction, which ends 1].
 
-36 $Y = X$ is true [Definition 1.2, from above]. ∎
+61 $Y = X$ is true [Definition 1.2, from above].
+
+62 This holds for every defining equation $Y = X$ of every function symbol $F$ [by $\bigwedge$ introduction, which ends the scope of $Y = X$ and $F$]. ∎
 
 *Proof of part 5.* Let $X = Y$ be any equation, and $\sigma$ any replacement. Suppose that $X = Y$ is true.
 
@@ -4786,8 +4901,8 @@ because that language is not completely defined before §1.1.7.6.
 
 10 $H(k)$ for every number $k$ [N2, from 2 and 9]. ∎
 
-*Proof of part 2.* By N2, where $H(j)$ is: $\mathrm{sum}(j, k\texttt{+1})$ is $\mathrm{sum}(j, k)\texttt{+1}.$ Let $k$
-be any number.
+*Proof of part 2.* Let $k$ be any number. By N2, where $H(j)$ is: $\mathrm{sum}(j, k\texttt{+1})$ is
+$\mathrm{sum}(j, k)\texttt{+1}.$
 
 1 *Base.*
 
@@ -4817,7 +4932,7 @@ be any number.
 
 14 This holds for every number $k$ [by $\bigwedge$ introduction, which ends the scope of $k$]. ∎
 
-*Proof of part 3.* By N2, where $H(j)$ is: $\mathrm{sum}(j, k)$ is $\mathrm{sum}(k, j).$ Let $k$ be any number.
+*Proof of part 3.* Let $k$ be any number. By N2, where $H(j)$ is: $\mathrm{sum}(j, k)$ is $\mathrm{sum}(k, j).$
 
 1 *Base.*
 
@@ -4943,7 +5058,7 @@ be any number.
 
 9 This holds for all numbers $m$ and $n$ [by $\bigwedge$ introduction, which ends the scope of $m$ and $n$]. ∎
 
-*Proof of part 7.* By N2, where $H(k)$ is: $\mathrm{sum}(k, m)$ is greater than $n.$ Let $m$ and $n$ be any numbers.
+*Proof of part 7.* Let $m$ and $n$ be any numbers. By N2, where $H(k)$ is: $\mathrm{sum}(k, m)$ is greater than $n.$
 Suppose that $m$ is greater than $n.$
 
 1 *Base.*
@@ -4982,7 +5097,7 @@ Suppose that $m$ is greater than $n.$
 
 3 $\mathrm{sum}(n\texttt{+1}, k)$ is $\mathrm{sum}(n, k\texttt{+1})$ [equality, from 1 and 2].
 
-4 For some $i,$ $\mathrm{sum}(n\texttt{+1}, k)$ is $\mathrm{sum}(n, i\texttt{+1})$ [by $\bigvee$ introduction, with $k$ for $i,$ from above].
+4 For some $i,$ $\mathrm{sum}(n\texttt{+1}, k)$ is $\mathrm{sum}(n, i\texttt{+1})$ [by $\bigvee$ introduction, with $k$ for $i,$ from above and the introduction of $k$].
 
 5 $\mathrm{sum}(n\texttt{+1}, k)$ is greater than $n$ [definition of *greater than*, from above].
 
@@ -5043,8 +5158,8 @@ smaller.
 
 18 This holds for every number $n$ [by $\bigwedge$ introduction, which ends the scope of $n$]. ∎
 
-*Proof of part 2.* By N2, where $H(k)$ is: $\mathrm{least}(\mathrm{sum}(k, n))$ is $\mathrm{least}(n).$ Let $n$ be any
-number. Suppose that $P(\mathrm{least}(n)).$
+*Proof of part 2.* Let $n$ be any number. By N2, where $H(k)$ is: $\mathrm{least}(\mathrm{sum}(k, n))$ is
+$\mathrm{least}(n).$ Suppose that $P(\mathrm{least}(n)).$
 
 1 *Base.*
 
@@ -5386,7 +5501,9 @@ stands in $Y,$ then $k$ is $Y,$ or $k$ lies in $Y.$
 
 30 This holds for every tuple $Y$ [by $\bigwedge$ introduction, which ends 1].
 
-31 $H(Y)$ for every tuple $Y$ [C11, from above]. ∎
+31 $H(Y)$ for every tuple $Y$ [C11, from above].
+
+32 This holds for every letter $k$ for objects [by $\bigwedge$ introduction, which ends the scope of $k$]. ∎
 
 *Proof of part 6.* Let $k$ be any letter for objects. The proof is by C11, where $H(P)$ is: if $P$ is a statement, and
 $k$ is free in $P,$ then $k$ stands in $P.$
@@ -5467,7 +5584,9 @@ $k$ is free in $P,$ then $k$ stands in $P.$
 
 38 This holds for every tuple $P$ [by $\bigwedge$ introduction, which ends 1].
 
-39 $H(P)$ for every tuple $P$ [C11, from above]. ∎
+39 $H(P)$ for every tuple $P$ [C11, from above].
+
+40 This holds for every letter $k$ for objects [by $\bigwedge$ introduction, which ends the scope of $k$]. ∎
 
 *Proof of part 7.* Let $k$ be any letter for objects. The proof is by C11, where $H(P)$ is: if $P$ is a statement, and
 $k$ stands in $P,$ then $k$ lies in $P.$
@@ -5590,7 +5709,9 @@ $k$ stands in $P,$ then $k$ lies in $P.$
 
 59 This holds for every tuple $P$ [by $\bigwedge$ introduction, which ends 1].
 
-60 $H(P)$ for every tuple $P$ [C11, from above]. ∎
+60 $H(P)$ for every tuple $P$ [C11, from above].
+
+61 This holds for every letter $k$ for objects [by $\bigwedge$ introduction, which ends the scope of $k$]. ∎
 
 **A number that is greater than every index.** $\mathrm{idx}(X)$ is the second component of $X$ (§1.1.3.6) if this is a
 number, and $0$ otherwise. So $\mathrm{idx}((\varphi, n, K))$ is $n.$ $\mathrm{above}(L)$ is defined by T3:
@@ -5609,8 +5730,8 @@ terms.
 3. $\mathrm{above}(L)$ is greater than $\mathrm{idx}(X)$ for every component $X$ of $L.$
 4. There is an unused number.
 
-*Proof of part 1.* $P'(X)$ means: $X$ is a letter for objects that is free in $P,$ and $i$ stands in $X[\sigma].$ Let
-$i$ be any letter for objects.
+*Proof of part 1.* Let $i$ be any letter for objects. $P'(X)$ means: $X$ is a letter for objects that is free in $P,$
+and $i$ stands in $X[\sigma].$
 
 1 For every $X,$ it can be determined whether $P'(X)$ [C15, part 1, and C9, because the two parts of $P'(X)$ are defined by recursion (§1.1.3.7)].
 
@@ -6018,7 +6139,9 @@ term, and $k[\sigma]$ is $k[\tau]$ for every letter $k$ that stands in $Y,$ then
 
 29 This holds for every tuple $Y$ [by $\bigwedge$ introduction, which ends 1].
 
-30 $H(Y)$ for every tuple $Y$ [C11, from above]. ∎
+30 $H(Y)$ for every tuple $Y$ [C11, from above].
+
+31 This holds for all replacements $\sigma$ and $\tau$ [by $\bigwedge$ introduction, which ends the scope of $\sigma$ and $\tau$]. ∎
 
 *Proof of part 2.* By C11, where $H(P)$ is: for all replacements $\sigma$ and $\tau,$ if $P$ is a statement, and
 $k[\sigma]$ is $k[\tau]$ for every letter $k$ that is free in $P,$ then $P[\sigma]$ is $P[\tau].$
@@ -6345,9 +6468,9 @@ that $k$ is not free in $P.$
 1. If $j$ does not stand in the term $Y,$ then $k$ does not stand in $Y[j/k],$ and $Y[j/k][k/j]$ is $Y.$
 2. If $j$ does not stand in the statement $P,$ then $j$ is not free in $P,$ $k$ is not free in $P[j/k],$ and $P[j/k][k/j]$ is $P.$
 
-*Proof of part 1.* "The assertion" means: $k$ does not stand in $Y[j/k],$ and $Y[j/k][k/j]$ is $Y.$ The proof is by
-C11, where $H(Y)$ is: if $Y$ is a term, and $j$ does not stand in $Y,$ then the assertion. Let $j$ and $k$ be any
-letters for objects of the same kind. Suppose that $j$ is not $k.$
+*Proof of part 1.* Let $j$ and $k$ be any letters for objects of the same kind. "The assertion" means: $k$ does not
+stand in $Y[j/k],$ and $Y[j/k][k/j]$ is $Y.$ The proof is by C11, where $H(Y)$ is: if $Y$ is a term, and $j$ does not
+stand in $Y,$ then the assertion. Suppose that $j$ is not $k.$
 
 1 $k$ is not $j$ [C8, part 1, from the supposition of the proof].
 
@@ -6467,9 +6590,9 @@ letters for objects of the same kind. Suppose that $j$ is not $k.$
 
 59 This holds for all letters $j$ and $k$ for objects of the same kind [by $\bigwedge$ introduction, which ends the scope of $j$ and $k$]. ∎
 
-*Proof of part 2.* "The assertion" means: $j$ is not free in $P,$ $k$ is not free in $P[j/k],$ and $P[j/k][k/j]$ is
-$P.$ The proof is by C11, where $H(P)$ is: if $P$ is a statement, and $j$ does not stand in $P,$ then the assertion.
-Let $j$ and $k$ be any letters for objects of the same kind. Suppose that $j$ is not $k.$
+*Proof of part 2.* Let $j$ and $k$ be any letters for objects of the same kind. "The assertion" means: $j$ is not free
+in $P,$ $k$ is not free in $P[j/k],$ and $P[j/k][k/j]$ is $P.$ The proof is by C11, where $H(P)$ is: if $P$ is a
+statement, and $j$ does not stand in $P,$ then the assertion. Suppose that $j$ is not $k.$
 
 1 $k$ is not $j$ [C8, part 1, from the supposition of the proof].
 
@@ -6813,9 +6936,12 @@ here. We accept the rules, as we accept the *givens* of §1.1.1.1.
 
 #### 1.1.8.4 The exact form of the rules
 
-**The same rules as before.** The following table contains the rules of §1.1.1.2, under the same names. There,
-they are rules for English statements about any numbers, signs and tuples. Here, they are rules for the
-statements of Definition 1.4, which speak about objects. So it can be stated exactly when a rule may be used.
+**The rules in exact form.** The following table contains the rules of §1.1.1.2, under the same names. There,
+they are rules for English statements about any numbers, signs and tuples, and $S$ also contains the letters that have
+been introduced. Here, they are rules for the statements of Definition 1.4, which speak about objects, and $S$ contains only
+statements. Letters for objects need not be introduced, because every assignment gives each of them a value, which is an
+object of its kind (§1.1.5.5). For this, every kind needs an object, and there is one: $0$ is a number, $\lambda$ is a symbol, and
+$\varepsilon$ is a list of every kind. So it can be stated exactly when a rule may be used.
 The rule *Given* now says that the *given* statements of §1.1.8.2 may be used.
 
 **How to read the table.** Each row of the following table is a schema (Definition 1.7). Whatever statements,
