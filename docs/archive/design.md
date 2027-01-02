@@ -276,6 +276,11 @@ where they differ. The rendering rules below are constraints that those rules re
 
 - Targets: the site built with mdBook, Typora (LaTeX enabled) and GitHub. Use the MathJax subset that
   all of them render: `$…$`, `$$…$$`, `\dfrac`, `array`.
+- On the published site, the formulas are MathML, which the browser draws without MathJax.
+  `tools/render-math.mjs` makes it with Temml, after mdBook has built the pages, and the build fails if
+  Temml does not know a command. The reason is memory: with MathJax, Safari on the iPhone gave up on
+  chapter 1. So each chapter can stay one page. A local `mdbook build` alone still uses MathJax
+  (`theme/head.hbs`). The font is Latin Modern Math, in `theme/math/`. *(Added 2027-01-02.)*
 - Statements of the Description are written with $\curlywedge,$ $\curlyvee,$ $\Rightarrow,$
   $\Leftrightarrow,$ $\bigwedge,$ $\bigvee,$ $\sim$ and $\sharp,$ as in the earlier book. The signs
   $\wedge,$ $\vee,$ $\to,$ $\forall$ and $\exists$ belong to the logics that are studied.

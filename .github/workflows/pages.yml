@@ -1,4 +1,4 @@
-# Builds the book with mdBook and publishes it on GitHub Pages.
+# Builds the book with mdBook, renders its formulas, and publishes it on GitHub Pages.
 # In the repository settings, the source of Pages must be set to "GitHub Actions".
 name: Pages
 
@@ -19,6 +19,7 @@ concurrency:
 env:
   MDBOOK_VERSION: 0.5.4
   MDBOOK_SHA256: 5222beabd3e37dc5be0d18ff99b79058469354db5c220153a1b92db5ba12be89
+  TEMML_VERSION: 0.14.1
 
 jobs:
   build:
@@ -33,6 +34,11 @@ jobs:
           tar -xzf "$RUNNER_TEMP/mdbook.tar.gz" -C "$RUNNER_TEMP/mdbook"
           echo "$RUNNER_TEMP/mdbook" >> "$GITHUB_PATH"
       - run: mdbook build
+      # Without this step, the pages use MathJax, which needs too much memory for Safari on the iPhone.
+      - name: Render the formulas as MathML
+        run: |
+          npm install --no-save --ignore-scripts --prefix tools "temml@${TEMML_VERSION}"
+          node tools/render-math.mjs book
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
